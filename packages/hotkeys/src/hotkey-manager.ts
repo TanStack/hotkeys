@@ -81,9 +81,10 @@ export interface HotkeyOptions {
    * A function is read on each key press, on `trigger`, and when registration
    * views report `status`. Keep it cheap and free of side effects. Its result
    * changing doesn't notify subscribers, so a list that shows `status` shows
-   * the result as of the last change to the registrations. A hotkey whose
-   * getter turns true during a key press doesn't fire on that press. A getter
-   * that throws counts as `false`.
+   * the result as of the last change to the registrations. A `keydown` hotkey
+   * whose getter turns true during a key press doesn't fire on that press; a
+   * `keyup` chord still fires on that press's release. A getter that throws
+   * counts as `false`.
    */
   enabled?: MaybeGetter<boolean>
   /**
@@ -753,10 +754,16 @@ export class HotkeyManager {
         this.#scopeLiveDuring.clear()
       }
       // An `enabled` getter that turns true while this key is dispatching
-      // went live during it, like `setOptions({ enabled: true })` would.
+      // went live during it, like `setOptions({ enabled: true })` would. A
+      // keyup chord is left out: one enabled by its own keydown, to end a
+      // mode, still gets that press's release.
       for (const registration of this.registrations.state.values()) {
         if (
           typeof registration.options.enabled === 'function' &&
+          !(
+            registration.kind === 'chord' &&
+            registration.options.eventType === 'keyup'
+          ) &&
           !isEnabled(registration.options)
         ) {
           this.#liveDuring.set(registration.id, event)

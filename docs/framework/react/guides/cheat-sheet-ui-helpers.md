@@ -105,10 +105,12 @@ function PaletteCommands() {
   )
 
   return (
-    <ul role="listbox">
+    <ul>
       {commands.map((reg) => (
-        <li key={reg.id} role="option" onClick={() => reg.trigger()}>
-          {reg.options.meta?.name}
+        <li key={reg.id}>
+          <button type="button" onClick={() => reg.trigger()}>
+            {reg.options.meta?.name}
+          </button>
         </li>
       ))}
     </ul>
@@ -117,6 +119,8 @@ function PaletteCommands() {
 ```
 
 `trigger()` checks only `enabled` and returns whether the callback ran. It runs a hotkey whose scope is suspended, because a palette usually owns the keyboard while it is open, and it doesn't apply `preventDefault` or `stopPropagation` to the event. It counts toward `triggerCount` and ends a sequence's attempt in progress.
+
+Filter the palette's list with `status !== 'disabled'`, not `status === 'active'`: a palette that opens its own exclusive scope suspends the other hotkeys, and `trigger()` still runs them. A hotkey with an `enabled` getter shows the status from the list's last update, so the palette can hide a command whose getter has since turned true.
 
 ## List every app hotkey
 

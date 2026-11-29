@@ -1,4 +1,4 @@
-import { keydown } from '@tanstack/hotkeys-test-utils'
+import { keydown, keyup } from '@tanstack/hotkeys-test-utils'
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest'
 import { prepareHotkeyDefinitions } from '../src/adapter'
 import { defineAppHotkeys } from '../src/app-hotkeys'
@@ -212,6 +212,20 @@ describe('enabled getter', () => {
     expect(confirm).toHaveBeenCalledOnce()
   })
 
+  it('fires a keyup chord whose getter its own keydown turned true, to end a mode', () => {
+    const manager = HotkeyManager.getInstance()
+    const end = vi.fn()
+    let held = false
+    manager.register('Space', end, { eventType: 'keyup', enabled: () => held })
+    manager.register('Space', () => {
+      held = true
+    })
+
+    keydown({ key: ' ', code: 'Space', target: document })
+    keyup({ key: ' ', code: 'Space', target: document })
+    expect(end).toHaveBeenCalledOnce()
+  })
+
   it('treats a throwing getter as disabled and keeps other hotkeys working', () => {
     const manager = HotkeyManager.getInstance()
     const rethrown: Array<() => void> = []
@@ -315,6 +329,24 @@ describe('call-site meta on app hotkeys', () => {
     expect(definition?.options?.meta).toEqual({
       name: 'Search tables',
       group: 'Lists',
+      description: 'On this page',
+    })
+  })
+
+  it('merges common and per-hotkey meta without declared meta', () => {
+    const plain = defineAppHotkeys({ 'list.find': { hotkey: 'Mod+F' } })
+    const [definition] = prepareHotkeyDefinitions(
+      [
+        {
+          hotkey: plain['list.find'],
+          callback: () => {},
+          options: { meta: { name: 'Find here' } },
+        },
+      ],
+      { commonOptions: { meta: { description: 'On this page' } } },
+    )
+    expect(definition?.options?.meta).toEqual({
+      name: 'Find here',
       description: 'On this page',
     })
   })

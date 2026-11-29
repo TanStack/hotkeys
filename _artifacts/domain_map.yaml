@@ -217,7 +217,7 @@ skills:
       - mistake: Keeping a command palette action map beside the registrations
         mechanism: App hotkeys hold no callback, so a palette that stores its own copy of each action drifts from the mounted components and lists actions whose components are gone.
         wrong_pattern: "const commands = [{ id: 'doc.save', run: save }] // registered separately with useHotkey"
-        correct_pattern: 'useHotkeyRegistrations().filter((reg) => reg.options.meta?.name).map((reg) => ({ name: reg.options.meta.name, run: () => reg.trigger() }))'
+        correct_pattern: "useHotkeyRegistrations().flatMap((reg) => { const name = reg.options.meta?.name; return name && reg.status !== 'disabled' ? [{ name, run: () => reg.trigger() }] : [] })"
         source: src/hotkey-manager.ts (trigger); docs/framework/react/guides/cheat-sheet-ui-helpers.md
         priority: HIGH
         status: active

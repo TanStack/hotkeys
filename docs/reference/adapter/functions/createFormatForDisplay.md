@@ -14,7 +14,7 @@ function createFormatForDisplay(getPlatform, getLayoutMap): {
 };
 ```
 
-Defined in: [adapter.ts:688](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L688)
+Defined in: [adapter.ts:690](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L690)
 
 A `formatForDisplay` that uses a provider's platform and keyboard layout
 when the call doesn't pass them. Same as

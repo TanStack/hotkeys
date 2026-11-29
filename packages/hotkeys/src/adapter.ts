@@ -306,7 +306,7 @@ export function prepareHotkeyDefinitions<TTarget>(
 ): Array<HotkeyDefinition> {
   return definitions.map((definition) => {
     let hotkey = definition.hotkey
-    let declared: { meta?: HotkeyMeta } = {}
+    let declared: { meta?: HotkeyMeta } | undefined
     if (isAppHotkey(hotkey)) {
       const appHotkey = resolveAppHotkey(hotkey, options.appHotkeysStore)
       declared = getAppHotkeyRegistrationOptions(appHotkey)
@@ -322,14 +322,16 @@ export function prepareHotkeyDefinitions<TTarget>(
     const { target, ...merged } = definedOptions<AdapterCommonOptions<TTarget>>(
       ...layers,
     )
-    // Call-site meta adds to an app hotkey's declared meta rather than
-    // replacing it, so a page can rename a shared hotkey and keep the rest.
-    if (declared.meta && merged.meta && merged.meta !== declared.meta) {
-      merged.meta = definedOptions<HotkeyMeta>(
+    // An app hotkey's meta layers add to each other rather than replace, so
+    // a page can rename a shared hotkey and keep the rest. A single layer
+    // keeps its reference.
+    if (declared) {
+      const metas = [
         declared.meta,
         options.commonOptions?.meta,
         definition.options?.meta,
-      )
+      ].filter((meta) => meta !== undefined)
+      if (metas.length > 1) merged.meta = definedOptions<HotkeyMeta>(...metas)
     }
     // Only an omitted `target` means the document. A target that is set but
     // not there yet, such as an unmounted ref, waits like `null`.

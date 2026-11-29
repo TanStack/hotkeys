@@ -9,7 +9,7 @@ title: namesPhysicalKey
 function namesPhysicalKey(hotkey): boolean;
 ```
 
-Defined in: [adapter.ts:536](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L536)
+Defined in: [adapter.ts:538](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L538)
 
 Whether a hotkey to display names a physical position, such as `[KeyQ]` or
 `{ code: 'KeyQ' }`. Only those labels follow the keyboard layout. A label
