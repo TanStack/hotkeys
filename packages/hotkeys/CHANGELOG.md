@@ -1,5 +1,11 @@
 # @tanstack/hotkeys
 
+## 0.40.1
+
+### Patch Changes
+
+- [#325](https://github.com/TanStack/hotkeys/pull/325) [`d68f11c`](https://github.com/TanStack/hotkeys/commit/d68f11c0262f224c73af9076cbd48e5db4c312b3) - App hotkeys spread from one `defineAppHotkeys` call into another keep the kind of their default hotkey, so adapters accept `timeout` or `requireReset` for them, and an entry that replaces a spread-in `hotkey` or `options` is checked like any other declaration. A large app can declare its hotkeys in several files and combine them with full types.
+
 ## 0.40.0
 
 ### Minor Changes

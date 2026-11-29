@@ -1,5 +1,12 @@
 # @tanstack/react-hotkeys
 
+## 0.29.4
+
+### Patch Changes
+
+- Updated dependencies [[`d68f11c`](https://github.com/TanStack/hotkeys/commit/d68f11c0262f224c73af9076cbd48e5db4c312b3)]:
+  - @tanstack/hotkeys@0.40.1
+
 ## 0.29.3
 
 ### Patch Changes
