@@ -18113,15 +18113,15 @@
       ]
     },
     "source:e2e/adapters/adapters.spec.ts": {
-      "fingerprint": "aa10911cbeb79fa48d0decf82929ecede2cb02ccab66b85b006624593ee6916b",
+      "fingerprint": "ba943770e0d32da040d6a9bd7b1bc867d838a2bd5c5bd1b490f889be06d2b760",
       "snapshot": {
-        "e2e/adapters/adapters.spec.ts": "e05594512ee9553251fbdc4c6f60576417e6084fe741a696f9be8a5456a4f197"
+        "e2e/adapters/adapters.spec.ts": "2d05650a9e0db215d051e0adcf493030d45e93fed75f39ad861ac6b822b4304e"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "ecd6ce2943a7c508176b8ddea713fc0156b8b8ec",
       "outcome": "no-change",
-      "reason": "Browser and adapter tests for hotkeys whose element moves to another window; no guidance changes",
+      "reason": "Test-only change: the adapter e2e key lock test blurs the window before its first check, so a stray mousemove during page load can't set the state early. No skill covers e2e tests.",
       "evidence": [
-        "Changed: e2e/adapters/adapters.spec.ts at a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a"
+        "Changed: e2e/adapters/adapters.spec.ts at ecd6ce2943a7c508176b8ddea713fc0156b8b8ec"
       ]
     },
     "source:e2e/adapters/apps.ts": {
