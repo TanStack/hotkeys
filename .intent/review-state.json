@@ -95,10 +95,10 @@
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "f9ff1bd30f9e96adb66ef02754a3662c5f5dead95949c59d69a7bfc33a5de961",
+      "fingerprint": "01cb30d7df90f44b7cc0c6679d37a35d2cb470b84c72faca5e218176831db359",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
-        "docs/framework/react/guides/hotkeys.md": "ef0b76c2a634c90f73d47905445f12688cbed4ef749ecb8b03e5ef7ae8b757ad",
+        "docs/framework/react/guides/hotkeys.md": "14f8f41603cb30d71ae69a527b6f3d58c9ade5d9e1530818c56e4dd32bfcd7c0",
         "docs/framework/react/guides/sequences.md": "35a2042e6adb52cca5c10ad36a8cbe65783b38be3383af612f368007a5f4b724",
         "docs/guides/sensible-defaults.md": "6a3de24ee472e3d885547a5801330d7c858e70923c0f9380b8c2d4b6ebe89853",
         "packages/hotkeys/skills/hotkeys-core/SKILL.md": "6a7f07c7d3d35af8c02dcc8835e97ae5a39ca498596665dd1e8894578d707062",
@@ -116,9 +116,9 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "ec81379bf0e3a9950222cf8525f82f8abefeb6b46339550fd3a8622e61bf4f0d",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "9610d80e7add59f0433cbf210562ff8c481dc2c14371ce31c00a329d9ff1fedf"
       },
-      "head": "345b94ef72a6b78b6fa8de153b98fa6f73e8ecfd",
+      "head": "e921fb8292343f4d8f5f264030b0d5b48594a371",
       "outcome": "no-change",
-      "reason": "Review feedback round: keyup chords keep their release when a getter enables them during their own keydown; app hotkey meta layers merge without declared meta; palette examples use buttons and filter status !== 'disabled'. The skill text still matches: the palette pitfall says trigger() checks only enabled and runs suspended hotkeys, and no skill sentence covers keyup getter timing or meta layer merging.",
+      "reason": "Review feedback round: the guides now limit the keyup release promise to keyup chords, matching the enabled JSDoc. The skill text still matches: the palette pitfall says trigger() checks only enabled and runs suspended hotkeys, and no skill sentence covers keyup getter timing or meta layer merging.",
       "evidence": [
         "docs/framework/react/guides/hotkeys.md",
         "pnpm -C packages/hotkeys exec vitest run (all passed, including tests/trigger.test.ts); intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
@@ -272,7 +272,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "3d312c91052e2eb2d380c73fe7f491cf17d438e4a732235a4622229497aacaa6",
+      "fingerprint": "8c27cea85abbacb56bdcd37f97dda3772ad7489d6560e61833aa6b6b8695887f",
       "snapshot": {
         "_artifacts/domain_map.yaml": "c54de2bdc7cdec51ad1917d14dc77cae4d0157221b7be5187983658eeee99b83",
         "_artifacts/skill_spec.md": "183cee9b394f323ee97d7a41fb173a1b2835bcc95904884bd12b1e3d2f8069f1",
@@ -293,7 +293,7 @@
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "a2c4c3add145ef9f04043edc7e2ca8b3fe07acdfea8c17144011da967ddfc318",
         "docs/framework/react/guides/custom-hotkey-recording.md": "4fe7986194e14c13976027c15164492bcdcea652e8379e3f0fe84fa5d84f4847",
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
-        "docs/framework/react/guides/hotkeys.md": "ef0b76c2a634c90f73d47905445f12688cbed4ef749ecb8b03e5ef7ae8b757ad",
+        "docs/framework/react/guides/hotkeys.md": "14f8f41603cb30d71ae69a527b6f3d58c9ade5d9e1530818c56e4dd32bfcd7c0",
         "docs/framework/react/guides/sequences.md": "35a2042e6adb52cca5c10ad36a8cbe65783b38be3383af612f368007a5f4b724",
         "docs/framework/react/quick-start.md": "f6024d88aae3520c0457cf3d8590a5cad61e9c5a9ff9278528cfebaedc523c49",
         "docs/framework/solid/guides/hotkeys-provider-and-scopes.md": "bb0d2f900a842db0783c98be2e7aba49ddbc8e5230534ca4dbe3434663ade674",
@@ -403,11 +403,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "219ded7bd27e250567817a9e74cb6c0032a58c1da6a6be81e820f4a67ab6c8c7"
       },
-      "head": "345b94ef72a6b78b6fa8de153b98fa6f73e8ecfd",
+      "head": "e921fb8292343f4d8f5f264030b0d5b48594a371",
       "outcome": "updated",
-      "reason": "Review feedback round: keyup chords keep their release when a getter enables them during their own keydown; app hotkey meta layers merge without declared meta; palette examples use buttons and filter status !== 'disabled'. domain_map.yaml palette pattern now type-checks and filters disabled registrations; skill_spec.md and skill_tree.yaml stay accurate.",
+      "reason": "Review feedback round: the guides now limit the keyup release promise to keyup chords, matching the enabled JSDoc. domain_map.yaml palette pattern now type-checks and filters disabled registrations; skill_spec.md and skill_tree.yaml stay accurate.",
       "evidence": [
-        "_artifacts/domain_map.yaml",
+        "docs/framework/react/guides/hotkeys.md",
         "pnpm -C packages/hotkeys exec vitest run (all passed, including tests/trigger.test.ts); intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
@@ -1136,13 +1136,13 @@
       ]
     },
     "source:docs/framework/alpine/guides/hotkeys.md": {
-      "fingerprint": "1a6d124d3fddb377a15ed49b7e0d27eb0beb5d25ac6c6434bc59f28f97a9fa00",
+      "fingerprint": "0bf313f28f46fa3290d5bc62b97fa0b4d5ae1114da79552ab14dd8aa33c5e46a",
       "snapshot": {
-        "docs/framework/alpine/guides/hotkeys.md": "0e53aa3f8fa3618e6932f8eaaed782f2e64e4b41592dd41ebc0aba2e1ce48ca0"
+        "docs/framework/alpine/guides/hotkeys.md": "304acf283f466d3cf1998b57d2036e384510005f0fde5f620913e0e61bbbb28d"
       },
-      "head": "345b94ef72a6b78b6fa8de153b98fa6f73e8ecfd",
+      "head": "e921fb8292343f4d8f5f264030b0d5b48594a371",
       "outcome": "updated",
-      "reason": "Review feedback round: keyup chords keep their release when a getter enables them during their own keydown; app hotkey meta layers merge without declared meta; palette examples use buttons and filter status !== 'disabled'. Guide or source updated for review feedback; the core skills already state the resulting rules.",
+      "reason": "Review feedback round: the guides now limit the keyup release promise to keyup chords, matching the enabled JSDoc. Guide or source updated for review feedback; the core skills already state the resulting rules.",
       "evidence": [
         "docs/framework/alpine/guides/hotkeys.md",
         "pnpm -C packages/hotkeys exec vitest run (all passed, including tests/trigger.test.ts); intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
@@ -1159,52 +1159,52 @@
       "evidence": ["packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md"]
     },
     "source:docs/framework/ember/guides/hotkeys.md": {
-      "fingerprint": "35cc4eac4f9a882a3c1d4b33fedea9853728b558bf453fd47f16b77c540f3e90",
+      "fingerprint": "4adad98e346ae61016008fd028aafd06a192cdd96de26401ac6cc87bf1b45701",
       "snapshot": {
-        "docs/framework/ember/guides/hotkeys.md": "753ecf5a7ca1179398def1ac8afeed7f5c6de7d9e98499976badf26e36363a19"
+        "docs/framework/ember/guides/hotkeys.md": "21474802ac4b88b33badb17610eadf1f0c13cba58dcb861987155a5e9096c268"
       },
-      "head": "345b94ef72a6b78b6fa8de153b98fa6f73e8ecfd",
+      "head": "e921fb8292343f4d8f5f264030b0d5b48594a371",
       "outcome": "updated",
-      "reason": "Review feedback round: keyup chords keep their release when a getter enables them during their own keydown; app hotkey meta layers merge without declared meta; palette examples use buttons and filter status !== 'disabled'. Guide or source updated for review feedback; the core skills already state the resulting rules.",
+      "reason": "Review feedback round: the guides now limit the keyup release promise to keyup chords, matching the enabled JSDoc. Guide or source updated for review feedback; the core skills already state the resulting rules.",
       "evidence": [
         "docs/framework/ember/guides/hotkeys.md",
         "pnpm -C packages/hotkeys exec vitest run (all passed, including tests/trigger.test.ts); intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/framework/lit/guides/hotkeys.md": {
-      "fingerprint": "4f055d62f5cb695ed00421e7229c0daac7e12ff726c4427d6b43a5c2e6a0d02d",
+      "fingerprint": "4d7156e6c26051eda901d54847617c8e6f8d54afe036400a62cf5c0b11505cbf",
       "snapshot": {
-        "docs/framework/lit/guides/hotkeys.md": "10f82210e81081dee62149e4bf395c9badcf4145350136ff30f5240f35144d76"
+        "docs/framework/lit/guides/hotkeys.md": "aded2f16849e7a731ccaaf277f99b6e935309dd002d360407812f8b386d0a3ee"
       },
-      "head": "345b94ef72a6b78b6fa8de153b98fa6f73e8ecfd",
+      "head": "e921fb8292343f4d8f5f264030b0d5b48594a371",
       "outcome": "updated",
-      "reason": "Review feedback round: keyup chords keep their release when a getter enables them during their own keydown; app hotkey meta layers merge without declared meta; palette examples use buttons and filter status !== 'disabled'. Guide or source updated for review feedback; the core skills already state the resulting rules.",
+      "reason": "Review feedback round: the guides now limit the keyup release promise to keyup chords, matching the enabled JSDoc. Guide or source updated for review feedback; the core skills already state the resulting rules.",
       "evidence": [
         "docs/framework/lit/guides/hotkeys.md",
         "pnpm -C packages/hotkeys exec vitest run (all passed, including tests/trigger.test.ts); intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/framework/octane/guides/hotkeys.md": {
-      "fingerprint": "16fd1083b3537f5f5b618759d6587b6c837cfdc379c21a245fe04b5d9e20dd9f",
+      "fingerprint": "14b21a4781cc8762fba4f992f5fe95b3497e7a8d9a2ac911af8a8a54249ca021",
       "snapshot": {
-        "docs/framework/octane/guides/hotkeys.md": "14194fac794dea64d31220b01243ef4cf533ab0d453a8be950dc2004ee8b5ab1"
+        "docs/framework/octane/guides/hotkeys.md": "aebc79482da75f9db669c7a82f37f71e33caf2830d7d40ba6e846a7a0cf0d2f2"
       },
-      "head": "345b94ef72a6b78b6fa8de153b98fa6f73e8ecfd",
+      "head": "e921fb8292343f4d8f5f264030b0d5b48594a371",
       "outcome": "updated",
-      "reason": "Review feedback round: keyup chords keep their release when a getter enables them during their own keydown; app hotkey meta layers merge without declared meta; palette examples use buttons and filter status !== 'disabled'. Guide or source updated for review feedback; the core skills already state the resulting rules.",
+      "reason": "Review feedback round: the guides now limit the keyup release promise to keyup chords, matching the enabled JSDoc. Guide or source updated for review feedback; the core skills already state the resulting rules.",
       "evidence": [
         "docs/framework/octane/guides/hotkeys.md",
         "pnpm -C packages/hotkeys exec vitest run (all passed, including tests/trigger.test.ts); intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/framework/preact/guides/hotkeys.md": {
-      "fingerprint": "0ffc82dfead6ffe709876c81691bd3f620d2b0ce0155c113bfbad2de877aa96f",
+      "fingerprint": "852f3dc378e43c627cf62b8a5e427777674f25c9dc96a89e1770595fdee89998",
       "snapshot": {
-        "docs/framework/preact/guides/hotkeys.md": "84bc18a60ac347b086c60572e0a01d8097f6f6455fcdc72066f86153efa456fd"
+        "docs/framework/preact/guides/hotkeys.md": "cbe1a7532f420a1d3dc1d361ce7953050fec897db75f176bf9f73a0025740594"
       },
-      "head": "345b94ef72a6b78b6fa8de153b98fa6f73e8ecfd",
+      "head": "e921fb8292343f4d8f5f264030b0d5b48594a371",
       "outcome": "updated",
-      "reason": "Review feedback round: keyup chords keep their release when a getter enables them during their own keydown; app hotkey meta layers merge without declared meta; palette examples use buttons and filter status !== 'disabled'. Guide or source updated for review feedback; the core skills already state the resulting rules.",
+      "reason": "Review feedback round: the guides now limit the keyup release promise to keyup chords, matching the enabled JSDoc. Guide or source updated for review feedback; the core skills already state the resulting rules.",
       "evidence": [
         "docs/framework/preact/guides/hotkeys.md",
         "pnpm -C packages/hotkeys exec vitest run (all passed, including tests/trigger.test.ts); intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
