@@ -9,7 +9,7 @@ title: useHotkeys
 function useHotkeys(hotkeys, commonOptions?): void;
 ```
 
-Defined in: [useHotkeys.ts:96](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkeys.ts#L96)
+Defined in: [useHotkeys.ts:100](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkeys.ts#L100)
 
 Vue composable for registering several hotkeys at once: chords, sequences,
 and app hotkeys. The list, each hotkey, and options may be refs or getters.

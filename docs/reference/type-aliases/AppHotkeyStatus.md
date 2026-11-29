@@ -18,6 +18,6 @@ Status of an app hotkey in the running app.
 - `'active'`: at least one enabled registration
 - `'suspended'`: has an enabled registration, but none can fire: its scope is
   inactive, or it is a character key shortcut while character keys are suspended
-- `'disabled'`: registered, but every registration has `enabled: false`
+- `'disabled'`: registered, but every registration is disabled
 - `'inactive'`: has a hotkey, but nothing has registered it
 - `'unbound'`: no hotkey assigned

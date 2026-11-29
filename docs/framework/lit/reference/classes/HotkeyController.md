@@ -69,7 +69,7 @@ Called with the host as `this`.
 
 ##### options?
 
-`MaybeGetter`\<[`AppHotkeyControllerOptions`](../type-aliases/AppHotkeyControllerOptions.md)\<`AppHotkey`\<`string`, HotkeyChord \| HotkeySequence \| null\>\>\>
+`MaybeGetter`\<`AdapterCommonOptions`\<[`HotkeyControllerTarget`](../type-aliases/HotkeyControllerTarget.md)\>\>
 
 Options or a getter. Property getters are read on connection and after host updates.
 

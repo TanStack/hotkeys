@@ -161,11 +161,27 @@ describe('useHotkey with app hotkeys', () => {
         })
         // @ts-expect-error timeout applies only to sequence defaults
         useHotkey(appHotkeys['doc.save'], () => {}, { timeout: 300 })
-        // @ts-expect-error meta belongs in the declaration
-        useHotkey(appHotkeys['doc.save'], () => {}, { meta: { name: 'x' } })
       },
       { wrapper: wrapperWith() },
     )
+  })
+
+  it('merges call-site meta over the declared meta for that registration', () => {
+    const { result } = renderHook(
+      () => {
+        useHotkey(appHotkeys['doc.save'], () => {}, {
+          meta: { description: 'Saves the draft' },
+        })
+        return useAppHotkeyList()
+      },
+      { wrapper: wrapperWith() },
+    )
+    expect(registrations()[0]!.options.meta).toEqual({
+      ...appHotkeys['doc.save'].meta,
+      description: 'Saves the draft',
+    })
+    const row = result.current.find((item) => item.appHotkey.id === 'doc.save')
+    expect(row!.appHotkey.meta).toEqual(appHotkeys['doc.save'].meta)
   })
 
   it('drops call-site options for the old kind after a rebind', () => {

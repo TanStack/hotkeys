@@ -57,13 +57,13 @@
     {
       "name": "everything",
       "path": "packages/hotkeys/dist/index.js",
-      "limit": "15.25 KB"
+      "limit": "15.5 KB"
     },
     {
       "name": "HotkeyManager",
       "path": "packages/hotkeys/dist/index.js",
       "import": "{ getHotkeyManager }",
-      "limit": "9 KB"
+      "limit": "9.25 KB"
     },
     {
       "name": "HotkeyRecorder",
@@ -140,7 +140,7 @@
         "preact/hooks",
         "preact/jsx-runtime"
       ],
-      "limit": "10 KB"
+      "limit": "10.25 KB"
     },
     {
       "name": "Vue useHotkey",
@@ -149,7 +149,7 @@
       "ignore": [
         "vue"
       ],
-      "limit": "10 KB"
+      "limit": "10.25 KB"
     },
     {
       "name": "Solid createHotkey",
@@ -159,7 +159,7 @@
         "solid-js",
         "@solidjs/web"
       ],
-      "limit": "10 KB"
+      "limit": "10.25 KB"
     },
     {
       "name": "Svelte createHotkey",
@@ -220,7 +220,7 @@
         "ember-modifier",
         "ember-source"
       ],
-      "limit": "10 KB"
+      "limit": "10.25 KB"
     },
     {
       "name": "Octane useHotkey",

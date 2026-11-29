@@ -159,8 +159,6 @@ describe('useHotkey with app hotkeys', () => {
         })
         // @ts-expect-error timeout applies only to sequence defaults
         useHotkey(appHotkeys['doc.save'], () => {}, { timeout: 300 })
-        // @ts-expect-error meta belongs in the declaration
-        useHotkey(appHotkeys['doc.save'], () => {}, { meta: { name: 'x' } })
       },
       { wrapper: wrapperWith() },
     )

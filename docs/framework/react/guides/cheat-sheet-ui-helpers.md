@@ -40,7 +40,7 @@ useHotkeys([
 `meta` doesn't affect key matching. It feeds your UI lists and shows up in devtools. To add custom fields like `icon`, augment `HotkeyMeta`:
 
 ```ts
-declare module '@tanstack/hotkeys' {
+declare module '@tanstack/react-hotkeys' {
   interface HotkeyMeta {
     icon?: string
   }
@@ -87,9 +87,36 @@ Filtering by `meta?.name` omits unnamed helper shortcuts, such as a dialog's `Es
 
 - `'active'` means the hotkey is enabled and nothing suspends it
 - `'suspended'` means it is enabled, but its [scope](./hotkeys-provider-and-scopes) is inactive or suspended by an exclusive scope, or it is a document-level character key shortcut while [character keys are suspended](./accessibility#turn-them-off)
-- `'disabled'` means `enabled: false` was set
+- `'disabled'` means `enabled` is `false`, or its getter returned `false` when the list last updated
 
-Each entry also includes `id`, `hotkey`, `options`, `target`, and `triggerCount`. Chord entries (`kind === 'chord'`) add `parsedChord`, and sequence entries (`kind === 'sequence'`) add `parsedSequence` and `matchedStepCount` (used in [Show sequences in your UI](./sequences#show-sequences-in-your-ui)). If multiple mounted components register the same shortcut, such as rows in a list, each registration appears as its own entry.
+Each entry also includes `id`, `hotkey`, `options`, `target`, `triggerCount`, and [`trigger()`](#run-hotkeys-from-a-command-palette). Chord entries (`kind === 'chord'`) add `parsedChord`, and sequence entries (`kind === 'sequence'`) add `parsedSequence` and `matchedStepCount` (used in [Show sequences in your UI](./sequences#show-sequences-in-your-ui)). If multiple mounted components register the same shortcut, such as rows in a list, each registration appears as its own entry.
+
+
+## Run hotkeys from a command palette
+
+Each entry has `trigger()`, which runs the registered callback without a key press, so a command palette can list the mounted hotkeys and run the one a user picks. The callback gets the same context as a key press, and a `keydown` event for the hotkey (a `keyup` for a hotkey registered with `eventType: 'keyup'`) that is never dispatched, so its `target` is `null`. Pass your own event, such as `trigger(event)`, to use that one instead.
+
+```tsx
+import { useHotkeyRegistrations } from '@tanstack/react-hotkeys'
+
+function PaletteCommands() {
+  const commands = useHotkeyRegistrations().filter(
+    (reg) => reg.options.meta?.name && reg.status !== 'disabled',
+  )
+
+  return (
+    <ul role="listbox">
+      {commands.map((reg) => (
+        <li key={reg.id} role="option" onClick={() => reg.trigger()}>
+          {reg.options.meta?.name}
+        </li>
+      ))}
+    </ul>
+  )
+}
+```
+
+`trigger()` checks only `enabled` and returns whether the callback ran. It runs a hotkey whose scope is suspended, because a palette usually owns the keyboard while it is open, and it doesn't apply `preventDefault` or `stopPropagation` to the event. It counts toward `triggerCount` and ends a sequence's attempt in progress.
 
 ## List every app hotkey
 

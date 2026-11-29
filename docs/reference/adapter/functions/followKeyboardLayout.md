@@ -9,7 +9,7 @@ title: followKeyboardLayout
 function followKeyboardLayout(onChange, load?): () => void;
 ```
 
-Defined in: [adapter.ts:687](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L687)
+Defined in: [adapter.ts:700](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L700)
 
 Loads the browser's keyboard layout and calls `onChange` when it changes.
 Pass `load` to run the load differently, such as outside Angular's zone.

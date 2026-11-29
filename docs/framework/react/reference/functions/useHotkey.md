@@ -56,7 +56,7 @@ The function to call when the hotkey is pressed
 
 #### options?
 
-[`UseAppHotkeyOptions`](../type-aliases/UseAppHotkeyOptions.md)\<`T`\>
+`AdapterAppHotkeyOptions`\<`T`, [`UseHotkeyTarget`](../type-aliases/UseHotkeyTarget.md)\>
 
 Options for the hotkey behavior
 

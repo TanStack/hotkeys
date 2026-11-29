@@ -46,7 +46,7 @@ such as `() => this.shortcut()`; when it changes to a hotkey, it registers.
 
 #### options?
 
-`MaybeGetter`\<[`InjectAppHotkeyOptions`](../type-aliases/InjectAppHotkeyOptions.md)\<`T`\>\>
+`MaybeGetter`\<`AdapterAppHotkeyOptions`\<`T`, [`InjectHotkeyTarget`](../type-aliases/InjectHotkeyTarget.md)\>\>
 
 ### Returns
 

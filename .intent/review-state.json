@@ -3,9 +3,9 @@
   "baseline": "ad56a4b0dbf3c34d8552eca2cc88c5c7000d520a",
   "items": {
     "skill:packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": {
-      "fingerprint": "17cb6a2883ca11440ca0b7c04325553993605d8d10357c977893bbd4ab5f29eb",
+      "fingerprint": "efed627cc138c053376acfb13cc3297832b39c451b6eaac239cac53031de0bee",
       "snapshot": {
-        "docs/framework/alpine/guides/app-hotkeys.md": "e0077fbe45936d6b81d61d778dc212b4a4e0cfa7df1bd99ecfd2470db1c842aa",
+        "docs/framework/alpine/guides/app-hotkeys.md": "f52f21ea98e6f6a32e8c1d7a593c2c5bbe4cd671d997bae3e7b116737f34d967",
         "docs/framework/alpine/quick-start.md": "822d70174d351fa7b2fe2e773b4fb3a2b558191386001025cdf2efac7b0c7854",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "9fbcfd1931996b186aed72bd06bae929b68dd83840b170a33cad1065c11db2e9",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "0fb12f409b5aec0999df3799f86d116b24d4d4d00131041e63d59264a7af1c98",
@@ -17,12 +17,12 @@
         "packages/alpine-hotkeys/src/hotkeysPlugin.ts": "35ffb8b772a178690d956f3b3a165b577c40d1723e186f5ffdef4a985f7be90b",
         "packages/alpine-hotkeys/src/scope.ts": "4521cc6c2abb1706bdd2b73e158e67b2eef7f5d325e22b1f50b65cf473b56905"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
-      "outcome": "updated",
-      "reason": "Added the key lock state helper next to the held-key helpers, with its null-until-reported behavior",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "no-change",
+      "reason": "The changed guides add trigger(), call-site meta, and the enabled getter, which the core skills own; this framework skill makes no claim that meta comes only from the declaration or that enabled is boolean-only, and its wiring examples stay valid. Vue already resolves a getter enabled as a reactive source; only a code comment changed.",
       "evidence": [
         "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md",
-        "packages/alpine-hotkeys/src/createHotkeysScope.ts"
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "skill:packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": {
@@ -44,9 +44,9 @@
       "evidence": ["packages/angular-hotkeys/src/injectHotkeyRecorder.ts"]
     },
     "skill:packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": {
-      "fingerprint": "9dcd95e8d6ae55925d4374ef911523c7a75fba944ef0f1f47b7fdba982593426",
+      "fingerprint": "4594e45858c6d948c2635844c953f55e7787792b67f1dd7ba7a2e7535bbfefb8",
       "snapshot": {
-        "docs/framework/ember/guides/app-hotkeys.md": "0bb08f63eb9974ff3d8a0f408a3db321e16f8c6f285b1bbccd6e6b0a940ca4a7",
+        "docs/framework/ember/guides/app-hotkeys.md": "539daeb1bae8b47b39ede5cb9ba093790e445842f8189cd3bfc4265aa23f7902",
         "docs/framework/ember/quick-start.md": "2c8dc08cae925871408200ef4636adbac20cb23312d18773d726ca340c91f0e1",
         "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "80f84449e5baf6eee842e9885fe446ce673e388c9730ca62489d87a3e4f7f416",
         "packages/ember-hotkeys/skills/ember-hotkeys/references/app-hotkeys.md": "46d43786e0d2a5fca97c203f3e998bb6295ce45c16f181612973fd3788c1acc8",
@@ -58,21 +58,24 @@
         "packages/ember-hotkeys/src/useHotkeyRecorder.ts": "67e6ac60574e3d510f8d6199a5eb92303b6315051d1fb8a42decf75dcebc070b",
         "packages/ember-hotkeys/src/useHotkeys.ts": "963345b3720ddefec8677b9b9d9dfa2b6346e22b32f9f2034d406b43e5c5ccf8"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
-      "outcome": "updated",
-      "reason": "Added the key lock state helper next to the held-key helpers, with its null-until-reported behavior",
-      "evidence": ["packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "no-change",
+      "reason": "The changed guides add trigger(), call-site meta, and the enabled getter, which the core skills own; this framework skill makes no claim that meta comes only from the declaration or that enabled is boolean-only, and its wiring examples stay valid. Vue already resolves a getter enabled as a reactive source; only a code comment changed.",
+      "evidence": [
+        "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "1dc65467067e00cfef3ad08f3b583791cd772b541b06afa3e060b38656d3942b",
+      "fingerprint": "810f14698a3f7bf057cfc0b04d63781569c6a4d6d68429cf37cda4be09f3ce16",
       "snapshot": {
-        "docs/framework/react/guides/app-hotkeys.md": "307e6ced70379adc2abec5094404136c6c68753009605a83d890f1d15af257d9",
-        "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "88c1bb4b24c6c93efb741489fc8d027352c1a2ef33927706fa8e39c7938803a2",
+        "docs/framework/react/guides/app-hotkeys.md": "845fcdd4e86f595f02fb0d7941466148f9c6cbe44b3b7311380f8cd6410c37ee",
+        "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "165afb9f3a2d25eba069d5b990b51f1526aaf4ee3315c61e95f0304c8d8f8f4a",
         "docs/framework/react/guides/custom-hotkey-recording.md": "4fe7986194e14c13976027c15164492bcdcea652e8379e3f0fe84fa5d84f4847",
-        "packages/hotkeys/skills/app-hotkeys/SKILL.md": "da21229bee202a356943a92987ab971eb5157d4a51639a48e67122e8c25e6f3c",
+        "packages/hotkeys/skills/app-hotkeys/SKILL.md": "b505242472b0e519f9ff6649b21074e96937595fa647ead904fc0ea7c4679730",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "742e56e73e58abfbbe354ab03abca29e3ebe08d79a84b43daf842b594d6e2b4c",
-        "packages/hotkeys/src/app-hotkeys.ts": "4fc089bf6f3f247d8ccd6cc819571d945f45e95271e5169707a6c29d7ec6011f",
-        "packages/hotkeys/src/conflicts.ts": "005f63fdfa139d51203306ef9b3fb83ebf76ddd22553162a5262827a5e9d0921",
+        "packages/hotkeys/src/app-hotkeys.ts": "b2965c516985dcde1f0158aac48f2706db43a3c767b3de6e82d06c8f48ad4db2",
+        "packages/hotkeys/src/conflicts.ts": "3c8628500aee3e7ba14ec78411b5f5398fd66cbc00359ffdf227a81729a76fe5",
         "packages/hotkeys/src/hotkey-recorder.ts": "1b194de54bbd7d94c7a3ee581103651eed7077334adac55522ff499c951a2d2c",
         "packages/react-hotkeys/tests/skills/shortcut-settings/fixture.tsx": "ecc6155241ebccca4ef4cd76e8925b3abeec73e9d88e6906bdf70e4c604788aa",
         "packages/react-hotkeys/tests/skills/shortcut-settings/grade.tsx": "c3538737712f00d52a4b6290d078a37f4c4d8881b9ce512f205f9e531b982f5e",
@@ -83,25 +86,26 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "updated",
-      "reason": "references/recording.md now notes that modified Escape passes through to a text field under the default ignoreInputs.",
+      "reason": "trigger() on registration views, call-site meta for app hotkeys, and enabled getters change recommended patterns for command palettes and shared hotkeys; app-hotkeys gains the palette and per-page meta pitfalls, hotkeys-core gains the palette row, and references/scopes.md describes disabled getters.",
       "evidence": [
-        "packages/hotkeys/src/hotkey-recorder.ts",
-        "packages/hotkeys/skills/app-hotkeys/references/recording.md"
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "packages/hotkeys/src/adapter.ts",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "34d9f9b3eb18d31ab2f8e785ab7ffedde1437f4cff937ab71c32cf22ad46b5bb",
+      "fingerprint": "b9f6b5177cd4b8637a21b54dc5f74eefd8e07afedf721673b079fdc696f06780",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
-        "docs/framework/react/guides/hotkeys.md": "4f49e8ef1873ac0f85ed63f7c7f3d5fe6d0561b510dbe42c6a593217335ff1db",
+        "docs/framework/react/guides/hotkeys.md": "b9ff40fb86504f3191a85e06b1e6d73c985128fa6115845028622ff43908f63f",
         "docs/framework/react/guides/sequences.md": "35a2042e6adb52cca5c10ad36a8cbe65783b38be3383af612f368007a5f4b724",
         "docs/guides/sensible-defaults.md": "6a3de24ee472e3d885547a5801330d7c858e70923c0f9380b8c2d4b6ebe89853",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "f7522e6fcc2173cbaf0d6f3293e6e6233d891c3032ec022f8c582997f1a213c8",
-        "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1ae616ff7ce92d9679bbd0752ada572c2060c33ea7e7e638bfcc9d5425ac6bfa",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "6a7f07c7d3d35af8c02dcc8835e97ae5a39ca498596665dd1e8894578d707062",
+        "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1139da465c06e76ee1d489cb14fc3ce952011666b67f64855846805c241c2108",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
-        "packages/hotkeys/src/hotkey-manager.ts": "cc36fd4177a418fbecd5fe03326c3165008ab27006a14e0c7b9d1a1a84a1d53d",
+        "packages/hotkeys/src/hotkey-manager.ts": "dca2d1d05bbe0afd52176a2c77e0c6a035d50b41c8a46dfdbe8de082a736f347",
         "packages/hotkeys/src/match.ts": "80c3c08023591cb2444aa2adbd5249ad7e2aeffd3dc4f8c529f142aab9141aaa",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "73411ec7c25652244ed31ad4120880dfc08d6e10af959bef04d2df5360769fde",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx": "613a833bb6412b600925deb4009d16cfbfe7afa9a5dc0b82d1a39b8da8c0230b",
@@ -113,17 +117,19 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "ec81379bf0e3a9950222cf8525f82f8abefeb6b46339550fd3a8622e61bf4f0d",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "9610d80e7add59f0433cbf210562ff8c481dc2c14371ce31c00a329d9ff1fedf"
       },
-      "head": "54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b",
-      "outcome": "no-change",
-      "reason": "Adapter validation, defaults, and kind-specific options moved into HotkeyManager.register, which now warns about each invalid hotkey once per manager. String hotkeys register as written from every entry point, and chord objects register in normalized form, including in createHotkeyChordHandler's context. No skill or planning artifact describes registration spelling, adapter validation, invalid-hotkey warnings, or the handler's reported hotkey: a search of packages/*/skills and _artifacts for normaliz, as written, registration.hotkey, context.hotkey, createHotkeyChordHandler, and Meta+S finds nothing, and the only Invalid hotkey match, in _artifacts/skill_spec.md, is a decision about TypeScript rejecting invalid hotkey strings, which this change leaves true.",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "trigger() on registration views, call-site meta for app hotkeys, and enabled getters change recommended patterns for command palettes and shared hotkeys; app-hotkeys gains the palette and per-page meta pitfalls, hotkeys-core gains the palette row, and references/scopes.md describes disabled getters.",
       "evidence": [
-        "Changed: packages/hotkeys/src/hotkey-manager.ts at 54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b"
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "packages/hotkeys/src/adapter.ts",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
-      "fingerprint": "2164e7b66fbbed13f80f9120f27e1cc021ef7114ea4350605058c9b8b4394e4f",
+      "fingerprint": "3d8d3164d1d21f0d68fc8ad9419d7bcb4e1a2a233703710181ccd3973b2c9c96",
       "snapshot": {
-        "docs/framework/lit/guides/app-hotkeys.md": "28e5957604e21250f70aa925a6576f820dd0be2957b209557064d013e45abb94",
+        "docs/framework/lit/guides/app-hotkeys.md": "a9cbb7e27099887b247638ec9fb5b08eb07ee7a21430f2c3e62b76cd7f108959",
         "docs/framework/lit/quick-start.md": "23152e6740cda01b503a85357b6cca35d948ae23d9dc4703c7fddc3b53c354f3",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "326b0a1ddd9579c65389e755d5a2e0a69512ef7f91aca21bda7db9c0ddb51521",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "3c5b805f628d0b14361e43944283f3b7271362cc5831def6406e677ce21f2678",
@@ -132,10 +138,13 @@
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "79d2602f8855075599d0fb7250e865a3b525eda5a5dc274a3c386edd1abe734e",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "ff03f664004dd013a2cdd984e7587f4f8c3ac651bf98efc9918a8296393d13ef"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Only the recorder JSDoc changed (Escape alone cancels); the skill does not describe Escape handling.",
-      "evidence": ["packages/lit-hotkeys/src/controllers/hotkey-recorder.ts"]
+      "reason": "The changed guides add trigger(), call-site meta, and the enabled getter, which the core skills own; this framework skill makes no claim that meta comes only from the declaration or that enabled is boolean-only, and its wiring examples stay valid. Vue already resolves a getter enabled as a reactive source; only a code comment changed.",
+      "evidence": [
+        "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "skill:packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": {
       "fingerprint": "fe99ff17e7ea19751be9a88ca777f54e74af6b0925622c2c28c8b769e0ba8411",
@@ -243,7 +252,7 @@
       "evidence": ["packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md"]
     },
     "skill:packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": {
-      "fingerprint": "fbe7405fc7bff160083174e907429cf40ffdbb8026112034e695ae868ecb831a",
+      "fingerprint": "fc7cc4a8c6ebcdb24357dc62a55ef7b10fb703c66da614e86f382615a3a860be",
       "snapshot": {
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "939a50350a1f9bd8d80f4b0ef903293a8441bf783991af28d96c57da0efb2564",
         "docs/framework/vue/quick-start.md": "00e4e57173a5e03a8299398a1611e0a309738b0563f69e765bc10cda8fa95be1",
@@ -254,36 +263,39 @@
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "b89d4a02c1b08fb51999e1b28bec8b911267375eca5cf39c73e04955511a5f17",
         "packages/vue-hotkeys/src/useHotkey.ts": "deb789082e4ce55195297375d6814477218bf1bf12f56f8edc00619117654527",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
-        "packages/vue-hotkeys/src/useHotkeys.ts": "a01bedb627cd6cad884cf59b2077c33b34289589e6a101fefb5ca1709dabb668"
+        "packages/vue-hotkeys/src/useHotkeys.ts": "219ded7bd27e250567817a9e74cb6c0032a58c1da6a6be81e820f4a67ab6c8c7"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
-      "outcome": "updated",
-      "reason": "Added the key lock state helper next to the held-key helpers, with its null-until-reported behavior",
-      "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "no-change",
+      "reason": "The changed guides add trigger(), call-site meta, and the enabled getter, which the core skills own; this framework skill makes no claim that meta comes only from the declaration or that enabled is boolean-only, and its wiring examples stay valid. Vue already resolves a getter enabled as a reactive source; only a code comment changed.",
+      "evidence": [
+        "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e69fe5c183cea5e3b3eb93ad2afb87da30df5316cbd76f3c74653a36a44c66b5",
+      "fingerprint": "e5303110a44b1254fc0bb379fc3da22019dd8987f1ea25945af292a06a7298c8",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "9020ca258eebcb3575acad17ed5fc62d53306d6e07d6dc6456c006fd8f05f94b",
-        "_artifacts/skill_spec.md": "f599f1f45212638ba62f1cee4e234e47353b422cec1fec5c525208d23cc52d34",
+        "_artifacts/domain_map.yaml": "bba8fbe7c53fa18a45752ace576d9148b37cf8505b13e4ded04a64a2966766ef",
+        "_artifacts/skill_spec.md": "183cee9b394f323ee97d7a41fb173a1b2835bcc95904884bd12b1e3d2f8069f1",
         "_artifacts/skill_tree.yaml": "28586eb71e346a16cbaa064559562cb08199a684904db6dd0684251428afd35e",
-        "docs/framework/alpine/guides/app-hotkeys.md": "e0077fbe45936d6b81d61d778dc212b4a4e0cfa7df1bd99ecfd2470db1c842aa",
+        "docs/framework/alpine/guides/app-hotkeys.md": "f52f21ea98e6f6a32e8c1d7a593c2c5bbe4cd671d997bae3e7b116737f34d967",
         "docs/framework/alpine/quick-start.md": "822d70174d351fa7b2fe2e773b4fb3a2b558191386001025cdf2efac7b0c7854",
         "docs/framework/angular/guides/provide-hotkeys-and-scopes.md": "2cf7b561968f2caf257fd4676221a4f89f26ee039560b03c6731d37e851b0239",
         "docs/framework/angular/quick-start.md": "6853a3618a349160d18f61b97e8996c3ad4709930d4048192a724afa0b291690",
-        "docs/framework/ember/guides/app-hotkeys.md": "0bb08f63eb9974ff3d8a0f408a3db321e16f8c6f285b1bbccd6e6b0a940ca4a7",
+        "docs/framework/ember/guides/app-hotkeys.md": "539daeb1bae8b47b39ede5cb9ba093790e445842f8189cd3bfc4265aa23f7902",
         "docs/framework/ember/quick-start.md": "2c8dc08cae925871408200ef4636adbac20cb23312d18773d726ca340c91f0e1",
-        "docs/framework/lit/guides/app-hotkeys.md": "28e5957604e21250f70aa925a6576f820dd0be2957b209557064d013e45abb94",
+        "docs/framework/lit/guides/app-hotkeys.md": "a9cbb7e27099887b247638ec9fb5b08eb07ee7a21430f2c3e62b76cd7f108959",
         "docs/framework/lit/quick-start.md": "23152e6740cda01b503a85357b6cca35d948ae23d9dc4703c7fddc3b53c354f3",
         "docs/framework/octane/guides/hotkeys-provider-and-scopes.md": "9cbd09514a6d869bb2a9da0b57b743a2fe5b233bc13f330a369316fc4c820f4b",
         "docs/framework/octane/quick-start.md": "239e2bc768ad1a9ebb0c6c972756d23ff6d78752d9355da6bb566eb4cd1591d1",
         "docs/framework/preact/guides/hotkeys-provider-and-scopes.md": "1bc452334df3ef96debf4377310266eca28dbc6330f38a403521c50e45fd076b",
         "docs/framework/preact/quick-start.md": "247a2beda75d6c50bc0345aa8a9ef0a247e588fe8f4cfe7ea7733c6c8c9f15db",
-        "docs/framework/react/guides/app-hotkeys.md": "307e6ced70379adc2abec5094404136c6c68753009605a83d890f1d15af257d9",
-        "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "88c1bb4b24c6c93efb741489fc8d027352c1a2ef33927706fa8e39c7938803a2",
+        "docs/framework/react/guides/app-hotkeys.md": "845fcdd4e86f595f02fb0d7941466148f9c6cbe44b3b7311380f8cd6410c37ee",
+        "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "165afb9f3a2d25eba069d5b990b51f1526aaf4ee3315c61e95f0304c8d8f8f4a",
         "docs/framework/react/guides/custom-hotkey-recording.md": "4fe7986194e14c13976027c15164492bcdcea652e8379e3f0fe84fa5d84f4847",
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
-        "docs/framework/react/guides/hotkeys.md": "4f49e8ef1873ac0f85ed63f7c7f3d5fe6d0561b510dbe42c6a593217335ff1db",
+        "docs/framework/react/guides/hotkeys.md": "b9ff40fb86504f3191a85e06b1e6d73c985128fa6115845028622ff43908f63f",
         "docs/framework/react/guides/sequences.md": "35a2042e6adb52cca5c10ad36a8cbe65783b38be3383af612f368007a5f4b724",
         "docs/framework/react/quick-start.md": "f6024d88aae3520c0457cf3d8590a5cad61e9c5a9ff9278528cfebaedc523c49",
         "docs/framework/solid/guides/hotkeys-provider-and-scopes.md": "bb0d2f900a842db0783c98be2e7aba49ddbc8e5230534ca4dbe3434663ade674",
@@ -318,14 +330,14 @@
         "packages/ember-hotkeys/src/useHotkey.ts": "afddc8e2c34ec8bb6351d4162d38710c60927c60cbb0cc6695b5dfd751d32159",
         "packages/ember-hotkeys/src/useHotkeyRecorder.ts": "67e6ac60574e3d510f8d6199a5eb92303b6315051d1fb8a42decf75dcebc070b",
         "packages/ember-hotkeys/src/useHotkeys.ts": "963345b3720ddefec8677b9b9d9dfa2b6346e22b32f9f2034d406b43e5c5ccf8",
-        "packages/hotkeys/skills/app-hotkeys/SKILL.md": "da21229bee202a356943a92987ab971eb5157d4a51639a48e67122e8c25e6f3c",
+        "packages/hotkeys/skills/app-hotkeys/SKILL.md": "b505242472b0e519f9ff6649b21074e96937595fa647ead904fc0ea7c4679730",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "742e56e73e58abfbbe354ab03abca29e3ebe08d79a84b43daf842b594d6e2b4c",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "f7522e6fcc2173cbaf0d6f3293e6e6233d891c3032ec022f8c582997f1a213c8",
-        "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1ae616ff7ce92d9679bbd0752ada572c2060c33ea7e7e638bfcc9d5425ac6bfa",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "6a7f07c7d3d35af8c02dcc8835e97ae5a39ca498596665dd1e8894578d707062",
+        "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1139da465c06e76ee1d489cb14fc3ce952011666b67f64855846805c241c2108",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
-        "packages/hotkeys/src/app-hotkeys.ts": "4fc089bf6f3f247d8ccd6cc819571d945f45e95271e5169707a6c29d7ec6011f",
-        "packages/hotkeys/src/conflicts.ts": "005f63fdfa139d51203306ef9b3fb83ebf76ddd22553162a5262827a5e9d0921",
-        "packages/hotkeys/src/hotkey-manager.ts": "cc36fd4177a418fbecd5fe03326c3165008ab27006a14e0c7b9d1a1a84a1d53d",
+        "packages/hotkeys/src/app-hotkeys.ts": "b2965c516985dcde1f0158aac48f2706db43a3c767b3de6e82d06c8f48ad4db2",
+        "packages/hotkeys/src/conflicts.ts": "3c8628500aee3e7ba14ec78411b5f5398fd66cbc00359ffdf227a81729a76fe5",
+        "packages/hotkeys/src/hotkey-manager.ts": "dca2d1d05bbe0afd52176a2c77e0c6a035d50b41c8a46dfdbe8de082a736f347",
         "packages/hotkeys/src/hotkey-recorder.ts": "1b194de54bbd7d94c7a3ee581103651eed7077334adac55522ff499c951a2d2c",
         "packages/hotkeys/src/match.ts": "80c3c08023591cb2444aa2adbd5249ad7e2aeffd3dc4f8c529f142aab9141aaa",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "326b0a1ddd9579c65389e755d5a2e0a69512ef7f91aca21bda7db9c0ddb51521",
@@ -391,13 +403,15 @@
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "b89d4a02c1b08fb51999e1b28bec8b911267375eca5cf39c73e04955511a5f17",
         "packages/vue-hotkeys/src/useHotkey.ts": "deb789082e4ce55195297375d6814477218bf1bf12f56f8edc00619117654527",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
-        "packages/vue-hotkeys/src/useHotkeys.ts": "a01bedb627cd6cad884cf59b2077c33b34289589e6a101fefb5ca1709dabb668"
+        "packages/vue-hotkeys/src/useHotkeys.ts": "219ded7bd27e250567817a9e74cb6c0032a58c1da6a6be81e820f4a67ab6c8c7"
       },
-      "head": "54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b",
-      "outcome": "no-change",
-      "reason": "Adapter validation, defaults, and kind-specific options moved into HotkeyManager.register, which now warns about each invalid hotkey once per manager. String hotkeys register as written from every entry point, and chord objects register in normalized form, including in createHotkeyChordHandler's context. No skill or planning artifact describes registration spelling, adapter validation, invalid-hotkey warnings, or the handler's reported hotkey: a search of packages/*/skills and _artifacts for normaliz, as written, registration.hotkey, context.hotkey, createHotkeyChordHandler, and Meta+S finds nothing, and the only Invalid hotkey match, in _artifacts/skill_spec.md, is a decision about TypeScript rejecting invalid hotkey strings, which this change leaves true.",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "skill_spec.md gains two app-hotkeys failure modes (palette action map, per-page copies) and a 2026-11-29 source sync entry; domain_map.yaml records both failure modes; skill_tree.yaml stays accurate because no skill was added, removed, or rescoped.",
       "evidence": [
-        "Changed: packages/hotkeys/src/hotkey-manager.ts at 54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b"
+        "_artifacts/skill_spec.md",
+        "_artifacts/domain_map.yaml",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -653,27 +667,29 @@
       ]
     },
     "source:docs/reference/classes/HotkeyManager.md": {
-      "fingerprint": "1f4b18a088457cb3894426ebf192430c72f4b56c577acc43035c5f51569e89b7",
+      "fingerprint": "b6991d28aa5c41017e5ab39775d1e20b1acd6f400cd0278a70a971d99537b441",
       "snapshot": {
-        "docs/reference/classes/HotkeyManager.md": "dde443ea8e7511ee994462ff9d2d4d6d19215b3cc4dbdabc97a4bccf8c410dec"
+        "docs/reference/classes/HotkeyManager.md": "734bc5268708f4e53f041dc09befc477e15668c4544d5e492c00c6441829a65f"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/classes/HotkeyManager.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/classes/HotkeyManager.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/functions/getHotkeyManager.md": {
-      "fingerprint": "4aa43dd0a19f5bc30ae686903b24414c49cd1b7d7e09852c73349734ce290fc3",
+      "fingerprint": "da53460fa818b0951148107fccad7743ee777c5d186813c830cfc1a70cadaf11",
       "snapshot": {
-        "docs/reference/functions/getHotkeyManager.md": "65e01fe2e9eae08b9abebdc0745cd005e23adb1bb1fac1f78d6dd1746caf0ebf"
+        "docs/reference/functions/getHotkeyManager.md": "e7462fa0a5e0cbfa6ffc0513ece004029bc801a400c7158b52be0d39e3adc9a6"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/functions/getHotkeyManager.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/functions/getHotkeyManager.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:examples/alpine/kitchen-sink/index.html": {
@@ -986,14 +1002,17 @@
       ]
     },
     "source:packages/preact-hotkeys/tests/appHotkeys.test.tsx": {
-      "fingerprint": "0e4a66fabf6aad407a049ccfd961097cdb1c72e778781bd3e706a78351ba6da8",
+      "fingerprint": "2820bdb86554db7cfcfceca614c3db6620f918c92926d0b327cd6d2fd36c65dc",
       "snapshot": {
-        "packages/preact-hotkeys/tests/appHotkeys.test.tsx": "98dd6601955b16ada3ca407551327059c4b6a94693c41985897daecd8ccb5119"
+        "packages/preact-hotkeys/tests/appHotkeys.test.tsx": "20572be751a12c1a7f62474bec8f569c74b63bcff5bdf033b657e1e7cf25e41f"
       },
-      "head": "94358d54fd72a38952b6fb68560b48043a3f8277",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Tests for the recorder's new default and the conflict check context. Skills don't describe the test suites.",
-      "evidence": ["packages/preact-hotkeys/tests/appHotkeys.test.tsx"]
+      "reason": "Tests for trigger(), enabled getters, and call-site meta; the behavior they cover is reflected in the app-hotkeys and hotkeys-core updates.",
+      "evidence": [
+        "packages/preact-hotkeys/tests/appHotkeys.test.tsx",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:packages/preact-hotkeys/tests/useHotkeyHint.test.tsx": {
       "fingerprint": "a71bdaa93e1424d6bab23945dea68edfad6da3fa1adafc59c481ea1cb7f12d2a",
@@ -1022,14 +1041,17 @@
       ]
     },
     "source:packages/react-hotkeys/tests/appHotkeys.test.tsx": {
-      "fingerprint": "0da0ed395fed731fd2c89246bc2f8324d5ed2006486639324a47e421f740caa8",
+      "fingerprint": "f83a52e7f6bc17d7009a4216e0138aec65c89929994bbfa9de68f55e91b9f4a7",
       "snapshot": {
-        "packages/react-hotkeys/tests/appHotkeys.test.tsx": "b7d973dfc94e2e86e116d4be94b147c41a4168696f5866aae003d57f8772712f"
+        "packages/react-hotkeys/tests/appHotkeys.test.tsx": "5e3e2b382b100e40ef7c16a6e88fc9ce176946de130a15eb1e7683a2e376f169"
       },
-      "head": "94358d54fd72a38952b6fb68560b48043a3f8277",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Tests for the recorder's new default and the conflict check context. Skills don't describe the test suites.",
-      "evidence": ["packages/react-hotkeys/tests/appHotkeys.test.tsx"]
+      "reason": "Tests for trigger(), enabled getters, and call-site meta; the behavior they cover is reflected in the app-hotkeys and hotkeys-core updates.",
+      "evidence": [
+        "packages/react-hotkeys/tests/appHotkeys.test.tsx",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:packages/react-hotkeys/tests/useHotkeyHint.test.tsx": {
       "fingerprint": "e56415e5d431bed50b2225296474f23e9709ba0127082c0373ebfb044b7fefdc",
@@ -1117,14 +1139,17 @@
       ]
     },
     "source:docs/framework/alpine/guides/hotkeys.md": {
-      "fingerprint": "7ad48a0eabd1d2069e13f67c9c6e757a8026e90e2ab4156e938f12fa00c206af",
+      "fingerprint": "3c7ce99fee7a5f892e1b61ddbd31c2fdf0e18130ad00c90ac1f335daccbf0dc7",
       "snapshot": {
-        "docs/framework/alpine/guides/hotkeys.md": "2b53277bd8e07079dcafc9ded0511ef587298113f284e7b90e28152b62118fc5"
+        "docs/framework/alpine/guides/hotkeys.md": "b7b1a10af4bf63f5d9e7e5294b7330e4398fd765ba94307eda270dc4de024e17"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
-      "outcome": "no-change",
-      "reason": "Guide change for formatForAria, suspendCharacterKeys, the Accessibility guide, or list wording. The skill reflects the API changes.",
-      "evidence": ["packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/alpine/guides/hotkeys.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/angular/guides/hotkeys.md": {
       "fingerprint": "0f94cb5b278be259ad4dafdf96ac647bf6d37bc5c5a8e154ce0a69e514968df4",
@@ -1137,44 +1162,56 @@
       "evidence": ["packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md"]
     },
     "source:docs/framework/ember/guides/hotkeys.md": {
-      "fingerprint": "9346071dc91244ed41fb4a1e2e80d24f32997801ac0ab59c09232807ec1d2caf",
+      "fingerprint": "a8f6e62d71c74ed79c989c1b569be52e55747d5265e683437a8d54dcfa4181f0",
       "snapshot": {
-        "docs/framework/ember/guides/hotkeys.md": "7924a3f1e46cfe0525794c27d073af1e38b3c67e1907bff6508b07ab53a03a5b"
+        "docs/framework/ember/guides/hotkeys.md": "f2350900131550bb30213c5938d70e3919259a3e3fb7b23ebdef200e59981e60"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
-      "outcome": "no-change",
-      "reason": "Guide change for formatForAria, suspendCharacterKeys, the Accessibility guide, or list wording. The skill reflects the API changes.",
-      "evidence": ["packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/ember/guides/hotkeys.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/lit/guides/hotkeys.md": {
-      "fingerprint": "0a477bbb174a13d789391394ff4b2e7e0199730b5e932b6388ee4adc9964839d",
+      "fingerprint": "7b45132d6032fbe94bab117aac0fc4b93159a7399fd567ecfd891bd399b2227b",
       "snapshot": {
-        "docs/framework/lit/guides/hotkeys.md": "d86f6f7d40ba2c9b23ee88cec1b9a06e842d86ea10fd9f62f469e654c3755306"
+        "docs/framework/lit/guides/hotkeys.md": "917dfde982d8123765c3e5daa062c4192e5103345bce194301556a3143bcf1ef"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
-      "outcome": "no-change",
-      "reason": "Guide change for formatForAria, suspendCharacterKeys, the Accessibility guide, or list wording. The skill reflects the API changes.",
-      "evidence": ["packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/lit/guides/hotkeys.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/octane/guides/hotkeys.md": {
-      "fingerprint": "2506e577a0d605d0c534f1072f50263437cfd8386fc79eb6f9249dc8af55486f",
+      "fingerprint": "5753005e59ca9326cfed98c98abb2e21d5eee50bf58ed3c4c3c7f3546d87aceb",
       "snapshot": {
-        "docs/framework/octane/guides/hotkeys.md": "1a94302df21ed5b9324c534cb82700fa28a6ed2f6c3ce50cd24debb909696115"
+        "docs/framework/octane/guides/hotkeys.md": "441628b121ab468eca67ca8d829ecec3ea973105b45a20fceb43d73421eff605"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
-      "outcome": "no-change",
-      "reason": "Guide change for formatForAria, suspendCharacterKeys, the Accessibility guide, or list wording. The skill reflects the API changes.",
-      "evidence": ["packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/octane/guides/hotkeys.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/preact/guides/hotkeys.md": {
-      "fingerprint": "88faff144613ea554b4f82ae4d4b2b07f0384ac2a089241384d30989fbb04bbf",
+      "fingerprint": "0092361d3e904d14c40a6b31ea0dc2f3dd0ff920a4047c61d36856a66f06cc2d",
       "snapshot": {
-        "docs/framework/preact/guides/hotkeys.md": "ae72837f6742e955af4201fa1a7210306999a54f3cd1099f8afe7f4ed18d476b"
+        "docs/framework/preact/guides/hotkeys.md": "9cf7a11f6ecc0379f009e7ceb8cd9b1c3ac78e49a73795566cbb3e5a90d782dc"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
-      "outcome": "no-change",
-      "reason": "Guide change for formatForAria, suspendCharacterKeys, the Accessibility guide, or list wording. The skill reflects the API changes.",
-      "evidence": ["packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/preact/guides/hotkeys.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/solid/guides/hotkeys.md": {
       "fingerprint": "beb4bb4e93a527b2824d23b4bc961a09ba9d6bba4d95ee388672ebe1508ed5f9",
@@ -1207,183 +1244,198 @@
       "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
     },
     "source:docs/reference/functions/toHotkeyRegistrationView.md": {
-      "fingerprint": "405075968dad57cae452ee478fe9c914bd1323b88d54da0a7c44302f6f2f658b",
+      "fingerprint": "27c5db1a0397ccaa114b3fc1797e8372a5a0721cf18b14aa678cef158d2c12cd",
       "snapshot": {
-        "docs/reference/functions/toHotkeyRegistrationView.md": "5fa29da008ecc09a87421f46038d215cbee4a3e138e7128f7f2eb6eb2660b09f"
+        "docs/reference/functions/toHotkeyRegistrationView.md": "7b02c02ece1f2bb216102caf558e0475da9cdcd875ef05e462429d60e6d08345"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/functions/toHotkeyRegistrationView.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/functions/toHotkeyRegistrationView.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/interfaces/ActivateHotkeyScopeOptions.md": {
-      "fingerprint": "0797260ac9cec26b9e02ed9b246f6ac5f4ee4161ad1695d677359d432a91ed62",
+      "fingerprint": "28056699d2be198481c17f238c321ef1a6190562d68e8b25a168f5672ef8e59e",
       "snapshot": {
-        "docs/reference/interfaces/ActivateHotkeyScopeOptions.md": "da7c1e0afae6e29fc5a07e55fac200c3e059bcdc15b5cd2c1f10a5d26ddbd168"
+        "docs/reference/interfaces/ActivateHotkeyScopeOptions.md": "7d005695aa87b82c8b052239b81c83b09c472524b9129b42a7134d56b727204a"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/interfaces/ActivateHotkeyScopeOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/interfaces/ActivateHotkeyScopeOptions.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/interfaces/HotkeyChordOptions.md": {
-      "fingerprint": "65e13948fc2445dc3018b4372d3cfac2480e7393b81478d2562165b1b92d14d9",
+      "fingerprint": "3d44d7128bfc1e22b2c14614918cd8fb2c787e82fff254229b38200dd8d9ffb6",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyChordOptions.md": "86f033b16b5eab3b57c13639cfaa62612ca47aa881db3acc967f6019fd4d777a"
+        "docs/reference/interfaces/HotkeyChordOptions.md": "4d744285858b3405abea5a67989078bf79f5a478b62844f0f22cd0f25c81ed15"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/interfaces/HotkeyChordOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/interfaces/HotkeyChordOptions.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/interfaces/HotkeyChordRegistration.md": {
-      "fingerprint": "33c6361c7b82dd6b36124819d80c09b1502b14c95283a00f5c251c28c586d1b9",
+      "fingerprint": "61965b69ddc7b74bb2b8fd67e801f098b7019d1af09316c74b593c40096f88ff",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyChordRegistration.md": "2dfccd3c4c3219142173d9f091e6e1c24b35d17de500994a7a056ff1e569982a"
+        "docs/reference/interfaces/HotkeyChordRegistration.md": "a55005b75675a7e25897e9ede145e9494a10cb4a79b3a7ca9527dddcf970f945"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/interfaces/HotkeyChordRegistration.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/interfaces/HotkeyChordRegistration.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/interfaces/HotkeyChordRegistrationView.md": {
-      "fingerprint": "b23c2379c5f4ebd437f524caa8f6c8a1c49473239ff192b6e35cb8312156cd72",
+      "fingerprint": "cba495fa31fca244db0c871a0cc5952057ce2f55d49227a148355ced6dbe8876",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyChordRegistrationView.md": "44e61f5dfa98e13473cb419940dd8238f3852b7ef10f1e00804652248068559f"
+        "docs/reference/interfaces/HotkeyChordRegistrationView.md": "7843449d0a8d127e6397cff89f6534c7d68c0fa233a1bff403d7d30275570b45"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/interfaces/HotkeyChordRegistrationView.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/interfaces/HotkeyChordRegistrationView.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/interfaces/HotkeyOptions.md": {
-      "fingerprint": "25f8ed6475f30f73d01cbe837beaef7d498acf51ef1cfa1111c55f52d6c3ca50",
+      "fingerprint": "d3f7c129859a52f2ea921203f249689eede5e480a24cf2352fc322b9a57bd157",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyOptions.md": "5368d2248e71bee66e9b32ebbcb4847a830d9a90c3bd2f3f020e4fbea1790597"
+        "docs/reference/interfaces/HotkeyOptions.md": "440f9acb15c01f757145b3ab0583997061eecfbbf003420155e91d37b6df11a5"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/interfaces/HotkeyOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/interfaces/HotkeyOptions.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/interfaces/HotkeyRegistrationHandle.md": {
-      "fingerprint": "186dbf91ec0f26bf82f5e705b4c5069945f3c6bb093c89c0c00184de740298f7",
+      "fingerprint": "9cf1157b8d7d5c371cc092e5995e5b69ad8c3875afd62e6e68e7b9fa9beede84",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyRegistrationHandle.md": "3be44bb93358a7573e66854a5d3c35464d1fd011c795be29c0ade1379b2bc835"
+        "docs/reference/interfaces/HotkeyRegistrationHandle.md": "3729a69aae9613940e88b12d12d87b01b4a37962a0321f51065158e28d645f0c"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/interfaces/HotkeyRegistrationHandle.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/interfaces/HotkeyRegistrationHandle.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/interfaces/HotkeyScopesState.md": {
-      "fingerprint": "a68474e06b99cfb6f394819bfee40ced6a7ae1d32351790f23a25a65a9fac854",
+      "fingerprint": "83aaf71bf1a25b3e9ee97ca57f96a390928e3121bf8509ae47a35aafaa70e7c7",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyScopesState.md": "c25b37a327ae64c5381ed80ea5e90aea32a27e5d30beeb35d4b13115b02dd7f4"
+        "docs/reference/interfaces/HotkeyScopesState.md": "c61eca4175365f12696e2c2969a37a84823d908d4a3102195f12d348177cb303"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/interfaces/HotkeyScopesState.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/interfaces/HotkeyScopesState.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/interfaces/HotkeySequenceOptions.md": {
-      "fingerprint": "9828cf62f9a0761e5233ce788d9841b5353997fbaf9f3770a4d0f23735d5ac47",
+      "fingerprint": "ddc8a461de4de4c240738cb1f9d16e92f5ba4cae324daca3d65ed698ee6416ec",
       "snapshot": {
-        "docs/reference/interfaces/HotkeySequenceOptions.md": "07da90730b3f0248f8b0a2433c28dcd4ea20aa9cb05fda79a97e5783154c7122"
+        "docs/reference/interfaces/HotkeySequenceOptions.md": "37907617541e708d5994355b1ffa37744e94c068a4493380f031f68257075c00"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/interfaces/HotkeySequenceOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/interfaces/HotkeySequenceOptions.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/interfaces/HotkeySequenceRegistration.md": {
-      "fingerprint": "5ef9551e7d60c4b1c8ef0f2ffedaa2660eaeb0f4dea5cb35e2529971bb0d6d4d",
+      "fingerprint": "68c7220d0c30cb4f56449c5901ea48a959fef94a4b10409f1470bdde4da6d4fc",
       "snapshot": {
-        "docs/reference/interfaces/HotkeySequenceRegistration.md": "00b9c6dee9bd298f290cdb250cba5ee8c29bb1c9039d0819e32c972c401c247c"
+        "docs/reference/interfaces/HotkeySequenceRegistration.md": "1337b76ee8f309b156c7e59c63bbf216889473a52a229458b492660bac21adff"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/interfaces/HotkeySequenceRegistration.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/interfaces/HotkeySequenceRegistration.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/interfaces/HotkeySequenceRegistrationView.md": {
-      "fingerprint": "b15b55b737365a79db1afd2cbe94c29223ad538a18aecd5bed062243952c24d0",
+      "fingerprint": "91bc3a35b25f31895cec162b6632adc93c118db62511febb3dbe5a1279c969a2",
       "snapshot": {
-        "docs/reference/interfaces/HotkeySequenceRegistrationView.md": "6546fa74b7ef1531a85810964ce828d2ea9fd984214b9c24052d67e431b17bc6"
+        "docs/reference/interfaces/HotkeySequenceRegistrationView.md": "5058794612e0c52db05a36768aa550b175c38327c442e8ca1fa9e5bfeb4fd470"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/interfaces/HotkeySequenceRegistrationView.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/interfaces/HotkeySequenceRegistrationView.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/type-aliases/HotkeyOptionsFor.md": {
-      "fingerprint": "173d88acfa6d03a3c35a7a50bdaacb4851e211bc573a99e3b73445b62f5135dd",
+      "fingerprint": "797264c6141e7c9e5accf7d80a041c6cd834daf88e38bbf30c25fea479d403c0",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyOptionsFor.md": "ebd891ab0850875d74857af98e418ef547c477340704fb54c88b0e9dbcef0105"
+        "docs/reference/type-aliases/HotkeyOptionsFor.md": "ce46b3c218d477a3e544f447962efdb4bf5041692e4422fee99b780b49cf7dce"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/HotkeyOptionsFor.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/type-aliases/HotkeyOptionsFor.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/type-aliases/HotkeyRegistration.md": {
-      "fingerprint": "9b79fcec289160b877f4a97f7b1e56078fa04a6d544024d8b7ae5b9e01aa8516",
+      "fingerprint": "6fa9d4cc7b7ca55a299e7996d3496aa391f132d45e8b29f1fcf147f4c75496af",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyRegistration.md": "d186618707d0f09e43c0c1b64dc96bc19e86f7ed342502fb186c54d9f54fb1c7"
+        "docs/reference/type-aliases/HotkeyRegistration.md": "9aef14021130f8b79e08449701ac0bcab5580d2fe0a98258531d570222eae24e"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/HotkeyRegistration.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/type-aliases/HotkeyRegistration.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/type-aliases/HotkeyRegistrationView.md": {
-      "fingerprint": "51bf0c7c3fe2b8b5f8cfdecef71bb802b0dc943941fd6fabad1fbfe2e8255112",
+      "fingerprint": "60f1097314b8c3d235be36ba54b2ee5def464cd5136a3976b05512191e847f58",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyRegistrationView.md": "157ddc17ec6905868823f9d9a3c46a63ce5feae647ab4617d15c4244edf610a7"
+        "docs/reference/type-aliases/HotkeyRegistrationView.md": "d22d052a6bfa15f7642442a8810e86254d3b57608e3cd28f9aa5749467509be2"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/HotkeyRegistrationView.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/type-aliases/HotkeyRegistrationView.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:packages/hotkeys-devtools/src/components/DetailsPanel.tsx": {
-      "fingerprint": "011684afe5907d27165dfb091296b5de70c411f5014df83ef2ea5a6ebb08cc49",
+      "fingerprint": "09d67fa8a1927adb8c7c21f01ebf09f07b2371e3f1842fc4ec29274cfa991dbb",
       "snapshot": {
-        "packages/hotkeys-devtools/src/components/DetailsPanel.tsx": "fa6f4afba15b176220ffc55e644fae6877932ecaff78a923ebfe21462aab063d"
+        "packages/hotkeys-devtools/src/components/DetailsPanel.tsx": "0ff3263b0c9ddea9b28741f8ef66f05f42c3e4ac5b388ce90964ce07fbfaaab7"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "The devtools Trigger button now calls trigger() instead of its own copy, and shows status instead of reading options.enabled; no skill covers devtools internals.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "packages/hotkeys-devtools/src/components/DetailsPanel.tsx",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:packages/hotkeys/tests/hotkey-manager.test.ts": {
@@ -1397,14 +1449,17 @@
       "evidence": ["Core, adapter and e2e suites; battery 159/159"]
     },
     "source:docs/framework/alpine/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "e832e1f6055a34407f8265ea2b25f10f263212a811cc4b79e9cb5ba2f69ef2c3",
+      "fingerprint": "f49d00938ddc7a57f338c34011da47b4e697085c17b20f83e4f108230ca46d10",
       "snapshot": {
-        "docs/framework/alpine/guides/cheat-sheet-ui-helpers.md": "1ee31d07defcabed449264b315a632b82a8e38d907f70c960e9f8fdcd409e04a"
+        "docs/framework/alpine/guides/cheat-sheet-ui-helpers.md": "bdb5ecc30fbab1d7a902c6b32ba590f3d03dd2b57dddc32cae10c5ceca6bd522"
       },
-      "head": "95c311c273b9eb8df7854d28123f76b64fef478a",
-      "outcome": "no-change",
-      "reason": "Guide or changeset wording for review feedback. The skill reflects the behavior changes.",
-      "evidence": ["packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/alpine/guides/cheat-sheet-ui-helpers.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/alpine/guides/hotkey-manager.md": {
       "fingerprint": "d1d957e4699a88ccef20cf08d01cd14499f47777b71d90aed7bbd335e24973cd",
@@ -1429,15 +1484,16 @@
       ]
     },
     "source:docs/framework/alpine/reference/interfaces/AlpineCreateHotkey.md": {
-      "fingerprint": "d9fdb45971749ccc1208f271efdb79beb51f113a6259e482d33879af23489952",
+      "fingerprint": "0e1ef6413871ce60cafdee6222e34c0b1250504c52f17f9d90c2f877204b1887",
       "snapshot": {
-        "docs/framework/alpine/reference/interfaces/AlpineCreateHotkey.md": "b3b5eb02cb3fb3280fad0c10ecbbe3131c0515e2df7ea08b727f2ea97a6e24a8"
+        "docs/framework/alpine/reference/interfaces/AlpineCreateHotkey.md": "66d81093c003347c6ce3af219044b602d70680b363d1c9a1288dc5c0c55a5091"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
-      "outcome": "out-of-scope",
-      "reason": "Generated API reference pages; the skills cite guides and source, not reference pages",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "no-change",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "docs/framework/alpine/reference/interfaces/AlpineCreateHotkey.md"
+        "docs/framework/alpine/reference/interfaces/AlpineCreateHotkey.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/framework/alpine/reference/interfaces/AlpineCreateHotkeyRecorder.md": {
@@ -1597,14 +1653,17 @@
       ]
     },
     "source:docs/framework/angular/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "626f3dabc220f3c5206dd4407b718f99a0e093251cfaaa0ef9370e2b7a0884a4",
+      "fingerprint": "014f178570dde6dd9453b69bf6d76dedd4f951f8bf3bc1f20de2e7969d7cceb7",
       "snapshot": {
-        "docs/framework/angular/guides/cheat-sheet-ui-helpers.md": "9deb533913692419cf944926e2e1afa598cedf0bc3330f567d5a2a84fed31c8f"
+        "docs/framework/angular/guides/cheat-sheet-ui-helpers.md": "5aa7ae6593df6248f3a559152588d42e8b11132f59a0fc66def3802b5fc45e9e"
       },
-      "head": "95c311c273b9eb8df7854d28123f76b64fef478a",
-      "outcome": "no-change",
-      "reason": "Guide or changeset wording for review feedback. The skill reflects the behavior changes.",
-      "evidence": ["packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/angular/guides/cheat-sheet-ui-helpers.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/angular/guides/hotkey-manager.md": {
       "fingerprint": "dc77b7357f3ae331788daf1dda7bb62503b7744e14aa16ccc9988c3a9aac9a0d",
@@ -1637,14 +1696,17 @@
       "evidence": ["docs/framework/angular/reference/index.md"]
     },
     "source:docs/framework/ember/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "7c6a12e074d89bf0d553c5859e33e10f26ed32fe662dec4a185b41aab2f25462",
+      "fingerprint": "809c95f28ee428f0f0c97af00fbff032d90c2a30531a1ea93a3941a2e46132e2",
       "snapshot": {
-        "docs/framework/ember/guides/cheat-sheet-ui-helpers.md": "43c651b42ca539643693dae861680b8ebd3a05feabd4774b61307c02de3acefc"
+        "docs/framework/ember/guides/cheat-sheet-ui-helpers.md": "d118cfc91b86fc41a00522b20f2d031e6ada07c332ee34fd76d810d9c3d4ace3"
       },
-      "head": "95c311c273b9eb8df7854d28123f76b64fef478a",
-      "outcome": "no-change",
-      "reason": "Guide or changeset wording for review feedback. The skill reflects the behavior changes.",
-      "evidence": ["packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/ember/guides/cheat-sheet-ui-helpers.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/ember/guides/hotkey-manager.md": {
       "fingerprint": "bad0e4080eec8d1811ae029d2dc1c2aded4e0cf304c415c540f3737c078e0594",
@@ -1679,14 +1741,17 @@
       "evidence": ["docs/framework/ember/reference/index.md"]
     },
     "source:docs/framework/lit/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "0be8dbfa45e6aac82889d526de532e7764ae5402b71ce194c7c4ea73643ed3dc",
+      "fingerprint": "4a1ebcc38c36a4ef8d5eb4e79d1c84cfe2af7c28b283deca935384e517301109",
       "snapshot": {
-        "docs/framework/lit/guides/cheat-sheet-ui-helpers.md": "df1e89f98686209da4804b0a1d5eaee0d693f1bd2626a7a6b56f2482806880fa"
+        "docs/framework/lit/guides/cheat-sheet-ui-helpers.md": "c0bf1091fecc2846df7b07497f4cfa64e4ad0c745e611f5c38f55f0c268291cf"
       },
-      "head": "95c311c273b9eb8df7854d28123f76b64fef478a",
-      "outcome": "no-change",
-      "reason": "Guide or changeset wording for review feedback. The skill reflects the behavior changes.",
-      "evidence": ["packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/lit/guides/cheat-sheet-ui-helpers.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/lit/guides/hotkey-manager.md": {
       "fingerprint": "fe50936cc5ee47dfd477f10c36958e98717ac5bb4c2619d1f975580ded5ba5af",
@@ -1721,14 +1786,17 @@
       "evidence": ["docs/framework/lit/reference/index.md"]
     },
     "source:docs/framework/octane/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "7e42cac93baa54fee613ea1375ff656740e094fe266ef2d76f7c81ab81947571",
+      "fingerprint": "c7e8a47bd33f8d0fe3d8bc40a36fe650c5d673080e69766b1a40a53333322cb2",
       "snapshot": {
-        "docs/framework/octane/guides/cheat-sheet-ui-helpers.md": "366fb3c9b9580e02a21fa1a3aa78c9fd9c68d595e720d008465af298264de79b"
+        "docs/framework/octane/guides/cheat-sheet-ui-helpers.md": "3da206cc753f572d6a972cccc1a70dccfe6c13366d8976c61e7c3d511f076171"
       },
-      "head": "95c311c273b9eb8df7854d28123f76b64fef478a",
-      "outcome": "no-change",
-      "reason": "Guide or changeset wording for review feedback. The skill reflects the behavior changes.",
-      "evidence": ["packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/octane/guides/cheat-sheet-ui-helpers.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/octane/guides/hotkey-manager.md": {
       "fingerprint": "3dc73fa6b44a38e4cd5d64685370397e32e6a379b0aba4091917aa03359f96aa",
@@ -1761,14 +1829,17 @@
       "evidence": ["docs/framework/octane/reference/index.md"]
     },
     "source:docs/framework/preact/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "4868cec8d8b0b8e933a9f59707e6c1967bb005765ed3fea3bde8b0e3158d9cb5",
+      "fingerprint": "bacaab316daf85b4181b3061f827d213b1843bebc526a879c21378f0ae261138",
       "snapshot": {
-        "docs/framework/preact/guides/cheat-sheet-ui-helpers.md": "47810e8e0773a641c2ffd472489952e4d1a9f2743314e5be8ace579bb88d9a92"
+        "docs/framework/preact/guides/cheat-sheet-ui-helpers.md": "7a95ebcf878102fb41e72741d0f7d90f97d5c5fe0bc5dea8e1fe2d83f082b399"
       },
-      "head": "95c311c273b9eb8df7854d28123f76b64fef478a",
-      "outcome": "no-change",
-      "reason": "Guide or changeset wording for review feedback. The skill reflects the behavior changes.",
-      "evidence": ["packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/preact/guides/cheat-sheet-ui-helpers.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/preact/guides/hotkey-manager.md": {
       "fingerprint": "b19ca4bc7075f2cf2f1b231f51c9569c34d2cc191befa93d1c9dc072a86bdce5",
@@ -1831,14 +1902,17 @@
       "evidence": ["docs/framework/react/reference/index.md"]
     },
     "source:docs/framework/solid/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "74fb4c7d2e3198415f44f1206a8a1486bc80b91fd00743d90e39bdf549de26d0",
+      "fingerprint": "c6ca63f2129bc8f8b9050dff2ea25e437a3506ae0dc225229b7bc921c7493b1b",
       "snapshot": {
-        "docs/framework/solid/guides/cheat-sheet-ui-helpers.md": "987d7f23894425666d70dd1b31147bd65662bfe5138d2759bba4fd39cdf9ec69"
+        "docs/framework/solid/guides/cheat-sheet-ui-helpers.md": "1af9bd7f234c6d0e7a255ff5518183050e766ec956d6460b0cdeca12bd49f5d0"
       },
-      "head": "95c311c273b9eb8df7854d28123f76b64fef478a",
-      "outcome": "no-change",
-      "reason": "Guide or changeset wording for review feedback. The skill reflects the behavior changes.",
-      "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/solid/guides/cheat-sheet-ui-helpers.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/solid/guides/hotkey-manager.md": {
       "fingerprint": "76ec9052b7a7798240cbe5db2ac0c0a62661634054875487fd34e941faff0c21",
@@ -1871,14 +1945,17 @@
       "evidence": ["docs/framework/solid/reference/index.md"]
     },
     "source:docs/framework/svelte/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "edd796c19b5372975bd1b67fa1f22191962a2886c2ac29a197a4733a907ff7fb",
+      "fingerprint": "6b6d93b4d633c14591cf068e6d92235233d59757b463fdd3cfbf396c6a36c669",
       "snapshot": {
-        "docs/framework/svelte/guides/cheat-sheet-ui-helpers.md": "3591dfdd502f67ac193eaf0fc32927996ad78afdf2b51295e6e075564edf6188"
+        "docs/framework/svelte/guides/cheat-sheet-ui-helpers.md": "3f3f2f5be4941374a50699ffd7426cdf2b029585c7d972aee9314785ce6784dc"
       },
-      "head": "95c311c273b9eb8df7854d28123f76b64fef478a",
-      "outcome": "no-change",
-      "reason": "Guide or changeset wording for review feedback. The skill reflects the behavior changes.",
-      "evidence": ["packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/svelte/guides/cheat-sheet-ui-helpers.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/svelte/guides/hotkey-manager.md": {
       "fingerprint": "38368c6e70124665d79fe4d8bca888e282b587170b3c6c595c20b06a4c78adfd",
@@ -1925,14 +2002,17 @@
       ]
     },
     "source:docs/framework/vue/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "eb40c6373978c62151c9b14a1e6c27ffc06e8afea37929815de92860970da5c5",
+      "fingerprint": "119ce854ac798afaf20ff292f534bdde815b03f44daf6d0fec4e8069afbd4f00",
       "snapshot": {
-        "docs/framework/vue/guides/cheat-sheet-ui-helpers.md": "e46a2021eb818545ffd5727e5e034469ea56537f7a4e101c783e7b6dc23f8d56"
+        "docs/framework/vue/guides/cheat-sheet-ui-helpers.md": "a2dee4cca5d7a0d4571bfc49a24b06937a66926ba79ec8e25aecd71a716bf68c"
       },
-      "head": "95c311c273b9eb8df7854d28123f76b64fef478a",
-      "outcome": "no-change",
-      "reason": "Guide or changeset wording for review feedback. The skill reflects the behavior changes.",
-      "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/vue/guides/cheat-sheet-ui-helpers.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/vue/guides/hotkey-manager.md": {
       "fingerprint": "d80983215f68acd7f5b42e71105d9e84cd89cc2bc6445032c859466be12167c7",
@@ -1975,15 +2055,16 @@
       "evidence": ["docs/reference/index.md"]
     },
     "source:docs/reference/type-aliases/HotkeyRegistrationStatus.md": {
-      "fingerprint": "c768338f8a2235497b4da399083b5c49357af0c15a4cbdea26324c79881deb3f",
+      "fingerprint": "de7264fc50ac0ca67370b81b2a90459f484bf4274b3039a3e8e7e8531f527842",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyRegistrationStatus.md": "c63cd21ace85ae584576344ec864c535c853e490faeac095b4747790057aa8cc"
+        "docs/reference/type-aliases/HotkeyRegistrationStatus.md": "0c214945307f832c0b8e2ed263d14bdcfd0aee6cfe6a92009917da440d23977e"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/HotkeyRegistrationStatus.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/type-aliases/HotkeyRegistrationStatus.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:packages/alpine-hotkeys/src/createHotkeyScopesState.ts": {
@@ -2486,14 +2567,17 @@
       "evidence": ["Core 2,001 tests, adapter suites, e2e"]
     },
     "source:docs/reference/type-aliases/AppHotkeyStatus.md": {
-      "fingerprint": "54c03399126a9e35b4a50f8c63fd43a4675926b8f04da57f912652ee2e8ec45e",
+      "fingerprint": "1a7958ae75c1e70bab221804c3ac19988b75338d1a6b92447ec396b6114ba0b9",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyStatus.md": "0c395f926eb7b7aa40d7c8e5ac032d2bec47e2c3969d8f8b4bf5cf800b7efbda"
+        "docs/reference/type-aliases/AppHotkeyStatus.md": "caeb73b5f57f31466e076937cd9b258a8262da3cbf83ea68e29669a5393cf1a9"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Regenerated reference page. The skills cover the formatForAria, createFormatter, and suspendCharacterKeys API changes.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
+      "evidence": [
+        "docs/reference/type-aliases/AppHotkeyStatus.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/reference/type-aliases/AppHotkeys.md": {
       "fingerprint": "a8913b1cc09213d6c8efc361169ec74b784f6fe07264b1d7148c5dcb408305b0",
@@ -2820,15 +2904,16 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/framework/react/reference/functions/useHotkey.md": {
-      "fingerprint": "83346e790754117d05a1535de935370647eacc2a9a0edd913d99630d708d6665",
+      "fingerprint": "1cc96d96417e633baa443041b8ad68e671079c8a8dfd88c52652a71d3ff78cbd",
       "snapshot": {
-        "docs/framework/react/reference/functions/useHotkey.md": "510f9d65e645222913f918ac9f32c521cff8f39eef4516e36495165b63b9e029"
+        "docs/framework/react/reference/functions/useHotkey.md": "cd634ca236cad1120d98c97ca6c8417e164df89a55b2edc3b88e6e8b0cc2735e"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "docs/framework/react/reference/functions/useHotkey.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/framework/react/reference/functions/useHotkeyRecorder.md": {
@@ -3552,25 +3637,29 @@
       "evidence": ["packages/vue-hotkeys-devtools/tsconfig.json"]
     },
     "source:docs/framework/svelte/reference/functions/createHotkey.md": {
-      "fingerprint": "9e69535ef07f4573041a63fa661c8b48696b6091a4a2d97188bb480c54952c8c",
+      "fingerprint": "352925dde9a7fc9638f56e8728a4de57b5997882597ecc657b9f397853a6ddf5",
       "snapshot": {
-        "docs/framework/svelte/reference/functions/createHotkey.md": "531f92a59563a3a7b25ab73e2061109ec3772b5fd57f54ce1eb89902e351f8c3"
+        "docs/framework/svelte/reference/functions/createHotkey.md": "996ee13b47a5a682bd26e0e303da469871e35abb67add7a1e52cc7bec08fef0a"
       },
-      "head": "26de2dac2e72cec969405f8f76b72dc94a9fc928",
-      "outcome": "out-of-scope",
-      "reason": "Generated API reference pages; CI regenerated their source links",
-      "evidence": ["docs/framework/svelte/reference/functions/createHotkey.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "no-change",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
+      "evidence": [
+        "docs/framework/svelte/reference/functions/createHotkey.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/svelte/reference/functions/createHotkeyAttachment.md": {
-      "fingerprint": "a870824a7c1ee2ad05c0b244a637a00e5e80959479a6272bc6f461f93c4aba94",
+      "fingerprint": "9a6c5dd5a0079f70ec6c6a65ab1123334e17355a3726cf845a549e8185afa4c1",
       "snapshot": {
-        "docs/framework/svelte/reference/functions/createHotkeyAttachment.md": "d3a05c90cf3d278aea5640a0e00d23acd1bf65d10c4a5edb43f5ca2530a88048"
+        "docs/framework/svelte/reference/functions/createHotkeyAttachment.md": "974bc62d3809909bd8335fa7dcf76e7f6903f2299f74adf37c533efa72e683f5"
       },
-      "head": "26de2dac2e72cec969405f8f76b72dc94a9fc928",
-      "outcome": "out-of-scope",
-      "reason": "Generated API reference pages; CI regenerated their source links",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "no-change",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "docs/framework/svelte/reference/functions/createHotkeyAttachment.md"
+        "docs/framework/svelte/reference/functions/createHotkeyAttachment.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/framework/svelte/reference/type-aliases/CreateAppHotkeyOptions.md": {
@@ -3873,15 +3962,16 @@
       "evidence": ["docs/framework/lit/reference/classes/HeldKeysController.md"]
     },
     "source:docs/framework/lit/reference/classes/HotkeyController.md": {
-      "fingerprint": "a50007c131bdb9dc1f53c4ab5f151ee91adcc681e401d4392b59b5d9485141f9",
+      "fingerprint": "acef7525ebc986e16f46d29090724e2fb695c11e6ff2829dc43091cb8af9d6f2",
       "snapshot": {
-        "docs/framework/lit/reference/classes/HotkeyController.md": "7d61192f9438a7ca730afb81d5ed7bc0b0e463275b840cfd24528b4ee111bd5e"
+        "docs/framework/lit/reference/classes/HotkeyController.md": "d20a94b78800caf6152e1280951cfbb73d04cafcd6c905195cf8312f3efc1680"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "docs/framework/lit/reference/classes/HotkeyController.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/framework/lit/reference/classes/HotkeyRecorderController.md": {
@@ -4296,14 +4386,17 @@
       "evidence": [".gitignore"]
     },
     "source:docs/framework/angular/guides/app-hotkeys.md": {
-      "fingerprint": "0deb2521b481c6d2ad1b555371d90b5a85cbc50cb57b93557e9073da4537a6ea",
+      "fingerprint": "86b9eefde21a91be960eef7d686fa21ccc932eda2d422d8509649985fdd83ec2",
       "snapshot": {
-        "docs/framework/angular/guides/app-hotkeys.md": "50d85aa56b4293bc0ddf548ae531b3d11370f1456c073bfda2e6444795f5ddac"
+        "docs/framework/angular/guides/app-hotkeys.md": "55e68f1efbe5d97b7fe9982422911e6027a9a38878f734170ef7fbb456e28a1d"
       },
-      "head": "05be1291a103f39c2570697d44e8df5e039f4497",
-      "outcome": "no-change",
-      "reason": "Covered by the app-hotkeys and hotkeys-core skill updates; generated reference, tests, e2e and guide edits need no other skill change.",
-      "evidence": ["docs/framework/angular/guides/app-hotkeys.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/angular/guides/app-hotkeys.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/angular/reference/functions/injectDefaultHotkeysOptions.md": {
       "fingerprint": "7b7cd03ab2e3ffc4a88c796c40561c68276b41472c5ce4abd2c58eed27e612dd",
@@ -4390,14 +4483,17 @@
       "evidence": ["packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md"]
     },
     "source:docs/framework/octane/guides/app-hotkeys.md": {
-      "fingerprint": "a20bd20258c38092f7e53a3934f18039b87ba755357a14c439ba407ac3dc1801",
+      "fingerprint": "1a6f89763308ef2b814ec959aeeb1ee168ec84f6f5b92aa07ea5f34ca84c623c",
       "snapshot": {
-        "docs/framework/octane/guides/app-hotkeys.md": "6f19c9fec4b91e9e40a0dfbc9d0169a333ae6774a7a117fa9e2b7e5d76994150"
+        "docs/framework/octane/guides/app-hotkeys.md": "8772523506ada62a838bf47129c6a0fd9a55833478fdcefa54d4b258006ebc9d"
       },
-      "head": "05be1291a103f39c2570697d44e8df5e039f4497",
-      "outcome": "no-change",
-      "reason": "Covered by the app-hotkeys and hotkeys-core skill updates; generated reference, tests, e2e and guide edits need no other skill change.",
-      "evidence": ["docs/framework/octane/guides/app-hotkeys.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/octane/guides/app-hotkeys.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/octane/reference/functions/HotkeysProvider.md": {
       "fingerprint": "c102fc219e0019700a31107eb88f4b94b381d54b2f405a36653e68067ccbb7b0",
@@ -4472,14 +4568,17 @@
       ]
     },
     "source:docs/framework/preact/guides/app-hotkeys.md": {
-      "fingerprint": "49d412ee1a5565483f957bd20475352315087cd4bd91eeb96d95d3b71cabcf60",
+      "fingerprint": "02effd776008ffa0759d1767b665dbbe4d5ee36a49a35f38e0e0885fbca1211d",
       "snapshot": {
-        "docs/framework/preact/guides/app-hotkeys.md": "803ce332a276023f5b1387db5696a865006913e4996d5834586dec270cac0924"
+        "docs/framework/preact/guides/app-hotkeys.md": "b40b6ba37c32719ebeb2fcd37d83742275b2113c121d864d67bb1f39343eb849"
       },
-      "head": "05be1291a103f39c2570697d44e8df5e039f4497",
-      "outcome": "no-change",
-      "reason": "Covered by the app-hotkeys and hotkeys-core skill updates; generated reference, tests, e2e and guide edits need no other skill change.",
-      "evidence": ["docs/framework/preact/guides/app-hotkeys.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/preact/guides/app-hotkeys.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/preact/reference/functions/HotkeysProvider.md": {
       "fingerprint": "748e4b90d029fbdec4e4472894f87b9b804d1d0bc9c127c2bd8b209ea0a84710",
@@ -4558,14 +4657,17 @@
       ]
     },
     "source:docs/framework/solid/guides/app-hotkeys.md": {
-      "fingerprint": "2a82912e236d755d9d0bf8e8ab5697f1d60a5f47a7fc34a95e193b5dc8ff9e91",
+      "fingerprint": "d11d21927e2dd0299f5c224e8b9396a35fb88355a05c4f05261df1ab0a3fbf86",
       "snapshot": {
-        "docs/framework/solid/guides/app-hotkeys.md": "9f00ebca93263e5f69a9a995f654344d72774adad5a9ec02527309065778b18b"
+        "docs/framework/solid/guides/app-hotkeys.md": "1720bf589c8c71c491132e95a6de1bc70f57478ea95b996ff326c3a9da43fbb9"
       },
-      "head": "05be1291a103f39c2570697d44e8df5e039f4497",
-      "outcome": "no-change",
-      "reason": "Covered by the app-hotkeys and hotkeys-core skill updates; generated reference, tests, e2e and guide edits need no other skill change.",
-      "evidence": ["docs/framework/solid/guides/app-hotkeys.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/solid/guides/app-hotkeys.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/solid/reference/functions/createHeldKeyCodes.md": {
       "fingerprint": "e4150389b3de2875d43111c6730ebfc7709021ca141866911917e0fd5cbf1099",
@@ -4656,14 +4758,17 @@
       ]
     },
     "source:docs/framework/svelte/guides/app-hotkeys.md": {
-      "fingerprint": "8ec6928b5afa8ea49092efbf08a9db30fbd3aaf6548fa79fd58c4598adc68045",
+      "fingerprint": "52d73181fac8e27abe50dfbd9f0b42e6e78fe411dffb9e56be2a007a164cfc36",
       "snapshot": {
-        "docs/framework/svelte/guides/app-hotkeys.md": "fe9bf745be4b394ddcee5ba40a295f349e02ada99bc0aa9d21f29abb2ab069e9"
+        "docs/framework/svelte/guides/app-hotkeys.md": "c0f6549ce5d3f337924586fe0218484655f9b7102bd8db0ddbedf2db17b38de0"
       },
-      "head": "05be1291a103f39c2570697d44e8df5e039f4497",
-      "outcome": "no-change",
-      "reason": "Covered by the app-hotkeys and hotkeys-core skill updates; generated reference, tests, e2e and guide edits need no other skill change.",
-      "evidence": ["docs/framework/svelte/guides/app-hotkeys.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/svelte/guides/app-hotkeys.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/svelte/reference/functions/getDefaultHotkeysOptions.md": {
       "fingerprint": "29818e4c0292fdbdad6935fa738f8be959c85b8b928ef8035ff4dd55c2a88960",
@@ -4750,14 +4855,17 @@
       ]
     },
     "source:docs/framework/vue/guides/app-hotkeys.md": {
-      "fingerprint": "02e8b7ded73cde03dd86cad60752a693e9f8fe8aab353530e477d3278e3da9b7",
+      "fingerprint": "ad8212cab615a8013a9fecea6ee6b4bd66503f1f46449582906fe59f8b8374b1",
       "snapshot": {
-        "docs/framework/vue/guides/app-hotkeys.md": "aa0f1c6be58043580ee489e70ca361fc103910d1ef41c3a58c1417ba19065461"
+        "docs/framework/vue/guides/app-hotkeys.md": "15d4d1d9f38273f65992ed897cb81e48949f94a5127df3f8055a8e33df3674fc"
       },
-      "head": "05be1291a103f39c2570697d44e8df5e039f4497",
-      "outcome": "no-change",
-      "reason": "Covered by the app-hotkeys and hotkeys-core skill updates; generated reference, tests, e2e and guide edits need no other skill change.",
-      "evidence": ["docs/framework/vue/guides/app-hotkeys.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "docs/framework/vue/guides/app-hotkeys.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/vue/reference/functions/useHeldKeys.md": {
       "fingerprint": "cd5cfda2c33e31587443971a0b0d1e5a3cdd092d90902d696d311bb684cd57f8",
@@ -4770,15 +4878,16 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/reference/adapter/functions/activateHotkeysProviderScope.md": {
-      "fingerprint": "92c318eb438ab15b45129a5aeb102e37a60fe3e2e9afbb763718f19ee2988844",
+      "fingerprint": "b179451f01be7e9686287cac432f7a6e47c0d4b7f15348376c7d1ecb5ca8c5b9",
       "snapshot": {
-        "docs/reference/adapter/functions/activateHotkeysProviderScope.md": "891b2bf177a5a9993a793d0eea0c70b6d6582a05900476054b7781fd026c8f6c"
+        "docs/reference/adapter/functions/activateHotkeysProviderScope.md": "025101ae693453fa1234cc9807c394b8bdd3ef3ff81d2b43ea80f8b810cff93a"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/functions/activateHotkeysProviderScope.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/functions/activateHotkeysProviderScope.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/functions/createAppHotkeysStore.md": {
@@ -4792,15 +4901,16 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/reference/adapter/functions/createHotkeyBindings.md": {
-      "fingerprint": "c64e74c06daebf11168938da6994a8c740e0c80082523857ab95c06942633908",
+      "fingerprint": "cbac9ba9391686d22b4faa86f58ab64a3d0c9008bd648f417fcff130247e7c94",
       "snapshot": {
-        "docs/reference/adapter/functions/createHotkeyBindings.md": "3e0ac6f64d2be0bdd7fc534dee658a20600a7af47fe6d8439138c33dfb9d176f"
+        "docs/reference/adapter/functions/createHotkeyBindings.md": "85a2b72e8c3ecae1637964b25029b93b707b202daf5dea6c11c286d2decd5303"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/functions/createHotkeyBindings.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/functions/createHotkeyBindings.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/functions/createStore.md": {
@@ -4814,51 +4924,55 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/reference/adapter/functions/getHotkeysProviderScopeKey.md": {
-      "fingerprint": "cba24e69945f9482c4d04742118524e131d803c0c15e55aedc432ec2178131ea",
+      "fingerprint": "7ac2c284a050032a8c673d806877279c09e640abd7f9d70ae8127e6b16e98db4",
       "snapshot": {
-        "docs/reference/adapter/functions/getHotkeysProviderScopeKey.md": "4225a8052dae5fe9fa93ca0f68aa6d3f96c41811a27f75dec713bae1258d9f9d"
+        "docs/reference/adapter/functions/getHotkeysProviderScopeKey.md": "3d10fa9ae10b64936476f9857a1430543e1ca5953f4262efe804a911b4028f5c"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/functions/getHotkeysProviderScopeKey.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/functions/getHotkeysProviderScopeKey.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/functions/mergeHotkeysProviderDefaults.md": {
-      "fingerprint": "689b6095f41c48f71caa9bc3b260bd8c8e560f0e278ec1c89642e979f0c0c2e4",
+      "fingerprint": "68fb8aad60266cf73b55dbf6cf154865a3e113f4c5a729427af5ae7ac237283d",
       "snapshot": {
-        "docs/reference/adapter/functions/mergeHotkeysProviderDefaults.md": "a5455f8af90cfd60d7128c609bf72575ac43b75541a703a862b20ef9f9d915e3"
+        "docs/reference/adapter/functions/mergeHotkeysProviderDefaults.md": "9a74e47df68a884ccb2480d2810a70a6b3c30ba1349fe158126da99d001e23d1"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/functions/mergeHotkeysProviderDefaults.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/functions/mergeHotkeysProviderDefaults.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/functions/prepareHotkeyDefinitions.md": {
-      "fingerprint": "ee5cdfc7c40f682d3c72fb42958800a47eb387c4f2cb599cee89579f320b6f6a",
+      "fingerprint": "5ecf3d5faa79f82f5c4579375d06eb96b8e95dee1bdeafdb1e2e918818056216",
       "snapshot": {
-        "docs/reference/adapter/functions/prepareHotkeyDefinitions.md": "c556fe7b8c2c7c04989403dbdd7f8c0206f0bba6dbce354f6c8a34b7b10e1f3e"
+        "docs/reference/adapter/functions/prepareHotkeyDefinitions.md": "ff7e872f53b96a3bd02e4de22829f6986a718d802217302a1a6ceb6dd5d6313b"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/functions/prepareHotkeyDefinitions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/functions/prepareHotkeyDefinitions.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/functions/subscribePublishedAppHotkeys.md": {
-      "fingerprint": "88f2cae2a8323aeca5b6d69a8ee5da1a00028896492f1b493f978b941d88d42a",
+      "fingerprint": "7f52b63d06fac94286123144e740f57ee0d00f67cc96b0092c4839bf7ef86393",
       "snapshot": {
-        "docs/reference/adapter/functions/subscribePublishedAppHotkeys.md": "565fc21916ad5789d8c37a5aaa3d2c737ac8bc444066a8c2bb5caf37c6e688cd"
+        "docs/reference/adapter/functions/subscribePublishedAppHotkeys.md": "5168db05e91bcb4a9650b13b0f9be9740d6e55b09e2842ef2dfd76ae28c96d8a"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/functions/subscribePublishedAppHotkeys.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/functions/subscribePublishedAppHotkeys.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/index.md": {
@@ -4872,135 +4986,146 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:docs/reference/adapter/interfaces/HotkeysProviderScopeProps.md": {
-      "fingerprint": "5308550a3f060f0cda9af476ebf29c930169b3b48aeb0491ebba660a3c55a626",
+      "fingerprint": "1f2a68cb4d823aa8b77dd5bd472b72664df1499a79bd8ffc1fa7e4fb64a134e1",
       "snapshot": {
-        "docs/reference/adapter/interfaces/HotkeysProviderScopeProps.md": "e80a8f2789ef28bb8de946c6c84db677a12d9d4bedab350ceab4b8eb70d80d2d"
+        "docs/reference/adapter/interfaces/HotkeysProviderScopeProps.md": "c3b85f0899cbf95fe7cb63f28c47bb134ec7a146a0bf9bd5e9249fbeccb1de50"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/interfaces/HotkeysProviderScopeProps.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/interfaces/HotkeysProviderScopeProps.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/interfaces/PrepareHotkeyDefinitionsOptions.md": {
-      "fingerprint": "2b68700716d5200ae76f7060e07583d6a2e0ef74e0e60c3b4be85a255c89709f",
+      "fingerprint": "7dbcbad838c7b230329a0491297d0664779d09b6edb86a28ae780bc33bd5cd4a",
       "snapshot": {
-        "docs/reference/adapter/interfaces/PrepareHotkeyDefinitionsOptions.md": "5c32288beb92184d6f0c179c3a09de711e71ea583b373251b6613115b2f851ac"
+        "docs/reference/adapter/interfaces/PrepareHotkeyDefinitionsOptions.md": "b21e9e0d6d56d707a4a8b8d5e7388e0d06e407da1be134f009f6b193551fbd7c"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/interfaces/PrepareHotkeyDefinitionsOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/interfaces/PrepareHotkeyDefinitionsOptions.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterAppHotkeyOptions.md": {
-      "fingerprint": "7d281138b85c3fefe7e51f321d52799c68cc8296dc35e616df4b9f287200f0a8",
+      "fingerprint": "7fc13bd2d61cd034811e05356ff323c2f5911aa52eb84846a4bebdcbbe8d936a",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterAppHotkeyOptions.md": "0fb247afcf78f6bdcd0cac0e003b64784ed41e08981b60abc2f76201f237b886"
+        "docs/reference/adapter/type-aliases/AdapterAppHotkeyOptions.md": "833767fa8766c529e7acceb99cd6312b7dec620e571f940b0c9d1405fed464b9"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/type-aliases/AdapterAppHotkeyOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/type-aliases/AdapterAppHotkeyOptions.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterChordOptions.md": {
-      "fingerprint": "7f014d9e1d322df035e5efc5603298cae49e5cca1737271d32aa7ff74e7dca19",
+      "fingerprint": "8a5149425a1a23e5eee77945a6e6bbff3d20356b6cef22c5cbd5c6feca485e82",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterChordOptions.md": "d29eb785266797537ef309d810477e6b825c8326ce86a3e0a2da53837d4442bb"
+        "docs/reference/adapter/type-aliases/AdapterChordOptions.md": "d39c901388750eb9317d2567b68764d1f6d0ec16c2e8798a0bc26fa4b9e808fa"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/type-aliases/AdapterChordOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/type-aliases/AdapterChordOptions.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterCommonOptions.md": {
-      "fingerprint": "ef5466e7f412bf7dec574e5f259f708d76bf218a04fe8cbc3575fbb91b833ecf",
+      "fingerprint": "3328b7a345a641212fb7c4201deff04214eb713b97eae5947b4afa48a70cb2a4",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterCommonOptions.md": "a6299ef9bde9ecdc52351fc4d161dd7ad4064876ffca3e448202112383e844d5"
+        "docs/reference/adapter/type-aliases/AdapterCommonOptions.md": "a2a8e70d58567bb40cca7c46e4371bb7b2dd8935993f5ccc54659468b4bae25d"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/type-aliases/AdapterCommonOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/type-aliases/AdapterCommonOptions.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterHotkeyDefinition.md": {
-      "fingerprint": "6051ed4de52ae248f3d56056c616eef1edf5a38deec023502cd0628e99ae850c",
+      "fingerprint": "da1c4e92c3311d119c3ab73970ab591ce4d9ab24a4e1741e7f15c944f0c1026d",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterHotkeyDefinition.md": "d094647deb1dcc575fb91a903cbfae620d69dce238c975d7d44dea0b97d1fa2d"
+        "docs/reference/adapter/type-aliases/AdapterHotkeyDefinition.md": "a6215c96b52a6b5e43effdfe8a7cd03a05443d7f1f4f1a1b051d57764a1a0625"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/type-aliases/AdapterHotkeyDefinition.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/type-aliases/AdapterHotkeyDefinition.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterHotkeyOptions.md": {
-      "fingerprint": "be03071c6574d36bfb68bf44ba3e88a0fa9a019d4e32195ef398fb42d7344554",
+      "fingerprint": "7895717ec0c026470c4364f098fbcace4126f7e44d34ed50b88361c26ccfd102",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterHotkeyOptions.md": "ae883535abce3bd238cb3bd6c939d3ebcffc5b38c50aaa9bb0424815e178edd7"
+        "docs/reference/adapter/type-aliases/AdapterHotkeyOptions.md": "c9869e637f6592b602f6c74ce828dff33646e9b6146f0051346829c9653e67cd"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/type-aliases/AdapterHotkeyOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/type-aliases/AdapterHotkeyOptions.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterOptionsFor.md": {
-      "fingerprint": "7f6a48431d73c89320933bcaca7dc4d13d64691c1035d1faef435be57dd14b4e",
+      "fingerprint": "7c036b3d28e8536fb80741792ced0264bbb989d151b8dfcc270005ae1c6ae31e",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterOptionsFor.md": "01a048db3e4a00fca12680aaf016d6161246be528e1279e1ff1ad013463b850c"
+        "docs/reference/adapter/type-aliases/AdapterOptionsFor.md": "4ce2fb3a0713faea9d69e3ee45ff5b4ff0f5a3e985ef3dd9199af723620a0dd9"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/type-aliases/AdapterOptionsFor.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/type-aliases/AdapterOptionsFor.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterSequenceOptions.md": {
-      "fingerprint": "a7455671636e9704b0cf07113ab784bb6b84d1d17f104ceb164be2e282ae2df0",
+      "fingerprint": "2b3076c5b46904abc78ddf8bfa19299792466befe60392fde7f19ad9d7cef171",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterSequenceOptions.md": "9542a57934f950c81d2588b97585d4084c573643d2007fa7c8c64cd6426a57b4"
+        "docs/reference/adapter/type-aliases/AdapterSequenceOptions.md": "115c220b654a61de01db6f9ebaa261963c8ceaefd63453d441ea6b9c8fa93773"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/type-aliases/AdapterSequenceOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/type-aliases/AdapterSequenceOptions.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/type-aliases/HotkeyBindingsCommonOptions.md": {
-      "fingerprint": "6b7e57fda846f6d901b112bb9816918dcbcefa3c32eb4bda0426c035d4d5888f",
+      "fingerprint": "dcf817eaf476a6882f2610f03390077ebd0438123a453eb2aaea35b91c296fa1",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/HotkeyBindingsCommonOptions.md": "7e5c672a34b8f79c7b0982fb8976ab22281c9bf9d2e57df0e9120394ec6eab77"
+        "docs/reference/adapter/type-aliases/HotkeyBindingsCommonOptions.md": "7514bf29dfa6f74386a9f30147662034b248f7bcd0cee7cd03cd2d57c858e8f9"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/type-aliases/HotkeyBindingsCommonOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/type-aliases/HotkeyBindingsCommonOptions.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/type-aliases/HotkeyDefinition.md": {
-      "fingerprint": "cabf4d37297c28deb41a9f849690da66d8e40a55eb4678acb4772e4c82a92148",
+      "fingerprint": "73de1616ad317ad7c03e7fae0126f0a978eced7651a3933e26374f5d3784e4c0",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/HotkeyDefinition.md": "c9d1588b589a4617617be1a09d3e2f18c0b7e24aed4d086b931a5abf8634c538"
+        "docs/reference/adapter/type-aliases/HotkeyDefinition.md": "e28924b1e00db95755e082306481569e3757cfaa5ff33dbe87003a036ebb5c4f"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/type-aliases/HotkeyDefinition.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/type-aliases/HotkeyDefinition.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/type-aliases/Store.md": {
@@ -5014,15 +5139,16 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/reference/adapter/type-aliases/WithTarget.md": {
-      "fingerprint": "2e95aca4df51082d98a5642852cfa86ca686cab6134ee492ccd8317e0c141f0a",
+      "fingerprint": "f54026c9c15747e458bea30b2a08cdcba9e2e8fd19e48d9a4d1807288d6e3871",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/WithTarget.md": "6a0320952b2c72c472c02ce01e94e82ba6473299fbcfdaad447809fc42559988"
+        "docs/reference/adapter/type-aliases/WithTarget.md": "b3ef0d9aa84392fd4b02985e250e9bda4bd6259428b78d0af44f836e06f5cecf"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/type-aliases/WithTarget.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/type-aliases/WithTarget.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/classes/KeyStateTracker.md": {
@@ -5310,14 +5436,17 @@
       ]
     },
     "source:packages/hotkeys/src/_registration.ts": {
-      "fingerprint": "9fe0d930846c041dfaab46275bbf3eb5bcea65ed3af6e535e4316948fab71cd2",
+      "fingerprint": "712590596fb4768466ac9d6bdf919f6a845d12e10779c7748b3b94e50493c173",
       "snapshot": {
-        "packages/hotkeys/src/_registration.ts": "15226af6fc12d5d178de6a986d8614924d7e417a2034b0c430594acd9af62664"
+        "packages/hotkeys/src/_registration.ts": "bd651b62995b446437e18f809cdd4724b33a45e35d815166d403bb6dd3be557c"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
-      "outcome": "no-change",
-      "reason": "Internal change: the private constants move or the character-key classification behind suspendCharacterKeys. The core skill covers the public behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "packages/hotkeys/src/_registration.ts",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:packages/hotkeys/src/_store.ts": {
       "fingerprint": "01d160bae20ef0906e8cc1d503ff6ea509c970130a580d2bbb3e54201f5523af",
@@ -5332,15 +5461,16 @@
       ]
     },
     "source:packages/hotkeys/src/adapter.ts": {
-      "fingerprint": "b80347063139a3aaddc77a3b26371112b6322c2a2a7ff6faf2ea777ab2058548",
+      "fingerprint": "4d41e10a642d311c62b24f6dfbc5df8c8ea859474b084ae5f3bcbd4c51a058f1",
       "snapshot": {
-        "packages/hotkeys/src/adapter.ts": "d4592f1f02555daa2db7e9a8221d05422f98359458b4ad3dbac67a09361e8fc1"
+        "packages/hotkeys/src/adapter.ts": "1c71d699fcf74d7f8a3619c66fc565d56499e80280bedce5b2bbf5e60ee7b999"
       },
-      "head": "54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b",
-      "outcome": "no-change",
-      "reason": "Adapter validation, defaults, and kind-specific options moved into HotkeyManager.register, which now warns about each invalid hotkey once per manager. String hotkeys register as written from every entry point, and chord objects register in normalized form, including in createHotkeyChordHandler's context. No skill or planning artifact describes registration spelling, adapter validation, invalid-hotkey warnings, or the handler's reported hotkey: a search of packages/*/skills and _artifacts for normaliz, as written, registration.hotkey, context.hotkey, createHotkeyChordHandler, and Meta+S finds nothing, and the only Invalid hotkey match, in _artifacts/skill_spec.md, is a decision about TypeScript rejecting invalid hotkey strings, which this change leaves true.",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
       "evidence": [
-        "Changed: packages/hotkeys/src/adapter.ts at 54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b"
+        "packages/hotkeys/src/adapter.ts",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:packages/hotkeys/src/key-state-tracker.ts": {
@@ -6538,40 +6668,42 @@
       "evidence": ["packages/hotkeys/tests/validate.test.ts"]
     },
     "source:packages/hotkeys-devtools/src/_trigger.ts": {
-      "fingerprint": "27abd1cfd95577248a0fc894902d7d9fc68e4205375fc2feed08036afe944ba4",
+      "fingerprint": "ed13c06ca6595b0113e934ba91a4cc4996a4109fd128d6087d35ef8c3d74ea32",
       "snapshot": {
-        "packages/hotkeys-devtools/src/_trigger.ts": "539f92509941f0659904734c231979c89c6edb6667bfe9a3f778e7a1d79349d1"
+        "packages/hotkeys-devtools/src/_trigger.ts": null
       },
-      "head": "b65962dbc503a7b79601bea91062bfb1a6e7680a",
+      "head": "770a4f5ca54ba7bc998c9d5fb7382815034522a9",
       "outcome": "no-change",
-      "reason": "Removes formatKeyForDisplay in favor of typed formatForDisplay input (modifiers and { key }), and moves the devtools-only triggerRegistration into the devtools package; skill guidance updated in hotkeys-core.",
+      "reason": "Deleted: the devtools copy of trigger moved into HotkeyManager.trigger(), and its tests moved to packages/hotkeys/tests/trigger.test.ts. No skill covers devtools internals.",
       "evidence": [
-        "Reviewed the diff for this file; typed-behavior fingerprints are unchanged."
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "packages/hotkeys/tests/trigger.test.ts (22 passed)"
       ]
     },
     "source:packages/hotkeys-devtools/src/components/ActionButtons.tsx": {
-      "fingerprint": "d9bba92b73800b20f146ae81e518b0143323692c9c25a4689e235b6c13604316",
+      "fingerprint": "33ef396a334aebd43e716bd007fc0d33b087d262968b547819236d3f23299f15",
       "snapshot": {
-        "packages/hotkeys-devtools/src/components/ActionButtons.tsx": "e9c08636c830ed50952f6bd99bdc1b5b84046ee685fec68fca140ea69c569354"
+        "packages/hotkeys-devtools/src/components/ActionButtons.tsx": "a1cdefd5ca2edad029a3e9cccc6868739f0734c0f8cb9cc99923aadccefbff96"
       },
-      "head": "b65962dbc503a7b79601bea91062bfb1a6e7680a",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Removes formatKeyForDisplay in favor of typed formatForDisplay input (modifiers and { key }), and moves the devtools-only triggerRegistration into the devtools package; skill guidance updated in hotkeys-core.",
+      "reason": "The devtools Trigger button now calls trigger() instead of its own copy, and shows status instead of reading options.enabled; no skill covers devtools internals.",
       "evidence": [
-        "Reviewed the diff for this file; typed-behavior fingerprints are unchanged."
+        "packages/hotkeys-devtools/src/components/ActionButtons.tsx",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:packages/hotkeys-devtools/tests/trigger.test.ts": {
-      "fingerprint": "d13f3bf52108453cc1138acbcb1e5108d2f3b9d71a48b6bbae0adedbb16f010b",
+      "fingerprint": "7e74a09fdd7ef358f89505ebb05251afe833a794d171bf48c6e38c0dc4a32b38",
       "snapshot": {
-        "packages/hotkeys-devtools/tests/trigger.test.ts": "9abf92b55bd5f58bf4c879a15ae1518af3cb97e870ee37ee5512aa85e84f8037"
+        "packages/hotkeys-devtools/tests/trigger.test.ts": null
       },
-      "head": "ceb3d5f93b2439d373096ae80c354df1f77b3f3a",
+      "head": "770a4f5ca54ba7bc998c9d5fb7382815034522a9",
       "outcome": "no-change",
-      "reason": "Tests only: formatter import order and pragma placement; octane hydration tests use protocol 3 server HTML; Preact wrappers accept optional children.",
+      "reason": "Deleted: the devtools copy of trigger moved into HotkeyManager.trigger(), and its tests moved to packages/hotkeys/tests/trigger.test.ts. No skill covers devtools internals.",
       "evidence": [
-        "packages/hotkeys-devtools/tests/trigger.test.ts",
-        "test:lib passes"
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "packages/hotkeys/tests/trigger.test.ts (22 passed)"
       ]
     },
     "source:packages/hotkeys/tests/parsed-identity.test.ts": {
@@ -6595,14 +6727,17 @@
       "evidence": ["Core, adapter and e2e suites; battery 159/159"]
     },
     "source:docs/framework/angular/reference/functions/injectHotkey.md": {
-      "fingerprint": "f05b6cd7bad8ce746657e14af71342b02d55fb3b6cb5b469b344bdb3f24905ae",
+      "fingerprint": "f1065074a77d08f8d3541a568876d9b0749cf6f04d4312f7af1f605f54b34451",
       "snapshot": {
-        "docs/framework/angular/reference/functions/injectHotkey.md": "14268d7fd3f7b45b079ff035aa34e5dd94d263350ab97a982d4ade7e71e8798e"
+        "docs/framework/angular/reference/functions/injectHotkey.md": "d48b4059c29771da418d1046d95e1c74bf66e7ce9ac66fa2ee8bdc13b5924b4f"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
-      "outcome": "out-of-scope",
-      "reason": "Generated API reference pages; the skills cite guides and source, not reference pages",
-      "evidence": ["docs/framework/angular/reference/functions/injectHotkey.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "no-change",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
+      "evidence": [
+        "docs/framework/angular/reference/functions/injectHotkey.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/angular/reference/functions/injectHotkeyRecorder.md": {
       "fingerprint": "99a7c6d7eefe2dfef5a4c02d32b382b9217ecf80875ec6284f8201b987a0d0b5",
@@ -6661,15 +6796,16 @@
       ]
     },
     "source:docs/framework/octane/reference/functions/useHotkey.md": {
-      "fingerprint": "45a30d9f0089f91a7798a374c077e74dba00be16c19bb2a2fe0eed13a262fe5c",
+      "fingerprint": "0de9471058f00aa9c0bccaa164bdf1c1bbcc390791629380f9697cd4cbdf98fc",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useHotkey.md": "739c3c96bab6685a69d0d5fe2e4dd2735128ed12acf19ef5b88a0e47d1f7619b"
+        "docs/framework/octane/reference/functions/useHotkey.md": "a36a064a6a74a486df68abdc8be05cc060483700f5445b68d6c053a7ca74f0f1"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "docs/framework/octane/reference/functions/useHotkey.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/framework/octane/reference/functions/useHotkeyRecorder.md": {
@@ -6685,15 +6821,16 @@
       ]
     },
     "source:docs/framework/preact/reference/functions/useHotkey.md": {
-      "fingerprint": "7061dc684fc852a54917a2d9f8b8739a632c8b567fdca28305f65776ab2ee330",
+      "fingerprint": "8bd8aa0eb4d9308ba3fcc9a4f2b02f152a79b824aec47d3416390ca684188e60",
       "snapshot": {
-        "docs/framework/preact/reference/functions/useHotkey.md": "09df55e311f7467455dc405d3575b280517c63bd3a5134c0be4c859df27add29"
+        "docs/framework/preact/reference/functions/useHotkey.md": "c8357b32c9454dba4eb0d040fab7eaccea3a7b559531a7586077b6539ce593e6"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "docs/framework/preact/reference/functions/useHotkey.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/framework/preact/reference/functions/useHotkeyRecorder.md": {
@@ -6721,15 +6858,16 @@
       ]
     },
     "source:docs/framework/solid/reference/functions/createHotkey.md": {
-      "fingerprint": "3614872776c2a5b70cddc905a72cfc17edf6e2952f382440f7ad901ea9f2b7ea",
+      "fingerprint": "92f86603f0a6adbdafe6747b86630ffeb7eea35cb830d99bd49f41a8e3625f21",
       "snapshot": {
-        "docs/framework/solid/reference/functions/createHotkey.md": "415522e2d8e80d955938f170d0aab65e402e3b524949aad1243e08562e94053e"
+        "docs/framework/solid/reference/functions/createHotkey.md": "4485d678639b70f2e7564b70aaf07cfc7f6fefe05afc8488843809863e8851b1"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "docs/framework/solid/reference/functions/createHotkey.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/framework/solid/reference/functions/createHotkeyRecorder.md": {
@@ -6785,14 +6923,17 @@
       ]
     },
     "source:docs/framework/vue/reference/functions/useHotkeys.md": {
-      "fingerprint": "c0234f85293963a3d66075cc673b6df1c011f28a02e574fcb2fea7415980046a",
+      "fingerprint": "7a7fd0265d97942d0f15d851ea3196a26b6b7ab33dcbc84317c858d1a8343e78",
       "snapshot": {
-        "docs/framework/vue/reference/functions/useHotkeys.md": "bdcb6afb0e1d316ae242e4bd1193fdab46a7877e1755d94ffa1f9712685653fe"
+        "docs/framework/vue/reference/functions/useHotkeys.md": "aac2297dfe9963653d38b66f6c5e71fbdefc45c36c52d86d93a3b703983d92af"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
-      "outcome": "out-of-scope",
-      "reason": "Generated API reference pages; the skills cite guides and source, not reference pages",
-      "evidence": ["docs/framework/vue/reference/functions/useHotkeys.md"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "no-change",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
+      "evidence": [
+        "docs/framework/vue/reference/functions/useHotkeys.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/vue/reference/interfaces/VueHotkeyRecorder.md": {
       "fingerprint": "40cd9470b265da0f34bd7eaa4d5995232647fc5c2c91cce3ed533b82ebaea966",
@@ -7902,15 +8043,16 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/reference/adapter/functions/getServerPlatformSnapshot.md": {
-      "fingerprint": "203c3f3b2d96cc206a710186b2baea51437fa3385d13cecf77849e4c8160c9f3",
+      "fingerprint": "2f223d4a4ed4fc8c95dcc5b3c2d5a5fc0ae9de59528ef1b3958bb619b56bfb61",
       "snapshot": {
-        "docs/reference/adapter/functions/getServerPlatformSnapshot.md": "7e9739adc1a3d34f7f462d0e9d5422c652af9fbe5bcc73ba5234f6e093530ae1"
+        "docs/reference/adapter/functions/getServerPlatformSnapshot.md": "8f26f0aa93462a71150eb20afb1b357599430317eb0ce31eff63a29b12305ba6"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/functions/getServerPlatformSnapshot.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/functions/getServerPlatformSnapshot.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/functions/detectPlatform.md": {
@@ -12925,15 +13067,16 @@
       ]
     },
     "source:docs/reference/interfaces/HotkeyMeta.md": {
-      "fingerprint": "fdbaff92db216cfd9bd9148ac63a14482481717ac60fa8c64679796cd392c6d7",
+      "fingerprint": "45a3eed15c7d949addb9052dc1d45b0528715b9dd6c4363a96820e38e46a5d30",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyMeta.md": "ae2be7883833164b9aedda5ff272ec2f0807c266721603e76f230e68772730d8"
+        "docs/reference/interfaces/HotkeyMeta.md": "9afe9cf2d7026128dbe87ca590ea21c9b3125958eb864817d74257f6c4cbeb6f"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "docs/reference/interfaces/HotkeyMeta.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/interfaces/HotkeySequenceCallbackContext.md": {
@@ -12993,14 +13136,17 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/type-aliases/ConflictBehavior.md": {
-      "fingerprint": "59a2573060fa987b2d157c52798b74e3b0a9407974df2b411489805f71629550",
+      "fingerprint": "a97eb4f43b710b752d1ba31730f0c1b14077723ea1004bfb491fcc26af0fe86d",
       "snapshot": {
-        "docs/reference/type-aliases/ConflictBehavior.md": "c79907f6838d6bf60881669b159029e4ca1fbe383f009372031e90a01d970d35"
+        "docs/reference/type-aliases/ConflictBehavior.md": "08dd718292b994bc9e9db2fbbf6cccae07acd7a3df597e528f3b179f7102baca"
       },
-      "head": "1a7f595fd145e732f18293cbf39856b7f8f27017",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Dispatch and sequence fixes, replace removal, and guide updates; no skill guidance changes.",
-      "evidence": ["Core, adapter and e2e suites; battery 159/159"]
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
+      "evidence": [
+        "docs/reference/type-aliases/ConflictBehavior.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/reference/type-aliases/EditingKey.md": {
       "fingerprint": "344778a50d81b54ddbc8f15201b0bb3cfc39fd818ba465eed3333a815f69c046",
@@ -16805,16 +16951,16 @@
       "evidence": ["packages/hotkeys-devtools/src/HotkeysContextProvider.tsx"]
     },
     "source:packages/hotkeys-devtools/src/_registrations.ts": {
-      "fingerprint": "7811d44c24c341e818002ddde305f48c71b751783a8686bf3c1d8c356cb09ae4",
+      "fingerprint": "9d78ce644df430834aa3b268e2cb1d4c93292a3d6a6f264083b8bdbf87c0e850",
       "snapshot": {
-        "packages/hotkeys-devtools/src/_registrations.ts": "19e25b364af3c8a9ef126b31317208df50126430ed30d9fce3082f129f1758a6"
+        "packages/hotkeys-devtools/src/_registrations.ts": "92f882ec313b503caf9f01961cb34fd119523847bc46fbbd31213e1eaaaddb95"
       },
-      "head": "ceb3d5f93b2439d373096ae80c354df1f77b3f3a",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Library source: oxfmt import sorting and line wrapping only; no behavior change.",
+      "reason": "The devtools Trigger button now calls trigger() instead of its own copy, and shows status instead of reading options.enabled; no skill covers devtools internals.",
       "evidence": [
         "packages/hotkeys-devtools/src/_registrations.ts",
-        "git diff origin/main"
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:packages/hotkeys-devtools/src/_scopes.ts": {
@@ -16831,14 +16977,17 @@
       ]
     },
     "source:packages/hotkeys-devtools/src/components/HotkeyList.tsx": {
-      "fingerprint": "2e4617637795e6abe488d91986510ad6954bc3904be3e0ed1456be205d48a852",
+      "fingerprint": "bcc5a076a8b01c03136967a5f63f0b1acbdb69e2f46db7e5d03aaa6a98d63dbf",
       "snapshot": {
-        "packages/hotkeys-devtools/src/components/HotkeyList.tsx": "fb4ca4f74ac4e072b94c0eeeb0fc935f83a02b74a826072a859cd76cf4c205f6"
+        "packages/hotkeys-devtools/src/components/HotkeyList.tsx": "390ec9be78d89ee0f3f3d24db8ca1812ee98fc3ade6a2fc6f5241f7d965a6f46"
       },
-      "head": "62484c0a986018704e1ebe3a7f7c93061fa90942",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Solid 2 port of this file (imports, effects, attributes, versions) or a regenerated reference page. The solid-hotkeys skill covers the guidance change; no other skill guidance depends on it.",
-      "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
+      "reason": "The devtools Trigger button now calls trigger() instead of its own copy, and shows status instead of reading options.enabled; no skill covers devtools internals.",
+      "evidence": [
+        "packages/hotkeys-devtools/src/components/HotkeyList.tsx",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:packages/hotkeys-devtools/src/components/Shell.tsx": {
       "fingerprint": "919486091af3f317767d145cf4cd6fb52400d4ee62d7568a4dd2ef667ab35883",
@@ -16897,14 +17046,17 @@
       ]
     },
     "source:packages/hotkeys/src/hotkey.types.ts": {
-      "fingerprint": "ae18fd4d74f3108b404daea35a06838eff56335836568f04df7e255cc8c2cbbd",
+      "fingerprint": "82eb5f5048b60046e2223745d347e8b8f9fa098b70847459ab4d84182d995a1f",
       "snapshot": {
-        "packages/hotkeys/src/hotkey.types.ts": "49de2c0beb1ff26bd7e11ccba91cdd484b4127db71fa01bce4ec4b59afde355b"
+        "packages/hotkeys/src/hotkey.types.ts": "6d4e1d2fe99521d53c39d2a1ee443d0bb9520e53a9ae221a0c998536baa85d1a"
       },
-      "head": "1a7f595fd145e732f18293cbf39856b7f8f27017",
-      "outcome": "no-change",
-      "reason": "Dispatch and sequence fixes, replace removal, and guide updates; no skill guidance changes.",
-      "evidence": ["Core, adapter and e2e suites; battery 159/159"]
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "updated",
+      "reason": "Source or guide change for trigger(), call-site meta, or enabled getters; the affected guidance was updated in the app-hotkeys and hotkeys-core skills and their references.",
+      "evidence": [
+        "packages/hotkeys/src/hotkey.types.ts",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:packages/lit-hotkeys/eslint.config.js": {
       "fingerprint": "00e23f693fc1abf5b6be81184a216e4a2539616298c48af212974abacda716aa",
@@ -19836,15 +19988,16 @@
       ]
     },
     "source:docs/reference/adapter/functions/namesPhysicalKey.md": {
-      "fingerprint": "43925d291566d904de3a90021a7c4bfd0b85a3eefaed9cee47610c2f8731d2d5",
+      "fingerprint": "a8baefd9dce8ee9330ab68b8d3b0ef6138f5f18a4a1bfe8e2336956b8182d064",
       "snapshot": {
-        "docs/reference/adapter/functions/namesPhysicalKey.md": "1a64becd9c2bbd6e73e425e263798a95da66450f755027605566957398da9ebd"
+        "docs/reference/adapter/functions/namesPhysicalKey.md": "eb5cc37897fb9811ca962b7304b1b1ebee375f3a2dc801a56b33fb27e03418a0"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/functions/namesPhysicalKey.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/functions/namesPhysicalKey.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/functions/getKeyboardLayoutStore.md": {
@@ -20879,87 +21032,94 @@
       ]
     },
     "source:docs/reference/adapter/functions/bindCustomHotkeyActions.md": {
-      "fingerprint": "e1c325bbf90d38c004abee7442f2552148a383df7c82383a77f7f190d834b8b1",
+      "fingerprint": "be015417682dc5ed59eb1dc267632ff2daa217ad2666035af027e541e125309b",
       "snapshot": {
-        "docs/reference/adapter/functions/bindCustomHotkeyActions.md": "622828f9b08753a14f07c4bef6ce6ec378e04ad8fc6fee53d00c1badcff7ef0c"
+        "docs/reference/adapter/functions/bindCustomHotkeyActions.md": "35f93dbee56520bba601894ecdbde6f8908807742076eb09216172e63c6b1794"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/functions/bindCustomHotkeyActions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/functions/bindCustomHotkeyActions.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/functions/createFormatForDisplay.md": {
-      "fingerprint": "de4f395f9f9c05151f0dd52888c5554dd323f1ae0e0963bd6045c1ec19da4824",
+      "fingerprint": "261d979009134716ab9c8756e9cd9d0cf83868922f684ad92b2bcd4bc402b69d",
       "snapshot": {
-        "docs/reference/adapter/functions/createFormatForDisplay.md": "3c6feb21f702a76efbe7b6c338f78e7819efb8e142b90d062bdb7c0dc10a0c16"
+        "docs/reference/adapter/functions/createFormatForDisplay.md": "ddec4bae180fcbe3957f09dee32c786d2b13dbd19540f7476d4b308510381b5c"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/functions/createFormatForDisplay.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/functions/createFormatForDisplay.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/functions/followKeyboardLayout.md": {
-      "fingerprint": "1dca853c899ee278273525f110418a8f79b6ebd17a61b808c8fc9d1897bd3c4a",
+      "fingerprint": "bf7b70fa87c6763e607365c2c277ba982aa934a612f8fb2053575e3d44501060",
       "snapshot": {
-        "docs/reference/adapter/functions/followKeyboardLayout.md": "d7d032678fe32e7422acaf776f5f1c6269de2b93a41a7d22a440e96802f88b4d"
+        "docs/reference/adapter/functions/followKeyboardLayout.md": "766db9374b9ee1b0691522d3f7a556244c89d982c9ed1326ab24759fb0d1a106"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/functions/followKeyboardLayout.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/functions/followKeyboardLayout.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/functions/getHotkeyRegistrationViews.md": {
-      "fingerprint": "4f8c7412405d87a78685415aba51941fe4db44d599f921b927a2cac762994651",
+      "fingerprint": "d506ea4f76842afda32ea69193334901e37802f6e47c771c21c2c1fe51d65fff",
       "snapshot": {
-        "docs/reference/adapter/functions/getHotkeyRegistrationViews.md": "0f9adfd28a6d13a35d8b973d5b7a39b18dffc8f926ed0556d926d7ae0e720e56"
+        "docs/reference/adapter/functions/getHotkeyRegistrationViews.md": "2ab4278b0f9581f31056cb8ea52b3ac23a67e29c6bac178891c31a90b8373bfb"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/functions/getHotkeyRegistrationViews.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/functions/getHotkeyRegistrationViews.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/functions/getPublishedAppHotkeysStore.md": {
-      "fingerprint": "f320f011dd564d941324809b3c538fe200869b2335eeb283b214bef6f0e7785a",
+      "fingerprint": "29544e9061204ee2cce77a58e3c6b29ac32071d0bc836a4f19a7fe82238d40d2",
       "snapshot": {
-        "docs/reference/adapter/functions/getPublishedAppHotkeysStore.md": "31c0a79be7b6b15f16cbbd536cb07d8563b32e292597adbb96e2726436222cb3"
+        "docs/reference/adapter/functions/getPublishedAppHotkeysStore.md": "4c91c2ea10123d8db12bc4d9b923c75412e75bd94baa864f22fe398c633e1673"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/functions/getPublishedAppHotkeysStore.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/functions/getPublishedAppHotkeysStore.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/functions/isHotkeyHintVisible.md": {
-      "fingerprint": "a8f93c78eda5bb91f3704c96a83d3b89e33c8197f31cc8d8eeef6d45656a7f51",
+      "fingerprint": "a39c61e641c54e309c2d46e7ce9101c70f6c700188913c9d591659761afd72ba",
       "snapshot": {
-        "docs/reference/adapter/functions/isHotkeyHintVisible.md": "b0698ffb4d853f2e8070392f0631e22edc2887525f523661fcab74c1ccff2216"
+        "docs/reference/adapter/functions/isHotkeyHintVisible.md": "ec42c89e28bf3679d1cfb05de9742932fc32718886998207ef52a0f25f0313e0"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/functions/isHotkeyHintVisible.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/functions/isHotkeyHintVisible.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/functions/requireAppHotkeysStore.md": {
-      "fingerprint": "0cb144a81226a44b893da8ff95c1ea9b4ffe0c6820f96ad0bb0c75a8f27f16c3",
+      "fingerprint": "37591b2f810a2eaefc6f94776d3c80f86f53a027718785a40449121390df2887",
       "snapshot": {
-        "docs/reference/adapter/functions/requireAppHotkeysStore.md": "58c7751316e415b3b74af8d1cebcded8aac614583c219ad8893b3107d3413e56"
+        "docs/reference/adapter/functions/requireAppHotkeysStore.md": "f52e094653e5384f0ec8245391ceb2f5c647b4331da5120b1348f75cffa50016"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/functions/requireAppHotkeysStore.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/functions/requireAppHotkeysStore.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/functions/resolveMaybeGetter.md": {
@@ -20975,63 +21135,68 @@
       ]
     },
     "source:docs/reference/adapter/functions/resolveRefTarget.md": {
-      "fingerprint": "9974c3a810eade6ae684524755ab75cef4ff885d26ba2d317943722ec3c8aa99",
+      "fingerprint": "5654a44bdcf0610d91078943d725f8151352d5cc6b223a375f35e2ef66a58253",
       "snapshot": {
-        "docs/reference/adapter/functions/resolveRefTarget.md": "552147b68059aaabae36752a4f792eaa02328ff7d8325b7ff988e1b2dbfcd252"
+        "docs/reference/adapter/functions/resolveRefTarget.md": "05b27ddf616e78c3334c6487bc3a151472780e5fd8dd75d1c85780dadb383c88"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/functions/resolveRefTarget.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/functions/resolveRefTarget.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/interfaces/HotkeysContextValue.md": {
-      "fingerprint": "39c1dbdc2eecea67a69b3ec0e71e4ea5ff6779b115d063f3b69e0049b491c579",
+      "fingerprint": "8bc4511a59076f16dd42dbf1b704de6c4538231ecfd3ec578a939f209cf54436",
       "snapshot": {
-        "docs/reference/adapter/interfaces/HotkeysContextValue.md": "6acc0fb4b319c202e7768cedce2991aafe97d2b0b9037d45073c2863d44875d1"
+        "docs/reference/adapter/interfaces/HotkeysContextValue.md": "5e04133bd1cf846c1423c76ea64b53eb3b9e9e3a58ffe3c0c7f1200027fea8a3"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/interfaces/HotkeysContextValue.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/interfaces/HotkeysContextValue.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/interfaces/HotkeysDefaultOptions.md": {
-      "fingerprint": "3849b8014f7537e5b5fa934ca99cd6c20981b43570dd91f6393cc0119106a4ea",
+      "fingerprint": "90ec9d25b30fe81e5521114e06e43760e6293fb9b0c0122bfbb740d27c6c6c5b",
       "snapshot": {
-        "docs/reference/adapter/interfaces/HotkeysDefaultOptions.md": "9debac08d0918447e7fc4422cd388654cada5dbbd1e4c6456b93430a030c0bc5"
+        "docs/reference/adapter/interfaces/HotkeysDefaultOptions.md": "7a3e2c52fa3284e8d06b7b363d01052fcd00f839188bad5ac25acd613c7c26dd"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/interfaces/HotkeysDefaultOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/interfaces/HotkeysDefaultOptions.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/type-aliases/HotkeyRecorderDefaults.md": {
-      "fingerprint": "da2e7e8ff9f68a33cae7aedaf7f2668b3dfb8acc8b04e79f553ea92fc8500b6a",
+      "fingerprint": "7f266e9a909434ab2ff0b3694b32517aae7b4963ea91740d017ddc198f2c6292",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/HotkeyRecorderDefaults.md": "7829fe6e80ec4a0bc8ca6e8531977488745cee48feb8611a41fcfbb2629aaf2c"
+        "docs/reference/adapter/type-aliases/HotkeyRecorderDefaults.md": "1cb4945af0108ab0aeaafc9c62be22f51345061eedbf679c824773097a111ebc"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/type-aliases/HotkeyRecorderDefaults.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/type-aliases/HotkeyRecorderDefaults.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/adapter/type-aliases/RefTarget.md": {
-      "fingerprint": "57107b1979e0cb5468fabed9d7796c153f98b2ce7278e33cee6312ef30628b26",
+      "fingerprint": "93b46820f66b7ed0a76041696d9114ac7e0690599904ac9bfb1c02c909d42fad",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/RefTarget.md": "8f8ec16573c06e21cb16ae6b7e50844bdcb6a79b687ca10ce82e000fee3e8941"
+        "docs/reference/adapter/type-aliases/RefTarget.md": "95eb3753c6457972848f40388208ad9833440a6b45a3761524c6370f73a0ae02"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/type-aliases/RefTarget.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/type-aliases/RefTarget.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/interfaces/CustomHotkeyActions.md": {
@@ -21055,15 +21220,16 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:docs/reference/interfaces/HotkeyRegistrationsResult.md": {
-      "fingerprint": "9c1e30089cad063eceaf16e781e53597f554633ece146032dab419f8f5a2b770",
+      "fingerprint": "2b694317ab183dc1a5520842bdaed359ab547c5e3b3f3d09a40eb765c33e30e0",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyRegistrationsResult.md": "5340c4af48a821a83048e4ae32b1ed52dfa7e3121b3c8d90634c486b39f05916"
+        "docs/reference/interfaces/HotkeyRegistrationsResult.md": "16d0f08047921346ba85b3b3cf567050248e6d3a34419461a76b35a6c4c79761"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/interfaces/HotkeyRegistrationsResult.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/interfaces/HotkeyRegistrationsResult.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/interfaces/KeyIdentity.md": {
@@ -21077,15 +21243,16 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/type-aliases/HotkeyCommonOptions.md": {
-      "fingerprint": "82baf5b7e17d30984fb51d4ac3248413d25ab6df68056a88d64113fd405cf8dd",
+      "fingerprint": "0606bc67fb4e0bb33a2a8d7021a13cdc719ab477720f060832d730fa438c23f7",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyCommonOptions.md": "5b749d40e4abededfba71516f139cfc6d3d85182c485b5babf999e261ffb1853"
+        "docs/reference/type-aliases/HotkeyCommonOptions.md": "c0f2ac1ee04c7c041cfad07effa021561201402246b524829e718c7f1afaf402"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/HotkeyCommonOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/type-aliases/HotkeyCommonOptions.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/type-aliases/HotkeyEventType.md": {
@@ -21101,14 +21268,17 @@
       ]
     },
     "source:docs/reference/type-aliases/MaybeGetter.md": {
-      "fingerprint": "4eca4124ac80156216e0eeee58e7db735772f39185fe2130cc15d5429a365692",
+      "fingerprint": "3b4f76094152fa2846dca941eed0e4166ac8297b1572dbc0faa4be2b03b0850e",
       "snapshot": {
-        "docs/reference/type-aliases/MaybeGetter.md": "405e3de3e916604888b4fef52fddbd35bb1b37c24842a88d74180c0013169edf"
+        "docs/reference/type-aliases/MaybeGetter.md": "d284c4883e4f1d2449629015976054434739b42337f197e5bda28db17e024a3e"
       },
-      "head": "1a7f595fd145e732f18293cbf39856b7f8f27017",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Dispatch and sequence fixes, replace removal, and guide updates; no skill guidance changes.",
-      "evidence": ["Core, adapter and e2e suites; battery 159/159"]
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
+      "evidence": [
+        "docs/reference/type-aliases/MaybeGetter.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": {
       "fingerprint": "d4becc16f9f77bf55d4400bbc09ebf3ead5ffd984f6ea7d41ef32472909ab9fc",
@@ -23581,15 +23751,16 @@
       "evidence": ["Internal file, not exported"]
     },
     "source:docs/reference/adapter/functions/syncRecorderOptions.md": {
-      "fingerprint": "7c4a74e7b9f7be0bc2ef32ad5905a6f7801bfa2ab65a7b8a77607d1e87c01037",
+      "fingerprint": "cfdff9a8896c7ee7f8b6fc1979763c832c7fa5b2dbafdb837069979dc0565420",
       "snapshot": {
-        "docs/reference/adapter/functions/syncRecorderOptions.md": "889cb002b3ab88873b1b2d8af221e7ab7f0124fa50a13ff0d069aa2e6525089d"
+        "docs/reference/adapter/functions/syncRecorderOptions.md": "65bb8fb646204225db2c02870cebc7b179dcf2b222c5d490c346ce102b9cf3fd"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/functions/syncRecorderOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/functions/syncRecorderOptions.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:examples/alpine/createHotkeyRecorder/index.html": {
@@ -24063,15 +24234,16 @@
       "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
     },
     "source:docs/reference/adapter/functions/createFormatter.md": {
-      "fingerprint": "7b090db588a68eb7d102649bd489ffe5b3eb341d54a409f07a59cca5bf0c781d",
+      "fingerprint": "29b53fdb64f493a1607c8af9c35c8e6c76c9a9bb04f0e40563182c1f8f2a39b2",
       "snapshot": {
-        "docs/reference/adapter/functions/createFormatter.md": "4a66f22065c75aa1a11dabb1d2efc5dacbcd6cae1a664b523f81ebe6538f7bdd"
+        "docs/reference/adapter/functions/createFormatter.md": "4684fb9d89619317e9ad7d5d4c257978bb583a84a37c3f890d317c23fe031402"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/functions/createFormatter.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/functions/createFormatter.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/functions/formatForAria.md": {
@@ -24365,15 +24537,16 @@
       "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
     },
     "source:docs/reference/adapter/functions/announceLiveHotkeys.md": {
-      "fingerprint": "378fa2e81c2020c7c4c5d31620793b166d357c7c110b3504a9373fa713525ec8",
+      "fingerprint": "ba9c518fc81864e9700ab2617814cf3376b7c840ce12ca9352112d4996442e81",
       "snapshot": {
-        "docs/reference/adapter/functions/announceLiveHotkeys.md": "33d9482f4fc126996ba1e530220b6282a78d881e40ad1b6e1f5d3f9ca78b484b"
+        "docs/reference/adapter/functions/announceLiveHotkeys.md": "6da80a1c881754cd94587722e3738a804f0a10cda77a3444a0252baf303733d9"
       },
-      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
       "outcome": "no-change",
-      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
       "evidence": [
-        "Changed: docs/reference/adapter/functions/announceLiveHotkeys.md at aabc4447a325287a994a3a544127f1728d39dbca"
+        "docs/reference/adapter/functions/announceLiveHotkeys.md",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:packages/ember-hotkeys/src/_registrations.ts": {
@@ -25736,6 +25909,19 @@
       "reason": "Recorder target now cancels when its window closes; element hotkeys follow their element on focus. Skills don't cover the recorder target or listener placement, so no guidance changes",
       "evidence": [
         "Changed: e2e/browser/other-window.spec.ts at a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a"
+      ]
+    },
+    "source:packages/hotkeys/tests/trigger.test.ts": {
+      "fingerprint": "a504edcae2dc2c1cb2228a3ca22925c8a4542a01b2c4f3ff87b63dc2da4b9b1d",
+      "snapshot": {
+        "packages/hotkeys/tests/trigger.test.ts": "883763ef4750a26a355d3bfa11faed79ca78819b67707b81a1db68cecf16396b"
+      },
+      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "outcome": "no-change",
+      "reason": "Tests for trigger(), enabled getters, and call-site meta; the behavior they cover is reflected in the app-hotkeys and hotkeys-core updates.",
+      "evidence": [
+        "packages/hotkeys/tests/trigger.test.ts",
+        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
       ]
     }
   }

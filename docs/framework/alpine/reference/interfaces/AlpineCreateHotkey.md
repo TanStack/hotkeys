@@ -41,7 +41,7 @@ Registers a hotkey: a chord, a sequence, or an app hotkey.
 
 #### options?
 
-`MaybeGetter`\<[`AlpineAppHotkeyOptions`](../type-aliases/AlpineAppHotkeyOptions.md)\<`T`\>\>
+`MaybeGetter`\<`AdapterAppHotkeyOptions`\<`T`, [`AlpineHotkeyTarget`](../type-aliases/AlpineHotkeyTarget.md)\>\>
 
 ### Returns
 

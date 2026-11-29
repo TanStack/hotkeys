@@ -115,7 +115,12 @@ export function optionsEqual(left: object, right: object): boolean {
   return recordsEqual(left, right, (key, a, b) =>
     key === 'meta' && isReference(a) && isReference(b)
       ? recordsEqual(a, b, (_, x, y) => Object.is(x, y) || sameKind(x, y))
-      : Object.is(a, b),
+      : // An inline `enabled` getter is new on every render; any getter
+        // replaces another without a change to publish.
+        Object.is(a, b) ||
+        (key === 'enabled' &&
+          typeof a === 'function' &&
+          typeof b === 'function'),
   )
 }
 

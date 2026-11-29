@@ -46,7 +46,7 @@ declared meta and options, and registers nothing while unbound.
 
 #### options?
 
-`MaybeGetter`\<[`CreateAppHotkeyOptions`](../type-aliases/CreateAppHotkeyOptions.md)\<`T`\>\>
+`MaybeGetter`\<`AdapterAppHotkeyOptions`\<`T`, [`CreateHotkeyTarget`](../type-aliases/CreateHotkeyTarget.md)\>\>
 
 ### Returns
 

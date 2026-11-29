@@ -42,6 +42,7 @@ import type {
 import type {
   HotkeyCallback,
   HotkeyChord,
+  HotkeyMeta,
   HotkeySequence,
   RegisterableHotkey,
   RegisterableHotkeyChord,
@@ -217,20 +218,22 @@ export type AdapterOptionsFor<T extends RegisterableHotkey, TTarget> = [
       : AdapterChordOptions<TTarget>
 
 /**
- * Call-site options for an app hotkey. `meta` comes from the declaration.
+ * Call-site options for an app hotkey. `meta` merges over the declared meta
+ * for this registration only, such as a page-specific `name` for a shared
+ * hotkey. Registration lists show the merged meta; app hotkey lists keep the
+ * declared one.
  * Kind-specific options follow the declared default: `requireReset` for a
  * chord, `timeout` for a sequence, both for an app hotkey without a default.
  * If the user rebinds it to the other kind, options for the old kind no
  * longer apply.
  */
-export type AdapterAppHotkeyOptions<T extends AppHotkey, TTarget> = Omit<
-  [T['defaultHotkey']] extends [HotkeySequence]
-    ? AdapterSequenceOptions<TTarget>
-    : [T['defaultHotkey']] extends [HotkeyChord]
-      ? AdapterChordOptions<TTarget>
-      : AdapterCommonOptions<TTarget>,
-  'meta'
->
+export type AdapterAppHotkeyOptions<T extends AppHotkey, TTarget> = [
+  T['defaultHotkey'],
+] extends [HotkeySequence]
+  ? AdapterSequenceOptions<TTarget>
+  : [T['defaultHotkey']] extends [HotkeyChord]
+    ? AdapterChordOptions<TTarget>
+    : AdapterCommonOptions<TTarget>
 
 /**
  * One hotkey and its callback for adapter APIs such as `useHotkeys`. Chords
@@ -259,7 +262,8 @@ export type AdapterHotkeyDefinition<TTarget> =
        */
       hotkey: AppHotkey
       callback: HotkeyCallback
-      options?: Omit<AdapterCommonOptions<TTarget>, 'meta'>
+      /** `meta` merges over the declared meta for this registration only. */
+      options?: AdapterCommonOptions<TTarget>
     }
   | {
       /**
@@ -302,7 +306,7 @@ export function prepareHotkeyDefinitions<TTarget>(
 ): Array<HotkeyDefinition> {
   return definitions.map((definition) => {
     let hotkey = definition.hotkey
-    let declared = {}
+    let declared: { meta?: HotkeyMeta } = {}
     if (isAppHotkey(hotkey)) {
       const appHotkey = resolveAppHotkey(hotkey, options.appHotkeysStore)
       declared = getAppHotkeyRegistrationOptions(appHotkey)
@@ -318,6 +322,15 @@ export function prepareHotkeyDefinitions<TTarget>(
     const { target, ...merged } = definedOptions<AdapterCommonOptions<TTarget>>(
       ...layers,
     )
+    // Call-site meta adds to an app hotkey's declared meta rather than
+    // replacing it, so a page can rename a shared hotkey and keep the rest.
+    if (declared.meta && merged.meta && merged.meta !== declared.meta) {
+      merged.meta = definedOptions<HotkeyMeta>(
+        declared.meta,
+        options.commonOptions?.meta,
+        definition.options?.meta,
+      )
+    }
     // Only an omitted `target` means the document. A target that is set but
     // not there yet, such as an unmounted ref, waits like `null`.
     const resolved =

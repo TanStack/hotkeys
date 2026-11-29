@@ -301,11 +301,13 @@ export type HotkeyCallback<
 
 /**
  * Metadata for hotkey registrations, chords and sequences alike.
- * Includes `name`, `description`, and `group` by default. Extend via declaration merging:
+ * Includes `name`, `description`, and `group` by default. Extend via declaration
+ * merging on the adapter package you import from. With pnpm, `@tanstack/hotkeys`
+ * itself can't be resolved from your app, so augmenting it fails.
  *
  * @example
  * ```ts
- * declare module '@tanstack/hotkeys' {
+ * declare module '@tanstack/react-hotkeys' {
  *   interface HotkeyMeta {
  *     category?: string
  *     icon?: string

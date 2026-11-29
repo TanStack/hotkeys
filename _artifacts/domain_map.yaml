@@ -214,6 +214,23 @@ skills:
         source: docs/framework/react/guides/app-hotkeys.md
         priority: HIGH
         status: active
+      - mistake: Keeping a command palette action map beside the registrations
+        mechanism: App hotkeys hold no callback, so a palette that stores its own copy of each action drifts from the mounted components and lists actions whose components are gone.
+        wrong_pattern: "const commands = [{ id: 'doc.save', run: save }] // registered separately with useHotkey"
+        correct_pattern: 'useHotkeyRegistrations().filter((reg) => reg.options.meta?.name).map((reg) => ({ name: reg.options.meta.name, run: () => reg.trigger() }))'
+        source: src/hotkey-manager.ts (trigger); docs/framework/react/guides/cheat-sheet-ui-helpers.md
+        priority: HIGH
+        status: active
+        skills:
+          - app-hotkeys
+          - hotkeys-core
+      - mistake: Declaring a copy of a shared hotkey per page
+        mechanism: One app hotkey per page splits the user's custom binding and settings row for what is one shortcut.
+        wrong_pattern: "defineAppHotkeys({ 'tables.search': { hotkey: 'Shift+F' }, 'roles.search': { hotkey: 'Shift+F' } })"
+        correct_pattern: "useHotkey(appHotkeys['list.search'], focus, { meta: { name: 'Search tables' } })"
+        source: src/adapter.ts (prepareHotkeyDefinitions)
+        priority: MEDIUM
+        status: active
       - mistake: Registering the app hotkey value instead of the app hotkey
         mechanism: The declared default ignores the user custom hotkey, and the registration loses its id, meta, scope, and options, so the list reports it as inactive.
         wrong_pattern: useHotkey(appHotkeys['doc.save'].hotkey as HotkeyChord, save)

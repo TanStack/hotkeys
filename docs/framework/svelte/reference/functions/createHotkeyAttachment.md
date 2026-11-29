@@ -39,7 +39,7 @@ or `''` registers nothing, for an optional shortcut.
 
 #### options?
 
-`MaybeGetter`\<[`CreateAppHotkeyOptions`](../type-aliases/CreateAppHotkeyOptions.md)\<`T`\>\>
+`MaybeGetter`\<`AdapterAppHotkeyOptions`\<`T`, [`CreateHotkeyTarget`](../type-aliases/CreateHotkeyTarget.md)\>\>
 
 ### Returns
 
