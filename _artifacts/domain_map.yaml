@@ -224,6 +224,13 @@ skills:
         skills:
           - app-hotkeys
           - hotkeys-core
+      - mistake: Splitting declarations with satisfies instead of nested defineAppHotkeys
+        mechanism: '`as const satisfies Record<string, AppHotkeyInput>` checks hotkey strings but not kind-specific options, so a `timeout` on a chord fails only at the final defineAppHotkeys call, far from the file that declares it.'
+        wrong_pattern: "export const editorHotkeys = { 'editor.format': { hotkey: 'Mod+Shift+F' } } as const satisfies Record<string, AppHotkeyInput>"
+        correct_pattern: "export const editorHotkeys = defineAppHotkeys({ 'editor.format': { hotkey: 'Mod+Shift+F' } }); defineAppHotkeys({ ...editorHotkeys })"
+        source: src/app-hotkeys.ts (DefinedAppHotkeys); docs/framework/react/guides/app-hotkeys.md#split-declarations-across-files
+        priority: MEDIUM
+        status: active
       - mistake: Declaring a copy of a shared hotkey per page
         mechanism: One app hotkey per page splits the user's custom binding and settings row for what is one shortcut.
         wrong_pattern: "defineAppHotkeys({ 'tables.search': { hotkey: 'Shift+F' }, 'roles.search': { hotkey: 'Shift+F' } })"

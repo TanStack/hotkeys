@@ -49,7 +49,7 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
 | 12  | A second copy of @tanstack/hotkeys                | MEDIUM   | src/_manager-ref.ts                 | —                                 |
 | 13  | Testing without a fixed platform                  | MEDIUM   | src/platform.ts, runtime probe      | —                                 |
 
-### app-hotkeys (10 failure modes)
+### app-hotkeys (11 failure modes)
 
 | #   | Mistake                                          | Priority | Source                             | Cross-skill?         |
 | --- | ------------------------------------------------ | -------- | ---------------------------------- | -------------------- |
@@ -63,6 +63,7 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
 | 8   | Rewriting recorded physical bindings             | MEDIUM   | sensible-defaults.md               | —                    |
 | 9   | A palette that keeps its own action map          | HIGH     | src/hotkey-manager.ts (trigger)    | hotkeys-core         |
 | 10  | Declaring a copy of a shared hotkey per page     | MEDIUM   | src/adapter.ts (call-site meta)    | —                    |
+| 11  | Splitting declarations with `satisfies`          | MEDIUM   | src/app-hotkeys.ts (nested define) | —                    |
 
 ### Framework skills
 
@@ -217,3 +218,9 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
 - **Source:** branch `feat/hotkey-trigger` from `7cf53a0c`. Registration views, registration handles, and `HotkeyManager` gain `trigger()`, which runs the registered callback without a key press with the key press's context, a synthetic event for the hotkey when none is passed, and only `enabled` checked. The devtools Trigger button uses it. App hotkey registrations accept call-site `meta`, merged over the declared meta for that registration only. `enabled` accepts a getter, read on each key press, on `trigger()`, and when views report `status`.
 - **Changes:** `app-hotkeys` gains two pitfalls: a command palette runs registrations with `view.trigger()` instead of keeping its own action map, and a shared hotkey gets a page-specific name with call-site `meta` instead of a copy per page. `hotkeys-core` gains a table row for a palette that copies each shortcut's action. `references/scopes.md` describes `'disabled'` for getters. `domain_map.yaml` records both failure modes. Framework skills are unchanged: none claims `meta` comes only from the declaration, and Vue already resolves a getter `enabled` as a reactive source. `skill_tree.yaml` is unchanged.
 - **Checks:** `packages/hotkeys/tests/trigger.test.ts` covers `trigger()`, getters, and the meta merge; React and Preact app hotkey tests cover call-site meta through an adapter. `intent validate` passes. Not run: fresh-consumer sessions.
+
+### Source sync — 2026-11-29 — app hotkeys split across files
+
+- **Source:** branch `feat/nested-app-hotkeys` from `00217cf3`. `defineAppHotkeys` accepts the app hotkeys of another `defineAppHotkeys` call. Spread-in entries keep their id and the kind of their default, and skip the option check that their own call already ran. An entry that replaces a spread-in `hotkey` or `options` is checked like any other declaration. Types only; no runtime change.
+- **Changes:** `app-hotkeys` gains a pitfall: split a large catalog with nested `defineAppHotkeys` calls instead of `as const satisfies Record<string, AppHotkeyInput>`, which defers the kind-specific option check to the final call. Every framework's `app-hotkeys.md` guide gains a "Split declarations across files" section. `domain_map.yaml` records the failure mode. Framework skills and `skill_tree.yaml` are unchanged: no framework skill shows split declarations.
+- **Checks:** `packages/hotkeys/tests/app-hotkeys.test.ts` covers spread-in types, a renamed entry, and option errors beside spread-in entries; `app-hotkeys-type-performance.test.ts` spreads 100 entries. `intent validate` passes. Not run: fresh-consumer sessions.

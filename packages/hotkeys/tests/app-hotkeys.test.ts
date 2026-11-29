@@ -104,6 +104,79 @@ describe('defineAppHotkeys', () => {
     })
   })
 
+  it('accepts the app hotkeys of another call, keeping their types', () => {
+    const profileHotkeys = defineAppHotkeys({
+      'profile.edit': { hotkey: 'Mod+E', meta: { name: 'Edit profile' } },
+    })
+    const combined = defineAppHotkeys({
+      ...appHotkeys,
+      ...profileHotkeys,
+      'help.open': { hotkey: 'Shift+?' },
+      renamed: appHotkeys['nav.home'],
+    })
+
+    expect(combined['nav.home']).toMatchObject({
+      '~appHotkey': true,
+      id: 'nav.home',
+      hotkey: ['G', 'H'],
+      defaultHotkey: ['G', 'H'],
+      meta: { name: 'Go home' },
+      options: { timeout: 500 },
+    })
+    expect(combined['profile.edit'].meta).toEqual({ name: 'Edit profile' })
+    expect(combined.renamed.id).toBe('renamed')
+
+    expectTypeOf(combined['doc.save']).toEqualTypeOf<
+      AppHotkey<'doc.save', HotkeyChord>
+    >()
+    expectTypeOf(combined['nav.home']).toEqualTypeOf<
+      AppHotkey<'nav.home', HotkeySequence>
+    >()
+    expectTypeOf(combined['palette.open']).toEqualTypeOf<
+      AppHotkey<'palette.open', null>
+    >()
+    expectTypeOf(combined['profile.edit']).toEqualTypeOf<
+      AppHotkey<'profile.edit', HotkeyChord>
+    >()
+    expectTypeOf(combined['help.open']).toEqualTypeOf<
+      AppHotkey<'help.open', HotkeyChord>
+    >()
+    expectTypeOf(combined.renamed).toEqualTypeOf<
+      AppHotkey<'renamed', HotkeySequence>
+    >()
+    defineAppHotkeys({
+      ...appHotkeys,
+      // @ts-expect-error timeout applies only to sequences
+      a: { hotkey: 'Mod+S', options: { timeout: 500 } },
+    })
+  })
+
+  it('checks a spread-in app hotkey whose hotkey or options change', () => {
+    const changed = defineAppHotkeys({
+      sequence: { ...appHotkeys['doc.save'], hotkey: ['G', 'S'] },
+      chord: { ...appHotkeys['doc.save'], options: { requireReset: false } },
+      unbound: { ...appHotkeys['nav.home'], hotkey: null },
+    })
+    expectTypeOf(changed.unbound).toEqualTypeOf<AppHotkey<'unbound', null>>()
+    expect(changed.sequence.defaultHotkey).toEqual(['G', 'S'])
+    expectTypeOf(changed.sequence).toEqualTypeOf<
+      AppHotkey<'sequence', HotkeySequence>
+    >()
+    expectTypeOf(changed.chord).toEqualTypeOf<AppHotkey<'chord', HotkeyChord>>()
+    defineAppHotkeys({
+      // @ts-expect-error timeout applies only to sequences
+      a: { ...appHotkeys['doc.save'], options: { timeout: 500 } },
+    })
+    defineAppHotkeys({
+      b: {
+        ...appHotkeys['doc.save'],
+        hotkey: ['G', 'H'],
+        // @ts-expect-error requireReset applies only to chords
+        options: { requireReset: true },
+      },
+    })
+  })
+
   it('isAppHotkey distinguishes app hotkeys from hotkeys', () => {
     expect(isAppHotkey(appHotkeys['doc.save'])).toBe(true)
     expect(isAppHotkey('Mod+S')).toBe(false)

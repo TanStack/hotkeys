@@ -118,14 +118,23 @@ type StrictOptions<TOptions, TAllowed> = TOptions extends object
  * takes seconds and gigabytes for a few dozen entries.
  */
 type ValidatedAppHotkeyInputs<T> = {
-  [K in keyof T]: T[K] extends { hotkey: infer THotkey }
-    ? {
-        options?: StrictOptions<
-          T[K] extends { options: infer TOptions } ? TOptions : {},
-          AllowedOptions<THotkey>
-        >
-      }
-    : never
+  [K in keyof T]: T[K] extends AppHotkey
+    ? [AppHotkeyOptions] extends [NonNullable<T[K]['options']>]
+      ? unknown
+      : {
+          options?: StrictOptions<
+            T[K]['options'],
+            AllowedOptions<DeclaredDefaultKind<T[K]>>
+          >
+        }
+    : T[K] extends { hotkey: infer THotkey }
+      ? {
+          options?: StrictOptions<
+            T[K] extends { options: infer TOptions } ? TOptions : {},
+            AllowedOptions<THotkey>
+          >
+        }
+      : never
 }
 
 /** The kind of a declared default hotkey; a one-step sequence is a chord. */
@@ -137,13 +146,27 @@ export type AppHotkeyDefaultKind<THotkey> = THotkey extends null
       ? HotkeySequence
       : HotkeyChord
 
-/** The app hotkeys returned by `defineAppHotkeys` for a declaration object. */
+/**
+ * The app hotkeys returned by `defineAppHotkeys` for a declaration object. An
+ * entry that is already an app hotkey, spread in from another
+ * `defineAppHotkeys` call, keeps the kind of its default. Spread the results
+ * of `defineAppHotkeys`, not app hotkeys read from a store: their `hotkey` is
+ * the user's custom hotkey, which would become the new default.
+ */
 export type DefinedAppHotkeys<T extends Record<string, AppHotkeyInput>> = {
-  readonly [K in keyof T & string]: AppHotkey<
-    K,
-    AppHotkeyDefaultKind<T[K]['hotkey']>
-  >
+  readonly [K in keyof T & string]: AppHotkey<K, DeclaredDefaultKind<T[K]>>
 }
+
+/**
+ * The default kind of one declaration. A spread-in app hotkey keeps its own
+ * kind unless the declaration replaces its `hotkey`.
+ */
+type DeclaredDefaultKind<TInput extends AppHotkeyInput> =
+  TInput extends AppHotkey<string, infer TDefault>
+    ? [Hotkey | null] extends [TInput['hotkey']]
+      ? TDefault
+      : AppHotkeyDefaultKind<TInput['hotkey']>
+    : AppHotkeyDefaultKind<TInput['hotkey']>
 
 export type { Register } from './register'
 

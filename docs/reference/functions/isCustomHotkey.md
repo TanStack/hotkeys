@@ -9,7 +9,7 @@ title: isCustomHotkey
 function isCustomHotkey(appHotkey, platform?): boolean;
 ```
 
-Defined in: [app-hotkeys.ts:232](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L232)
+Defined in: [app-hotkeys.ts:255](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L255)
 
 Whether an app hotkey's effective hotkey differs from its default.
 
