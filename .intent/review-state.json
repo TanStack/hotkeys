@@ -26004,16 +26004,15 @@
       ]
     },
     "source:packages/hotkeys/tests/app-hotkeys-editor-latency.test.ts": {
-      "fingerprint": "c8d025e24898ad2ad74512741712ceb82157c21fcc1b9dcb9bb9d47a15dcf4f6",
+      "fingerprint": "9f0c800b66e1cc4e2fd9a65a898a06dadea0b8e0f062c317a05245ffcfc0f5e0",
       "snapshot": {
-        "packages/hotkeys/tests/app-hotkeys-editor-latency.test.ts": "c90e222f79bae079d50bd37ce7ac60d0c3da55390e229729f01a163b207f5b38"
+        "packages/hotkeys/tests/app-hotkeys-editor-latency.test.ts": "9e8673aca942c61d2dc48029602074af8042780d0945c54b4114a63150d93334"
       },
-      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
+      "head": "797b66878a61cc10483f987bc94e207d13fa5667",
       "outcome": "no-change",
-      "reason": "Tests for editor latency, the generic id lookup, and the factory test argument type; no skill covers test files.",
+      "reason": "Latency test made lighter for CI: fewer runs, longer timeout, 4x threshold; no guidance change.",
       "evidence": [
-        "packages/hotkeys/tests/app-hotkeys-editor-latency.test.ts",
-        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
+        "Changed: packages/hotkeys/tests/app-hotkeys-editor-latency.test.ts at 797b66878a61cc10483f987bc94e207d13fa5667"
       ]
     }
   }

@@ -117,15 +117,19 @@ describe('defineAppHotkeys editor latency', () => {
     typeHotkey('satisfies')
     let satisfies = Infinity
     let define = Infinity
-    for (let run = 0; run < 3; run++) {
+    let checked = { errors: 0, completions: 0 }
+    for (let run = 0; run < 2; run++) {
       satisfies = Math.min(satisfies, typeHotkey('satisfies').slowest)
-      define = Math.min(define, typeHotkey('define').slowest)
+      const result = typeHotkey('define')
+      define = Math.min(define, result.slowest)
+      checked = result
     }
     // The partial hotkey is an error and the chords are offered, so the
     // language service checked the call rather than an `any`.
-    const checked = typeHotkey('define')
     expect(checked.errors).toBe(1)
     expect(checked.completions).toBeGreaterThan(1000)
-    expect(define / satisfies).toBeLessThan(3)
-  }, 60_000)
+    // About 0.8 with this fix and 8.4 without it.
+    expect(define / satisfies).toBeLessThan(4)
+    // Shared CI runners check this many times slower than a laptop.
+  }, 180_000)
 })
