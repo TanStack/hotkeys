@@ -8206,15 +8206,15 @@
       "evidence": ["packages/vue-hotkeys/tests/platform.test.ts"]
     },
     "source:.github/workflows/e2e.yml": {
-      "fingerprint": "655273267b82fd303ff283293c9ee4e30fd8524217b787c756b233d2f298c58d",
+      "fingerprint": "a0b0e4684a406341e23c1b7b517e1bad2a2d1136c69b3102049f971340e10a2d",
       "snapshot": {
-        ".github/workflows/e2e.yml": "e8db2697917e4729195f70791ae7cd579f0a5ffe52dcb42875cf4a123185ecba"
+        ".github/workflows/e2e.yml": "0f19d5a81fdd9806f966f52ef2c5fed904a5253740304a84470b264e09c4665d"
       },
-      "head": "de4bf303a796095f126a830b198068b3eb3e1fc2",
+      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
       "outcome": "no-change",
-      "reason": "CI workflow TanStack/config hash pin updates; no library API or skill changes.",
+      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
       "evidence": [
-        "Changed: .github/workflows/e2e.yml at de4bf303a796095f126a830b198068b3eb3e1fc2"
+        "Changed: .github/workflows/e2e.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
       ]
     },
     "source:.prettierignore": {
@@ -17870,27 +17870,27 @@
       ]
     },
     "source:.github/workflows/e2e-flaky.yml": {
-      "fingerprint": "1de02f57ff94aa9765047e2db59e42e66a4aa11f294d1ca56a371c68ff26845e",
+      "fingerprint": "ae01fcb2f70d4b3f970602d70c4bee24727a3bf98204108cc070b7fb6a5bbaca",
       "snapshot": {
-        ".github/workflows/e2e-flaky.yml": "8bf9c5a0d4d1d1062846523ed94bdfb08398015142dd22ff6e812fafcd037938"
+        ".github/workflows/e2e-flaky.yml": "4e762d4c9f63c4087b94a2f70b7eea2f4ceb000f84abdf0bc75a6f66a239a14e"
       },
-      "head": "de4bf303a796095f126a830b198068b3eb3e1fc2",
+      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
       "outcome": "no-change",
-      "reason": "CI workflow TanStack/config hash pin updates; no library API or skill changes.",
+      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
       "evidence": [
-        "Changed: .github/workflows/e2e-flaky.yml at de4bf303a796095f126a830b198068b3eb3e1fc2"
+        "Changed: .github/workflows/e2e-flaky.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
       ]
     },
     "source:.github/workflows/e2e-platforms.yml": {
-      "fingerprint": "feb923f76a53072ad279d6609a020e3ae831329ea99e582165487198812190e1",
+      "fingerprint": "90e7f4866a0f271cddce576289d0da22f0f2b803a82dcb99219a32173016dae3",
       "snapshot": {
-        ".github/workflows/e2e-platforms.yml": "62c22f294db918dc07fb386c6063df92d989b7cd9664fae2fba897bce47bc4bc"
+        ".github/workflows/e2e-platforms.yml": "76f0ab6d3a3610b78126cfff89b9d43af2a6e716c9f852e9cee56d3ae4d7c77d"
       },
-      "head": "de4bf303a796095f126a830b198068b3eb3e1fc2",
+      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
       "outcome": "no-change",
-      "reason": "CI workflow TanStack/config hash pin updates; no library API or skill changes.",
+      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
       "evidence": [
-        "Changed: .github/workflows/e2e-platforms.yml at de4bf303a796095f126a830b198068b3eb3e1fc2"
+        "Changed: .github/workflows/e2e-platforms.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
       ]
     },
     "source:e2e/adapters/adapters.spec.ts": {
@@ -18792,15 +18792,15 @@
       ]
     },
     "source:.github/workflows/nightly.yml": {
-      "fingerprint": "cac9c9d20c5127a79ff67735fc996de9c897848f57bae69cbda4cbf539335ba8",
+      "fingerprint": "e4cc477e99385d4d3e73433c72985efe58a9d35c7e3cf9ff64b21bfbfe8e0e7a",
       "snapshot": {
-        ".github/workflows/nightly.yml": "91bcd2e72a26f7c50f66e9c9933387bf5b57a11b351922b675abf628f17d9f00"
+        ".github/workflows/nightly.yml": "5d8cf81e0f08182e36666e1eb5eab9935734cc8d1982de22c318c2f8415c018d"
       },
-      "head": "de4bf303a796095f126a830b198068b3eb3e1fc2",
+      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
       "outcome": "no-change",
-      "reason": "CI workflow TanStack/config hash pin updates; no library API or skill changes.",
+      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
       "evidence": [
-        "Changed: .github/workflows/nightly.yml at de4bf303a796095f126a830b198068b3eb3e1fc2"
+        "Changed: .github/workflows/nightly.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
       ]
     },
     "source:e2e/native/ibus.spec.ts": {
@@ -19400,39 +19400,39 @@
       "evidence": [".github/renovate.json"]
     },
     "source:.github/workflows/autofix.yml": {
-      "fingerprint": "7c4629838c1e7e7e8c3d7e8a8cf42c5df5552e666fc630d86e8f6ce78a0aae18",
+      "fingerprint": "f1c558f38d8a061820bc6f2699441591481515ff9f9aa89f6bdf7e03305bb2a7",
       "snapshot": {
-        ".github/workflows/autofix.yml": "e5ba989d1c921d86d1b3aa76f8151085497fa5d575211664136e7ad0e83cd09a"
+        ".github/workflows/autofix.yml": "ec73c6d051426c540e360fbf79dcc13ba81cb1cc0ec3184d4b5df30be1e4b2b3"
       },
-      "head": "de4bf303a796095f126a830b198068b3eb3e1fc2",
+      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
       "outcome": "no-change",
-      "reason": "CI workflow TanStack/config hash pin updates; no library API or skill changes.",
+      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
       "evidence": [
-        "Changed: .github/workflows/autofix.yml at de4bf303a796095f126a830b198068b3eb3e1fc2"
+        "Changed: .github/workflows/autofix.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
       ]
     },
     "source:.github/workflows/pr.yml": {
-      "fingerprint": "029b6d7671610a8d8d4d41e6e1c5bc80a96b6e32e60eccd93a10a06d9773cdfb",
+      "fingerprint": "38f05e716e273ea1340499c9dea5300440b848d257231e7b72f5a38473ccc02e",
       "snapshot": {
-        ".github/workflows/pr.yml": "2d7e5a1639ede23b854b33c0eaf4bd23e108ce96a8b80fe359603d6c5b2fd0cd"
+        ".github/workflows/pr.yml": "14cb7090ac64737e97084d65c011eb9b9f9b1307d8f2b1d8fed037f756a6b5cd"
       },
-      "head": "de4bf303a796095f126a830b198068b3eb3e1fc2",
+      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
       "outcome": "no-change",
-      "reason": "CI workflow TanStack/config hash pin updates; no library API or skill changes.",
+      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
       "evidence": [
-        "Changed: .github/workflows/pr.yml at de4bf303a796095f126a830b198068b3eb3e1fc2"
+        "Changed: .github/workflows/pr.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
       ]
     },
     "source:.github/workflows/release.yml": {
-      "fingerprint": "9c5e1483d2e1a6b6597cbb3e23d1b6796cb0cfd5eef94ffd44a0cfec62d22ed6",
+      "fingerprint": "c8756ff3b78fc2b1e0418e1a8b8debdeb8f08825e25e0487166814991a3d12a5",
       "snapshot": {
-        ".github/workflows/release.yml": "e561f00c5194018063bed48248c37494ad9535b167879969161fe2fc8e383b2c"
+        ".github/workflows/release.yml": "4e9de346bab1bf82e2802dc5b46c1cd12e26667b21dff91b17de5ca691204862"
       },
-      "head": "de4bf303a796095f126a830b198068b3eb3e1fc2",
+      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
       "outcome": "no-change",
-      "reason": "CI workflow TanStack/config hash pin updates; no library API or skill changes.",
+      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
       "evidence": [
-        "Changed: .github/workflows/release.yml at de4bf303a796095f126a830b198068b3eb3e1fc2"
+        "Changed: .github/workflows/release.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
       ]
     },
     "source:.github/workflows/zizmor.yml": {
@@ -23523,14 +23523,16 @@
       "evidence": ["packages/hotkeys/tests/invariants/recorder-layouts.test.ts"]
     },
     "source:.github/workflows/ember-compat.yml": {
-      "fingerprint": "3f32465e4aa29188af13c6fe90ed8eb2cc03d54f284433d483496a48001665eb",
+      "fingerprint": "7040151f08770516a0f3c8197afb249d719c90ca0e45bcb8b0dcb736be8e73cf",
       "snapshot": {
-        ".github/workflows/ember-compat.yml": "491a0ec1fc145f6555d6f2e86c14b8a847ba2929670ffddd8111f9f2bf40ef62"
+        ".github/workflows/ember-compat.yml": "8962771b736a8d8e4a2d46741389a60eef9a4b34519654adae893f05b27ec22e"
       },
-      "head": "a0d13335f6d9976ac25ead467b4658185c741b51",
-      "outcome": "out-of-scope",
-      "reason": "Source, test, CI, or generated docs change; the skills that cover it were reviewed in their own items.",
-      "evidence": [".github/workflows/ember-compat.yml"]
+      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
+      "outcome": "no-change",
+      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
+      "evidence": [
+        "Changed: .github/workflows/ember-compat.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
+      ]
     },
     "source:docs/framework/alpine/reference/functions/hotkeyDirective.md": {
       "fingerprint": "5b0a44d19d2e7d38f5428372b4de094e537c678519786c1daf154239d24e89e6",
