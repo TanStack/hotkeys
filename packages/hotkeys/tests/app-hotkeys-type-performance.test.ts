@@ -320,3 +320,19 @@ describe('defineAppHotkeys with many entries', () => {
     >()
   })
 })
+
+describe('defineAppHotkeys with many spread-in entries', () => {
+  it('keeps each entry typed by id and kind', () => {
+    const combined = defineAppHotkeys({
+      ...appHotkeys,
+      'help.open': { hotkey: 'Shift+?' },
+    })
+    expect(Object.keys(combined)).toHaveLength(101)
+    expectTypeOf(combined['chord.49']).toEqualTypeOf<
+      AppHotkey<'chord.49', HotkeyChord>
+    >()
+    expectTypeOf(combined['sequence.49']).toEqualTypeOf<
+      AppHotkey<'sequence.49', HotkeySequence>
+    >()
+  })
+})

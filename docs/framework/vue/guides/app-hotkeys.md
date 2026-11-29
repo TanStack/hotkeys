@@ -45,6 +45,32 @@ declare module '@tanstack/vue-hotkeys' {
 
 The `Register` module augmentation enables autocomplete and type checking for `useAppHotkeys()`, `useCustomHotkeys()`, and `CustomHotkeys`.
 
+### Split declarations across files
+
+A large app can declare its hotkeys next to the features that own them. Call `defineAppHotkeys` in each file, then spread the results into the one object you register:
+
+```ts
+// features/editor/hotkeys.ts
+import { defineAppHotkeys } from '@tanstack/vue-hotkeys'
+
+export const editorHotkeys = defineAppHotkeys({
+  'editor.format': { hotkey: 'Mod+Shift+F', meta: { name: 'Format document' } },
+})
+```
+
+```ts
+// app-hotkeys.ts
+import { defineAppHotkeys } from '@tanstack/vue-hotkeys'
+import { editorHotkeys } from './features/editor/hotkeys'
+
+export const appHotkeys = defineAppHotkeys({
+  ...editorHotkeys,
+  'palette.open': { hotkey: null, meta: { name: 'Command palette' } },
+})
+```
+
+Each file's call checks its own declarations, so a mismatched option is a type error in that file. Spread-in entries keep their id and the kind of their default. Register and provide only the combined object, since a file's own object lists only that file's hotkeys. A later spread replaces an entry with the same id without an error, so keep ids unique across files.
+
 ## Provide app hotkeys
 
 Pass the declarations to the root `HotkeysProvider`. See [Provide app hotkeys](./hotkeys-provider-and-scopes#provide-app-hotkeys):
