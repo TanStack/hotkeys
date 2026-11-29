@@ -181,6 +181,35 @@ describe('matchesKeyboardEvent', () => {
     })
   })
 
+  describe('with chord objects', () => {
+    it('matches a chord object as register reads it', () => {
+      const event = createKeyboardEvent('s', { metaKey: true })
+      expect(matchesKeyboardEvent(event, { key: 'S', mod: true }, 'mac')).toBe(
+        true,
+      )
+      expect(matchesKeyboardEvent(event, { key: 's', meta: true }, 'mac')).toBe(
+        true,
+      )
+      expect(
+        matchesKeyboardEvent(event, { key: 'S', mod: true }, 'windows'),
+      ).toBe(false)
+    })
+
+    it('matches a physical chord object', () => {
+      const event = createKeyboardEvent('s', { ctrlKey: true })
+      expect(
+        matchesKeyboardEvent(event, { code: 'KeyS', mod: true }, 'linux'),
+      ).toBe(true)
+      expect(
+        matchesKeyboardEvent(
+          event,
+          { code: 'KeyS', mod: true, shift: true },
+          'linux',
+        ),
+      ).toBe(false)
+    })
+  })
+
   describe('event.code fallback for letter keys', () => {
     it('should fallback to event.code when event.key produces special character (macOS Option+T)', () => {
       // Simulate macOS Option+T where event.key is '†' but event.code is 'KeyT'
@@ -2233,6 +2262,23 @@ describe('areHotkeysEqual', () => {
 })
 
 describe('createHotkeyChordHandler', () => {
+  it('accepts a chord object and reports it as register does', () => {
+    const callback = vi.fn()
+    const handler = createHotkeyChordHandler(
+      { key: 's', mod: true },
+      callback,
+      {
+        platform: 'mac',
+      },
+    )
+    const event = createKeyboardEvent('s', { metaKey: true })
+    handler(event)
+    expect(callback).toHaveBeenCalledWith(
+      event,
+      expect.objectContaining({ kind: 'chord', hotkey: 'Meta+S' }),
+    )
+  })
+
   it('should call callback with event and context when hotkey matches', () => {
     const callback = vi.fn()
     const handler = createHotkeyChordHandler('Mod+S', callback, {

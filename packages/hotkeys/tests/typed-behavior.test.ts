@@ -490,7 +490,7 @@ describe('typed hotkeys and real events', { timeout: 120_000 }, () => {
       {
         "fired": "521107fc5cde7e55",
         "recorded": "b6c6180e6b95f438",
-        "recorders": "d41678909cd59a0e",
+        "recorders": "1e1e01a6b49575db",
       }
     `)
   })

@@ -11,9 +11,23 @@ import type {
   HotkeyChordCallbackContext,
   ParsedHotkeyChord,
   RegisterableHotkey,
+  RegisterableHotkeyChord,
   RegisterableHotkeySequence,
 } from './hotkey.types'
 import type { HotkeyPlatform } from './platform'
+
+/**
+ * Parses a chord string or chord object. A parsed chord, which lists its
+ * `modifiers`, is used as given, so matching it stays cheap.
+ */
+function toParsedChord(
+  chord: RegisterableHotkeyChord | ParsedHotkeyChord,
+  platform: HotkeyPlatform,
+): ParsedHotkeyChord {
+  return typeof chord === 'object' && 'modifiers' in chord
+    ? chord
+    : parseHotkey(chord, platform)
+}
 
 /**
  * Checks if a KeyboardEvent matches a hotkey.
@@ -42,8 +56,12 @@ import type { HotkeyPlatform } from './platform'
  * but `I` fires on the `ı` key. Keys pressed while an input method editor is
  * composing match nothing.
  *
+ * A chord object is read as `register` reads it, so one with a physical key
+ * in `key`, such as `{ key: '[KeyS]' }`, throws. Use `code: 'KeyS'` instead.
+ *
  * @param event - The KeyboardEvent to check
- * @param chord - The chord string or parsed chord to match against
+ * @param chord - The chord to match against: a string, a chord object as
+ * `register` takes it, or a parsed chord
  * @param platform - The target platform for resolving 'Mod' (defaults to auto-detection)
  * @returns True if the event matches the chord
  *
@@ -59,11 +77,10 @@ import type { HotkeyPlatform } from './platform'
  */
 export function matchesKeyboardEvent(
   event: KeyboardEvent,
-  chord: HotkeyChord | ParsedHotkeyChord,
+  chord: RegisterableHotkeyChord | ParsedHotkeyChord,
   platform: HotkeyPlatform = detectPlatform(),
 ): boolean {
-  const parsed =
-    typeof chord === 'string' ? parseHotkey(chord, platform) : chord
+  const parsed = toParsedChord(chord, platform)
   // Registrations always have a key; a chord passed here may not.
   if (!chordHasKey(parsed)) return false
   return matchKeyboardEvent(event, parsed, platform).matched
@@ -85,7 +102,8 @@ export interface CreateHotkeyChordHandlerOptions {
  * Creates a keyboard event handler that calls the callback when the chord
  * matches. For sequences, use `createSequenceMatcher`.
  *
- * @param chord - The chord string or parsed chord to match
+ * @param chord - The chord to match: a string, a chord object as `register`
+ * takes it, or a parsed chord
  * @param callback - The function to call when the hotkey matches
  * @param options - Options for matching and handling
  * @returns A function that can be used as an event handler
@@ -101,17 +119,17 @@ export interface CreateHotkeyChordHandlerOptions {
  * ```
  */
 export function createHotkeyChordHandler(
-  chord: HotkeyChord | ParsedHotkeyChord,
+  chord: RegisterableHotkeyChord | ParsedHotkeyChord,
   callback: HotkeyCallback<HotkeyChordCallbackContext>,
   options: CreateHotkeyChordHandlerOptions = {},
 ): (event: KeyboardEvent) => void {
   const { preventDefault = true, stopPropagation = true, platform } = options
   const resolvedPlatform = platform ?? detectPlatform()
 
+  const parsed = toParsedChord(chord, resolvedPlatform)
+  // As register reports it: strings as written, objects formatted
   const hotkeyString: HotkeyChord =
-    typeof chord === 'string' ? chord : (formatHotkey(chord) as HotkeyChord)
-  const parsed =
-    typeof chord === 'string' ? parseHotkey(chord, resolvedPlatform) : chord
+    typeof chord === 'string' ? chord : (formatHotkey(parsed) as HotkeyChord)
 
   const context: HotkeyChordCallbackContext = {
     kind: 'chord',

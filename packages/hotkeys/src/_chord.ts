@@ -19,11 +19,15 @@ export function modifierAlias(token: string): ResolvableModifier | undefined {
   return ownValue(MODIFIER_ALIASES, token.toLowerCase())
 }
 
-/** Splits modifier tokens while retaining a trailing literal plus: `Control++` → `['Control', '+']`. */
+/**
+ * Splits modifier tokens while retaining a trailing literal plus:
+ * `Control++` → `['Control', '+']`. The plus key is `+` alone or after the `+`
+ * that separates it, so `Control+` has an empty key: `['Control', '']`.
+ */
 export function splitChordParts(hotkey: string): Array<string> {
-  if (!hotkey.endsWith('+')) return hotkey.split('+')
-  const parts = hotkey.slice(0, -1).split('+')
-  if (parts.at(-1) === '') parts.pop()
+  if (hotkey === '+') return ['+']
+  if (!hotkey.endsWith('++')) return hotkey.split('+')
+  const parts = hotkey.slice(0, -2).split('+')
   parts.push('+')
   return parts
 }

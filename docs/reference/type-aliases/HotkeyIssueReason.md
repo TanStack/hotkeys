@@ -15,12 +15,13 @@ type HotkeyIssueReason =
   | "unknown-key";
 ```
 
-Defined in: [validate.ts:196](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/validate.ts#L196)
+Defined in: [validate.ts:197](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/validate.ts#L197)
 
 Why a hotkey is invalid or may never fire:
 
 - `'empty'`: the hotkey or sequence is empty.
-- `'empty-part'`: a part between `+` signs is empty or whitespace.
+- `'empty-part'`: a part between `+` signs is empty or whitespace, or a
+  modifier has no key after it, as in `Mod+`. The plus key is `Mod++`.
 - `'unknown-modifier'`: a modifier isn't one the library knows, such as `Ctl`.
 - `'invalid-physical-key'`: a bracketed key isn't a `KeyboardEvent.code`.
 - `'modifier-only'`: the key is a modifier, such as `Shift` or `[ShiftLeft]`.

@@ -26,7 +26,7 @@
       ]
     },
     "skill:packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": {
-      "fingerprint": "3d4c70de8ce959d565dc712f666b094804bef80c0f449b7fadbb280470bc8278",
+      "fingerprint": "4f6f00766e2bda6047450cebecb1eb5afad1e481fb0f12440072f24e2d35c61c",
       "snapshot": {
         "docs/framework/angular/guides/provide-hotkeys-and-scopes.md": "2cf7b561968f2caf257fd4676221a4f89f26ee039560b03c6731d37e851b0239",
         "docs/framework/angular/quick-start.md": "6853a3618a349160d18f61b97e8996c3ad4709930d4048192a724afa0b291690",
@@ -35,13 +35,13 @@
         "packages/angular-hotkeys/src/hotkeys-provider.ts": "0c9f8e12b58925b0b0aade3b5700658501eab39ef617ef14f893d6ca0803c3d2",
         "packages/angular-hotkeys/src/injectAppHotkeys.ts": "4be08715cf59eeefc5c07d5dd77c2abfd60bdd5d9a4cab57d8c7fb39e632d257",
         "packages/angular-hotkeys/src/injectHotkey.ts": "1e7974556713a47a9641a97466e2c5218ec4adb65efed4cec1b163756e2b9734",
-        "packages/angular-hotkeys/src/injectHotkeyRecorder.ts": "8b4271888eee532d0674a6b6d034cdc76e06e6080988418fceb5e43756cdcaef",
+        "packages/angular-hotkeys/src/injectHotkeyRecorder.ts": "ae7602e6ba1b54bdb1029a703df1e286c699c0915e6001ae68863beefcb65636",
         "packages/angular-hotkeys/src/injectHotkeys.ts": "c923eba82e55ee9f0357ea0c355eca05719c0aea806a9acbb2b4de55d2d20d42"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
-      "outcome": "updated",
-      "reason": "Added the key lock state helper next to the held-key helpers, with its null-until-reported behavior",
-      "evidence": ["packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md"]
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "outcome": "no-change",
+      "reason": "Only the recorder JSDoc changed (Escape alone cancels); the skill does not describe Escape handling.",
+      "evidence": ["packages/angular-hotkeys/src/injectHotkeyRecorder.ts"]
     },
     "skill:packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": {
       "fingerprint": "9dcd95e8d6ae55925d4374ef911523c7a75fba944ef0f1f47b7fdba982593426",
@@ -64,16 +64,16 @@
       "evidence": ["packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md"]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "e2d0e040d522e22528fd434b2a5d1198d57363873c394c191b6da14467b50bf7",
+      "fingerprint": "1dc65467067e00cfef3ad08f3b583791cd772b541b06afa3e060b38656d3942b",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "307e6ced70379adc2abec5094404136c6c68753009605a83d890f1d15af257d9",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "88c1bb4b24c6c93efb741489fc8d027352c1a2ef33927706fa8e39c7938803a2",
-        "docs/framework/react/guides/custom-hotkey-recording.md": "eef2d16cc30894e6ed4a31538bda0eb4fafbfec9c82758b81bbee16157f77d73",
+        "docs/framework/react/guides/custom-hotkey-recording.md": "4fe7986194e14c13976027c15164492bcdcea652e8379e3f0fe84fa5d84f4847",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "da21229bee202a356943a92987ab971eb5157d4a51639a48e67122e8c25e6f3c",
-        "packages/hotkeys/skills/app-hotkeys/references/recording.md": "cee8af22374e484878c9f148d4fee911de4239700961ffb8a00880e779aa6f67",
+        "packages/hotkeys/skills/app-hotkeys/references/recording.md": "742e56e73e58abfbbe354ab03abca29e3ebe08d79a84b43daf842b594d6e2b4c",
         "packages/hotkeys/src/app-hotkeys.ts": "4fc089bf6f3f247d8ccd6cc819571d945f45e95271e5169707a6c29d7ec6011f",
         "packages/hotkeys/src/conflicts.ts": "005f63fdfa139d51203306ef9b3fb83ebf76ddd22553162a5262827a5e9d0921",
-        "packages/hotkeys/src/hotkey-recorder.ts": "b506d0407d03ad71ef82599fb31688479ecc062a51574bba64ee3c4eeaa0cc74",
+        "packages/hotkeys/src/hotkey-recorder.ts": "1b194de54bbd7d94c7a3ee581103651eed7077334adac55522ff499c951a2d2c",
         "packages/react-hotkeys/tests/skills/shortcut-settings/fixture.tsx": "ecc6155241ebccca4ef4cd76e8925b3abeec73e9d88e6906bdf70e4c604788aa",
         "packages/react-hotkeys/tests/skills/shortcut-settings/grade.tsx": "c3538737712f00d52a4b6290d078a37f4c4d8881b9ce512f205f9e531b982f5e",
         "packages/react-hotkeys/tests/skills/shortcut-settings/mistakes/full-list-storage.tsx": "1d40680b6046115e8c7c71f474e3487fc953b82220e0f5809b01f39c0ca12206",
@@ -83,25 +83,26 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "3339f06c3651c133a2314b979c1d4d3615c43a86",
-      "outcome": "no-change",
-      "reason": "Review fixes: follow on focus too, keep the recorder window when another recorder stops it, guides listen for outside clicks in the button's document. No skill teaches these, so no guidance changes",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
+      "outcome": "updated",
+      "reason": "references/recording.md now notes that modified Escape passes through to a text field under the default ignoreInputs.",
       "evidence": [
-        "Changed: docs/framework/react/guides/custom-hotkey-recording.md, packages/hotkeys/src/hotkey-recorder.ts at 3339f06c3651c133a2314b979c1d4d3615c43a86"
+        "packages/hotkeys/src/hotkey-recorder.ts",
+        "packages/hotkeys/skills/app-hotkeys/references/recording.md"
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "fff34216282aa1f8b2363fe28f3aab43c6ab4df9162d29ec0a11cb84630e4b9e",
+      "fingerprint": "07c17c02c292521907da5e3469ccec41312862f41887bae25060b6580b7ab82c",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
         "docs/framework/react/guides/hotkeys.md": "4f49e8ef1873ac0f85ed63f7c7f3d5fe6d0561b510dbe42c6a593217335ff1db",
         "docs/framework/react/guides/sequences.md": "35a2042e6adb52cca5c10ad36a8cbe65783b38be3383af612f368007a5f4b724",
-        "docs/guides/sensible-defaults.md": "a6f0399f730a2f4742f206efb08517f2493db96b098e76b4082686a07c1c229f",
+        "docs/guides/sensible-defaults.md": "0a94ab3597c1f89ed752dbed1f14cb7e69cf4dac7a3ccd0fa5ae918bc1192044",
         "packages/hotkeys/skills/hotkeys-core/SKILL.md": "f7522e6fcc2173cbaf0d6f3293e6e6233d891c3032ec022f8c582997f1a213c8",
         "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1ae616ff7ce92d9679bbd0752ada572c2060c33ea7e7e638bfcc9d5425ac6bfa",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
         "packages/hotkeys/src/hotkey-manager.ts": "a4ea7bbb7619b1f86d5a9a4db124df5d16f4dd43f6a50b15c3fe984b7fe9c45c",
-        "packages/hotkeys/src/match.ts": "d94dfcb1665ef00c77c07972948d482827bb8707c74ebc8bf39246834b548e16",
+        "packages/hotkeys/src/match.ts": "4a0afcffec3b4e26d22764ad4f1527c4ebfaa65bc910364c745fadd16d6399eb",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "73411ec7c25652244ed31ad4120880dfc08d6e10af959bef04d2df5360769fde",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx": "613a833bb6412b600925deb4009d16cfbfe7afa9a5dc0b82d1a39b8da8c0230b",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/grade.tsx": "abb8c54f80f8f64bc55dbf9082ac2275aea03d5626437c3366bd8393463cdb1c",
@@ -112,29 +113,27 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "ec81379bf0e3a9950222cf8525f82f8abefeb6b46339550fd3a8622e61bf4f0d",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "9610d80e7add59f0433cbf210562ff8c481dc2c14371ce31c00a329d9ff1fedf"
       },
-      "head": "3339f06c3651c133a2314b979c1d4d3615c43a86",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Review fixes: follow on focus too, keep the recorder window when another recorder stops it, guides listen for outside clicks in the button's document. No skill teaches these, so no guidance changes",
-      "evidence": [
-        "Changed: packages/hotkeys/src/hotkey-manager.ts at 3339f06c3651c133a2314b979c1d4d3615c43a86"
-      ]
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
+      "evidence": ["docs/guides/sensible-defaults.md"]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
-      "fingerprint": "a496914b60e56de77a476ccaa4667aef730b9c987330015dc20b405ea51deb89",
+      "fingerprint": "2164e7b66fbbed13f80f9120f27e1cc021ef7114ea4350605058c9b8b4394e4f",
       "snapshot": {
         "docs/framework/lit/guides/app-hotkeys.md": "28e5957604e21250f70aa925a6576f820dd0be2957b209557064d013e45abb94",
         "docs/framework/lit/quick-start.md": "23152e6740cda01b503a85357b6cca35d948ae23d9dc4703c7fddc3b53c354f3",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "326b0a1ddd9579c65389e755d5a2e0a69512ef7f91aca21bda7db9c0ddb51521",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "3c5b805f628d0b14361e43944283f3b7271362cc5831def6406e677ce21f2678",
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "b597a0682f4b4168794cef6a0f3f512649b01cd1796d059e220d73bee58968a4",
-        "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "8e437236054499fbf7ca29019bbff0f951841bf711d72956217a1fa381b8b5cf",
+        "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "3ae6eb222ff71822af4d9c32a8b02797f227ce884320f4e528bcd35edb3d37c5",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "79d2602f8855075599d0fb7250e865a3b525eda5a5dc274a3c386edd1abe734e",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "ff03f664004dd013a2cdd984e7587f4f8c3ac651bf98efc9918a8296393d13ef"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
-      "outcome": "updated",
-      "reason": "Added the key lock state helper next to the held-key helpers, with its null-until-reported behavior",
-      "evidence": ["packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md"]
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "outcome": "no-change",
+      "reason": "Only the recorder JSDoc changed (Escape alone cancels); the skill does not describe Escape handling.",
+      "evidence": ["packages/lit-hotkeys/src/controllers/hotkey-recorder.ts"]
     },
     "skill:packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": {
       "fingerprint": "fe99ff17e7ea19751be9a88ca777f54e74af6b0925622c2c28c8b769e0ba8411",
@@ -261,7 +260,7 @@
       "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
     },
     "planning:_artifacts": {
-      "fingerprint": "820c83e4043baea45ea57dc9ea013ee827389c4a00072726b88bdd22899c4fd4",
+      "fingerprint": "111de509af12fb429e2f431cfe2c27df4a7a3903ec21e87e153435b4287c26b8",
       "snapshot": {
         "_artifacts/domain_map.yaml": "9020ca258eebcb3575acad17ed5fc62d53306d6e07d6dc6456c006fd8f05f94b",
         "_artifacts/skill_spec.md": "f599f1f45212638ba62f1cee4e234e47353b422cec1fec5c525208d23cc52d34",
@@ -280,7 +279,7 @@
         "docs/framework/preact/quick-start.md": "247a2beda75d6c50bc0345aa8a9ef0a247e588fe8f4cfe7ea7733c6c8c9f15db",
         "docs/framework/react/guides/app-hotkeys.md": "307e6ced70379adc2abec5094404136c6c68753009605a83d890f1d15af257d9",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "88c1bb4b24c6c93efb741489fc8d027352c1a2ef33927706fa8e39c7938803a2",
-        "docs/framework/react/guides/custom-hotkey-recording.md": "eef2d16cc30894e6ed4a31538bda0eb4fafbfec9c82758b81bbee16157f77d73",
+        "docs/framework/react/guides/custom-hotkey-recording.md": "4fe7986194e14c13976027c15164492bcdcea652e8379e3f0fe84fa5d84f4847",
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
         "docs/framework/react/guides/hotkeys.md": "4f49e8ef1873ac0f85ed63f7c7f3d5fe6d0561b510dbe42c6a593217335ff1db",
         "docs/framework/react/guides/sequences.md": "35a2042e6adb52cca5c10ad36a8cbe65783b38be3383af612f368007a5f4b724",
@@ -291,7 +290,7 @@
         "docs/framework/svelte/quick-start.md": "d1995321a1c5032843ee5a802f3b699fa41cee6d17dd6f3c9349faed3c663b12",
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "939a50350a1f9bd8d80f4b0ef903293a8441bf783991af28d96c57da0efb2564",
         "docs/framework/vue/quick-start.md": "00e4e57173a5e03a8299398a1611e0a309738b0563f69e765bc10cda8fa95be1",
-        "docs/guides/sensible-defaults.md": "a6f0399f730a2f4742f206efb08517f2493db96b098e76b4082686a07c1c229f",
+        "docs/guides/sensible-defaults.md": "0a94ab3597c1f89ed752dbed1f14cb7e69cf4dac7a3ccd0fa5ae918bc1192044",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "9fbcfd1931996b186aed72bd06bae929b68dd83840b170a33cad1065c11db2e9",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "0fb12f409b5aec0999df3799f86d116b24d4d4d00131041e63d59264a7af1c98",
         "packages/alpine-hotkeys/src/createAppHotkeys.ts": "4b3745b96bdbf7971347bd930b9525b740abfffbd72dfed556d36cc0cbfa6757",
@@ -306,7 +305,7 @@
         "packages/angular-hotkeys/src/hotkeys-provider.ts": "0c9f8e12b58925b0b0aade3b5700658501eab39ef617ef14f893d6ca0803c3d2",
         "packages/angular-hotkeys/src/injectAppHotkeys.ts": "4be08715cf59eeefc5c07d5dd77c2abfd60bdd5d9a4cab57d8c7fb39e632d257",
         "packages/angular-hotkeys/src/injectHotkey.ts": "1e7974556713a47a9641a97466e2c5218ec4adb65efed4cec1b163756e2b9734",
-        "packages/angular-hotkeys/src/injectHotkeyRecorder.ts": "8b4271888eee532d0674a6b6d034cdc76e06e6080988418fceb5e43756cdcaef",
+        "packages/angular-hotkeys/src/injectHotkeyRecorder.ts": "ae7602e6ba1b54bdb1029a703df1e286c699c0915e6001ae68863beefcb65636",
         "packages/angular-hotkeys/src/injectHotkeys.ts": "c923eba82e55ee9f0357ea0c355eca05719c0aea806a9acbb2b4de55d2d20d42",
         "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "80f84449e5baf6eee842e9885fe446ce673e388c9730ca62489d87a3e4f7f416",
         "packages/ember-hotkeys/skills/ember-hotkeys/references/app-hotkeys.md": "46d43786e0d2a5fca97c203f3e998bb6295ce45c16f181612973fd3788c1acc8",
@@ -318,19 +317,19 @@
         "packages/ember-hotkeys/src/useHotkeyRecorder.ts": "67e6ac60574e3d510f8d6199a5eb92303b6315051d1fb8a42decf75dcebc070b",
         "packages/ember-hotkeys/src/useHotkeys.ts": "963345b3720ddefec8677b9b9d9dfa2b6346e22b32f9f2034d406b43e5c5ccf8",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "da21229bee202a356943a92987ab971eb5157d4a51639a48e67122e8c25e6f3c",
-        "packages/hotkeys/skills/app-hotkeys/references/recording.md": "cee8af22374e484878c9f148d4fee911de4239700961ffb8a00880e779aa6f67",
+        "packages/hotkeys/skills/app-hotkeys/references/recording.md": "742e56e73e58abfbbe354ab03abca29e3ebe08d79a84b43daf842b594d6e2b4c",
         "packages/hotkeys/skills/hotkeys-core/SKILL.md": "f7522e6fcc2173cbaf0d6f3293e6e6233d891c3032ec022f8c582997f1a213c8",
         "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1ae616ff7ce92d9679bbd0752ada572c2060c33ea7e7e638bfcc9d5425ac6bfa",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
         "packages/hotkeys/src/app-hotkeys.ts": "4fc089bf6f3f247d8ccd6cc819571d945f45e95271e5169707a6c29d7ec6011f",
         "packages/hotkeys/src/conflicts.ts": "005f63fdfa139d51203306ef9b3fb83ebf76ddd22553162a5262827a5e9d0921",
         "packages/hotkeys/src/hotkey-manager.ts": "a4ea7bbb7619b1f86d5a9a4db124df5d16f4dd43f6a50b15c3fe984b7fe9c45c",
-        "packages/hotkeys/src/hotkey-recorder.ts": "b506d0407d03ad71ef82599fb31688479ecc062a51574bba64ee3c4eeaa0cc74",
-        "packages/hotkeys/src/match.ts": "d94dfcb1665ef00c77c07972948d482827bb8707c74ebc8bf39246834b548e16",
+        "packages/hotkeys/src/hotkey-recorder.ts": "1b194de54bbd7d94c7a3ee581103651eed7077334adac55522ff499c951a2d2c",
+        "packages/hotkeys/src/match.ts": "4a0afcffec3b4e26d22764ad4f1527c4ebfaa65bc910364c745fadd16d6399eb",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "326b0a1ddd9579c65389e755d5a2e0a69512ef7f91aca21bda7db9c0ddb51521",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "3c5b805f628d0b14361e43944283f3b7271362cc5831def6406e677ce21f2678",
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "b597a0682f4b4168794cef6a0f3f512649b01cd1796d059e220d73bee58968a4",
-        "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "8e437236054499fbf7ca29019bbff0f951841bf711d72956217a1fa381b8b5cf",
+        "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "3ae6eb222ff71822af4d9c32a8b02797f227ce884320f4e528bcd35edb3d37c5",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "79d2602f8855075599d0fb7250e865a3b525eda5a5dc274a3c386edd1abe734e",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "ff03f664004dd013a2cdd984e7587f4f8c3ac651bf98efc9918a8296393d13ef",
         "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "06ea4ccbb6e9d980cda4d7e13a4c316e62a018a3c6e00c7d53f1c213a33a72b1",
@@ -392,11 +391,13 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "a01bedb627cd6cad884cf59b2077c33b34289589e6a101fefb5ca1709dabb668"
       },
-      "head": "3339f06c3651c133a2314b979c1d4d3615c43a86",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Review fixes: follow on focus too, keep the recorder window when another recorder stops it, guides listen for outside clicks in the button's document. No skill teaches these, so no guidance changes",
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
       "evidence": [
-        "Changed: docs/framework/react/guides/custom-hotkey-recording.md, packages/hotkeys/src/hotkey-manager.ts, packages/hotkeys/src/hotkey-recorder.ts at 3339f06c3651c133a2314b979c1d4d3615c43a86"
+        "docs/framework/react/guides/custom-hotkey-recording.md",
+        "docs/guides/sensible-defaults.md",
+        "packages/hotkeys/skills/app-hotkeys/references/recording.md"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -2672,14 +2673,14 @@
       ]
     },
     "source:packages/react-hotkeys/src/useHotkeyRecorder.ts": {
-      "fingerprint": "4644711a2a1cb9804d182dacdfaf47bb11acbede23734dfeb4dcfa65b4e2f65c",
+      "fingerprint": "b275d575cbc8807dc819e329a39b4c881ca90909d9cf961762e0de9921a35ac7",
       "snapshot": {
-        "packages/react-hotkeys/src/useHotkeyRecorder.ts": "f3dd16adf224ce90934229112b167decdb9364849f58ee5d344d1ee47d684ebd"
+        "packages/react-hotkeys/src/useHotkeyRecorder.ts": "ebe7b0433d9030e0bf9e1b0fa6816f3e339e61173e1d652364dac6921c2385df"
       },
-      "head": "7bba634c6fe0eea1054d177cb5707eb81cc23cde",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Review follow-ups: guard edge cases, React option timing, Svelte seeding, guide samples; no skill guidance changes.",
-      "evidence": ["hotkey-recorder.test.ts"]
+      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
+      "evidence": ["packages/react-hotkeys/src/useHotkeyRecorder.ts"]
     },
     "source:packages/react-hotkeys/src/useHotkeyRegistrations.ts": {
       "fingerprint": "d84f438bbfbc165d2bbf5ea5aa38bcc53d21977bb0b32151a2c1510459456db0",
@@ -2807,14 +2808,16 @@
       ]
     },
     "source:docs/framework/react/reference/functions/useHotkeyRecorder.md": {
-      "fingerprint": "0df426e386576a0367c8e9926e83b15251e409a7f558ea2559a2458467b63c9a",
+      "fingerprint": "d31fdaee4c533e2eda90a73677032b4acb521734344e949b7f78bc510c838865",
       "snapshot": {
-        "docs/framework/react/reference/functions/useHotkeyRecorder.md": "c96110dd57bed250b574e13d7e2a781a056d17d0a58ac49bed4edbcd7d6cf198"
+        "docs/framework/react/reference/functions/useHotkeyRecorder.md": "0d7db8db6350269a33c97a2504a72bd98c36f06249d3b016d93fd70fdae3bb1b"
       },
-      "head": "7bba634c6fe0eea1054d177cb5707eb81cc23cde",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Review follow-ups: guard edge cases, React option timing, Svelte seeding, guide samples; no skill guidance changes.",
-      "evidence": ["hotkey-recorder.test.ts"]
+      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
+      "evidence": [
+        "docs/framework/react/reference/functions/useHotkeyRecorder.md"
+      ]
     },
     "source:docs/framework/react/reference/functions/useHotkeyRegistrations.md": {
       "fingerprint": "aba386a227156965e33eb0afce4cc0db9d0debb4c136a7dac93e19c4d9f36b55",
@@ -3858,15 +3861,15 @@
       ]
     },
     "source:docs/framework/lit/reference/classes/HotkeyRecorderController.md": {
-      "fingerprint": "92524f1a8842e013389c04c79d8c193a077cfe693f3d33a8dc314fade329a0ee",
+      "fingerprint": "3f19217b41b6d165014f90cb69eecf990b6ef4d0eb7f44c73cde9ef1023d85be",
       "snapshot": {
-        "docs/framework/lit/reference/classes/HotkeyRecorderController.md": "aae2b218488b351fc1b9b5f5cd9f03c959f5430b64687397fe0e588226972fab"
+        "docs/framework/lit/reference/classes/HotkeyRecorderController.md": "c1d481805be4ad80d64645d4cf4ce822ca8bdcf31aeb5eb6f00b51e83fdcbb47"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "docs/framework/lit/reference/classes/HotkeyRecorderController.md"
       ]
     },
     "source:docs/framework/lit/reference/classes/HotkeyRegistrationsController.md": {
@@ -4136,16 +4139,14 @@
       ]
     },
     "source:docs/reference/classes/HotkeyRecorder.md": {
-      "fingerprint": "934632be1d073dc03e0ce788b24d32fadccdf137b3ba34cc3cd87683728510f4",
+      "fingerprint": "10fd73d6d2b482bac55e2f357780c165429b48e593ad06960db8054c2e1bd317",
       "snapshot": {
-        "docs/reference/classes/HotkeyRecorder.md": "2afde164fd9dc14b977fd777f2d4d34f9ba5d90e7cacf1543adbf397a6c7a5aa"
+        "docs/reference/classes/HotkeyRecorder.md": "b4bb81dfd252509e154da098e77b3523d088c6baa4ba116926da94142ab2d71c"
       },
-      "head": "3339f06c3651c133a2314b979c1d4d3615c43a86",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Review fixes: follow on focus too, keep the recorder window when another recorder stops it, guides listen for outside clicks in the button's document. No skill teaches these, so no guidance changes",
-      "evidence": [
-        "Changed: docs/reference/classes/HotkeyRecorder.md at 3339f06c3651c133a2314b979c1d4d3615c43a86"
-      ]
+      "reason": "Regenerated reference docs for the updated JSDoc; no packaged guidance depends on them.",
+      "evidence": ["docs/reference/classes/HotkeyRecorder.md"]
     },
     "source:packages/hotkeys/tests/hotkey-recorder-ssr.test.ts": {
       "fingerprint": "394b648ffc52be332ca1ab001ee62311b653f8162c126029f9856e8728ebdbc4",
@@ -4237,13 +4238,13 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:packages/hotkeys/tests/match.test.ts": {
-      "fingerprint": "76e81d5fc0599187a51e13ceb09d3b9bf874100529a114900e41722f97684387",
+      "fingerprint": "8be2c5e125837e71ae663106d862ab40741f53bb1fb2233f19eb2edc785ad352",
       "snapshot": {
-        "packages/hotkeys/tests/match.test.ts": "cddee98088cdb5efbf7596a36691407530ce516c1f49686d3f878761ef01561b"
+        "packages/hotkeys/tests/match.test.ts": "21518f1fb4e16d5992388daa3238ffc42b137d40625542167389ca17971b0e1c"
       },
-      "head": "05be1291a103f39c2570697d44e8df5e039f4497",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Covered by the app-hotkeys and hotkeys-core skill updates; generated reference, tests, e2e and guide edits need no other skill change.",
+      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
       "evidence": ["packages/hotkeys/tests/match.test.ts"]
     },
     "source:packages/hotkeys/tests/sequence-regressions.test.ts": {
@@ -4993,16 +4994,14 @@
       "evidence": ["docs/reference/functions/getKeyStateTracker.md"]
     },
     "source:docs/reference/interfaces/HotkeyChordRecorderOptions.md": {
-      "fingerprint": "fd0b2dd8743d343df98a3b70b492d17dc5f9ceeda46337619b88ebc80432d773",
+      "fingerprint": "843c02a1650f2f477feba6bb82a79ba17933332e753bcc3b7430d26684a2e3ed",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyChordRecorderOptions.md": "9afc5da0751f3c729d059c228f6ca971e8c5197c38032ab1db94d5918465d21c"
+        "docs/reference/interfaces/HotkeyChordRecorderOptions.md": "76ff74f2d61266768302c3aebc522523f63da7fb72e8a9eda2b4d349a34deeda"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Recorder target now cancels when its window closes; element hotkeys follow their element on focus. Skills don't cover the recorder target or listener placement, so no guidance changes",
-      "evidence": [
-        "Changed: docs/reference/interfaces/HotkeyChordRecorderOptions.md at a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a"
-      ]
+      "reason": "Regenerated reference docs for the updated JSDoc; no packaged guidance depends on them.",
+      "evidence": ["docs/reference/interfaces/HotkeyChordRecorderOptions.md"]
     },
     "source:docs/reference/interfaces/HotkeyChordRecorderValidationContext.md": {
       "fingerprint": "1c949e0f783c83ba59de744b3e294420fa42279b13670e03a0b1b74e9217f363",
@@ -5025,16 +5024,14 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:docs/reference/interfaces/HotkeySequenceRecorderOptions.md": {
-      "fingerprint": "e79ebec9fb8657dcc26600f3c3234f0ca9086ceca1ff032d0e11713c026d1ce9",
+      "fingerprint": "60a6133b2c500c88422f89ee6f1a47164958b2bfcccbb85197c108b1a0960891",
       "snapshot": {
-        "docs/reference/interfaces/HotkeySequenceRecorderOptions.md": "caf50ae4634467d36a2dd2575395f68d0f4a2e8aca954a1f348b3aac023fb747"
+        "docs/reference/interfaces/HotkeySequenceRecorderOptions.md": "5d4a64fb918ef736bbda45c057e9da09a91d597caa65929e9e677465d000d14d"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Recorder target now cancels when its window closes; element hotkeys follow their element on focus. Skills don't cover the recorder target or listener placement, so no guidance changes",
-      "evidence": [
-        "Changed: docs/reference/interfaces/HotkeySequenceRecorderOptions.md at a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a"
-      ]
+      "reason": "Regenerated reference docs for the updated JSDoc; no packaged guidance depends on them.",
+      "evidence": ["docs/reference/interfaces/HotkeySequenceRecorderOptions.md"]
     },
     "source:docs/reference/interfaces/HotkeySequenceRecorderValidationContext.md": {
       "fingerprint": "e577ab8c58c0c073803b8cdb161870ae2d991cec8f8e7c46a7e9fafc1327c823",
@@ -5077,13 +5074,13 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:docs/reference/interfaces/ValidationResult.md": {
-      "fingerprint": "bf50351d2f5a5f1183873562205bcbdb5fb0f0ff818dcb82e0ff12a7dde09943",
+      "fingerprint": "a919461626358d33b940da6eb307b4fdfd24ced9c6a829bb4e449939c64c2504",
       "snapshot": {
-        "docs/reference/interfaces/ValidationResult.md": "9d72730dff1c7716f6da6086fe247fa96cff8e1f6f4dc118bc2e2bb0d3565c3d"
+        "docs/reference/interfaces/ValidationResult.md": "de4e3241e1b665a7da87dfd2ed37ade6c4064279128dfd78ca5a1bf522383a79"
       },
-      "head": "2a213433c30909be875835beb9224c70d6da5eaa",
-      "outcome": "out-of-scope",
-      "reason": "Generated TypeDoc reference page: source line numbers moved, and checkHotkey gained one sentence on where it logs.",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "outcome": "no-change",
+      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
       "evidence": ["docs/reference/interfaces/ValidationResult.md"]
     },
     "source:docs/reference/type-aliases/HotkeyRecorderCommitKeys.md": {
@@ -5097,16 +5094,14 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:docs/reference/type-aliases/HotkeyRecorderOptions.md": {
-      "fingerprint": "d354f9569d4eff602fe328f2c65be227dc2420962af3e77365465a36ee92b59b",
+      "fingerprint": "040ab8ac3e28e53b30ced01880ab6b297101a53d344580c53a80dc605e85bf0a",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyRecorderOptions.md": "072cebb839d27dee1d8b7c9407628bc090fdcaa90cb2ed4bbff9a2da3829eb0e"
+        "docs/reference/type-aliases/HotkeyRecorderOptions.md": "aca848ee09f810c5dac6c9564ff0f61d3c976826ecee8f028625be8a7fffb015"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Recorder target now cancels when its window closes; element hotkeys follow their element on focus. Skills don't cover the recorder target or listener placement, so no guidance changes",
-      "evidence": [
-        "Changed: docs/reference/type-aliases/HotkeyRecorderOptions.md at a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a"
-      ]
+      "reason": "Regenerated reference docs for the updated JSDoc; no packaged guidance depends on them.",
+      "evidence": ["docs/reference/type-aliases/HotkeyRecorderOptions.md"]
     },
     "source:docs/reference/type-aliases/HotkeyRecorderValidationContext.md": {
       "fingerprint": "50277a157515f6d9a5091030abc038486cbc00aa8154f5aea9edf643fcd70cea",
@@ -5295,17 +5290,14 @@
       "evidence": ["packages/hotkeys/src/key-state-tracker.ts"]
     },
     "source:packages/hotkeys/src/validate.ts": {
-      "fingerprint": "0f9690ccdbcba7a3478990102a3f72b2174a397cd69c1ee5ce965f9494ba14e3",
+      "fingerprint": "efbf5c6b9a707faf30fa3b7cb805884f4ba7de8ceda7d858de8d9b08b29db8b3",
       "snapshot": {
-        "packages/hotkeys/src/validate.ts": "6fd32e1d9b10affc53b95add882cfbb2a7340b2e5e57ec0c63ddeb14e8d1cec7"
+        "packages/hotkeys/src/validate.ts": "7eb113cac2ca4f4555c68d88e01bcb9f07d42ba961a2a42bc06d6eb96f76f856"
       },
-      "head": "f8a1f08596e7712addb6d514c7771fa61b78ca7e",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Internal matcher and helper modules: the macOS matching rules, helpers moved into _keyboard-event.ts, _keys.ts and _chord.ts, and the unused key Sets removed from constants.ts. The one change to what the skills teach, writing the Shift with Command on macOS, is recorded on the hotkeys-core skill. No skill names these internals or the removed exports.",
-      "evidence": [
-        "packages/hotkeys/src/validate.ts",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md"
-      ]
+      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
+      "evidence": ["packages/hotkeys/src/validate.ts"]
     },
     "source:packages/hotkeys/tests/adapter.test.ts": {
       "fingerprint": "815d02b3f5242a0e8b415d87b8d04ec88e5545b9cede8910fa3661a13025b7fd",
@@ -5514,14 +5506,14 @@
       ]
     },
     "source:packages/preact-hotkeys/src/useHotkeyRecorder.ts": {
-      "fingerprint": "77b0eed88fae0679040dc8923c0abadf82e353a336c06623099120631d6d30f6",
+      "fingerprint": "ac12ea3ef3bca74aec97f9f25fea7960aea70e6f8fbd5461ec693d3995c8d5e3",
       "snapshot": {
-        "packages/preact-hotkeys/src/useHotkeyRecorder.ts": "103e2b1104b18fffb0dd329b3c657bb031d3ab578ac364fd87bbf34d61807651"
+        "packages/preact-hotkeys/src/useHotkeyRecorder.ts": "5a4b797cfc0cfc69534118d4474eb7490ff75a205cf2b4943253a3896dc78e40"
       },
-      "head": "fc48fc09f82cd285da5e0991948d604cec2a3263",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Recorder lifecycle fixes, examples and guides; covered by tests.",
-      "evidence": ["Core 2,001 tests, adapter suites, e2e"]
+      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
+      "evidence": ["packages/preact-hotkeys/src/useHotkeyRecorder.ts"]
     },
     "source:packages/preact-hotkeys/src/useHotkeyRegistrations.ts": {
       "fingerprint": "56b4fa8da94f625aba93de7f5f17ebcbc32549e5c864b18bd6f07d1ad6a945be",
@@ -6426,23 +6418,23 @@
       "evidence": ["packages/hotkeys/tests/key-coverage.test.ts"]
     },
     "source:packages/hotkeys/tests/parse.test.ts": {
-      "fingerprint": "74d35416801935d16fb7f68f04fd863e44f4122f4af8d7332e7b58f5e59068c1",
+      "fingerprint": "e985728896fb8eda177277fe131aa051010f987aef744fdcf07a4ac08892a628",
       "snapshot": {
-        "packages/hotkeys/tests/parse.test.ts": "5c2378aac55614a19056c1e2aa1413eddcd80cb5b1a01b27411249aadc164f36"
+        "packages/hotkeys/tests/parse.test.ts": "aa505ad0ead62f1bd84131044fcc973905087a39b9d2eb7e0ceb862adc8df7b9"
       },
-      "head": "64035d6dff014cf516a25c11430bb8d6bdfdf471",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Bug fix or regression test with no change to documented API or skill guidance.",
+      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
       "evidence": ["packages/hotkeys/tests/parse.test.ts"]
     },
     "source:packages/hotkeys/tests/typed-behavior.test.ts": {
-      "fingerprint": "8f869b20aa1309bda7f64f292ca0c358d273212e42cd769f0281b9d1791a32b2",
+      "fingerprint": "a8690820286afbdb79fc7467068c1ff0c28e0e64b08cd087d60d86cd67050a16",
       "snapshot": {
-        "packages/hotkeys/tests/typed-behavior.test.ts": "c34ee7173f260d4ffa0ed1c2d8ed30e463ab67efb617f284acceba3b2b5ee89f"
+        "packages/hotkeys/tests/typed-behavior.test.ts": "375db70c5058811a59a403f213547237a4467a3add4a617313f5d7d936668a32"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
-      "outcome": "out-of-scope",
-      "reason": "Test change; it describes no library behavior the guidance covers.",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "outcome": "no-change",
+      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
       "evidence": ["packages/hotkeys/tests/typed-behavior.test.ts"]
     },
     "source:packages/hotkeys/tests/unified-hotkeys.test.ts": {
@@ -6468,13 +6460,13 @@
       "evidence": ["packages/hotkeys/tests/untrusted-input.test.ts"]
     },
     "source:packages/hotkeys/tests/validate.test.ts": {
-      "fingerprint": "7d21f5e1318ca7477485dd997607b881bbc7593487f82f6a16bca3246f02ff63",
+      "fingerprint": "8f1e62baf8f8b9392d90871f7e6b8fe407535d451f7dd9cbe648fe8ea4cb69e4",
       "snapshot": {
-        "packages/hotkeys/tests/validate.test.ts": "fed52ca7eea530fdfc61742805f06a3827e3e30c382e34f8bbbc44ea26bd141c"
+        "packages/hotkeys/tests/validate.test.ts": "aa7ea731ead3f3c8a356b82531b70abbf1f69761f8eca681dac36e9a557d36b0"
       },
-      "head": "6d12d365039f59893aa59930f7f932c0f79e7424",
-      "outcome": "out-of-scope",
-      "reason": "Tests for reason codes and shorter messages; no guidance claim.",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "outcome": "no-change",
+      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
       "evidence": ["packages/hotkeys/tests/validate.test.ts"]
     },
     "source:packages/hotkeys-devtools/src/_trigger.ts": {
@@ -6545,14 +6537,16 @@
       "evidence": ["docs/framework/angular/reference/functions/injectHotkey.md"]
     },
     "source:docs/framework/angular/reference/functions/injectHotkeyRecorder.md": {
-      "fingerprint": "17e923bd0eae9a0c1b0dd41816a97cd0a7e1a9c051ec8f1a03f5402bcafc8e76",
+      "fingerprint": "99a7c6d7eefe2dfef5a4c02d32b382b9217ecf80875ec6284f8201b987a0d0b5",
       "snapshot": {
-        "docs/framework/angular/reference/functions/injectHotkeyRecorder.md": "00f5f7ad71b37cae847652a095db24b48a119cdefba4f5ca2c4a1ab7627b881d"
+        "docs/framework/angular/reference/functions/injectHotkeyRecorder.md": "b5d681914489ce4bd6ed806e02a0c8286d756bf7a36f1a96503b77fb26ba086e"
       },
-      "head": "fc48fc09f82cd285da5e0991948d604cec2a3263",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Recorder lifecycle fixes, examples and guides; covered by tests.",
-      "evidence": ["Core 2,001 tests, adapter suites, e2e"]
+      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
+      "evidence": [
+        "docs/framework/angular/reference/functions/injectHotkeyRecorder.md"
+      ]
     },
     "source:docs/framework/angular/reference/interfaces/AngularHotkeyRecorder.md": {
       "fingerprint": "2e61e1282e8289433fa98883eb2b446bc03c6f7559acef3305d741c21b528616",
@@ -6635,15 +6629,15 @@
       ]
     },
     "source:docs/framework/preact/reference/functions/useHotkeyRecorder.md": {
-      "fingerprint": "4b927fe9ad8264d025d8ac9347de915c976eb744ce99c26f13798dc29da393ad",
+      "fingerprint": "9ffc4e8ae69e9326bd748b9bd72e2fb685c87ace0db7b3497e1f1e94b0784943",
       "snapshot": {
-        "docs/framework/preact/reference/functions/useHotkeyRecorder.md": "9e5e4cd1c54859cc7e2c35cf902f54282732f6058286057bc1d4a819fb65ad7f"
+        "docs/framework/preact/reference/functions/useHotkeyRecorder.md": "e680587491b99e252d0bfc602f8efa1a90f1f6230a270fb187b1c4226d4eb356"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "docs/framework/preact/reference/functions/useHotkeyRecorder.md"
       ]
     },
     "source:docs/framework/preact/reference/interfaces/PreactHotkeyRecorder.md": {
@@ -6785,44 +6779,44 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:docs/reference/functions/areHotkeysEqual.md": {
-      "fingerprint": "0d7c2d4129c5d3f03bdaa9db91a9a0a752e2582c6a86d419163325b3caf4964f",
+      "fingerprint": "4dadc7c4cd1fe73b3f541fb08dde11d0b081244fce4ea739653e8db045516d95",
       "snapshot": {
-        "docs/reference/functions/areHotkeysEqual.md": "43df9ee7a372fab61e02aad35d5cecf2653fd8dd228f784d0b201270eacb12c9"
+        "docs/reference/functions/areHotkeysEqual.md": "6df63cb7e5e98efa6d077782b0b4f59e89adbb7e2710bfdf5a2e16d9f4608bc0"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Regenerated reference page. The skills cover the formatForAria, createFormatter, and suspendCharacterKeys API changes.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Regenerated reference docs for the updated JSDoc; no packaged guidance depends on them.",
+      "evidence": ["docs/reference/functions/areHotkeysEqual.md"]
     },
     "source:docs/reference/functions/createHotkeyChordHandler.md": {
-      "fingerprint": "e8eeee356eb8bc18dba199f6d00bd487dcd6b27ef0fc74ca2261f47ec334e727",
+      "fingerprint": "96f1df0aa9de409972a86e067757119c3d896c1cc521b460f430d2a0a3696107",
       "snapshot": {
-        "docs/reference/functions/createHotkeyChordHandler.md": "199e5d420af60e57f5bdba721a5286801534c4ac6d4c494c7dc25ed09db95e12"
+        "docs/reference/functions/createHotkeyChordHandler.md": "35ef0582242f8fc47d66c5f9c8f655ee6b030501f64e316d3dcb6454063abd6f"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Regenerated reference page. The skills cover the formatForAria, createFormatter, and suspendCharacterKeys API changes.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Regenerated reference docs for the updated JSDoc; no packaged guidance depends on them.",
+      "evidence": ["docs/reference/functions/createHotkeyChordHandler.md"]
     },
     "source:docs/reference/functions/createMultiHotkeyChordHandler.md": {
-      "fingerprint": "7124351f0b702ea4dc49bb21a3bf3025968d76f9f2269266c5394cc35d198edc",
+      "fingerprint": "3d25b263a2d00684b23cae52a04e1da397b99e1327ac47b463927f94548e78ec",
       "snapshot": {
-        "docs/reference/functions/createMultiHotkeyChordHandler.md": "9dac2a0af3971978a8b6fbbbbd81f1016f8b558fae881ea3e523b886a1c0087c"
+        "docs/reference/functions/createMultiHotkeyChordHandler.md": "ed160f3b244c83153089dceaac83f0bfef53f2f3916245c3a6931cb879cd0e20"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Regenerated reference page. The skills cover the formatForAria, createFormatter, and suspendCharacterKeys API changes.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Regenerated reference docs for the updated JSDoc; no packaged guidance depends on them.",
+      "evidence": ["docs/reference/functions/createMultiHotkeyChordHandler.md"]
     },
     "source:docs/reference/functions/createSequenceMatcher.md": {
-      "fingerprint": "0e5973e727a40bf06cfdd5268bd7843f0143279ffa047887cc88e5847ab22c3b",
+      "fingerprint": "40d8a37341d27417f5cc9d00fb9fe61f64586dc3c8768b6e34b88b83f658dc4d",
       "snapshot": {
-        "docs/reference/functions/createSequenceMatcher.md": "b37bb5a42c372b8a955b5c3e99c89e9203e5860e7d4f3faadc77388dae2de116"
+        "docs/reference/functions/createSequenceMatcher.md": "22938e2ad7035cc127d7967f44edef310d0c69fe28f47739f0a33de931139e80"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Regenerated reference page. The skills cover the formatForAria, createFormatter, and suspendCharacterKeys API changes.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Regenerated reference docs for the updated JSDoc; no packaged guidance depends on them.",
+      "evidence": ["docs/reference/functions/createSequenceMatcher.md"]
     },
     "source:docs/reference/functions/matchesHeldModifiers.md": {
       "fingerprint": "a70c6c565dd2cff22ec4cf8a99fe3df975e838587412de2f06c02bcf77d2fea9",
@@ -6837,24 +6831,26 @@
       ]
     },
     "source:docs/reference/functions/matchesKeyboardEvent.md": {
-      "fingerprint": "b5fd8d59fe05dbbaef652270e2e66f36a918a55fdf27258ffff28da333e6992c",
+      "fingerprint": "bc742a6cfdb281ea9d2f6832f6e73c9e6e67766640ecc730e4ea622311df8f25",
       "snapshot": {
-        "docs/reference/functions/matchesKeyboardEvent.md": "c5e17611e16608a3f5aa62ea2dc1209a9e6e749c2ad84105eb5c38a530685d8b"
+        "docs/reference/functions/matchesKeyboardEvent.md": "05819de34d0e23923f443b0444e72b11c3fe263933827652619656594eb9c3c2"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Regenerated reference page. The skills cover the formatForAria, createFormatter, and suspendCharacterKeys API changes.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Regenerated reference docs for the updated JSDoc; no packaged guidance depends on them.",
+      "evidence": ["docs/reference/functions/matchesKeyboardEvent.md"]
     },
     "source:docs/reference/interfaces/CreateHotkeyChordHandlerOptions.md": {
-      "fingerprint": "260f57b259923669c4e4ea196dcd811f174fb2af603958127f1485e27b0ba4e6",
+      "fingerprint": "e0a28b018c2fd0c0c5414abcae28b3071eacae522e29db0b9f2177c9c1e47528",
       "snapshot": {
-        "docs/reference/interfaces/CreateHotkeyChordHandlerOptions.md": "b7a84be9618a1952f02bd4d7bcf7e69419bda2c5584fc81192186da614f50b02"
+        "docs/reference/interfaces/CreateHotkeyChordHandlerOptions.md": "65e332708ed26b81bb03f1bca586fcf53a0941f85792022f770320829326524e"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Regenerated reference page. The skills cover the formatForAria, createFormatter, and suspendCharacterKeys API changes.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Regenerated reference docs for the updated JSDoc; no packaged guidance depends on them.",
+      "evidence": [
+        "docs/reference/interfaces/CreateHotkeyChordHandlerOptions.md"
+      ]
     },
     "source:docs/reference/interfaces/KeyboardEventMatch.md": {
       "fingerprint": "4a8764a1b65b56b9d147493ec86d100f492b1981ffc21ad7073179cc761fef8e",
@@ -6867,14 +6863,14 @@
       "evidence": ["docs/reference/interfaces/KeyboardEventMatch.md"]
     },
     "source:docs/reference/type-aliases/MultiHotkeyChordHandler.md": {
-      "fingerprint": "1b6271f3c8b5c202291beda1d3a61a42ef537149a22f7a6a2f5033033f943e52",
+      "fingerprint": "7a0471edbc6a6bc8c64d6e8cdc9fbe4434220e74e8af9a44b031f8f8f7f2f9c3",
       "snapshot": {
-        "docs/reference/type-aliases/MultiHotkeyChordHandler.md": "f7d311e6492967ce49e615e5b7893a71d5b881d18688d5522503c48dadd59642"
+        "docs/reference/type-aliases/MultiHotkeyChordHandler.md": "a68dbdefc9f5cc51fbe7dfe538eff3fe5359330e84a2a841a509008d752aa9dd"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Regenerated reference page. The skills cover the formatForAria, createFormatter, and suspendCharacterKeys API changes.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Regenerated reference docs for the updated JSDoc; no packaged guidance depends on them.",
+      "evidence": ["docs/reference/type-aliases/MultiHotkeyChordHandler.md"]
     },
     "source:docs/reference/variables/DEFAULT_SEQUENCE_TIMEOUT.md": {
       "fingerprint": "1f81e78de54f4f270bfec13da5d7152c01d5b697e00a723193634b01997eee67",
@@ -7145,16 +7141,14 @@
       "evidence": ["packages/hotkeys/tests/key-state-tracker.test.ts"]
     },
     "source:docs/framework/alpine/guides/custom-hotkey-recording.md": {
-      "fingerprint": "8e7a45bc7b88515e187c67c9ee35e9e7efdb25db467b9fb8891536d08073c02d",
+      "fingerprint": "90c604865b81c116078f5306dd47da3d3520f80812b473e446e9bb32af28c4a0",
       "snapshot": {
-        "docs/framework/alpine/guides/custom-hotkey-recording.md": "68441b2cdcbf83556196ad0f4c6d856da204b4bb3d0a6a6f1633f37d305c34ef"
+        "docs/framework/alpine/guides/custom-hotkey-recording.md": "1405866a1a553bfe5775a040d031aa06ff6d06114ab836d9ae7700a7b26e03f9"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Recorder target now cancels when its window closes; element hotkeys follow their element on focus. Skills don't cover the recorder target or listener placement, so no guidance changes",
-      "evidence": [
-        "Changed: docs/framework/alpine/guides/custom-hotkey-recording.md at a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a"
-      ]
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
+      "evidence": ["docs/framework/alpine/guides/custom-hotkey-recording.md"]
     },
     "source:docs/framework/alpine/guides/sequences.md": {
       "fingerprint": "bd52ad132e2053a8ff821daf06fa40dbe0f8468aaec9472cfef0a0ce5805bd62",
@@ -7339,16 +7333,14 @@
       ]
     },
     "source:docs/framework/ember/guides/custom-hotkey-recording.md": {
-      "fingerprint": "d4dcc8f02461b67f14bdc51640b33f6a8dd8cf2b67b401ee2fbe98c458acd91b",
+      "fingerprint": "032935af0c7bff030a89ae763030549b949c7d61f1ad95e3c738579d066271ba",
       "snapshot": {
-        "docs/framework/ember/guides/custom-hotkey-recording.md": "fc318526768622a2df691ae37649e31aa3a0c1b91447f62b0348e8fd86e3fcc5"
+        "docs/framework/ember/guides/custom-hotkey-recording.md": "576342d3667a2edaa0af9396e664bb39f75062fa47a1a2020d11d3aef11b1003"
       },
-      "head": "3339f06c3651c133a2314b979c1d4d3615c43a86",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Review fixes: follow on focus too, keep the recorder window when another recorder stops it, guides listen for outside clicks in the button's document. No skill teaches these, so no guidance changes",
-      "evidence": [
-        "Changed: docs/framework/ember/guides/custom-hotkey-recording.md at 3339f06c3651c133a2314b979c1d4d3615c43a86"
-      ]
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
+      "evidence": ["docs/framework/ember/guides/custom-hotkey-recording.md"]
     },
     "source:docs/framework/ember/reference/functions/useHotkeyRecorder.md": {
       "fingerprint": "4c01d74c0ffbb8c81803d1501956d23831ad4973c11675c7bea85328e09a11d3",
@@ -7375,16 +7367,14 @@
       ]
     },
     "source:docs/framework/lit/guides/custom-hotkey-recording.md": {
-      "fingerprint": "81a4250128dd2ccbfef1591530b35991a0b5a81d90dd7657cc5fc3afbd3f5a98",
+      "fingerprint": "13d14ed9ed33a97bc8c55b597097f3676747b309c888b7ecc7f85cb71ee4e249",
       "snapshot": {
-        "docs/framework/lit/guides/custom-hotkey-recording.md": "f0452e0e1a15debe0cca111e509bd5d837806e838d0a3863d8474ddca33b1c13"
+        "docs/framework/lit/guides/custom-hotkey-recording.md": "2b924599eabcb9e7fd0c498b528d10fa2027ad68a7d82bed8cffdac555b1a3a8"
       },
-      "head": "264669937b5f362e29c77cfc7e9a6aa6ca24fe1a",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Lit guide example keeps the document its outside-click listener is on; no skill covers it",
-      "evidence": [
-        "Changed: docs/framework/lit/guides/custom-hotkey-recording.md at 264669937b5f362e29c77cfc7e9a6aa6ca24fe1a"
-      ]
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
+      "evidence": ["docs/framework/lit/guides/custom-hotkey-recording.md"]
     },
     "source:docs/framework/lit/reference/functions/hotkey.md": {
       "fingerprint": "bc2085b4fe87bd750b8ec98dc1d35361a784ba12a40c3352dfaea3f27519af10",
@@ -11554,16 +11544,14 @@
       "evidence": ["packages/hotkeys/tests/physical-key.test.ts"]
     },
     "source:docs/framework/angular/guides/custom-hotkey-recording.md": {
-      "fingerprint": "3eb4eb4ff1d270c3871bfa25c47eda3cdc06e8ce0d88b895abc163ed030b7a7f",
+      "fingerprint": "22b81b250f1e8262b12561a9fda56c9dd7a3fcd3d69ab476eeca20ddd07d62b8",
       "snapshot": {
-        "docs/framework/angular/guides/custom-hotkey-recording.md": "b171c94e01663ca6a51d0a04574333179088367a0c51c8be8434c07b070f14f5"
+        "docs/framework/angular/guides/custom-hotkey-recording.md": "34c90748bd7d850c783cb0b1516146ec3e562676e26a1c36b439b23e327be048"
       },
-      "head": "3339f06c3651c133a2314b979c1d4d3615c43a86",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Review fixes: follow on focus too, keep the recorder window when another recorder stops it, guides listen for outside clicks in the button's document. No skill teaches these, so no guidance changes",
-      "evidence": [
-        "Changed: docs/framework/angular/guides/custom-hotkey-recording.md at 3339f06c3651c133a2314b979c1d4d3615c43a86"
-      ]
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
+      "evidence": ["docs/framework/angular/guides/custom-hotkey-recording.md"]
     },
     "source:docs/framework/ember/reference/functions/useAppHotkeyList.md": {
       "fingerprint": "5f75049947abd0007e83d78ffc33f4dcbf4b6b8a374f8243e24946d4e3d1d98d",
@@ -11600,16 +11588,14 @@
       ]
     },
     "source:docs/framework/octane/guides/custom-hotkey-recording.md": {
-      "fingerprint": "6b7047fd97011ee7e896c2ebc1d9aad4a17c4264325b824b23b920f3beffb9da",
+      "fingerprint": "8491e81e9a78c5b2b786d8c17a30f95a069068cc06ec4ce0fc93655aab5c558d",
       "snapshot": {
-        "docs/framework/octane/guides/custom-hotkey-recording.md": "b9e6ad4a72fce71eab82419929d0ab68e64fce0b495016b6537c6bfacb54d0fb"
+        "docs/framework/octane/guides/custom-hotkey-recording.md": "2107523e997bf059c3d9d0be935bb886bf83789965b9daa2b5ad0299c354c223"
       },
-      "head": "3339f06c3651c133a2314b979c1d4d3615c43a86",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Review fixes: follow on focus too, keep the recorder window when another recorder stops it, guides listen for outside clicks in the button's document. No skill teaches these, so no guidance changes",
-      "evidence": [
-        "Changed: docs/framework/octane/guides/custom-hotkey-recording.md at 3339f06c3651c133a2314b979c1d4d3615c43a86"
-      ]
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
+      "evidence": ["docs/framework/octane/guides/custom-hotkey-recording.md"]
     },
     "source:docs/framework/octane/reference/functions/useAppHotkeyList.md": {
       "fingerprint": "ff7e221e6129f28058dff7f07a65181459e9c3d92f896c46fe95a1f60911008a",
@@ -11648,40 +11634,34 @@
       ]
     },
     "source:docs/framework/preact/guides/custom-hotkey-recording.md": {
-      "fingerprint": "3ff620656720072750117a9f58dd30e4877212c2d7ee48115326d8832d599a32",
+      "fingerprint": "c930f56e06f9380072b657099b6620b470dfd49ffec6e38d116839dfd2721212",
       "snapshot": {
-        "docs/framework/preact/guides/custom-hotkey-recording.md": "a9a4a43e2cb073a1636da9259701e938ed39f2db90a8d22632cead6e8dd1313c"
+        "docs/framework/preact/guides/custom-hotkey-recording.md": "4e02e0f2ec893287def11c08bca972dfe99b3e5797b0d87cf368b6a9d0866af5"
       },
-      "head": "3339f06c3651c133a2314b979c1d4d3615c43a86",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Review fixes: follow on focus too, keep the recorder window when another recorder stops it, guides listen for outside clicks in the button's document. No skill teaches these, so no guidance changes",
-      "evidence": [
-        "Changed: docs/framework/preact/guides/custom-hotkey-recording.md at 3339f06c3651c133a2314b979c1d4d3615c43a86"
-      ]
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
+      "evidence": ["docs/framework/preact/guides/custom-hotkey-recording.md"]
     },
     "source:docs/framework/solid/guides/custom-hotkey-recording.md": {
-      "fingerprint": "28f609900a017169453fd522086059f8cb16dc57534bf258f1562debace2a9f9",
+      "fingerprint": "188b41bac0f13ee8c586f4db8b62312dfb762e8a2c36e7d9ac1b2f39b5e637dd",
       "snapshot": {
-        "docs/framework/solid/guides/custom-hotkey-recording.md": "35d239d92668b4d95daf9edf89eac7feb0e6abcd54fe0766683329301310bab3"
+        "docs/framework/solid/guides/custom-hotkey-recording.md": "90e73601b00eda8522a8bb41d358f72a2e2a5a941cc894319052b5e944199cc4"
       },
-      "head": "3339f06c3651c133a2314b979c1d4d3615c43a86",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Review fixes: follow on focus too, keep the recorder window when another recorder stops it, guides listen for outside clicks in the button's document. No skill teaches these, so no guidance changes",
-      "evidence": [
-        "Changed: docs/framework/solid/guides/custom-hotkey-recording.md at 3339f06c3651c133a2314b979c1d4d3615c43a86"
-      ]
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
+      "evidence": ["docs/framework/solid/guides/custom-hotkey-recording.md"]
     },
     "source:docs/framework/svelte/guides/custom-hotkey-recording.md": {
-      "fingerprint": "d4ec63240de13bb7a09d0910139c514e5808af50bbfb7403fcc1486eb6c0bfab",
+      "fingerprint": "0ec10ca20855a463c1ce25c1c1f881fc556dc10a3ac99c18f0e7176a12e96c98",
       "snapshot": {
-        "docs/framework/svelte/guides/custom-hotkey-recording.md": "8346da7ec5833b1f4c62e0dd4285518be3c0fe2342e7c883b937d1015ec001a3"
+        "docs/framework/svelte/guides/custom-hotkey-recording.md": "85dd670281f7bc4b009961bb8b583c6290d1f34dd8a99c95efd8e70a88ae5444"
       },
-      "head": "3339f06c3651c133a2314b979c1d4d3615c43a86",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Review fixes: follow on focus too, keep the recorder window when another recorder stops it, guides listen for outside clicks in the button's document. No skill teaches these, so no guidance changes",
-      "evidence": [
-        "Changed: docs/framework/svelte/guides/custom-hotkey-recording.md at 3339f06c3651c133a2314b979c1d4d3615c43a86"
-      ]
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
+      "evidence": ["docs/framework/svelte/guides/custom-hotkey-recording.md"]
     },
     "source:docs/framework/svelte/reference/functions/getAppHotkeyList.md": {
       "fingerprint": "8fe5e73db20916113f27570e3ddd2015cf4df4fd61e9285f8b2baeb5ad09831c",
@@ -11754,16 +11734,14 @@
       ]
     },
     "source:docs/framework/vue/guides/custom-hotkey-recording.md": {
-      "fingerprint": "54776ae32f84be9bae37315a8c79f7b36d8f7d587fff0c1e7050055fabd2471d",
+      "fingerprint": "b88285226b5a05d371fb773924a37b9523622016b957aaf7b6d6af3722a525f6",
       "snapshot": {
-        "docs/framework/vue/guides/custom-hotkey-recording.md": "70a9619d0dac82656f6abe680f5fb4ce85b442d79dcb4103402ce6dcf1b6db99"
+        "docs/framework/vue/guides/custom-hotkey-recording.md": "2f36b230bc85f418842b654178b29457636200bcde8d807387d70e591cfe6a14"
       },
-      "head": "3339f06c3651c133a2314b979c1d4d3615c43a86",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Review fixes: follow on focus too, keep the recorder window when another recorder stops it, guides listen for outside clicks in the button's document. No skill teaches these, so no guidance changes",
-      "evidence": [
-        "Changed: docs/framework/vue/guides/custom-hotkey-recording.md at 3339f06c3651c133a2314b979c1d4d3615c43a86"
-      ]
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
+      "evidence": ["docs/framework/vue/guides/custom-hotkey-recording.md"]
     },
     "source:docs/framework/vue/reference/functions/useAppHotkeyList.md": {
       "fingerprint": "0df2af88647ddeaac6454bc7f5d408739b4214832ed3b4e59581d64475d1073d",
@@ -11814,23 +11792,23 @@
       ]
     },
     "source:docs/reference/interfaces/HotkeyIssue.md": {
-      "fingerprint": "26f18238c2185c32c79cd15086e6a821497a0016391201019c4896e30a2eb9b7",
+      "fingerprint": "c33d4f27d9956e2299875889d0296c8ee2b0ca9759ff997ac95ec7ca27e2b248",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyIssue.md": "116ac97835e367b5507eb425d9b612b6b0e53fef5623d0760102a484e71c37bc"
+        "docs/reference/interfaces/HotkeyIssue.md": "69c8d8afb3206e44e6768c901aacf5e84d723ddc0a1bc039af3a96ffff036f54"
       },
-      "head": "2a213433c30909be875835beb9224c70d6da5eaa",
-      "outcome": "out-of-scope",
-      "reason": "Generated TypeDoc reference page: source line numbers moved, and checkHotkey gained one sentence on where it logs.",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "outcome": "no-change",
+      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
       "evidence": ["docs/reference/interfaces/HotkeyIssue.md"]
     },
     "source:docs/reference/type-aliases/HotkeyIssueReason.md": {
-      "fingerprint": "23befd173662d0ea4d8582127a4def1cc03f02707b77f366998147e482cc9818",
+      "fingerprint": "6261e9996c9f1ca18d03afa3d4d60a42153a4f9f1a60be2d156493e5ee0e5c81",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyIssueReason.md": "34b522bbb7cf3bdc7c3cbc450c1b719f16b8c1a2f2aa4789b919cfae1ee75a65"
+        "docs/reference/type-aliases/HotkeyIssueReason.md": "901f27ba9b8bdec6ea73388108a63b8519b497fa344cd0e64824df43ad449883"
       },
-      "head": "2a213433c30909be875835beb9224c70d6da5eaa",
-      "outcome": "out-of-scope",
-      "reason": "Generated TypeDoc reference page: source line numbers moved, and checkHotkey gained one sentence on where it logs.",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "outcome": "no-change",
+      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
       "evidence": ["docs/reference/type-aliases/HotkeyIssueReason.md"]
     },
     "source:docs/reference/type-aliases/RecorderRejectionReason.md": {
@@ -18626,13 +18604,13 @@
       "evidence": ["packages/hotkeys/tests/hotkey-recorder-steps.test.ts"]
     },
     "source:packages/hotkeys/tests/hotkey-recorder.test.ts": {
-      "fingerprint": "e4c10ae0949949292942a6cfe14bf66510c00ed7b781f07a0e7c06bdd8cc3b0e",
+      "fingerprint": "c8ef3490c6039d80f0adf3e5db0279423a2307b37487ebc6ec82f049fad5107d",
       "snapshot": {
-        "packages/hotkeys/tests/hotkey-recorder.test.ts": "2e7247134a98e9d9968fdf94a35986b86b36e24e89c6ea0a4fd156319172e30f"
+        "packages/hotkeys/tests/hotkey-recorder.test.ts": "5edb400d6f343b2ce8b651d3b74ba025e510d63731435a7d0fa9999abcfeb451"
       },
-      "head": "05be1291a103f39c2570697d44e8df5e039f4497",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Covered by the app-hotkeys and hotkeys-core skill updates; generated reference, tests, e2e and guide edits need no other skill change.",
+      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
       "evidence": ["packages/hotkeys/tests/hotkey-recorder.test.ts"]
     },
     "source:packages/hotkeys/tests/invariants/event-fuzz.test.ts": {
@@ -19500,16 +19478,14 @@
       "evidence": ["e2e/browser/macos-reported-keys.spec.ts"]
     },
     "source:packages/hotkeys/src/_chord.ts": {
-      "fingerprint": "a2f886216e6a0172a74d8c30c928ebfd338d06d3b06781b5c9a3f33ecc201547",
+      "fingerprint": "990b00361c2c23e5a846cc4573ab52ae1796cc14b726eb440b9290271bb2a7b2",
       "snapshot": {
-        "packages/hotkeys/src/_chord.ts": "776cba51c6172df6498368d468ec009af5b8230c6d5427afa3fb0211a3bfc33d"
+        "packages/hotkeys/src/_chord.ts": "a520f3cc766e21db10c9f5017b28e863c1fdca1989eda81a18f69ae4fe89f477"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
-      "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
-      ]
+      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
+      "evidence": ["packages/hotkeys/src/_chord.ts"]
     },
     "source:packages/hotkeys/src/_keys.ts": {
       "fingerprint": "99ccb70fdc5787323bccc4aeecb6ac6a33627e8e1b5e3c1c151aaddf7081f9b8",

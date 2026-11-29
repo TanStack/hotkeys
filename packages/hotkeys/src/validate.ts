@@ -186,7 +186,8 @@ export function checkHotkey(hotkey: ValidatableHotkey): boolean {
  * Why a hotkey is invalid or may never fire:
  *
  * - `'empty'`: the hotkey or sequence is empty.
- * - `'empty-part'`: a part between `+` signs is empty or whitespace.
+ * - `'empty-part'`: a part between `+` signs is empty or whitespace, or a
+ *   modifier has no key after it, as in `Mod+`. The plus key is `Mod++`.
  * - `'unknown-modifier'`: a modifier isn't one the library knows, such as `Ctl`.
  * - `'invalid-physical-key'`: a bracketed key isn't a `KeyboardEvent.code`.
  * - `'modifier-only'`: the key is a modifier, such as `Shift` or `[ShiftLeft]`.

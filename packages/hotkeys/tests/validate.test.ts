@@ -41,6 +41,24 @@ describe('validateHotkey', () => {
       expect(result.valid).toBe(false)
     })
 
+    it.each(['Mod+', 'Control+Shift+', 'Shift + '])(
+      'reports %j, a modifier with no key after it, as an empty part',
+      (hotkey) => {
+        expect(validateHotkey(hotkey)).toEqual({
+          valid: false,
+          warnings: [],
+          errors: [{ reason: 'empty-part' }],
+        })
+      },
+    )
+
+    it.each(['+', 'Mod++', 'Control+Shift++'])(
+      'accepts %j, the plus key',
+      (hotkey) => {
+        expect(validateHotkey(hotkey).valid).toBe(true)
+      },
+    )
+
     it('should report unknown modifiers', () => {
       const result = validateHotkey('Unknown+A')
       expect(result.valid).toBe(false)
