@@ -442,7 +442,7 @@ With the default `recordBy: 'auto'`, the hotkey recorder writes what the user ty
 
 While recording is active:
 
-- `Escape`, `Tab`, and `Shift+Tab` cancel so keyboard users aren't trapped (`recordTab: true` records Tab instead). Escape with a modifier, such as `Mod+Escape`, is a shortcut, so the recorder records it.
+- `Escape`, `Tab`, and `Shift+Tab` cancel so keyboard users aren't trapped (`recordTab: true` records Tab instead). Escape with a modifier, such as `Mod+Escape`, is a shortcut, so the recorder records it. In a text field with the default `ignoreInputs`, it passes through to the field like other keys.
 - The window losing focus cancels and calls `onCancel`: switching apps or tabs, opening browser devtools, clicking into an iframe, or an OS shortcut such as Spotlight. Keys pressed elsewhere never reach the page, so a recording left running would take the first key pressed after coming back (`cancelOnBlur: false` keeps recording). A click elsewhere on the page doesn't cancel.
 - `Backspace` or `Delete` undoes the last sequence step, or clears when empty.
 - `Enter` commits multi-step sequences (`maxSteps: Infinity`).

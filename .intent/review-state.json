@@ -64,13 +64,13 @@
       "evidence": ["packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md"]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "f659f6f36e285313db158483d271da6e86ea167667ee1dfd1ba56e1d15eba37a",
+      "fingerprint": "1dc65467067e00cfef3ad08f3b583791cd772b541b06afa3e060b38656d3942b",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "307e6ced70379adc2abec5094404136c6c68753009605a83d890f1d15af257d9",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "88c1bb4b24c6c93efb741489fc8d027352c1a2ef33927706fa8e39c7938803a2",
-        "docs/framework/react/guides/custom-hotkey-recording.md": "05116784768de5ec30478440d204a8eb32dfbabb789c08128007bfff5e095e78",
+        "docs/framework/react/guides/custom-hotkey-recording.md": "4fe7986194e14c13976027c15164492bcdcea652e8379e3f0fe84fa5d84f4847",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "da21229bee202a356943a92987ab971eb5157d4a51639a48e67122e8c25e6f3c",
-        "packages/hotkeys/skills/app-hotkeys/references/recording.md": "48e7d6d83f640e7c8ed42b4189e11472c042f9135a710b07ed45b5e2fe1d80e5",
+        "packages/hotkeys/skills/app-hotkeys/references/recording.md": "742e56e73e58abfbbe354ab03abca29e3ebe08d79a84b43daf842b594d6e2b4c",
         "packages/hotkeys/src/app-hotkeys.ts": "4fc089bf6f3f247d8ccd6cc819571d945f45e95271e5169707a6c29d7ec6011f",
         "packages/hotkeys/src/conflicts.ts": "005f63fdfa139d51203306ef9b3fb83ebf76ddd22553162a5262827a5e9d0921",
         "packages/hotkeys/src/hotkey-recorder.ts": "1b194de54bbd7d94c7a3ee581103651eed7077334adac55522ff499c951a2d2c",
@@ -83,22 +83,21 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "updated",
-      "reason": "The recorder now records Escape pressed with a modifier and only bare Escape cancels; references/recording.md says so.",
+      "reason": "references/recording.md now notes that modified Escape passes through to a text field under the default ignoreInputs.",
       "evidence": [
         "packages/hotkeys/src/hotkey-recorder.ts",
-        "packages/hotkeys/skills/app-hotkeys/references/recording.md",
-        "packages/hotkeys/tests/hotkey-recorder.test.ts"
+        "packages/hotkeys/skills/app-hotkeys/references/recording.md"
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "da94bf2a79937fed0d9e90a6d769f21c32757e922b0ddf4a9c2c56a01ecda5e5",
+      "fingerprint": "07c17c02c292521907da5e3469ccec41312862f41887bae25060b6580b7ab82c",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
         "docs/framework/react/guides/hotkeys.md": "4f49e8ef1873ac0f85ed63f7c7f3d5fe6d0561b510dbe42c6a593217335ff1db",
         "docs/framework/react/guides/sequences.md": "35a2042e6adb52cca5c10ad36a8cbe65783b38be3383af612f368007a5f4b724",
-        "docs/guides/sensible-defaults.md": "4e7324b35c8e3c3de5a20e5af4a04858ae2c26a027efbdd6fef283171c634440",
+        "docs/guides/sensible-defaults.md": "0a94ab3597c1f89ed752dbed1f14cb7e69cf4dac7a3ccd0fa5ae918bc1192044",
         "packages/hotkeys/skills/hotkeys-core/SKILL.md": "f7522e6fcc2173cbaf0d6f3293e6e6233d891c3032ec022f8c582997f1a213c8",
         "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1ae616ff7ce92d9679bbd0752ada572c2060c33ea7e7e638bfcc9d5425ac6bfa",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
@@ -114,13 +113,10 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "ec81379bf0e3a9950222cf8525f82f8abefeb6b46339550fd3a8622e61bf4f0d",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "9610d80e7add59f0433cbf210562ff8c481dc2c14371ce31c00a329d9ff1fedf"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "The new matchesKeyboardEvent JSDoc notes that a chord object with a bracketed key throws; the skill only shows string chords with matchesKeyboardEvent.",
-      "evidence": [
-        "packages/hotkeys/src/match.ts",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md"
-      ]
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
+      "evidence": ["docs/guides/sensible-defaults.md"]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
       "fingerprint": "2164e7b66fbbed13f80f9120f27e1cc021ef7114ea4350605058c9b8b4394e4f",
@@ -264,7 +260,7 @@
       "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
     },
     "planning:_artifacts": {
-      "fingerprint": "642722c9b4bfc22e1219b5c1096f76dc388e3898cec0c4e53f47e375366988b0",
+      "fingerprint": "111de509af12fb429e2f431cfe2c27df4a7a3903ec21e87e153435b4287c26b8",
       "snapshot": {
         "_artifacts/domain_map.yaml": "9020ca258eebcb3575acad17ed5fc62d53306d6e07d6dc6456c006fd8f05f94b",
         "_artifacts/skill_spec.md": "f599f1f45212638ba62f1cee4e234e47353b422cec1fec5c525208d23cc52d34",
@@ -283,7 +279,7 @@
         "docs/framework/preact/quick-start.md": "247a2beda75d6c50bc0345aa8a9ef0a247e588fe8f4cfe7ea7733c6c8c9f15db",
         "docs/framework/react/guides/app-hotkeys.md": "307e6ced70379adc2abec5094404136c6c68753009605a83d890f1d15af257d9",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "88c1bb4b24c6c93efb741489fc8d027352c1a2ef33927706fa8e39c7938803a2",
-        "docs/framework/react/guides/custom-hotkey-recording.md": "05116784768de5ec30478440d204a8eb32dfbabb789c08128007bfff5e095e78",
+        "docs/framework/react/guides/custom-hotkey-recording.md": "4fe7986194e14c13976027c15164492bcdcea652e8379e3f0fe84fa5d84f4847",
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
         "docs/framework/react/guides/hotkeys.md": "4f49e8ef1873ac0f85ed63f7c7f3d5fe6d0561b510dbe42c6a593217335ff1db",
         "docs/framework/react/guides/sequences.md": "35a2042e6adb52cca5c10ad36a8cbe65783b38be3383af612f368007a5f4b724",
@@ -294,7 +290,7 @@
         "docs/framework/svelte/quick-start.md": "d1995321a1c5032843ee5a802f3b699fa41cee6d17dd6f3c9349faed3c663b12",
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "939a50350a1f9bd8d80f4b0ef903293a8441bf783991af28d96c57da0efb2564",
         "docs/framework/vue/quick-start.md": "00e4e57173a5e03a8299398a1611e0a309738b0563f69e765bc10cda8fa95be1",
-        "docs/guides/sensible-defaults.md": "4e7324b35c8e3c3de5a20e5af4a04858ae2c26a027efbdd6fef283171c634440",
+        "docs/guides/sensible-defaults.md": "0a94ab3597c1f89ed752dbed1f14cb7e69cf4dac7a3ccd0fa5ae918bc1192044",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "9fbcfd1931996b186aed72bd06bae929b68dd83840b170a33cad1065c11db2e9",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "0fb12f409b5aec0999df3799f86d116b24d4d4d00131041e63d59264a7af1c98",
         "packages/alpine-hotkeys/src/createAppHotkeys.ts": "4b3745b96bdbf7971347bd930b9525b740abfffbd72dfed556d36cc0cbfa6757",
@@ -321,7 +317,7 @@
         "packages/ember-hotkeys/src/useHotkeyRecorder.ts": "67e6ac60574e3d510f8d6199a5eb92303b6315051d1fb8a42decf75dcebc070b",
         "packages/ember-hotkeys/src/useHotkeys.ts": "963345b3720ddefec8677b9b9d9dfa2b6346e22b32f9f2034d406b43e5c5ccf8",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "da21229bee202a356943a92987ab971eb5157d4a51639a48e67122e8c25e6f3c",
-        "packages/hotkeys/skills/app-hotkeys/references/recording.md": "48e7d6d83f640e7c8ed42b4189e11472c042f9135a710b07ed45b5e2fe1d80e5",
+        "packages/hotkeys/skills/app-hotkeys/references/recording.md": "742e56e73e58abfbbe354ab03abca29e3ebe08d79a84b43daf842b594d6e2b4c",
         "packages/hotkeys/skills/hotkeys-core/SKILL.md": "f7522e6fcc2173cbaf0d6f3293e6e6233d891c3032ec022f8c582997f1a213c8",
         "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1ae616ff7ce92d9679bbd0752ada572c2060c33ea7e7e638bfcc9d5425ac6bfa",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
@@ -395,10 +391,14 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "a01bedb627cd6cad884cf59b2077c33b34289589e6a101fefb5ca1709dabb668"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Bug fixes to existing behavior; no new skill scope or tasks.",
-      "evidence": ["packages/hotkeys/src/match.ts"]
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
+      "evidence": [
+        "docs/framework/react/guides/custom-hotkey-recording.md",
+        "docs/guides/sensible-defaults.md",
+        "packages/hotkeys/skills/app-hotkeys/references/recording.md"
+      ]
     },
     "source:.changeset/intent-skills.md": {
       "fingerprint": "a3f3a7466ee28fed505a518e9cd18cfda96a2282d207d73317b00d60b4430f62",
@@ -7141,13 +7141,13 @@
       "evidence": ["packages/hotkeys/tests/key-state-tracker.test.ts"]
     },
     "source:docs/framework/alpine/guides/custom-hotkey-recording.md": {
-      "fingerprint": "52c653917453698374d469d3b72e57aed733a88c0f48cb0b55d46fe5e1b72ec1",
+      "fingerprint": "90c604865b81c116078f5306dd47da3d3520f80812b473e446e9bb32af28c4a0",
       "snapshot": {
-        "docs/framework/alpine/guides/custom-hotkey-recording.md": "3b2a25686df949ffcfc40956ad645be7669408ca63ef344c1c3794e60fc0de7f"
+        "docs/framework/alpine/guides/custom-hotkey-recording.md": "1405866a1a553bfe5775a040d031aa06ff6d06114ab836d9ae7700a7b26e03f9"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
       "evidence": ["docs/framework/alpine/guides/custom-hotkey-recording.md"]
     },
     "source:docs/framework/alpine/guides/sequences.md": {
@@ -7333,13 +7333,13 @@
       ]
     },
     "source:docs/framework/ember/guides/custom-hotkey-recording.md": {
-      "fingerprint": "281176e3dcae8fe5c73826f6c1031f43130c38001fcd7fe13f9380a5776021fb",
+      "fingerprint": "032935af0c7bff030a89ae763030549b949c7d61f1ad95e3c738579d066271ba",
       "snapshot": {
-        "docs/framework/ember/guides/custom-hotkey-recording.md": "6ca9d18d2d4b1d39a6e454c4c1d7ad51fdcdd03764bd6fcd887c5b43f4ef3930"
+        "docs/framework/ember/guides/custom-hotkey-recording.md": "576342d3667a2edaa0af9396e664bb39f75062fa47a1a2020d11d3aef11b1003"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
       "evidence": ["docs/framework/ember/guides/custom-hotkey-recording.md"]
     },
     "source:docs/framework/ember/reference/functions/useHotkeyRecorder.md": {
@@ -7367,13 +7367,13 @@
       ]
     },
     "source:docs/framework/lit/guides/custom-hotkey-recording.md": {
-      "fingerprint": "366588d5c602beaf3dbfe2d7b898c4b2cb7750d1c439f8e8a0bc39c6a93861d2",
+      "fingerprint": "13d14ed9ed33a97bc8c55b597097f3676747b309c888b7ecc7f85cb71ee4e249",
       "snapshot": {
-        "docs/framework/lit/guides/custom-hotkey-recording.md": "7b1830db5158ecc3bc7d56711f62b95bda1eaa8e46f1518952ec4f5559a34197"
+        "docs/framework/lit/guides/custom-hotkey-recording.md": "2b924599eabcb9e7fd0c498b528d10fa2027ad68a7d82bed8cffdac555b1a3a8"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
       "evidence": ["docs/framework/lit/guides/custom-hotkey-recording.md"]
     },
     "source:docs/framework/lit/reference/functions/hotkey.md": {
@@ -11544,13 +11544,13 @@
       "evidence": ["packages/hotkeys/tests/physical-key.test.ts"]
     },
     "source:docs/framework/angular/guides/custom-hotkey-recording.md": {
-      "fingerprint": "b017ba1c33dfc8cecdea8763889bbae9d9ed003c5cace01b1187ffe9cd40d721",
+      "fingerprint": "22b81b250f1e8262b12561a9fda56c9dd7a3fcd3d69ab476eeca20ddd07d62b8",
       "snapshot": {
-        "docs/framework/angular/guides/custom-hotkey-recording.md": "a3b88b9d4982ec95607c17d19d71a12f9b0919cdb4dafacbebea19574203ab38"
+        "docs/framework/angular/guides/custom-hotkey-recording.md": "34c90748bd7d850c783cb0b1516146ec3e562676e26a1c36b439b23e327be048"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
       "evidence": ["docs/framework/angular/guides/custom-hotkey-recording.md"]
     },
     "source:docs/framework/ember/reference/functions/useAppHotkeyList.md": {
@@ -11588,13 +11588,13 @@
       ]
     },
     "source:docs/framework/octane/guides/custom-hotkey-recording.md": {
-      "fingerprint": "df92a58f8a80d547ec0fdc941c0ded3d254cd611d09ca1ff159c004dd3210f48",
+      "fingerprint": "8491e81e9a78c5b2b786d8c17a30f95a069068cc06ec4ce0fc93655aab5c558d",
       "snapshot": {
-        "docs/framework/octane/guides/custom-hotkey-recording.md": "28dc500a26a7324ec31d77a7fc94aff2dde0710ef5c13e0841d9c35af966664b"
+        "docs/framework/octane/guides/custom-hotkey-recording.md": "2107523e997bf059c3d9d0be935bb886bf83789965b9daa2b5ad0299c354c223"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
       "evidence": ["docs/framework/octane/guides/custom-hotkey-recording.md"]
     },
     "source:docs/framework/octane/reference/functions/useAppHotkeyList.md": {
@@ -11634,33 +11634,33 @@
       ]
     },
     "source:docs/framework/preact/guides/custom-hotkey-recording.md": {
-      "fingerprint": "6fc00f602f8baa6132c70c51520d5fa1ef5a72b5000008ea511f0fbdb5a3a7e1",
+      "fingerprint": "c930f56e06f9380072b657099b6620b470dfd49ffec6e38d116839dfd2721212",
       "snapshot": {
-        "docs/framework/preact/guides/custom-hotkey-recording.md": "9c2d152d53afb1bb9b66f3a49785af5c591c3bc09ffc155fcd5226af30756fc3"
+        "docs/framework/preact/guides/custom-hotkey-recording.md": "4e02e0f2ec893287def11c08bca972dfe99b3e5797b0d87cf368b6a9d0866af5"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
       "evidence": ["docs/framework/preact/guides/custom-hotkey-recording.md"]
     },
     "source:docs/framework/solid/guides/custom-hotkey-recording.md": {
-      "fingerprint": "128de2b08fe086b158e89e31d59a1b39d8a09d4ada248e35fcf65a410a5e93a3",
+      "fingerprint": "188b41bac0f13ee8c586f4db8b62312dfb762e8a2c36e7d9ac1b2f39b5e637dd",
       "snapshot": {
-        "docs/framework/solid/guides/custom-hotkey-recording.md": "5ed54ba9803ca4b381117d39ee2c6f274cacce18c0a5e5b4e7c5413aea544112"
+        "docs/framework/solid/guides/custom-hotkey-recording.md": "90e73601b00eda8522a8bb41d358f72a2e2a5a941cc894319052b5e944199cc4"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
       "evidence": ["docs/framework/solid/guides/custom-hotkey-recording.md"]
     },
     "source:docs/framework/svelte/guides/custom-hotkey-recording.md": {
-      "fingerprint": "77c1ddd0bbcde89b4716a54e9430e3065cc321c2f233a9efe883f4b25f7f2f66",
+      "fingerprint": "0ec10ca20855a463c1ce25c1c1f881fc556dc10a3ac99c18f0e7176a12e96c98",
       "snapshot": {
-        "docs/framework/svelte/guides/custom-hotkey-recording.md": "658e341b8f4b284b2aee14e23b5eea6d957d5ab5ae611376dde56f7ed2115a3c"
+        "docs/framework/svelte/guides/custom-hotkey-recording.md": "85dd670281f7bc4b009961bb8b583c6290d1f34dd8a99c95efd8e70a88ae5444"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
       "evidence": ["docs/framework/svelte/guides/custom-hotkey-recording.md"]
     },
     "source:docs/framework/svelte/reference/functions/getAppHotkeyList.md": {
@@ -11734,13 +11734,13 @@
       ]
     },
     "source:docs/framework/vue/guides/custom-hotkey-recording.md": {
-      "fingerprint": "532dcc2aed5dbcb0a25aaeae295dffe8c272216da9973088d328af5bced01b64",
+      "fingerprint": "b88285226b5a05d371fb773924a37b9523622016b957aaf7b6d6af3722a525f6",
       "snapshot": {
-        "docs/framework/vue/guides/custom-hotkey-recording.md": "d35349cf017cae1c5ac75a726d6dbb213d75df814a90bf0675173440d8aa7125"
+        "docs/framework/vue/guides/custom-hotkey-recording.md": "2f36b230bc85f418842b654178b29457636200bcde8d807387d70e591cfe6a14"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
       "outcome": "no-change",
-      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
+      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
       "evidence": ["docs/framework/vue/guides/custom-hotkey-recording.md"]
     },
     "source:docs/framework/vue/reference/functions/useAppHotkeyList.md": {

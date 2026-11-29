@@ -128,7 +128,7 @@ Options can also be a getter, such as `createHotkeyRecorder(this.hotkeys, () => 
 | A modifier alone, such as Shift | Waits for a key to go with it |
 | A key, with or without modifiers | Records a chord, such as `Mod+S` or `F1` |
 | Enter | Commits a sequence recording. With `maxSteps: 1` or `commitKeys: 'none'`, records Enter like any other key. |
-| Escape | Cancels the recording and calls `onCancel`. Escape with a modifier, such as `Shift+Escape`, is recorded instead |
+| Escape | Cancels the recording and calls `onCancel`. Escape with a modifier, such as `Shift+Escape`, is recorded instead, except in a text field with the default `ignoreInputs` |
 | Tab or Shift+Tab, without Control, Alt, or Meta | Cancels the recording and calls `onCancel`, and the browser moves focus as usual. In a text field, moves focus without cancelling. With `recordTab: true`, records Tab like any other key. |
 | Backspace or Delete, without modifiers | Removes the last step. With no steps, stops recording and calls `onClear`. |
 

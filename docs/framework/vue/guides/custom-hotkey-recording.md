@@ -92,7 +92,7 @@ Options can also be a ref or getter, such as `useHotkeyRecorder(() => ({ maxStep
 | Standalone modifier, such as `Shift` or `Control` | Waits for a non-modifier key |
 | Key press, with or without modifiers | Captures a chord such as `Mod+S` or `F1` |
 | `Enter` | Commits a sequence. With `maxSteps: 1` or `commitKeys: 'none'`, records `Enter` instead. |
-| `Escape` | Cancels recording and calls `onCancel`. Escape with a modifier, such as `Shift+Escape`, is recorded instead |
+| `Escape` | Cancels recording and calls `onCancel`. Escape with a modifier, such as `Shift+Escape`, is recorded instead, except in a text field with the default `ignoreInputs` |
 | `Tab` or `Shift+Tab` without `Control`, `Alt`, or `Meta` | Cancels and lets focus move normally, so keyboard users never get stuck on the recorder ([WCAG 2.1.2](https://www.w3.org/WAI/WCAG21/Understanding/no-keyboard-trap.html)). In a text field, `Tab` moves focus without cancelling. Set `recordTab: true` to record `Tab` instead, and show "Press Escape to cancel". |
 | `Backspace` or `Delete` without modifiers | Removes the last sequence step, or stops and calls `onClear` when empty |
 
