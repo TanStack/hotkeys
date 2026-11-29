@@ -2,26 +2,16 @@
 // bundles each entry on its own, and a relative import would give this entry
 // a second HotkeyManager and app hotkeys factory.
 import {
-  detectPlatform,
   formatForDisplay,
   getAppHotkeyRegistrationOptions,
   getHotkeyManager,
   getKeyboardLayoutStore,
   isAppHotkey,
-  isHotkeySequence,
   loadKeyboardLayout,
   matchesHeldModifiers,
-  normalizeHotkey,
-  parseHotkey,
   resolveAppHotkey,
   toHotkeyRegistrationView,
 } from '@tanstack/hotkeys'
-// Stateless once loaded, apart from a collator created on first use, so a
-// copy per entry is fine.
-import { chordHasKey } from './_chord'
-// Constants only, so a copy per entry is fine.
-import { defaultHotkeyOptions } from './_constants'
-import { canWarn } from './_dev'
 import { definedOptions } from './_registration'
 // Stateless apart from a once-only dev warning, so a copy per entry is fine.
 import { warnServerPlatform } from './_server'
@@ -113,80 +103,32 @@ export function createHotkeyBindings(
     }
   >()
 
-  // Invalid hotkeys already warned about, in development only
-  let warned: Set<string> | undefined
-
   return {
     /**
      * Registers new definitions, updates existing ones in place, and removes
-     * stale ones. Definitions with no hotkey (undefined, null, empty string, or
-     * empty sequence) or a null target are skipped.
+     * stale ones. `HotkeyManager.register` validates each hotkey, so
+     * definitions with no hotkey (undefined, null, empty string, or empty
+     * sequence), an invalid hotkey, or a null target register nothing, and
+     * are tried again on the next update.
      */
     update(
       definitions: ReadonlyArray<HotkeyDefinition>,
       commonOptions: HotkeyBindingsCommonOptions = {},
     ) {
-      const prepared: Array<{
-        key: string
-        callback: HotkeyCallback
-        options: HotkeyCommonOptions
-        register: () => HotkeyRegistrationHandle
-      }> = []
-      definitions.forEach((definition, index) => {
+      const prepared = definitions.map((definition, index) => ({
+        // Hotkeys are plain strings, arrays, and objects, so a new array or
+        // object each render keeps its key.
+        key: `${index}:${JSON.stringify(definition.hotkey ?? null)}`,
+        definition,
         // `undefined` means "not set", so it keeps the default.
-        const merged = definedOptions<HotkeyCommonOptions>(
-          commonOptions,
-          definition.options,
-        )
-        const options: HotkeyCommonOptions = {
-          ...defaultHotkeyOptions,
-          ...merged,
+        options: {
+          ...definedOptions<HotkeyCommonOptions>(
+            commonOptions,
+            definition.options,
+          ),
           ...adapterOptions,
-          target:
-            'target' in merged
-              ? (merged.target ?? null)
-              : typeof document === 'undefined'
-                ? null
-                : document,
-          platform: merged.platform ?? detectPlatform(),
-        }
-        // Only a hotkey registers: not undefined, null, '', or [].
-        if (
-          !options.target ||
-          !definition.hotkey ||
-          (isHotkeySequence(definition.hotkey) &&
-            definition.hotkey.length === 0)
-        ) {
-          return
-        }
-        // A step without a usable key, such as '', { key: '', ctrl: true },
-        // 'Shift', or 'Ctl+K', registers nothing.
-        const parsed = parseHotkey(definition.hotkey, options.platform)
-        if (!(Array.isArray(parsed) ? parsed : [parsed]).every(chordHasKey)) {
-          // Dev-only guard: see `canWarn`. Hooks call `update` on every
-          // render, so each hotkey warns once.
-          if (canWarn && process.env.NODE_ENV !== 'production') {
-            const text = JSON.stringify(definition.hotkey)
-            if (!(warned ??= new Set()).has(text)) {
-              warned.add(text)
-              console.warn(
-                `[hotkeys] Invalid hotkey ${text} was not registered`,
-              )
-            }
-          }
-          return
-        }
-        const hotkey = normalizeHotkey(parsed, options.platform)
-        if (isHotkeySequence(hotkey)) delete options.requireReset
-        else delete options.timeout
-        prepared.push({
-          key: `${index}:${isHotkeySequence(hotkey) ? hotkey.join(' ') : hotkey}`,
-          callback: definition.callback,
-          options,
-          register: () =>
-            getHotkeyManager().register(hotkey, definition.callback, options),
-        })
-      })
+        },
+      }))
 
       const keys = new Set(prepared.map((binding) => binding.key))
       // Remove stale entries before registering replacements to avoid conflicts.
@@ -196,28 +138,34 @@ export function createHotkeyBindings(
           registrations.delete(key)
         }
       }
-      for (const binding of prepared) {
-        const previous = registrations.get(binding.key)
-        const { target, platform } = binding.options
+      for (const { key, definition, options } of prepared) {
+        const previous = registrations.get(key)
+        const { target, platform } = options
         if (
           previous?.handle.isActive &&
           previous.target === target &&
           previous.platform === platform
         ) {
-          previous.handle.callback = binding.callback
+          previous.handle.callback = definition.callback
           // setOptions merges, so explicitly reset options removed by the caller.
           const reset = Object.fromEntries(
-            Object.keys(previous.options).map((key) => [key, undefined]),
+            Object.keys(previous.options).map((name) => [name, undefined]),
           )
-          previous.handle.setOptions({ ...reset, ...binding.options })
-          previous.options = binding.options
+          previous.handle.setOptions({ ...reset, ...options })
+          previous.options = options
         } else {
           previous?.handle.unregister()
-          registrations.set(binding.key, {
-            handle: binding.register(),
+          registrations.set(key, {
+            // `register` returns an inactive handle for no hotkey
+            // (`undefined`, `null`, `''`, or `[]`), which its type leaves out.
+            handle: getHotkeyManager().register(
+              definition.hotkey as RegisterableHotkey,
+              definition.callback,
+              options,
+            ),
             target,
             platform,
-            options: binding.options,
+            options,
           })
         }
       }

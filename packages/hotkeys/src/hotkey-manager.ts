@@ -24,9 +24,13 @@ import {
 import { createStore } from './_store'
 import { TargetListeners } from './_target-listeners'
 import { DEFAULT_SEQUENCE_TIMEOUT, normalizeKeyName } from './constants'
-import { formatHotkey } from './format'
 import { areHotkeysEqual } from './match'
-import { isHotkeySequence, parseHotkey, simplifyHotkey } from './parse'
+import {
+  isHotkeySequence,
+  normalizeHotkey,
+  parseHotkey,
+  simplifyHotkey,
+} from './parse'
 import { detectPlatform } from './platform'
 import type { KeyboardEventMatch } from './_match'
 import type { Store } from './_store'
@@ -394,14 +398,15 @@ export interface HotkeyRegistrationHandle<
 
 let registrationIdCounter = 0
 
-/** The string a chord registers as: strings as written, objects formatted from their parsed form. */
+/**
+ * The string a chord registers as: strings as written, and objects in
+ * normalized form, so `{ key: 'S', mod: true }` registers as `Mod+S`.
+ */
 function chordString(
   chord: RegisterableHotkeyChord,
-  parsed: ParsedHotkeyChord,
+  platform: HotkeyPlatform,
 ): HotkeyChord {
-  return (
-    typeof chord === 'string' ? chord : formatHotkey(parsed)
-  ) as HotkeyChord
+  return typeof chord === 'string' ? chord : normalizeHotkey(chord, platform)
 }
 
 /**
@@ -719,6 +724,8 @@ export class HotkeyManager {
   #sequenceOwnedKeys = new Set<string>()
   /** Timers that clear a sequence's progress once its timeout passes. */
   #sequenceResetTimers = new Map<string, ReturnType<typeof setTimeout>>()
+  /** Invalid hotkeys already warned about, in development only. */
+  #warnedInvalid: Set<string> | undefined
 
   private constructor() {
     this.#platform = detectPlatform()
@@ -1080,9 +1087,7 @@ export class HotkeyManager {
       registration = {
         ...common,
         kind: 'sequence',
-        hotkey: hotkey.map((step, index) =>
-          chordString(step, parsedSequence[index]!),
-        ),
+        hotkey: hotkey.map((step) => chordString(step, platform)),
         parsedSequence,
         currentIndex: 0,
         lastKeyTime: 0,
@@ -1092,7 +1097,7 @@ export class HotkeyManager {
       registration = {
         ...common,
         kind: 'chord',
-        hotkey: chordString(hotkey, parsedChord),
+        hotkey: chordString(hotkey, platform),
         parsedChord,
       }
     }
@@ -1103,14 +1108,18 @@ export class HotkeyManager {
     // modifiers aren't supported.
     if (!steps.every(chordHasKey)) {
       // Dev-only guard: see `canWarn`. An empty string means "no hotkey".
+      // Adapters register again when a component remounts or its target
+      // changes, so each hotkey warns once.
       if (
         canWarn &&
         process.env.NODE_ENV !== 'production' &&
         (hotkey as unknown) !== ''
       ) {
-        console.warn(
-          `[hotkeys] Invalid hotkey ${JSON.stringify(hotkey)} was not registered`,
-        )
+        const text = JSON.stringify(hotkey)
+        if (!(this.#warnedInvalid ??= new Set()).has(text)) {
+          this.#warnedInvalid.add(text)
+          console.warn(`[hotkeys] Invalid hotkey ${text} was not registered`)
+        }
       }
       return inactiveHandle(callback)
     }

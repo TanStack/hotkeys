@@ -92,17 +92,17 @@
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "07c17c02c292521907da5e3469ccec41312862f41887bae25060b6580b7ab82c",
+      "fingerprint": "34d9f9b3eb18d31ab2f8e785ab7ffedde1437f4cff937ab71c32cf22ad46b5bb",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
         "docs/framework/react/guides/hotkeys.md": "4f49e8ef1873ac0f85ed63f7c7f3d5fe6d0561b510dbe42c6a593217335ff1db",
         "docs/framework/react/guides/sequences.md": "35a2042e6adb52cca5c10ad36a8cbe65783b38be3383af612f368007a5f4b724",
-        "docs/guides/sensible-defaults.md": "0a94ab3597c1f89ed752dbed1f14cb7e69cf4dac7a3ccd0fa5ae918bc1192044",
+        "docs/guides/sensible-defaults.md": "6a3de24ee472e3d885547a5801330d7c858e70923c0f9380b8c2d4b6ebe89853",
         "packages/hotkeys/skills/hotkeys-core/SKILL.md": "f7522e6fcc2173cbaf0d6f3293e6e6233d891c3032ec022f8c582997f1a213c8",
         "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1ae616ff7ce92d9679bbd0752ada572c2060c33ea7e7e638bfcc9d5425ac6bfa",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
-        "packages/hotkeys/src/hotkey-manager.ts": "a4ea7bbb7619b1f86d5a9a4db124df5d16f4dd43f6a50b15c3fe984b7fe9c45c",
-        "packages/hotkeys/src/match.ts": "4a0afcffec3b4e26d22764ad4f1527c4ebfaa65bc910364c745fadd16d6399eb",
+        "packages/hotkeys/src/hotkey-manager.ts": "cc36fd4177a418fbecd5fe03326c3165008ab27006a14e0c7b9d1a1a84a1d53d",
+        "packages/hotkeys/src/match.ts": "80c3c08023591cb2444aa2adbd5249ad7e2aeffd3dc4f8c529f142aab9141aaa",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "73411ec7c25652244ed31ad4120880dfc08d6e10af959bef04d2df5360769fde",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx": "613a833bb6412b600925deb4009d16cfbfe7afa9a5dc0b82d1a39b8da8c0230b",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/grade.tsx": "abb8c54f80f8f64bc55dbf9082ac2275aea03d5626437c3366bd8393463cdb1c",
@@ -113,10 +113,12 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "ec81379bf0e3a9950222cf8525f82f8abefeb6b46339550fd3a8622e61bf4f0d",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "9610d80e7add59f0433cbf210562ff8c481dc2c14371ce31c00a329d9ff1fedf"
       },
-      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
+      "head": "54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b",
       "outcome": "no-change",
-      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
-      "evidence": ["docs/guides/sensible-defaults.md"]
+      "reason": "Adapter validation, defaults, and kind-specific options moved into HotkeyManager.register, which now warns about each invalid hotkey once per manager. String hotkeys register as written from every entry point, and chord objects register in normalized form, including in createHotkeyChordHandler's context. No skill or planning artifact describes registration spelling, adapter validation, invalid-hotkey warnings, or the handler's reported hotkey: a search of packages/*/skills and _artifacts for normaliz, as written, registration.hotkey, context.hotkey, createHotkeyChordHandler, and Meta+S finds nothing, and the only Invalid hotkey match, in _artifacts/skill_spec.md, is a decision about TypeScript rejecting invalid hotkey strings, which this change leaves true.",
+      "evidence": [
+        "Changed: packages/hotkeys/src/hotkey-manager.ts at 54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b"
+      ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
       "fingerprint": "2164e7b66fbbed13f80f9120f27e1cc021ef7114ea4350605058c9b8b4394e4f",
@@ -260,7 +262,7 @@
       "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
     },
     "planning:_artifacts": {
-      "fingerprint": "111de509af12fb429e2f431cfe2c27df4a7a3903ec21e87e153435b4287c26b8",
+      "fingerprint": "e69fe5c183cea5e3b3eb93ad2afb87da30df5316cbd76f3c74653a36a44c66b5",
       "snapshot": {
         "_artifacts/domain_map.yaml": "9020ca258eebcb3575acad17ed5fc62d53306d6e07d6dc6456c006fd8f05f94b",
         "_artifacts/skill_spec.md": "f599f1f45212638ba62f1cee4e234e47353b422cec1fec5c525208d23cc52d34",
@@ -290,7 +292,7 @@
         "docs/framework/svelte/quick-start.md": "d1995321a1c5032843ee5a802f3b699fa41cee6d17dd6f3c9349faed3c663b12",
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "939a50350a1f9bd8d80f4b0ef903293a8441bf783991af28d96c57da0efb2564",
         "docs/framework/vue/quick-start.md": "00e4e57173a5e03a8299398a1611e0a309738b0563f69e765bc10cda8fa95be1",
-        "docs/guides/sensible-defaults.md": "0a94ab3597c1f89ed752dbed1f14cb7e69cf4dac7a3ccd0fa5ae918bc1192044",
+        "docs/guides/sensible-defaults.md": "6a3de24ee472e3d885547a5801330d7c858e70923c0f9380b8c2d4b6ebe89853",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "9fbcfd1931996b186aed72bd06bae929b68dd83840b170a33cad1065c11db2e9",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "0fb12f409b5aec0999df3799f86d116b24d4d4d00131041e63d59264a7af1c98",
         "packages/alpine-hotkeys/src/createAppHotkeys.ts": "4b3745b96bdbf7971347bd930b9525b740abfffbd72dfed556d36cc0cbfa6757",
@@ -323,9 +325,9 @@
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
         "packages/hotkeys/src/app-hotkeys.ts": "4fc089bf6f3f247d8ccd6cc819571d945f45e95271e5169707a6c29d7ec6011f",
         "packages/hotkeys/src/conflicts.ts": "005f63fdfa139d51203306ef9b3fb83ebf76ddd22553162a5262827a5e9d0921",
-        "packages/hotkeys/src/hotkey-manager.ts": "a4ea7bbb7619b1f86d5a9a4db124df5d16f4dd43f6a50b15c3fe984b7fe9c45c",
+        "packages/hotkeys/src/hotkey-manager.ts": "cc36fd4177a418fbecd5fe03326c3165008ab27006a14e0c7b9d1a1a84a1d53d",
         "packages/hotkeys/src/hotkey-recorder.ts": "1b194de54bbd7d94c7a3ee581103651eed7077334adac55522ff499c951a2d2c",
-        "packages/hotkeys/src/match.ts": "4a0afcffec3b4e26d22764ad4f1527c4ebfaa65bc910364c745fadd16d6399eb",
+        "packages/hotkeys/src/match.ts": "80c3c08023591cb2444aa2adbd5249ad7e2aeffd3dc4f8c529f142aab9141aaa",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "326b0a1ddd9579c65389e755d5a2e0a69512ef7f91aca21bda7db9c0ddb51521",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "3c5b805f628d0b14361e43944283f3b7271362cc5831def6406e677ce21f2678",
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "b597a0682f4b4168794cef6a0f3f512649b01cd1796d059e220d73bee58968a4",
@@ -391,13 +393,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "a01bedb627cd6cad884cf59b2077c33b34289589e6a101fefb5ca1709dabb668"
       },
-      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
+      "head": "54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b",
       "outcome": "no-change",
-      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
+      "reason": "Adapter validation, defaults, and kind-specific options moved into HotkeyManager.register, which now warns about each invalid hotkey once per manager. String hotkeys register as written from every entry point, and chord objects register in normalized form, including in createHotkeyChordHandler's context. No skill or planning artifact describes registration spelling, adapter validation, invalid-hotkey warnings, or the handler's reported hotkey: a search of packages/*/skills and _artifacts for normaliz, as written, registration.hotkey, context.hotkey, createHotkeyChordHandler, and Meta+S finds nothing, and the only Invalid hotkey match, in _artifacts/skill_spec.md, is a decision about TypeScript rejecting invalid hotkey strings, which this change leaves true.",
       "evidence": [
-        "docs/framework/react/guides/custom-hotkey-recording.md",
-        "docs/guides/sensible-defaults.md",
-        "packages/hotkeys/skills/app-hotkeys/references/recording.md"
+        "Changed: packages/hotkeys/src/hotkey-manager.ts at 54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -4238,14 +4238,16 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:packages/hotkeys/tests/match.test.ts": {
-      "fingerprint": "8be2c5e125837e71ae663106d862ab40741f53bb1fb2233f19eb2edc785ad352",
+      "fingerprint": "a0d085ec8a67c83509f1527c8728ed6ced07c939b9bd6ab5b326fd4eb281f159",
       "snapshot": {
-        "packages/hotkeys/tests/match.test.ts": "21518f1fb4e16d5992388daa3238ffc42b137d40625542167389ca17971b0e1c"
+        "packages/hotkeys/tests/match.test.ts": "22cd9014131211bdcd97ce506b8d89ca895e823a0ac0dff3b1f0bc1265dfd7c1"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "538676c009532021d644ff0628234d2d2e3199d2",
       "outcome": "no-change",
-      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
-      "evidence": ["packages/hotkeys/tests/match.test.ts"]
+      "reason": "Adapter validation, defaults, and kind-specific options moved into HotkeyManager.register. String hotkeys register as written from every entry point, and chord objects register in normalized form, including in createHotkeyChordHandler's context. No skill or planning artifact describes registration spelling, adapter validation, or the handler's reported hotkey: a search of packages/*/skills and _artifacts for normaliz, as written, registration.hotkey, context.hotkey, createHotkeyChordHandler, and Meta+S finds nothing.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/match.test.ts at 538676c009532021d644ff0628234d2d2e3199d2"
+      ]
     },
     "source:packages/hotkeys/tests/sequence-regressions.test.ts": {
       "fingerprint": "7fc444c0c86d281425e7a71df8d2acce649d69e855bf0b3b43db276139528489",
@@ -5270,14 +5272,16 @@
       ]
     },
     "source:packages/hotkeys/src/adapter.ts": {
-      "fingerprint": "b48b21a3708411ccdfa26101bdebe953e32c62e9011b14530879aa641904a441",
+      "fingerprint": "b80347063139a3aaddc77a3b26371112b6322c2a2a7ff6faf2ea777ab2058548",
       "snapshot": {
-        "packages/hotkeys/src/adapter.ts": "b1a5fe863c7c5e3fe14085b8a7f14d1ce16aaa3b9ace5616593dd2882ebb3a23"
+        "packages/hotkeys/src/adapter.ts": "d4592f1f02555daa2db7e9a8221d05422f98359458b4ad3dbac67a09361e8fc1"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Adapter validation, defaults, and kind-specific options moved into HotkeyManager.register, which now warns about each invalid hotkey once per manager. String hotkeys register as written from every entry point, and chord objects register in normalized form, including in createHotkeyChordHandler's context. No skill or planning artifact describes registration spelling, adapter validation, invalid-hotkey warnings, or the handler's reported hotkey: a search of packages/*/skills and _artifacts for normaliz, as written, registration.hotkey, context.hotkey, createHotkeyChordHandler, and Meta+S finds nothing, and the only Invalid hotkey match, in _artifacts/skill_spec.md, is a decision about TypeScript rejecting invalid hotkey strings, which this change leaves true.",
+      "evidence": [
+        "Changed: packages/hotkeys/src/adapter.ts at 54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b"
+      ]
     },
     "source:packages/hotkeys/src/key-state-tracker.ts": {
       "fingerprint": "c888a29cee115445c46f974b5d0608a641a5523b157b47b28f6a84695a4be10e",
@@ -5300,14 +5304,16 @@
       "evidence": ["packages/hotkeys/src/validate.ts"]
     },
     "source:packages/hotkeys/tests/adapter.test.ts": {
-      "fingerprint": "815d02b3f5242a0e8b415d87b8d04ec88e5545b9cede8910fa3661a13025b7fd",
+      "fingerprint": "85c4e77fa4279610bb783d3fd323a7ff3c98afdb91feb4ace9a671005952ce45",
       "snapshot": {
-        "packages/hotkeys/tests/adapter.test.ts": "3ffde2a608e42a7aecf8046a6b06f8f9b12d1b5b04b480541c5c4e7a9254a924"
+        "packages/hotkeys/tests/adapter.test.ts": "0fa5b152d0aacadeddc660d913c3e35bc70adaacad770714a8b98bddf7f32542"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
-      "outcome": "out-of-scope",
-      "reason": "Test change; it describes no library behavior the guidance covers.",
-      "evidence": ["packages/hotkeys/tests/adapter.test.ts"]
+      "head": "54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b",
+      "outcome": "no-change",
+      "reason": "Adapter validation, defaults, and kind-specific options moved into HotkeyManager.register, which now warns about each invalid hotkey once per manager. String hotkeys register as written from every entry point, and chord objects register in normalized form, including in createHotkeyChordHandler's context. No skill or planning artifact describes registration spelling, adapter validation, invalid-hotkey warnings, or the handler's reported hotkey: a search of packages/*/skills and _artifacts for normaliz, as written, registration.hotkey, context.hotkey, createHotkeyChordHandler, and Meta+S finds nothing, and the only Invalid hotkey match, in _artifacts/skill_spec.md, is a decision about TypeScript rejecting invalid hotkey strings, which this change leaves true.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/adapter.test.ts at 54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b"
+      ]
     },
     "source:packages/hotkeys/tests/production-logs.test.ts": {
       "fingerprint": "4607bf044656b6822e7445c504eefa505a9a6ce6368e4daa273194fc5bf7d9c8",
@@ -6438,26 +6444,28 @@
       "evidence": ["packages/hotkeys/tests/typed-behavior.test.ts"]
     },
     "source:packages/hotkeys/tests/unified-hotkeys.test.ts": {
-      "fingerprint": "84ea6e4465995de18af8677d3413b37181cb6a56a7f48da748dd8f16c59b3b04",
+      "fingerprint": "5376b7825f3808e4a1c5dffa2e97f5ca8ab40da61d416fbc198f4f4253e2f93f",
       "snapshot": {
-        "packages/hotkeys/tests/unified-hotkeys.test.ts": "ddc2513a4d73de35a6fe40b949f55e787c2ff099b3623c7c6311472bd0de4fb3"
+        "packages/hotkeys/tests/unified-hotkeys.test.ts": "72a1ff363cbca874a3bc77316d7d12f16b84658956173c01843ae0f1ebdd518d"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "538676c009532021d644ff0628234d2d2e3199d2",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Adapter validation, defaults, and kind-specific options moved into HotkeyManager.register. String hotkeys register as written from every entry point, and chord objects register in normalized form, including in createHotkeyChordHandler's context. No skill or planning artifact describes registration spelling, adapter validation, or the handler's reported hotkey: a search of packages/*/skills and _artifacts for normaliz, as written, registration.hotkey, context.hotkey, createHotkeyChordHandler, and Meta+S finds nothing.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: packages/hotkeys/tests/unified-hotkeys.test.ts at 538676c009532021d644ff0628234d2d2e3199d2"
       ]
     },
     "source:packages/hotkeys/tests/untrusted-input.test.ts": {
-      "fingerprint": "5d30c2a0ee8c7c57f5d95d5b461985648d0594783dd5a5bd56f641e2f00be397",
+      "fingerprint": "d9adedcfb52eae0619583e920d9c3addbb41e41d424d8587ffbe0fedb32741a9",
       "snapshot": {
-        "packages/hotkeys/tests/untrusted-input.test.ts": "c2cff07aa07ca6392819971815644305e09c292302cfec57939e206c8547b7f5"
+        "packages/hotkeys/tests/untrusted-input.test.ts": "f52330bc8c9bc7813c97e1c6353081a98cd4e9ba3287383adf67b64dddc8ad46"
       },
-      "head": "05be1291a103f39c2570697d44e8df5e039f4497",
+      "head": "54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b",
       "outcome": "no-change",
-      "reason": "Covered by the app-hotkeys and hotkeys-core skill updates; generated reference, tests, e2e and guide edits need no other skill change.",
-      "evidence": ["packages/hotkeys/tests/untrusted-input.test.ts"]
+      "reason": "Adapter validation, defaults, and kind-specific options moved into HotkeyManager.register, which now warns about each invalid hotkey once per manager. String hotkeys register as written from every entry point, and chord objects register in normalized form, including in createHotkeyChordHandler's context. No skill or planning artifact describes registration spelling, adapter validation, invalid-hotkey warnings, or the handler's reported hotkey: a search of packages/*/skills and _artifacts for normaliz, as written, registration.hotkey, context.hotkey, createHotkeyChordHandler, and Meta+S finds nothing, and the only Invalid hotkey match, in _artifacts/skill_spec.md, is a decision about TypeScript rejecting invalid hotkey strings, which this change leaves true.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/untrusted-input.test.ts at 54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b"
+      ]
     },
     "source:packages/hotkeys/tests/validate.test.ts": {
       "fingerprint": "8f1e62baf8f8b9392d90871f7e6b8fe407535d451f7dd9cbe648fe8ea4cb69e4",
@@ -19594,15 +19602,15 @@
       ]
     },
     "source:packages/ember-hotkeys/tests/integration/app-hotkeys.test.gts": {
-      "fingerprint": "26c3c20b88507937a755d65144a668863018a35baafced5f0cc16d1174fd957c",
+      "fingerprint": "b765d9a001157ddda78313dd39b823862380a741d62a414fca2dd5dc8d27058d",
       "snapshot": {
-        "packages/ember-hotkeys/tests/integration/app-hotkeys.test.gts": "cc5771e08afecf8f6c110e0981633318ec03e8b0955d299459719d1b9679ce67"
+        "packages/ember-hotkeys/tests/integration/app-hotkeys.test.gts": "580782432c813e4611665ce4e881fdc02c0dcf04113a49167b74825d92029250"
       },
-      "head": "d8b30e7a2de76168aa5adbbbf4f8b114baa30770",
-      "outcome": "out-of-scope",
-      "reason": "Test assertion made platform-independent; no skill guidance involved.",
+      "head": "538676c009532021d644ff0628234d2d2e3199d2",
+      "outcome": "no-change",
+      "reason": "Adapter validation, defaults, and kind-specific options moved into HotkeyManager.register. String hotkeys register as written from every entry point, and chord objects register in normalized form, including in createHotkeyChordHandler's context. No skill or planning artifact describes registration spelling, adapter validation, or the handler's reported hotkey: a search of packages/*/skills and _artifacts for normaliz, as written, registration.hotkey, context.hotkey, createHotkeyChordHandler, and Meta+S finds nothing.",
       "evidence": [
-        "packages/ember-hotkeys/tests/integration/app-hotkeys.test.gts"
+        "Changed: packages/ember-hotkeys/tests/integration/app-hotkeys.test.gts at 538676c009532021d644ff0628234d2d2e3199d2"
       ]
     },
     "source:packages/hotkeys/tests/recorder-auto.test.ts": {

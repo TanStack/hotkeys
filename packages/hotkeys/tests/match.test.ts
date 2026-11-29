@@ -2275,7 +2275,7 @@ describe('createHotkeyChordHandler', () => {
     handler(event)
     expect(callback).toHaveBeenCalledWith(
       event,
-      expect.objectContaining({ kind: 'chord', hotkey: 'Meta+S' }),
+      expect.objectContaining({ kind: 'chord', hotkey: 'Mod+S' }),
     )
   })
 

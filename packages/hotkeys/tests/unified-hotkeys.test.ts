@@ -185,7 +185,7 @@ describe('one manager for chords and sequences', () => {
 })
 
 describe('sequence steps written as objects', () => {
-  it('registers object steps as strings and passes the parsed steps', () => {
+  it('registers object steps in normalized form and passes the parsed steps', () => {
     const manager = HotkeyManager.getInstance()
     const callback = vi.fn()
     manager.register([{ key: 'K', mod: true }, 'C'], callback, {
@@ -194,14 +194,14 @@ describe('sequence steps written as objects', () => {
     const [registration] = manager.registrations.state.values()
     expect(registration).toMatchObject({
       kind: 'sequence',
-      hotkey: ['Meta+K', 'C'],
+      hotkey: ['Mod+K', 'C'],
     })
     press('k', { metaKey: true })
     press('c')
     expect(callback).toHaveBeenCalledOnce()
     expect(callback.mock.calls[0]![1]).toEqual({
       kind: 'sequence',
-      hotkey: ['Meta+K', 'C'],
+      hotkey: ['Mod+K', 'C'],
       parsedSequence: [
         expect.objectContaining({ key: 'K', meta: true }),
         expect.objectContaining({ key: 'C', meta: false }),
