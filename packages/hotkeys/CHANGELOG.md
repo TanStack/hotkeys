@@ -1,5 +1,23 @@
 # @tanstack/hotkeys
 
+## 0.39.1
+
+### Patch Changes
+
+- [#320](https://github.com/TanStack/hotkeys/pull/320) [`54a14dd`](https://github.com/TanStack/hotkeys/commit/54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b) - `matchesKeyboardEvent` and `createHotkeyChordHandler` accept a chord object, such as `{ key: 'S', mod: true }`, as `register` does. Before, a chord object never matched.
+
+- [#320](https://github.com/TanStack/hotkeys/pull/320) [`54a14dd`](https://github.com/TanStack/hotkeys/commit/54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b) - The recorder records Escape pressed with a modifier, such as `Shift+Escape` or `Mod+Escape`, instead of cancelling. Escape alone still cancels.
+
+- [#322](https://github.com/TanStack/hotkeys/pull/322) [`3471fbe`](https://github.com/TanStack/hotkeys/commit/3471fbe9f4eaeb3ff53f33d30a1187e4a9ffdeee) - Framework adapters now pass hotkeys to `HotkeyManager.register` unchanged and let it validate them, so every entry point registers a hotkey the same way:
+
+  - A string hotkey registers as written. `useHotkey('Control+S')` on Windows or Linux used to list `Mod+S` in registrations, devtools, and `context.hotkey`. It now lists `Control+S`, as `register` always did. Matching and duplicate detection compare parsed hotkeys, so `Control+S` and `Mod+S` still match the same press and still collide there.
+  - A chord object registers in normalized form everywhere. `register({ key: 'K', mod: true })` on macOS used to list `Meta+K`. It now lists `Mod+K`, as adapters already did. `createHotkeyChordHandler` reports a chord object the same way in its callback context.
+  - A hotkey with a bracketed key that isn't a code, such as `'Control+[1]'`, no longer throws in adapters. `register` already accepted it.
+
+  In development, `HotkeyManager` now warns about each invalid hotkey once, instead of on every `register` call. Adapters register again when a component remounts or its target changes, and before this they kept their own record of warnings.
+
+- [#320](https://github.com/TanStack/hotkeys/pull/320) [`54a14dd`](https://github.com/TanStack/hotkeys/commit/54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b) - A modifier with no key after it, such as `Mod+` or `Control+Shift+`, is no longer read as the plus key. `validateHotkey` reports it as an `empty-part` error, and registering it registers nothing. Write the plus key as `Mod++`.
+
 ## 0.39.0
 
 ### Minor Changes
