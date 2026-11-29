@@ -9,4 +9,4 @@ title: MultiHotkeyChordHandler
 type MultiHotkeyChordHandler = { [K in HotkeyChord]?: HotkeyCallback<HotkeyChordCallbackContext> };
 ```
 
-Defined in: [match.ts:153](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/match.ts#L153)
+Defined in: [match.ts:158](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/match.ts#L158)

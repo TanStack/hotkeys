@@ -84,12 +84,8 @@ module('App hotkeys', (hooks) => {
     HotkeyManager.resetInstance()
   })
 
-  // Control+S is the Mod shortcut on Windows and Linux, so registration stores it as Mod+S there.
-  for (const [testPlatform, savedHotkey] of [
-    ['mac', 'Control+S'],
-    ['windows', 'Mod+S'],
-    ['linux', 'Mod+S'],
-  ] as const) {
+  // Registration stores a string hotkey as written, on every platform.
+  for (const testPlatform of ['mac', 'windows', 'linux'] as const) {
     test(`registers app hotkeys, lists status, and follows custom hotkeys on ${testPlatform}`, async (assert) => {
       currentPlatform = testPlatform
       provide()
@@ -97,7 +93,7 @@ module('App hotkeys', (hooks) => {
       assert.dom('#statuses').hasText('active,unbound,active')
       assert.deepEqual(
         [...getHotkeyManager().registrations.state.values()].map((r) => r.hotkey),
-        [savedHotkey, ['G', 'G']],
+        ['Control+S', ['G', 'G']],
       )
       await key('s', { ctrlKey: true })
       assert.dom('#count').hasText('1')

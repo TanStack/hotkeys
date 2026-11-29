@@ -9,7 +9,7 @@ title: createHotkeyBindings
 function createHotkeyBindings(adapterOptions?): object;
 ```
 
-Defined in: [adapter.ts:103](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L103)
+Defined in: [adapter.ts:93](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L93)
 
 Reconciles adapter registrations while retaining handles for option updates.
 Adapters for frameworks that delegate key events, such as React, pass
@@ -40,8 +40,10 @@ update(definitions, commonOptions?): void;
 ```
 
 Registers new definitions, updates existing ones in place, and removes
-stale ones. Definitions with no hotkey (undefined, null, empty string, or
-empty sequence) or a null target are skipped.
+stale ones. `HotkeyManager.register` validates each hotkey, so
+definitions with no hotkey (undefined, null, empty string, or empty
+sequence), an invalid hotkey, or a null target register nothing, and
+are tried again on the next update.
 
 #### Parameters
 

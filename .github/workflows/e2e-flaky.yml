@@ -25,7 +25,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Tools
-        uses: TanStack/config/.github/setup@c1ef98305f122da0257951e5e2896e143bdf8173 # main
+        uses: TanStack/config/.github/setup@ade00ae6d3b67af1e961e2fe9727e614c0399c5f # main
       - name: Install Browsers
         run: pnpm --filter @tanstack/hotkeys-e2e exec playwright install --with-deps chromium firefox webkit
       - name: Run Browser Tests
@@ -40,7 +40,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Tools
-        uses: TanStack/config/.github/setup@c1ef98305f122da0257951e5e2896e143bdf8173 # main
+        uses: TanStack/config/.github/setup@ade00ae6d3b67af1e961e2fe9727e614c0399c5f # main
       - name: Install X11 Tools
         run: |
           sudo apt-get update

@@ -92,17 +92,17 @@
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "07c17c02c292521907da5e3469ccec41312862f41887bae25060b6580b7ab82c",
+      "fingerprint": "34d9f9b3eb18d31ab2f8e785ab7ffedde1437f4cff937ab71c32cf22ad46b5bb",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
         "docs/framework/react/guides/hotkeys.md": "4f49e8ef1873ac0f85ed63f7c7f3d5fe6d0561b510dbe42c6a593217335ff1db",
         "docs/framework/react/guides/sequences.md": "35a2042e6adb52cca5c10ad36a8cbe65783b38be3383af612f368007a5f4b724",
-        "docs/guides/sensible-defaults.md": "0a94ab3597c1f89ed752dbed1f14cb7e69cf4dac7a3ccd0fa5ae918bc1192044",
+        "docs/guides/sensible-defaults.md": "6a3de24ee472e3d885547a5801330d7c858e70923c0f9380b8c2d4b6ebe89853",
         "packages/hotkeys/skills/hotkeys-core/SKILL.md": "f7522e6fcc2173cbaf0d6f3293e6e6233d891c3032ec022f8c582997f1a213c8",
         "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1ae616ff7ce92d9679bbd0752ada572c2060c33ea7e7e638bfcc9d5425ac6bfa",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
-        "packages/hotkeys/src/hotkey-manager.ts": "a4ea7bbb7619b1f86d5a9a4db124df5d16f4dd43f6a50b15c3fe984b7fe9c45c",
-        "packages/hotkeys/src/match.ts": "4a0afcffec3b4e26d22764ad4f1527c4ebfaa65bc910364c745fadd16d6399eb",
+        "packages/hotkeys/src/hotkey-manager.ts": "cc36fd4177a418fbecd5fe03326c3165008ab27006a14e0c7b9d1a1a84a1d53d",
+        "packages/hotkeys/src/match.ts": "80c3c08023591cb2444aa2adbd5249ad7e2aeffd3dc4f8c529f142aab9141aaa",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "73411ec7c25652244ed31ad4120880dfc08d6e10af959bef04d2df5360769fde",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx": "613a833bb6412b600925deb4009d16cfbfe7afa9a5dc0b82d1a39b8da8c0230b",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/grade.tsx": "abb8c54f80f8f64bc55dbf9082ac2275aea03d5626437c3366bd8393463cdb1c",
@@ -113,10 +113,12 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "ec81379bf0e3a9950222cf8525f82f8abefeb6b46339550fd3a8622e61bf4f0d",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "9610d80e7add59f0433cbf210562ff8c481dc2c14371ce31c00a329d9ff1fedf"
       },
-      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
+      "head": "54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b",
       "outcome": "no-change",
-      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
-      "evidence": ["docs/guides/sensible-defaults.md"]
+      "reason": "Adapter validation, defaults, and kind-specific options moved into HotkeyManager.register, which now warns about each invalid hotkey once per manager. String hotkeys register as written from every entry point, and chord objects register in normalized form, including in createHotkeyChordHandler's context. No skill or planning artifact describes registration spelling, adapter validation, invalid-hotkey warnings, or the handler's reported hotkey: a search of packages/*/skills and _artifacts for normaliz, as written, registration.hotkey, context.hotkey, createHotkeyChordHandler, and Meta+S finds nothing, and the only Invalid hotkey match, in _artifacts/skill_spec.md, is a decision about TypeScript rejecting invalid hotkey strings, which this change leaves true.",
+      "evidence": [
+        "Changed: packages/hotkeys/src/hotkey-manager.ts at 54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b"
+      ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
       "fingerprint": "2164e7b66fbbed13f80f9120f27e1cc021ef7114ea4350605058c9b8b4394e4f",
@@ -260,7 +262,7 @@
       "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
     },
     "planning:_artifacts": {
-      "fingerprint": "111de509af12fb429e2f431cfe2c27df4a7a3903ec21e87e153435b4287c26b8",
+      "fingerprint": "e69fe5c183cea5e3b3eb93ad2afb87da30df5316cbd76f3c74653a36a44c66b5",
       "snapshot": {
         "_artifacts/domain_map.yaml": "9020ca258eebcb3575acad17ed5fc62d53306d6e07d6dc6456c006fd8f05f94b",
         "_artifacts/skill_spec.md": "f599f1f45212638ba62f1cee4e234e47353b422cec1fec5c525208d23cc52d34",
@@ -290,7 +292,7 @@
         "docs/framework/svelte/quick-start.md": "d1995321a1c5032843ee5a802f3b699fa41cee6d17dd6f3c9349faed3c663b12",
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "939a50350a1f9bd8d80f4b0ef903293a8441bf783991af28d96c57da0efb2564",
         "docs/framework/vue/quick-start.md": "00e4e57173a5e03a8299398a1611e0a309738b0563f69e765bc10cda8fa95be1",
-        "docs/guides/sensible-defaults.md": "0a94ab3597c1f89ed752dbed1f14cb7e69cf4dac7a3ccd0fa5ae918bc1192044",
+        "docs/guides/sensible-defaults.md": "6a3de24ee472e3d885547a5801330d7c858e70923c0f9380b8c2d4b6ebe89853",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "9fbcfd1931996b186aed72bd06bae929b68dd83840b170a33cad1065c11db2e9",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "0fb12f409b5aec0999df3799f86d116b24d4d4d00131041e63d59264a7af1c98",
         "packages/alpine-hotkeys/src/createAppHotkeys.ts": "4b3745b96bdbf7971347bd930b9525b740abfffbd72dfed556d36cc0cbfa6757",
@@ -323,9 +325,9 @@
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
         "packages/hotkeys/src/app-hotkeys.ts": "4fc089bf6f3f247d8ccd6cc819571d945f45e95271e5169707a6c29d7ec6011f",
         "packages/hotkeys/src/conflicts.ts": "005f63fdfa139d51203306ef9b3fb83ebf76ddd22553162a5262827a5e9d0921",
-        "packages/hotkeys/src/hotkey-manager.ts": "a4ea7bbb7619b1f86d5a9a4db124df5d16f4dd43f6a50b15c3fe984b7fe9c45c",
+        "packages/hotkeys/src/hotkey-manager.ts": "cc36fd4177a418fbecd5fe03326c3165008ab27006a14e0c7b9d1a1a84a1d53d",
         "packages/hotkeys/src/hotkey-recorder.ts": "1b194de54bbd7d94c7a3ee581103651eed7077334adac55522ff499c951a2d2c",
-        "packages/hotkeys/src/match.ts": "4a0afcffec3b4e26d22764ad4f1527c4ebfaa65bc910364c745fadd16d6399eb",
+        "packages/hotkeys/src/match.ts": "80c3c08023591cb2444aa2adbd5249ad7e2aeffd3dc4f8c529f142aab9141aaa",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "326b0a1ddd9579c65389e755d5a2e0a69512ef7f91aca21bda7db9c0ddb51521",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "3c5b805f628d0b14361e43944283f3b7271362cc5831def6406e677ce21f2678",
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "b597a0682f4b4168794cef6a0f3f512649b01cd1796d059e220d73bee58968a4",
@@ -391,13 +393,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "a01bedb627cd6cad884cf59b2077c33b34289589e6a101fefb5ca1709dabb668"
       },
-      "head": "413fd896ea3d262a23a8fe50dc3a14b02348cafe",
+      "head": "54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b",
       "outcome": "no-change",
-      "reason": "Doc wording for the same recorder behavior; covered by the app-hotkeys skill update.",
+      "reason": "Adapter validation, defaults, and kind-specific options moved into HotkeyManager.register, which now warns about each invalid hotkey once per manager. String hotkeys register as written from every entry point, and chord objects register in normalized form, including in createHotkeyChordHandler's context. No skill or planning artifact describes registration spelling, adapter validation, invalid-hotkey warnings, or the handler's reported hotkey: a search of packages/*/skills and _artifacts for normaliz, as written, registration.hotkey, context.hotkey, createHotkeyChordHandler, and Meta+S finds nothing, and the only Invalid hotkey match, in _artifacts/skill_spec.md, is a decision about TypeScript rejecting invalid hotkey strings, which this change leaves true.",
       "evidence": [
-        "docs/framework/react/guides/custom-hotkey-recording.md",
-        "docs/guides/sensible-defaults.md",
-        "packages/hotkeys/skills/app-hotkeys/references/recording.md"
+        "Changed: packages/hotkeys/src/hotkey-manager.ts at 54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -653,27 +653,27 @@
       ]
     },
     "source:docs/reference/classes/HotkeyManager.md": {
-      "fingerprint": "edb0416d091f29a75085d86839213f2b44bab4fe89c9018e0047025b2fdb9ff5",
+      "fingerprint": "1f4b18a088457cb3894426ebf192430c72f4b56c577acc43035c5f51569e89b7",
       "snapshot": {
-        "docs/reference/classes/HotkeyManager.md": "cac5059cd16d43dfbc471f1a9292658a466d4a8196ab71f800ed3a1033c8763c"
+        "docs/reference/classes/HotkeyManager.md": "dde443ea8e7511ee994462ff9d2d4d6d19215b3cc4dbdabc97a4bccf8c410dec"
       },
-      "head": "3339f06c3651c133a2314b979c1d4d3615c43a86",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fixes: follow on focus too, keep the recorder window when another recorder stops it, guides listen for outside clicks in the button's document. No skill teaches these, so no guidance changes",
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
       "evidence": [
-        "Changed: docs/reference/classes/HotkeyManager.md at 3339f06c3651c133a2314b979c1d4d3615c43a86"
+        "Changed: docs/reference/classes/HotkeyManager.md at aabc4447a325287a994a3a544127f1728d39dbca"
       ]
     },
     "source:docs/reference/functions/getHotkeyManager.md": {
-      "fingerprint": "298a12801cb40dd7fc29fe94113b1910edd751f5f36cfb580573a561c956fcfa",
+      "fingerprint": "4aa43dd0a19f5bc30ae686903b24414c49cd1b7d7e09852c73349734ce290fc3",
       "snapshot": {
-        "docs/reference/functions/getHotkeyManager.md": "4e609bc4fafd7c86d20bd70a844f57a66c091ef0b794de8341de5e7002e1f5bc"
+        "docs/reference/functions/getHotkeyManager.md": "65e01fe2e9eae08b9abebdc0745cd005e23adb1bb1fac1f78d6dd1746caf0ebf"
       },
-      "head": "3339f06c3651c133a2314b979c1d4d3615c43a86",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fixes: follow on focus too, keep the recorder window when another recorder stops it, guides listen for outside clicks in the button's document. No skill teaches these, so no guidance changes",
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
       "evidence": [
-        "Changed: docs/reference/functions/getHotkeyManager.md at 3339f06c3651c133a2314b979c1d4d3615c43a86"
+        "Changed: docs/reference/functions/getHotkeyManager.md at aabc4447a325287a994a3a544127f1728d39dbca"
       ]
     },
     "source:examples/alpine/kitchen-sink/index.html": {
@@ -1207,150 +1207,172 @@
       "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
     },
     "source:docs/reference/functions/toHotkeyRegistrationView.md": {
-      "fingerprint": "9b9027570727a24bbf017b3e02938381f64262c231fc6837a86c3ed4148b9077",
+      "fingerprint": "405075968dad57cae452ee478fe9c914bd1323b88d54da0a7c44302f6f2f658b",
       "snapshot": {
-        "docs/reference/functions/toHotkeyRegistrationView.md": "7c7c10d710354f3d41aa0ee570c7e3f1b1a2fcb145d32c2a90aaaea4cb1a2f2d"
+        "docs/reference/functions/toHotkeyRegistrationView.md": "5fa29da008ecc09a87421f46038d215cbee4a3e138e7128f7f2eb6eb2660b09f"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Docs, generated reference, or tests for the element-follow fix and the recorder target option. The skills that cover them were reviewed without changes.",
-      "evidence": ["docs/reference/functions/toHotkeyRegistrationView.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/functions/toHotkeyRegistrationView.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/interfaces/ActivateHotkeyScopeOptions.md": {
-      "fingerprint": "8af549063c0dd6b188a75202eb4fab44b7a4ba6e096e95efcf671d7f779a92a2",
+      "fingerprint": "0797260ac9cec26b9e02ed9b246f6ac5f4ee4161ad1695d677359d432a91ed62",
       "snapshot": {
-        "docs/reference/interfaces/ActivateHotkeyScopeOptions.md": "37017979fd06ff88b4bd1fe5384e3e12a584fd194e97564c8e97cec219ae4650"
+        "docs/reference/interfaces/ActivateHotkeyScopeOptions.md": "da7c1e0afae6e29fc5a07e55fac200c3e059bcdc15b5cd2c1f10a5d26ddbd168"
       },
-      "head": "3339f06c3651c133a2314b979c1d4d3615c43a86",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fixes: follow on focus too, keep the recorder window when another recorder stops it, guides listen for outside clicks in the button's document. No skill teaches these, so no guidance changes",
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
       "evidence": [
-        "Changed: docs/reference/interfaces/ActivateHotkeyScopeOptions.md at 3339f06c3651c133a2314b979c1d4d3615c43a86"
+        "Changed: docs/reference/interfaces/ActivateHotkeyScopeOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
       ]
     },
     "source:docs/reference/interfaces/HotkeyChordOptions.md": {
-      "fingerprint": "a0f51e164ae75891dbd6cacce36ebe00cf393b0296f8214a1589af056bafa231",
+      "fingerprint": "65e13948fc2445dc3018b4372d3cfac2480e7393b81478d2562165b1b92d14d9",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyChordOptions.md": "d13739017932d266ef6b037629b7d7945efa65da21b302c46dc1e64a0b62ca9c"
+        "docs/reference/interfaces/HotkeyChordOptions.md": "86f033b16b5eab3b57c13639cfaa62612ca47aa881db3acc967f6019fd4d777a"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Docs, generated reference, or tests for the element-follow fix and the recorder target option. The skills that cover them were reviewed without changes.",
-      "evidence": ["docs/reference/interfaces/HotkeyChordOptions.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/interfaces/HotkeyChordOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/interfaces/HotkeyChordRegistration.md": {
-      "fingerprint": "5c0cd2d4baaa0d1bbeefa95e9fd8fb0bb15394ccd75c150dd4ad97ffe5fdc88a",
+      "fingerprint": "33c6361c7b82dd6b36124819d80c09b1502b14c95283a00f5c251c28c586d1b9",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyChordRegistration.md": "b12632a8bbacd4fff663e944e6314ac4ddb0434f3983d741553c26bd8f033873"
+        "docs/reference/interfaces/HotkeyChordRegistration.md": "2dfccd3c4c3219142173d9f091e6e1c24b35d17de500994a7a056ff1e569982a"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Docs, generated reference, or tests for the element-follow fix and the recorder target option. The skills that cover them were reviewed without changes.",
-      "evidence": ["docs/reference/interfaces/HotkeyChordRegistration.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/interfaces/HotkeyChordRegistration.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/interfaces/HotkeyChordRegistrationView.md": {
-      "fingerprint": "d7067f4222930d0981cd4645626ca3a895975ced42f53c8f1c0a9ddbffd77684",
+      "fingerprint": "b23c2379c5f4ebd437f524caa8f6c8a1c49473239ff192b6e35cb8312156cd72",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyChordRegistrationView.md": "e43f1bae67e1690135fd8b7d4580dc5e3d006ed68940d3e63ed87867b71af6fd"
+        "docs/reference/interfaces/HotkeyChordRegistrationView.md": "44e61f5dfa98e13473cb419940dd8238f3852b7ef10f1e00804652248068559f"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Docs, generated reference, or tests for the element-follow fix and the recorder target option. The skills that cover them were reviewed without changes.",
-      "evidence": ["docs/reference/interfaces/HotkeyChordRegistrationView.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/interfaces/HotkeyChordRegistrationView.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/interfaces/HotkeyOptions.md": {
-      "fingerprint": "b7c833400975fd74f29f48699439be048fe09245fcc97f71deb6d173378d2163",
+      "fingerprint": "25f8ed6475f30f73d01cbe837beaef7d498acf51ef1cfa1111c55f52d6c3ca50",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyOptions.md": "b404010b44b92033c4b4f833ce7d7d012cc5c510f68b9145fd804dc120c7d174"
+        "docs/reference/interfaces/HotkeyOptions.md": "5368d2248e71bee66e9b32ebbcb4847a830d9a90c3bd2f3f020e4fbea1790597"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Docs, generated reference, or tests for the element-follow fix and the recorder target option. The skills that cover them were reviewed without changes.",
-      "evidence": ["docs/reference/interfaces/HotkeyOptions.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/interfaces/HotkeyOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/interfaces/HotkeyRegistrationHandle.md": {
-      "fingerprint": "2e7e864ac98be46860a749f6d32e1616d90836c45df3857a683dbe3b6d0ff55c",
+      "fingerprint": "186dbf91ec0f26bf82f5e705b4c5069945f3c6bb093c89c0c00184de740298f7",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyRegistrationHandle.md": "94c1545833dfff0625aa43dd176e8655f44d5cab26dd1aeaf749380f6857800a"
+        "docs/reference/interfaces/HotkeyRegistrationHandle.md": "3be44bb93358a7573e66854a5d3c35464d1fd011c795be29c0ade1379b2bc835"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Docs, generated reference, or tests for the element-follow fix and the recorder target option. The skills that cover them were reviewed without changes.",
-      "evidence": ["docs/reference/interfaces/HotkeyRegistrationHandle.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/interfaces/HotkeyRegistrationHandle.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/interfaces/HotkeyScopesState.md": {
-      "fingerprint": "ebfc54c7dfe3f7c72b294e4fe6c83355b5be1bb97f9e1e0c3357065b4a9acce0",
+      "fingerprint": "a68474e06b99cfb6f394819bfee40ced6a7ae1d32351790f23a25a65a9fac854",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyScopesState.md": "b5efcf6d270eed74f2dae49b38d670a1a37d6e70cff95f8bc1fd31706c2d882d"
+        "docs/reference/interfaces/HotkeyScopesState.md": "c25b37a327ae64c5381ed80ea5e90aea32a27e5d30beeb35d4b13115b02dd7f4"
       },
-      "head": "3339f06c3651c133a2314b979c1d4d3615c43a86",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fixes: follow on focus too, keep the recorder window when another recorder stops it, guides listen for outside clicks in the button's document. No skill teaches these, so no guidance changes",
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
       "evidence": [
-        "Changed: docs/reference/interfaces/HotkeyScopesState.md at 3339f06c3651c133a2314b979c1d4d3615c43a86"
+        "Changed: docs/reference/interfaces/HotkeyScopesState.md at aabc4447a325287a994a3a544127f1728d39dbca"
       ]
     },
     "source:docs/reference/interfaces/HotkeySequenceOptions.md": {
-      "fingerprint": "7d111ea38041ca2ac20faca230a4fd60a0cc080162135d04191e96e60769936b",
+      "fingerprint": "9828cf62f9a0761e5233ce788d9841b5353997fbaf9f3770a4d0f23735d5ac47",
       "snapshot": {
-        "docs/reference/interfaces/HotkeySequenceOptions.md": "d4be09f4cd104d64e43379a7d8fbeb868adc512c0126286e5fee84242ba40ed8"
+        "docs/reference/interfaces/HotkeySequenceOptions.md": "07da90730b3f0248f8b0a2433c28dcd4ea20aa9cb05fda79a97e5783154c7122"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Docs, generated reference, or tests for the element-follow fix and the recorder target option. The skills that cover them were reviewed without changes.",
-      "evidence": ["docs/reference/interfaces/HotkeySequenceOptions.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/interfaces/HotkeySequenceOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/interfaces/HotkeySequenceRegistration.md": {
-      "fingerprint": "c00193a2f86bc1d95efcf036052a8bd12e9fbf7b086cf87824993c7b8a9a4f81",
+      "fingerprint": "5ef9551e7d60c4b1c8ef0f2ffedaa2660eaeb0f4dea5cb35e2529971bb0d6d4d",
       "snapshot": {
-        "docs/reference/interfaces/HotkeySequenceRegistration.md": "29741fba0bf3c8fcccc1f0b18a31fb456523e2c72a3018c66e11a0c23b0546ec"
+        "docs/reference/interfaces/HotkeySequenceRegistration.md": "00b9c6dee9bd298f290cdb250cba5ee8c29bb1c9039d0819e32c972c401c247c"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Docs, generated reference, or tests for the element-follow fix and the recorder target option. The skills that cover them were reviewed without changes.",
-      "evidence": ["docs/reference/interfaces/HotkeySequenceRegistration.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/interfaces/HotkeySequenceRegistration.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/interfaces/HotkeySequenceRegistrationView.md": {
-      "fingerprint": "6d9c292ef3625587c11586ff80c81930f6ea54dbbacd4ce74599f12e2a35a41e",
+      "fingerprint": "b15b55b737365a79db1afd2cbe94c29223ad538a18aecd5bed062243952c24d0",
       "snapshot": {
-        "docs/reference/interfaces/HotkeySequenceRegistrationView.md": "73b6655398fa493d0231133a854db4f1ee47bd106256c8302e3c862e0e1b5d0d"
+        "docs/reference/interfaces/HotkeySequenceRegistrationView.md": "6546fa74b7ef1531a85810964ce828d2ea9fd984214b9c24052d67e431b17bc6"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Docs, generated reference, or tests for the element-follow fix and the recorder target option. The skills that cover them were reviewed without changes.",
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
       "evidence": [
-        "docs/reference/interfaces/HotkeySequenceRegistrationView.md"
+        "Changed: docs/reference/interfaces/HotkeySequenceRegistrationView.md at aabc4447a325287a994a3a544127f1728d39dbca"
       ]
     },
     "source:docs/reference/type-aliases/HotkeyOptionsFor.md": {
-      "fingerprint": "479ba2029071650e0fe473dd1dae5ae6d3790cdb93fbac8a3fe370c7641274e4",
+      "fingerprint": "173d88acfa6d03a3c35a7a50bdaacb4851e211bc573a99e3b73445b62f5135dd",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyOptionsFor.md": "c0a74519f7ed6e8478f93064ba67272752eb99e58c21a76e9ec4401f7da18e8a"
+        "docs/reference/type-aliases/HotkeyOptionsFor.md": "ebd891ab0850875d74857af98e418ef547c477340704fb54c88b0e9dbcef0105"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Docs, generated reference, or tests for the element-follow fix and the recorder target option. The skills that cover them were reviewed without changes.",
-      "evidence": ["docs/reference/type-aliases/HotkeyOptionsFor.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/type-aliases/HotkeyOptionsFor.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/type-aliases/HotkeyRegistration.md": {
-      "fingerprint": "73bce928f7402a00b0348cd5b8451e0c0281736589fb5704540875faadf8b922",
+      "fingerprint": "9b79fcec289160b877f4a97f7b1e56078fa04a6d544024d8b7ae5b9e01aa8516",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyRegistration.md": "363a72cfc6fd7a2765b1a755c84fb67e9324970d220273642dd5751fbf8e5e99"
+        "docs/reference/type-aliases/HotkeyRegistration.md": "d186618707d0f09e43c0c1b64dc96bc19e86f7ed342502fb186c54d9f54fb1c7"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Docs, generated reference, or tests for the element-follow fix and the recorder target option. The skills that cover them were reviewed without changes.",
-      "evidence": ["docs/reference/type-aliases/HotkeyRegistration.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/type-aliases/HotkeyRegistration.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/type-aliases/HotkeyRegistrationView.md": {
-      "fingerprint": "5eac8581a783bf8447976057dec2a67dbbac31b232f4e32b8526d8872f471589",
+      "fingerprint": "51bf0c7c3fe2b8b5f8cfdecef71bb802b0dc943941fd6fabad1fbfe2e8255112",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyRegistrationView.md": "e3d1fe462774e5646dfa09692d6f87541151d574865f8e03bbfcc670ab23912a"
+        "docs/reference/type-aliases/HotkeyRegistrationView.md": "157ddc17ec6905868823f9d9a3c46a63ce5feae647ab4617d15c4244edf610a7"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Docs, generated reference, or tests for the element-follow fix and the recorder target option. The skills that cover them were reviewed without changes.",
-      "evidence": ["docs/reference/type-aliases/HotkeyRegistrationView.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/type-aliases/HotkeyRegistrationView.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:packages/hotkeys-devtools/src/components/DetailsPanel.tsx": {
       "fingerprint": "011684afe5907d27165dfb091296b5de70c411f5014df83ef2ea5a6ebb08cc49",
@@ -1953,14 +1975,16 @@
       "evidence": ["docs/reference/index.md"]
     },
     "source:docs/reference/type-aliases/HotkeyRegistrationStatus.md": {
-      "fingerprint": "2302d75eb1448e37fc9045b1e475e647778d49f8acc178830f5ba3f1599ff0c3",
+      "fingerprint": "c768338f8a2235497b4da399083b5c49357af0c15a4cbdea26324c79881deb3f",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyRegistrationStatus.md": "3e3e531be4fc5012c42db469708e6ba4e208f023ef3d3c64659c40475cef3b4c"
+        "docs/reference/type-aliases/HotkeyRegistrationStatus.md": "c63cd21ace85ae584576344ec864c535c853e490faeac095b4747790057aa8cc"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Docs, generated reference, or tests for the element-follow fix and the recorder target option. The skills that cover them were reviewed without changes.",
-      "evidence": ["docs/reference/type-aliases/HotkeyRegistrationStatus.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/type-aliases/HotkeyRegistrationStatus.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:packages/alpine-hotkeys/src/createHotkeyScopesState.ts": {
       "fingerprint": "efa0da765d7c23fe56e690ebc774b7ea456a343c908ad8239732d0741f3b64a1",
@@ -4238,14 +4262,16 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:packages/hotkeys/tests/match.test.ts": {
-      "fingerprint": "8be2c5e125837e71ae663106d862ab40741f53bb1fb2233f19eb2edc785ad352",
+      "fingerprint": "a0d085ec8a67c83509f1527c8728ed6ced07c939b9bd6ab5b326fd4eb281f159",
       "snapshot": {
-        "packages/hotkeys/tests/match.test.ts": "21518f1fb4e16d5992388daa3238ffc42b137d40625542167389ca17971b0e1c"
+        "packages/hotkeys/tests/match.test.ts": "22cd9014131211bdcd97ce506b8d89ca895e823a0ac0dff3b1f0bc1265dfd7c1"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "538676c009532021d644ff0628234d2d2e3199d2",
       "outcome": "no-change",
-      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
-      "evidence": ["packages/hotkeys/tests/match.test.ts"]
+      "reason": "Adapter validation, defaults, and kind-specific options moved into HotkeyManager.register. String hotkeys register as written from every entry point, and chord objects register in normalized form, including in createHotkeyChordHandler's context. No skill or planning artifact describes registration spelling, adapter validation, or the handler's reported hotkey: a search of packages/*/skills and _artifacts for normaliz, as written, registration.hotkey, context.hotkey, createHotkeyChordHandler, and Meta+S finds nothing.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/match.test.ts at 538676c009532021d644ff0628234d2d2e3199d2"
+      ]
     },
     "source:packages/hotkeys/tests/sequence-regressions.test.ts": {
       "fingerprint": "7fc444c0c86d281425e7a71df8d2acce649d69e855bf0b3b43db276139528489",
@@ -4744,14 +4770,16 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/reference/adapter/functions/activateHotkeysProviderScope.md": {
-      "fingerprint": "19d45acdccf86d27b9a0cb8a96d751e026f351abb2abb5de7feaba8dce6a4695",
+      "fingerprint": "92c318eb438ab15b45129a5aeb102e37a60fe3e2e9afbb763718f19ee2988844",
       "snapshot": {
-        "docs/reference/adapter/functions/activateHotkeysProviderScope.md": "d0ef21dfea1b14baff31034a7bcb22ad1ab73cc17ed55eb27b2ee62729f3323f"
+        "docs/reference/adapter/functions/activateHotkeysProviderScope.md": "891b2bf177a5a9993a793d0eea0c70b6d6582a05900476054b7781fd026c8f6c"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/functions/activateHotkeysProviderScope.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/functions/createAppHotkeysStore.md": {
       "fingerprint": "fe1670dffd380eacb39d399d97ad237bd886272ce20cfca940486ca2278cb2f2",
@@ -4764,14 +4792,16 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/reference/adapter/functions/createHotkeyBindings.md": {
-      "fingerprint": "03beef853185e265894e3a913d15bd7f0e7defcd56f84473daca1208451ef54a",
+      "fingerprint": "c64e74c06daebf11168938da6994a8c740e0c80082523857ab95c06942633908",
       "snapshot": {
-        "docs/reference/adapter/functions/createHotkeyBindings.md": "88c74101fef887f53c4d0eb848378b3fa6c4a0d14222bef02936199cd9b7c0f7"
+        "docs/reference/adapter/functions/createHotkeyBindings.md": "3e0ac6f64d2be0bdd7fc534dee658a20600a7af47fe6d8439138c33dfb9d176f"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/functions/createHotkeyBindings.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/functions/createStore.md": {
       "fingerprint": "6b5872833c48587e8d7ab79141fc1c858bcad3d02930483765e71e3409ffccc0",
@@ -4784,44 +4814,52 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/reference/adapter/functions/getHotkeysProviderScopeKey.md": {
-      "fingerprint": "f43f956da12f53661faa2893d3764f80d255267bd0fd351a75ba31fbc6d0a5cf",
+      "fingerprint": "cba24e69945f9482c4d04742118524e131d803c0c15e55aedc432ec2178131ea",
       "snapshot": {
-        "docs/reference/adapter/functions/getHotkeysProviderScopeKey.md": "5e66da2dde50cbe2eccf4f6081ff689302122bbea978d215cfaf5bfc995a8576"
+        "docs/reference/adapter/functions/getHotkeysProviderScopeKey.md": "4225a8052dae5fe9fa93ca0f68aa6d3f96c41811a27f75dec713bae1258d9f9d"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/functions/getHotkeysProviderScopeKey.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/functions/mergeHotkeysProviderDefaults.md": {
-      "fingerprint": "fa2195386f6d60a5ffbbdfd140f23d51f317de4ab0a2c019d49a20e2f66b1a20",
+      "fingerprint": "689b6095f41c48f71caa9bc3b260bd8c8e560f0e278ec1c89642e979f0c0c2e4",
       "snapshot": {
-        "docs/reference/adapter/functions/mergeHotkeysProviderDefaults.md": "8fc29eefa179336a74ce9374ba3f9e2dbe792dfcd84bf85c2dbb704d67589265"
+        "docs/reference/adapter/functions/mergeHotkeysProviderDefaults.md": "a5455f8af90cfd60d7128c609bf72575ac43b75541a703a862b20ef9f9d915e3"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/functions/mergeHotkeysProviderDefaults.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/functions/prepareHotkeyDefinitions.md": {
-      "fingerprint": "6687df29d85ac7c3b1ccf469edd8375dd4d40b0d2fb960dba79c35873eec1a74",
+      "fingerprint": "ee5cdfc7c40f682d3c72fb42958800a47eb387c4f2cb599cee89579f320b6f6a",
       "snapshot": {
-        "docs/reference/adapter/functions/prepareHotkeyDefinitions.md": "268b4ee2b2cfac030c8a443c300e051dec5382fb072c75350244a3f47c0873fc"
+        "docs/reference/adapter/functions/prepareHotkeyDefinitions.md": "c556fe7b8c2c7c04989403dbdd7f8c0206f0bba6dbce354f6c8a34b7b10e1f3e"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/functions/prepareHotkeyDefinitions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/functions/subscribePublishedAppHotkeys.md": {
-      "fingerprint": "9806701f72c684fab80105b8f5bf78608452a9d6515e8cdc761a65cb57bf7aa1",
+      "fingerprint": "88f2cae2a8323aeca5b6d69a8ee5da1a00028896492f1b493f978b941d88d42a",
       "snapshot": {
-        "docs/reference/adapter/functions/subscribePublishedAppHotkeys.md": "5e16521404bed2630b9530a70f7bfa4d6d1384fad9aee7b84cb13490654f0dc6"
+        "docs/reference/adapter/functions/subscribePublishedAppHotkeys.md": "565fc21916ad5789d8c37a5aaa3d2c737ac8bc444066a8c2bb5caf37c6e688cd"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/functions/subscribePublishedAppHotkeys.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/index.md": {
       "fingerprint": "76c86a54179e9b6f61e3ebcb61ec07dd1a062c079f8027261e76c69798fa52da",
@@ -4834,114 +4872,136 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:docs/reference/adapter/interfaces/HotkeysProviderScopeProps.md": {
-      "fingerprint": "56d00abddce8bcc2446a45f186349f37f6cf92227d3ea6f7d77bf5e3a490e12b",
+      "fingerprint": "5308550a3f060f0cda9af476ebf29c930169b3b48aeb0491ebba660a3c55a626",
       "snapshot": {
-        "docs/reference/adapter/interfaces/HotkeysProviderScopeProps.md": "079302bacdcb8a456f4cf5c746315528514d2ac4e2998e5aded9d8de2a8f6f5b"
+        "docs/reference/adapter/interfaces/HotkeysProviderScopeProps.md": "e80a8f2789ef28bb8de946c6c84db677a12d9d4bedab350ceab4b8eb70d80d2d"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/interfaces/HotkeysProviderScopeProps.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/interfaces/PrepareHotkeyDefinitionsOptions.md": {
-      "fingerprint": "71a327cdbb09921a74253654d0bfd35a27d3b47d77b377158a8c947abe237bdb",
+      "fingerprint": "2b68700716d5200ae76f7060e07583d6a2e0ef74e0e60c3b4be85a255c89709f",
       "snapshot": {
-        "docs/reference/adapter/interfaces/PrepareHotkeyDefinitionsOptions.md": "45c3530a25f49d81881876612ed4ab7f44830cf8004cd6cbefe075fa0921de0b"
+        "docs/reference/adapter/interfaces/PrepareHotkeyDefinitionsOptions.md": "5c32288beb92184d6f0c179c3a09de711e71ea583b373251b6613115b2f851ac"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/interfaces/PrepareHotkeyDefinitionsOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterAppHotkeyOptions.md": {
-      "fingerprint": "4c1b5920f88ade80a8305ccecc0596cafc9a3838ae97b1b81f7a497da840e274",
+      "fingerprint": "7d281138b85c3fefe7e51f321d52799c68cc8296dc35e616df4b9f287200f0a8",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterAppHotkeyOptions.md": "4eeae2469a49211f851dd6b556104d2d70abbe63e1849025365472258c77d997"
+        "docs/reference/adapter/type-aliases/AdapterAppHotkeyOptions.md": "0fb247afcf78f6bdcd0cac0e003b64784ed41e08981b60abc2f76201f237b886"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/type-aliases/AdapterAppHotkeyOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterChordOptions.md": {
-      "fingerprint": "819bea7a1d795124aba3c7e5645c9b07a26e9046bd22c5175b17ff9bb27beed4",
+      "fingerprint": "7f014d9e1d322df035e5efc5603298cae49e5cca1737271d32aa7ff74e7dca19",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterChordOptions.md": "a956d729f7295fda6d8b9ce63edc31a0c0128a86a48faf9c04f256fde88ac961"
+        "docs/reference/adapter/type-aliases/AdapterChordOptions.md": "d29eb785266797537ef309d810477e6b825c8326ce86a3e0a2da53837d4442bb"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/type-aliases/AdapterChordOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterCommonOptions.md": {
-      "fingerprint": "e31113778b430e160e48adb9075cf2d4a0bf71da221609c1282fc1c7577c4c5e",
+      "fingerprint": "ef5466e7f412bf7dec574e5f259f708d76bf218a04fe8cbc3575fbb91b833ecf",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterCommonOptions.md": "4f5cc9dfd799ce9be8065cae16cb1d0366d63168ae112e976e50df5d8226b719"
+        "docs/reference/adapter/type-aliases/AdapterCommonOptions.md": "a6299ef9bde9ecdc52351fc4d161dd7ad4064876ffca3e448202112383e844d5"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/type-aliases/AdapterCommonOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterHotkeyDefinition.md": {
-      "fingerprint": "2fd2626f7ed2616132ba73605695cb544937e451e99437438c51f43ba2dd9d10",
+      "fingerprint": "6051ed4de52ae248f3d56056c616eef1edf5a38deec023502cd0628e99ae850c",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterHotkeyDefinition.md": "9e3cf064b05d16b7ec7164001c672708849958631a931474c1739fffc602de37"
+        "docs/reference/adapter/type-aliases/AdapterHotkeyDefinition.md": "d094647deb1dcc575fb91a903cbfae620d69dce238c975d7d44dea0b97d1fa2d"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/type-aliases/AdapterHotkeyDefinition.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterHotkeyOptions.md": {
-      "fingerprint": "2844f1d4ef705b2e6b1e998212df67c66b609c1bf751d9ef666955a555e27664",
+      "fingerprint": "be03071c6574d36bfb68bf44ba3e88a0fa9a019d4e32195ef398fb42d7344554",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterHotkeyOptions.md": "be5754db9a42314f1becab7885e0f0bab5e602444d1796100c18fa7f773ee245"
+        "docs/reference/adapter/type-aliases/AdapterHotkeyOptions.md": "ae883535abce3bd238cb3bd6c939d3ebcffc5b38c50aaa9bb0424815e178edd7"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/type-aliases/AdapterHotkeyOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterOptionsFor.md": {
-      "fingerprint": "e4d8db060d5fd39e6c81fb2c08f60f8ff57103cea908b31bbb6c176fdea39c91",
+      "fingerprint": "7f6a48431d73c89320933bcaca7dc4d13d64691c1035d1faef435be57dd14b4e",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterOptionsFor.md": "bb387b2365167842ad3a3e058c23934c9b2a6646f30426c25e735600f1001693"
+        "docs/reference/adapter/type-aliases/AdapterOptionsFor.md": "01a048db3e4a00fca12680aaf016d6161246be528e1279e1ff1ad013463b850c"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/type-aliases/AdapterOptionsFor.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterSequenceOptions.md": {
-      "fingerprint": "f8d715cd4252722542eacf7466b00841a76ccd8362eb7d3f9cfa089024d4eae3",
+      "fingerprint": "a7455671636e9704b0cf07113ab784bb6b84d1d17f104ceb164be2e282ae2df0",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterSequenceOptions.md": "4a753370c5cfdde31ba41c8e2e56204885ad4e9ada9f13aef5661c87bb8a5840"
+        "docs/reference/adapter/type-aliases/AdapterSequenceOptions.md": "9542a57934f950c81d2588b97585d4084c573643d2007fa7c8c64cd6426a57b4"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/type-aliases/AdapterSequenceOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/type-aliases/HotkeyBindingsCommonOptions.md": {
-      "fingerprint": "905f99b1a5fb8fcfd2ce4e22c633a7b882725d0fe85456b295cb7a181175c54d",
+      "fingerprint": "6b7e57fda846f6d901b112bb9816918dcbcefa3c32eb4bda0426c035d4d5888f",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/HotkeyBindingsCommonOptions.md": "8d99ff651e292c643567585193804cd89ac561e7a80b6cce90cf3e40111a95e2"
+        "docs/reference/adapter/type-aliases/HotkeyBindingsCommonOptions.md": "7e5c672a34b8f79c7b0982fb8976ab22281c9bf9d2e57df0e9120394ec6eab77"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/type-aliases/HotkeyBindingsCommonOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/type-aliases/HotkeyDefinition.md": {
-      "fingerprint": "85b0a0a85b437467efb40e724d3073b8f1a5d2d098c1fb544723dc48fcc77697",
+      "fingerprint": "cabf4d37297c28deb41a9f849690da66d8e40a55eb4678acb4772e4c82a92148",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/HotkeyDefinition.md": "e9c949faf4ed9446cacb0fdc7fbe883c79b645c9b2c051e8f3ff97d75f996e06"
+        "docs/reference/adapter/type-aliases/HotkeyDefinition.md": "c9d1588b589a4617617be1a09d3e2f18c0b7e24aed4d086b931a5abf8634c538"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/type-aliases/HotkeyDefinition.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/type-aliases/Store.md": {
       "fingerprint": "3624856550fe95f6e316a3fb511aed54d086b78ccae519f8cb2b8f19e267c755",
@@ -4954,14 +5014,16 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/reference/adapter/type-aliases/WithTarget.md": {
-      "fingerprint": "597d03d04478329b5fed41269d35b686ce41d335b4ff9589078f80f122f6ecaa",
+      "fingerprint": "2e95aca4df51082d98a5642852cfa86ca686cab6134ee492ccd8317e0c141f0a",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/WithTarget.md": "8c0bdfdcf6bec37ed1757fb1a2f8505f703a94eee21f32a2f16c0906282305df"
+        "docs/reference/adapter/type-aliases/WithTarget.md": "6a0320952b2c72c472c02ce01e94e82ba6473299fbcfdaad447809fc42559988"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/type-aliases/WithTarget.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/classes/KeyStateTracker.md": {
       "fingerprint": "0e5b612b8d6ab2c662a03c5223ae223d83e2ed238032cf265f3c3aff91765945",
@@ -5270,14 +5332,16 @@
       ]
     },
     "source:packages/hotkeys/src/adapter.ts": {
-      "fingerprint": "b48b21a3708411ccdfa26101bdebe953e32c62e9011b14530879aa641904a441",
+      "fingerprint": "b80347063139a3aaddc77a3b26371112b6322c2a2a7ff6faf2ea777ab2058548",
       "snapshot": {
-        "packages/hotkeys/src/adapter.ts": "b1a5fe863c7c5e3fe14085b8a7f14d1ce16aaa3b9ace5616593dd2882ebb3a23"
+        "packages/hotkeys/src/adapter.ts": "d4592f1f02555daa2db7e9a8221d05422f98359458b4ad3dbac67a09361e8fc1"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Adapter validation, defaults, and kind-specific options moved into HotkeyManager.register, which now warns about each invalid hotkey once per manager. String hotkeys register as written from every entry point, and chord objects register in normalized form, including in createHotkeyChordHandler's context. No skill or planning artifact describes registration spelling, adapter validation, invalid-hotkey warnings, or the handler's reported hotkey: a search of packages/*/skills and _artifacts for normaliz, as written, registration.hotkey, context.hotkey, createHotkeyChordHandler, and Meta+S finds nothing, and the only Invalid hotkey match, in _artifacts/skill_spec.md, is a decision about TypeScript rejecting invalid hotkey strings, which this change leaves true.",
+      "evidence": [
+        "Changed: packages/hotkeys/src/adapter.ts at 54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b"
+      ]
     },
     "source:packages/hotkeys/src/key-state-tracker.ts": {
       "fingerprint": "c888a29cee115445c46f974b5d0608a641a5523b157b47b28f6a84695a4be10e",
@@ -5300,14 +5364,16 @@
       "evidence": ["packages/hotkeys/src/validate.ts"]
     },
     "source:packages/hotkeys/tests/adapter.test.ts": {
-      "fingerprint": "815d02b3f5242a0e8b415d87b8d04ec88e5545b9cede8910fa3661a13025b7fd",
+      "fingerprint": "85c4e77fa4279610bb783d3fd323a7ff3c98afdb91feb4ace9a671005952ce45",
       "snapshot": {
-        "packages/hotkeys/tests/adapter.test.ts": "3ffde2a608e42a7aecf8046a6b06f8f9b12d1b5b04b480541c5c4e7a9254a924"
+        "packages/hotkeys/tests/adapter.test.ts": "0fa5b152d0aacadeddc660d913c3e35bc70adaacad770714a8b98bddf7f32542"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
-      "outcome": "out-of-scope",
-      "reason": "Test change; it describes no library behavior the guidance covers.",
-      "evidence": ["packages/hotkeys/tests/adapter.test.ts"]
+      "head": "54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b",
+      "outcome": "no-change",
+      "reason": "Adapter validation, defaults, and kind-specific options moved into HotkeyManager.register, which now warns about each invalid hotkey once per manager. String hotkeys register as written from every entry point, and chord objects register in normalized form, including in createHotkeyChordHandler's context. No skill or planning artifact describes registration spelling, adapter validation, invalid-hotkey warnings, or the handler's reported hotkey: a search of packages/*/skills and _artifacts for normaliz, as written, registration.hotkey, context.hotkey, createHotkeyChordHandler, and Meta+S finds nothing, and the only Invalid hotkey match, in _artifacts/skill_spec.md, is a decision about TypeScript rejecting invalid hotkey strings, which this change leaves true.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/adapter.test.ts at 54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b"
+      ]
     },
     "source:packages/hotkeys/tests/production-logs.test.ts": {
       "fingerprint": "4607bf044656b6822e7445c504eefa505a9a6ce6368e4daa273194fc5bf7d9c8",
@@ -6438,26 +6504,28 @@
       "evidence": ["packages/hotkeys/tests/typed-behavior.test.ts"]
     },
     "source:packages/hotkeys/tests/unified-hotkeys.test.ts": {
-      "fingerprint": "84ea6e4465995de18af8677d3413b37181cb6a56a7f48da748dd8f16c59b3b04",
+      "fingerprint": "5376b7825f3808e4a1c5dffa2e97f5ca8ab40da61d416fbc198f4f4253e2f93f",
       "snapshot": {
-        "packages/hotkeys/tests/unified-hotkeys.test.ts": "ddc2513a4d73de35a6fe40b949f55e787c2ff099b3623c7c6311472bd0de4fb3"
+        "packages/hotkeys/tests/unified-hotkeys.test.ts": "72a1ff363cbca874a3bc77316d7d12f16b84658956173c01843ae0f1ebdd518d"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "538676c009532021d644ff0628234d2d2e3199d2",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Adapter validation, defaults, and kind-specific options moved into HotkeyManager.register. String hotkeys register as written from every entry point, and chord objects register in normalized form, including in createHotkeyChordHandler's context. No skill or planning artifact describes registration spelling, adapter validation, or the handler's reported hotkey: a search of packages/*/skills and _artifacts for normaliz, as written, registration.hotkey, context.hotkey, createHotkeyChordHandler, and Meta+S finds nothing.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: packages/hotkeys/tests/unified-hotkeys.test.ts at 538676c009532021d644ff0628234d2d2e3199d2"
       ]
     },
     "source:packages/hotkeys/tests/untrusted-input.test.ts": {
-      "fingerprint": "5d30c2a0ee8c7c57f5d95d5b461985648d0594783dd5a5bd56f641e2f00be397",
+      "fingerprint": "d9adedcfb52eae0619583e920d9c3addbb41e41d424d8587ffbe0fedb32741a9",
       "snapshot": {
-        "packages/hotkeys/tests/untrusted-input.test.ts": "c2cff07aa07ca6392819971815644305e09c292302cfec57939e206c8547b7f5"
+        "packages/hotkeys/tests/untrusted-input.test.ts": "f52330bc8c9bc7813c97e1c6353081a98cd4e9ba3287383adf67b64dddc8ad46"
       },
-      "head": "05be1291a103f39c2570697d44e8df5e039f4497",
+      "head": "54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b",
       "outcome": "no-change",
-      "reason": "Covered by the app-hotkeys and hotkeys-core skill updates; generated reference, tests, e2e and guide edits need no other skill change.",
-      "evidence": ["packages/hotkeys/tests/untrusted-input.test.ts"]
+      "reason": "Adapter validation, defaults, and kind-specific options moved into HotkeyManager.register, which now warns about each invalid hotkey once per manager. String hotkeys register as written from every entry point, and chord objects register in normalized form, including in createHotkeyChordHandler's context. No skill or planning artifact describes registration spelling, adapter validation, invalid-hotkey warnings, or the handler's reported hotkey: a search of packages/*/skills and _artifacts for normaliz, as written, registration.hotkey, context.hotkey, createHotkeyChordHandler, and Meta+S finds nothing, and the only Invalid hotkey match, in _artifacts/skill_spec.md, is a decision about TypeScript rejecting invalid hotkey strings, which this change leaves true.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/untrusted-input.test.ts at 54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b"
+      ]
     },
     "source:packages/hotkeys/tests/validate.test.ts": {
       "fingerprint": "8f1e62baf8f8b9392d90871f7e6b8fe407535d451f7dd9cbe648fe8ea4cb69e4",
@@ -6779,14 +6847,16 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:docs/reference/functions/areHotkeysEqual.md": {
-      "fingerprint": "4dadc7c4cd1fe73b3f541fb08dde11d0b081244fce4ea739653e8db045516d95",
+      "fingerprint": "8bd8bd6e92bdc017113f033c774168cf5ecb7fada7f0661ad159fd917725e529",
       "snapshot": {
-        "docs/reference/functions/areHotkeysEqual.md": "6df63cb7e5e98efa6d077782b0b4f59e89adbb7e2710bfdf5a2e16d9f4608bc0"
+        "docs/reference/functions/areHotkeysEqual.md": "71066214b31638695167c507953d9a892c6a3e8a480048c32720e4253956a61f"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Regenerated reference docs for the updated JSDoc; no packaged guidance depends on them.",
-      "evidence": ["docs/reference/functions/areHotkeysEqual.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/functions/areHotkeysEqual.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/functions/createHotkeyChordHandler.md": {
       "fingerprint": "96f1df0aa9de409972a86e067757119c3d896c1cc521b460f430d2a0a3696107",
@@ -6799,24 +6869,28 @@
       "evidence": ["docs/reference/functions/createHotkeyChordHandler.md"]
     },
     "source:docs/reference/functions/createMultiHotkeyChordHandler.md": {
-      "fingerprint": "3d25b263a2d00684b23cae52a04e1da397b99e1327ac47b463927f94548e78ec",
+      "fingerprint": "f65d2db2fcc2c8269b62d67cb2df5263fa607047b1929a8aab9052842720f308",
       "snapshot": {
-        "docs/reference/functions/createMultiHotkeyChordHandler.md": "ed160f3b244c83153089dceaac83f0bfef53f2f3916245c3a6931cb879cd0e20"
+        "docs/reference/functions/createMultiHotkeyChordHandler.md": "94f0cc8a962b471d7335b831e1eadc10f53a7b80bce29dec8ff296a2b75b61ba"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Regenerated reference docs for the updated JSDoc; no packaged guidance depends on them.",
-      "evidence": ["docs/reference/functions/createMultiHotkeyChordHandler.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/functions/createMultiHotkeyChordHandler.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/functions/createSequenceMatcher.md": {
-      "fingerprint": "40d8a37341d27417f5cc9d00fb9fe61f64586dc3c8768b6e34b88b83f658dc4d",
+      "fingerprint": "f17d6f9ed33dbee878a3731ad9112bd1bc62f690410e6fa0c07917f66e295bf9",
       "snapshot": {
-        "docs/reference/functions/createSequenceMatcher.md": "22938e2ad7035cc127d7967f44edef310d0c69fe28f47739f0a33de931139e80"
+        "docs/reference/functions/createSequenceMatcher.md": "4c810e13e42883fd571e61647ec6cd7de8b331347312572c53d26b3bf3ca6870"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Regenerated reference docs for the updated JSDoc; no packaged guidance depends on them.",
-      "evidence": ["docs/reference/functions/createSequenceMatcher.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/functions/createSequenceMatcher.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/functions/matchesHeldModifiers.md": {
       "fingerprint": "a70c6c565dd2cff22ec4cf8a99fe3df975e838587412de2f06c02bcf77d2fea9",
@@ -6863,14 +6937,16 @@
       "evidence": ["docs/reference/interfaces/KeyboardEventMatch.md"]
     },
     "source:docs/reference/type-aliases/MultiHotkeyChordHandler.md": {
-      "fingerprint": "7a0471edbc6a6bc8c64d6e8cdc9fbe4434220e74e8af9a44b031f8f8f7f2f9c3",
+      "fingerprint": "5121c233ef9cfd45e9ea49eeb8c800c7dace8e307575a2a0d3428d702b6f26d8",
       "snapshot": {
-        "docs/reference/type-aliases/MultiHotkeyChordHandler.md": "a68dbdefc9f5cc51fbe7dfe538eff3fe5359330e84a2a841a509008d752aa9dd"
+        "docs/reference/type-aliases/MultiHotkeyChordHandler.md": "43095ce2ac830ae7ca4f415b9621f1ce75be0e2315eeb7ceeee0e7310c44e2cc"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Regenerated reference docs for the updated JSDoc; no packaged guidance depends on them.",
-      "evidence": ["docs/reference/type-aliases/MultiHotkeyChordHandler.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/type-aliases/MultiHotkeyChordHandler.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/variables/DEFAULT_SEQUENCE_TIMEOUT.md": {
       "fingerprint": "1f81e78de54f4f270bfec13da5d7152c01d5b697e00a723193634b01997eee67",
@@ -7826,14 +7902,16 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/reference/adapter/functions/getServerPlatformSnapshot.md": {
-      "fingerprint": "f36d5098ee826868b8742a24d9daa4837953a5d6de53b98f3716fa2bb7a924ce",
+      "fingerprint": "203c3f3b2d96cc206a710186b2baea51437fa3385d13cecf77849e4c8160c9f3",
       "snapshot": {
-        "docs/reference/adapter/functions/getServerPlatformSnapshot.md": "f9661dafcc18d972aeba697c955bc5560cb387b20b16486fbcbd1b0f7245700e"
+        "docs/reference/adapter/functions/getServerPlatformSnapshot.md": "7e9739adc1a3d34f7f462d0e9d5422c652af9fbe5bcc73ba5234f6e093530ae1"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/functions/getServerPlatformSnapshot.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/functions/detectPlatform.md": {
       "fingerprint": "50e5480c7ebb159db9ef8163e4adb22517ab4f5e7687e7bf9ca98c82d1636ed8",
@@ -8198,15 +8276,15 @@
       "evidence": ["packages/vue-hotkeys/tests/platform.test.ts"]
     },
     "source:.github/workflows/e2e.yml": {
-      "fingerprint": "655273267b82fd303ff283293c9ee4e30fd8524217b787c756b233d2f298c58d",
+      "fingerprint": "a0b0e4684a406341e23c1b7b517e1bad2a2d1136c69b3102049f971340e10a2d",
       "snapshot": {
-        ".github/workflows/e2e.yml": "e8db2697917e4729195f70791ae7cd579f0a5ffe52dcb42875cf4a123185ecba"
+        ".github/workflows/e2e.yml": "0f19d5a81fdd9806f966f52ef2c5fed904a5253740304a84470b264e09c4665d"
       },
-      "head": "de4bf303a796095f126a830b198068b3eb3e1fc2",
+      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
       "outcome": "no-change",
-      "reason": "CI workflow TanStack/config hash pin updates; no library API or skill changes.",
+      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
       "evidence": [
-        "Changed: .github/workflows/e2e.yml at de4bf303a796095f126a830b198068b3eb3e1fc2"
+        "Changed: .github/workflows/e2e.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
       ]
     },
     "source:.prettierignore": {
@@ -17862,27 +17940,27 @@
       ]
     },
     "source:.github/workflows/e2e-flaky.yml": {
-      "fingerprint": "1de02f57ff94aa9765047e2db59e42e66a4aa11f294d1ca56a371c68ff26845e",
+      "fingerprint": "ae01fcb2f70d4b3f970602d70c4bee24727a3bf98204108cc070b7fb6a5bbaca",
       "snapshot": {
-        ".github/workflows/e2e-flaky.yml": "8bf9c5a0d4d1d1062846523ed94bdfb08398015142dd22ff6e812fafcd037938"
+        ".github/workflows/e2e-flaky.yml": "4e762d4c9f63c4087b94a2f70b7eea2f4ceb000f84abdf0bc75a6f66a239a14e"
       },
-      "head": "de4bf303a796095f126a830b198068b3eb3e1fc2",
+      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
       "outcome": "no-change",
-      "reason": "CI workflow TanStack/config hash pin updates; no library API or skill changes.",
+      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
       "evidence": [
-        "Changed: .github/workflows/e2e-flaky.yml at de4bf303a796095f126a830b198068b3eb3e1fc2"
+        "Changed: .github/workflows/e2e-flaky.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
       ]
     },
     "source:.github/workflows/e2e-platforms.yml": {
-      "fingerprint": "feb923f76a53072ad279d6609a020e3ae831329ea99e582165487198812190e1",
+      "fingerprint": "90e7f4866a0f271cddce576289d0da22f0f2b803a82dcb99219a32173016dae3",
       "snapshot": {
-        ".github/workflows/e2e-platforms.yml": "62c22f294db918dc07fb386c6063df92d989b7cd9664fae2fba897bce47bc4bc"
+        ".github/workflows/e2e-platforms.yml": "76f0ab6d3a3610b78126cfff89b9d43af2a6e716c9f852e9cee56d3ae4d7c77d"
       },
-      "head": "de4bf303a796095f126a830b198068b3eb3e1fc2",
+      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
       "outcome": "no-change",
-      "reason": "CI workflow TanStack/config hash pin updates; no library API or skill changes.",
+      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
       "evidence": [
-        "Changed: .github/workflows/e2e-platforms.yml at de4bf303a796095f126a830b198068b3eb3e1fc2"
+        "Changed: .github/workflows/e2e-platforms.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
       ]
     },
     "source:e2e/adapters/adapters.spec.ts": {
@@ -18784,15 +18862,15 @@
       ]
     },
     "source:.github/workflows/nightly.yml": {
-      "fingerprint": "cac9c9d20c5127a79ff67735fc996de9c897848f57bae69cbda4cbf539335ba8",
+      "fingerprint": "e4cc477e99385d4d3e73433c72985efe58a9d35c7e3cf9ff64b21bfbfe8e0e7a",
       "snapshot": {
-        ".github/workflows/nightly.yml": "91bcd2e72a26f7c50f66e9c9933387bf5b57a11b351922b675abf628f17d9f00"
+        ".github/workflows/nightly.yml": "5d8cf81e0f08182e36666e1eb5eab9935734cc8d1982de22c318c2f8415c018d"
       },
-      "head": "de4bf303a796095f126a830b198068b3eb3e1fc2",
+      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
       "outcome": "no-change",
-      "reason": "CI workflow TanStack/config hash pin updates; no library API or skill changes.",
+      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
       "evidence": [
-        "Changed: .github/workflows/nightly.yml at de4bf303a796095f126a830b198068b3eb3e1fc2"
+        "Changed: .github/workflows/nightly.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
       ]
     },
     "source:e2e/native/ibus.spec.ts": {
@@ -19392,39 +19470,39 @@
       "evidence": [".github/renovate.json"]
     },
     "source:.github/workflows/autofix.yml": {
-      "fingerprint": "7c4629838c1e7e7e8c3d7e8a8cf42c5df5552e666fc630d86e8f6ce78a0aae18",
+      "fingerprint": "f1c558f38d8a061820bc6f2699441591481515ff9f9aa89f6bdf7e03305bb2a7",
       "snapshot": {
-        ".github/workflows/autofix.yml": "e5ba989d1c921d86d1b3aa76f8151085497fa5d575211664136e7ad0e83cd09a"
+        ".github/workflows/autofix.yml": "ec73c6d051426c540e360fbf79dcc13ba81cb1cc0ec3184d4b5df30be1e4b2b3"
       },
-      "head": "de4bf303a796095f126a830b198068b3eb3e1fc2",
+      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
       "outcome": "no-change",
-      "reason": "CI workflow TanStack/config hash pin updates; no library API or skill changes.",
+      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
       "evidence": [
-        "Changed: .github/workflows/autofix.yml at de4bf303a796095f126a830b198068b3eb3e1fc2"
+        "Changed: .github/workflows/autofix.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
       ]
     },
     "source:.github/workflows/pr.yml": {
-      "fingerprint": "029b6d7671610a8d8d4d41e6e1c5bc80a96b6e32e60eccd93a10a06d9773cdfb",
+      "fingerprint": "38f05e716e273ea1340499c9dea5300440b848d257231e7b72f5a38473ccc02e",
       "snapshot": {
-        ".github/workflows/pr.yml": "2d7e5a1639ede23b854b33c0eaf4bd23e108ce96a8b80fe359603d6c5b2fd0cd"
+        ".github/workflows/pr.yml": "14cb7090ac64737e97084d65c011eb9b9f9b1307d8f2b1d8fed037f756a6b5cd"
       },
-      "head": "de4bf303a796095f126a830b198068b3eb3e1fc2",
+      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
       "outcome": "no-change",
-      "reason": "CI workflow TanStack/config hash pin updates; no library API or skill changes.",
+      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
       "evidence": [
-        "Changed: .github/workflows/pr.yml at de4bf303a796095f126a830b198068b3eb3e1fc2"
+        "Changed: .github/workflows/pr.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
       ]
     },
     "source:.github/workflows/release.yml": {
-      "fingerprint": "9c5e1483d2e1a6b6597cbb3e23d1b6796cb0cfd5eef94ffd44a0cfec62d22ed6",
+      "fingerprint": "c8756ff3b78fc2b1e0418e1a8b8debdeb8f08825e25e0487166814991a3d12a5",
       "snapshot": {
-        ".github/workflows/release.yml": "e561f00c5194018063bed48248c37494ad9535b167879969161fe2fc8e383b2c"
+        ".github/workflows/release.yml": "4e9de346bab1bf82e2802dc5b46c1cd12e26667b21dff91b17de5ca691204862"
       },
-      "head": "de4bf303a796095f126a830b198068b3eb3e1fc2",
+      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
       "outcome": "no-change",
-      "reason": "CI workflow TanStack/config hash pin updates; no library API or skill changes.",
+      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
       "evidence": [
-        "Changed: .github/workflows/release.yml at de4bf303a796095f126a830b198068b3eb3e1fc2"
+        "Changed: .github/workflows/release.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
       ]
     },
     "source:.github/workflows/zizmor.yml": {
@@ -19594,15 +19672,15 @@
       ]
     },
     "source:packages/ember-hotkeys/tests/integration/app-hotkeys.test.gts": {
-      "fingerprint": "26c3c20b88507937a755d65144a668863018a35baafced5f0cc16d1174fd957c",
+      "fingerprint": "b765d9a001157ddda78313dd39b823862380a741d62a414fca2dd5dc8d27058d",
       "snapshot": {
-        "packages/ember-hotkeys/tests/integration/app-hotkeys.test.gts": "cc5771e08afecf8f6c110e0981633318ec03e8b0955d299459719d1b9679ce67"
+        "packages/ember-hotkeys/tests/integration/app-hotkeys.test.gts": "580782432c813e4611665ce4e881fdc02c0dcf04113a49167b74825d92029250"
       },
-      "head": "d8b30e7a2de76168aa5adbbbf4f8b114baa30770",
-      "outcome": "out-of-scope",
-      "reason": "Test assertion made platform-independent; no skill guidance involved.",
+      "head": "538676c009532021d644ff0628234d2d2e3199d2",
+      "outcome": "no-change",
+      "reason": "Adapter validation, defaults, and kind-specific options moved into HotkeyManager.register. String hotkeys register as written from every entry point, and chord objects register in normalized form, including in createHotkeyChordHandler's context. No skill or planning artifact describes registration spelling, adapter validation, or the handler's reported hotkey: a search of packages/*/skills and _artifacts for normaliz, as written, registration.hotkey, context.hotkey, createHotkeyChordHandler, and Meta+S finds nothing.",
       "evidence": [
-        "packages/ember-hotkeys/tests/integration/app-hotkeys.test.gts"
+        "Changed: packages/ember-hotkeys/tests/integration/app-hotkeys.test.gts at 538676c009532021d644ff0628234d2d2e3199d2"
       ]
     },
     "source:packages/hotkeys/tests/recorder-auto.test.ts": {
@@ -19758,14 +19836,16 @@
       ]
     },
     "source:docs/reference/adapter/functions/namesPhysicalKey.md": {
-      "fingerprint": "769a3a614aa9ee0e4c644a17bd36563ebef23f105eea8b2076ae2f40a9c6b7c2",
+      "fingerprint": "43925d291566d904de3a90021a7c4bfd0b85a3eefaed9cee47610c2f8731d2d5",
       "snapshot": {
-        "docs/reference/adapter/functions/namesPhysicalKey.md": "861bc71597ad957ee1abf8e133c085251671f71930176b26ff0e91d2d7059b7e"
+        "docs/reference/adapter/functions/namesPhysicalKey.md": "1a64becd9c2bbd6e73e425e263798a95da66450f755027605566957398da9ebd"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/functions/namesPhysicalKey.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/functions/getKeyboardLayoutStore.md": {
       "fingerprint": "51a3d7c7789bf6ea541edd695f2b946c09016f1b74e068b8b89305a4e9a23261",
@@ -20799,74 +20879,88 @@
       ]
     },
     "source:docs/reference/adapter/functions/bindCustomHotkeyActions.md": {
-      "fingerprint": "34095a2ac39ed2398a561e0b3de57d1cec13fbb8cc8f8e57c9a7a1382d7ac41f",
+      "fingerprint": "e1c325bbf90d38c004abee7442f2552148a383df7c82383a77f7f190d834b8b1",
       "snapshot": {
-        "docs/reference/adapter/functions/bindCustomHotkeyActions.md": "5e111ab5cdf28814e4f5ee335859502764c788c3dd937e045f9469b7a8f2a256"
+        "docs/reference/adapter/functions/bindCustomHotkeyActions.md": "622828f9b08753a14f07c4bef6ce6ec378e04ad8fc6fee53d00c1badcff7ef0c"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/functions/bindCustomHotkeyActions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/functions/createFormatForDisplay.md": {
-      "fingerprint": "c7aed113ca5e38f12f5bd5041e93747229767148adc4fe56b6b29df691479c1b",
+      "fingerprint": "de4f395f9f9c05151f0dd52888c5554dd323f1ae0e0963bd6045c1ec19da4824",
       "snapshot": {
-        "docs/reference/adapter/functions/createFormatForDisplay.md": "9e74940f4c66cf68ddea85acf6181d956f028ff826b1148b579e0def03fb19bc"
+        "docs/reference/adapter/functions/createFormatForDisplay.md": "3c6feb21f702a76efbe7b6c338f78e7819efb8e142b90d062bdb7c0dc10a0c16"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/functions/createFormatForDisplay.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/functions/followKeyboardLayout.md": {
-      "fingerprint": "9db241e705a6a1ebd0c9c51bad5811ec2f778b0decea6d61d20505f3f47e5cad",
+      "fingerprint": "1dca853c899ee278273525f110418a8f79b6ebd17a61b808c8fc9d1897bd3c4a",
       "snapshot": {
-        "docs/reference/adapter/functions/followKeyboardLayout.md": "6b752bf3c1b4832f3e52a73112f03a38b889c0b64ac382943acb55455bc0a741"
+        "docs/reference/adapter/functions/followKeyboardLayout.md": "d7d032678fe32e7422acaf776f5f1c6269de2b93a41a7d22a440e96802f88b4d"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/functions/followKeyboardLayout.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/functions/getHotkeyRegistrationViews.md": {
-      "fingerprint": "26b78b85c5d78a1fd8d4664baaebc53f1559123cfb5d128e1f8eb52488c84dc6",
+      "fingerprint": "4f8c7412405d87a78685415aba51941fe4db44d599f921b927a2cac762994651",
       "snapshot": {
-        "docs/reference/adapter/functions/getHotkeyRegistrationViews.md": "4c2c159dfb1b352a6d2634fcbcc103df735316f8b8585d663597af7d5494d043"
+        "docs/reference/adapter/functions/getHotkeyRegistrationViews.md": "0f9adfd28a6d13a35d8b973d5b7a39b18dffc8f926ed0556d926d7ae0e720e56"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/functions/getHotkeyRegistrationViews.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/functions/getPublishedAppHotkeysStore.md": {
-      "fingerprint": "55d35d678991e6a3dee9086658baac29542f841ed745a3a1407daec0adcd79e3",
+      "fingerprint": "f320f011dd564d941324809b3c538fe200869b2335eeb283b214bef6f0e7785a",
       "snapshot": {
-        "docs/reference/adapter/functions/getPublishedAppHotkeysStore.md": "86faec63ead298a51c95f2a69044b8c1b4d1b079311d27bf8099dbb1e17cfbce"
+        "docs/reference/adapter/functions/getPublishedAppHotkeysStore.md": "31c0a79be7b6b15f16cbbd536cb07d8563b32e292597adbb96e2726436222cb3"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/functions/getPublishedAppHotkeysStore.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/functions/isHotkeyHintVisible.md": {
-      "fingerprint": "027023aab867ae5610a9e90504195097265408f73453e2adbcb1dbee13fe2224",
+      "fingerprint": "a8f93c78eda5bb91f3704c96a83d3b89e33c8197f31cc8d8eeef6d45656a7f51",
       "snapshot": {
-        "docs/reference/adapter/functions/isHotkeyHintVisible.md": "446244459df85cfca5b5696223ddb4a11a7bf2393207760309be9273921cd16c"
+        "docs/reference/adapter/functions/isHotkeyHintVisible.md": "b0698ffb4d853f2e8070392f0631e22edc2887525f523661fcab74c1ccff2216"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/functions/isHotkeyHintVisible.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/functions/requireAppHotkeysStore.md": {
-      "fingerprint": "a7035836bdaea8d0994317e8178bb3ee2455d10eaa8db6598dd40c854100ba13",
+      "fingerprint": "0cb144a81226a44b893da8ff95c1ea9b4ffe0c6820f96ad0bb0c75a8f27f16c3",
       "snapshot": {
-        "docs/reference/adapter/functions/requireAppHotkeysStore.md": "0eaa39b59f046233f773cb1172969e6150e6a78990c8ec0e073832183c1ec239"
+        "docs/reference/adapter/functions/requireAppHotkeysStore.md": "58c7751316e415b3b74af8d1cebcded8aac614583c219ad8893b3107d3413e56"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/functions/requireAppHotkeysStore.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/functions/resolveMaybeGetter.md": {
       "fingerprint": "f79fd1c027fbdb9d00ce04eb30fe7f74658c1f986eb711e3027e2383f1db7647",
@@ -20881,54 +20975,64 @@
       ]
     },
     "source:docs/reference/adapter/functions/resolveRefTarget.md": {
-      "fingerprint": "158134fed31cf6bf2d795cb69787814c1438b17c3d1e84822fe422b0045177a6",
+      "fingerprint": "9974c3a810eade6ae684524755ab75cef4ff885d26ba2d317943722ec3c8aa99",
       "snapshot": {
-        "docs/reference/adapter/functions/resolveRefTarget.md": "ce08fe960efb24f40e11937898656654d97fe607536d258a6a2cc11e881b9548"
+        "docs/reference/adapter/functions/resolveRefTarget.md": "552147b68059aaabae36752a4f792eaa02328ff7d8325b7ff988e1b2dbfcd252"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/functions/resolveRefTarget.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/interfaces/HotkeysContextValue.md": {
-      "fingerprint": "8e95f44d0c256996293988e0dccdf8fa93c522396e24c7f8673cf59a8b896c98",
+      "fingerprint": "39c1dbdc2eecea67a69b3ec0e71e4ea5ff6779b115d063f3b69e0049b491c579",
       "snapshot": {
-        "docs/reference/adapter/interfaces/HotkeysContextValue.md": "6649aed7d558432dd428b9871bb7bb8418f85c1fc50086eee93c66b833122c0a"
+        "docs/reference/adapter/interfaces/HotkeysContextValue.md": "6acc0fb4b319c202e7768cedce2991aafe97d2b0b9037d45073c2863d44875d1"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/interfaces/HotkeysContextValue.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/interfaces/HotkeysDefaultOptions.md": {
-      "fingerprint": "e7f62ac09c4de205dcf9534a5dae4725c071b967cb1dbdeb61a6c772ac10cdb2",
+      "fingerprint": "3849b8014f7537e5b5fa934ca99cd6c20981b43570dd91f6393cc0119106a4ea",
       "snapshot": {
-        "docs/reference/adapter/interfaces/HotkeysDefaultOptions.md": "245bce5a431347a82d195ca700ab07c6d1b122a0d62452e779b6672688f31590"
+        "docs/reference/adapter/interfaces/HotkeysDefaultOptions.md": "9debac08d0918447e7fc4422cd388654cada5dbbd1e4c6456b93430a030c0bc5"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/interfaces/HotkeysDefaultOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/type-aliases/HotkeyRecorderDefaults.md": {
-      "fingerprint": "1bd80445ce907bb1e4e2d2742a23d7fa34d18055ce597f2572c9b6721ae5a1b2",
+      "fingerprint": "da2e7e8ff9f68a33cae7aedaf7f2668b3dfb8acc8b04e79f553ea92fc8500b6a",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/HotkeyRecorderDefaults.md": "04a131956e58e6a0de15a0e2c9bf0e56186b966a05f27002297e01f582b0c642"
+        "docs/reference/adapter/type-aliases/HotkeyRecorderDefaults.md": "7829fe6e80ec4a0bc8ca6e8531977488745cee48feb8611a41fcfbb2629aaf2c"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/type-aliases/HotkeyRecorderDefaults.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/adapter/type-aliases/RefTarget.md": {
-      "fingerprint": "143647f7fe8914548208d1bc63ca8fdb49117fa027bb7f6ad66cfee484e8ef0e",
+      "fingerprint": "57107b1979e0cb5468fabed9d7796c153f98b2ce7278e33cee6312ef30628b26",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/RefTarget.md": "2a4e4c3b6ecc661f60d3e36dc26bcee7dd8bac79b32c80fee64f2dd999463fff"
+        "docs/reference/adapter/type-aliases/RefTarget.md": "8f8ec16573c06e21cb16ae6b7e50844bdcb6a79b687ca10ce82e000fee3e8941"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/type-aliases/RefTarget.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/interfaces/CustomHotkeyActions.md": {
       "fingerprint": "e56521ab19f7ea9d8b12993777dc25907a4f90072f64925b65e919d759bff601",
@@ -20951,14 +21055,16 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:docs/reference/interfaces/HotkeyRegistrationsResult.md": {
-      "fingerprint": "dd82d065846f7d94d51ceb8546e81996ee2e10dc1a94d2c6a58fe4ff5cacd57a",
+      "fingerprint": "9c1e30089cad063eceaf16e781e53597f554633ece146032dab419f8f5a2b770",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyRegistrationsResult.md": "5f30aafb6c67cab7f53518f6003aca3bbef3d211f76d503c3568695690b1b5b1"
+        "docs/reference/interfaces/HotkeyRegistrationsResult.md": "5340c4af48a821a83048e4ae32b1ed52dfa7e3121b3c8d90634c486b39f05916"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Docs, generated reference, or tests for the element-follow fix and the recorder target option. The skills that cover them were reviewed without changes.",
-      "evidence": ["docs/reference/interfaces/HotkeyRegistrationsResult.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/interfaces/HotkeyRegistrationsResult.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/interfaces/KeyIdentity.md": {
       "fingerprint": "46885e2ce6f4b0697372e058a902f4df9526f7a9c0141ea4a5c48ce2996ae2d2",
@@ -20971,14 +21077,16 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/type-aliases/HotkeyCommonOptions.md": {
-      "fingerprint": "2ea9bb6df39f64b52eef15bf1c552fad877c54f2d535f30cfdefec4cd48f3ab1",
+      "fingerprint": "82baf5b7e17d30984fb51d4ac3248413d25ab6df68056a88d64113fd405cf8dd",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyCommonOptions.md": "72bf46f0972176229761ffe1d59b2b0d544fb74dfc3c1f703a082997e864573f"
+        "docs/reference/type-aliases/HotkeyCommonOptions.md": "5b749d40e4abededfba71516f139cfc6d3d85182c485b5babf999e261ffb1853"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Docs, generated reference, or tests for the element-follow fix and the recorder target option. The skills that cover them were reviewed without changes.",
-      "evidence": ["docs/reference/type-aliases/HotkeyCommonOptions.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/type-aliases/HotkeyCommonOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/type-aliases/HotkeyEventType.md": {
       "fingerprint": "77566ac36b19334c8808de76cdad5afd1e02377a468ea87daf2c01d2e4aac4fe",
@@ -23473,14 +23581,16 @@
       "evidence": ["Internal file, not exported"]
     },
     "source:docs/reference/adapter/functions/syncRecorderOptions.md": {
-      "fingerprint": "49e6c80cb712e7cce68c96bc24f9fdc1cfaf8b7ea09870919d7d310618ab5df4",
+      "fingerprint": "7c4a74e7b9f7be0bc2ef32ad5905a6f7801bfa2ab65a7b8a77607d1e87c01037",
       "snapshot": {
-        "docs/reference/adapter/functions/syncRecorderOptions.md": "6fd29d1bfac8eb4827ef4c5b3fc47397c1bd4f794b2cddf38103fa742dececa6"
+        "docs/reference/adapter/functions/syncRecorderOptions.md": "889cb002b3ab88873b1b2d8af221e7ab7f0124fa50a13ff0d069aa2e6525089d"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/functions/syncRecorderOptions.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:examples/alpine/createHotkeyRecorder/index.html": {
       "fingerprint": "41b5dacf9525c20d9cfc3cbd7ced828fee057327261012a22b675433f8356550",
@@ -23515,14 +23625,16 @@
       "evidence": ["packages/hotkeys/tests/invariants/recorder-layouts.test.ts"]
     },
     "source:.github/workflows/ember-compat.yml": {
-      "fingerprint": "3f32465e4aa29188af13c6fe90ed8eb2cc03d54f284433d483496a48001665eb",
+      "fingerprint": "7040151f08770516a0f3c8197afb249d719c90ca0e45bcb8b0dcb736be8e73cf",
       "snapshot": {
-        ".github/workflows/ember-compat.yml": "491a0ec1fc145f6555d6f2e86c14b8a847ba2929670ffddd8111f9f2bf40ef62"
+        ".github/workflows/ember-compat.yml": "8962771b736a8d8e4a2d46741389a60eef9a4b34519654adae893f05b27ec22e"
       },
-      "head": "a0d13335f6d9976ac25ead467b4658185c741b51",
-      "outcome": "out-of-scope",
-      "reason": "Source, test, CI, or generated docs change; the skills that cover it were reviewed in their own items.",
-      "evidence": [".github/workflows/ember-compat.yml"]
+      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
+      "outcome": "no-change",
+      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
+      "evidence": [
+        "Changed: .github/workflows/ember-compat.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
+      ]
     },
     "source:docs/framework/alpine/reference/functions/hotkeyDirective.md": {
       "fingerprint": "5b0a44d19d2e7d38f5428372b4de094e537c678519786c1daf154239d24e89e6",
@@ -23951,14 +24063,16 @@
       "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
     },
     "source:docs/reference/adapter/functions/createFormatter.md": {
-      "fingerprint": "93ba2ae273da7c2b420df5119c63889b8709395e8e7512812a102f2a05c58f88",
+      "fingerprint": "7b090db588a68eb7d102649bd489ffe5b3eb341d54a409f07a59cca5bf0c781d",
       "snapshot": {
-        "docs/reference/adapter/functions/createFormatter.md": "457ac5f03c5f59f26737eefe970fa33d44d90d52f28bc19e40f7b9ebcde40f57"
+        "docs/reference/adapter/functions/createFormatter.md": "4a66f22065c75aa1a11dabb1d2efc5dacbcd6cae1a664b523f81ebe6538f7bdd"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/functions/createFormatter.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:docs/reference/functions/formatForAria.md": {
       "fingerprint": "ff7be307254f159234fdd8bb1a4f73bf122697e3d09d5e766c5eb339b1c12fa5",
@@ -24251,14 +24365,16 @@
       "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
     },
     "source:docs/reference/adapter/functions/announceLiveHotkeys.md": {
-      "fingerprint": "abea7306244f9629888a49395008ecd7b44046936d5a1b5be7979fefc9d2e7f5",
+      "fingerprint": "378fa2e81c2020c7c4c5d31620793b166d357c7c110b3504a9373fa713525ec8",
       "snapshot": {
-        "docs/reference/adapter/functions/announceLiveHotkeys.md": "b9adcc4cfe2b3b9fc864fa7f2dbb6daac0e007eb01da5dc6d671ea657accd043"
+        "docs/reference/adapter/functions/announceLiveHotkeys.md": "33d9482f4fc126996ba1e530220b6282a78d881e40ad1b6e1f5d3f9ca78b484b"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "aabc4447a325287a994a3a544127f1728d39dbca",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Generated API reference pages that autofix-ci regenerated from this PR's source changes. 57 only update 'Defined in' line numbers after hotkey-manager.ts gained lines, and createHotkeyBindings now carries its new doc comment. These pages map to no skill or planning artifact, so guidance needs no update.",
+      "evidence": [
+        "Changed: docs/reference/adapter/functions/announceLiveHotkeys.md at aabc4447a325287a994a3a544127f1728d39dbca"
+      ]
     },
     "source:packages/ember-hotkeys/src/_registrations.ts": {
       "fingerprint": "296d5ef348c277d5b9c7b9c41de49e90a7b23f26278bd2781eff0e6c29e147f9",

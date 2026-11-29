@@ -3,7 +3,7 @@ import { isSequenceStep, keepsSequenceProgress } from './_keyboard-event'
 import { matchKeyboardEvent } from './_match'
 import { DEFAULT_SEQUENCE_TIMEOUT } from './constants'
 import { formatHotkey } from './format'
-import { parseHotkey } from './parse'
+import { normalizeHotkey, parseHotkey } from './parse'
 import { detectPlatform } from './platform'
 import type {
   HotkeyCallback,
@@ -127,9 +127,14 @@ export function createHotkeyChordHandler(
   const resolvedPlatform = platform ?? detectPlatform()
 
   const parsed = toParsedChord(chord, resolvedPlatform)
-  // As register reports it: strings as written, objects formatted
+  // As register reports it: strings as written, chord objects in normalized
+  // form. A parsed chord is formatted, since `register` doesn't take one.
   const hotkeyString: HotkeyChord =
-    typeof chord === 'string' ? chord : (formatHotkey(parsed) as HotkeyChord)
+    typeof chord === 'string'
+      ? chord
+      : parsed === chord
+        ? (formatHotkey(parsed) as HotkeyChord)
+        : normalizeHotkey(chord, resolvedPlatform)
 
   const context: HotkeyChordCallbackContext = {
     kind: 'chord',

@@ -32,7 +32,7 @@ This guide explains each default and how to override it.
 `Mod` resolves to the platform's primary shortcut modifier: Command (`Meta`) on macOS, and Control on Windows and Linux. A single `Mod+S` binding adapts to each user's operating system automatically.
 
 - **Platform detection.** Detected from `navigator` in the browser, defaulting to `'linux'` during server rendering where `navigator` doesn't exist. Pass `platform: 'mac' | 'windows' | 'linux'` to override detection in tests or when previewing another OS.
-- **Canonical storage.** Hotkeys normalize to canonical strings. On Windows and Linux, `Control+S` and `ctrl+s` store as `Mod+S`. On macOS, `Control+S` stays `Control+S` because Control isn't the primary modifier. That's why `Mod+S` and `Control+S` collide on Windows and Linux, not on macOS.
+- **Same chord, different spellings.** On Windows and Linux, `Mod+S`, `Control+S`, and `ctrl+s` parse to the same chord, so they match the same press and collide as duplicates. On macOS, `Control+S` and `Mod+S` stay separate, because Control isn't the primary modifier there. A registration keeps a string hotkey as you wrote it. A chord object registers in normalized form, such as `Mod+S` for `{ key: 'S', mod: true }`.
 
 ## Keys match the character the user types
 

@@ -257,6 +257,18 @@ describe('hotkeys without a usable key', () => {
     ])
   })
 
+  it('warn once about each invalid hotkey', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const manager = getHotkeyManager()
+    manager.register('Ctl+K' as never, () => {})
+    manager.register('Ctl+K' as never, () => {}, { target: document.body })
+    manager.register('Ctl+J' as never, () => {})
+    expect(warn.mock.calls).toEqual([
+      ['[hotkeys] Invalid hotkey "Ctl+K" was not registered'],
+      ['[hotkeys] Invalid hotkey "Ctl+J" was not registered'],
+    ])
+  })
+
   // These mean "no hotkey", as an unbound custom hotkey does
   it.each([[''], [null], [undefined], [[]]])('stay silent for %j', (hotkey) => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
