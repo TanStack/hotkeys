@@ -1,5 +1,12 @@
 # @tanstack/preact-hotkeys
 
+## 0.26.3
+
+### Patch Changes
+
+- Updated dependencies [[`60066c8`](https://github.com/TanStack/hotkeys/commit/60066c890a0f6f316082503c4daad56f891357bf), [`60066c8`](https://github.com/TanStack/hotkeys/commit/60066c890a0f6f316082503c4daad56f891357bf), [`60066c8`](https://github.com/TanStack/hotkeys/commit/60066c890a0f6f316082503c4daad56f891357bf)]:
+  - @tanstack/hotkeys@0.40.0
+
 ## 0.26.2
 
 ### Patch Changes
