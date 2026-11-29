@@ -226,6 +226,9 @@ for (const app of adapterApps) {
       openApp,
     }) => {
       await openApp(app)
+      // The tracker also reads lock state from mouse events, and a stray
+      // mousemove while the page loads can set it, so start from blur.
+      await page.evaluate(() => window.dispatchEvent(new Event('blur')))
       await expect(page.locator('#caps-lock')).toHaveText('unknown')
       await page.keyboard.press('a')
       await expect(page.locator('#caps-lock')).toHaveText('off')

@@ -9,7 +9,7 @@ title: WithTarget
 type WithTarget<TOptions, TTarget> = Omit<TOptions, "target" | "appHotkeyId" | "afterDelegatedHandlers"> & object;
 ```
 
-Defined in: [adapter.ts:181](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L181)
+Defined in: [adapter.ts:182](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L182)
 
 Options with a framework-specific target, such as a ref.
 

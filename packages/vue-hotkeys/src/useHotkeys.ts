@@ -65,7 +65,11 @@ export type UseHotkeyDefinition =
       options?: MaybeRefOrGetter<UseHotkeyOptions>
     }
 
-/** Resolves a ref or getter `enabled` so the core sees a boolean. */
+/**
+ * Resolves a ref or getter `enabled` so the core sees a boolean. In Vue a
+ * getter is a reactive source, as for other options, so the watcher reruns
+ * when its reactive state changes. The core never stores the getter.
+ */
 function resolveEnabled<T extends { enabled?: MaybeRefOrGetter<boolean> }>(
   options: T | undefined,
 ): AdapterCommonOptions<UseHotkeyTarget> | undefined {

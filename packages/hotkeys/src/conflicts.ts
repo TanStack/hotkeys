@@ -69,7 +69,7 @@ export function findHotkeyConflicts(
     bindings: ReadonlyArray<RegisterableHotkeyChord>,
   ) => {
     if (
-      (!options.includeDisabled && registration.options.enabled === false) ||
+      (!options.includeDisabled && registration.status === 'disabled') ||
       (registration.options.eventType ?? 'keydown') !==
         (options.eventType ?? 'keydown') ||
       options.excludeIds?.includes(registration.id) ||

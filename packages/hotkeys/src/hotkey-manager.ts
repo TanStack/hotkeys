@@ -8,6 +8,7 @@ import {
   targetHasFocus,
   yieldsEscape,
 } from './_event-target'
+import { resolveMaybeGetter } from './_getter'
 import { isSequenceStep, keepsSequenceProgress } from './_keyboard-event'
 import { keysEqual } from './_keys'
 import { listen } from './_listen'
@@ -46,6 +47,7 @@ import type {
   HotkeyEventType,
   HotkeyMeta,
   HotkeySequence,
+  MaybeGetter,
   ParsedHotkeyChord,
   RegisterableHotkey,
   RegisterableHotkeyChord,
@@ -75,8 +77,16 @@ export interface HotkeyOptions {
    * Soft-disable: when `false`, the callback does not run but the registration
    * stays in `HotkeyManager` (and in devtools). Toggling this should update the
    * existing handle via `setOptions` rather than unregistering. Defaults to `true`.
+   *
+   * A function is read on each key press, on `trigger`, and when registration
+   * views report `status`. Keep it cheap and free of side effects. Its result
+   * changing doesn't notify subscribers, so a list that shows `status` shows
+   * the result as of the last change to the registrations. A `keydown` hotkey
+   * whose getter turns true during a key press doesn't fire on that press; a
+   * `keyup` chord still fires on that press's release. A getter that throws
+   * counts as `false`.
    */
-  enabled?: boolean
+  enabled?: MaybeGetter<boolean>
   /**
    * The event type to listen for. Defaults to 'keydown'. A 'keyup' chord fires
    * when its key or one of its modifiers is released, whichever comes first,
@@ -242,7 +252,7 @@ export type HotkeyRegistration =
  * - `'active'`: enabled, and its scope is active
  * - `'suspended'`: enabled, but its scope is inactive or suspended by an exclusive scope,
  *   or it is a character key shortcut while `suspendCharacterKeys` is in effect
- * - `'disabled'`: registered with `enabled: false`
+ * - `'disabled'`: `enabled` is `false`, or its getter returned `false`
  */
 export type HotkeyRegistrationStatus = 'active' | 'suspended' | 'disabled'
 
@@ -253,6 +263,11 @@ interface RegistrationViewBase {
   target: Target
   triggerCount: number
   hasFired: boolean
+  /**
+   * Runs the registration's callback, as for a command palette entry. See
+   * `HotkeyManager.trigger`.
+   */
+  trigger: (event?: KeyboardEvent) => boolean
 }
 
 /** Public view of a chord registration, without its callback. */
@@ -309,7 +324,7 @@ function getRegistrationStatus(
   manager: HotkeyManager | null,
 ): HotkeyRegistrationStatus {
   const { options } = registration
-  if (options.enabled === false) return 'disabled'
+  if (!isEnabled(options)) return 'disabled'
   return manager &&
     (!manager.isScopeActive(options.scope) ||
       // A hotkey on an element fires only while it has focus, which WCAG
@@ -321,16 +336,40 @@ function getRegistrationStatus(
     : 'active'
 }
 
+/**
+ * Whether a registration's `enabled` option, or its getter, allows it to run.
+ * A getter that throws counts as disabled and is reported like a callback
+ * error, so it can't break other hotkeys or a registrations list.
+ */
+function isEnabled(options: HotkeyOptions): boolean {
+  try {
+    return resolveMaybeGetter(options.enabled ?? true) !== false
+  } catch (error) {
+    reportError(error)
+    return false
+  }
+}
+
+/** Reports an error uncaught, as separate listeners would, without stopping the caller. */
+function reportError(error: unknown): void {
+  queueMicrotask(() => {
+    throw error
+  })
+}
+
 /** Creates a public view from an internal registration, stripping the callback. */
 export function toHotkeyRegistrationView(
   reg: HotkeyRegistration,
 ): HotkeyRegistrationView {
+  const manager = managerRef.current
   const base = {
     id: reg.id,
-    status: getRegistrationStatus(reg, managerRef.current),
+    status: getRegistrationStatus(reg, manager),
     target: reg.target,
     triggerCount: reg.triggerCount,
     hasFired: reg.hasFired,
+    trigger: (event?: KeyboardEvent) =>
+      manager?.trigger(reg.id, event) ?? false,
   }
   if (reg.kind === 'chord') {
     return {
@@ -392,6 +431,11 @@ export interface HotkeyRegistrationHandle<
    * cannot process it again in another phase.
    */
   setOptions: (options: Partial<TOptions>) => void
+  /**
+   * Runs the callback, as for a command palette entry. See
+   * `HotkeyManager.trigger`.
+   */
+  trigger: (event?: KeyboardEvent) => boolean
   /** Unregister this hotkey */
   unregister: () => void
 }
@@ -416,6 +460,29 @@ function generateId(): string {
   return `hotkey_${++registrationIdCounter}`
 }
 
+/**
+ * A key event for a registration's chord, or a sequence's last step, for
+ * `trigger`. It names the physical code for physical bindings and the key
+ * otherwise.
+ */
+function syntheticEvent(registration: HotkeyRegistration): KeyboardEvent {
+  const parsed =
+    registration.kind === 'chord'
+      ? registration.parsedChord
+      : registration.parsedSequence[registration.parsedSequence.length - 1]!
+  return new KeyboardEvent(registration.options.eventType ?? 'keydown', {
+    ...(parsed.code !== undefined
+      ? { code: parsed.code }
+      : { key: parsed.key }),
+    ctrlKey: parsed.ctrl,
+    shiftKey: parsed.shift,
+    altKey: parsed.alt,
+    metaKey: parsed.meta,
+    bubbles: true,
+    cancelable: true,
+  })
+}
+
 /** A handle for a registration that listens for nothing. */
 function inactiveHandle(callback: HotkeyCallback): HotkeyRegistrationHandle {
   let currentCallback = callback
@@ -429,6 +496,7 @@ function inactiveHandle(callback: HotkeyCallback): HotkeyRegistrationHandle {
       currentCallback = newCallback
     },
     setOptions: () => {},
+    trigger: () => false,
     get isActive() {
       return false
     },
@@ -685,6 +753,22 @@ export class HotkeyManager {
         this.#liveDuring.clear()
         this.#scopeLiveDuring.clear()
       }
+      // An `enabled` getter that turns true while this key is dispatching
+      // went live during it, like `setOptions({ enabled: true })` would. A
+      // keyup chord is left out: one enabled by its own keydown, to end a
+      // mode, still gets that press's release.
+      for (const registration of this.registrations.state.values()) {
+        if (
+          typeof registration.options.enabled === 'function' &&
+          !(
+            registration.kind === 'chord' &&
+            registration.options.eventType === 'keyup'
+          ) &&
+          !isEnabled(registration.options)
+        ) {
+          this.#liveDuring.set(registration.id, event)
+        }
+      }
     },
   )
   /** The last keydown a window listener saw, which may still be dispatching. */
@@ -735,8 +819,7 @@ export class HotkeyManager {
       let changed = false
       for (const registration of this.registrations.state.values()) {
         if (registration.kind === 'sequence' && registration.currentIndex > 0) {
-          registration.currentIndex = 0
-          this.#clearSequenceReset(registration.id)
+          this.#endAttempt(registration)
           changed = true
         }
       }
@@ -1185,6 +1268,7 @@ export class HotkeyManager {
       unregister: () => {
         manager.#unregister(id)
       },
+      trigger: (event) => manager.trigger(id, event),
       get callback() {
         return manager.registrations.state.get(id)?.callback ?? callback
       },
@@ -1220,6 +1304,13 @@ export class HotkeyManager {
             // both lack a `meta` key, so a lacking one stays absent.
             if ('meta' in options) {
               reg.options.meta = options.meta as HotkeyMeta | undefined
+            }
+            // Likewise the newest `enabled` getter, read when needed. A new
+            // getter with a different result is a change to publish.
+            if (typeof options.enabled === 'function') {
+              const changed = isEnabled(reg.options) !== isEnabled(options)
+              reg.options.enabled = options.enabled as () => boolean
+              if (changed) return new Map(prev)
             }
             return prev
           }
@@ -1358,6 +1449,13 @@ export class HotkeyManager {
         this.#notify()
       }, delay),
     )
+  }
+
+  /** Ends a sequence's attempt in progress and its reset timer. */
+  #endAttempt(registration: HotkeySequenceRegistration): void {
+    registration.currentIndex = 0
+    registration.lastKeyTime = 0
+    this.#clearSequenceReset(registration.id)
   }
 
   #clearSequenceReset(id: string): void {
@@ -1718,8 +1816,7 @@ export class HotkeyManager {
       let changed = false
       for (const registration of registrations) {
         if (registration.currentIndex > 0) {
-          registration.currentIndex = 0
-          this.#clearSequenceReset(registration.id)
+          this.#endAttempt(registration)
           changed = true
         }
       }
@@ -1989,9 +2086,7 @@ export class HotkeyManager {
       registration.callback(event, context)
     } catch (error) {
       // Like separate listeners: report it uncaught and run the other hotkeys.
-      queueMicrotask(() => {
-        throw error
-      })
+      reportError(error)
     }
     // A callback's own preventDefault counts as the hotkey's.
     if (!prevented && event.defaultPrevented) this.#prevented.add(event)
@@ -2056,6 +2151,35 @@ export class HotkeyManager {
         : keysEqual(releasedKey, parsed.key)) ||
       parsed.modifiers.includes(releasedKey as CanonicalModifier)
     )
+  }
+
+  /**
+   * Runs a registration's callback without a key press, as for a command
+   * palette entry or a devtools button. The callback gets the same context as
+   * a key press. Without `event`, it gets a `keydown` (or the registration's
+   * `eventType`) for the hotkey, or a sequence's last step, that is never
+   * dispatched, so `event.isTrusted` is false.
+   *
+   * Only `enabled` is checked. Scopes, focus, `ignoreInputs`, and
+   * `requireReset` don't apply, since the caller chose to run it, and
+   * `preventDefault` and `stopPropagation` aren't applied to `event`. Counts
+   * the call in `triggerCount`, ends a sequence's attempt in progress, and
+   * notifies subscribers like a key press. An error the callback throws is
+   * reported in a microtask, as for a key press, and `trigger` still returns
+   * true.
+   *
+   * @param id - The registration id, such as a view's or a handle's `id`
+   * @param event - The event to pass to the callback
+   * @returns Whether the callback ran: false when the id isn't registered or
+   *   the registration is disabled
+   */
+  trigger(id: string, event?: KeyboardEvent): boolean {
+    const registration = this.registrations.state.get(id)
+    if (!registration || !isEnabled(registration.options)) return false
+    // Running a sequence ends any attempt in progress, as completing it does.
+    if (registration.kind === 'sequence') this.#endAttempt(registration)
+    this.#fire(registration, event ?? syntheticEvent(registration))
+    return true
   }
 
   /**

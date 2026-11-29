@@ -9,7 +9,7 @@ title: getHotkeysProviderScopeKey
 function getHotkeysProviderScopeKey(options): string | null;
 ```
 
-Defined in: [adapter.ts:484](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L484)
+Defined in: [adapter.ts:499](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L499)
 
 A key for a provider's scope activation, or `null` when the scope should not
 be active. Equal keys mean the same activation, so adapters reactivate only

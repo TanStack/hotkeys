@@ -40,7 +40,7 @@ registers nothing, for an optional shortcut.
 
 #### options?
 
-[`UseAppHotkeyOptions`](../type-aliases/UseAppHotkeyOptions.md)\<`T`\>
+`AdapterAppHotkeyOptions`\<`T`, [`UseHotkeyTarget`](../type-aliases/UseHotkeyTarget.md)\>
 
 ### Returns
 

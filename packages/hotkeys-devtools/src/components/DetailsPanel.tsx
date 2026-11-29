@@ -227,12 +227,12 @@ function HotkeyDetails(props: {
               <span class={styles().optionLabel}>enabled</span>
               <span
                 class={
-                  reg().options.enabled !== false
+                  reg().status !== 'disabled'
                     ? styles().optionValueTrue
                     : styles().optionValueFalse
                 }
               >
-                {String(reg().options.enabled !== false)}
+                {String(reg().status !== 'disabled')}
               </span>
             </div>
             <div class={styles().optionRow}>
@@ -573,12 +573,12 @@ function SequenceDetails(props: {
               <span class={styles().optionLabel}>enabled</span>
               <span
                 class={
-                  liveReg().options.enabled !== false
+                  liveReg().status !== 'disabled'
                     ? styles().optionValueTrue
                     : styles().optionValueFalse
                 }
               >
-                {String(liveReg().options.enabled !== false)}
+                {String(liveReg().status !== 'disabled')}
               </span>
             </div>
             <div class={styles().optionRow}>

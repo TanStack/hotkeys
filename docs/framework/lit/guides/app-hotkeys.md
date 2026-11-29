@@ -85,7 +85,7 @@ class Editor extends LitElement {
 
 Controllers and decorators look up the published store, so the registration follows the user's custom hotkey even though you import the declaration directly. Without `provideAppHotkeys`, the declared default is used.
 
-The registration takes `meta` and `options` from the declaration. Options merge in this order: declared options, then call-site options. `meta` comes only from the declaration, so the cheat sheet and the registration cannot disagree. Call-site options are typed by the declared default's kind, so `timeout` is accepted for `nav.home` but not for `doc.save`.
+The registration takes `meta` and `options` from the declaration. Options merge in this order: declared options, then call-site options. `meta` comes from the declaration. Call-site `meta` adds to it for that registration only, such as a page-specific `name` for a shared hotkey: registration lists show the merged meta, and app hotkey lists keep the declared one. Call-site options are typed by the declared default's kind, so `timeout` is accepted for `nav.home` but not for `doc.save`.
 
 When the user changes a hotkey, registered app hotkeys move to the new hotkey immediately, even if it changes from a chord to a sequence.
 

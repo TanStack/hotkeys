@@ -20,7 +20,7 @@ type AdapterHotkeyDefinition<TTarget> =
   | {
   callback: HotkeyCallback;
   hotkey: AppHotkey;
-  options?: Omit<AdapterCommonOptions<TTarget>, "meta">;
+  options?: AdapterCommonOptions<TTarget>;
 }
   | {
   callback: HotkeyCallback;
@@ -29,7 +29,7 @@ type AdapterHotkeyDefinition<TTarget> =
 };
 ```
 
-Defined in: [adapter.ts:240](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L240)
+Defined in: [adapter.ts:243](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L243)
 
 One hotkey and its callback for adapter APIs such as `useHotkeys`. Chords
 accept `requireReset`; sequences accept `timeout`; hotkeys of unknown kind
@@ -117,7 +117,7 @@ optional options?: AdapterSequenceOptions<TTarget>;
 {
   callback: HotkeyCallback;
   hotkey: AppHotkey;
-  options?: Omit<AdapterCommonOptions<TTarget>, "meta">;
+  options?: AdapterCommonOptions<TTarget>;
 }
 ```
 
@@ -139,8 +139,10 @@ only while its effective hotkey has that kind.
 #### options?
 
 ```ts
-optional options?: Omit<AdapterCommonOptions<TTarget>, "meta">;
+optional options?: AdapterCommonOptions<TTarget>;
 ```
+
+`meta` merges over the declared meta for this registration only.
 
 ***
 

@@ -9,7 +9,7 @@ title: AdapterSequenceOptions
 type AdapterSequenceOptions<TTarget> = WithTarget<HotkeySequenceOptions, TTarget>;
 ```
 
-Defined in: [adapter.ts:199](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L199)
+Defined in: [adapter.ts:200](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L200)
 
 Options for a sequence such as `['G', 'G']`, with a framework target.
 

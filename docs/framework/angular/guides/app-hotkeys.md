@@ -82,7 +82,7 @@ export class EditorComponent {
 Inside `provideHotkeys`, `injectAppHotkeys()` and direct imports (such as `injectHotkey(appHotkeys['doc.save'], save)`) both resolve to the user's current custom binding. Without a provider, direct imports fall back to the declared defaults, while `injectAppHotkeys()` requires `provideHotkeys` with `appHotkeys`. When a user rebinds an app hotkey, active registrations update immediately, even when switching between a chord and a sequence.
 
 - **Option merging.** Options merge in order from provider `defaultOptions`, then declared `options`, then call-site options. Call-site options are typed against the declared default's kind, so `timeout` is accepted for `nav.home` but not for `doc.save`.
-- **Metadata.** `meta` always comes from the declaration so cheat sheets and handlers stay in sync.
+- **Metadata.** `meta` comes from the declaration. Pass `meta` at the call site to add to it for that registration only, such as `{ name: 'Search tables' }` on one page of a shared `list.focus-search` hotkey. Registration lists show the merged meta; app hotkey lists and settings keep the declared one.
 
 Mix app hotkeys and regular hotkeys freely in `injectHotkeys`:
 

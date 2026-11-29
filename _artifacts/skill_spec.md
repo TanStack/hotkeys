@@ -49,7 +49,7 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
 | 12  | A second copy of @tanstack/hotkeys                | MEDIUM   | src/_manager-ref.ts                 | —                                 |
 | 13  | Testing without a fixed platform                  | MEDIUM   | src/platform.ts, runtime probe      | —                                 |
 
-### app-hotkeys (8 failure modes)
+### app-hotkeys (10 failure modes)
 
 | #   | Mistake                                          | Priority | Source                             | Cross-skill?         |
 | --- | ------------------------------------------------ | -------- | ---------------------------------- | -------------------- |
@@ -61,6 +61,8 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
 | 6   | Sharing keys without declared scopes             | MEDIUM   | src/app-hotkeys.ts                 | —                    |
 | 7   | A recorder built from keydown events             | HIGH     | guides/custom-hotkey-recording.md  | —                    |
 | 8   | Rewriting recorded physical bindings             | MEDIUM   | sensible-defaults.md               | —                    |
+| 9   | A palette that keeps its own action map          | HIGH     | src/hotkey-manager.ts (trigger)    | hotkeys-core         |
+| 10  | Declaring a copy of a shared hotkey per page     | MEDIUM   | src/adapter.ts (call-site meta)    | —                    |
 
 ### Framework skills
 
@@ -209,3 +211,9 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
 - **Source:** branch `feat/format-for-aria` from `d7e198df`. Core adds `formatForAria`, which formats a hotkey as an `aria-keyshortcuts` value, and each adapter has an ARIA formatter beside its label primitive, such as `useFormatForAria`, plus a deprecated plain `formatForAria` export like `formatForDisplay`. `HotkeyManager.suspendCharacterKeys()` and a `suspendCharacterKeys` provider option suspend character key shortcuts for WCAG 2.1.4, and suspended hotkeys report `'suspended'`. Each framework has a new Accessibility guide.
 - **Changes:** every framework skill gains an API table row for its ARIA formatter, which returns `undefined` while the hotkey can't fire, and says its plain `formatForAria` export is deprecated. The seven adapters with a provider list `suspendCharacterKeys` in the provider row and say it applies app-wide. `hotkeys-core` replaces the advice to pass `enabled` for WCAG 2.1.4 with `suspendCharacterKeys`, and gains rows for a hand-written `aria-keyshortcuts` value and a hand-written single-key off switch. `domain_map.yaml` and `skill_tree.yaml` are unchanged: no failure mode or scope decision moved.
 - **Checks:** `packages/hotkeys/tests/format-aria.test.ts` and `character-keys.test.ts` cover the formatter and the suspension; the shared conformance suite covers each adapter's ARIA formatter and provider option; each adapter tests that its deprecated export is the core function. `intent validate` passes. Not run: fresh-consumer sessions.
+
+### Source sync — 2026-11-29 — command palettes and enabled getters
+
+- **Source:** branch `feat/hotkey-trigger` from `7cf53a0c`. Registration views, registration handles, and `HotkeyManager` gain `trigger()`, which runs the registered callback without a key press with the key press's context, a synthetic event for the hotkey when none is passed, and only `enabled` checked. The devtools Trigger button uses it. App hotkey registrations accept call-site `meta`, merged over the declared meta for that registration only. `enabled` accepts a getter, read on each key press, on `trigger()`, and when views report `status`.
+- **Changes:** `app-hotkeys` gains two pitfalls: a command palette runs registrations with `view.trigger()` instead of keeping its own action map, and a shared hotkey gets a page-specific name with call-site `meta` instead of a copy per page. `hotkeys-core` gains a table row for a palette that copies each shortcut's action. `references/scopes.md` describes `'disabled'` for getters. `domain_map.yaml` records both failure modes. Framework skills are unchanged: none claims `meta` comes only from the declaration, and Vue already resolves a getter `enabled` as a reactive source. `skill_tree.yaml` is unchanged.
+- **Checks:** `packages/hotkeys/tests/trigger.test.ts` covers `trigger()`, getters, and the meta merge; React and Preact app hotkey tests cover call-site meta through an adapter. `intent validate` passes. Not run: fresh-consumer sessions.

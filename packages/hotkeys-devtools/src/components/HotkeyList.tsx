@@ -104,7 +104,7 @@ function RegistrationRow(props: {
   const scopeConflictTooltip = () =>
     `Info: ${scopeConflicts().length} related bindings in other scopes or on separate targets`
 
-  const enabled = () => liveReg().options.enabled !== false
+  const enabled = () => liveReg().status !== 'disabled'
   const appHotkey = () => {
     const id = liveReg().options.appHotkeyId
     return id === undefined ? undefined : props.appHotkeyById().get(id)
