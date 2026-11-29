@@ -67,14 +67,14 @@
       ]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "429d527f33560a7d431b653761967e0ae9cc7ccdcca8f86136b53db07c02920c",
+      "fingerprint": "ded6e906fd3a322ce9e394f110aff8cd8966e085cafe5205a31e1533a87f7549",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "84085c3644fe0fbeab6fc4850866e26d75404d02fad7039336ac5555bdfb9f7a",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "a2c4c3add145ef9f04043edc7e2ca8b3fe07acdfea8c17144011da967ddfc318",
         "docs/framework/react/guides/custom-hotkey-recording.md": "4fe7986194e14c13976027c15164492bcdcea652e8379e3f0fe84fa5d84f4847",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "454b7d1321a4f4d1a5aa4dd363466fb3acdd5f85935daa519768dc0a64622bcd",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "742e56e73e58abfbbe354ab03abca29e3ebe08d79a84b43daf842b594d6e2b4c",
-        "packages/hotkeys/src/app-hotkeys.ts": "333fd70aa19406169d384344eba3339c8e757519f02e1a1df2d5c0758d0f1f85",
+        "packages/hotkeys/src/app-hotkeys.ts": "4620760d8409fb78a94319b6e52ca1a00c625121e29006fa1cef057fdeafa937",
         "packages/hotkeys/src/conflicts.ts": "3c8628500aee3e7ba14ec78411b5f5398fd66cbc00359ffdf227a81729a76fe5",
         "packages/hotkeys/src/hotkey-recorder.ts": "1b194de54bbd7d94c7a3ee581103651eed7077334adac55522ff499c951a2d2c",
         "packages/react-hotkeys/tests/skills/shortcut-settings/fixture.tsx": "ecc6155241ebccca4ef4cd76e8925b3abeec73e9d88e6906bdf70e4c604788aa",
@@ -86,12 +86,11 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
-      "outcome": "updated",
-      "reason": "Added a pitfall: split a large catalog with nested defineAppHotkeys calls rather than as const satisfies, and keep ids unique across files.",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
+      "outcome": "no-change",
+      "reason": "Comment wording fix in app-hotkeys.ts (T[K] instead of TInput) and regenerated line numbers; no guidance change.",
       "evidence": [
-        "packages/hotkeys/src/app-hotkeys.ts",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "Changed: packages/hotkeys/src/app-hotkeys.ts at 33e0b46f70957660418f1c76e9180c5badccd1fc"
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
@@ -272,10 +271,10 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "44450355cd9c53d46fad6e8d04fe598361ab0f4adefa46980f19913ee09f99e6",
+      "fingerprint": "082ccbff3ea83cd6f4d6fc41dd5d62376f54e94dbfa23a4fbf002b0e182700a6",
       "snapshot": {
         "_artifacts/domain_map.yaml": "fd7871cd1e1825435a188393cea39ee713f75265a07f7d2b05694881b01f1efe",
-        "_artifacts/skill_spec.md": "88f06cd2cdfe465571e7659db26c03d8e0df8e014126fa5165020b562d849123",
+        "_artifacts/skill_spec.md": "d77ed3bb07efdd8a167ae1b5ab08a23e1deba52832ad1bf1ea72625deb25082c",
         "_artifacts/skill_tree.yaml": "28586eb71e346a16cbaa064559562cb08199a684904db6dd0684251428afd35e",
         "docs/framework/alpine/guides/app-hotkeys.md": "9422d7d872521cc5fd2246b07408f10666790fa625fb78df519217b541873472",
         "docs/framework/alpine/quick-start.md": "822d70174d351fa7b2fe2e773b4fb3a2b558191386001025cdf2efac7b0c7854",
@@ -333,7 +332,7 @@
         "packages/hotkeys/skills/hotkeys-core/SKILL.md": "6a7f07c7d3d35af8c02dcc8835e97ae5a39ca498596665dd1e8894578d707062",
         "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1139da465c06e76ee1d489cb14fc3ce952011666b67f64855846805c241c2108",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
-        "packages/hotkeys/src/app-hotkeys.ts": "333fd70aa19406169d384344eba3339c8e757519f02e1a1df2d5c0758d0f1f85",
+        "packages/hotkeys/src/app-hotkeys.ts": "4620760d8409fb78a94319b6e52ca1a00c625121e29006fa1cef057fdeafa937",
         "packages/hotkeys/src/conflicts.ts": "3c8628500aee3e7ba14ec78411b5f5398fd66cbc00359ffdf227a81729a76fe5",
         "packages/hotkeys/src/hotkey-manager.ts": "787f629388c0fc5ef9b656efbc39efd18c62cbee0f96b7c0ef6673abc4c1f6fe",
         "packages/hotkeys/src/hotkey-recorder.ts": "1b194de54bbd7d94c7a3ee581103651eed7077334adac55522ff499c951a2d2c",
@@ -403,12 +402,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "219ded7bd27e250567817a9e74cb6c0032a58c1da6a6be81e820f4a67ab6c8c7"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
-      "outcome": "updated",
-      "reason": "domain_map.yaml records the satisfies-instead-of-nested-defineAppHotkeys failure mode; skill_spec.md lists it and adds a source sync entry. skill_tree.yaml stays accurate.",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
+      "outcome": "no-change",
+      "reason": "Comment wording fix in app-hotkeys.ts (T[K] instead of TInput) and regenerated line numbers; no guidance change.",
       "evidence": [
-        "_artifacts/skill_spec.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "Changed: packages/hotkeys/src/app-hotkeys.ts at 33e0b46f70957660418f1c76e9180c5badccd1fc"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -2042,14 +2040,17 @@
       "evidence": ["docs/framework/vue/reference/index.md"]
     },
     "source:docs/reference/index.md": {
-      "fingerprint": "2ecf3e96accb369c986bf9dd570765222de896693d8ccb68cecf800b92261751",
+      "fingerprint": "3b1bf23b23fa002260ffefe23d892183c3d8890c8998783d296faa57d1f6340c",
       "snapshot": {
-        "docs/reference/index.md": "8a42af31e99062cbbcc25a4c5cf2d666e98a71dd647d249f656311e0b339760f"
+        "docs/reference/index.md": "a75d8cd96aca75cc26c87731d147a49f88cc4203d804e87ca4ebc76b02230d8d"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
-      "outcome": "out-of-scope",
-      "reason": "Generated API reference pages; the skills cite guides and source, not reference pages",
-      "evidence": ["docs/reference/index.md"]
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
+      "outcome": "no-change",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
+      "evidence": [
+        "docs/reference/index.md",
+        "packages/hotkeys: tsc, test:types and vitest (61 files, 2187 tests) pass; intent validate passed. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/reference/type-aliases/HotkeyRegistrationStatus.md": {
       "fingerprint": "4609753376173d2719336908a0b5d5dbc5d1dbbda35f4c5ce8b26206d294de8e",
@@ -2374,107 +2375,107 @@
       ]
     },
     "source:docs/reference/classes/AppHotkeysStore.md": {
-      "fingerprint": "ee56a9dac570650aeb4c27efbc832fb750260d755269945d6130b5291b60402d",
+      "fingerprint": "d84486edbe660384188510ecce5ef429e7aad313a50cfa139d073ea6f355650a",
       "snapshot": {
-        "docs/reference/classes/AppHotkeysStore.md": "079967f338979e3a38a8dd909c5c5d0da988beebd91a9f7833b4c1a7a613a64f"
+        "docs/reference/classes/AppHotkeysStore.md": "a2350d227dd1a37cf461de1923b9f81537592e4c0ada6709008d23e09d867956"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/classes/AppHotkeysStore.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/functions/defineAppHotkeys.md": {
-      "fingerprint": "80e2a561a7be5b46d63e0b95d39e1e07407624ac5f13c567537af40bf23eabbd",
+      "fingerprint": "75cf263168ec8559c878bf3f7fc02c9f6cd976fe690953ad6abd87537572d74a",
       "snapshot": {
-        "docs/reference/functions/defineAppHotkeys.md": "b929ce86f004a52d3a2bd67afe20a347a9ee30ca8c6fd89bd5773897499f2467"
+        "docs/reference/functions/defineAppHotkeys.md": "026234adb7afc9d0e570c67fb785889f24126b8d49d83d0097bedfc854f9d305"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/functions/defineAppHotkeys.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/functions/getAppHotkeyRegistrationOptions.md": {
-      "fingerprint": "d1cdcd266808e9eff6833076fbc8ae0c5b82f0d27949e76d22c94875862c0333",
+      "fingerprint": "d046aad7d2020ba83de4fb509c59f58f59e519fc70f3a8503a3b513c47b6cc6e",
       "snapshot": {
-        "docs/reference/functions/getAppHotkeyRegistrationOptions.md": "000a1a1a3ecc7ebdd9d3a0facb410489a87b3212285467fca60436ba9dc34a36"
+        "docs/reference/functions/getAppHotkeyRegistrationOptions.md": "42ce9c142ca8424ad37234620840d91139b1597878e3108518ad008c6cdbb128"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/functions/getAppHotkeyRegistrationOptions.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/functions/isAppHotkey.md": {
-      "fingerprint": "fb2f5aca7fc13ac36946371e08713d6b22be5583c9c4017b638f31cf823be5c6",
+      "fingerprint": "b3e2456894230cd0639a5dbfcd1ce4c53452ca6daa11df2443730aa9952a89c6",
       "snapshot": {
-        "docs/reference/functions/isAppHotkey.md": "437cf972cec1f57f8fe715ccb8bffeda3a2127198228f34889d1104633419153"
+        "docs/reference/functions/isAppHotkey.md": "0c65ec4b24aaf3560ec8775fc35d948951fed6b8a8d9c207725d9617353a2649"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/functions/isAppHotkey.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/functions/isCustomHotkey.md": {
-      "fingerprint": "007cbf70d6ddb9966b15209435541f1d3cc15d3f28fa0da6c2fa872968d535c0",
+      "fingerprint": "a267b0db632485574ea3ac21b6895c30eddb9841450e078ffd6b28f4b0952719",
       "snapshot": {
-        "docs/reference/functions/isCustomHotkey.md": "2d9507868acbd371fbcbc45b7c2dd9b6fea7a5be2a9077fbd3be239eb4feedc1"
+        "docs/reference/functions/isCustomHotkey.md": "faf079ab8b961f7c10f2f661b562846d768267189776b0155040ce370799571a"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/functions/isCustomHotkey.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/functions/provideAppHotkeys.md": {
-      "fingerprint": "0e236bb72e70f8a008dafa46ceb9e48a25a550989b4db44c62eaffe2cb8d30c0",
+      "fingerprint": "008109335e950767aafbdfec20376ccf315dba613b8eb5309dec31bb632d5e74",
       "snapshot": {
-        "docs/reference/functions/provideAppHotkeys.md": "5771fe0131ddb9f32d996cd2adee709912e2aae04fd952b21a4329e277e67d89"
+        "docs/reference/functions/provideAppHotkeys.md": "434e7208652c65344ff88f7ab32b123589e0e4345a4a396f53cc76ba65321331"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/functions/provideAppHotkeys.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/functions/publishAppHotkeysStore.md": {
-      "fingerprint": "3c192748840a54520d62cffb4845c426202ce6624663e3a33f84e8d1d0bb287e",
+      "fingerprint": "50808c659800df6e63382b1efe319d1693d76d2f8ad5bfc022f27fa15786a5cd",
       "snapshot": {
-        "docs/reference/functions/publishAppHotkeysStore.md": "022fb9347d729f48e13529347183da2b5202c84c529a31e070a60276ff6d1277"
+        "docs/reference/functions/publishAppHotkeysStore.md": "582645f6efc2e81c4a6499b4fc141c67ce49a04a4f0c49d12cbbf91ec7dae6fc"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/functions/publishAppHotkeysStore.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/functions/resolveAppHotkey.md": {
-      "fingerprint": "b4cb90d940fa282f9a1ed751bfbee7d7fb509240b0f209301bebaa864f0eb092",
+      "fingerprint": "4814c7a103b93b2cc44b724bc301a46fa4360c42e3fb8820cddfb67b69dd5e40",
       "snapshot": {
-        "docs/reference/functions/resolveAppHotkey.md": "1297982241a19b1d661f714fa8526be12ab026d90ae3e03223008c200410230c"
+        "docs/reference/functions/resolveAppHotkey.md": "64a4465e7981054c233b0e0b16054dd275ce76af00df8940e6f734de27f86ebb"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/functions/resolveAppHotkey.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/interfaces/AppHotkey.md": {
@@ -2498,42 +2499,42 @@
       "evidence": ["Core 2,001 tests, adapter suites, e2e"]
     },
     "source:docs/reference/interfaces/AppHotkeyListItem.md": {
-      "fingerprint": "5b034f6b32a4469ad5ef57c619325fe9b4de58ab578d0625d47edb927d59ba4c",
+      "fingerprint": "59accd606e827146665304bc2639406a047be8ff8418bab308625e4805387b86",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeyListItem.md": "4154af1d72bab146c1b5a9076898514ca947e43bc66d9a14753b2c507b9735b8"
+        "docs/reference/interfaces/AppHotkeyListItem.md": "057f6ed320f5170de206b400113848abd898a8a0f2d240c61d0a7eb96ed1bbfd"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/interfaces/AppHotkeyListItem.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/interfaces/AppHotkeysState.md": {
-      "fingerprint": "10db17d25258323cd89f2d9831d0ce8b0f339c939f2bdcd06f9cf5b334c757c5",
+      "fingerprint": "70400306206dc34500d6bb17d5677eef23da1d04911597f6324b91ea7debf56e",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeysState.md": "155c058a995b5eb320511913bb3cd1d2d04d73080f8c48e838152c898d3287f9"
+        "docs/reference/interfaces/AppHotkeysState.md": "44a178f7adb81c111b1de5d10fdb9cc4ab0e1fc10f60ebc6bc4d962aa6cd0905"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/interfaces/AppHotkeysState.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/interfaces/AppHotkeysStoreOptions.md": {
-      "fingerprint": "d6f4f1caa6d233b83eaa97cb98f167c7b050056bb83fcb24f6f1b2187b94b8e0",
+      "fingerprint": "045c130b0d9fc40702a451cbe149010ec23a5d835076b0957d14fb91eacbf270",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeysStoreOptions.md": "1acb0dc68432c76499a52973f50c68dab0da953169b69635e1a8fe1c20d0a1e5"
+        "docs/reference/interfaces/AppHotkeysStoreOptions.md": "b1db3dbde6d569c19cab2c6593f27ab2626ceaf8c145510370556f8500ec438f"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/interfaces/AppHotkeysStoreOptions.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/interfaces/Register.md": {
@@ -2557,29 +2558,29 @@
       "evidence": ["Core 2,001 tests, adapter suites, e2e"]
     },
     "source:docs/reference/type-aliases/AppHotkeyDefaultKind.md": {
-      "fingerprint": "812ec8a724e43cb03193f538d5ea3021a5c5b13ea063353aca247c6b41948f08",
+      "fingerprint": "c01c94324842eb97528a484e8ef472b029df269b1107e8fdb38346459deba674",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyDefaultKind.md": "fc164a543295563aa83216c9e43c067ee1d59d3b2544ff63c52dddb254ccd0f8"
+        "docs/reference/type-aliases/AppHotkeyDefaultKind.md": "4ff9de0cee1ef06cc8244cf7ab315f311e1746581980e363be47ca7ab8e511e9"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/type-aliases/AppHotkeyDefaultKind.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeyId.md": {
-      "fingerprint": "8d7b0bf64dc3eb03b63e6987585722533d69079001cc2cd0982840fa01227859",
+      "fingerprint": "1da9134bdfd40d0d64949a7715969bcbf350add5fca58c6eb37c51bd0f2e958b",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyId.md": "eec5b6f35e5fdcf661e3b58752b102c2469f514349318f5c51c01228d5fc4a81"
+        "docs/reference/type-aliases/AppHotkeyId.md": "96d726c0200973754b6810a0b1a9a9e24586f2713fa8a93407a2fdd56423353e"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/type-aliases/AppHotkeyId.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeyOptions.md": {
@@ -2603,16 +2604,16 @@
       "evidence": ["Core 2,001 tests, adapter suites, e2e"]
     },
     "source:docs/reference/type-aliases/AppHotkeyStatus.md": {
-      "fingerprint": "9682045bee188c5f57e5519dd15264185547390899188f2e3c6690fb6d6039d6",
+      "fingerprint": "66c3ad414a6762e20074be9eadc476f587d3e0043e76a16dd770a0f9932464a5",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyStatus.md": "62b1af9fda054f775813e56b0d260a7d51b92f87f38363569b399b2b95b7ea46"
+        "docs/reference/type-aliases/AppHotkeyStatus.md": "b9a9c2320256728e5aafadbd924a71c25b723ba6a41c460cbdc4333f3a263a94"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/type-aliases/AppHotkeyStatus.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeys.md": {
@@ -2626,42 +2627,42 @@
       "evidence": ["Core 2,001 tests, adapter suites, e2e"]
     },
     "source:docs/reference/type-aliases/CustomHotkeys.md": {
-      "fingerprint": "9a5fc3348f198fb2e1f96c0155ad21132540584b44c6ec797c94c571e0005461",
+      "fingerprint": "894d3013de237860b0304fe4f3a146b99c0848350440d04de7229e99b215a006",
       "snapshot": {
-        "docs/reference/type-aliases/CustomHotkeys.md": "907ae0aae55fd2895fb76f48ee6576a2c4026f7e1e09ce2c77535a592b003e2a"
+        "docs/reference/type-aliases/CustomHotkeys.md": "07900510be0094120920c7150203bfbd1ce4ee280cc1ae2144b2d1c7cb6768be"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/type-aliases/CustomHotkeys.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/type-aliases/DefinedAppHotkeys.md": {
-      "fingerprint": "a2e7d49a67416a25643d5cd0008edbc344083b95ff1b43a11912a363887bd28d",
+      "fingerprint": "faa9efeefbce24a5decb5fb0c5e8cb6728a3c1687245a90a3b53981978e60e5c",
       "snapshot": {
-        "docs/reference/type-aliases/DefinedAppHotkeys.md": "7b2d83701acf751f5001eb8dce27243d6ec91960a8b505f081f47c6797551483"
+        "docs/reference/type-aliases/DefinedAppHotkeys.md": "66b2d93e1226490bee1156723e9293ca8fe36259f8ddafcabf1eefb4771d5da2"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/type-aliases/DefinedAppHotkeys.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/type-aliases/RegisteredAppHotkeys.md": {
-      "fingerprint": "73a267466a36538eaaef69be25decf7c0ef8cc9fd2624cbb7df3c04d913b32a4",
+      "fingerprint": "4fb993fc7659483115423163d751d4612104ff16fda10981077b10967055d880",
       "snapshot": {
-        "docs/reference/type-aliases/RegisteredAppHotkeys.md": "c4187a8a17557a6c6bb49107f566de6abc6f7e0ef5227dd33ad2c7610b41badf"
+        "docs/reference/type-aliases/RegisteredAppHotkeys.md": "e8b58bcbdd9c668f1aaced2fcc9af133b4d6c1276792abd173bbd6ac7672f5b6"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/type-aliases/RegisteredAppHotkeys.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/type-aliases/Target.md": {
@@ -7222,16 +7223,16 @@
       ]
     },
     "source:packages/hotkeys/tests/app-hotkeys.test.ts": {
-      "fingerprint": "6b89915683d4a502580c0130d47e46c954ac096628fc49d07a5b17c38e3e1659",
+      "fingerprint": "e6af6607e15154f930f87398ab4f8b6376304886c64c7d660ba8941e4604fa4a",
       "snapshot": {
-        "packages/hotkeys/tests/app-hotkeys.test.ts": "3f616bef3f18f2cc2ec5e41078eb3e443d3ca21e4f1909f9a4bb37b844f314b4"
+        "packages/hotkeys/tests/app-hotkeys.test.ts": "73d47bec544b7f01af2eca56abd37b6d2dbe47080870fcb7802080ce486ead8d"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Tests for spread-in app hotkeys; no skill covers test files.",
+      "reason": "Tests for editor latency, conditional and nullable hotkeys, and the generic id lookup; no skill covers test files.",
       "evidence": [
         "packages/hotkeys/tests/app-hotkeys.test.ts",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:packages/hotkeys/tests/unset-values.test.ts": {
@@ -19798,16 +19799,16 @@
       "evidence": ["packages/hotkeys/tests/typed-keys.ts"]
     },
     "source:packages/hotkeys/tests/app-hotkeys-type-performance.test.ts": {
-      "fingerprint": "894957d778d6efe08acc11f276569cc60190427e73f5cd351c23ab98b0da2bc5",
+      "fingerprint": "c69476942997a0a4977fb37b7372406ca073ff7d466650e60ce9c4a05456c774",
       "snapshot": {
-        "packages/hotkeys/tests/app-hotkeys-type-performance.test.ts": "2eb25fec571f622b36fb8860a0d434cc661a311ad64babff8e655fbb94f926ad"
+        "packages/hotkeys/tests/app-hotkeys-type-performance.test.ts": "091c31810246de92d1cde1c53262fd558569df081a3018a524aa77ad3b219f06"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Tests for spread-in app hotkeys; no skill covers test files.",
+      "reason": "Tests for editor latency, the generic id lookup, and the factory test argument type; no skill covers test files.",
       "evidence": [
         "packages/hotkeys/tests/app-hotkeys-type-performance.test.ts",
-        "packages/hotkeys vitest run: 61 files, 2186 tests passed; test:types passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc, test:types and vitest (61 files, 2187 tests) pass; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:packages/vue-hotkeys/tests/composable-types.test.ts": {
@@ -19831,16 +19832,16 @@
       "evidence": ["packages/vue-hotkeys/tests/provider-types.test.ts"]
     },
     "source:docs/reference/interfaces/RecordedKeyPresses.md": {
-      "fingerprint": "04d5eae9a2c60068a8cbb73cedb7521338edb090f86d965c5d858b58e34d6cf1",
+      "fingerprint": "7a2c138cebb26e60cd7d4a819fe4d220e3b8ab8a64838c3706b2336adeafe4f7",
       "snapshot": {
-        "docs/reference/interfaces/RecordedKeyPresses.md": "06e7e15e1ec72f96298450f4a97feb2994c16f324bb085cc62b9fb24f170f077"
+        "docs/reference/interfaces/RecordedKeyPresses.md": "53d685e78bd43730d4c44bd5fd5608e9adaed4cf5078968ab45e80cd74f2c9e8"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/interfaces/RecordedKeyPresses.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:e2e/layouts/alt-graph.spec.ts": {
@@ -21252,16 +21253,16 @@
       ]
     },
     "source:docs/reference/interfaces/CustomHotkeyActions.md": {
-      "fingerprint": "b391107f8db3eefa6fcfe2ee651c96b8ddcd01e211b62b5f016cdc5a651c1450",
+      "fingerprint": "6f38f1555c6ba60330a94e2564a4984e6fbbbe30ce42aeb4f35b677f2e167712",
       "snapshot": {
-        "docs/reference/interfaces/CustomHotkeyActions.md": "f0120a977c54b9a79fa77222d2633fd6542e6722c5c606dda17c613cc2997bab"
+        "docs/reference/interfaces/CustomHotkeyActions.md": "1adb3ddd22f71a346cfc8847869c3eb83ead79210316b27ffc2a7f39e5abb39f"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/interfaces/CustomHotkeyActions.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/interfaces/HotkeyRecorderActions.md": {
@@ -21336,16 +21337,16 @@
       ]
     },
     "source:docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": {
-      "fingerprint": "84375491c9ba7bb738b24626ab3375a1e0e78fb0ad710438b0deabe60687a07e",
+      "fingerprint": "14a3bd60f535f528ce4aff34862dd8e7cb4b2ea214f3b52d4e292996defc8327",
       "snapshot": {
-        "docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": "8a96cfc9ce16e1fc5e283bde668d3ebf323e462d8fa60d7dc16ad6f04648aae1"
+        "docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": "5242e1fb376e9d82349e8d63f3e3d9a5c5deacb51e7c1287976c513d6d4c655c"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/type-aliases/RegisteredAppHotkeyListItem.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/type-aliases/ResolvableModifier.md": {
@@ -21605,41 +21606,42 @@
       "evidence": ["Core, adapter and e2e suites; battery 159/159"]
     },
     "source:docs/reference/adapter/functions/installAppHotkeysStore.md": {
-      "fingerprint": "38ee274c9fdb96e725f794d21202c8a3ba318ca5a7568a00a9d6f10ffd894f55",
+      "fingerprint": "f286d0df7765d5ba1bdea552ca95b7eb004c0636ef0826312ac12b64ce6dedaf",
       "snapshot": {
-        "docs/reference/adapter/functions/installAppHotkeysStore.md": "d5f8ea49cfeae36b40aeb7164fe0de97b3b0a2f14137c322d7283be2bf0ed8ed"
+        "docs/reference/adapter/functions/installAppHotkeysStore.md": "ed1a892584538383a4080d585919038891ba96e4eb3bda038e8f083e41dfa3bd"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/adapter/functions/installAppHotkeysStore.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:docs/reference/functions/installAppHotkeysStore.md": {
-      "fingerprint": "ffd3460b765d7f436361a643f1f39241fa3f5789be87b02adad577db4bea01ad",
+      "fingerprint": "dba5511e27f9abc55ab7fb7622110fb6b149c9c8ff492b352d599653bebcbb02",
       "snapshot": {
-        "docs/reference/functions/installAppHotkeysStore.md": "d5f8ea49cfeae36b40aeb7164fe0de97b3b0a2f14137c322d7283be2bf0ed8ed"
+        "docs/reference/functions/installAppHotkeysStore.md": "ed1a892584538383a4080d585919038891ba96e4eb3bda038e8f083e41dfa3bd"
       },
-      "head": "00217cf3f2b203d406d1097656f2275156026943",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs; the DefinedAppHotkeys doc text and line numbers changed. Guidance reviewed under app-hotkeys.",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
       "evidence": [
         "docs/reference/functions/installAppHotkeysStore.md",
-        "packages/hotkeys tests and types pass; pnpm test:pr 317/317 tasks passed; intent validate passed. Not run: fresh-consumer sessions."
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:packages/hotkeys/tests/app-hotkeys-factory.test.ts": {
-      "fingerprint": "be094b2d055590a9f30a13eb115c9f53aac4df238dfa8e855b4d8ecccdfeeae5",
+      "fingerprint": "266f273049ca09c4daaa812832ed904aee0b83462824d70d2d473be45f50c51b",
       "snapshot": {
-        "packages/hotkeys/tests/app-hotkeys-factory.test.ts": "73bf42d597dd09dc872f4b5908526f98e82aecd4682c052b2ef7f7a67a5b74cb"
+        "packages/hotkeys/tests/app-hotkeys-factory.test.ts": "6e7f4156069d9f3a67868d0a0cfca08d3ecb77910c63800a5237c4fc0366d1b1"
       },
-      "head": "fb6af948672bc43c0c35414df41bb63724a85e97",
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
       "outcome": "no-change",
-      "reason": "Guide or config change for the meta update rule or AppHotkeysProvider; the affected skills were updated.",
+      "reason": "Tests for editor latency, the generic id lookup, and the factory test argument type; no skill covers test files.",
       "evidence": [
-        "Diff of packages/hotkeys/tests/app-hotkeys-factory.test.ts against origin/main."
+        "packages/hotkeys/tests/app-hotkeys-factory.test.ts",
+        "packages/hotkeys: tsc, test:types and vitest (61 files, 2187 tests) pass; intent validate passed. Not run: fresh-consumer sessions."
       ]
     },
     "source:packages/react-hotkeys/tests/server-app-hotkeys.test.tsx": {
@@ -25986,6 +25988,31 @@
       "evidence": [
         "packages/hotkeys/tests/trigger.test.ts",
         "pnpm -C packages/hotkeys exec vitest run (all passed, including tests/trigger.test.ts); intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+      ]
+    },
+    "source:docs/reference/interfaces/AppHotkeyDeclaration.md": {
+      "fingerprint": "9337cf4d7d91c32f15c58c4d1f49c7c52de6b19afea579f57be9d9e09a52410a",
+      "snapshot": {
+        "docs/reference/interfaces/AppHotkeyDeclaration.md": "2112d1554c713ecbae5ac6755de0e40a6a0a57c3a31bc8a69ad33602aee57727"
+      },
+      "head": "33e0b46f70957660418f1c76e9180c5badccd1fc",
+      "outcome": "no-change",
+      "reason": "Generated by pnpm generate-docs from the changed app-hotkeys.ts: line numbers, the new AppHotkeyDeclaration page, and the defineAppHotkeys and DefinedAppHotkeys docs. Guidance reviewed under app-hotkeys.",
+      "evidence": [
+        "docs/reference/interfaces/AppHotkeyDeclaration.md",
+        "packages/hotkeys: tsc and vitest (62 files, 2190 tests) pass; Supabase Studio typecheck and 1196 tests pass with the build; intent validate passed. Not run: fresh-consumer sessions."
+      ]
+    },
+    "source:packages/hotkeys/tests/app-hotkeys-editor-latency.test.ts": {
+      "fingerprint": "9f0c800b66e1cc4e2fd9a65a898a06dadea0b8e0f062c317a05245ffcfc0f5e0",
+      "snapshot": {
+        "packages/hotkeys/tests/app-hotkeys-editor-latency.test.ts": "9e8673aca942c61d2dc48029602074af8042780d0945c54b4114a63150d93334"
+      },
+      "head": "797b66878a61cc10483f987bc94e207d13fa5667",
+      "outcome": "no-change",
+      "reason": "Latency test made lighter for CI: fewer runs, longer timeout, 4x threshold; no guidance change.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/app-hotkeys-editor-latency.test.ts at 797b66878a61cc10483f987bc94e207d13fa5667"
       ]
     }
   }

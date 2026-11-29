@@ -16,6 +16,7 @@ title: "@tanstack/hotkeys"
 
 - [ActivateHotkeyScopeOptions](interfaces/ActivateHotkeyScopeOptions.md)
 - [AppHotkey](interfaces/AppHotkey.md)
+- [AppHotkeyDeclaration](interfaces/AppHotkeyDeclaration.md)
 - [AppHotkeyInput](interfaces/AppHotkeyInput.md)
 - [AppHotkeyListItem](interfaces/AppHotkeyListItem.md)
 - [AppHotkeysState](interfaces/AppHotkeysState.md)

@@ -151,6 +151,67 @@ describe('defineAppHotkeys', () => {
     })
   })
 
+  it('types conditional and nullable hotkeys like the declared values', () => {
+    const flag = Math.random() > 0.5
+    const original = defineAppHotkeys({ x: { hotkey: 'G' } })
+    const result = defineAppHotkeys({
+      mixed: { hotkey: flag ? (['G'] as const) : (['G', 'G'] as const) },
+      nullable: { ...original.x, hotkey: flag ? ('G' as const) : null },
+    })
+    expectTypeOf(result.mixed).toEqualTypeOf<
+      AppHotkey<'mixed', HotkeyChord | HotkeySequence>
+    >()
+    expectTypeOf(result.nullable).toEqualTypeOf<
+      AppHotkey<'nullable', HotkeyChord | null>
+    >()
+    defineAppHotkeys({
+      // @ts-expect-error not a hotkey
+      y: { hotkey: {} as {} | null },
+    })
+    const unchecked = 'Mod+S' as string | ReadonlyArray<string> | null
+    defineAppHotkeys({
+      // @ts-expect-error may not be a hotkey
+      w: { hotkey: unchecked },
+    })
+    const maybeSequence = ['G', 'S'] as HotkeySequence | null
+    const replaced = defineAppHotkeys({
+      v: {
+        ...original.x,
+        hotkey: maybeSequence,
+        options: { timeout: 500 },
+      },
+    })
+    expectTypeOf(replaced.v).toEqualTypeOf<
+      AppHotkey<'v', HotkeySequence | null>
+    >()
+    defineAppHotkeys({
+      // @ts-expect-error not a hotkey
+      z: { hotkey: 1 },
+    })
+    const maybe = Math.random() > 0.5 ? null : undefined
+    defineAppHotkeys({
+      conditional: {
+        hotkey: flag ? ['G', 'H'] : ['G', 'J'],
+        options: { timeout: 500 },
+      },
+      fallback: { hotkey: maybe ?? ['G', 'H'], options: { timeout: 500 } },
+    })
+    defineAppHotkeys({
+      conditional: {
+        hotkey: flag ? ['G', 'H'] : ['G', 'J'],
+        // @ts-expect-error requireReset applies only to chords
+        options: { requireReset: true },
+      },
+    })
+    defineAppHotkeys({
+      fallback: {
+        hotkey: maybe ?? ['G', 'H'],
+        // @ts-expect-error requireReset applies only to chords
+        options: { requireReset: true },
+      },
+    })
+  })
+
   it('checks a spread-in app hotkey whose hotkey or options change', () => {
     const changed = defineAppHotkeys({
       sequence: { ...appHotkeys['doc.save'], hotkey: ['G', 'S'] },
