@@ -1,5 +1,12 @@
 # @tanstack/alpine-hotkeys
 
+## 0.17.5
+
+### Patch Changes
+
+- Updated dependencies [[`0b0e4fa`](https://github.com/TanStack/hotkeys/commit/0b0e4faa9e6ec21f6d238c029a8815a4c420af68)]:
+  - @tanstack/hotkeys@0.40.2
+
 ## 0.17.4
 
 ### Patch Changes
