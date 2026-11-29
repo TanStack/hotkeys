@@ -99,42 +99,160 @@ export interface AppHotkey<
 /** A map of app hotkeys keyed by id. */
 export type AppHotkeys = Readonly<Record<string, AppHotkey>>
 
-type AllowedOptions<THotkey> = THotkey extends HotkeySequence
-  ? AppHotkeySequenceOptions
-  : THotkey extends null
-    ? AppHotkeyOptions
-    : AppHotkeyChordOptions
+// An array is a sequence even when TypeScript widens it to `string[]`, as
+// for an array literal in a conditional expression.
+type AllowedOptions<THotkey> =
+  THotkey extends ReadonlyArray<unknown>
+    ? AppHotkeySequenceOptions
+    : THotkey extends null
+      ? AppHotkeyOptions
+      : AppHotkeyChordOptions
 
 type StrictOptions<TOptions, TAllowed> = TOptions extends object
   ? { [P in Exclude<keyof TOptions, keyof TAllowed>]: never } & TAllowed
   : TAllowed
 
+declare const uncheckedHotkey: unique symbol
+
 /**
- * Rejects options that do not apply to each declaration's default kind.
- *
- * Each entry holds only `options`. `defineAppHotkeys` intersects this with
- * the declarations, and repeating a declaration's `hotkey` here makes
- * TypeScript 5.7 and later intersect two copies of the hotkey unions, which
- * takes seconds and gigabytes for a few dozen entries.
+ * A marker in `AppHotkeyDeclaration['hotkey']` that no hotkey value has. A
+ * hotkey type that includes it is the constraint itself, seen while the
+ * declarations are still being inferred, not a value someone wrote.
  */
-type ValidatedAppHotkeyInputs<T> = {
-  [K in keyof T]: T[K] extends AppHotkey
-    ? [AppHotkeyOptions] extends [NonNullable<T[K]['options']>]
+interface UncheckedHotkey {
+  readonly [uncheckedHotkey]: true
+}
+
+/**
+ * The shape of a declaration before `defineAppHotkeys` checks its hotkey and
+ * options. `DefinedAppHotkeys` takes a map of these.
+ *
+ * It names no hotkey type on purpose. While TypeScript infers the
+ * declarations, it checks every literal in the call against contextual types
+ * built from this shape, and each check walks any union it finds. With the
+ * chord union (thousands of members) here, each keystroke in a large
+ * declaration took seconds in editors. `ValidatedAppHotkeyInputs` checks each
+ * hotkey once the declarations are inferred.
+ */
+export interface AppHotkeyDeclaration {
+  /** Default hotkey: a chord, a sequence, or `null` for an action without a default. */
+  hotkey: string | ReadonlyArray<string> | UncheckedHotkey | null
+  /** Display metadata for cheat sheets and settings screens. */
+  meta?: HotkeyMeta
+  /**
+   * Scope this hotkey fires in, such as `'editor'`. Overrides the scope of the
+   * provider it registers under. App hotkeys in different scopes may share a
+   * hotkey; one in the `'global'` scope conflicts with any app hotkey that
+   * shares its hotkey.
+   */
+  scope?: string
+  /**
+   * Options that describe the hotkey itself. Chord defaults accept
+   * `requireReset`; sequence defaults accept `timeout`.
+   */
+  options?: AppHotkeyOptions
+}
+
+/**
+ * The property docs of a declaration, for hover in editors. Each property is
+ * `unknown`, so intersecting it leaves the declaration's types unchanged.
+ */
+interface AppHotkeyDeclarationDocs {
+  /** Default hotkey: a chord, a sequence, or `null` for an action without a default. */
+  hotkey?: unknown
+  /** Display metadata for cheat sheets and settings screens. */
+  meta?: unknown
+  /**
+   * Scope this hotkey fires in, such as `'editor'`. Overrides the scope of the
+   * provider it registers under. App hotkeys in different scopes may share a
+   * hotkey; one in the `'global'` scope conflicts with any app hotkey that
+   * shares its hotkey.
+   */
+  scope?: unknown
+  /**
+   * Options that describe the hotkey itself. Chord defaults accept
+   * `requireReset`; sequence defaults accept `timeout`.
+   */
+  options?: unknown
+}
+
+/**
+ * Whether a declared hotkey is valid. A string is checked against the chord
+ * union and a sequence step by step, which avoids relating each sequence to
+ * every chord. The unresolved constraint, seen while the declarations are
+ * still being inferred, counts as valid so that contextual types stay free
+ * of the hotkey unions.
+ */
+type IsValidHotkey<THotkey> = [UncheckedHotkey] extends [THotkey]
+  ? true
+  : [THotkey] extends [null]
+    ? true
+    : [THotkey] extends [string]
+      ? [THotkey] extends [HotkeyChord]
+        ? true
+        : false
+      : [THotkey] extends [ReadonlyArray<infer TStep>]
+        ? [TStep] extends [HotkeyChord]
+          ? true
+          : false
+        : [THotkey] extends [Hotkey | null]
+          ? true
+          : false
+
+/**
+ * The kind of a spread-in app hotkey's `hotkey`: its declared kind while it
+ * is the unchanged `Hotkey | null`, or the kind of a replacement.
+ */
+type SpreadInKind<THotkey, TDefault> = [THotkey] extends [null]
+  ? null
+  : [Hotkey | null] extends [THotkey]
+    ? TDefault
+    : AppHotkeyDefaultKind<THotkey>
+
+/**
+ * Rejects options that do not apply to a declaration's default kind. A
+ * spread-in app hotkey keeps its declared kind unless the declaration
+ * replaces its `hotkey`, and its unchanged options were checked by its own
+ * `defineAppHotkeys` call.
+ */
+type ValidatedOptions<TInput, THotkey> =
+  TInput extends AppHotkey<string, infer TDefault>
+    ? [AppHotkeyOptions] extends [NonNullable<TInput['options']>]
       ? unknown
       : {
           options?: StrictOptions<
-            T[K]['options'],
-            AllowedOptions<DeclaredDefaultKind<T[K]>>
+            TInput['options'],
+            AllowedOptions<SpreadInKind<THotkey, TDefault>>
           >
         }
-    : T[K] extends { hotkey: infer THotkey }
-      ? {
-          options?: StrictOptions<
-            T[K] extends { options: infer TOptions } ? TOptions : {},
-            AllowedOptions<THotkey>
-          >
-        }
-      : never
+    : {
+        options?: StrictOptions<
+          TInput extends { options: infer TOptions } ? TOptions : {},
+          AllowedOptions<THotkey>
+        >
+      }
+
+/**
+ * Checks each declaration once `T` is inferred. Options must match the
+ * default's kind. An invalid hotkey string or step is reported against
+ * `Hotkey | null`, which gives TypeScript's "Did you mean" suggestion. Each
+ * checked entry is intersected with `AppHotkeyDeclarationDocs` so editors
+ * show its property docs on hover.
+ *
+ * The valid branch repeats the declaration (`T[K]`) rather than its
+ * `hotkey` type. Repeating the hotkey type makes TypeScript 5.7 and later
+ * intersect two copies of the hotkey unions, which takes seconds and
+ * gigabytes for a few dozen entries.
+ */
+type ValidatedAppHotkeyInputs<T> = {
+  [K in keyof T]: T[K] extends { hotkey: infer THotkey }
+    ? IsValidHotkey<THotkey> extends true
+      ? T[K] & AppHotkeyDeclarationDocs & ValidatedOptions<T[K], THotkey>
+      : Omit<T[K], 'hotkey'> & {
+          hotkey: Hotkey | null
+        } & AppHotkeyDeclarationDocs &
+          ValidatedOptions<T[K], THotkey>
+    : never
 }
 
 /** The kind of a declared default hotkey; a one-step sequence is a chord. */
@@ -153,20 +271,25 @@ export type AppHotkeyDefaultKind<THotkey> = THotkey extends null
  * of `defineAppHotkeys`, not app hotkeys read from a store: their `hotkey` is
  * the user's custom hotkey, which would become the new default.
  */
-export type DefinedAppHotkeys<T extends Record<string, AppHotkeyInput>> = {
-  readonly [K in keyof T & string]: AppHotkey<K, DeclaredDefaultKind<T[K]>>
-}
+export type DefinedAppHotkeys<T extends Record<string, AppHotkeyDeclaration>> =
+  {
+    readonly [K in keyof T & string]: AppHotkey<K, DeclaredDefaultKind<T[K]>>
+  }
 
 /**
  * The default kind of one declaration. A spread-in app hotkey keeps its own
- * kind unless the declaration replaces its `hotkey`.
+ * kind unless the declaration replaces its `hotkey`. The hotkey type is read
+ * with `infer`: inside the `AppHotkey` branch, `TInput['hotkey']` would be
+ * intersected with `Hotkey | null`, and with a generic id, such as
+ * `typeof appHotkeys[TId]`, that intersection is too large to represent.
  */
-type DeclaredDefaultKind<TInput extends AppHotkeyInput> =
-  TInput extends AppHotkey<string, infer TDefault>
-    ? [Hotkey | null] extends [TInput['hotkey']]
-      ? TDefault
-      : AppHotkeyDefaultKind<TInput['hotkey']>
-    : AppHotkeyDefaultKind<TInput['hotkey']>
+type DeclaredDefaultKind<TInput extends AppHotkeyDeclaration> = TInput extends {
+  hotkey: infer THotkey
+}
+  ? TInput extends AppHotkey<string, infer TDefault>
+    ? SpreadInKind<THotkey, TDefault>
+    : AppHotkeyDefaultKind<THotkey>
+  : never
 
 export type { Register } from './register'
 
@@ -193,6 +316,11 @@ export type CustomHotkeys<T extends AppHotkeys = RegisteredAppHotkeys> = {
  * sheets and settings screens can list hotkeys whose components have not
  * mounted. Pass the result to `HotkeysProvider` as `appHotkeys`.
  *
+ * Spread the results of other `defineAppHotkeys` calls to combine
+ * declarations from several files. To pick declarations at runtime, call
+ * `defineAppHotkeys` in each branch: a union of declaration objects doesn't
+ * type-check.
+ *
  * @example
  * ```ts
  * export const appHotkeys = defineAppHotkeys({
@@ -203,11 +331,13 @@ export type CustomHotkeys<T extends AppHotkeys = RegisteredAppHotkeys> = {
  * ```
  */
 export function defineAppHotkeys<
-  const T extends Record<string, AppHotkeyInput>,
->(definitions: T & ValidatedAppHotkeyInputs<T>): DefinedAppHotkeys<T> {
+  const T extends Record<string, AppHotkeyDeclaration>,
+>(definitions: ValidatedAppHotkeyInputs<T>): DefinedAppHotkeys<T> {
   installAppHotkeysStore()
   const result: Record<string, AppHotkey> = {}
-  for (const [id, input] of Object.entries(definitions as T)) {
+  for (const [id, input] of Object.entries(
+    definitions as Record<string, AppHotkeyInput>,
+  )) {
     const hotkey = input.hotkey === null ? null : simplifyHotkey(input.hotkey)
     result[id] = {
       '~appHotkey': true,

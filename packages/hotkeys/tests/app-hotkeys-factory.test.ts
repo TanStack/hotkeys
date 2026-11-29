@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import type { AppHotkeyInput } from '../src'
 
 const message =
   '[hotkeys] defineAppHotkeys did not run in this bundle. Import the app hotkeys in the module that renders the provider. With React Server Components, render AppHotkeysProvider instead of HotkeysProvider.'
@@ -11,10 +12,10 @@ async function loadFactory() {
 }
 
 describe('createAppHotkeysStore without defineAppHotkeys in the bundle', () => {
-  it.each([
+  it.each<[string, Record<string, AppHotkeyInput>]>([
     ['one hotkey', { 'doc.save': { hotkey: 'Mod+S' } }],
     ['no hotkeys', {}],
-  ] as const)(
+  ])(
     'names AppHotkeysProvider for declarations with %s that crossed a server boundary',
     async (_, definitions) => {
       const { defineAppHotkeys } = await import('../src/app-hotkeys')
