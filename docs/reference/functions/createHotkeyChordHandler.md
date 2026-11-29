@@ -13,7 +13,7 @@ function createHotkeyChordHandler(
 ): (event) => void;
 ```
 
-Defined in: [match.ts:103](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/match.ts#L103)
+Defined in: [match.ts:121](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/match.ts#L121)
 
 Creates a keyboard event handler that calls the callback when the chord
 matches. For sequences, use `createSequenceMatcher`.
@@ -22,10 +22,11 @@ matches. For sequences, use `createSequenceMatcher`.
 
 ### chord
 
-  \| [`HotkeyChord`](../type-aliases/HotkeyChord.md)
   \| [`ParsedHotkeyChord`](../type-aliases/ParsedHotkeyChord.md)
+  \| [`RegisterableHotkeyChord`](../type-aliases/RegisterableHotkeyChord.md)
 
-The chord string or parsed chord to match
+The chord to match: a string, a chord object as `register`
+takes it, or a parsed chord
 
 ### callback
 

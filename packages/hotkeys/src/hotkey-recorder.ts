@@ -151,8 +151,8 @@ export type HotkeyRecorderCommitKeys = 'enter' | 'none'
 
 interface HotkeyRecorderBaseOptions extends RecorderOptions {
   /**
-   * Optional callback when recording is cancelled: Escape, Tab without
-   * `recordTab`, or the window losing focus with `cancelOnBlur`
+   * Optional callback when recording is cancelled: Escape without modifiers,
+   * Tab without `recordTab`, or the window losing focus with `cancelOnBlur`
    */
   onCancel?: () => void
   /**
@@ -178,7 +178,8 @@ interface HotkeyRecorderBaseOptions extends RecorderOptions {
   /**
    * Whether to ignore keyboard events from input-like elements (text inputs,
    * textarea, select, contenteditable) while recording. When true, typing in
-   * inputs passes through normally (Escape still cancels). Defaults to true.
+   * inputs passes through normally, and so does Escape with a modifier.
+   * Escape alone still cancels. Defaults to true.
    */
   ignoreInputs?: boolean
   /**
@@ -259,7 +260,8 @@ type ResolvedRecorderOptions = HotkeyRecorderBaseOptions & {
  * `maxSteps`, each chord adds a step; the recording commits on Enter (unless
  * `commitKeys: 'none'`), after `idleTimeoutMs`, or when it reaches `maxSteps`.
  * Backspace/Delete removes the last step, and on an empty recording calls
- * `onClear`. Escape cancels. Tab and Shift+Tab cancel and move focus unless
+ * `onClear`. Escape cancels, and Escape with a modifier, such as Mod+Escape,
+ * is recorded. Tab and Shift+Tab cancel and move focus unless
  * `recordTab` is true. The window losing focus cancels unless `cancelOnBlur`
  * is false. A one-step result is a chord string.
  *
@@ -394,19 +396,29 @@ export class HotkeyRecorder {
         return
       }
 
+      const platform = this.#options.platform ?? this.#platform
+      const normalized = normalizeKeyboardEvent(event, platform)
+      // Normalized flags include AltGr reported as Control+Alt on Windows.
+      const unmodified =
+        !normalized.ctrl &&
+        !normalized.shift &&
+        !normalized.alt &&
+        !normalized.meta &&
+        !normalized.altGraph
+      // Escape alone cancels, even from a text field. With a modifier, such
+      // as Mod+Escape, it's a chord to record like any other.
+      const cancels = event.key === 'Escape' && unmodified
+
       // If ignoreInputs is enabled (default) and focus is in a text field,
       // let the event pass through so the user can type normally. Buttons
       // don't count: focus often stays on the button that started recording.
-      // Escape is the exception — it should always cancel recording.
       if (
         this.#options.ignoreInputs !== false &&
-        event.key !== 'Escape' &&
+        !cancels &&
         isTypingEvent(event, view.document)
       )
         return
 
-      const platform = this.#options.platform ?? this.#platform
-      const normalized = normalizeKeyboardEvent(event, platform)
       if (normalized.isComposing) return
       captureRecordingEvent(event)
       // Tab and Shift+Tab leave the recorder: the browser moves focus, and
@@ -428,18 +440,10 @@ export class HotkeyRecorder {
       if (event.repeat) return
       stopRecordingRelease(event)
 
-      if (event.key === 'Escape') {
+      if (cancels) {
         this.cancel()
         return
       }
-
-      // Normalized flags include AltGr reported as Control+Alt on Windows.
-      const unmodified =
-        !normalized.ctrl &&
-        !normalized.shift &&
-        !normalized.alt &&
-        !normalized.meta &&
-        !normalized.altGraph
       const multiStep = this.#maxSteps > 1
 
       // Backspace/Delete removes the last step, or clears an empty recording

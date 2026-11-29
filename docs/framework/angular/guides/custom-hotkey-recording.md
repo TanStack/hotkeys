@@ -94,7 +94,7 @@ Options can also be a getter, such as `injectHotkeyRecorder(() => ({ maxSteps: I
 | Standalone modifier, such as `Shift` or `Control` | Waits for a non-modifier key |
 | Key press, with or without modifiers | Captures a chord such as `Mod+S` or `F1` |
 | `Enter` | Commits a sequence. With `maxSteps: 1` or `commitKeys: 'none'`, records `Enter` instead. |
-| `Escape` | Cancels recording and calls `onCancel` |
+| `Escape` | Cancels recording and calls `onCancel`. Escape with a modifier, such as `Shift+Escape`, is recorded instead |
 | `Tab` or `Shift+Tab` without `Control`, `Alt`, or `Meta` | Cancels and lets focus move normally, so keyboard users never get stuck on the recorder ([WCAG 2.1.2](https://www.w3.org/WAI/WCAG21/Understanding/no-keyboard-trap.html)). In a text field, `Tab` moves focus without cancelling. Set `recordTab: true` to record `Tab` instead, and show "Press Escape to cancel". |
 | `Backspace` or `Delete` without modifiers | Removes the last sequence step, or stops and calls `onClear` when empty |
 
@@ -128,7 +128,7 @@ export class ShortcutRecorderComponent {
 
 Shortcuts that the browser or the operating system keeps, such as `Mod+T`, `Mod+N`, and `Mod+W` in Chrome or most `Win` shortcuts on Windows, never reach the page. The recorder can't see them, so it can't reject them either.
 
-Key auto-repeats and IME compositions never add steps. Typing inside other text fields passes through while recording, and `Escape` still cancels. Pass `ignoreInputs: false` to record inside inputs. `onClear` doesn't delete anything on its own, so decide in your callback whether clearing unbinds the shortcut or resets its default.
+Key auto-repeats and IME compositions never add steps. Typing inside other text fields passes through while recording, and `Escape` alone still cancels. Pass `ignoreInputs: false` to record inside inputs. `onClear` doesn't delete anything on its own, so decide in your callback whether clearing unbinds the shortcut or resets its default.
 
 ## Validate and check conflicts
 

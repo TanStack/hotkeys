@@ -45,7 +45,7 @@ export interface AngularHotkeyRecorder<
  * With the default `maxSteps: 1`, the first valid chord is recorded. With a
  * larger `maxSteps`, each chord adds a step; the recording commits on Enter
  * (unless `commitKeys: 'none'`), after `idleTimeoutMs`, or at `maxSteps`, and
- * `onRecord` receives a chord (one step) or a sequence. Escape cancels, and
+ * `onRecord` receives a chord (one step) or a sequence. Escape alone cancels, and
  * so do Tab and Shift+Tab unless `recordTab` is set; Backspace/Delete removes
  * the last step or clears.
  *

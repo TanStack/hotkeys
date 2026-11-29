@@ -24,7 +24,7 @@ This guide explains each default and how to override it.
 | Already-prevented keys | Hotkeys still fire | `ignoreDefaultPrevented` |
 | Sequence step timeout | 1 second (`1000` ms) | `timeout` |
 | Duplicate registrations | Allowed, with a development console warning | `conflictBehavior` |
-| Recording | What the press typed, written as by hand, or a physical fallback. `Escape`, `Tab`, `Shift+Tab` cancel | `recordBy`, `recordTab`, recorder options |
+| Recording | What the press typed, written as by hand, or a physical fallback. `Escape` alone, `Tab`, `Shift+Tab` cancel | `recordBy`, `recordTab`, recorder options |
 | Display formatting | Symbols on macOS (`⇧ ⌘ S`), text elsewhere (`Ctrl+Shift+S`) | Label formatter options (such as `useFormatForDisplay`) |
 
 ## `Mod` follows the platform
@@ -442,7 +442,7 @@ With the default `recordBy: 'auto'`, the hotkey recorder writes what the user ty
 
 While recording is active:
 
-- `Escape`, `Tab`, and `Shift+Tab` cancel so keyboard users aren't trapped (`recordTab: true` records Tab instead).
+- `Escape`, `Tab`, and `Shift+Tab` cancel so keyboard users aren't trapped (`recordTab: true` records Tab instead). Escape with a modifier, such as `Mod+Escape`, is a shortcut, so the recorder records it.
 - The window losing focus cancels and calls `onCancel`: switching apps or tabs, opening browser devtools, clicking into an iframe, or an OS shortcut such as Spotlight. Keys pressed elsewhere never reach the page, so a recording left running would take the first key pressed after coming back (`cancelOnBlur: false` keeps recording). A click elsewhere on the page doesn't cancel.
 - `Backspace` or `Delete` undoes the last sequence step, or clears when empty.
 - `Enter` commits multi-step sequences (`maxSteps: Infinity`).

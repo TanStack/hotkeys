@@ -56,6 +56,12 @@ describe('parseHotkey', () => {
       expect(parseHotkey('Plus' as never).key).toBe('Plus')
       expect(parseHotkey('Mod++', 'mac').key).toBe('+')
     })
+
+    it('gives a modifier with no key after it no key, so it registers nothing', () => {
+      expect(parseHotkey('Mod+' as never, 'mac').key).toBe('')
+      expect(parseHotkey('Control+Shift+' as never).key).toBe('')
+      expect(parseHotkey('+').key).toBe('+')
+    })
   })
 
   describe('modifier parsing', () => {

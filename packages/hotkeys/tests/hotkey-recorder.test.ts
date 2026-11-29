@@ -98,6 +98,44 @@ describe.each(['key', 'code', undefined] as const)(
         document.body.removeChild(input)
       })
 
+      it.each([true, false])(
+        'treats Escape with a modifier in an input like any other key, with ignoreInputs %s',
+        (ignoreInputs) => {
+          const onRecord = vi.fn()
+          const onCancel = vi.fn()
+          const recorder = createRecorder({
+            recordBy,
+            ignoreInputs,
+            onRecord,
+            onCancel,
+          })
+
+          const input = document.createElement('input')
+          input.type = 'text'
+          document.body.appendChild(input)
+          input.focus()
+
+          recorder.start()
+          document.dispatchEvent(
+            createKeyboardEvent('keydown', 'Escape', { shiftKey: true }),
+          )
+
+          expect(onCancel).not.toHaveBeenCalled()
+          if (ignoreInputs) {
+            expect(onRecord).not.toHaveBeenCalled()
+            expect(recorder.store.state.isRecording).toBe(true)
+          } else {
+            expect(onRecord).toHaveBeenCalledWith(
+              recordBy === 'code' ? 'Shift+[Escape]' : 'Shift+Escape',
+              expect.anything(),
+            )
+          }
+
+          recorder.destroy()
+          document.body.removeChild(input)
+        },
+      )
+
       it('should record normally when focus is not in an input', () => {
         const onRecord = vi.fn()
         const recorder = createRecorder({ recordBy, onRecord })
@@ -741,6 +779,26 @@ describe('HotkeyRecorder and other key listeners on the page', () => {
     expect(closeDialog).not.toHaveBeenCalled()
   })
 
+  it.each([
+    ['Shift+Escape', { shiftKey: true }],
+    ['Mod+Escape', { metaKey: true }],
+    ['Control+Escape', { ctrlKey: true }],
+    ['Alt+Escape', { altKey: true }],
+  ] as const)('records %s instead of cancelling', (hotkey, modifiers) => {
+    const onRecord = vi.fn()
+    const onCancel = vi.fn()
+    const recorder = createRecorder({ onRecord, onCancel })
+    recorder.start()
+    keydown({
+      key: 'Escape',
+      code: 'Escape',
+      ...modifiers,
+      target: document.body,
+    })
+    expect(onRecord).toHaveBeenCalledWith(hotkey, expect.anything())
+    expect(onCancel).not.toHaveBeenCalled()
+  })
+
   it("doesn't record the key press that started it", () => {
     const onRecord = vi.fn()
     const recorder = createRecorder({ onRecord })
@@ -883,7 +941,7 @@ describe('HotkeyRecorder guard edge cases', () => {
     window.dispatchEvent(new Event('blur'))
   })
 
-  // Hold Control, press Escape to cancel, release Control, then Escape.
+  // Hold Control, press Escape to end the recording, release Control, then Escape.
   it('keeps hiding a held key release after another modifier is released', () => {
     const released: Array<string> = []
     const onKeyup = (event: KeyboardEvent) => released.push(event.key)
@@ -908,7 +966,7 @@ describe('HotkeyRecorder guard edge cases', () => {
     expect(released).toEqual(['Control'])
   })
 
-  // Hold Command, press Escape to cancel, release Command, then Escape.
+  // Hold Command, press Escape to end the recording, release Command, then Escape.
   it('keeps hiding a held key release after Command is released', () => {
     const released: Array<string> = []
     const onKeyup = (event: KeyboardEvent) => released.push(event.key)

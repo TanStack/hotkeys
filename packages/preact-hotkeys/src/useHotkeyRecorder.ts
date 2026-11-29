@@ -26,7 +26,7 @@ export interface PreactHotkeyRecorder<THotkey extends Hotkey = Hotkey>
  * `commitKeys: 'none'`), after `idleTimeoutMs`, or when it reaches `maxSteps`,
  * and `onRecord` receives a chord (one step) or a sequence.
  *
- * Escape cancels, and so do Tab and Shift+Tab unless `recordTab` is set.
+ * Escape alone cancels, and so do Tab and Shift+Tab unless `recordTab` is set.
  * Backspace/Delete removes the last step, or calls `onClear` when nothing is
  * recorded.
  *
