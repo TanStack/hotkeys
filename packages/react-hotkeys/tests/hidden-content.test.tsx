@@ -26,7 +26,6 @@ describe('hotkeys inside hidden content', () => {
     HotkeyManager.resetInstance()
   })
 
-  // React attaches an ancestor's ref after its children's layout effects.
   // React attaches an ancestor's ref after its children's layout effects,
   // so the hotkey registers once the commit has attached it.
   function pressPanel(panel: HTMLElement) {
@@ -67,50 +66,106 @@ describe('hotkeys inside hidden content', () => {
     expect(fired).toEqual(['save'])
   })
 
-  it('reports a conflict found on the retry to the error boundary', async () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {})
-    class Boundary extends React.Component<
-      { children: React.ReactNode },
-      { failed: boolean }
-    > {
-      state = { failed: false }
-      static getDerivedStateFromError() {
-        return { failed: true }
-      }
-      render() {
-        return this.state.failed ? (
-          <p data-testid="failed">failed</p>
-        ) : (
-          this.props.children
-        )
-      }
+  // Testing Library's render() runs in act(), and tests often press a key as
+  // soon as it returns.
+  it('registers an ancestor ref target before render() returns', () => {
+    const fired: Array<string> = []
+    const { getByTestId } = render(<Panel fired={fired} />)
+    pressPanel(getByTestId('panel'))
+    expect(fired).toEqual(['save'])
+  })
+
+  class Boundary extends React.Component<
+    { children: React.ReactNode },
+    { failed: boolean }
+  > {
+    state = { failed: false }
+    static getDerivedStateFromError() {
+      return { failed: true }
     }
-    function Strict({
-      target,
-    }: {
-      target: React.RefObject<HTMLDivElement | null>
-    }) {
-      useHotkey('Mod+S', () => {}, {
-        platform: 'mac',
-        target,
-        conflictBehavior: 'error',
-      })
-      return null
-    }
-    function Conflicting() {
-      const ref = useRef<HTMLDivElement>(null)
-      return (
-        <div ref={ref}>
-          <Strict target={ref} />
-          <Strict target={ref} />
-        </div>
+    render() {
+      return this.state.failed ? (
+        <p data-testid="failed">failed</p>
+      ) : (
+        this.props.children
       )
     }
+  }
+  function Strict({
+    target,
+  }: {
+    target: React.RefObject<HTMLDivElement | null>
+  }) {
+    useHotkey('Mod+S', () => {}, {
+      platform: 'mac',
+      target,
+      conflictBehavior: 'error',
+    })
+    return null
+  }
+  function Conflicting() {
+    const ref = useRef<HTMLDivElement>(null)
+    return (
+      <div ref={ref}>
+        <Strict target={ref} />
+        <Strict target={ref} />
+      </div>
+    )
+  }
+
+  it('reports a conflict found on the retry to the error boundary', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
     const view = render(
       <Boundary>
         <Conflicting />
       </Boundary>,
     )
+    expect(view.queryByTestId('failed')).not.toBeNull()
+    vi.restoreAllMocks()
+  })
+
+  // Showing hidden content again re-runs layout effects but not passive
+  // effects, so only the microtask retry finds this conflict.
+  it('reports a conflict found when Suspense shows hidden content again', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const never = new Promise<void>(() => {})
+    let suspend!: (on: boolean) => void
+    function Suspender() {
+      const [on, setOn] = useState(false)
+      suspend = setOn
+      if (on) throw never
+      return null
+    }
+    let bindOther!: (element: HTMLElement) => void
+    function Other() {
+      const [element, setElement] = useState<HTMLElement | null>(null)
+      bindOther = setElement
+      useHotkey('Mod+S', () => {}, { platform: 'mac', target: element })
+      return null
+    }
+    function StrictPanel() {
+      const ref = useRef<HTMLDivElement>(null)
+      return (
+        <div ref={ref} data-testid="panel">
+          <Strict target={ref} />
+        </div>
+      )
+    }
+    const view = render(
+      <>
+        <Other />
+        <Boundary>
+          <Suspense fallback={<p>loading</p>}>
+            <StrictPanel />
+            <Suspender />
+          </Suspense>
+        </Boundary>
+      </>,
+    )
+    const panel = view.getByTestId('panel')
+    act(() => suspend(true))
+    act(() => bindOther(panel))
+    act(() => suspend(false))
     await act(async () => {
       await Promise.resolve()
     })
