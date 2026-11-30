@@ -1,5 +1,11 @@
 # @tanstack/react-hotkeys
 
+## 0.29.6
+
+### Patch Changes
+
+- [#329](https://github.com/TanStack/hotkeys/pull/329) [`45e5b7c`](https://github.com/TanStack/hotkeys/commit/45e5b7c8ad9a73c5d14fbc7ea66d5b01fd6aed41) - A hotkey whose `target` is a ref on an ancestor element now registers before Testing Library's `render()` returns. Since 0.27.4 it registered a microtask later, so a test that pressed a key right after `render()` saw nothing happen.
+
 ## 0.29.5
 
 ### Patch Changes
