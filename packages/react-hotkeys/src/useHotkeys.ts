@@ -5,7 +5,7 @@ import {
   prepareHotkeyDefinitions,
   resolveRefTarget,
 } from '@tanstack/hotkeys/adapter'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useHotkeysContext } from './HotkeysProvider'
 import { useAppHotkeysStoreState } from './_appHotkeysStore'
 import { useIsomorphicLayoutEffect } from './_useIsomorphicLayoutEffect'
@@ -77,9 +77,12 @@ export function useHotkeys(
   const bindingsRef = useRef<ReturnType<typeof createHotkeyBindings> | null>(
     null,
   )
-  // An error from the ref retry, rethrown during render for error boundaries.
+  // An error from the microtask ref retry, rethrown during render for error
+  // boundaries. An error from the effect retry below reaches them directly.
   const [retryError, setRetryError] = useState<{ error: unknown }>()
   if (retryError) throw retryError.error
+  // Whether the last update found a ref target still unset.
+  const waitingRef = useRef(false)
 
   // Publish registrations, callbacks, and options in the commit, never during
   // render. Returns whether a ref target was still unset.
@@ -105,17 +108,26 @@ export function useHotkeys(
     // React attaches a ref on an ancestor element after this component's
     // layout effects, on mount and when Suspense shows hidden content again.
     // Resolve again once the commit has attached every ref, unless these
-    // bindings were destroyed by then.
-    if (update()) {
+    // bindings were destroyed or the effect below resolved it first. Only the
+    // microtask runs when Suspense shows hidden content again.
+    waitingRef.current = update()
+    if (waitingRef.current) {
       queueMicrotask(() => {
-        if (bindingsRef.current !== bindings) return
+        if (bindingsRef.current !== bindings || !waitingRef.current) return
         try {
-          update()
+          waitingRef.current = update()
         } catch (error) {
           setRetryError({ error })
         }
       })
     }
+  })
+
+  // Every ref is attached before effects run, and act() runs this before it
+  // returns, so a test can press a key as soon as render() returns. An error
+  // here reaches error boundaries directly.
+  useEffect(() => {
+    if (waitingRef.current) waitingRef.current = update()
   })
 
   useIsomorphicLayoutEffect(() => {
