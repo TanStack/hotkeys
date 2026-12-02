@@ -326,7 +326,7 @@ describe('defineAppHotkeys with many spread-in entries', () => {
   it('keeps each entry typed by id and kind', () => {
     const combined = defineAppHotkeys({
       ...appHotkeys,
-      'help.open': { hotkey: 'Shift+?' },
+      'help.open': { hotkey: '?' },
     })
     expect(Object.keys(combined)).toHaveLength(101)
     expectTypeOf(combined['chord.49']).toEqualTypeOf<
@@ -345,7 +345,7 @@ describe('a generic id over spread-in app hotkeys', () => {
   it('resolves the options of any id', () => {
     const combined = defineAppHotkeys({
       ...appHotkeys,
-      'help.open': { hotkey: 'Shift+?' },
+      'help.open': { hotkey: '?' },
     })
     function optionsFor<TId extends keyof typeof combined>(
       _id: TId,

@@ -9,7 +9,7 @@ title: LayoutKey
 type LayoutKey = Register extends object ? TKeys : UsKeys;
 ```
 
-Defined in: [key.types.ts:267](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L267)
+Defined in: [key.types.ts:272](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L272)
 
 The printable keys, other than A-Z and 0-9, that hotkey strings accept:
 the keys of the layouts in `Register['keys']`, or the US QWERTY keys when

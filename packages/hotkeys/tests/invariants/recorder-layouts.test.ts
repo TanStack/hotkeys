@@ -120,6 +120,16 @@ describe.each(PLATFORMS)(
             log.add(`${label}: recorded invalid ${hotkey}`)
             continue
           }
+          // The types reject Shift with a symbol, such as `Shift+/`
+          const parsed = parseHotkey(hotkey, platform)
+          if (
+            parsed.shift &&
+            parsed.key !== undefined &&
+            !/^(\p{Letter}|[0-9])$/u.test(parsed.key) &&
+            [...parsed.key].length === 1
+          ) {
+            log.add(`${label}: recorded ${hotkey}, Shift with a symbol`)
+          }
           if (normalizeHotkey(hotkey, platform) !== hotkey) {
             log.add(`${label}: recorded ${hotkey}, which is not in normal form`)
           }

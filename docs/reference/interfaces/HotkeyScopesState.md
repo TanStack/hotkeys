@@ -45,7 +45,7 @@ characterKeysSuspended: boolean;
 
 Defined in: [hotkey-manager.ts:644](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L644)
 
-Whether character key shortcuts, such as `K` or `Shift+/`, are suspended
+Whether character key shortcuts, such as `K` or `?`, are suspended
 by `suspendCharacterKeys`. Hotkeys on an element other than the body or the
 root element are not suspended.
 

@@ -143,12 +143,16 @@
               "to": "framework/react/guides/sequences"
             },
             {
+              "label": "HotkeysProvider & Scopes",
+              "to": "framework/react/guides/hotkeys-provider-and-scopes"
+            },
+            {
               "label": "Sensible Defaults",
               "to": "guides/sensible-defaults"
             },
             {
-              "label": "HotkeysProvider & Scopes",
-              "to": "framework/react/guides/hotkeys-provider-and-scopes"
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/react/guides/choosing-valid-hotkeys"
             }
           ]
         },
@@ -164,12 +168,16 @@
               "to": "framework/preact/guides/sequences"
             },
             {
+              "label": "HotkeysProvider & Scopes",
+              "to": "framework/preact/guides/hotkeys-provider-and-scopes"
+            },
+            {
               "label": "Sensible Defaults",
               "to": "guides/sensible-defaults"
             },
             {
-              "label": "HotkeysProvider & Scopes",
-              "to": "framework/preact/guides/hotkeys-provider-and-scopes"
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/preact/guides/choosing-valid-hotkeys"
             }
           ]
         },
@@ -185,12 +193,16 @@
               "to": "framework/solid/guides/sequences"
             },
             {
+              "label": "HotkeysProvider & Scopes",
+              "to": "framework/solid/guides/hotkeys-provider-and-scopes"
+            },
+            {
               "label": "Sensible Defaults",
               "to": "guides/sensible-defaults"
             },
             {
-              "label": "HotkeysProvider & Scopes",
-              "to": "framework/solid/guides/hotkeys-provider-and-scopes"
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/solid/guides/choosing-valid-hotkeys"
             }
           ]
         },
@@ -206,12 +218,16 @@
               "to": "framework/angular/guides/sequences"
             },
             {
+              "label": "provideHotkeys & Scopes",
+              "to": "framework/angular/guides/provide-hotkeys-and-scopes"
+            },
+            {
               "label": "Sensible Defaults",
               "to": "guides/sensible-defaults"
             },
             {
-              "label": "provideHotkeys & Scopes",
-              "to": "framework/angular/guides/provide-hotkeys-and-scopes"
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/angular/guides/choosing-valid-hotkeys"
             }
           ]
         },
@@ -227,12 +243,16 @@
               "to": "framework/vue/guides/sequences"
             },
             {
+              "label": "HotkeysProvider & Scopes",
+              "to": "framework/vue/guides/hotkeys-provider-and-scopes"
+            },
+            {
               "label": "Sensible Defaults",
               "to": "guides/sensible-defaults"
             },
             {
-              "label": "HotkeysProvider & Scopes",
-              "to": "framework/vue/guides/hotkeys-provider-and-scopes"
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/vue/guides/choosing-valid-hotkeys"
             }
           ]
         },
@@ -250,6 +270,10 @@
             {
               "label": "Sensible Defaults",
               "to": "guides/sensible-defaults"
+            },
+            {
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/lit/guides/choosing-valid-hotkeys"
             }
           ]
         },
@@ -265,12 +289,16 @@
               "to": "framework/svelte/guides/sequences"
             },
             {
+              "label": "HotkeysProvider & Scopes",
+              "to": "framework/svelte/guides/hotkeys-provider-and-scopes"
+            },
+            {
               "label": "Sensible Defaults",
               "to": "guides/sensible-defaults"
             },
             {
-              "label": "HotkeysProvider & Scopes",
-              "to": "framework/svelte/guides/hotkeys-provider-and-scopes"
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/svelte/guides/choosing-valid-hotkeys"
             }
           ]
         },
@@ -288,6 +316,10 @@
             {
               "label": "Sensible Defaults",
               "to": "guides/sensible-defaults"
+            },
+            {
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/alpine/guides/choosing-valid-hotkeys"
             }
           ]
         },
@@ -305,6 +337,10 @@
             {
               "label": "Sensible Defaults",
               "to": "guides/sensible-defaults"
+            },
+            {
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/ember/guides/choosing-valid-hotkeys"
             }
           ]
         },
@@ -320,12 +356,16 @@
               "to": "framework/octane/guides/sequences"
             },
             {
+              "label": "HotkeysProvider & Scopes",
+              "to": "framework/octane/guides/hotkeys-provider-and-scopes"
+            },
+            {
               "label": "Sensible Defaults",
               "to": "guides/sensible-defaults"
             },
             {
-              "label": "HotkeysProvider & Scopes",
-              "to": "framework/octane/guides/hotkeys-provider-and-scopes"
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/octane/guides/choosing-valid-hotkeys"
             }
           ]
         }

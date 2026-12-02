@@ -156,10 +156,10 @@ skills:
         source: docs/guides/sensible-defaults.md#modifiers-must-match-exactly; probe on 2026-10-18
         priority: MEDIUM
         status: active
-      - mistake: Binding a shifted symbol with Mod
-        mechanism: With Command held, macOS browsers report the unshifted character, so Cmd+Shift+/ arrives as `/` with Shift. Mod+? never matches it, and Mod+/ does not fire for it either.
-        wrong_pattern: register('Mod+?', showHelp); register('Mod+=', zoomIn)
-        correct_pattern: register('Mod+Shift+/', showHelp); register('Mod+=', zoomIn); register('Mod+Shift+=', zoomIn)
+      - mistake: Writing Shift with a symbol
+        mechanism: Shift and a symbol name different keys on different layouts, so the types reject them. German Shift+7 types `/` and fires `Shift+/`. Write the symbol Shift types. With Command held, macOS reports another character for some keys, so a Mod chord on a shifted symbol fires on keys in their US position but not on every Mac layout; use a letter, a digit, or a physical code for shortcuts that must work everywhere.
+        wrong_pattern: register('Shift+/', showHelp); register('Mod+Shift+/', showHelp); register('Mod+Shift+=', zoomIn)
+        correct_pattern: register('?', showHelp); register('Mod+?', showHelp); register('Mod+=', zoomIn); register('Mod++', zoomIn)
         source: docs/guides/sensible-defaults.md#keys-match-the-character-the-user-types; src/_match.ts
         priority: MEDIUM
         status: active

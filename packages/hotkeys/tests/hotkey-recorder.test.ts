@@ -329,31 +329,32 @@ describe.each([1, Infinity])(
       expect(onRecord).toHaveBeenCalledExactlyOnceWith('S', expect.anything())
     })
 
-    it.each(['Ę', '@'])(
-      'replays shifted AltGraph logical recordings of %s',
-      (key) => {
-        const onRecord = vi.fn()
-        const recorder = createRecorder({
-          onRecord,
-          recordBy: 'key',
-          platform: 'windows',
-        })
-        recorder.start()
-        const event = keydown({
-          key,
-          code: 'KeyE',
-          ctrlKey: true,
-          altKey: true,
-          shiftKey: true,
-          altGraph: true,
-          target: document,
-        })
-        if (multi) recorder.commit()
-        const binding = onRecord.mock.calls[0]![0]
-        expect(binding).toBe(`Shift+${key}`)
-        expect(matchesKeyboardEvent(event, binding, 'windows')).toBe(true)
-      },
-    )
+    // A letter keeps Shift, and a symbol is written without it
+    it.each([
+      ['Ę', 'Shift+Ę'],
+      ['@', '@'],
+    ])('replays shifted AltGraph logical recordings of %s', (key, expected) => {
+      const onRecord = vi.fn()
+      const recorder = createRecorder({
+        onRecord,
+        recordBy: 'key',
+        platform: 'windows',
+      })
+      recorder.start()
+      const event = keydown({
+        key,
+        code: 'KeyE',
+        ctrlKey: true,
+        altKey: true,
+        shiftKey: true,
+        altGraph: true,
+        target: document,
+      })
+      if (multi) recorder.commit()
+      const binding = onRecord.mock.calls[0]![0]
+      expect(binding).toBe(expected)
+      expect(matchesKeyboardEvent(event, binding, 'windows')).toBe(true)
+    })
   },
 )
 

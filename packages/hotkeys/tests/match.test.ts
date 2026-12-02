@@ -13,6 +13,9 @@ import { parseHotkey } from '../src/parse'
 import type { KeyOptions } from '@tanstack/hotkeys-test-utils'
 import type { CanonicalModifier, HotkeyChord, HotkeyPlatform } from '../src'
 
+/** Shift with a symbol, such as `Shift+/`, is untyped but still matches. */
+const untyped = (hotkey: string) => hotkey as HotkeyChord
+
 /**
  * Creates a keydown event, inferring `code` for US letters and digits when it
  * isn't given. preventDefault and stopPropagation are spied on.
@@ -1399,9 +1402,9 @@ describe('matchesKeyboardEvent', () => {
       'Cmd+Shift+%s fires the binding that names Shift, and no other',
       (key, code) => {
         const event = cmdShift(key, code)
-        expect(matchesKeyboardEvent(event, `Mod+Shift+${key}`, 'mac')).toBe(
-          true,
-        )
+        expect(
+          matchesKeyboardEvent(event, untyped(`Mod+Shift+${key}`), 'mac'),
+        ).toBe(true)
         expect(matchesKeyboardEvent(event, `Mod+${key}`, 'mac')).toBe(false)
       },
     )
@@ -1419,9 +1422,9 @@ describe('matchesKeyboardEvent', () => {
       (key, code, shifted) => {
         const event = cmdShift(key, code)
         expect(matchesKeyboardEvent(event, `Mod+${shifted}`, 'mac')).toBe(true)
-        expect(matchesKeyboardEvent(event, `Mod+Shift+${shifted}`, 'mac')).toBe(
-          false,
-        )
+        expect(
+          matchesKeyboardEvent(event, untyped(`Mod+Shift+${shifted}`), 'mac'),
+        ).toBe(false)
         // The exact spelling ranks first
         expect(
           matchKeyboardEvent(
@@ -1446,7 +1449,11 @@ describe('matchesKeyboardEvent', () => {
         matchesKeyboardEvent(cmdShift('.', 'Period'), 'Mod+>', 'mac'),
       ).toBe(false)
       expect(
-        matchesKeyboardEvent(cmdShift(',', 'Comma'), 'Mod+Shift+,', 'mac'),
+        matchesKeyboardEvent(
+          cmdShift(',', 'Comma'),
+          untyped('Mod+Shift+,'),
+          'mac',
+        ),
       ).toBe(true)
     })
 
@@ -1520,13 +1527,17 @@ describe('matchesKeyboardEvent', () => {
         shiftKey: true,
         code: 'Slash',
       })
-      expect(matchesKeyboardEvent(help, 'Mod+Shift+/', 'windows')).toBe(true)
+      expect(
+        matchesKeyboardEvent(help, untyped('Mod+Shift+/'), 'windows'),
+      ).toBe(true)
       const zoom = createKeyboardEvent('+', {
         ctrlKey: true,
         shiftKey: true,
         code: 'Equal',
       })
-      expect(matchesKeyboardEvent(zoom, 'Mod+Shift+=', 'linux')).toBe(true)
+      expect(matchesKeyboardEvent(zoom, untyped('Mod+Shift+='), 'linux')).toBe(
+        true,
+      )
     })
 
     it('fires only the Shift registration when both are registered', () => {
@@ -1534,7 +1545,7 @@ describe('matchesKeyboardEvent', () => {
       const onComment = vi.fn()
       const onHelp = vi.fn()
       manager.register('Mod+/', onComment, { platform: 'mac' })
-      manager.register('Mod+Shift+/', onHelp, { platform: 'mac' })
+      manager.register(untyped('Mod+Shift+/'), onHelp, { platform: 'mac' })
       const press = {
         key: '/',
         code: 'Slash',
@@ -2029,9 +2040,9 @@ describe('matchesKeyboardEvent', () => {
       ['Nordic Shift++ (?) does not fire Shift+-', '?', 'Minus', 'Shift+-'],
     ] as const)('%s', (_, key, code, hotkey) => {
       for (const platform of ['windows', 'linux', 'mac'] as const) {
-        expect(matchesKeyboardEvent(shifted(key, code), hotkey, platform)).toBe(
-          false,
-        )
+        expect(
+          matchesKeyboardEvent(shifted(key, code), untyped(hotkey), platform),
+        ).toBe(false)
       }
     })
 
@@ -2078,7 +2089,9 @@ describe('matchesKeyboardEvent', () => {
         keyCode: 81,
       })
       expect(matchesKeyboardEvent(event, 'Shift+Q', 'windows')).toBe(true)
-      expect(matchesKeyboardEvent(event, 'Shift+;', 'windows')).toBe(false)
+      expect(matchesKeyboardEvent(event, untyped('Shift+;'), 'windows')).toBe(
+        false,
+      )
     })
 
     it('still fires the character it typed', () => {

@@ -11,7 +11,7 @@ type RegisterableHotkey =
   | RegisterableHotkeySequence;
 ```
 
-Defined in: [hotkey.types.ts:235](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L235)
+Defined in: [hotkey.types.ts:241](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L241)
 
 Anything that can be registered: a chord or a sequence, with each chord
 written as a string or an object.

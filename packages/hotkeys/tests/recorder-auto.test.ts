@@ -197,29 +197,6 @@ describe('recordBy: auto', () => {
       'Mod+?',
       '⌘ ?',
     ],
-    // Elsewhere Command may report the unshifted character, so Shift stays
-    [
-      'Dvorak macOS Cmd+Shift+/',
-      'mac',
-      { key: '/', code: 'BracketLeft', metaKey: true, shiftKey: true },
-      'Mod+Shift+/',
-      '⇧ ⌘ /',
-    ],
-    [
-      'German macOS Cmd+Shift+ß',
-      'mac',
-      { key: '?', code: 'Minus', metaKey: true, shiftKey: true },
-      'Mod+Shift+?',
-      '⇧ ⌘ ?',
-    ],
-    // Most layouts type `;` with Shift on the US `,` key, not `<`
-    [
-      'macOS Cmd+Shift+,',
-      'mac',
-      { key: ',', code: 'Comma', metaKey: true, shiftKey: true },
-      'Mod+Shift+,',
-      '⇧ ⌘ ,',
-    ],
     // The digit row with Control, Command or Alt is its digit, as matched
     [
       'AZERTY Ctrl+&',
@@ -392,6 +369,41 @@ describe('recordBy: auto', () => {
       { key: ',', code: 'NumpadDecimal' },
       '[NumpadDecimal]',
     ],
+    // Elsewhere Command may report the unshifted character, and Shift can't
+    // go with a symbol, so the key is recorded by its position
+    [
+      'Dvorak macOS Cmd+Shift+/',
+      'mac',
+      { key: '/', code: 'BracketLeft', metaKey: true, shiftKey: true },
+      'Mod+Shift+[BracketLeft]',
+    ],
+    [
+      'German macOS Cmd+Shift+ß',
+      'mac',
+      { key: '/', code: 'Minus', metaKey: true, shiftKey: true },
+      'Mod+Shift+[Minus]',
+    ],
+    [
+      'German macOS Cmd+Shift+-, which reports _',
+      'mac',
+      { key: '_', code: 'Slash', metaKey: true, shiftKey: true },
+      'Mod+Shift+[Slash]',
+    ],
+    // Most layouts type `;` with Shift on the US `,` key, not `<`
+    [
+      'macOS Cmd+Shift+,',
+      'mac',
+      { key: ',', code: 'Comma', metaKey: true, shiftKey: true },
+      'Mod+Shift+[Comma]',
+    ],
+    // A non-Latin letter is named by position, and `[` doesn't fire without
+    // Shift
+    [
+      'Russian Shift+Х',
+      'windows',
+      { key: 'Х', code: 'BracketLeft', shiftKey: true },
+      'Shift+[BracketLeft]',
+    ],
     // Shift+- would also fire on Shift+Minus, which types `_`
     [
       'Shift+numpad -',
@@ -424,11 +436,10 @@ describe('recordBy: auto', () => {
     expect(
       matchesKeyboardEvent(onWindows.event, onMac.hotkey!, 'windows'),
     ).toBe(true)
-    // The documented spelling fires on both too
-    expect(matchesKeyboardEvent(onMac.event, 'Mod+Shift+/', 'mac')).toBe(true)
-    expect(
-      matchesKeyboardEvent(onWindows.event, 'Mod+Shift+/', 'windows'),
-    ).toBe(true)
+    // A saved `Mod+Shift+/`, which the types reject, still fires on both
+    const saved = 'Mod+Shift+/' as HotkeyChord
+    expect(matchesKeyboardEvent(onMac.event, saved, 'mac')).toBe(true)
+    expect(matchesKeyboardEvent(onWindows.event, saved, 'windows')).toBe(true)
   })
 
   it('records a Shift+digit press the same way on macOS and Windows', () => {
@@ -533,6 +544,36 @@ describe('recordBy: auto', () => {
     }
   })
 
+  it('labels a macOS Cmd+Shift+symbol recording by position', () => {
+    // German Cmd+Shift+ß, which types `?` and reports `/`
+    const press = { key: '/', code: 'Minus', metaKey: true, shiftKey: true }
+    const { hotkey } = record(press, 'mac')
+    expect(hotkey).toBe('Mod+Shift+[Minus]')
+    // Without a layout map, the label is the US character at that position
+    expect(formatForDisplay(hotkey!, { platform: 'mac' })).toBe('⇧ ⌘ -')
+    const layoutMap = new Map([['Minus', 'ß']])
+    expect(formatForDisplay(hotkey!, { platform: 'mac', layoutMap })).toBe(
+      '⇧ ⌘ ß',
+    )
+  })
+
+  it('records a symbol AltGr typed with Shift without Shift', () => {
+    // Estonian AltGr+Shift+2 with the Windows key. Windows reports AltGr as
+    // Control+Alt, and a code can't match an AltGr press
+    const press = {
+      key: '@',
+      code: 'Digit2',
+      ctrlKey: true,
+      altKey: true,
+      shiftKey: true,
+      metaKey: true,
+      altGraph: true,
+    }
+    const { hotkey, event } = record(press, 'windows')
+    expect(hotkey).toBe('Meta+@')
+    expect(matchesKeyboardEvent(event, hotkey!, 'windows')).toBe(true)
+  })
+
   it('ignores a key on a modifier position', () => {
     const { hotkey, rejection } = record(
       { key: 'CapsLock', code: 'ControlLeft' },
@@ -566,6 +607,63 @@ describe('recordBy: auto', () => {
         conflictBehavior: 'error',
       }),
     ).toThrow(/already registered/)
+  })
+})
+
+// The types reject Shift with a symbol, so recording by key writes the symbol
+// alone, or the key's position where the press doesn't report what it typed.
+describe('recordBy: key with Shift and a symbol', () => {
+  it.each<[string, HotkeyPlatform, Press, string, string]>([
+    [
+      'Shift+/',
+      'windows',
+      { key: '?', code: 'Slash', shiftKey: true },
+      '?',
+      '?',
+    ],
+    [
+      'Ctrl+Shift+`',
+      'linux',
+      { key: '~', code: 'Backquote', ctrlKey: true, shiftKey: true },
+      'Mod+~',
+      'Ctrl+~',
+    ],
+    [
+      'Alt+Shift+/',
+      'windows',
+      { key: '?', code: 'Slash', altKey: true, shiftKey: true },
+      'Alt+?',
+      'Alt+?',
+    ],
+    [
+      'macOS Shift+/',
+      'mac',
+      { key: '?', code: 'Slash', shiftKey: true },
+      '?',
+      '?',
+    ],
+    // Shift doesn't change what a numpad operator types, so `Mod++` would
+    // also fire without Shift
+    [
+      'Ctrl+Shift+numpad +',
+      'windows',
+      { key: '+', code: 'NumpadAdd', ctrlKey: true, shiftKey: true },
+      'Mod+Shift+[NumpadAdd]',
+      'Ctrl+Shift+Numpad Add',
+    ],
+    // With Command, macOS may report the unshifted character
+    [
+      'macOS Cmd+Shift+/',
+      'mac',
+      { key: '/', code: 'Slash', metaKey: true, shiftKey: true },
+      'Mod+Shift+[Slash]',
+      '⇧ ⌘ /',
+    ],
+  ])('records %s', (_, platform, press, expected, label) => {
+    const { hotkey, event } = record(press, platform, { recordBy: 'key' })
+    expect(hotkey).toBe(expected)
+    expect(matchesKeyboardEvent(event, hotkey!, platform)).toBe(true)
+    expect(formatForDisplay(hotkey!, { platform })).toBe(label)
   })
 })
 
@@ -681,19 +779,19 @@ describe('app hotkey conflicts of a recorded hotkey', () => {
     expect(ids(store.findConflicts('search', hotkey!))).toEqual(['help'])
   })
 
-  it('finds a declared hotkey written another way, such as ? for Shift+/', () => {
+  it('finds a declared hotkey written another way, such as ? for Shift+[Slash]', () => {
     const store = newStore()
-    for (const recordBy of ['code', 'key'] as const) {
-      const { hotkey, event } = record(
-        { key: '?', code: 'Slash', shiftKey: true },
-        'windows',
-        { recordBy },
-      )
-      expect(ids(store.findConflicts('search', hotkey!))).toEqual([])
-      expect(ids(store.findConflicts('search', hotkey!, { event }))).toEqual([
-        'help',
-      ])
-    }
+    const press = { key: '?', code: 'Slash', shiftKey: true }
+    const { hotkey, event } = record(press, 'windows', { recordBy: 'code' })
+    expect(hotkey).toBe('Shift+[Slash]')
+    expect(ids(store.findConflicts('search', hotkey!))).toEqual([])
+    expect(ids(store.findConflicts('search', hotkey!, { event }))).toEqual([
+      'help',
+    ])
+    // Recording by key writes the symbol, as declared
+    const byKey = record(press, 'windows', { recordBy: 'key' })
+    expect(byKey.hotkey).toBe('?')
+    expect(ids(store.findConflicts('search', byKey.hotkey!))).toEqual(['help'])
   })
 
   it('follows the layout of the key press', () => {

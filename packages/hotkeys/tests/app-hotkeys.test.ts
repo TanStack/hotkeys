@@ -111,7 +111,7 @@ describe('defineAppHotkeys', () => {
     const combined = defineAppHotkeys({
       ...appHotkeys,
       ...profileHotkeys,
-      'help.open': { hotkey: 'Shift+?' },
+      'help.open': { hotkey: '?' },
       renamed: appHotkeys['nav.home'],
     })
 

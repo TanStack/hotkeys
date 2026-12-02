@@ -9,10 +9,11 @@ title: DisplayHotkeyChord
 type DisplayHotkeyChord = 
   | RegisterableHotkeyChord
   | ParsedHotkeyChord
-  | CanonicalModifier;
+  | ResolvableModifier;
 ```
 
-Defined in: [format.ts:81](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L81)
+Defined in: [format.ts:82](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L82)
 
 A single chord to display: a hotkey string, which includes single keys, a
-modifier on its own, a raw object such as `{ key }`, or a parsed hotkey.
+modifier on its own (including `Mod`, which resolves per platform), a raw
+object such as `{ key }`, or a parsed hotkey.

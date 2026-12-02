@@ -548,6 +548,15 @@ describe('formatForDisplay with single keys', () => {
     expect(formatForDisplay('Meta', { platform: 'linux' })).toBe('Super')
   })
 
+  it('resolves Mod on its own per platform', () => {
+    expect(formatForDisplay('Mod', { platform: 'mac' })).toBe('⌘')
+    expect(formatForDisplay('Mod', { platform: 'windows' })).toBe('Ctrl')
+    expect(formatForDisplay('Mod', { platform: 'linux' })).toBe('Ctrl')
+    expect(formatForDisplay(['Mod'], { platform: 'mac', parts: true })).toEqual(
+      [['⌘']],
+    )
+  })
+
   it('formats typed keys and keys from events', () => {
     expect(formatForDisplay('Escape')).toBe('Esc')
     expect(formatForDisplay('Escape', { useSymbols: false })).toBe('Escape')

@@ -119,6 +119,7 @@ describe('formatForAria', () => {
 
   it('returns undefined for a modifier alone', () => {
     expect(formatForAria('Shift', { platform: 'mac' })).toBe(undefined)
+    expect(formatForAria('Mod', { platform: 'mac' })).toBe(undefined)
     expect(formatForAria(hk('Control+Shift'), { platform: 'mac' })).toBe(
       undefined,
     )
