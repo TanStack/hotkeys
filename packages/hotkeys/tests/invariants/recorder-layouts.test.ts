@@ -120,6 +120,16 @@ describe.each(PLATFORMS)(
             log.add(`${label}: recorded invalid ${hotkey}`)
             continue
           }
+          // The types reject Shift with a symbol, such as `Shift+/`
+          const parsed = parseHotkey(hotkey, platform)
+          if (
+            parsed.shift &&
+            parsed.key !== undefined &&
+            !/^(\p{Letter}|[0-9])$/u.test(parsed.key) &&
+            [...parsed.key].length === 1
+          ) {
+            log.add(`${label}: recorded ${hotkey}, Shift with a symbol`)
+          }
           if (normalizeHotkey(hotkey, platform) !== hotkey) {
             log.add(`${label}: recorded ${hotkey}, which is not in normal form`)
           }
@@ -151,47 +161,82 @@ describe.each(PLATFORMS)(
 // A press with Shift records a chord that the same key without Shift doesn't
 // fire, so Cmd+Shift+key and Cmd+key can be bound apart on every layout.
 describe.each(PLATFORMS)('recorded chords with Shift on %s', (platform) => {
-  it('do not fire on the same key without Shift', () => {
-    const log = failureLog()
-    let checked = 0
-    for (const layout of layoutsFor(platform)) {
-      for (const code of layout.keys.keys()) {
-        for (let i = 0; i < 8; i++) {
-          const mods = { ctrl: !!(i & 1), alt: !!(i & 2), meta: !!(i & 4) }
-          const shifted = layoutPress(layout, code, { ...mods, shift: true })
-          const plain = layoutPress(layout, code, mods)
-          if (!shifted || !plain) continue
-          // Where Shift types the same character, as Canadian Shift+., the
-          // event can't tell the two apart. macOS Command can: it reports the
-          // unshifted character on a key whose Shift changes it.
-          if (
-            plain.init.key === shifted.init.key &&
-            !(platform === 'mac' && mods.meta && !mods.alt)
-          ) {
-            continue
-          }
-          const hotkey = hotkeyChordFromKeydown(
-            makeEvent('keydown', shifted.init),
-            platform,
+  it.each(['auto', 'key'] as const)(
+    'recordBy: %s records chords that do not fire on the same key without Shift',
+    (recordBy) => {
+      const log = failureLog()
+      let checked = 0
+      const check = (
+        label: string,
+        shifted: EventCase['init'],
+        plain: EventCase['init'],
+      ) => {
+        const hotkey = hotkeyChordFromKeydown(
+          makeEvent('keydown', shifted),
+          platform,
+          recordBy,
+        )
+        if (hotkey === null) return
+        checked++
+        // A stand-in match by position fires a hand-written chord the same
+        // way, as AZERTY `1` fires on `&`, so only a closer match counts
+        const { score } = matchKeyboardEvent(
+          makeEvent('keydown', plain),
+          parseHotkey(hotkey, platform),
+          platform,
+        )
+        if (score > 1) {
+          log.add(
+            `${label}: recorded ${hotkey}, which also fires without Shift`,
           )
-          if (hotkey === null) continue
-          checked++
-          // A stand-in match by position fires a hand-written chord the same
-          // way, as AZERTY `1` fires on `&`, so only a closer match counts
-          const { score } = matchKeyboardEvent(
-            makeEvent('keydown', plain.init),
-            parseHotkey(hotkey, platform),
-            platform,
-          )
-          if (score > 1) {
-            log.add(
-              `${shifted.label}: recorded ${hotkey}, which also fires without Shift`,
-            )
+        }
+      }
+      for (const layout of layoutsFor(platform)) {
+        for (const code of layout.keys.keys()) {
+          for (let i = 0; i < 8; i++) {
+            const mods = { ctrl: !!(i & 1), alt: !!(i & 2), meta: !!(i & 4) }
+            const shifted = layoutPress(layout, code, { ...mods, shift: true })
+            const plain = layoutPress(layout, code, mods)
+            if (!shifted || !plain) continue
+            // Where Shift types the same character, as Canadian Shift+., the
+            // event can't tell the two apart. macOS Command can: it reports the
+            // unshifted character on a key whose Shift changes it.
+            if (
+              plain.init.key === shifted.init.key &&
+              !(platform === 'mac' && mods.meta && !mods.alt)
+            ) {
+              continue
+            }
+            check(shifted.label, shifted.init, plain.init)
           }
         }
       }
-    }
-    expect(log.report()).toEqual([])
-    expect(checked).toBeGreaterThan(1000)
-  })
+      // Shift doesn't change what a numpad operator types, but its code is
+      // known, so the recording can still keep the two presses apart
+      for (const code of [
+        'NumpadAdd',
+        'NumpadSubtract',
+        'NumpadMultiply',
+        'NumpadDivide',
+      ]) {
+        const key = NUMPAD[code]![0]
+        for (let i = 0; i < 8; i++) {
+          const plain = {
+            key,
+            code,
+            ctrlKey: !!(i & 1),
+            altKey: !!(i & 2),
+            metaKey: !!(i & 4),
+          }
+          check(
+            `${platform} Shift+${code} ${JSON.stringify(plain)}`,
+            { ...plain, shiftKey: true },
+            plain,
+          )
+        }
+      }
+      expect(log.report()).toEqual([])
+      expect(checked).toBeGreaterThan(1000)
+    },
+  )
 })

@@ -1,5 +1,6 @@
 import { expect, test } from '../support/fixtures'
 import type { Page } from '@playwright/test'
+import type { RegisterableHotkey } from '../../packages/hotkeys/src'
 
 // Playwright's keyboard has a built-in US layout and does not go through the
 // operating system, so it cannot type what macOS Option or Command make a key
@@ -76,7 +77,9 @@ test.describe('keys as macOS reports them', () => {
     await press(page, shifted)
     expect(await hk.firedNames()).toEqual([])
 
-    await hk.register('help', 'Mod+Shift+/', { platform: 'mac' })
+    // The types reject `Mod+Shift+/`, but a saved one still fires
+    const saved = 'Mod+Shift+/' as RegisterableHotkey
+    await hk.register('help', saved, { platform: 'mac' })
     await press(page, shifted)
     await press(page, { key: '/', code: 'Slash', keyCode: 191, metaKey: true })
     expect(await hk.firedNames()).toEqual(['help', 'comment'])

@@ -11,9 +11,10 @@ import type {
   RawHotkeyChord,
 } from '../../src'
 
+// `ا` stands in for a custom key set with a letter that has no case
 declare module '../../src' {
   interface Register {
-    keys: GermanKeys | FrenchKeys
+    keys: GermanKeys | FrenchKeys | 'ا'
   }
 }
 
@@ -21,7 +22,8 @@ type Equal<A, B> =
   (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2
     ? true
     : false
-const layoutKeysAreRegistered: Equal<LayoutKey, GermanKeys | FrenchKeys> = true
+const layoutKeysAreRegistered: Equal<LayoutKey, GermanKeys | FrenchKeys | 'ا'> =
+  true
 
 const manager = getHotkeyManager()
 const noop = () => {}
@@ -52,6 +54,18 @@ manager.register('`', noop)
 manager.register('Mod+Ñ', noop)
 // @ts-expect-error letters are written uppercase, as A-Z are
 manager.register('Mod+ö', noop)
+
+// Shift goes with letters, never with a symbol
+manager.register('Shift+Ä', noop)
+manager.register('Mod+Shift+É', noop)
+manager.register('Shift+ß', noop)
+manager.register('Mod+Shift+ا', noop)
+// @ts-expect-error Shift on `§` types a different symbol on each layout
+manager.register('Shift+§', noop)
+// @ts-expect-error Shift on `°` types a different symbol on each layout
+manager.register('Alt+Shift+°', noop)
+// @ts-expect-error the same holds with Mod
+manager.register('Mod+Shift+§', noop)
 
 const chord: HotkeyChord = 'Control+Alt+Ö'
 const key: Key = 'Ä'

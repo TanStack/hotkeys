@@ -5,16 +5,20 @@ import {
   normalizeKeyName,
   validateHotkey,
 } from '../src'
-import type { HotkeyChord, LayoutKey, PunctuationKey, UsKeys } from '../src'
+import type { HotkeyChord, LayoutKey, SymbolKey, UsKeys } from '../src'
 import type * as KeySets from '../src/key-sets'
+import type { BuiltInLayoutKey } from '../src/key-sets/_all'
 
 // tests/register-keys checks a program that registers keys. This one doesn't.
 it('accepts the US QWERTY keys when no keys are registered', () => {
   expectTypeOf<LayoutKey>().toEqualTypeOf<UsKeys>()
-  expectTypeOf<UsKeys>().toEqualTypeOf<PunctuationKey>()
+  expectTypeOf<UsKeys>().toEqualTypeOf<SymbolKey>()
   expectTypeOf<'Mod+/' | 'Mod+[' | '\\'>().toExtend<HotkeyChord>()
   expectTypeOf<Extract<'Mod+Ö' | 'ß' | 'Mod+É', HotkeyChord>>().toBeNever()
 })
+
+/** Mirrors UncasedLetterKey in key.types.ts. */
+const UNCASED_LETTER_KEYS = ['ß', 'ª', 'º', ...'אבגדהוזחטיכךלמםנןסעפףצץקרשת']
 
 // The sets are types only, so this file lists them again. Each list must have
 // exactly the keys of its type: editing a set without this file, or this file
@@ -928,6 +932,13 @@ const KEY_SETS = {
 
 // Letters each layout types only with Shift. Letters match Shift exactly, so
 // these are bound with Shift.
+// The types leave the symbols of these sets out of the keys Shift can go with
+it('lists every key set in BuiltInLayoutKey', () => {
+  expectTypeOf<BuiltInLayoutKey>().toEqualTypeOf<
+    UsKeys | (typeof KEY_SETS)[keyof typeof KEY_SETS][number]
+  >()
+})
+
 const SHIFT_LETTERS: Partial<Record<keyof typeof KEY_SETS, Array<string>>> = {
   SwissGerman: ['Ç', 'È', 'É', 'À'],
   Spanish: ['ª'],
@@ -953,6 +964,20 @@ describe.each(Object.entries(KEY_SETS))('%sKeys', (name, keys) => {
         expect(
           formatForDisplay(hotkey as never, { platform: 'windows' }),
         ).toContain(key)
+      }
+    }
+  })
+
+  // Letters without a one-character capital are listed in UncasedLetterKey in
+  // key.types.ts, because types can't tell them from symbols by case.
+  it('lists each letter without a one-character capital in UncasedLetterKey', () => {
+    for (const key of keys) {
+      const upper = key.toUpperCase()
+      if (
+        /^\p{Letter}$/u.test(key) &&
+        (upper === key.toLowerCase() || [...upper].length !== 1)
+      ) {
+        expect(UNCASED_LETTER_KEYS, key).toContain(key)
       }
     }
   })

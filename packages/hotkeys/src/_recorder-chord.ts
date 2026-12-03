@@ -10,7 +10,7 @@ import {
 import { isAsciiLetter, isLatinLetter, isPrintableKey } from './_keys'
 import { matchKeyboardEvent } from './_match'
 import { isSingleLetterKey } from './constants'
-import { normalizeHotkey, parseKeyboardEvent } from './parse'
+import { normalizeHotkey, parseHotkey, parseKeyboardEvent } from './parse'
 import type { RecorderKeyMode, RecorderRejection } from './hotkey-recorder'
 import type { HotkeyChord } from './hotkey.types'
 import type { HotkeyPlatform } from './platform'
@@ -21,7 +21,12 @@ import type { HotkeyPlatform } from './platform'
  * - `'auto'` records the key by name when the press has one, and its physical
  *   code otherwise.
  * - `'code'` always records the physical code.
- * - `'key'` always records the character or key name the press produced.
+ * - `'key'` records the character or key name the press produced.
+ *
+ * `'auto'` and `'key'` write a symbol without Shift, as the types require:
+ * Shift+/ records `?`. Where the symbol alone wouldn't fire on the press, or
+ * might also fire without Shift, the key is recorded by its position instead,
+ * such as `Mod+Shift+[BracketLeft]` for Dvorak Cmd+Shift+/.
  *
  * Returns null for composition, modifier-only input, and a press the mode
  * can't record: a modifier position or unusable physical input by code, or an
@@ -31,6 +36,68 @@ export function hotkeyChordFromKeydown(
   event: KeyboardEvent,
   platform: HotkeyPlatform,
   recordBy: RecorderKeyMode = 'auto',
+): HotkeyChord | null {
+  const chord = chordFromKeydown(event, platform, recordBy)
+  return chord && withoutShiftedSymbol(chord, event, platform)
+}
+
+/**
+ * Symbols that macOS reports with Command only when Shift typed them, on every
+ * macOS layout in tests/fixtures/layout-table.json. Command ignores Shift on
+ * some keys and reports their unshifted character, as Swedish Cmd+Shift+<
+ * reports `<`, so other symbols such as `<` and `+` aren't listed.
+ */
+const MAC_COMMAND_SHIFTED_SYMBOLS = new Set('?:>_%&()!|^~{}')
+
+/**
+ * Rewrites a chord with Shift and a symbol, which the types reject. The symbol
+ * alone is kept when it fires on the press. The key's position is recorded
+ * instead when the symbol alone doesn't fire, or when it might also fire
+ * without Shift: with Command on macOS, which may report the unshifted
+ * character, unless the symbol is one macOS reports only with Shift, and on
+ * the numpad, where Shift doesn't change what an operator types. AltGr
+ * presses, which a position can't match, keep the symbol alone.
+ */
+function withoutShiftedSymbol(
+  chord: HotkeyChord,
+  event: KeyboardEvent,
+  platform: HotkeyPlatform,
+): HotkeyChord | null {
+  const parsed = parseHotkey(chord, platform)
+  if (!parsed.shift || parsed.key === undefined || !isSymbol(parsed.key)) {
+    return chord
+  }
+  const symbol = { ...parsed, shift: false }
+  const symbolFires = matchKeyboardEvent(event, symbol, platform).matched
+  const shiftUnknown =
+    (platform === 'mac' &&
+      parsed.meta &&
+      !MAC_COMMAND_SHIFTED_SYMBOLS.has(parsed.key)) ||
+    /^Numpad/.test(event.code)
+  if (symbolFires && !shiftUnknown) return normalizeHotkey(symbol, platform)
+  const { ctrl, shift, alt, meta } = parsed
+  if (
+    hasUsableCode(event) &&
+    !isModifierCode(event.code) &&
+    !normalizeKeyboardEvent(event, platform).altGraph
+  ) {
+    return normalizeHotkey(
+      { ctrl, shift, alt, meta, code: event.code },
+      platform,
+    )
+  }
+  return symbolFires ? normalizeHotkey(symbol, platform) : null
+}
+
+/** A one-character key other than a letter or digit, such as `?` or `§`. */
+function isSymbol(key: string): boolean {
+  return [...key].length === 1 && !/^(\p{Letter}|[0-9])$/u.test(key)
+}
+
+function chordFromKeydown(
+  event: KeyboardEvent,
+  platform: HotkeyPlatform,
+  recordBy: RecorderKeyMode,
 ): HotkeyChord | null {
   const normalized = normalizeKeyboardEvent(event, platform)
   if (normalized.isComposing || isModifierPress(event)) return null
@@ -44,8 +111,9 @@ export function hotkeyChordFromKeydown(
     // for the key and also fires with Shift.
     const digitRow = /^Digit/.test(event.code) && (ctrl || meta || alt)
     // With Command, macOS may report the unshifted character, as Dvorak
-    // Cmd+Shift+/ reports `/`, so Shift stays unless the key was read at its
-    // US position: Cmd+Shift+/ on the US `/` key is `Mod+?`.
+    // Cmd+Shift+/ reports `/`, so Shift stays, and withoutShiftedSymbol
+    // records the key's position, unless the key was read at its US position:
+    // Cmd+Shift+/ on the US `/` key is `Mod+?`.
     const keepShift =
       digitRow || (platform === 'mac' && meta && !alt && key === normalized.key)
     // A name is only kept when it fires for the press that recorded it.

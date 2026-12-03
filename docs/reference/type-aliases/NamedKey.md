@@ -11,6 +11,6 @@ type NamedKey =
   | typeof LOGICAL_ONLY_NAMED_KEYS[number];
 ```
 
-Defined in: [key.types.ts:170](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L170)
+Defined in: [key.types.ts:172](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L172)
 
 Additional named logical keys, including media, browser, lock, and input-mode keys.

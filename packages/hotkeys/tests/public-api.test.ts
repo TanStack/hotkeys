@@ -4,7 +4,7 @@ import type {
   DisplayHotkey,
   HotkeySequenceRegistration,
   MultiHotkeyChordHandler,
-  NonPunctuationKey,
+  NonSymbolKey,
   NormalizedKeyboardEvent,
   SingleModifierHotkeyChord,
   Target,
@@ -12,7 +12,7 @@ import type {
 
 it('exports shared types without exposing internal runtime helpers', () => {
   expectTypeOf<NormalizedKeyboardEvent['code']>().toBeString()
-  expectTypeOf<'F24'>().toExtend<NonPunctuationKey>()
+  expectTypeOf<'F24'>().toExtend<NonSymbolKey>()
   expectTypeOf<'Mod+[KeyS]'>().toExtend<SingleModifierHotkeyChord>()
   expectTypeOf<'Mod+[KeyS]'>().toExtend<DisplayHotkey>()
   expectTypeOf<{}>().toExtend<MultiHotkeyChordHandler>()

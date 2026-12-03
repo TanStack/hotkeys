@@ -15,7 +15,7 @@ A hotkey on a key that only one layout types fires only for users of that layout
 - `Mod+S` fires on a Russian layout, where that key types `ы`.
 - `Mod+;` fires on German Ctrl+Ö and Spanish Ctrl+Ñ, which sit in the same position.
 - On Greek, Cyrillic, and Hebrew layouts, bind `Mod+A`, not `Mod+Ф`. It fires on the same key, and keeps working after the user switches to a Latin layout.
-- US punctuation that a layout types with Shift, such as `/` on German, can't match while Command is held on macOS. [Sensible Defaults](../../../guides/sensible-defaults.md#keys-match-the-character-the-user-types) explains why, and which hotkey to add.
+- A US symbol that a layout types with Shift, such as `/` on German, can't match while Command is held on macOS. [Sensible Defaults](../../../guides/sensible-defaults.md#keys-match-the-character-the-user-types) explains why, and which hotkey to add.
 
 Register a layout when the key itself matters, such as a single-key `ß` shortcut, or a shortcut that your German interface labels with `Ö`.
 
@@ -57,7 +57,7 @@ Glint applies the registration to templates, so `ember-tsc` reports the `Mod+Ñ`
 - The sets replace the US keys. Keep `UsKeys` in the union to keep them. With `keys: GermanKeys` alone, `Mod+[` is a type error, because German types `[` only with AltGr or Option.
 - A to Z, 0 to 9, named keys such as `Escape` and `F1`, and physical codes such as `[KeyS]` type-check under every registration.
 - Write letters in uppercase, as you do for A to Z: `Mod+Ö`, not `Mod+ö`. `ß` and the Turkish `ı` stay as typed.
-- Letters match Shift exactly. A letter that your layout types with Shift, such as Turkish `İ` or Swiss German `È`, needs Shift in the hotkey: `Shift+İ`. Symbols typed with Shift don't: German types `§` with Shift+3, and `§` matches it.
+- Letters match Shift exactly. A letter that your layout types with Shift, such as Turkish `İ` or Swiss German `È`, needs Shift in the hotkey: `Shift+İ`. Symbols typed with Shift don't: German types `§` with Shift+3, and `§` matches it. The types reject `Shift+§`, as they reject `Shift` with any symbol.
 - The recorder records whatever the user presses, which can be a key outside your registered sets.
 
 ## Available key sets

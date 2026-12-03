@@ -38,8 +38,14 @@ import type { HotkeyPlatform } from './platform'
  *   and decimal key, and Shift with a numpad operator.
  * - `'code'`: always by physical code, such as `Mod+[KeyS]`. The hotkey names
  *   a position on the keyboard, whatever that key types.
- * - `'key'`: always by the character or key name the press produced, such as
+ * - `'key'`: by the character or key name the press produced, such as
  *   `Alt+ß` for macOS Option+S.
+ *
+ * `'auto'` and `'key'` never write Shift with a symbol, which the types
+ * reject: Shift+/ records `?`. Where the symbol alone wouldn't fire on the
+ * press, or macOS Command may have reported the unshifted character, they
+ * record the key's position instead: Dvorak Cmd+Shift+/ records
+ * `Mod+Shift+[BracketLeft]`.
  */
 export type RecorderKeyMode = 'auto' | 'code' | 'key'
 

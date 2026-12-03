@@ -25,7 +25,7 @@ import {
 import { normalizeHotkey, parseHotkey } from './parse'
 import { detectPlatform } from './platform'
 import type { ParsedHotkeyChord, RegisterableHotkeyChord } from './hotkey.types'
-import type { CanonicalModifier } from './key.types'
+import type { CanonicalModifier, ResolvableModifier } from './key.types'
 import type { HotkeyPlatform } from './platform'
 
 /**
@@ -76,12 +76,13 @@ function formatParsedChord(parsed: ParsedHotkeyChord): string {
 
 /**
  * A single chord to display: a hotkey string, which includes single keys, a
- * modifier on its own, a raw object such as `{ key }`, or a parsed hotkey.
+ * modifier on its own (including `Mod`, which resolves per platform), a raw
+ * object such as `{ key }`, or a parsed hotkey.
  */
 export type DisplayHotkeyChord =
   | RegisterableHotkeyChord
   | ParsedHotkeyChord
-  | CanonicalModifier
+  | ResolvableModifier
 
 /** A hotkey to display: a chord or a sequence of chords. */
 export type DisplayHotkey =

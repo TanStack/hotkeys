@@ -9,7 +9,7 @@ title: RegisterableHotkeySequence
 type RegisterableHotkeySequence = ReadonlyArray<RegisterableHotkeyChord>;
 ```
 
-Defined in: [hotkey.types.ts:229](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L229)
+Defined in: [hotkey.types.ts:234](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L234)
 
 A sequence whose steps are chord strings or chord objects, such as
 `['G', { key: 'H', shift: true }]`.

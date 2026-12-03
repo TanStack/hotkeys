@@ -637,7 +637,7 @@ export interface HotkeyScopesState {
    */
   suspended: ReadonlyArray<string>
   /**
-   * Whether character key shortcuts, such as `K` or `Shift+/`, are suspended
+   * Whether character key shortcuts, such as `K` or `?`, are suspended
    * by `suspendCharacterKeys`. Hotkeys on an element other than the body or the
    * root element are not suspended.
    */
@@ -1230,8 +1230,11 @@ export class HotkeyManager {
         ) {
           warnedOnMac.add(text)
           const usKey = '1234567890,.'[index]
+          // Shift can't go with a symbol, so `,` and `.` are named by position
+          const withShift =
+            index < 10 ? 'that key' : index === 10 ? '[Comma]' : '[Period]'
           console.warn(
-            `[hotkeys] '${text}' does not fire on a US Mac keyboard, where Command+Shift+${usKey} reports '${usKey}'. Register it with Shift and that key too.`,
+            `[hotkeys] '${text}' does not fire on a US Mac keyboard, where Command+Shift+${usKey} reports '${usKey}'. Register it with Shift and ${withShift} too.`,
           )
         }
       }

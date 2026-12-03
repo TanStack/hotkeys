@@ -170,7 +170,7 @@ describe('registering a hotkey with an unknown key name', () => {
       manager.register(hotkey, () => {}, { platform: 'mac' })
     expect(warn).toHaveBeenCalledTimes(3)
     expect(warn).toHaveBeenLastCalledWith(
-      "[hotkeys] 'Mod+<' does not fire on a US Mac keyboard, where Command+Shift+, reports ','. Register it with Shift and that key too.",
+      "[hotkeys] 'Mod+<' does not fire on a US Mac keyboard, where Command+Shift+, reports ','. Register it with Shift and [Comma] too.",
     )
     warn.mockClear()
     // The matcher maps the other symbols back, elsewhere the character

@@ -244,7 +244,7 @@ describeLayouts('UK', {
         parsed: 'Shift+£',
         recorded: '£',
         recordedByCode: 'Shift+[Digit3]',
-        recordedByKey: 'Shift+£',
+        recordedByKey: '£',
         label: 'Shift+3',
       },
       {
@@ -309,7 +309,7 @@ describeLayouts('Brazilian ABNT2', {
         parsed: 'Shift+?',
         recorded: '?',
         recordedByCode: 'Shift+[IntlRo]',
-        recordedByKey: 'Shift+?',
+        recordedByKey: '?',
       },
       {
         keys: 'Control+IntlRo',

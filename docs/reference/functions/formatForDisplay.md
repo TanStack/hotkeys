@@ -11,7 +11,7 @@ title: formatForDisplay
 function formatForDisplay(hotkey, options): string[][];
 ```
 
-Defined in: [format.ts:141](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L141)
+Defined in: [format.ts:142](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L142)
 
 Formats a hotkey for display in a user interface.
 
@@ -85,7 +85,7 @@ formatForDisplay(['G', 'H'])
 function formatForDisplay(hotkey, options): string[];
 ```
 
-Defined in: [format.ts:145](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L145)
+Defined in: [format.ts:146](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L146)
 
 Formats a hotkey for display in a user interface.
 
@@ -159,7 +159,7 @@ formatForDisplay(['G', 'H'])
 function formatForDisplay(hotkey, options?): string;
 ```
 
-Defined in: [format.ts:149](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L149)
+Defined in: [format.ts:150](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L150)
 
 Formats a hotkey for display in a user interface.
 
@@ -233,7 +233,7 @@ formatForDisplay(['G', 'H'])
 function formatForDisplay(hotkey, options): string | string[] | string[][];
 ```
 
-Defined in: [format.ts:153](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L153)
+Defined in: [format.ts:154](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L154)
 
 Formats a hotkey for display in a user interface.
 
