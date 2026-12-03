@@ -1,5 +1,12 @@
 # @tanstack/solid-hotkeys
 
+## 0.29.1
+
+### Patch Changes
+
+- Updated dependencies [[`e3c5fde`](https://github.com/TanStack/hotkeys/commit/e3c5fdec4fd5a539a93a1d7b1b979ff06a470501)]:
+  - @tanstack/hotkeys@0.42.1
+
 ## 0.29.0
 
 ### Minor Changes

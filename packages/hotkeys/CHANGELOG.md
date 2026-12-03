@@ -1,5 +1,11 @@
 # @tanstack/hotkeys
 
+## 0.42.1
+
+### Patch Changes
+
+- [#340](https://github.com/TanStack/hotkeys/pull/340) [`e3c5fde`](https://github.com/TanStack/hotkeys/commit/e3c5fdec4fd5a539a93a1d7b1b979ff06a470501) - The `hotkeys-core` skill now says how focus leaves an open overlay, and that a global `Escape` hotkey guarded by an exclusive scope also needs `ignoreDefaultPrevented: true` next to libraries such as Radix UI. `hasActiveRegistration` reuses the Escape rule's ancestor check, with no change in behavior.
+
 ## 0.42.0
 
 ### Minor Changes
