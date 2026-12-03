@@ -9,6 +9,6 @@ title: Hotkey
 type Hotkey = HotkeyChord | HotkeySequence;
 ```
 
-Defined in: [hotkey.types.ts:224](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L224)
+Defined in: [hotkey.types.ts:225](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L225)
 
 A hotkey: one chord (`'Mod+S'`) or a sequence of chords (`['G', 'G']`).

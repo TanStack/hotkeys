@@ -1,4 +1,9 @@
-import type { CanonicalModifier, Key, LogicalKey } from './key.types'
+import type {
+  CanonicalModifier,
+  Key,
+  LogicalKey,
+  ShiftableKey,
+} from './key.types'
 
 /** An element, document, or window that hotkeys can listen on. */
 export type Target = HTMLElement | Document | Window
@@ -9,10 +14,6 @@ export type HotkeyEventType = 'keydown' | 'keyup'
 // =============================================================================
 // HotkeyChord Types
 // =============================================================================
-
-// Shift takes any `Key` for the 0.41 patch line, because 0.41.0 reached
-// adapter users as a patch (issue #335). The next minor release limits Shift
-// to `ShiftableKey` again.
 
 /**
  * Single modifier + key combinations.
@@ -28,7 +29,7 @@ export type HotkeyEventType = 'keydown' | 'keyup'
 export type SingleModifierHotkeyChord =
   | `Control+${Key}`
   | `Alt+${Key}`
-  | `Shift+${Key}`
+  | `Shift+${ShiftableKey}`
   | `Meta+${Key}`
   | `Mod+${Key}`
 
@@ -43,13 +44,13 @@ export type SingleModifierHotkeyChord =
  */
 export type TwoModifierHotkeyChord =
   | `Control+Alt+${Key}`
-  | `Control+Shift+${Key}`
+  | `Control+Shift+${ShiftableKey}`
   | `Control+Meta+${Key}`
-  | `Alt+Shift+${Key}`
+  | `Alt+Shift+${ShiftableKey}`
   | `Alt+Meta+${Key}`
   | `Mod+Alt+${Key}`
-  | `Shift+Meta+${Key}`
-  | `Mod+Shift+${Key}`
+  | `Shift+Meta+${ShiftableKey}`
+  | `Mod+Shift+${ShiftableKey}`
 
 /**
  * Three modifier + key combinations.
@@ -61,11 +62,11 @@ export type TwoModifierHotkeyChord =
  *   - `Mod+Shift+Meta` duplicates `Meta` on macOS (Mod = Meta)
  */
 export type ThreeModifierHotkeyChord =
-  | `Control+Alt+Shift+${Key}`
+  | `Control+Alt+Shift+${ShiftableKey}`
   | `Control+Alt+Meta+${Key}`
-  | `Control+Shift+Meta+${Key}`
-  | `Alt+Shift+Meta+${Key}`
-  | `Mod+Alt+Shift+${Key}`
+  | `Control+Shift+Meta+${ShiftableKey}`
+  | `Alt+Shift+Meta+${ShiftableKey}`
+  | `Mod+Alt+Shift+${ShiftableKey}`
 
 /**
  * Four modifier + key combinations.
@@ -79,7 +80,7 @@ export type ThreeModifierHotkeyChord =
  * - `Mod+Control+Alt+Shift` → duplicates `Control` on Windows/Linux
  * - `Mod+Alt+Shift+Meta` → duplicates `Meta` on macOS
  */
-export type FourModifierHotkeyChord = `Control+Alt+Shift+Meta+${Key}`
+export type FourModifierHotkeyChord = `Control+Alt+Shift+Meta+${ShiftableKey}`
 
 /**
  * A type-safe hotkey string.

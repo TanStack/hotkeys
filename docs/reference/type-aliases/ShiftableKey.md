@@ -12,7 +12,7 @@ type ShiftableKey =
   | PhysicalKey;
 ```
 
-Defined in: [key.types.ts:362](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L362)
+Defined in: [key.types.ts:347](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L347)
 
 The keys a hotkey string can combine with `Shift`: letters, digits, named
 keys such as `Tab`, and physical keys. From `LayoutKey`, the symbols of the
@@ -26,6 +26,3 @@ changes which symbol a key types and layouts put symbols on different keys:
 Write the symbol Shift types, such as `?`, or name the physical key, such as
 `Shift+[Slash]`. The rule holds with every other modifier too: write
 `Mod+?`, not `Mod+Shift+/`.
-
-Hotkey string types in the 0.41 patch line accept any key after `Shift`.
-The next minor release limits `Shift` to these keys.

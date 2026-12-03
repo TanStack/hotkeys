@@ -2069,15 +2069,15 @@
       "evidence": ["docs/framework/vue/reference/index.md"]
     },
     "source:docs/reference/index.md": {
-      "fingerprint": "91e6c2a45e1fe3cb2c1ed13184d65699e8ce2135bbf797bc37d1fc866301f3a7",
+      "fingerprint": "3b0a7f104655b4402d03867364eac3249e553706b48f5d7bf7cd047abb6d8f55",
       "snapshot": {
-        "docs/reference/index.md": "8cdd54b6b39b4f8748dabea95f3221b456eb3d52cfc3d2d194e2e414aa31cbfb"
+        "docs/reference/index.md": "d5783312e22b002b424c29f836990b96735121d6883e304d3b7bc08f723f94f4"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/index.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/index.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/HotkeyRegistrationStatus.md": {
@@ -2694,15 +2694,15 @@
       ]
     },
     "source:docs/reference/type-aliases/Target.md": {
-      "fingerprint": "a2dd0f2c761b2ffad8bbb14b82903e48c2977e92bcbb189bea349a812639935f",
+      "fingerprint": "c72891039ad33035c67b7cfb3d75d713bcddb9566681eb03c26ac942c7c1c6df",
       "snapshot": {
-        "docs/reference/type-aliases/Target.md": "4f2c82f309c040037439ebec193dbf681ca8236c4a46c288404d67bffe32aa2e"
+        "docs/reference/type-aliases/Target.md": "7615a196810443a3fccda7b1a1949f0179cb0a39df6586ab2587fb3c81199d3c"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/Target.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/Target.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:packages/hotkeys/src/_event-target.ts": {
@@ -11809,27 +11809,27 @@
       ]
     },
     "source:docs/reference/type-aliases/PhysicalKeyCode.md": {
-      "fingerprint": "921837a7f6b6083bb1e100e946e06da54a6f7abe946bbd9b9329ed779734df98",
+      "fingerprint": "90cccb1c270ddcb09099c1125c5d991cb033f75a5b66f872395e729ded30a62d",
       "snapshot": {
-        "docs/reference/type-aliases/PhysicalKeyCode.md": "9a58bec1c914e0d0e9975ba4de77691fd1d922a5654f143cdc827a2d6deda19f"
+        "docs/reference/type-aliases/PhysicalKeyCode.md": "1a897492090aaa5e39257cd76de469af390faa4ec4a0ec6453aa4d77a55b001b"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/PhysicalKeyCode.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/PhysicalKeyCode.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:packages/hotkeys/src/key.types.ts": {
-      "fingerprint": "54784dfe0b7e20bf5e1416e1fd9e80d22e44b65d7a67fa9230f7a52621891dfc",
+      "fingerprint": "b1b0cbdaf2c5a6707400cf7da41d54d24fabf1c39dd8d864bba3d807b39cb2a4",
       "snapshot": {
-        "packages/hotkeys/src/key.types.ts": "5eab202602b2c99dd77deca449a7fac712eefd3a53506c6294113df7d4304a72"
+        "packages/hotkeys/src/key.types.ts": "8306cba73c73082fd0fd7a8106c015a9a5eac33258f79cdd60418a0fd365ab53"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: packages/hotkeys/src/key.types.ts at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: packages/hotkeys/src/key.types.ts at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:packages/hotkeys/src/parse.ts": {
@@ -13154,15 +13154,15 @@
       ]
     },
     "source:docs/reference/interfaces/HotkeyChordCallbackContext.md": {
-      "fingerprint": "d8f19d634a2bbf8dd76b299261de9a951ba8b28a969aa9eb59a4b6425dec9d90",
+      "fingerprint": "94fd7ccf9e5bbad0e9c1d9ede48c46457833a9e584ca009333b54b183e4c18a3",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyChordCallbackContext.md": "ac8706e561931b3f126726419fb62d6968486238f903f1c8714860c3e5c2869a"
+        "docs/reference/interfaces/HotkeyChordCallbackContext.md": "f34f479a491e9d0a250ebee4adcbfbbaf585580e0822f07ecb34e435aec2dfec"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/interfaces/HotkeyChordCallbackContext.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/interfaces/HotkeyChordCallbackContext.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/interfaces/HotkeyConflict.md": {
@@ -13178,63 +13178,63 @@
       ]
     },
     "source:docs/reference/interfaces/HotkeyMeta.md": {
-      "fingerprint": "672798c6c40887d4b48effcda38170f0805bf07278b14268d5914ff1a4c19dcb",
+      "fingerprint": "de79584dfd6314df8cfb188072a257f41131c75b02a8f1b7bc3d8a3c13f091b1",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyMeta.md": "d21193f79a60645aea7ad2fbd9803945eba5131c922eb06ae922f534dd029881"
+        "docs/reference/interfaces/HotkeyMeta.md": "67f3b2667982b9105cf3ec933480b5cfd9667b732cb0e5970ced79f64ff13046"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/interfaces/HotkeyMeta.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/interfaces/HotkeyMeta.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/interfaces/HotkeySequenceCallbackContext.md": {
-      "fingerprint": "163c6e8d5c4360a4b84e7ed58079dc49fe82bdf2eaaa2cb53c217bfdece8e0d0",
+      "fingerprint": "7d2cf86de58cf478d8db11ff98fa895a2fee31de90bcf7613d2001415ecacf18",
       "snapshot": {
-        "docs/reference/interfaces/HotkeySequenceCallbackContext.md": "1ae618b28e25606a9576d730996c71b4d4d932126e0a61c8a180323ff2a17ac6"
+        "docs/reference/interfaces/HotkeySequenceCallbackContext.md": "a5855ea603ee33e71c1636770de7035c92b7b110ec5cae2c070a1bb370cdd2fd"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/interfaces/HotkeySequenceCallbackContext.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/interfaces/HotkeySequenceCallbackContext.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/interfaces/NormalizedKeyboardEvent.md": {
-      "fingerprint": "e7128aefe8941ae921a34c772087080584e8102d3774e797001da3ad2cbfa35d",
+      "fingerprint": "1b28e832e0c7a5a7c22dbe86fa256e64582d9177ff11f314d06ea4d617f8707f",
       "snapshot": {
-        "docs/reference/interfaces/NormalizedKeyboardEvent.md": "7aca41d8d4e46acb1ec754c9e6dd96d38b6df2b7c988662aa337d3ce34500058"
+        "docs/reference/interfaces/NormalizedKeyboardEvent.md": "8502629898143150d3d8ea9f8498008e93ac48db5ce7a8a3b6abc30f02b5a719"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/interfaces/NormalizedKeyboardEvent.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/interfaces/NormalizedKeyboardEvent.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/interfaces/ParsedModifiers.md": {
-      "fingerprint": "714a69d091f32e94b1d0a76498c7d633c3afadfc201466c53b477b4b910e5bd6",
+      "fingerprint": "73fe98ab934b6ecf4270177de316741b6fd12ceb90d17ec3a904086c7128fb50",
       "snapshot": {
-        "docs/reference/interfaces/ParsedModifiers.md": "17025b61795b7706659e9070dd57e081dac8819b79c8d76708841fb2b068870e"
+        "docs/reference/interfaces/ParsedModifiers.md": "1d64372f0adf770849b7b9edc134aa13396e7490e1f2870578a0ae6632e264c9"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/interfaces/ParsedModifiers.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/interfaces/ParsedModifiers.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/interfaces/RawModifiers.md": {
-      "fingerprint": "f2d5f8a57b6d2c86f16f9235236047207e82ecae4ea360017add626a1d4180e0",
+      "fingerprint": "66ec3f73f4b805254ea16ef42458cd91c16efa5468b434dcda8c6e13c60805ec",
       "snapshot": {
-        "docs/reference/interfaces/RawModifiers.md": "61dba923b013081510f3299e57370c0c683ee0415f31361931b584a70d0a41dc"
+        "docs/reference/interfaces/RawModifiers.md": "370444313ed70269eb4d83622b0206351310fdca654d9ed718e26c47338d2f96"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/interfaces/RawModifiers.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/interfaces/RawModifiers.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/CanonicalModifier.md": {
@@ -13250,15 +13250,15 @@
       ]
     },
     "source:docs/reference/type-aliases/ConflictBehavior.md": {
-      "fingerprint": "f6f981a273103189b1cfe1626ed1550a88514c1d051339eaf151f8164bdb1ec2",
+      "fingerprint": "2611306bbd59020cea55cf7aa3c4c53a6690d05acfdfa9d7a62063c3d41f9d80",
       "snapshot": {
-        "docs/reference/type-aliases/ConflictBehavior.md": "9bdc1349da360f7169786154f6096ab656b24ab0f2c94546d08599e12c9960fa"
+        "docs/reference/type-aliases/ConflictBehavior.md": "74a58ac80cfa86f4ec28e5a8ed38b7bb72ceb25e73d115ab959339e1c78a0ebc"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/ConflictBehavior.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/ConflictBehavior.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/EditingKey.md": {
@@ -13274,15 +13274,15 @@
       ]
     },
     "source:docs/reference/type-aliases/FourModifierHotkeyChord.md": {
-      "fingerprint": "846be68edf1cee2d2ca29a5d3dc8793319babb173a49def2678e1c0f25fe4c8c",
+      "fingerprint": "2a79c4dde1ee444dc1165dff7d3e594836290ddfbad5922f7560970d247ea56c",
       "snapshot": {
-        "docs/reference/type-aliases/FourModifierHotkeyChord.md": "72e9bc175fb3c8c49c481f286c2dc555f667983dcde82449beb85dadc4f5a108"
+        "docs/reference/type-aliases/FourModifierHotkeyChord.md": "74681667e9d048e633adf96a4abeac7c843533e726df10a66dd5130f125f679d"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/FourModifierHotkeyChord.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/FourModifierHotkeyChord.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/FunctionKey.md": {
@@ -13298,99 +13298,99 @@
       ]
     },
     "source:docs/reference/type-aliases/Hotkey.md": {
-      "fingerprint": "974fa01bb2451b00a9537896835cebbb3f384ca1abb4e850d5102acaa28309ca",
+      "fingerprint": "2cca20e945fcd36bb80ee22449f497ce771d97862c43d8008ec29c1b1ea812f7",
       "snapshot": {
-        "docs/reference/type-aliases/Hotkey.md": "e036cd8e6e421882fce4f12fbb1e9c4ef758ddfc73ce3428f85df5a8602eb171"
+        "docs/reference/type-aliases/Hotkey.md": "ecc0046ae71460949a69f360b52f1ffb626e9a5cd6580401fea01c9ba878978c"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/Hotkey.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/Hotkey.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/HotkeyCallback.md": {
-      "fingerprint": "c5993162b0084fdd8c81fc0dfa3bf8f55e75c5e874713e0ef988562e1698d098",
+      "fingerprint": "61b3fc408ad5e82a826ba803a7b0ca714a47278bf59be9d4bca9f2ac21f45f4c",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyCallback.md": "8223a795faec609e8c87b21912b47902a5c5f9770b887c9b1c3c5ce5ee56fc1a"
+        "docs/reference/type-aliases/HotkeyCallback.md": "8d2b4e57b2457cdcd786a4fa616af5941814f6b84180ea965a882f8eacf08307"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/HotkeyCallback.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/HotkeyCallback.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/HotkeyCallbackContext.md": {
-      "fingerprint": "b9caf4c21b29728ccdabc1debe103a6a7d1f4a755820912e2d0f86ac9f3f3e2b",
+      "fingerprint": "ef653c8c320e0379875d68592f8f9e2b41ef6f68d22bde1b6cdd49e1e8c67582",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyCallbackContext.md": "a56e256a59e42c2d69f18791af8cbd3b02f83582d970471d5b3bcac45461a40c"
+        "docs/reference/type-aliases/HotkeyCallbackContext.md": "e0f62fea7c8dff602f49e1a2024304d706030e2a738b92669bf72ececda1b598"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/HotkeyCallbackContext.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/HotkeyCallbackContext.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/HotkeyCallbackContextFor.md": {
-      "fingerprint": "41c999f604cf591294b2b0db84eefd593f2d5171ffc36fd5665b43e70f211d92",
+      "fingerprint": "a39f9adefbd544016a0890ff1e6a556f7e3f6070f3657ad630708b117d501353",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyCallbackContextFor.md": "8163909dd7a1713ec3a575b077c4f44cf7e7a40b2a52acbad81f96c3dfc2ff8b"
+        "docs/reference/type-aliases/HotkeyCallbackContextFor.md": "69a216042ef9841cd8fa13b9dc1bed577d16b6f05422c27efcce30b10d4d4fd8"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/HotkeyCallbackContextFor.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/HotkeyCallbackContextFor.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/HotkeyChord.md": {
-      "fingerprint": "96a367ff1700831e4c059912cceb448b581913d078666c8b6c44b1db3c679f7b",
+      "fingerprint": "911c9b1e63368c22d65ce62d67a2d7c5d66fd18f3bfd5939b36baffab3f2549c",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyChord.md": "196f7a5051e646b8ca8050b48f568a2a98475d4800014aac45e85bfb96153716"
+        "docs/reference/type-aliases/HotkeyChord.md": "7850b62d619a63f53f4be469332c43af892f3bf41541cfb3b7263c1c0e5e58b9"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/HotkeyChord.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/HotkeyChord.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/HotkeySequence.md": {
-      "fingerprint": "4892ed903337460c828a34a9f115a50346c2948a48b906a36e064d51f11eb0ca",
+      "fingerprint": "43f99c1e857e5a90b620953d41e8cc1f2eaf917f7fa7900a05e5f2487583809d",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeySequence.md": "008114c256598226844be8fbaede3736344bd0c7ac2b0e9dfbd224a6d5857dea"
+        "docs/reference/type-aliases/HotkeySequence.md": "c2787fe23abd756c88026eaa66ce4248cea23785cb7196d8db7cabf809ed0a6e"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/HotkeySequence.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/HotkeySequence.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/IndividualKey.md": {
-      "fingerprint": "beceec406bba22274504bcb3f2c437fec5170dd24b543dcccdeda2cc7ee1feea",
+      "fingerprint": "df99f899907ca1bbf5a61160583d2d38dfeea624f812f08d9a9a3f9fc40ffeac",
       "snapshot": {
-        "docs/reference/type-aliases/IndividualKey.md": "ae919a85a12805c3cf09518614a5bd6cd24a3f74a5549662238c20e4af375730"
+        "docs/reference/type-aliases/IndividualKey.md": "342d644c64e37120360deebe7add736e570435cd4c99c3a5f9d5d65d8581da62"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/IndividualKey.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/IndividualKey.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/Key.md": {
-      "fingerprint": "9a8ae89ef17a6137219f0ef42aa5141166f0ca0a59a8bf9110acfa0b68a2cd9c",
+      "fingerprint": "ea684e140c8c0935efa3248c62ec28b0bf6a023446bd06549e8fca5e9b2e6619",
       "snapshot": {
-        "docs/reference/type-aliases/Key.md": "5ea1f5ee219277c1a40c9a143d9b634527705459b5416a1e61bda3ce5bd83f49"
+        "docs/reference/type-aliases/Key.md": "4967f2c4de8497014b032c97118900f367390976173ccef77713f029f6feea0f"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/Key.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/Key.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/LetterKey.md": {
@@ -13406,15 +13406,15 @@
       ]
     },
     "source:docs/reference/type-aliases/LogicalKey.md": {
-      "fingerprint": "2aca37d1e33b42755812a07f081d37ee756925aa0ced732e1a68d02106a94c76",
+      "fingerprint": "e984407f5a2c8f491771ad34421a2c1e97ee2b3f7321e9f83cf06cf3feba3e4c",
       "snapshot": {
-        "docs/reference/type-aliases/LogicalKey.md": "71c00782472b0f1151c6dab4db64297746e7b4914a350f0fad8c184b9711636a"
+        "docs/reference/type-aliases/LogicalKey.md": "7f0f9c6c87ea0ab64a7612b3546892a9fc11f56607000cd5535ecb096f2e87da"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/LogicalKey.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/LogicalKey.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/Modifier.md": {
@@ -13454,15 +13454,15 @@
       ]
     },
     "source:docs/reference/type-aliases/NonPunctuationKey.md": {
-      "fingerprint": "364c4ddba724f32711dced889606e55557462d9be68c72f5fb1541b3be6da677",
+      "fingerprint": "e4f12f676b8a83947603b8ef19cf9701884abb73101a4ada5fcb1771ac5253dd",
       "snapshot": {
-        "docs/reference/type-aliases/NonPunctuationKey.md": "62b87f6ca7a87af1645f6cf6a6960a427793ad8b7aa767f88c1b0d37ad67a68e"
+        "docs/reference/type-aliases/NonPunctuationKey.md": null
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/NonPunctuationKey.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/NonPunctuationKey.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/NumberKey.md": {
@@ -13478,123 +13478,123 @@
       ]
     },
     "source:docs/reference/type-aliases/ParsedHotkeyChord.md": {
-      "fingerprint": "e7caf4049bbe9f5614ab53866b88a58303820e11e1001ea103cfd1cf9ff6a03b",
+      "fingerprint": "9ffa95ecfc65d93635a01bec357c1b6fe4e5cfb36e41690014512840290a12cf",
       "snapshot": {
-        "docs/reference/type-aliases/ParsedHotkeyChord.md": "a9856bc239881d1c7cdfbb7087f08a44a2fc0aadcc0b7fc68b2bca3a1bcaa80c"
+        "docs/reference/type-aliases/ParsedHotkeyChord.md": "f01e64f1035c44d76fa6ec08fc52b43d7eb8ee00334f5f1433b1122607ee4c68"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/ParsedHotkeyChord.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/ParsedHotkeyChord.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/PhysicalKey.md": {
-      "fingerprint": "36ce815239da5dfeafc9cace82270bdcb16f99ebc4d698842bfb40bd7f42a1da",
+      "fingerprint": "a612b211607d95f0abc505910bd66843bba662816ae8500f50353519500a7a28",
       "snapshot": {
-        "docs/reference/type-aliases/PhysicalKey.md": "ab964d85a7c8462e515507a020d19fa435e57dfdb72e130271c5e114128ba424"
+        "docs/reference/type-aliases/PhysicalKey.md": "bf02cfa9ec15558fb140a3557488bfcf7696098165540ac60723cbdc5e571cc4"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/PhysicalKey.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/PhysicalKey.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/PunctuationKey.md": {
-      "fingerprint": "a15d17d3438c0ff1566eb5103f0625785c6e57e0b0480cb8034bdccec5e6a9b4",
+      "fingerprint": "7eb7a5b3b8fe3ee29e71f86d5a7949eee472b953dbc1c11f047a9122ee9404e6",
       "snapshot": {
-        "docs/reference/type-aliases/PunctuationKey.md": "9edb8560fb04c419fb4bd7acba7ad0d2626c993b27f9b29efb1cc9e8644b2749"
+        "docs/reference/type-aliases/PunctuationKey.md": null
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/PunctuationKey.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/PunctuationKey.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/RawHotkeyChord.md": {
-      "fingerprint": "e87366dc0311162d921805895fcfde2af65cf0ccd3fa532ec7de5c48a9859555",
+      "fingerprint": "1bb0ea7d99a601223c0cb40344d1b0a11da95c89dd761616110cb8de5fb75143",
       "snapshot": {
-        "docs/reference/type-aliases/RawHotkeyChord.md": "2f9372bf1ae65d327dd7499aeb36c57265ac1d44060d09ef904a16386ffe32ee"
+        "docs/reference/type-aliases/RawHotkeyChord.md": "4412c842ecfa33d5b2feab4ca568fe9e2fa4fc345bb1a223cd3bbd8aaeb97af8"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/RawHotkeyChord.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/RawHotkeyChord.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/RegisterableHotkey.md": {
-      "fingerprint": "242fd9a129c5fe66a9f84bbfb969ff01e0a83ebb4528aa8f2611b31cc50c9010",
+      "fingerprint": "198dfd19c208d753b1885cc9a9b303afc62c96b268e0cebb2a2301b37f649bc3",
       "snapshot": {
-        "docs/reference/type-aliases/RegisterableHotkey.md": "0d05ee077077102e3308d92f3544af39aa3e22d4302493bdff4f48811cc8d38f"
+        "docs/reference/type-aliases/RegisterableHotkey.md": "154a5f1de7f7dcae11b8a06f2daaee80bbe27e7562d4f9534b9c1fc7a98b2a8e"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/RegisterableHotkey.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/RegisterableHotkey.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/RegisterableHotkeyChord.md": {
-      "fingerprint": "80320db58ba2f40f77934fecae0480825e4af4d8eb800dab880bb4a75d8d9fb9",
+      "fingerprint": "a9d67dd7dbf940d850d7bb6653ca7db9ac7aed3bd51f5a3690b56ce6c5cd2884",
       "snapshot": {
-        "docs/reference/type-aliases/RegisterableHotkeyChord.md": "066aaae040473cc5bc8b5b9bcdc849829bc559ca3fe03b707e1a33bab107a593"
+        "docs/reference/type-aliases/RegisterableHotkeyChord.md": "f275e3826026b939b2d2927f7b05c9a446b3e50030ed43b3b68d3cc5bdcaa1fa"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/RegisterableHotkeyChord.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/RegisterableHotkeyChord.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/RegisterableHotkeySequence.md": {
-      "fingerprint": "ad31e546ae73cc980106614ecc605bbb11a2c7a7c76177a40b505c87d86e1a73",
+      "fingerprint": "5e1846be66ff983b17a049dbd14500aa0fb4238816962c6816247ca608bce62c",
       "snapshot": {
-        "docs/reference/type-aliases/RegisterableHotkeySequence.md": "835e6b419cada8295a732b6b00dafbd6a28c0288671a55eed948cf2ba59155cb"
+        "docs/reference/type-aliases/RegisterableHotkeySequence.md": "16e2d62aecda458606fe53c39820d8f78545fe3999fe642d1f6bdf80b7e76d5f"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/RegisterableHotkeySequence.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/RegisterableHotkeySequence.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/SingleModifierHotkeyChord.md": {
-      "fingerprint": "b83efade533a490041f8c357c8c2075cad82bb253e11d2fe4592040d1d553e37",
+      "fingerprint": "3d6d9b32f2009048136dd9aec0f334038d2dce0850a8c6731077ccadf251df4d",
       "snapshot": {
-        "docs/reference/type-aliases/SingleModifierHotkeyChord.md": "d3e511538828d3246699caea850b31123b82f27d8cd235073d749ac7d72db93d"
+        "docs/reference/type-aliases/SingleModifierHotkeyChord.md": "aa243d12630707ca7f2bf8ed285aee443f667a62c2d9a0c399f9f66626ce1a2a"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/SingleModifierHotkeyChord.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/SingleModifierHotkeyChord.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/ThreeModifierHotkeyChord.md": {
-      "fingerprint": "ea5f482bc5c9098f5cf8734bc1f74dc4643102142f29d2d14815c5b84dd7af74",
+      "fingerprint": "a48cf0f1b7ae5d85179afd272f071ea78a0331ed29807372b0a373fb26c4acf0",
       "snapshot": {
-        "docs/reference/type-aliases/ThreeModifierHotkeyChord.md": "6d0ac0211c7055e346cdf24901e4bc6321a0654f05bb06a58f29e7ed29b65fe5"
+        "docs/reference/type-aliases/ThreeModifierHotkeyChord.md": "ade17821e2bca0b50b6059c968fbdc603fa8e9af1cf93a9da51cdc911118f70f"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/ThreeModifierHotkeyChord.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/ThreeModifierHotkeyChord.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/TwoModifierHotkeyChord.md": {
-      "fingerprint": "83db6c302338393b06b38d5ee0f0b80f1a21dadcbf24a96e69f672767d44af13",
+      "fingerprint": "c36a3fc91a187a9dbde493363e0e6631b322a25cbb9ff1ff81aac4ab97de2f6f",
       "snapshot": {
-        "docs/reference/type-aliases/TwoModifierHotkeyChord.md": "21c694935fe5f0b8baddd4eae73afed1bbbd6153312ff796e993f1d72a3ea79b"
+        "docs/reference/type-aliases/TwoModifierHotkeyChord.md": "0e2cbb1c73d34c399132170e03b8ea5aa59cccf84b11d459621d784e61606e5c"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/TwoModifierHotkeyChord.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/TwoModifierHotkeyChord.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/variables/KEY_DISPLAY_SYMBOLS.md": {
@@ -17185,15 +17185,15 @@
       ]
     },
     "source:packages/hotkeys/src/hotkey.types.ts": {
-      "fingerprint": "fb0ec54e067c0b19aad0403439c5338cfff1dbfc61d338917800f0123959a19a",
+      "fingerprint": "317ae07fec185768c1c95eebda2f6dc20178e3a43b3cf2bde1c78d3fe8c9cc2c",
       "snapshot": {
-        "packages/hotkeys/src/hotkey.types.ts": "114c5ee232916acfc3f76e4243516a4679d992b3d30d1eb2cf4db67952e889dc"
+        "packages/hotkeys/src/hotkey.types.ts": "8c96d5fd4b55bba32c3dbc22315c8c99293d76a26fcb7d9b0690dc33d9579dcf"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: packages/hotkeys/src/hotkey.types.ts at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: packages/hotkeys/src/hotkey.types.ts at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:packages/lit-hotkeys/eslint.config.js": {
@@ -19870,15 +19870,15 @@
       "evidence": ["Docker real-layout suite 238/238, core 1,954 tests"]
     },
     "source:packages/hotkeys/tests/public-api.test.ts": {
-      "fingerprint": "9d82bbd152f7704048fd9da643e0e5361a6ce18d2b54aaeb3eb2381a96b24e25",
+      "fingerprint": "4b9860bc12aa9525172b4158052504af7d5c704fa7725caa80fc2a783f2a6056",
       "snapshot": {
-        "packages/hotkeys/tests/public-api.test.ts": "dc142418051be06d59ff724f159180da7acdbf3d7f68ad9c58e24ef8f01a54ee"
+        "packages/hotkeys/tests/public-api.test.ts": "6a7412f463c944c24190bef59312de2e33876924bd672900233298c827226013"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: packages/hotkeys/tests/public-api.test.ts at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: packages/hotkeys/tests/public-api.test.ts at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:packages/hotkeys/tests/typed-keys.ts": {
@@ -21381,15 +21381,15 @@
       ]
     },
     "source:docs/reference/interfaces/KeyIdentity.md": {
-      "fingerprint": "14b449fa6e67a54957cbdb8cc796d99b00dc7eafa339bd2354165f0b5269eae2",
+      "fingerprint": "b2793d66f948c8e32478a94c66f841ac8a954c5c31b54c84779a887c77d9ae6f",
       "snapshot": {
-        "docs/reference/interfaces/KeyIdentity.md": "2043431b0cb7bdc70a2f5788e5c7d054eaec4db68499605c1400670a68ceeafc"
+        "docs/reference/interfaces/KeyIdentity.md": "24505ae62627ca51a041ec07b975906926846ce8caf904141fd2370cc896bbcc"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/interfaces/KeyIdentity.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/interfaces/KeyIdentity.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/HotkeyCommonOptions.md": {
@@ -21406,27 +21406,27 @@
       ]
     },
     "source:docs/reference/type-aliases/HotkeyEventType.md": {
-      "fingerprint": "77566ac36b19334c8808de76cdad5afd1e02377a468ea87daf2c01d2e4aac4fe",
+      "fingerprint": "50f4adaa896120aed6be1e538fbc782ec63b6714970913c812d5b4d43316c013",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyEventType.md": "cac7be03f5f710078549a9a62f231d3c95fac4ea5eb61ecb808d87eca1b1e857"
+        "docs/reference/type-aliases/HotkeyEventType.md": "d80696f92c60cec6ce7f5c689e9ff3b40ec3830d1f9b1620ec5b41f2a58c11bb"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/HotkeyEventType.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/HotkeyEventType.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/MaybeGetter.md": {
-      "fingerprint": "481dc2829a3d2539615e8bb3cfd8c3aa8cb566b91ab5d66540086681ab6f263b",
+      "fingerprint": "fc47c5e6faae82a6c389b3604b6cd83d7a9c1e6ce1d9aa3eabd89756d0433b0f",
       "snapshot": {
-        "docs/reference/type-aliases/MaybeGetter.md": "b1b5906a9941ce7473e8bbe9a1cd8fb8b68ec961f24ae63d337b7c2141a8488b"
+        "docs/reference/type-aliases/MaybeGetter.md": "f1a2c5dbc9c91f6b43d660a65041af6d0d56583f5e7550c980c5e8318cee2038"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/MaybeGetter.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/MaybeGetter.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": {
@@ -22062,15 +22062,15 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/type-aliases/LayoutKey.md": {
-      "fingerprint": "15a85671ed9f800f25a9d246465344c29204c129211d5411e8e8bf78bdf7335a",
+      "fingerprint": "7b9c6896da47fc288651ae722a8681c6f60e6e417c7726479d1cafe8f52e1187",
       "snapshot": {
-        "docs/reference/type-aliases/LayoutKey.md": "6457bb83e95ccfd09ce8773cb4fef5eaa6b89ca57c7438e7985f7ff899b86394"
+        "docs/reference/type-aliases/LayoutKey.md": "3ccd15e4568835abacc575f94e78691e12b989e0096b331ca50830e062c37dd5"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/LayoutKey.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/LayoutKey.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/LithuanianKeys.md": {
@@ -23195,15 +23195,15 @@
       ]
     },
     "source:packages/hotkeys/tests/register-keys/register-keys.test-d.ts": {
-      "fingerprint": "95509c35194685819a0ff6500e8a269cb8acd8c3d633222283dcfcdc85e4c66f",
+      "fingerprint": "8461f3220395f87d371f04f5e0f6af6d7fc0945952ea7919c5032428d69138fd",
       "snapshot": {
-        "packages/hotkeys/tests/register-keys/register-keys.test-d.ts": "aecadf4896bfb5d505f5de0468171b23f19b24c716b8ca3d0af4fb769dda51d4"
+        "packages/hotkeys/tests/register-keys/register-keys.test-d.ts": "b40211e230bb7d2c90f489a57a1db02f95c95d43b9dd7b1f0cb967aff03defae"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: packages/hotkeys/tests/register-keys/register-keys.test-d.ts at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: packages/hotkeys/tests/register-keys/register-keys.test-d.ts at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:packages/hotkeys/tests/register-keys/tsconfig.json": {
@@ -26177,15 +26177,15 @@
       ]
     },
     "source:docs/reference/type-aliases/ShiftableKey.md": {
-      "fingerprint": "b9a03438ea776effec2223163741ca1a9c4cb1d99db976b92940acfa2db83814",
+      "fingerprint": "645c729eddadeeda0dbe5796aea91ac83b888026b3e3169d9ca277dcb6c49752",
       "snapshot": {
-        "docs/reference/type-aliases/ShiftableKey.md": "a4126dee30255e54d9fa4aa85c8ad9144ba552fbd51cb6d1718825c04d0cc799"
+        "docs/reference/type-aliases/ShiftableKey.md": "e0c18611bdfaf29de9d3c42d97803e495d0584087a5c738e3cd828e030390c8f"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/ShiftableKey.md at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: docs/reference/type-aliases/ShiftableKey.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/reference/type-aliases/SymbolKey.md": {
@@ -26201,15 +26201,15 @@
       ]
     },
     "source:packages/hotkeys/tests/shift-chord-types.test.ts": {
-      "fingerprint": "7341894629a0b4c157035ef4c24a8da48344bc5e2a0efa888bf6bf1bf69bfda8",
+      "fingerprint": "be25ec8d4d5b9ee83a0a7117c0ee686849c3ca7b54e30d9d5212a74549a6f0cc",
       "snapshot": {
-        "packages/hotkeys/tests/shift-chord-types.test.ts": "064fae046bb1059093b5fd58ee9bdb644f050017799df26849e3f13eafe296f0"
+        "packages/hotkeys/tests/shift-chord-types.test.ts": "11b1c27913375aa51efa79d975484d9218d8d271da916690b3ea0a9c89f98d47"
       },
-      "head": "a63c9b2968cebc0e4ec57a4c78745e929750e750",
+      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
       "outcome": "no-change",
-      "reason": "Hotkey string types accept Shift with a symbol again for the 0.41 patch line (issue #335), and the next minor release rejects it again. The skills keep telling agents to write the symbol, such as ? and Mod+?, which is valid under both sets of types, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
       "evidence": [
-        "Changed: packages/hotkeys/tests/shift-chord-types.test.ts at a63c9b2968cebc0e4ec57a4c78745e929750e750"
+        "Changed: packages/hotkeys/tests/shift-chord-types.test.ts at 358865838ab2319a2e1abb0464d47fd4315f92dd"
       ]
     },
     "source:docs/framework/react/guides/choosing-valid-hotkeys.md": {
