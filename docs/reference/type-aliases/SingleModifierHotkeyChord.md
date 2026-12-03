@@ -9,12 +9,12 @@ title: SingleModifierHotkeyChord
 type SingleModifierHotkeyChord = 
   | `Control+${Key}`
   | `Alt+${Key}`
-  | `Shift+${ShiftableKey}`
+  | `Shift+${Key}`
   | `Meta+${Key}`
   | `Mod+${Key}`;
 ```
 
-Defined in: [hotkey.types.ts:29](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L29)
+Defined in: [hotkey.types.ts:28](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L28)
 
 Single modifier + key combinations.
 Uses canonical modifiers (4) + Mod (1) = 5 modifiers.

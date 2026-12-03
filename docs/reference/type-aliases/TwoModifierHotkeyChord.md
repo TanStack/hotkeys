@@ -8,16 +8,16 @@ title: TwoModifierHotkeyChord
 ```ts
 type TwoModifierHotkeyChord = 
   | `Control+Alt+${Key}`
-  | `Control+Shift+${ShiftableKey}`
+  | `Control+Shift+${Key}`
   | `Control+Meta+${Key}`
-  | `Alt+Shift+${ShiftableKey}`
+  | `Alt+Shift+${Key}`
   | `Alt+Meta+${Key}`
   | `Mod+Alt+${Key}`
-  | `Shift+Meta+${ShiftableKey}`
-  | `Mod+Shift+${ShiftableKey}`;
+  | `Shift+Meta+${Key}`
+  | `Mod+Shift+${Key}`;
 ```
 
-Defined in: [hotkey.types.ts:45](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L45)
+Defined in: [hotkey.types.ts:44](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L44)
 
 Two modifier + key combinations.
 
