@@ -33,13 +33,26 @@ export interface KeyboardEventMatch {
   identity?: KeyIdentity
 }
 
-/** Matches an event and reports the winning candidate and release identity. */
+/** The event as each platform reads it, kept while it is matched against many chords. */
+export type KeyboardEventReads = Partial<
+  Record<HotkeyPlatform, NormalizedKeyboardEvent>
+>
+
+/**
+ * Matches an event and reports the winning candidate and release identity.
+ * A caller that matches one event against many chords passes the same `reads`
+ * object each time, so the event is read once per platform.
+ */
 export function matchKeyboardEvent(
   event: KeyboardEvent,
   parsed: ParsedHotkeyChord,
   platform: HotkeyPlatform = detectPlatform(),
+  reads: KeyboardEventReads = {},
 ): KeyboardEventMatch {
-  const normalized = normalizeKeyboardEvent(event, platform)
+  const normalized = (reads[platform] ??= normalizeKeyboardEvent(
+    event,
+    platform,
+  ))
   const noMatch: KeyboardEventMatch = { matched: false, score: 0 }
 
   // Keys pressed while composing belong to the input method editor.
@@ -63,7 +76,7 @@ export function matchKeyboardEvent(
 
   if (parsed.code !== undefined) {
     return !altGraph && shiftMatches && normalized.code === parsed.code
-      ? matched(3)
+      ? matched(3, normalized)
       : noMatch
   }
 
@@ -90,7 +103,7 @@ export function matchKeyboardEvent(
     !'<>'.includes(parsed.key) &&
     US_SHIFTED[US_UNSHIFTED.indexOf(normalized.key)] === parsed.key
   ) {
-    return matched(2)
+    return matched(2, normalized)
   }
 
   if (keysEqual(normalized.key, parsed.key)) {
@@ -101,7 +114,7 @@ export function matchKeyboardEvent(
       !parsed.shift &&
       !shiftTypedNothing
     if (shiftMatches || (implicitShift && normalized.shift)) {
-      return matched(implicitShift ? 2 : 3)
+      return matched(implicitShift ? 2 : 3, normalized)
     }
   }
 
@@ -113,7 +126,7 @@ export function matchKeyboardEvent(
   // native Windows apps. An exact `ı` binding outranks it. With Alt, the
   // position decides instead: macOS Option+Shift+B types `ı` too.
   if (normalized.key === 'ı' && parsed.key === 'I' && !normalized.alt) {
-    return matched(2)
+    return matched(2, normalized)
   }
 
   // macOS Option changes what a key types: French Option+A types `æ` on the
@@ -163,17 +176,19 @@ export function matchKeyboardEvent(
     codeToLogicalKey(normalized.code) ??
     (normalized.key === 'Unidentified' ? normalized.code : undefined)
   return fallbackKey !== undefined && keysEqual(fallbackKey, parsed.key)
-    ? matched(1)
+    ? matched(1, normalized)
     : noMatch
+}
 
-  // Preserve the triggering code so keyup can reset a shortcut even if its character changes.
-  function matched(score: 1 | 2 | 3): KeyboardEventMatch {
-    return {
-      matched: true,
-      score,
-      identity: { key: normalized.key, code: normalized.code },
-    }
-  }
+/**
+ * A match of the given score. It keeps the pressed key, so the key's release
+ * ends the press even if its character changed.
+ */
+function matched(
+  score: 1 | 2 | 3,
+  { key, code }: NormalizedKeyboardEvent,
+): KeyboardEventMatch {
+  return { matched: true, score, identity: { key, code } }
 }
 
 /**

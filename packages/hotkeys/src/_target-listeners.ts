@@ -17,13 +17,8 @@ export class TargetListeners {
   #targets = new Map<ListenerTarget, Map<boolean, ListenerGroup>>()
   /** Listener groups per window, and its Escape listener while any exist. */
   #windows = new Map<Window, { count: number; listener: EventListener }>()
-  #processed = new WeakMap<
-    KeyboardEvent,
-    {
-      ids: Set<string>
-      groups: Set<Set<string>>
-    }
-  >()
+  /** Per event, the registrations each listener group it reached has processed. */
+  #processed = new WeakMap<KeyboardEvent, Map<Set<string>, Set<string>>>()
 
   constructor(
     private dispatch: (
@@ -64,24 +59,23 @@ export class TargetListeners {
         (eventType: HotkeyEventType): EventListener =>
         (rawEvent) => {
           const event = rawEvent as KeyboardEvent
-          let processed = this.#processed.get(event)
+          const earlier = this.#processed.get(event)
           // The same event object can be dispatched again. Seeing the same
           // group twice starts a new dispatch rather than suppressing it.
-          const first = !processed || processed.groups.has(ids)
-          if (!processed || first) {
-            processed = { ids: new Set(), groups: new Set() }
-            this.#processed.set(event, processed)
-          }
-          processed.groups.add(ids)
+          const first = !earlier || earlier.has(ids)
+          const processed = first
+            ? new Map<Set<string>, Set<string>>()
+            : earlier
+          this.#processed.set(event, processed)
           // Snapshot before callbacks can move registrations between phases.
           // A moved registration must not process this event a second time.
-          const pending = new Set<string>()
-          for (const registrationId of ids) {
-            if (!processed.ids.has(registrationId)) {
-              processed.ids.add(registrationId)
-              pending.add(registrationId)
+          const pending = new Set(ids)
+          for (const seen of processed.values()) {
+            for (const registrationId of pending) {
+              if (seen.has(registrationId)) pending.delete(registrationId)
             }
           }
+          processed.set(ids, pending)
           this.dispatch(event, target, eventType, capture, pending, first)
         }
       group = {
