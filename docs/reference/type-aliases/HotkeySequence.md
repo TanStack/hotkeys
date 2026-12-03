@@ -9,7 +9,7 @@ title: HotkeySequence
 type HotkeySequence = ReadonlyArray<HotkeyChord>;
 ```
 
-Defined in: [hotkey.types.ts:220](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L220)
+Defined in: [hotkey.types.ts:219](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L219)
 
 A sequence of chord strings pressed one after another (Vim-style), such as
 `['G', 'G']`. Registered sequences are stored in this form. To register

@@ -14,7 +14,7 @@ type HotkeyChord =
   | FourModifierHotkeyChord;
 ```
 
-Defined in: [hotkey.types.ts:137](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L137)
+Defined in: [hotkey.types.ts:136](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L136)
 
 A type-safe hotkey string.
 

@@ -187,6 +187,18 @@ export type NonSymbolKey =
   | NamedKey
 
 /**
+ * @deprecated Renamed to `SymbolKey` in 0.41.0. The next minor release
+ * removes this name.
+ */
+export type PunctuationKey = SymbolKey
+
+/**
+ * @deprecated Renamed to `NonSymbolKey` in 0.41.0. The next minor release
+ * removes this name.
+ */
+export type NonPunctuationKey = NonSymbolKey
+
+/**
  * Supported physical KeyboardEvent.code names, independent of keyboard layout.
  * Letter, digit, and numpad names use finite template unions. Modifier codes
  * such as `ShiftLeft` are excluded, because modifier-only hotkeys aren't
@@ -343,6 +355,9 @@ type BuiltInSymbolKey = SymbolOf<BuiltInLayoutKey>
  * Write the symbol Shift types, such as `?`, or name the physical key, such as
  * `Shift+[Slash]`. The rule holds with every other modifier too: write
  * `Mod+?`, not `Mod+Shift+/`.
+ *
+ * Hotkey string types in the 0.41 patch line accept any key after `Shift`.
+ * The next minor release limits `Shift` to these keys.
  */
 export type ShiftableKey =
   | NonSymbolKey
