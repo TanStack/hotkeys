@@ -8495,15 +8495,15 @@
       "evidence": ["packages/vue-hotkeys/tests/platform.test.ts"]
     },
     "source:.github/workflows/e2e.yml": {
-      "fingerprint": "a0b0e4684a406341e23c1b7b517e1bad2a2d1136c69b3102049f971340e10a2d",
+      "fingerprint": "39928bf8313caa3badfcade23ae711fe39f768e9814d68112e610f8fc3e645db",
       "snapshot": {
-        ".github/workflows/e2e.yml": "0f19d5a81fdd9806f966f52ef2c5fed904a5253740304a84470b264e09c4665d"
+        ".github/workflows/e2e.yml": "2b70b063e114793fdb367790fd7d0d4e5eff00a565dbedc76c8c67c3d206aabd"
       },
-      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
+      "head": "d188814db523714994313deccf0d8f6e5c2789a5",
       "outcome": "no-change",
-      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
+      "reason": "CI only: the TanStack/config action pins move from ade00ae6 to e3cc8e6e, the current main commit, so the # main comments match. The actions used are unchanged between the two commits.",
       "evidence": [
-        "Changed: .github/workflows/e2e.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
+        "gh api compare ade00ae6...e3cc8e6e: one commit touching docs, release config, and .github/package.json, not setup, changeset-preview, or comment-on-release."
       ]
     },
     "source:.prettierignore": {
@@ -18210,27 +18210,27 @@
       ]
     },
     "source:.github/workflows/e2e-flaky.yml": {
-      "fingerprint": "ae01fcb2f70d4b3f970602d70c4bee24727a3bf98204108cc070b7fb6a5bbaca",
+      "fingerprint": "c0cd47663d59e77d7e6edbd2d4cd8a5cfe5cb64c02a2c52173db9df25b503686",
       "snapshot": {
-        ".github/workflows/e2e-flaky.yml": "4e762d4c9f63c4087b94a2f70b7eea2f4ceb000f84abdf0bc75a6f66a239a14e"
+        ".github/workflows/e2e-flaky.yml": "4b413285561735231140fe5f7caec1e5d3076710bbbb7865fa7dd78eb3db205a"
       },
-      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
+      "head": "d188814db523714994313deccf0d8f6e5c2789a5",
       "outcome": "no-change",
-      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
+      "reason": "CI only: the TanStack/config action pins move from ade00ae6 to e3cc8e6e, the current main commit, so the # main comments match. The actions used are unchanged between the two commits.",
       "evidence": [
-        "Changed: .github/workflows/e2e-flaky.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
+        "gh api compare ade00ae6...e3cc8e6e: one commit touching docs, release config, and .github/package.json, not setup, changeset-preview, or comment-on-release."
       ]
     },
     "source:.github/workflows/e2e-platforms.yml": {
-      "fingerprint": "90e7f4866a0f271cddce576289d0da22f0f2b803a82dcb99219a32173016dae3",
+      "fingerprint": "a31fc4eab2cc0d4b5af54fc1c7464de03e8b661187457d8ce0dccbd6febb8b0c",
       "snapshot": {
-        ".github/workflows/e2e-platforms.yml": "76f0ab6d3a3610b78126cfff89b9d43af2a6e716c9f852e9cee56d3ae4d7c77d"
+        ".github/workflows/e2e-platforms.yml": "35bfd8f9a08bed2ed7de51420323c0a6b21ef63363140089f1ca3a5e130bca40"
       },
-      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
+      "head": "d188814db523714994313deccf0d8f6e5c2789a5",
       "outcome": "no-change",
-      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
+      "reason": "CI only: the TanStack/config action pins move from ade00ae6 to e3cc8e6e, the current main commit, so the # main comments match. The actions used are unchanged between the two commits.",
       "evidence": [
-        "Changed: .github/workflows/e2e-platforms.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
+        "gh api compare ade00ae6...e3cc8e6e: one commit touching docs, release config, and .github/package.json, not setup, changeset-preview, or comment-on-release."
       ]
     },
     "source:e2e/adapters/adapters.spec.ts": {
@@ -19134,15 +19134,15 @@
       ]
     },
     "source:.github/workflows/nightly.yml": {
-      "fingerprint": "e4cc477e99385d4d3e73433c72985efe58a9d35c7e3cf9ff64b21bfbfe8e0e7a",
+      "fingerprint": "9e564946248f4638bfb5dc29d599611e42da68901056b133e034824e3f40fe25",
       "snapshot": {
-        ".github/workflows/nightly.yml": "5d8cf81e0f08182e36666e1eb5eab9935734cc8d1982de22c318c2f8415c018d"
+        ".github/workflows/nightly.yml": "f7700516fd43b1057d86747b9e3080a74b3ec8b51a579fbac69562fc03eb0f83"
       },
-      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
+      "head": "d188814db523714994313deccf0d8f6e5c2789a5",
       "outcome": "no-change",
-      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
+      "reason": "CI only: the TanStack/config action pins move from ade00ae6 to e3cc8e6e, the current main commit, so the # main comments match. The actions used are unchanged between the two commits.",
       "evidence": [
-        "Changed: .github/workflows/nightly.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
+        "gh api compare ade00ae6...e3cc8e6e: one commit touching docs, release config, and .github/package.json, not setup, changeset-preview, or comment-on-release."
       ]
     },
     "source:e2e/native/ibus.spec.ts": {
@@ -19742,39 +19742,39 @@
       "evidence": [".github/renovate.json"]
     },
     "source:.github/workflows/autofix.yml": {
-      "fingerprint": "f1c558f38d8a061820bc6f2699441591481515ff9f9aa89f6bdf7e03305bb2a7",
+      "fingerprint": "86a0facf792f9c9475e992dd5fe2b5568550995da2b286d8078c3465e9cb02ce",
       "snapshot": {
-        ".github/workflows/autofix.yml": "ec73c6d051426c540e360fbf79dcc13ba81cb1cc0ec3184d4b5df30be1e4b2b3"
+        ".github/workflows/autofix.yml": "60a018fa11c1aff1ab547f6825670fcc78a1fa1892192767cb875c85e2f6c025"
       },
-      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
+      "head": "d188814db523714994313deccf0d8f6e5c2789a5",
       "outcome": "no-change",
-      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
+      "reason": "CI only: the TanStack/config action pins move from ade00ae6 to e3cc8e6e, the current main commit, so the # main comments match. The actions used are unchanged between the two commits.",
       "evidence": [
-        "Changed: .github/workflows/autofix.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
+        "gh api compare ade00ae6...e3cc8e6e: one commit touching docs, release config, and .github/package.json, not setup, changeset-preview, or comment-on-release."
       ]
     },
     "source:.github/workflows/pr.yml": {
-      "fingerprint": "38f05e716e273ea1340499c9dea5300440b848d257231e7b72f5a38473ccc02e",
+      "fingerprint": "1af2f96d63514459650a1f4e56678abc68e15dab3c99d83e4b0dec21929ee87e",
       "snapshot": {
-        ".github/workflows/pr.yml": "14cb7090ac64737e97084d65c011eb9b9f9b1307d8f2b1d8fed037f756a6b5cd"
+        ".github/workflows/pr.yml": "03334e481e31f8c5a30652abcd4266d1f7666e7062bb7b4211e478b0de95bcaa"
       },
-      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
+      "head": "d188814db523714994313deccf0d8f6e5c2789a5",
       "outcome": "no-change",
-      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
+      "reason": "CI only: the TanStack/config action pins move from ade00ae6 to e3cc8e6e, the current main commit, so the # main comments match. The actions used are unchanged between the two commits.",
       "evidence": [
-        "Changed: .github/workflows/pr.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
+        "gh api compare ade00ae6...e3cc8e6e: one commit touching docs, release config, and .github/package.json, not setup, changeset-preview, or comment-on-release."
       ]
     },
     "source:.github/workflows/release.yml": {
-      "fingerprint": "c8756ff3b78fc2b1e0418e1a8b8debdeb8f08825e25e0487166814991a3d12a5",
+      "fingerprint": "f842984adda4a9296c4251163890111d550ff980837abe948f522c09da89ed6f",
       "snapshot": {
-        ".github/workflows/release.yml": "4e9de346bab1bf82e2802dc5b46c1cd12e26667b21dff91b17de5ca691204862"
+        ".github/workflows/release.yml": "48e3f1db12f49456c7a4fb1417cb545e8fd0c5439280026ce0deb905d97a39ea"
       },
-      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
+      "head": "d188814db523714994313deccf0d8f6e5c2789a5",
       "outcome": "no-change",
-      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
+      "reason": "CI only: the TanStack/config action pins move from ade00ae6 to e3cc8e6e, the current main commit, so the # main comments match. The actions used are unchanged between the two commits.",
       "evidence": [
-        "Changed: .github/workflows/release.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
+        "gh api compare ade00ae6...e3cc8e6e: one commit touching docs, release config, and .github/package.json, not setup, changeset-preview, or comment-on-release."
       ]
     },
     "source:.github/workflows/zizmor.yml": {
@@ -23972,15 +23972,15 @@
       ]
     },
     "source:.github/workflows/ember-compat.yml": {
-      "fingerprint": "7040151f08770516a0f3c8197afb249d719c90ca0e45bcb8b0dcb736be8e73cf",
+      "fingerprint": "4d95d9dc0017b5514183ccbfd812b05f4517f5532cb75f3c298644b77439ab49",
       "snapshot": {
-        ".github/workflows/ember-compat.yml": "8962771b736a8d8e4a2d46741389a60eef9a4b34519654adae893f05b27ec22e"
+        ".github/workflows/ember-compat.yml": "0c683334fada26a8287c9826c4600b2ff266b901155fca745571f784a0014e03"
       },
-      "head": "4afdac24bd386aee76cd935913d12f9ae6bee462",
+      "head": "d188814db523714994313deccf0d8f6e5c2789a5",
       "outcome": "no-change",
-      "reason": "Only the TanStack/config action pins changed, from c1ef9830 to ade00ae6, the current main named in each version comment. The compare between those commits touches nothing under .github, so the actions behave the same, and no skill or planning artifact describes CI action pins.",
+      "reason": "CI only: the TanStack/config action pins move from ade00ae6 to e3cc8e6e, the current main commit, so the # main comments match. The actions used are unchanged between the two commits.",
       "evidence": [
-        "Changed: .github/workflows/ember-compat.yml at 4afdac24bd386aee76cd935913d12f9ae6bee462"
+        "gh api compare ade00ae6...e3cc8e6e: one commit touching docs, release config, and .github/package.json, not setup, changeset-preview, or comment-on-release."
       ]
     },
     "source:docs/framework/alpine/reference/functions/hotkeyDirective.md": {

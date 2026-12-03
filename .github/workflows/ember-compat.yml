@@ -38,7 +38,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Tools
-        uses: TanStack/config/.github/setup@ade00ae6d3b67af1e961e2fe9727e614c0399c5f # main
+        uses: TanStack/config/.github/setup@e3cc8e6ec57318842dd54ffba909c99357530f67 # main
       # Chrome comes with the runner image.
       - name: Run Probe App
         run: pnpm test:e2e:ember-compat "~${EMBER_VERSION}.0"

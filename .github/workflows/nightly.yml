@@ -26,7 +26,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Tools
-        uses: TanStack/config/.github/setup@ade00ae6d3b67af1e961e2fe9727e614c0399c5f # main
+        uses: TanStack/config/.github/setup@e3cc8e6ec57318842dd54ffba909c99357530f67 # main
       - name: Install Browsers
         run: pnpm --filter @tanstack/hotkeys-e2e exec playwright install chromium firefox
       - name: Add Keyboard Layouts
@@ -63,7 +63,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Tools
-        uses: TanStack/config/.github/setup@ade00ae6d3b67af1e961e2fe9727e614c0399c5f # main
+        uses: TanStack/config/.github/setup@e3cc8e6ec57318842dd54ffba909c99357530f67 # main
       - name: Install Wayland Tools
         run: |
           sudo apt-get update
@@ -95,7 +95,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Tools
-        uses: TanStack/config/.github/setup@ade00ae6d3b67af1e961e2fe9727e614c0399c5f # main
+        uses: TanStack/config/.github/setup@e3cc8e6ec57318842dd54ffba909c99357530f67 # main
       - name: Install X11 and ibus
         run: |
           sudo apt-get update
