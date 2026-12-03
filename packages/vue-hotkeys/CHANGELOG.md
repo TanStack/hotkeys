@@ -1,5 +1,24 @@
 # @tanstack/vue-hotkeys
 
+## 0.27.8
+
+### Patch Changes
+
+- [#336](https://github.com/TanStack/hotkeys/pull/336) [`edee89e`](https://github.com/TanStack/hotkeys/commit/edee89e076740813a1b144eabfe67bdf38097236) - Hotkey string types accept `Shift` with a symbol again, such as `Shift+/` and `Mod+Shift+/`. The types `PunctuationKey` and `NonPunctuationKey` are back as deprecated names for `SymbolKey` and `NonSymbolKey`.
+
+  `@tanstack/hotkeys` 0.41.0 removed all of these as a minor release. The framework adapters re-export those types, and they delivered the same change as a patch release, so code that a patch should not break stopped compiling. See issue [#335](https://github.com/TanStack/hotkeys/issues/335).
+
+  The next minor release of every package removes them again. To get ready for it:
+
+  - Write the symbol Shift types: `Shift+/` becomes `?`, `Shift+;` becomes `:`, and `Mod+Shift+/` becomes `Mod+?`.
+  - To bind a key by position, use its physical code, such as `Shift+[Slash]`.
+  - Import `SymbolKey` and `NonSymbolKey` in place of `PunctuationKey` and `NonPunctuationKey`.
+
+  Two changes from 0.41.0 stay, and neither breaks typed code. The recorder still records the symbol alone, so Shift+/ records `?`. `formatForDisplay` and `formatForAria` still accept `Mod` on its own.
+
+- Updated dependencies [[`edee89e`](https://github.com/TanStack/hotkeys/commit/edee89e076740813a1b144eabfe67bdf38097236)]:
+  - @tanstack/hotkeys@0.41.2
+
 ## 0.27.7
 
 ### Patch Changes
