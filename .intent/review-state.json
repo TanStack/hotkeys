@@ -664,24 +664,28 @@
       ]
     },
     "source:docs/reference/classes/HotkeyManager.md": {
-      "fingerprint": "b736e804ca87593fb73865ff759cec35b0e882ae80173774d368f27d7b0076a5",
+      "fingerprint": "9fc36c41935243987969a8883a0d53ef2ee9da799b04ab1d57810dc521e321d1",
       "snapshot": {
-        "docs/reference/classes/HotkeyManager.md": "04225c4292b8d315af3aa7384b3024bdd0ac96c60de55615b847c919b273c579"
+        "docs/reference/classes/HotkeyManager.md": "26deec98a47b37b2e7c0e14cfff1424b6bd82ddda125b72ad4fc16415f94a556"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "d9063cefbc8bf789116bc165c6ad91d9bf1f78e2",
+      "outcome": "no-change",
+      "reason": "The autofix job regenerated two reference pages. All 7 changed lines are 'Defined in' links whose hotkey-manager.ts line numbers moved by 13; no documented API, signature or description changed.",
+      "evidence": [
+        "Changed: docs/reference/classes/HotkeyManager.md at d9063cefbc8bf789116bc165c6ad91d9bf1f78e2"
+      ]
     },
     "source:docs/reference/functions/getHotkeyManager.md": {
-      "fingerprint": "068e8543b8a799f27f911aa3457a7cbb2eb19a0533a39be647e0e91a3bf7c3b5",
+      "fingerprint": "04d140f54bf584b22f14e1cbf4669e46d1c6c834ab7251fec17cd988b10863bf",
       "snapshot": {
-        "docs/reference/functions/getHotkeyManager.md": "071c823e94184cb47fc5f514df5540061ce62b1b7b57f513c7d59d2bad7957eb"
+        "docs/reference/functions/getHotkeyManager.md": "f8f7b70a932532b6f4b9295a8ee8cf54fd516657ee258f8ae2d8d43f8d04fc22"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "d9063cefbc8bf789116bc165c6ad91d9bf1f78e2",
+      "outcome": "no-change",
+      "reason": "The autofix job regenerated two reference pages. All 7 changed lines are 'Defined in' links whose hotkey-manager.ts line numbers moved by 13; no documented API, signature or description changed.",
+      "evidence": [
+        "Changed: docs/reference/functions/getHotkeyManager.md at d9063cefbc8bf789116bc165c6ad91d9bf1f78e2"
+      ]
     },
     "source:examples/alpine/kitchen-sink/index.html": {
       "fingerprint": "e576c33ec891eff09138d3a05b3c29fffc60c984b7f4e88a1dca3848a899cdc5",
