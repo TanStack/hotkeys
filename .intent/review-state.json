@@ -17804,14 +17804,16 @@
       "evidence": ["e2e/support/fixtures.ts"]
     },
     "source:e2e/browser/held-keys-and-recorder.spec.ts": {
-      "fingerprint": "d7c7df69d21c53d6c6ca4dde2e0641ecfeb28542927bbb703370456c4e1d80f5",
+      "fingerprint": "cf874adc754497a7a66a007f0bd5d942504d276f46a2590e14a48270f281f37f",
       "snapshot": {
-        "e2e/browser/held-keys-and-recorder.spec.ts": "8f31cda8a3194609bb9b2688e74eb77c11f218344199267e58f64a1178f14702"
+        "e2e/browser/held-keys-and-recorder.spec.ts": "ec83c657e9d5a7d817b40cdb0377bffb1b9b69e54773c25b65840e2762455c68"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
+      "outcome": "no-change",
+      "reason": "Test comment only: distinguishes the US Mac press that records Mod+? from the Playwright press that records the key position.",
+      "evidence": [
+        "e2e/browser/held-keys-and-recorder.spec.ts comment above the Mod+Shift symbol test; no assertion changed."
+      ]
     },
     "source:packages/hotkeys/tests/recorder-tab.test.ts": {
       "fingerprint": "c00d323dde5a54c220a53d205f31ce6c0ce87018dd49bca5f6e0eb5a8b605ccc",
@@ -26099,124 +26101,123 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/framework/react/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "7170a98a183e696eff5e691a02b9049e9715201a4e704cdb98fb3c20e455f6f3",
+      "fingerprint": "886e0f3ed47e89d35a2e994562f663021636b193b3ddef7852f912e25dfba643",
       "snapshot": {
-        "docs/framework/react/guides/choosing-valid-hotkeys.md": "071a0d22da58946aa04061d1b9b4451ac90d11119f1f1d4b3d6e2f65b234c209"
+        "docs/framework/react/guides/choosing-valid-hotkeys.md": "1aeac5a5eae821771987cd7c4ae2ca2b38f872415f74a6d4ee8a79d4112a1004"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "updated",
-      "reason": "The React guide on choosing valid hotkeys, renamed from choosing-hotkeys and rewritten to explain the Shift-with-symbol type rule. hotkeys-core SKILL.md and app-hotkeys references/recording.md carry the same rules.",
+      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
+      "outcome": "no-change",
+      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
       "evidence": [
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
-        "packages/hotkeys/skills/app-hotkeys/references/recording.md"
+        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
       ]
     },
     "source:docs/framework/alpine/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "ce83afe2868cbfe7655616e4bbdb87c0dc7839520cbe6d531e3fff8833ad7c9c",
+      "fingerprint": "b5b625333c40370e56102002cf2ab261004f5f7bdc0685a9fb6e9d5a2dee5bf2",
       "snapshot": {
-        "docs/framework/alpine/guides/choosing-valid-hotkeys.md": "b71fc5ec091e9573fae3850b513b0fc4331860469de05bc31d4542da1e172c04"
+        "docs/framework/alpine/guides/choosing-valid-hotkeys.md": "6b89e59a681994343fc3c32a3361f0d7eb0ea94fa9629b524a7b7bd615e3e5a9"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
+      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
       "outcome": "no-change",
-      "reason": "Framework port of the React Choosing Valid Hotkeys guide. It documents the Shift-with-a-symbol type rule and recorder behavior that the skills already cover.",
+      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
       "evidence": [
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md and packages/hotkeys/skills/app-hotkeys/references/recording.md already state the rule; the guide adds framework-specific code samples only."
+        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
       ]
     },
     "source:docs/framework/angular/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "a8e5d987d6d93d8a92034fe0f5a53fd7697d95cf42dfbf47035fef32b6aa4987",
+      "fingerprint": "9e8828ecfda1bbb42eeecb19c7b65dcdb208deb3810e01431acaacd20762a2e7",
       "snapshot": {
-        "docs/framework/angular/guides/choosing-valid-hotkeys.md": "dc89310b1090fd220eb39bf0995e38850530214d3d0ddecdb12ae9c45a0eabee"
+        "docs/framework/angular/guides/choosing-valid-hotkeys.md": "a8f65743d80a07d5d8c3dadd900f760a8fe8c952d5c6ba73aa539ceaef0a6a0a"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
+      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
       "outcome": "no-change",
-      "reason": "Framework port of the React Choosing Valid Hotkeys guide. It documents the Shift-with-a-symbol type rule and recorder behavior that the skills already cover.",
+      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
       "evidence": [
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md and packages/hotkeys/skills/app-hotkeys/references/recording.md already state the rule; the guide adds framework-specific code samples only."
+        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
       ]
     },
     "source:docs/framework/ember/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "1bf4210d61079392e70b385f9eb62628d58b8cc16b70a67b6a7dcac53f717c92",
+      "fingerprint": "9b514044d098d70b5ff40afd1ded429e07c1a8901aeec14b15bf4396e16eeb64",
       "snapshot": {
-        "docs/framework/ember/guides/choosing-valid-hotkeys.md": "837ecb74c730ba8907e97fade0b4345593f19d91cf3e4255c7c3681d490be2ff"
+        "docs/framework/ember/guides/choosing-valid-hotkeys.md": "25fde57bbe83976e168c59fcad5c1a99ec5bc7a8bbc465e91370547b99c2518e"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
+      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
       "outcome": "no-change",
-      "reason": "Framework port of the React Choosing Valid Hotkeys guide. It documents the Shift-with-a-symbol type rule and recorder behavior that the skills already cover.",
+      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
       "evidence": [
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md and packages/hotkeys/skills/app-hotkeys/references/recording.md already state the rule; the guide adds framework-specific code samples only."
+        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
       ]
     },
     "source:docs/framework/lit/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "48937eba602048cc1813c15a84694ff2356a2676287796a534bf791a33bd52c3",
+      "fingerprint": "dc6d1fc764c2a37f72572efbffde447655813d9e278e7d5fad6be6e908742e27",
       "snapshot": {
-        "docs/framework/lit/guides/choosing-valid-hotkeys.md": "315c370b0dc8df45e0be718ac1be9c2fe2f1a9caa351d972ec0fa7aaba91551b"
+        "docs/framework/lit/guides/choosing-valid-hotkeys.md": "3aacff26766ea2335c95d6ce8035a65f178eec374ae23f0dd9c38736e644ad08"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
+      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
       "outcome": "no-change",
-      "reason": "Framework port of the React Choosing Valid Hotkeys guide. It documents the Shift-with-a-symbol type rule and recorder behavior that the skills already cover.",
+      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
       "evidence": [
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md and packages/hotkeys/skills/app-hotkeys/references/recording.md already state the rule; the guide adds framework-specific code samples only."
+        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
       ]
     },
     "source:docs/framework/octane/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "99ac5eca8f982bf1149457a33013feb4a953921e4cfae0f08c56e01bb583ab0d",
+      "fingerprint": "3c5c765a99b37d03ce8130bbd6611c97b2dc63284d65db60aa45c8a8b97273e1",
       "snapshot": {
-        "docs/framework/octane/guides/choosing-valid-hotkeys.md": "db51a7e49f4eb5dd183cc074456df1e7da4ca99dbc1dc008708b26ff7fd0a229"
+        "docs/framework/octane/guides/choosing-valid-hotkeys.md": "623278818ffd95b1306b15b7146a1e36b61f5042d674b7869d9a43e0360348e8"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
+      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
       "outcome": "no-change",
-      "reason": "Framework port of the React Choosing Valid Hotkeys guide. It documents the Shift-with-a-symbol type rule and recorder behavior that the skills already cover.",
+      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
       "evidence": [
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md and packages/hotkeys/skills/app-hotkeys/references/recording.md already state the rule; the guide adds framework-specific code samples only."
+        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
       ]
     },
     "source:docs/framework/preact/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "9b52e974a116daded447fa7fc2e4efce18ddeaf045148d4f2df7ed5281a9b96f",
+      "fingerprint": "3dbdb81d6fe763a30778d7fa6f93858238e0e72a2a8a38dd5b739b13191fde20",
       "snapshot": {
-        "docs/framework/preact/guides/choosing-valid-hotkeys.md": "1a4728c9d4d52cbb12e4c03e3ad40264cc845c8aa27496c352f7741c0e60b212"
+        "docs/framework/preact/guides/choosing-valid-hotkeys.md": "ead761e535aabf8762072404b4168655213bf4ea038f0e5bc13369a96ecde1b3"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
+      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
       "outcome": "no-change",
-      "reason": "Framework port of the React Choosing Valid Hotkeys guide. It documents the Shift-with-a-symbol type rule and recorder behavior that the skills already cover.",
+      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
       "evidence": [
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md and packages/hotkeys/skills/app-hotkeys/references/recording.md already state the rule; the guide adds framework-specific code samples only."
+        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
       ]
     },
     "source:docs/framework/solid/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "1884f8f407a1f87d534c9a04955319013b7ddf9896394b963e48a1cecc3466d6",
+      "fingerprint": "daa522ebd0e88069b6fceea44cb88a66728224e823ef013fbac68bec235c5f43",
       "snapshot": {
-        "docs/framework/solid/guides/choosing-valid-hotkeys.md": "c6fce55d128a16543a22fa01bd43de10784e098d8e01bb8443c3169ba421af2b"
+        "docs/framework/solid/guides/choosing-valid-hotkeys.md": "4689a511ed01c03fc69302c7c03a5d04b13965cfef3bb9089087bb2cfe02b8b9"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
+      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
       "outcome": "no-change",
-      "reason": "Framework port of the React Choosing Valid Hotkeys guide. It documents the Shift-with-a-symbol type rule and recorder behavior that the skills already cover.",
+      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
       "evidence": [
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md and packages/hotkeys/skills/app-hotkeys/references/recording.md already state the rule; the guide adds framework-specific code samples only."
+        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
       ]
     },
     "source:docs/framework/svelte/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "4891df45b7a15d36982702dc8a29f22566a895d3c588f369c1dae96bdc1097d7",
+      "fingerprint": "6e8ee446cb5f0f7f7d53ea8f951f0b959b0eb7daf2396fe20e54df5218fdcd03",
       "snapshot": {
-        "docs/framework/svelte/guides/choosing-valid-hotkeys.md": "533b601f1cc56c7e7b6c5cc9a970c2babfdebcfc7981424b253f96468badb9d4"
+        "docs/framework/svelte/guides/choosing-valid-hotkeys.md": "eb783fd9070f18e6c5ed1a978ff3153ca8c6d9f4f0ca636b40e53d01095c6622"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
+      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
       "outcome": "no-change",
-      "reason": "Framework port of the React Choosing Valid Hotkeys guide. It documents the Shift-with-a-symbol type rule and recorder behavior that the skills already cover.",
+      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
       "evidence": [
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md and packages/hotkeys/skills/app-hotkeys/references/recording.md already state the rule; the guide adds framework-specific code samples only."
+        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
       ]
     },
     "source:docs/framework/vue/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "703076c058ab2070c4fea82b5edc632302aa005afeee72b22a2ee76670b36a93",
+      "fingerprint": "c19fa1895fc5ea3b910cbfcf983336e389e05b73cd39066bf6477bea5ecc9802",
       "snapshot": {
-        "docs/framework/vue/guides/choosing-valid-hotkeys.md": "ac7237fb9f8298d267dbd29ef34bd0307e85f582f2c08fb1eb00ad0314003a2c"
+        "docs/framework/vue/guides/choosing-valid-hotkeys.md": "61fa6f8dc1ae9058a02314e343b8208de70f5bb763b60c41943974d2eaa6653c"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
+      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
       "outcome": "no-change",
-      "reason": "Framework port of the React Choosing Valid Hotkeys guide. It documents the Shift-with-a-symbol type rule and recorder behavior that the skills already cover.",
+      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
       "evidence": [
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md and packages/hotkeys/skills/app-hotkeys/references/recording.md already state the rule; the guide adds framework-specific code samples only."
+        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
       ]
     }
   }

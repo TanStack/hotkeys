@@ -78,10 +78,11 @@ test.describe('recorder', () => {
     expect(await hk.firedNames()).toEqual(['recorded'])
   })
 
-  // Windows and Linux report `?` for Ctrl+Shift+/. On a Mac host, Playwright
-  // reports `?` with Command too, as French macOS does, while a US Mac
-  // reports `/`. Command can report either character, and Shift can't go
-  // with a symbol, so a Mac records the key's position.
+  // Windows and Linux report `?` for Ctrl+Shift+/, which records `Mod+?`. A
+  // US Mac reports `/` with Command, which records `Mod+?` too. On a Mac host,
+  // Playwright reports `?` with Command, as French macOS does. Command can
+  // report either character there, and Shift can't go with a symbol, so that
+  // press records the key's position.
   test('records Mod+Shift with a symbol as typed', async ({
     page,
     harness,

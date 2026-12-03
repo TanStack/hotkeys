@@ -83,35 +83,36 @@ When existing code has `Shift+` with a symbol, the right replacement depends on 
 | Ambiguous | US QWERTY | German | French AZERTY |
 | --- | --- | --- | --- |
 | `` Shift+` `` | `~` | `` ` `` | `` ` `` |
-| `Shift+-` | `_` | `_` | `6` |
+| `Shift+-` | `_` | `_` | `Shift+6` |
 | `Shift+=` | `+` | `=` | `+` |
 | `Shift+[` | `{` | `[` | `[` |
 | `Shift+]` | `}` | `]` | `]` |
 | `Shift+\` | `\|` | `\` | `\` |
 | `Shift+;` | `:` | `;` | `.` |
-| `Shift+'` | `"` | `'` | `4` |
+| `Shift+'` | `"` | `'` | `Shift+4` |
 | `Shift+,` | `<` | `;` | `?` |
 | `Shift+.` | `>` | `:` | `.` |
 | `Shift+/` | `?` | `/` | `/` |
-| `Shift+_` | `_` | `_` | `8` |
+| `Shift+_` | `_` | `_` | `Shift+8` |
 | `Shift++` | `+` | `*` | `+` |
 | `Shift+:` | `:` | `:` | `/` |
-| `Shift+"` | `"` | `"` | `3` |
+| `Shift+"` | `"` | `"` | `Shift+3` |
 | `Shift+<` | `<` | `>` | `>` |
 | `Shift+!` | `!` | `!` | `§` |
 | `Shift+#` | `#` | `'` | `#` |
 | `Shift+$` | `$` | `$` | `£` |
-| `Shift+&` | `&` | `&` | `1` |
+| `Shift+&` | `&` | `&` | `Shift+1` |
 | `Shift+*` | `*` | `*` | `Shift+[Backslash]` |
-| `Shift+(` | `(` | `(` | `5` |
+| `Shift+(` | `(` | `(` | `Shift+5` |
 | `Shift+)` | `)` | `)` | `°` |
 
-Each cell is what Shift and that key type on that layout. When the layout has no key that types the symbol without Shift, the replacement is the symbol itself. German `/` is Shift+7, so a German developer who wrote `Shift+/` meant `/`.
+Each cell is what Shift and that key type on that layout. When the layout has no key that types the symbol without Shift, the replacement is the symbol itself. German `/` is Shift+7, so a German developer who wrote `Shift+/` meant `/`. Where Shift types a digit, as on the French digit row, the cell keeps Shift. A digit names its key by position, so `1` alone would also fire on the `&` that key types without Shift.
 
 A few more rules for reading the table:
 
 - The table leaves out strings whose replacement is the same symbol on all three layouts, such as `Shift+?` and `Shift+@`. Write the symbol: `?` or `@`.
 - With other modifiers, keep them and use the same replacement. On a US keyboard, `Control+Shift+/` becomes `Control+?`, and `Mod+Shift+/` becomes `Mod+?`.
+- Some replacements, such as French `§`, `£`, and `°`, aren't US symbols. To write them, register the layout's key set, as [Keyboard layouts](./keyboard-layouts) explains.
 - French `µ` isn't in `FrenchKeys`, so its cell names the key by position instead.
 - The German and French columns use the Windows layouts. The Mac layouts place some symbols differently.
 
@@ -183,7 +184,7 @@ A few chords type a character the hotkey doesn't name, so they never fire on som
 The most reliable shortcut is often the one a user picks on their own keyboard. The [hotkey recorder](./custom-hotkey-recording) follows the rules in this guide for you:
 
 - It records only presses that reach the page, so in a browser tab it never records the browser and operating system chords above.
-- It never writes Shift with a symbol. Shift+/ records `?`, and German Shift+7 records `/`.
+- It never writes Shift with a symbol. By default, Shift+/ records `?`, and German Shift+7 records `/`. With `recordBy: 'code'`, it records the physical key instead, such as `Shift+[Slash]`.
 - On a Mac with Command held, off the key's US position, the browser may not report the symbol the user typed. There the recorder records the key's physical code: Dvorak Command+Shift+/ records `Mod+Shift+[BracketLeft]`.
 
 A recorded hotkey can still fail on another machine. `Alt+F4` recorded on a Mac closes the window on Windows. See [Save hotkeys that work on another platform](./custom-hotkey-recording#save-hotkeys-that-work-on-another-platform) to keep synced hotkeys portable.
