@@ -8495,15 +8495,15 @@
       "evidence": ["packages/vue-hotkeys/tests/platform.test.ts"]
     },
     "source:.github/workflows/e2e.yml": {
-      "fingerprint": "39928bf8313caa3badfcade23ae711fe39f768e9814d68112e610f8fc3e645db",
+      "fingerprint": "558737cb9aee0bfa73db4a746686e5034b6acc3bd38fa14853cf42db66ea2a2c",
       "snapshot": {
-        ".github/workflows/e2e.yml": "2b70b063e114793fdb367790fd7d0d4e5eff00a565dbedc76c8c67c3d206aabd"
+        ".github/workflows/e2e.yml": "44ca5f0025fe8feaa5c1033df810545405ea206af4891e846fe6634494fb5586"
       },
-      "head": "d188814db523714994313deccf0d8f6e5c2789a5",
+      "head": "a9cff055510393ba899ae595d2b45fad7a91f0e5",
       "outcome": "no-change",
-      "reason": "CI only: the TanStack/config action pins move from ade00ae6 to e3cc8e6e, the current main commit, so the # main comments match. The actions used are unchanged between the two commits.",
+      "reason": "CI only: the TanStack/config pin comments change from # main to # v1.0.0, the release tag for the same commit, e3cc8e6e. No pinned commit changed.",
       "evidence": [
-        "gh api compare ade00ae6...e3cc8e6e: one commit touching docs, release config, and .github/package.json, not setup, changeset-preview, or comment-on-release."
+        "gh api repos/TanStack/config/commits/v1.0.0 resolves to e3cc8e6ec57318842dd54ffba909c99357530f67."
       ]
     },
     "source:.prettierignore": {
@@ -18210,27 +18210,27 @@
       ]
     },
     "source:.github/workflows/e2e-flaky.yml": {
-      "fingerprint": "c0cd47663d59e77d7e6edbd2d4cd8a5cfe5cb64c02a2c52173db9df25b503686",
+      "fingerprint": "709a1f00eceaad966a6eb8371dddfbb948ca6d49ba305d39e1a725fe7b74693c",
       "snapshot": {
-        ".github/workflows/e2e-flaky.yml": "4b413285561735231140fe5f7caec1e5d3076710bbbb7865fa7dd78eb3db205a"
+        ".github/workflows/e2e-flaky.yml": "814a5df7bb2251f3556462cd27a818fd0a4d9b75829b306aae993d79f583970f"
       },
-      "head": "d188814db523714994313deccf0d8f6e5c2789a5",
+      "head": "a9cff055510393ba899ae595d2b45fad7a91f0e5",
       "outcome": "no-change",
-      "reason": "CI only: the TanStack/config action pins move from ade00ae6 to e3cc8e6e, the current main commit, so the # main comments match. The actions used are unchanged between the two commits.",
+      "reason": "CI only: the TanStack/config pin comments change from # main to # v1.0.0, the release tag for the same commit, e3cc8e6e. No pinned commit changed.",
       "evidence": [
-        "gh api compare ade00ae6...e3cc8e6e: one commit touching docs, release config, and .github/package.json, not setup, changeset-preview, or comment-on-release."
+        "gh api repos/TanStack/config/commits/v1.0.0 resolves to e3cc8e6ec57318842dd54ffba909c99357530f67."
       ]
     },
     "source:.github/workflows/e2e-platforms.yml": {
-      "fingerprint": "a31fc4eab2cc0d4b5af54fc1c7464de03e8b661187457d8ce0dccbd6febb8b0c",
+      "fingerprint": "d81b72ebc51487e439e6132653eb70c3cfd912c79d5464d4a737f8936fc599f3",
       "snapshot": {
-        ".github/workflows/e2e-platforms.yml": "35bfd8f9a08bed2ed7de51420323c0a6b21ef63363140089f1ca3a5e130bca40"
+        ".github/workflows/e2e-platforms.yml": "f0eb1d8623ff6cfdad157dd00336f3afd3609e275f664dc9859307d706d6fe90"
       },
-      "head": "d188814db523714994313deccf0d8f6e5c2789a5",
+      "head": "a9cff055510393ba899ae595d2b45fad7a91f0e5",
       "outcome": "no-change",
-      "reason": "CI only: the TanStack/config action pins move from ade00ae6 to e3cc8e6e, the current main commit, so the # main comments match. The actions used are unchanged between the two commits.",
+      "reason": "CI only: the TanStack/config pin comments change from # main to # v1.0.0, the release tag for the same commit, e3cc8e6e. No pinned commit changed.",
       "evidence": [
-        "gh api compare ade00ae6...e3cc8e6e: one commit touching docs, release config, and .github/package.json, not setup, changeset-preview, or comment-on-release."
+        "gh api repos/TanStack/config/commits/v1.0.0 resolves to e3cc8e6ec57318842dd54ffba909c99357530f67."
       ]
     },
     "source:e2e/adapters/adapters.spec.ts": {
@@ -19134,15 +19134,15 @@
       ]
     },
     "source:.github/workflows/nightly.yml": {
-      "fingerprint": "9e564946248f4638bfb5dc29d599611e42da68901056b133e034824e3f40fe25",
+      "fingerprint": "74a99568b08f0715274840d6610d2db7a2083474df556eb48db8a7c7c815e2fd",
       "snapshot": {
-        ".github/workflows/nightly.yml": "f7700516fd43b1057d86747b9e3080a74b3ec8b51a579fbac69562fc03eb0f83"
+        ".github/workflows/nightly.yml": "cc6282e28f17ff2257151c8d90836fa09c73131dd4c4647714c3c519eab7f34d"
       },
-      "head": "d188814db523714994313deccf0d8f6e5c2789a5",
+      "head": "a9cff055510393ba899ae595d2b45fad7a91f0e5",
       "outcome": "no-change",
-      "reason": "CI only: the TanStack/config action pins move from ade00ae6 to e3cc8e6e, the current main commit, so the # main comments match. The actions used are unchanged between the two commits.",
+      "reason": "CI only: the TanStack/config pin comments change from # main to # v1.0.0, the release tag for the same commit, e3cc8e6e. No pinned commit changed.",
       "evidence": [
-        "gh api compare ade00ae6...e3cc8e6e: one commit touching docs, release config, and .github/package.json, not setup, changeset-preview, or comment-on-release."
+        "gh api repos/TanStack/config/commits/v1.0.0 resolves to e3cc8e6ec57318842dd54ffba909c99357530f67."
       ]
     },
     "source:e2e/native/ibus.spec.ts": {
@@ -19742,39 +19742,39 @@
       "evidence": [".github/renovate.json"]
     },
     "source:.github/workflows/autofix.yml": {
-      "fingerprint": "86a0facf792f9c9475e992dd5fe2b5568550995da2b286d8078c3465e9cb02ce",
+      "fingerprint": "b4dd310186601a313477afc885762a39fe25910879b24e06881b8c22a9d34367",
       "snapshot": {
-        ".github/workflows/autofix.yml": "60a018fa11c1aff1ab547f6825670fcc78a1fa1892192767cb875c85e2f6c025"
+        ".github/workflows/autofix.yml": "5f574013ee1e469f65daa44a11a87bf9d7f89667ffc7c6075c2155d246cb8ace"
       },
-      "head": "d188814db523714994313deccf0d8f6e5c2789a5",
+      "head": "a9cff055510393ba899ae595d2b45fad7a91f0e5",
       "outcome": "no-change",
-      "reason": "CI only: the TanStack/config action pins move from ade00ae6 to e3cc8e6e, the current main commit, so the # main comments match. The actions used are unchanged between the two commits.",
+      "reason": "CI only: the TanStack/config pin comments change from # main to # v1.0.0, the release tag for the same commit, e3cc8e6e. No pinned commit changed.",
       "evidence": [
-        "gh api compare ade00ae6...e3cc8e6e: one commit touching docs, release config, and .github/package.json, not setup, changeset-preview, or comment-on-release."
+        "gh api repos/TanStack/config/commits/v1.0.0 resolves to e3cc8e6ec57318842dd54ffba909c99357530f67."
       ]
     },
     "source:.github/workflows/pr.yml": {
-      "fingerprint": "1af2f96d63514459650a1f4e56678abc68e15dab3c99d83e4b0dec21929ee87e",
+      "fingerprint": "dbd1d0a79946814b28b59b0e28b42c65fd60095d8ad38d443431e7d1e1ca32dd",
       "snapshot": {
-        ".github/workflows/pr.yml": "03334e481e31f8c5a30652abcd4266d1f7666e7062bb7b4211e478b0de95bcaa"
+        ".github/workflows/pr.yml": "1b10b9e485cfeb344f142576521822263eb726faf2dcc2158df59251bd922429"
       },
-      "head": "d188814db523714994313deccf0d8f6e5c2789a5",
+      "head": "a9cff055510393ba899ae595d2b45fad7a91f0e5",
       "outcome": "no-change",
-      "reason": "CI only: the TanStack/config action pins move from ade00ae6 to e3cc8e6e, the current main commit, so the # main comments match. The actions used are unchanged between the two commits.",
+      "reason": "CI only: the TanStack/config pin comments change from # main to # v1.0.0, the release tag for the same commit, e3cc8e6e. No pinned commit changed.",
       "evidence": [
-        "gh api compare ade00ae6...e3cc8e6e: one commit touching docs, release config, and .github/package.json, not setup, changeset-preview, or comment-on-release."
+        "gh api repos/TanStack/config/commits/v1.0.0 resolves to e3cc8e6ec57318842dd54ffba909c99357530f67."
       ]
     },
     "source:.github/workflows/release.yml": {
-      "fingerprint": "f842984adda4a9296c4251163890111d550ff980837abe948f522c09da89ed6f",
+      "fingerprint": "96962b8c7c6cc0f4e55e516ebb5012d0bf3aaeb122d52b789d4b06c6f35affec",
       "snapshot": {
-        ".github/workflows/release.yml": "48e3f1db12f49456c7a4fb1417cb545e8fd0c5439280026ce0deb905d97a39ea"
+        ".github/workflows/release.yml": "bab7d4a257fe82a0ee7718466d3688848bbf0b1b50e497ef414d2d633c59422b"
       },
-      "head": "d188814db523714994313deccf0d8f6e5c2789a5",
+      "head": "a9cff055510393ba899ae595d2b45fad7a91f0e5",
       "outcome": "no-change",
-      "reason": "CI only: the TanStack/config action pins move from ade00ae6 to e3cc8e6e, the current main commit, so the # main comments match. The actions used are unchanged between the two commits.",
+      "reason": "CI only: the TanStack/config pin comments change from # main to # v1.0.0, the release tag for the same commit, e3cc8e6e. No pinned commit changed.",
       "evidence": [
-        "gh api compare ade00ae6...e3cc8e6e: one commit touching docs, release config, and .github/package.json, not setup, changeset-preview, or comment-on-release."
+        "gh api repos/TanStack/config/commits/v1.0.0 resolves to e3cc8e6ec57318842dd54ffba909c99357530f67."
       ]
     },
     "source:.github/workflows/zizmor.yml": {
@@ -23972,15 +23972,15 @@
       ]
     },
     "source:.github/workflows/ember-compat.yml": {
-      "fingerprint": "4d95d9dc0017b5514183ccbfd812b05f4517f5532cb75f3c298644b77439ab49",
+      "fingerprint": "c9027d96f3f99a716b60ab0fa9251ae0f6375ed57b7be9173d3195b0bec57151",
       "snapshot": {
-        ".github/workflows/ember-compat.yml": "0c683334fada26a8287c9826c4600b2ff266b901155fca745571f784a0014e03"
+        ".github/workflows/ember-compat.yml": "dd4d1989dd45ecee838e53092c2ef99b3ac33524c5788b57e15b72c0221ee7cd"
       },
-      "head": "d188814db523714994313deccf0d8f6e5c2789a5",
+      "head": "a9cff055510393ba899ae595d2b45fad7a91f0e5",
       "outcome": "no-change",
-      "reason": "CI only: the TanStack/config action pins move from ade00ae6 to e3cc8e6e, the current main commit, so the # main comments match. The actions used are unchanged between the two commits.",
+      "reason": "CI only: the TanStack/config pin comments change from # main to # v1.0.0, the release tag for the same commit, e3cc8e6e. No pinned commit changed.",
       "evidence": [
-        "gh api compare ade00ae6...e3cc8e6e: one commit touching docs, release config, and .github/package.json, not setup, changeset-preview, or comment-on-release."
+        "gh api repos/TanStack/config/commits/v1.0.0 resolves to e3cc8e6ec57318842dd54ffba909c99357530f67."
       ]
     },
     "source:docs/framework/alpine/reference/functions/hotkeyDirective.md": {

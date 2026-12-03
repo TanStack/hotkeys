@@ -24,7 +24,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Tools
-        uses: TanStack/config/.github/setup@e3cc8e6ec57318842dd54ffba909c99357530f67 # main
+        uses: TanStack/config/.github/setup@e3cc8e6ec57318842dd54ffba909c99357530f67 # v1.0.0
       - name: Install Browsers
         run: pnpm --filter @tanstack/hotkeys-e2e exec playwright install chromium firefox webkit
       # WebKit on macOS is much closer to Safari than WebKit on Linux.
@@ -40,7 +40,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Tools
-        uses: TanStack/config/.github/setup@e3cc8e6ec57318842dd54ffba909c99357530f67 # main
+        uses: TanStack/config/.github/setup@e3cc8e6ec57318842dd54ffba909c99357530f67 # v1.0.0
       # Edge comes with the runner image.
       - name: Install Browsers
         run: pnpm --filter @tanstack/hotkeys-e2e exec playwright install chromium firefox
