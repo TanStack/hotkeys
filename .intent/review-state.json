@@ -95,12 +95,12 @@
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "6fc5cf2293ab5473d8efa51c7e73b40771c05ff7c92e2c3b846469846bd5fcff",
+      "fingerprint": "44f31755a95d2a7183ace483a9edbbe5af61f9e4ecbc4575f154e5e8cc62da84",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
         "docs/framework/react/guides/hotkeys.md": "14f8f41603cb30d71ae69a527b6f3d58c9ade5d9e1530818c56e4dd32bfcd7c0",
         "docs/framework/react/guides/sequences.md": "35a2042e6adb52cca5c10ad36a8cbe65783b38be3383af612f368007a5f4b724",
-        "docs/guides/sensible-defaults.md": "4d99dd18ced46fe8c0fa19dd627b2758176b0537a25a7f1267629a1f57129ef9",
+        "docs/guides/sensible-defaults.md": "747b39e9edb7acd6ade4f97b2d4aea2cb0459d05fff81f0bd21dddc3e77f2ea8",
         "packages/hotkeys/skills/hotkeys-core/SKILL.md": "7b3987dbd1ff362ca2c243d7f091cfdfa76718ab004f0ca1940f37ebdde4def8",
         "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1139da465c06e76ee1d489cb14fc3ce952011666b67f64855846805c241c2108",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
@@ -116,11 +116,11 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "ec81379bf0e3a9950222cf8525f82f8abefeb6b46339550fd3a8622e61bf4f0d",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "9610d80e7add59f0433cbf210562ff8c481dc2c14371ce31c00a329d9ff1fedf"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
       "outcome": "no-change",
-      "reason": "Comment-only edits: the HotkeyScopesState.characterKeysSuspended JSDoc example changes from Shift+/ to ?, and the UncasedLetterKey comment says how the test copy of the list is kept in sync. No API or behavior change.",
+      "reason": "The skill describes matching and the Shift-with-a-symbol type rule, which still hold. The recorder now keeps Mac symbols reported only with Shift, and custom uncased keys go with Shift; neither changes what the skill tells agents to write.",
       "evidence": [
-        "packages/hotkeys/src/hotkey-manager.ts characterKeysSuspended JSDoc; packages/hotkeys/src/key.types.ts UncasedLetterKey JSDoc; docs/reference/interfaces/HotkeyScopesState.md is regenerated from that JSDoc. The skill already uses ? in its examples."
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md Modifiers match exactly bullet; packages/hotkeys/src/_recorder-chord.ts MAC_COMMAND_SHIFTED_SYMBOLS; key.types.ts ShiftableKey."
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
@@ -273,7 +273,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "8827a8c8b32448d3d80d21222d095553dfa7810f935fc7958f52fc58f488fcbf",
+      "fingerprint": "e6aaa7ca53136bbae36814647651d0900fd7fa2851520da59f4527c24387b51c",
       "snapshot": {
         "_artifacts/domain_map.yaml": "81f47610362c2c3891c750e50a75b13b461f6304005af9bd7d51a801386bc098",
         "_artifacts/skill_spec.md": "d77ed3bb07efdd8a167ae1b5ab08a23e1deba52832ad1bf1ea72625deb25082c",
@@ -303,7 +303,7 @@
         "docs/framework/svelte/quick-start.md": "d1995321a1c5032843ee5a802f3b699fa41cee6d17dd6f3c9349faed3c663b12",
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "939a50350a1f9bd8d80f4b0ef903293a8441bf783991af28d96c57da0efb2564",
         "docs/framework/vue/quick-start.md": "00e4e57173a5e03a8299398a1611e0a309738b0563f69e765bc10cda8fa95be1",
-        "docs/guides/sensible-defaults.md": "4d99dd18ced46fe8c0fa19dd627b2758176b0537a25a7f1267629a1f57129ef9",
+        "docs/guides/sensible-defaults.md": "747b39e9edb7acd6ade4f97b2d4aea2cb0459d05fff81f0bd21dddc3e77f2ea8",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "9fbcfd1931996b186aed72bd06bae929b68dd83840b170a33cad1065c11db2e9",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "0fb12f409b5aec0999df3799f86d116b24d4d4d00131041e63d59264a7af1c98",
         "packages/alpine-hotkeys/src/createAppHotkeys.ts": "4b3745b96bdbf7971347bd930b9525b740abfffbd72dfed556d36cc0cbfa6757",
@@ -404,11 +404,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "219ded7bd27e250567817a9e74cb6c0032a58c1da6a6be81e820f4a67ab6c8c7"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
       "outcome": "no-change",
-      "reason": "Comment-only edits: the HotkeyScopesState.characterKeysSuspended JSDoc example changes from Shift+/ to ?, and the UncasedLetterKey comment says how the test copy of the list is kept in sync. No API or behavior change.",
+      "reason": "No new domain or reference is needed: both changes refine existing recorder and type rules.",
       "evidence": [
-        "packages/hotkeys/src/hotkey-manager.ts characterKeysSuspended JSDoc; packages/hotkeys/src/key.types.ts UncasedLetterKey JSDoc; docs/reference/interfaces/HotkeyScopesState.md is regenerated from that JSDoc. The skill already uses ? in its examples."
+        "_artifacts/domain_map.yaml already covers recording and hotkey string types."
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -11799,25 +11799,27 @@
       ]
     },
     "source:docs/reference/type-aliases/PhysicalKeyCode.md": {
-      "fingerprint": "54b24e95e0bd8e270778ad686cba9b856c04dea6c983cd37ba625cc4defe2767",
+      "fingerprint": "90cccb1c270ddcb09099c1125c5d991cb033f75a5b66f872395e729ded30a62d",
       "snapshot": {
-        "docs/reference/type-aliases/PhysicalKeyCode.md": "53265429f435530379e619ea3084eaa4651a3bbc9cee88625dfdebf44b21e4dd"
+        "docs/reference/type-aliases/PhysicalKeyCode.md": "1a897492090aaa5e39257cd76de469af390faa4ec4a0ec6453aa4d77a55b001b"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:packages/hotkeys/src/key.types.ts": {
-      "fingerprint": "7ba237b4f20786701c228d3ee9c42f6e484e8ec56524f0cbdff8d606dcfb1c6e",
+      "fingerprint": "b1b0cbdaf2c5a6707400cf7da41d54d24fabf1c39dd8d864bba3d807b39cb2a4",
       "snapshot": {
-        "packages/hotkeys/src/key.types.ts": "34fcea24e41d12c5bb0a8bc8e6cab691747455ee9b0e8b6c4c5c4669803f6776"
+        "packages/hotkeys/src/key.types.ts": "8306cba73c73082fd0fd7a8106c015a9a5eac33258f79cdd60418a0fd365ab53"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
       "outcome": "no-change",
-      "reason": "Comment-only edits: the HotkeyScopesState.characterKeysSuspended JSDoc example changes from Shift+/ to ?, and the UncasedLetterKey comment says how the test copy of the list is kept in sync. No API or behavior change.",
+      "reason": "Recorder keeps symbols macOS reports with Command only when Shift typed them, verified against all 49 macOS fixture layouts, and ShiftableKey excludes only built-in symbols so custom uncased letters go with Shift. Covered by tests; the skills need no change.",
       "evidence": [
-        "packages/hotkeys/src/hotkey-manager.ts characterKeysSuspended JSDoc; packages/hotkeys/src/key.types.ts UncasedLetterKey JSDoc; docs/reference/interfaces/HotkeyScopesState.md is regenerated from that JSDoc. The skill already uses ? in its examples."
+        "tests/invariants/recorder-layouts.test.ts Shift invariant in auto and key modes; tests/register-keys Mod+Shift+ا; tests/key-sets.test.ts BuiltInLayoutKey coverage."
       ]
     },
     "source:packages/hotkeys/src/parse.ts": {
@@ -12238,15 +12240,15 @@
       "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
     },
     "source:packages/hotkeys/src/_recorder-chord.ts": {
-      "fingerprint": "34b4129313ee3e2c172a9c2d6af37f19a19aa7ed55b7c86d8b2956cb7732dc19",
+      "fingerprint": "6523b4a094744b43b8d77b876782db2b2e2dfedadc33336d41687633a9b0024f",
       "snapshot": {
-        "packages/hotkeys/src/_recorder-chord.ts": "33c1ad2b2b07ae87ba365a64b9417a67cc47a19094d2fe8d1bea68c72d44eff4"
+        "packages/hotkeys/src/_recorder-chord.ts": "11dd69d3f6399ba80c711e38c81de4e17aba03ebc297d3cd864f307bd7162454"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "updated",
-      "reason": "Hotkey string types now reject Shift with a symbol, and the recorder never records one. app-hotkeys references/recording.md describes the new recordings.",
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Recorder keeps symbols macOS reports with Command only when Shift typed them, verified against all 49 macOS fixture layouts, and ShiftableKey excludes only built-in symbols so custom uncased letters go with Shift. Covered by tests; the skills need no change.",
       "evidence": [
-        "packages/hotkeys/skills/app-hotkeys/references/recording.md"
+        "tests/invariants/recorder-layouts.test.ts Shift invariant in auto and key modes; tests/register-keys Mod+Shift+ا; tests/key-sets.test.ts BuiltInLayoutKey coverage."
       ]
     },
     "source:packages/hotkeys/tests/recording-and-display.test.ts": {
@@ -13190,14 +13192,16 @@
       ]
     },
     "source:docs/reference/interfaces/NormalizedKeyboardEvent.md": {
-      "fingerprint": "97d862806fcd8ae4d02351249a0cc7e744a74ab6b02b8b3ac0aa4ecdab280e59",
+      "fingerprint": "1b28e832e0c7a5a7c22dbe86fa256e64582d9177ff11f314d06ea4d617f8707f",
       "snapshot": {
-        "docs/reference/interfaces/NormalizedKeyboardEvent.md": "54a476cac5b9db161de01c10d29eeddd044273fe35b3b6c9e9963a63e0b6a972"
+        "docs/reference/interfaces/NormalizedKeyboardEvent.md": "8502629898143150d3d8ea9f8498008e93ac48db5ce7a8a3b6abc30f02b5a719"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:docs/reference/interfaces/ParsedModifiers.md": {
       "fingerprint": "73fe98ab934b6ecf4270177de316741b6fd12ceb90d17ec3a904086c7128fb50",
@@ -13224,14 +13228,16 @@
       ]
     },
     "source:docs/reference/type-aliases/CanonicalModifier.md": {
-      "fingerprint": "bba4572e1f9798676b922901e004146d5fd89194676d2a60583017a730949a43",
+      "fingerprint": "88aef4a00efdf11afa62c5d9f54e42bef87b44dec78e2d48e82dc2f0034d01f7",
       "snapshot": {
-        "docs/reference/type-aliases/CanonicalModifier.md": "4733f93d6e20858249b5969c649f29855db17aa186d3267235bbb02c5b9e4da1"
+        "docs/reference/type-aliases/CanonicalModifier.md": "613879bc9bdc00da8a095a081c1510d680b7ae4ff3644b525ed37f9ec6ceeb4f"
       },
-      "head": "a7c7ddcf89fac99790eb60372fc440fcc34f1b07",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, examples, tests, sidebar config, lockfile, or package/tsconfig wiring for the layout key types; no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:docs/reference/type-aliases/ConflictBehavior.md": {
       "fingerprint": "2611306bbd59020cea55cf7aa3c4c53a6690d05acfdfa9d7a62063c3d41f9d80",
@@ -13246,14 +13252,16 @@
       ]
     },
     "source:docs/reference/type-aliases/EditingKey.md": {
-      "fingerprint": "344778a50d81b54ddbc8f15201b0bb3cfc39fd818ba465eed3333a815f69c046",
+      "fingerprint": "921017e628641f44027203767f3750871a654eeb9f831863d7ad6da23aaec62a",
       "snapshot": {
-        "docs/reference/type-aliases/EditingKey.md": "2c46eb07147736d6c639c34c802a625a105aa9fabdf8963ee113e43d28308939"
+        "docs/reference/type-aliases/EditingKey.md": "201290fffa620d076af15a690db69a25525c6ab4b1a07640f476822340ed95ca"
       },
-      "head": "a7c7ddcf89fac99790eb60372fc440fcc34f1b07",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, examples, tests, sidebar config, lockfile, or package/tsconfig wiring for the layout key types; no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:docs/reference/type-aliases/FourModifierHotkeyChord.md": {
       "fingerprint": "2a79c4dde1ee444dc1165dff7d3e594836290ddfbad5922f7560970d247ea56c",
@@ -13266,14 +13274,16 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/type-aliases/FunctionKey.md": {
-      "fingerprint": "593b649ec4a657b8242bbf471d6fcea4da65b43c919bde3f277a66e31ef581fd",
+      "fingerprint": "13db0c6160eaebcf7c30fd65283a9292b1ceb0077278023bdb5c4506a7407305",
       "snapshot": {
-        "docs/reference/type-aliases/FunctionKey.md": "1de185ea63eb901c45d9c75370039abcf78ac70e06b375e289c9541e7d14ddbe"
+        "docs/reference/type-aliases/FunctionKey.md": "55fa8c427219af4b575795bad9508400f0ca513300bf7f955899096adab562d8"
       },
-      "head": "a7c7ddcf89fac99790eb60372fc440fcc34f1b07",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, examples, tests, sidebar config, lockfile, or package/tsconfig wiring for the layout key types; no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:docs/reference/type-aliases/Hotkey.md": {
       "fingerprint": "2cca20e945fcd36bb80ee22449f497ce771d97862c43d8008ec29c1b1ea812f7",
@@ -13348,74 +13358,88 @@
       ]
     },
     "source:docs/reference/type-aliases/IndividualKey.md": {
-      "fingerprint": "c83116e2f0f2adfbea2dee53d986808e513699be2b96ff121f388fa555025e8b",
+      "fingerprint": "df99f899907ca1bbf5a61160583d2d38dfeea624f812f08d9a9a3f9fc40ffeac",
       "snapshot": {
-        "docs/reference/type-aliases/IndividualKey.md": "af5a33fc1f61aed3ccb925d37afef4f18c1bcd8f88c709e191e802ef1f1cd2bb"
+        "docs/reference/type-aliases/IndividualKey.md": "342d644c64e37120360deebe7add736e570435cd4c99c3a5f9d5d65d8581da62"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:docs/reference/type-aliases/Key.md": {
-      "fingerprint": "fb885bdfc746397260d4ced247eb79c699dc00364af35d3043580236cfdba166",
+      "fingerprint": "ea684e140c8c0935efa3248c62ec28b0bf6a023446bd06549e8fca5e9b2e6619",
       "snapshot": {
-        "docs/reference/type-aliases/Key.md": "2f3343b60b788033630ca7e21d79f34b1e4cd36d609ad3ac23f309cfd3987907"
+        "docs/reference/type-aliases/Key.md": "4967f2c4de8497014b032c97118900f367390976173ccef77713f029f6feea0f"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:docs/reference/type-aliases/LetterKey.md": {
-      "fingerprint": "2879e49816fd9fc127e779312d25f9371ac64a3b4c2805ee4cd21b70fd8dfd1d",
+      "fingerprint": "d882d2f62052f23b150755b37311862ea25a160413ad09d662a666f08e54e30b",
       "snapshot": {
-        "docs/reference/type-aliases/LetterKey.md": "65bd2f1dd5dfa315298d2ef9720fa2ab445e88cd0b88d0656a116f863eb86bf5"
+        "docs/reference/type-aliases/LetterKey.md": "3a5afb44356f00e7311367c6c27bce7946ba3bf2691c51ce7b45d5bffcc4c79f"
       },
-      "head": "a7c7ddcf89fac99790eb60372fc440fcc34f1b07",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, examples, tests, sidebar config, lockfile, or package/tsconfig wiring for the layout key types; no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:docs/reference/type-aliases/LogicalKey.md": {
-      "fingerprint": "00dffb1fd4c616f26cd1318d33e163dae6bac2eed102d7c38ee356fa367c671e",
+      "fingerprint": "e984407f5a2c8f491771ad34421a2c1e97ee2b3f7321e9f83cf06cf3feba3e4c",
       "snapshot": {
-        "docs/reference/type-aliases/LogicalKey.md": "2dc85aca73df1eb580dcfbb9e0b1aa26de4d65bf4f4807378bd76537be031748"
+        "docs/reference/type-aliases/LogicalKey.md": "7f0f9c6c87ea0ab64a7612b3546892a9fc11f56607000cd5535ecb096f2e87da"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:docs/reference/type-aliases/Modifier.md": {
-      "fingerprint": "9a3bfa50b5a654c96463396a6ab7d12e45d9542e9f4bc157a83dcce0c9023d94",
+      "fingerprint": "0e994ab8552e5c51046e8419ebbceeaadc5e062d99e35015b39f88079fb69059",
       "snapshot": {
-        "docs/reference/type-aliases/Modifier.md": "facdabba0cdc261778126d5de931fd621b50ef305c56fae96ce571a4a65c9d0f"
+        "docs/reference/type-aliases/Modifier.md": "e2a9ca36ac391112e06c0bab92c4dc1361f41bb2e51894c2dffa65dd3b50e421"
       },
-      "head": "a7c7ddcf89fac99790eb60372fc440fcc34f1b07",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, examples, tests, sidebar config, lockfile, or package/tsconfig wiring for the layout key types; no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:docs/reference/type-aliases/NamedKey.md": {
-      "fingerprint": "c84dfff56d2ca9ede95e266ddcb941bdc72dbd8c914ed195bfa43aa7ac975daa",
+      "fingerprint": "7a58bf9b38b69024f0822b0dd67222545c6ae65c6a9a15d87e01f08845dcaea3",
       "snapshot": {
-        "docs/reference/type-aliases/NamedKey.md": "bbc9913a6cc607d106fe68aea52522f5f8a8f2115915dd3541b0d4edd4b4c97a"
+        "docs/reference/type-aliases/NamedKey.md": "2f6d4be51adf9a01c4af27f2c60df78e262193607913e9712d21cb42e737ca55"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:docs/reference/type-aliases/NavigationKey.md": {
-      "fingerprint": "bf8b9a101eafc56326b22d500350c5dbcd3b2783749c36c8a384d4f6133cf289",
+      "fingerprint": "760daa0e9908872dd026ae68206748643a2c91618067caa18ee9d2589daa5d25",
       "snapshot": {
-        "docs/reference/type-aliases/NavigationKey.md": "e18d7c160da425173201c205a5ccbf378dda02a73b802d89aa86a6fd52283f82"
+        "docs/reference/type-aliases/NavigationKey.md": "78bf2cc7751ba0d994c19292413e4d7743e3a883a3c336caf8c009c9b233be36"
       },
-      "head": "a7c7ddcf89fac99790eb60372fc440fcc34f1b07",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, examples, tests, sidebar config, lockfile, or package/tsconfig wiring for the layout key types; no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:docs/reference/type-aliases/NonPunctuationKey.md": {
       "fingerprint": "e4f12f676b8a83947603b8ef19cf9701884abb73101a4ada5fcb1771ac5253dd",
@@ -13428,14 +13452,16 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/type-aliases/NumberKey.md": {
-      "fingerprint": "33233b1322e26abd1a71b333fe4bd5996454f906f66aa9d1e13016582ee675aa",
+      "fingerprint": "b371a48e358cb8399ca7615c7d18dabffcf378493d2effb7f41e50f8b7ecc4af",
       "snapshot": {
-        "docs/reference/type-aliases/NumberKey.md": "1978c35577253998de5e5dd87927ef68411e7fd87d4719ebf0cbea60abfdc2a5"
+        "docs/reference/type-aliases/NumberKey.md": "073ebdbf1a58d53f688a2932e1d47cb4f2a926497cc5edc707442fd6ced2fdda"
       },
-      "head": "a7c7ddcf89fac99790eb60372fc440fcc34f1b07",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, examples, tests, sidebar config, lockfile, or package/tsconfig wiring for the layout key types; no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:docs/reference/type-aliases/ParsedHotkeyChord.md": {
       "fingerprint": "9ffa95ecfc65d93635a01bec357c1b6fe4e5cfb36e41690014512840290a12cf",
@@ -13450,14 +13476,16 @@
       ]
     },
     "source:docs/reference/type-aliases/PhysicalKey.md": {
-      "fingerprint": "2b6b7882dc5ef20cf8e79af78d1546973fbd1faed312d2eb3e32c9c1ae5674a1",
+      "fingerprint": "a612b211607d95f0abc505910bd66843bba662816ae8500f50353519500a7a28",
       "snapshot": {
-        "docs/reference/type-aliases/PhysicalKey.md": "3102cb116dc0170a8cf58a9a57b4395acb8e7f1dd94cfc6a68bc68979a337c64"
+        "docs/reference/type-aliases/PhysicalKey.md": "bf02cfa9ec15558fb140a3557488bfcf7696098165540ac60723cbdc5e571cc4"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:docs/reference/type-aliases/PunctuationKey.md": {
       "fingerprint": "7eb7a5b3b8fe3ee29e71f86d5a7949eee472b953dbc1c11f047a9122ee9404e6",
@@ -17838,15 +17866,15 @@
       "evidence": ["e2e/support/fixtures.ts"]
     },
     "source:e2e/browser/held-keys-and-recorder.spec.ts": {
-      "fingerprint": "cf874adc754497a7a66a007f0bd5d942504d276f46a2590e14a48270f281f37f",
+      "fingerprint": "d70683b631483ad0b539d51f7095148ef78df627d50ed04a68d498a3e8dcab98",
       "snapshot": {
-        "e2e/browser/held-keys-and-recorder.spec.ts": "ec83c657e9d5a7d817b40cdb0377bffb1b9b69e54773c25b65840e2762455c68"
+        "e2e/browser/held-keys-and-recorder.spec.ts": "c316d04703faf59f2f536172ad5637d5d6499196b006ea3ba17827039da04924"
       },
-      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
       "outcome": "no-change",
-      "reason": "Test comment only: distinguishes the US Mac press that records Mod+? from the Playwright press that records the key position.",
+      "reason": "Recorder keeps symbols macOS reports with Command only when Shift typed them, verified against all 49 macOS fixture layouts, and ShiftableKey excludes only built-in symbols so custom uncased letters go with Shift. Covered by tests; the skills need no change.",
       "evidence": [
-        "e2e/browser/held-keys-and-recorder.spec.ts comment above the Mod+Shift symbol test; no assertion changed."
+        "tests/invariants/recorder-layouts.test.ts Shift invariant in auto and key modes; tests/register-keys Mod+Shift+ا; tests/key-sets.test.ts BuiltInLayoutKey coverage."
       ]
     },
     "source:packages/hotkeys/tests/recorder-tab.test.ts": {
@@ -19927,14 +19955,16 @@
       ]
     },
     "source:packages/hotkeys/tests/recorder-auto.test.ts": {
-      "fingerprint": "fdf5987cfa7ba6c4285ede995c036e006f47fbbb07eaa33678a7b22d6cb79afa",
+      "fingerprint": "46baab0371710de77c299e771f82523c2703288a659f1da4f180174911bee510",
       "snapshot": {
-        "packages/hotkeys/tests/recorder-auto.test.ts": "60cf983cb569ab90909c2273a683c9677d8560d9b5a7aefaa47a13b478dc9b64"
+        "packages/hotkeys/tests/recorder-auto.test.ts": "c165c28bd4f3a6f2a6829e1caa42f82a4be5eda556fa23dfc66ed4250acf6700"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Recorder keeps symbols macOS reports with Command only when Shift typed them, verified against all 49 macOS fixture layouts, and ShiftableKey excludes only built-in symbols so custom uncased letters go with Shift. Covered by tests; the skills need no change.",
+      "evidence": [
+        "tests/invariants/recorder-layouts.test.ts Shift invariant in auto and key modes; tests/register-keys Mod+Shift+ا; tests/key-sets.test.ts BuiltInLayoutKey coverage."
+      ]
     },
     "source:packages/octane-hotkeys/src/types.ts": {
       "fingerprint": "7ba9abda31b96b8389f91beec55a07210b5ee0bf21d3c522c9f0628c3ab2b59b",
@@ -21327,14 +21357,16 @@
       ]
     },
     "source:docs/reference/interfaces/KeyIdentity.md": {
-      "fingerprint": "01778acf4d3e4d29b593ff66d8ae9db906c0bf8f1dc4418b3cc32fc1a609e79e",
+      "fingerprint": "b2793d66f948c8e32478a94c66f841ac8a954c5c31b54c84779a887c77d9ae6f",
       "snapshot": {
-        "docs/reference/interfaces/KeyIdentity.md": "dc4d24f27258495c177783599605366ada8671f76427c8fdcfb7e7a636d11974"
+        "docs/reference/interfaces/KeyIdentity.md": "24505ae62627ca51a041ec07b975906926846ce8caf904141fd2370cc896bbcc"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:docs/reference/type-aliases/HotkeyCommonOptions.md": {
       "fingerprint": "bf089904f6285566de531e3d2d0a527f9f034b801c12d4bb1e16368ab83d3168",
@@ -21385,14 +21417,16 @@
       ]
     },
     "source:docs/reference/type-aliases/ResolvableModifier.md": {
-      "fingerprint": "fcb4596a0b2b6fea6a50fc233100d68908142fd1c1c40254655601e6cce29489",
+      "fingerprint": "08429fa072a8e582d5e0730b42d034a4dd771e14bcc1094a28a503d355255c06",
       "snapshot": {
-        "docs/reference/type-aliases/ResolvableModifier.md": "75ae6b3d2a8ba25acdbac599bc50fab958a81be070385de5a75c7a6351f0cb7f"
+        "docs/reference/type-aliases/ResolvableModifier.md": "86dfdb7d7e869ca716b8c3922ce58f3fd235981a171a6f695517a2ae6479e5dd"
       },
-      "head": "a7c7ddcf89fac99790eb60372fc440fcc34f1b07",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, examples, tests, sidebar config, lockfile, or package/tsconfig wiring for the layout key types; no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:examples/svelte/create-hotkey-recorder-sequences/src/types.ts": {
       "fingerprint": "ef94d161423d43b6ac5d8721c33c1f44f671484f192c8862b67ce7054c60fa33",
@@ -22002,14 +22036,16 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/type-aliases/LayoutKey.md": {
-      "fingerprint": "073799adefb1cf475cb36c01a0a3a1a667ccc7d7779a56c8bd768d00bc485853",
+      "fingerprint": "7b9c6896da47fc288651ae722a8681c6f60e6e417c7726479d1cafe8f52e1187",
       "snapshot": {
-        "docs/reference/type-aliases/LayoutKey.md": "7dc2b60a0c72aed54d36e992728d8ceb4ab4378d939ff88ab2a7343033571da9"
+        "docs/reference/type-aliases/LayoutKey.md": "3ccd15e4568835abacc575f94e78691e12b989e0096b331ca50830e062c37dd5"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:docs/reference/type-aliases/LithuanianKeys.md": {
       "fingerprint": "cf21603bc8e9d70404edc567b30610c5be3dace6ae22c65e79a106ccf6671543",
@@ -23121,24 +23157,28 @@
       ]
     },
     "source:packages/hotkeys/tests/key-sets.test.ts": {
-      "fingerprint": "c1e15ea120ab6a6460c16b85d0052ad1bf0243aae93ff08f100e99ebd36817e4",
+      "fingerprint": "3cf844ba58abc409cd1043a818811320e68589a00d0ece351692aa241b345b26",
       "snapshot": {
-        "packages/hotkeys/tests/key-sets.test.ts": "ba57fd141874a4fb40ec662629ea46a450f7cc1795b7e58984e149398a5b647d"
+        "packages/hotkeys/tests/key-sets.test.ts": "64a840f095cfcecb21266d1e93d32044786264655dc513a1ac0e45ac5f052ab0"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Recorder keeps symbols macOS reports with Command only when Shift typed them, verified against all 49 macOS fixture layouts, and ShiftableKey excludes only built-in symbols so custom uncased letters go with Shift. Covered by tests; the skills need no change.",
+      "evidence": [
+        "tests/invariants/recorder-layouts.test.ts Shift invariant in auto and key modes; tests/register-keys Mod+Shift+ا; tests/key-sets.test.ts BuiltInLayoutKey coverage."
+      ]
     },
     "source:packages/hotkeys/tests/register-keys/register-keys.test-d.ts": {
-      "fingerprint": "99d420bf4d229d1a461c076f9351f79cb4d87611559cfdeec734d078097c11b2",
+      "fingerprint": "8461f3220395f87d371f04f5e0f6af6d7fc0945952ea7919c5032428d69138fd",
       "snapshot": {
-        "packages/hotkeys/tests/register-keys/register-keys.test-d.ts": "6ac3ec655f9cfcf499f5bf87890beb025e4434355682c129dbbb074c1093f33b"
+        "packages/hotkeys/tests/register-keys/register-keys.test-d.ts": "b40211e230bb7d2c90f489a57a1db02f95c95d43b9dd7b1f0cb967aff03defae"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Recorder keeps symbols macOS reports with Command only when Shift typed them, verified against all 49 macOS fixture layouts, and ShiftableKey excludes only built-in symbols so custom uncased letters go with Shift. Covered by tests; the skills need no change.",
+      "evidence": [
+        "tests/invariants/recorder-layouts.test.ts Shift invariant in auto and key modes; tests/register-keys Mod+Shift+ا; tests/key-sets.test.ts BuiltInLayoutKey coverage."
+      ]
     },
     "source:packages/hotkeys/tests/register-keys/tsconfig.json": {
       "fingerprint": "d3c22c85a6f871d3d7f6c9fb694619177ff3081c01106380e8c096d494479117",
@@ -23920,14 +23960,16 @@
       ]
     },
     "source:packages/hotkeys/tests/invariants/recorder-layouts.test.ts": {
-      "fingerprint": "5bf3a52a89c398371f688aafe8f5e62fdf466ee2c7ccc416e4b2c77dfb465349",
+      "fingerprint": "83ee31eaf55d2ecfc04d069b3a4211717e67b5a31d0c9fb5198c9fd063154ccb",
       "snapshot": {
-        "packages/hotkeys/tests/invariants/recorder-layouts.test.ts": "993e07471d7e5e7e51a6fc55ddbc86f92a95d313700be13e3ba7c0ec0cf50fc9"
+        "packages/hotkeys/tests/invariants/recorder-layouts.test.ts": "1b88ea4194c647c28a29654bd35ff913df02aa8606e6e5918c927fd986eb84a9"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Recorder keeps symbols macOS reports with Command only when Shift typed them, verified against all 49 macOS fixture layouts, and ShiftableKey excludes only built-in symbols so custom uncased letters go with Shift. Covered by tests; the skills need no change.",
+      "evidence": [
+        "tests/invariants/recorder-layouts.test.ts Shift invariant in auto and key modes; tests/register-keys Mod+Shift+ا; tests/key-sets.test.ts BuiltInLayoutKey coverage."
+      ]
     },
     "source:.github/workflows/ember-compat.yml": {
       "fingerprint": "7040151f08770516a0f3c8197afb249d719c90ca0e45bcb8b0dcb736be8e73cf",
@@ -26097,34 +26139,40 @@
       ]
     },
     "source:docs/reference/type-aliases/NonSymbolKey.md": {
-      "fingerprint": "5960c5b15f03b52ae2dc5056ef40af08b6725917399075c110005d4811213ccd",
+      "fingerprint": "f15fc7d8bc93a5ebc7a1afb016c9ec56616f54da876bfe4c2ea69958175573a7",
       "snapshot": {
-        "docs/reference/type-aliases/NonSymbolKey.md": "aff0193e4504491b37f520b96cb2d3dbdf1052b61173eea4d31cf5abad875cf0"
+        "docs/reference/type-aliases/NonSymbolKey.md": "ceb82729277c1e350ecf5a7e89897ff7675ff2169f6c307075512842f7dffc23"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:docs/reference/type-aliases/ShiftableKey.md": {
-      "fingerprint": "473b09b57a6cc066a48143306268d7d0f41b9b889bbab736129bf363219e1ba4",
+      "fingerprint": "645c729eddadeeda0dbe5796aea91ac83b888026b3e3169d9ca277dcb6c49752",
       "snapshot": {
-        "docs/reference/type-aliases/ShiftableKey.md": "729287e0a71c176af6bd2cb0ec45e2552d3b280dbe790bac7cae372f7d009d29"
+        "docs/reference/type-aliases/ShiftableKey.md": "e0c18611bdfaf29de9d3c42d97803e495d0584087a5c738e3cd828e030390c8f"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:docs/reference/type-aliases/SymbolKey.md": {
-      "fingerprint": "bb5220bdab3b9715cc6d7ffcf48e5d458fda7e5f45872e444603ce46e68d1d3a",
+      "fingerprint": "6eb0c65d5287bc7de62a7f046f188eefb1d8eca9669aaacb9296f1f7d9564f08",
       "snapshot": {
-        "docs/reference/type-aliases/SymbolKey.md": "965e989f1f97aa03cafa6fcf1b9a11f23ffe1fad9213c76f22cec4a858c69c71"
+        "docs/reference/type-aliases/SymbolKey.md": "1366a8081dddeaea7462a2144071920b6debf7e2a6d6d9b34ecc4da04b1b348e"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "evidence": [
+        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+      ]
     },
     "source:packages/hotkeys/tests/shift-chord-types.test.ts": {
       "fingerprint": "be25ec8d4d5b9ee83a0a7117c0ee686849c3ca7b54e30d9d5212a74549a6f0cc",
@@ -26137,123 +26185,115 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/framework/react/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "886e0f3ed47e89d35a2e994562f663021636b193b3ddef7852f912e25dfba643",
+      "fingerprint": "45f35dbc74c4dee39c4818e147409e04b6d0c755da9304e36119761ad82071d1",
       "snapshot": {
-        "docs/framework/react/guides/choosing-valid-hotkeys.md": "1aeac5a5eae821771987cd7c4ae2ca2b38f872415f74a6d4ee8a79d4112a1004"
+        "docs/framework/react/guides/choosing-valid-hotkeys.md": "4340e697db9b060dc9c4d30e2c95e3103a33fefb8db6f81c4bfbb8a7a0aeeb2d"
       },
-      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
       "outcome": "no-change",
-      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
-      "evidence": [
-        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
-      ]
+      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
+      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
     },
     "source:docs/framework/alpine/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "b5b625333c40370e56102002cf2ab261004f5f7bdc0685a9fb6e9d5a2dee5bf2",
+      "fingerprint": "56f3eb2916361031a1c6b227d197b2da18508424f2856d98b2fa08e77bea9781",
       "snapshot": {
-        "docs/framework/alpine/guides/choosing-valid-hotkeys.md": "6b89e59a681994343fc3c32a3361f0d7eb0ea94fa9629b524a7b7bd615e3e5a9"
+        "docs/framework/alpine/guides/choosing-valid-hotkeys.md": "90eb7b119afa0c5a7165404cf895a0b4f564967615e81f65ca1886bea35be33c"
       },
-      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
       "outcome": "no-change",
-      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
-      "evidence": [
-        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
-      ]
+      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
+      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
     },
     "source:docs/framework/angular/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "9e8828ecfda1bbb42eeecb19c7b65dcdb208deb3810e01431acaacd20762a2e7",
+      "fingerprint": "1eaf4822c607d30388b5464e1074531717df58e2807eeb17868ab58ecfff3453",
       "snapshot": {
-        "docs/framework/angular/guides/choosing-valid-hotkeys.md": "a8f65743d80a07d5d8c3dadd900f760a8fe8c952d5c6ba73aa539ceaef0a6a0a"
+        "docs/framework/angular/guides/choosing-valid-hotkeys.md": "147164fab0d6d56391141c69c165877cc911b91b4c3a673f7353ac8f3e809da3"
       },
-      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
       "outcome": "no-change",
-      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
-      "evidence": [
-        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
-      ]
+      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
+      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
     },
     "source:docs/framework/ember/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "9b514044d098d70b5ff40afd1ded429e07c1a8901aeec14b15bf4396e16eeb64",
+      "fingerprint": "4948bcc1f63896281e9cc842222a09b5d744878def314dd426571520f5e9fe18",
       "snapshot": {
-        "docs/framework/ember/guides/choosing-valid-hotkeys.md": "25fde57bbe83976e168c59fcad5c1a99ec5bc7a8bbc465e91370547b99c2518e"
+        "docs/framework/ember/guides/choosing-valid-hotkeys.md": "4b5fd2d434487b4f9b56e99996b1b754b090a0ad1466ca2bc6d2680089eb2967"
       },
-      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
       "outcome": "no-change",
-      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
-      "evidence": [
-        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
-      ]
+      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
+      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
     },
     "source:docs/framework/lit/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "dc6d1fc764c2a37f72572efbffde447655813d9e278e7d5fad6be6e908742e27",
+      "fingerprint": "12acbc76b0a7a0199cd7f1656464fdad293410af87e1e18c60bac5468961574e",
       "snapshot": {
-        "docs/framework/lit/guides/choosing-valid-hotkeys.md": "3aacff26766ea2335c95d6ce8035a65f178eec374ae23f0dd9c38736e644ad08"
+        "docs/framework/lit/guides/choosing-valid-hotkeys.md": "8d3192a472279e7fe184d0959bbb358c931a7b2ac63e445a7514d7bd78616513"
       },
-      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
       "outcome": "no-change",
-      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
-      "evidence": [
-        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
-      ]
+      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
+      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
     },
     "source:docs/framework/octane/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "3c5c765a99b37d03ce8130bbd6611c97b2dc63284d65db60aa45c8a8b97273e1",
+      "fingerprint": "37ee41037339a714cd35deed2c449cd5759a785ea0d0f6a0f7f1f93cd9488d8b",
       "snapshot": {
-        "docs/framework/octane/guides/choosing-valid-hotkeys.md": "623278818ffd95b1306b15b7146a1e36b61f5042d674b7869d9a43e0360348e8"
+        "docs/framework/octane/guides/choosing-valid-hotkeys.md": "965718c6a315c4e322c4ccebf19066cbb6071bdf26d93614558d902f0309d115"
       },
-      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
       "outcome": "no-change",
-      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
-      "evidence": [
-        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
-      ]
+      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
+      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
     },
     "source:docs/framework/preact/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "3dbdb81d6fe763a30778d7fa6f93858238e0e72a2a8a38dd5b739b13191fde20",
+      "fingerprint": "905e6c2722a836a92a2b3210c79306ad2999b30e319abc63d1f1abd10d85f44a",
       "snapshot": {
-        "docs/framework/preact/guides/choosing-valid-hotkeys.md": "ead761e535aabf8762072404b4168655213bf4ea038f0e5bc13369a96ecde1b3"
+        "docs/framework/preact/guides/choosing-valid-hotkeys.md": "b67d152983d38aeb02eae06590769dfc24b3d47167cbf986a7974573bf32068e"
       },
-      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
       "outcome": "no-change",
-      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
-      "evidence": [
-        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
-      ]
+      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
+      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
     },
     "source:docs/framework/solid/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "daa522ebd0e88069b6fceea44cb88a66728224e823ef013fbac68bec235c5f43",
+      "fingerprint": "4d7bb36348c84f30af3f21b6c2578996c05c734095565e0eb0534ce6ee9c1c8f",
       "snapshot": {
-        "docs/framework/solid/guides/choosing-valid-hotkeys.md": "4689a511ed01c03fc69302c7c03a5d04b13965cfef3bb9089087bb2cfe02b8b9"
+        "docs/framework/solid/guides/choosing-valid-hotkeys.md": "3190fe2d27b182e10f8c5af08e1a1896d3241511a050352801e850fedb170991"
       },
-      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
       "outcome": "no-change",
-      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
-      "evidence": [
-        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
-      ]
+      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
+      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
     },
     "source:docs/framework/svelte/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "6e8ee446cb5f0f7f7d53ea8f951f0b959b0eb7daf2396fe20e54df5218fdcd03",
+      "fingerprint": "73a84b21218864675356ea73db9987acc8c768817f9edd6be00ba672a2bf2c6d",
       "snapshot": {
-        "docs/framework/svelte/guides/choosing-valid-hotkeys.md": "eb783fd9070f18e6c5ed1a978ff3153ca8c6d9f4f0ca636b40e53d01095c6622"
+        "docs/framework/svelte/guides/choosing-valid-hotkeys.md": "d0cdb16f10eeadf66c5b0ccc264337c430dea0399db5872c82b35cf99ca02f08"
       },
-      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
       "outcome": "no-change",
-      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
-      "evidence": [
-        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
-      ]
+      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
+      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
     },
     "source:docs/framework/vue/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "c19fa1895fc5ea3b910cbfcf983336e389e05b73cd39066bf6477bea5ecc9802",
+      "fingerprint": "4c50839d5ed032f89b89cb96c9bb8d8b553c1276c84af213e04b729bcd106f25",
       "snapshot": {
-        "docs/framework/vue/guides/choosing-valid-hotkeys.md": "61fa6f8dc1ae9058a02314e343b8208de70f5bb763b60c41943974d2eaa6653c"
+        "docs/framework/vue/guides/choosing-valid-hotkeys.md": "67b2cdf421c84c200a5f15d0a3cb502d4b6dd09169cb560081ff84a9a4a0f918"
       },
-      "head": "21d440c646e4436abc21d4151ab7752ad2ac4f30",
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
       "outcome": "no-change",
-      "reason": "Guide corrections: French digit-row replacements keep Shift (Shift+1), the table notes that French symbols such as § need FrenchKeys registered, and the recorder bullet names the default mode. The skills already describe these rules.",
+      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
+      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
+    },
+    "source:packages/hotkeys/src/key-sets/_all.ts": {
+      "fingerprint": "fbb9e8e84e8babe61aa479cf67635f82ad76deceb09d50072aa755e39464bec8",
+      "snapshot": {
+        "packages/hotkeys/src/key-sets/_all.ts": "e1c4a32e178b6dcaa0f4c278a9260f8dd894057c716fa61e1f354b2d37749431"
+      },
+      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "outcome": "no-change",
+      "reason": "Recorder keeps symbols macOS reports with Command only when Shift typed them, verified against all 49 macOS fixture layouts, and ShiftableKey excludes only built-in symbols so custom uncased letters go with Shift. Covered by tests; the skills need no change.",
       "evidence": [
-        "Matcher probe: bare 1 fires on French & with and without Shift, Shift+1 only with Shift. packages/hotkeys/skills/app-hotkeys/references/recording.md covers recorder modes."
+        "tests/invariants/recorder-layouts.test.ts Shift invariant in auto and key modes; tests/register-keys Mod+Shift+ا; tests/key-sets.test.ts BuiltInLayoutKey coverage."
       ]
     }
   }

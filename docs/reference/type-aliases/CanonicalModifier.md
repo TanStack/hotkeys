@@ -9,6 +9,6 @@ title: CanonicalModifier
 type CanonicalModifier = "Control" | "Shift" | "Alt" | "Meta";
 ```
 
-Defined in: [key.types.ts:27](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L27)
+Defined in: [key.types.ts:28](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L28)
 
 Canonical modifier names that map to KeyboardEvent properties.

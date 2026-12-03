@@ -1,4 +1,5 @@
 import type { LOGICAL_ONLY_NAMED_KEYS, SHARED_NAMED_KEYS } from './_constants'
+import type { BuiltInLayoutKey } from './key-sets/_all'
 import type { UsKeys } from './key-sets/us'
 import type { Register } from './register'
 
@@ -281,7 +282,7 @@ export type Key = LogicalKey | PhysicalKey
 
 /**
  * Letters in the layout key sets with no one-character capital: German `ß`,
- * Spanish and Portuguese `ª` and `º`, and the Hebrew letters. `LetterLayoutKey`
+ * Spanish and Portuguese `ª` and `º`, and the Hebrew letters. `BuiltInSymbolKey`
  * can't tell them from symbols by case. tests/key-sets.test.ts checks every
  * key set against a copy of this list, so update both together.
  */
@@ -317,22 +318,24 @@ type UncasedLetterKey =
   | 'ש'
   | 'ת'
 
-/**
- * A layout key that is a letter, such as `Ä`, `Ж` or `ª`. Symbols such as `/`
- * and `§` are excluded.
- */
-type LetterLayoutKey<TKey extends string> = TKey extends unknown
+/** The keys of a key set that aren't letters, such as `/` and `§`. */
+type SymbolOf<TKey extends string> = TKey extends unknown
   ? TKey extends UncasedLetterKey
-    ? TKey
+    ? never
     : Uppercase<TKey> extends Lowercase<TKey>
-      ? never
-      : TKey
+      ? TKey
+      : never
   : never
+
+/** The symbols of the built-in key sets, such as `/`, `§` and `°`. */
+type BuiltInSymbolKey = SymbolOf<BuiltInLayoutKey>
 
 /**
  * The keys a hotkey string can combine with `Shift`: letters, digits, named
- * keys such as `Tab`, and physical keys. From `LayoutKey`, only the letters
- * count, so `Shift+Ä` is allowed and `Shift+§` isn't.
+ * keys such as `Tab`, and physical keys. From `LayoutKey`, the symbols of the
+ * built-in key sets are left out, so `Shift+Ä` is allowed and `Shift+§` isn't.
+ * A key from a custom key set that no built-in set has, such as Arabic `ا`, is
+ * allowed.
  *
  * Symbols are left out, because Shift
  * changes which symbol a key types and layouts put symbols on different keys:
@@ -343,7 +346,7 @@ type LetterLayoutKey<TKey extends string> = TKey extends unknown
  */
 export type ShiftableKey =
   | NonSymbolKey
-  | LetterLayoutKey<LayoutKey>
+  | Exclude<LayoutKey, BuiltInSymbolKey>
   | PhysicalKey
 
 /**

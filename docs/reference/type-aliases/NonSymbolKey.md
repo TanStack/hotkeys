@@ -15,7 +15,7 @@ type NonSymbolKey =
   | NamedKey;
 ```
 
-Defined in: [key.types.ts:180](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L180)
+Defined in: [key.types.ts:181](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L181)
 
 The keys every layout accepts: A-Z, digits, and named keys such as `Tab`.
 Symbols, and letters such as `Ä` from registered layouts, come from

@@ -42,12 +42,21 @@ export function hotkeyChordFromKeydown(
 }
 
 /**
+ * Symbols that macOS reports with Command only when Shift typed them, on every
+ * macOS layout in tests/fixtures/layout-table.json. Command ignores Shift on
+ * some keys and reports their unshifted character, as Swedish Cmd+Shift+<
+ * reports `<`, so other symbols such as `<` and `+` aren't listed.
+ */
+const MAC_COMMAND_SHIFTED_SYMBOLS = new Set('?:>_%&()!|^~{}')
+
+/**
  * Rewrites a chord with Shift and a symbol, which the types reject. The symbol
  * alone is kept when it fires on the press. The key's position is recorded
  * instead when the symbol alone doesn't fire, or when it might also fire
  * without Shift: with Command on macOS, which may report the unshifted
- * character, and on the numpad, where Shift doesn't change what an operator
- * types. AltGr presses, which a position can't match, keep the symbol alone.
+ * character, unless the symbol is one macOS reports only with Shift, and on
+ * the numpad, where Shift doesn't change what an operator types. AltGr
+ * presses, which a position can't match, keep the symbol alone.
  */
 function withoutShiftedSymbol(
   chord: HotkeyChord,
@@ -61,7 +70,10 @@ function withoutShiftedSymbol(
   const symbol = { ...parsed, shift: false }
   const symbolFires = matchKeyboardEvent(event, symbol, platform).matched
   const shiftUnknown =
-    (platform === 'mac' && parsed.meta) || /^Numpad/.test(event.code)
+    (platform === 'mac' &&
+      parsed.meta &&
+      !MAC_COMMAND_SHIFTED_SYMBOLS.has(parsed.key)) ||
+    /^Numpad/.test(event.code)
   if (symbolFires && !shiftUnknown) return normalizeHotkey(symbol, platform)
   const { ctrl, shift, alt, meta } = parsed
   if (

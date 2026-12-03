@@ -7,6 +7,7 @@ import {
 } from '../src'
 import type { HotkeyChord, LayoutKey, SymbolKey, UsKeys } from '../src'
 import type * as KeySets from '../src/key-sets'
+import type { BuiltInLayoutKey } from '../src/key-sets/_all'
 
 // tests/register-keys checks a program that registers keys. This one doesn't.
 it('accepts the US QWERTY keys when no keys are registered', () => {
@@ -931,6 +932,13 @@ const KEY_SETS = {
 
 // Letters each layout types only with Shift. Letters match Shift exactly, so
 // these are bound with Shift.
+// The types leave the symbols of these sets out of the keys Shift can go with
+it('lists every key set in BuiltInLayoutKey', () => {
+  expectTypeOf<BuiltInLayoutKey>().toEqualTypeOf<
+    UsKeys | (typeof KEY_SETS)[keyof typeof KEY_SETS][number]
+  >()
+})
+
 const SHIFT_LETTERS: Partial<Record<keyof typeof KEY_SETS, Array<string>>> = {
   SwissGerman: ['Ç', 'È', 'É', 'À'],
   Spanish: ['ª'],

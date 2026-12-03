@@ -205,7 +205,7 @@ The most reliable shortcut is often the one a user picks on their own keyboard. 
 
 - It records only presses that reach the page, so in a browser tab it never records the browser and operating system chords above.
 - It never writes Shift with a symbol. By default, Shift+/ records `?`, and German Shift+7 records `/`. With `recordBy: 'code'`, it records the physical key instead, such as `Shift+[Slash]`.
-- On a Mac with Command held, off the key's US position, the browser may not report the symbol the user typed. There the recorder records the key's physical code: Dvorak Command+Shift+/ records `Mod+Shift+[BracketLeft]`.
+- On a Mac with Command held, off the key's US position, the browser may not report the symbol the user typed. There the recorder records the key's physical code: Dvorak Command+Shift+/ records `Mod+Shift+[BracketLeft]`. Where macOS reports a symbol only when Shift typed it, such as `?`, the recorder keeps the symbol: French Command+Shift on the `?` key records `Mod+?`.
 
 A recorded hotkey can still fail on another machine. `Alt+F4` recorded on a Mac closes the window on Windows. See [Save hotkeys that work on another platform](./custom-hotkey-recording#save-hotkeys-that-work-on-another-platform) to keep synced hotkeys portable.
 

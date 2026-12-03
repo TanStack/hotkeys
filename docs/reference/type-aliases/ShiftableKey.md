@@ -8,15 +8,17 @@ title: ShiftableKey
 ```ts
 type ShiftableKey = 
   | NonSymbolKey
-  | LetterLayoutKey<LayoutKey>
+  | Exclude<LayoutKey, BuiltInSymbolKey>
   | PhysicalKey;
 ```
 
-Defined in: [key.types.ts:344](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L344)
+Defined in: [key.types.ts:347](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L347)
 
 The keys a hotkey string can combine with `Shift`: letters, digits, named
-keys such as `Tab`, and physical keys. From `LayoutKey`, only the letters
-count, so `Shift+Ä` is allowed and `Shift+§` isn't.
+keys such as `Tab`, and physical keys. From `LayoutKey`, the symbols of the
+built-in key sets are left out, so `Shift+Ä` is allowed and `Shift+§` isn't.
+A key from a custom key set that no built-in set has, such as Arabic `ا`, is
+allowed.
 
 Symbols are left out, because Shift
 changes which symbol a key types and layouts put symbols on different keys:

@@ -78,11 +78,10 @@ test.describe('recorder', () => {
     expect(await hk.firedNames()).toEqual(['recorded'])
   })
 
-  // Windows and Linux report `?` for Ctrl+Shift+/, which records `Mod+?`. A
-  // US Mac reports `/` with Command, which records `Mod+?` too. On a Mac host,
-  // Playwright reports `?` with Command, as French macOS does. Command can
-  // report either character there, and Shift can't go with a symbol, so that
-  // press records the key's position.
+  // Windows and Linux report `?` for Ctrl+Shift+/. A US Mac reports `/` with
+  // Command, and Playwright on a Mac host reports `?`, as French macOS does.
+  // macOS reports `?` with Command only when Shift typed it, so every one of
+  // these records `Mod+?`.
   test('records Mod+Shift with a symbol as typed', async ({
     page,
     harness,
@@ -91,7 +90,7 @@ test.describe('recorder', () => {
     await hk.call('startRecorder')
     await page.keyboard.press(`${hk.mod}+Shift+Slash`)
     const { recorded } = await hk.call('recorderState')
-    expect(recorded).toBe(hk.mod === 'Meta' ? 'Mod+Shift+[Slash]' : 'Mod+?')
+    expect(recorded).toBe('Mod+?')
     await hk.register('recorded', recorded as 'Mod+?')
     await page.keyboard.press(`${hk.mod}+Shift+Slash`)
     expect(await hk.firedNames()).toEqual(['recorded'])

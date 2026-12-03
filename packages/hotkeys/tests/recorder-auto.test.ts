@@ -383,11 +383,13 @@ describe('recordBy: auto', () => {
       { key: '/', code: 'Minus', metaKey: true, shiftKey: true },
       'Mod+Shift+[Minus]',
     ],
+    // Command ignores Shift on some keys, as Swedish Cmd+Shift+< reports `<`,
+    // so `Mod+<` would also fire on Cmd+<
     [
-      'German macOS Cmd+Shift+-, which reports _',
+      'Swedish macOS Cmd+Shift+<',
       'mac',
-      { key: '_', code: 'Slash', metaKey: true, shiftKey: true },
-      'Mod+Shift+[Slash]',
+      { key: '<', code: 'Backquote', metaKey: true, shiftKey: true },
+      'Mod+Shift+[Backquote]',
     ],
     // Most layouts type `;` with Shift on the US `,` key, not `<`
     [
@@ -415,6 +417,30 @@ describe('recordBy: auto', () => {
     const { hotkey, event } = record(press, platform)
     expect(hotkey).toBe(expected)
     expect(matchesKeyboardEvent(event, hotkey!, platform)).toBe(true)
+  })
+
+  // macOS reports these symbols with Command only when Shift typed them, so
+  // the symbol alone doesn't fire without Shift
+  it.each<[string, Press, string]>([
+    [
+      'French Cmd+Shift+, which reports ?',
+      { key: '?', code: 'KeyM', metaKey: true, shiftKey: true },
+      'Mod+?',
+    ],
+    [
+      'German Cmd+Shift+., which reports :',
+      { key: ':', code: 'Period', metaKey: true, shiftKey: true },
+      'Mod+:',
+    ],
+    [
+      'German Cmd+Shift+-, which reports _',
+      { key: '_', code: 'Slash', metaKey: true, shiftKey: true },
+      'Mod+_',
+    ],
+  ])('records macOS %s as the symbol', (_, press, expected) => {
+    const { hotkey, event } = record(press, 'mac')
+    expect(hotkey).toBe(expected)
+    expect(matchesKeyboardEvent(event, hotkey!, 'mac')).toBe(true)
   })
 
   it('records a Shift+symbol press the same way on macOS and Windows', () => {
@@ -650,6 +676,13 @@ describe('recordBy: key with Shift and a symbol', () => {
       { key: '+', code: 'NumpadAdd', ctrlKey: true, shiftKey: true },
       'Mod+Shift+[NumpadAdd]',
       'Ctrl+Shift+Numpad Add',
+    ],
+    [
+      'French macOS Cmd+Shift+,',
+      'mac',
+      { key: '?', code: 'KeyM', metaKey: true, shiftKey: true },
+      'Mod+?',
+      '⌘ ?',
     ],
     // With Command, macOS may report the unshifted character
     [

@@ -41,7 +41,7 @@ type SymbolKey =
   | "~";
 ```
 
-Defined in: [key.types.ts:136](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L136)
+Defined in: [key.types.ts:137](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L137)
 
 The symbols of the US QWERTY layout, such as `/`, `?`, and `+`. Hotkey
 strings accept these when `Register['keys']` names no layouts. Matching

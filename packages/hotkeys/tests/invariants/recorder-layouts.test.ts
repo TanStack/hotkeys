@@ -161,47 +161,51 @@ describe.each(PLATFORMS)(
 // A press with Shift records a chord that the same key without Shift doesn't
 // fire, so Cmd+Shift+key and Cmd+key can be bound apart on every layout.
 describe.each(PLATFORMS)('recorded chords with Shift on %s', (platform) => {
-  it('do not fire on the same key without Shift', () => {
-    const log = failureLog()
-    let checked = 0
-    for (const layout of layoutsFor(platform)) {
-      for (const code of layout.keys.keys()) {
-        for (let i = 0; i < 8; i++) {
-          const mods = { ctrl: !!(i & 1), alt: !!(i & 2), meta: !!(i & 4) }
-          const shifted = layoutPress(layout, code, { ...mods, shift: true })
-          const plain = layoutPress(layout, code, mods)
-          if (!shifted || !plain) continue
-          // Where Shift types the same character, as Canadian Shift+., the
-          // event can't tell the two apart. macOS Command can: it reports the
-          // unshifted character on a key whose Shift changes it.
-          if (
-            plain.init.key === shifted.init.key &&
-            !(platform === 'mac' && mods.meta && !mods.alt)
-          ) {
-            continue
-          }
-          const hotkey = hotkeyChordFromKeydown(
-            makeEvent('keydown', shifted.init),
-            platform,
-          )
-          if (hotkey === null) continue
-          checked++
-          // A stand-in match by position fires a hand-written chord the same
-          // way, as AZERTY `1` fires on `&`, so only a closer match counts
-          const { score } = matchKeyboardEvent(
-            makeEvent('keydown', plain.init),
-            parseHotkey(hotkey, platform),
-            platform,
-          )
-          if (score > 1) {
-            log.add(
-              `${shifted.label}: recorded ${hotkey}, which also fires without Shift`,
+  it.each(['auto', 'key'] as const)(
+    'recordBy: %s records chords that do not fire on the same key without Shift',
+    (recordBy) => {
+      const log = failureLog()
+      let checked = 0
+      for (const layout of layoutsFor(platform)) {
+        for (const code of layout.keys.keys()) {
+          for (let i = 0; i < 8; i++) {
+            const mods = { ctrl: !!(i & 1), alt: !!(i & 2), meta: !!(i & 4) }
+            const shifted = layoutPress(layout, code, { ...mods, shift: true })
+            const plain = layoutPress(layout, code, mods)
+            if (!shifted || !plain) continue
+            // Where Shift types the same character, as Canadian Shift+., the
+            // event can't tell the two apart. macOS Command can: it reports the
+            // unshifted character on a key whose Shift changes it.
+            if (
+              plain.init.key === shifted.init.key &&
+              !(platform === 'mac' && mods.meta && !mods.alt)
+            ) {
+              continue
+            }
+            const hotkey = hotkeyChordFromKeydown(
+              makeEvent('keydown', shifted.init),
+              platform,
+              recordBy,
             )
+            if (hotkey === null) continue
+            checked++
+            // A stand-in match by position fires a hand-written chord the same
+            // way, as AZERTY `1` fires on `&`, so only a closer match counts
+            const { score } = matchKeyboardEvent(
+              makeEvent('keydown', plain.init),
+              parseHotkey(hotkey, platform),
+              platform,
+            )
+            if (score > 1) {
+              log.add(
+                `${shifted.label}: recorded ${hotkey}, which also fires without Shift`,
+              )
+            }
           }
         }
       }
-    }
-    expect(log.report()).toEqual([])
-    expect(checked).toBeGreaterThan(1000)
-  })
+      expect(log.report()).toEqual([])
+      expect(checked).toBeGreaterThan(1000)
+    },
+  )
 })
