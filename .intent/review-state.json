@@ -4372,15 +4372,15 @@
       ]
     },
     "source:packages/hotkeys/tests/input-detection.test.ts": {
-      "fingerprint": "6d6e1611eac1074c4ae4734322afc1791c5c3441a4f810c2c62a3d8060b50ac3",
+      "fingerprint": "391c24c5dfdac3431d64ccfefcaeef67527d84734537256f5bfd394b2598b893",
       "snapshot": {
-        "packages/hotkeys/tests/input-detection.test.ts": "7f3756005bd0c50373d2b34e14d60826f719a7e0545595ba0bdcb77588c34e94"
+        "packages/hotkeys/tests/input-detection.test.ts": "cffa83151964ec2c8b094caa96529f9ed987df88b098d4384d6e49ec2a771d0d"
       },
-      "head": "59cceb805ee2c2e9ee86fc8280182f83f44f08f9",
+      "head": "856f644ea45ad94419f9ec6205ebe2594aa41842",
       "outcome": "no-change",
-      "reason": "Performance refactor of key event dispatch in hotkey-manager.ts, _match.ts and _target-listeners.ts: the event is read once per pass, keys are compared before a chord's state is checked, and per-event copies of the registration id sets are gone. No public API, option, default or firing rule changed, so the hotkeys-core guidance and the three planning documents stay accurate. Checked by 2,237 core unit tests, unit tests of all 19 packages, 333 browser tests in Chromium, Firefox and WebKit, and 248 keyboard layout tests in Docker.",
+      "reason": "Test-only change in input-detection.test.ts: a second case pins that the bubble-phase hotkey is skipped when no earlier hotkey skips text fields. No source or guidance changed.",
       "evidence": [
-        "Changed: packages/hotkeys/tests/input-detection.test.ts at 59cceb805ee2c2e9ee86fc8280182f83f44f08f9"
+        "Changed: packages/hotkeys/tests/input-detection.test.ts at 856f644ea45ad94419f9ec6205ebe2594aa41842"
       ]
     },
     "source:packages/hotkeys/tests/registration-and-target.test.ts": {
