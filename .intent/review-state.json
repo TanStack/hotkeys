@@ -95,13 +95,13 @@
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "672f5476818c7f708e1460cdab16e72baec662026e25b798941b4f5b986004ed",
+      "fingerprint": "47c903818f4c2befc798bc826f368e992e2475234c446ef01651dac8d98a4f18",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
         "docs/framework/react/guides/hotkeys.md": "14f8f41603cb30d71ae69a527b6f3d58c9ade5d9e1530818c56e4dd32bfcd7c0",
         "docs/framework/react/guides/sequences.md": "35a2042e6adb52cca5c10ad36a8cbe65783b38be3383af612f368007a5f4b724",
-        "docs/guides/sensible-defaults.md": "747b39e9edb7acd6ade4f97b2d4aea2cb0459d05fff81f0bd21dddc3e77f2ea8",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "7b3987dbd1ff362ca2c243d7f091cfdfa76718ab004f0ca1940f37ebdde4def8",
+        "docs/guides/sensible-defaults.md": "02e5b795d853069118110f7889a90c2c3b9afdadae167b9d74b4e74ad4281ec7",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "e2ae21a220947136c8980d400724f34af508f0b4210c953e9359b1d57b06211b",
         "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1139da465c06e76ee1d489cb14fc3ce952011666b67f64855846805c241c2108",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
         "packages/hotkeys/src/hotkey-manager.ts": "004a43f4e82e78ece8aabecb61b43f45934c452c3f59f4a615c2622407fd933d",
@@ -116,11 +116,11 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "ec81379bf0e3a9950222cf8525f82f8abefeb6b46339550fd3a8622e61bf4f0d",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "9610d80e7add59f0433cbf210562ff8c481dc2c14371ce31c00a329d9ff1fedf"
       },
-      "head": "59cceb805ee2c2e9ee86fc8280182f83f44f08f9",
-      "outcome": "no-change",
-      "reason": "Performance refactor of key event dispatch in hotkey-manager.ts, _match.ts and _target-listeners.ts: the event is read once per pass, keys are compared before a chord's state is checked, and per-event copies of the registration id sets are gone. No public API, option, default or firing rule changed, so the hotkeys-core guidance and the three planning documents stay accurate. Checked by 2,237 core unit tests, unit tests of all 19 packages, 333 browser tests in Chromium, Firefox and WebKit, and 248 keyboard layout tests in Docker.",
+      "head": "1158bb1a4329b65c5fdb305cd795a62d7baeffce",
+      "outcome": "updated",
+      "reason": "The guide's Escape section now names how focus leaves an overlay (the focused control is removed from the page) and says a global Escape hotkey guarded by an exclusive scope also needs ignoreDefaultPrevented: true, while enabled: !open needs nothing more. The skill's global Escape bullet said neither, so it gained both points. No other section of the skill covers this.",
       "evidence": [
-        "Changed: packages/hotkeys/src/hotkey-manager.ts at 59cceb805ee2c2e9ee86fc8280182f83f44f08f9"
+        "docs/guides/sensible-defaults.md and packages/hotkeys/skills/hotkeys-core/SKILL.md in the working tree on 1158bb1a. Behavior checked in a real-browser run of 24 component-library overlays in Chromium: exclusive scope alone worked next to 16 of 23 with focus blurred, 22 of 23 with ignoreDefaultPrevented: true, and enabled: !open alone next to 23 of 24. pnpm test:pr passed; 2,238 unit tests in packages/hotkeys passed; pnpm test:e2e passed 333 checks; pnpm test:e2e:adapters passed 345 checks, 6 of them the new overlays spec in Chromium, Firefox and WebKit. No fresh-consumer check was run."
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
@@ -273,7 +273,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "ff033d23c5e7da8f65d133075ce029d90e3c493c15fe6246d70558de47e952d7",
+      "fingerprint": "3c20035620fb65a4e8bee50aa0ca4c8387bce399ab4eb8deea491f621b79179c",
       "snapshot": {
         "_artifacts/domain_map.yaml": "81f47610362c2c3891c750e50a75b13b461f6304005af9bd7d51a801386bc098",
         "_artifacts/skill_spec.md": "d77ed3bb07efdd8a167ae1b5ab08a23e1deba52832ad1bf1ea72625deb25082c",
@@ -303,7 +303,7 @@
         "docs/framework/svelte/quick-start.md": "d1995321a1c5032843ee5a802f3b699fa41cee6d17dd6f3c9349faed3c663b12",
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "939a50350a1f9bd8d80f4b0ef903293a8441bf783991af28d96c57da0efb2564",
         "docs/framework/vue/quick-start.md": "00e4e57173a5e03a8299398a1611e0a309738b0563f69e765bc10cda8fa95be1",
-        "docs/guides/sensible-defaults.md": "747b39e9edb7acd6ade4f97b2d4aea2cb0459d05fff81f0bd21dddc3e77f2ea8",
+        "docs/guides/sensible-defaults.md": "02e5b795d853069118110f7889a90c2c3b9afdadae167b9d74b4e74ad4281ec7",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "9fbcfd1931996b186aed72bd06bae929b68dd83840b170a33cad1065c11db2e9",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "0fb12f409b5aec0999df3799f86d116b24d4d4d00131041e63d59264a7af1c98",
         "packages/alpine-hotkeys/src/createAppHotkeys.ts": "4b3745b96bdbf7971347bd930b9525b740abfffbd72dfed556d36cc0cbfa6757",
@@ -331,7 +331,7 @@
         "packages/ember-hotkeys/src/useHotkeys.ts": "963345b3720ddefec8677b9b9d9dfa2b6346e22b32f9f2034d406b43e5c5ccf8",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "454b7d1321a4f4d1a5aa4dd363466fb3acdd5f85935daa519768dc0a64622bcd",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "b77809c9b99f7b90917b57bc7b0baa999ad346ed82e6ad39d476438e504b40a1",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "7b3987dbd1ff362ca2c243d7f091cfdfa76718ab004f0ca1940f37ebdde4def8",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "e2ae21a220947136c8980d400724f34af508f0b4210c953e9359b1d57b06211b",
         "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1139da465c06e76ee1d489cb14fc3ce952011666b67f64855846805c241c2108",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
         "packages/hotkeys/src/app-hotkeys.ts": "4620760d8409fb78a94319b6e52ca1a00c625121e29006fa1cef057fdeafa937",
@@ -404,11 +404,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "219ded7bd27e250567817a9e74cb6c0032a58c1da6a6be81e820f4a67ab6c8c7"
       },
-      "head": "59cceb805ee2c2e9ee86fc8280182f83f44f08f9",
+      "head": "1158bb1a4329b65c5fdb305cd795a62d7baeffce",
       "outcome": "no-change",
-      "reason": "Performance refactor of key event dispatch in hotkey-manager.ts, _match.ts and _target-listeners.ts: the event is read once per pass, keys are compared before a chord's state is checked, and per-event copies of the registration id sets are gone. No public API, option, default or firing rule changed, so the hotkeys-core guidance and the three planning documents stay accurate. Checked by 2,237 core unit tests, unit tests of all 19 packages, 333 browser tests in Chromium, Firefox and WebKit, and 248 keyboard layout tests in Docker.",
+      "reason": "The change adds two sentences to one existing bullet of hotkeys-core. It adds no task, skill, dependency or failure mode, so domain_map.yaml, skill_spec.md and skill_tree.yaml stay accurate. The domain map already lists the overlay Escape failure modes this bullet belongs to.",
       "evidence": [
-        "Changed: packages/hotkeys/src/hotkey-manager.ts at 59cceb805ee2c2e9ee86fc8280182f83f44f08f9"
+        "_artifacts/domain_map.yaml, _artifacts/skill_spec.md and _artifacts/skill_tree.yaml read against the diff of packages/hotkeys/skills/hotkeys-core/SKILL.md on 1158bb1a."
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -2706,14 +2706,16 @@
       ]
     },
     "source:packages/hotkeys/src/_event-target.ts": {
-      "fingerprint": "6ba19cb0cd0b063bd009d754ad5e1d3671a1a78a36aec38d39bc406afd15c0be",
+      "fingerprint": "358890ddbc6fdd21059c20b121051227e2cecd6ea1f1bda6040b0efe9453547d",
       "snapshot": {
-        "packages/hotkeys/src/_event-target.ts": "f38196042ff9494feed2bda67e7dea7b2f0af1a0c9e1a1226a900ee48f0e3914"
+        "packages/hotkeys/src/_event-target.ts": "3092b6b0807042f8c0c1dceea455980d301557263f336d078ad0c2e6d7f99b04"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
+      "head": "1158bb1a4329b65c5fdb305cd795a62d7baeffce",
       "outcome": "no-change",
-      "reason": "Internal change: the private constants move or the character-key classification behind suspendCharacterKeys. The core skill covers the public behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "targetHasFocus now calls the existing isInside check in place of its own copy of the same loop. No exported behavior changes, so no skill guidance is affected.",
+      "evidence": [
+        "git diff of packages/hotkeys/src/_event-target.ts on 1158bb1a. pnpm test:pr passed; 2,238 unit tests in packages/hotkeys passed; pnpm test:e2e passed 333 checks; pnpm test:e2e:adapters passed 345 checks, 6 of them the new overlays spec in Chromium, Firefox and WebKit."
+      ]
     },
     "source:docs/config.json": {
       "fingerprint": "f77246a68cc89a8645c6987556897fa3f777011475648b7023046ac79a04ad61",
@@ -8527,15 +8529,15 @@
       "evidence": ["oxfmt.config.ts", "pnpm format:check passes"]
     },
     "source:e2e/README.md": {
-      "fingerprint": "216ee9117d3a9955f34430ae338f2f9f9e8ecf25541e106454b8620df369ef63",
+      "fingerprint": "d1331634a84dec20c5499465977f02ff73838166b65e1a926438cc9ba5530978",
       "snapshot": {
-        "e2e/README.md": "153b32e72f8a93aed264e3e54ab78c599980c65830489cd0e4ad3a0cd2a29587"
+        "e2e/README.md": "0053d9eb9e439730ffd0a4e3fe4914c89f10660343350e739cc7e381e9abfc76"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "1158bb1a4329b65c5fdb305cd795a62d7baeffce",
       "outcome": "no-change",
-      "reason": "Recorder target now cancels when its window closes; element hotkeys follow their element on focus. Skills don't cover the recorder target or listener placement, so no guidance changes",
+      "reason": "Test-only: a new adapter e2e app and spec that mount Radix UI and Headless UI dialogs next to a page-level Escape hotkey, two exports in the shared spec helper, and the e2e README. They cover existing behavior and change no guidance.",
       "evidence": [
-        "Changed: e2e/README.md at a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a"
+        "git status and diff of e2e/ on 1158bb1a. pnpm test:pr passed; 2,238 unit tests in packages/hotkeys passed; pnpm test:e2e passed 333 checks; pnpm test:e2e:adapters passed 345 checks, 6 of them the new overlays spec in Chromium, Firefox and WebKit."
       ]
     },
     "source:e2e/playwright.ssr.config.ts": {
@@ -18268,15 +18270,15 @@
       ]
     },
     "source:e2e/adapters/apps.ts": {
-      "fingerprint": "37c7fb10245fe9fac562b4cd72669c83cdabad0a182b996ae37176805c265a00",
+      "fingerprint": "52789080adf80c5d12057525848ccdae402dec6cebf666a364eeaef630c46b99",
       "snapshot": {
-        "e2e/adapters/apps.ts": "69e903855c3d2e81fe0654af9bb6975f8a6d7491d0bd04d983c3861b01a4b899"
+        "e2e/adapters/apps.ts": "33ffe4249171b9a27e0cf5f6bf063e8d893ae5e1261a9ca31bc1a6e43b9aa809"
       },
-      "head": "a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a",
+      "head": "1158bb1a4329b65c5fdb305cd795a62d7baeffce",
       "outcome": "no-change",
-      "reason": "Browser and adapter tests for hotkeys whose element moves to another window; no guidance changes",
+      "reason": "Test-only: a new adapter e2e app and spec that mount Radix UI and Headless UI dialogs next to a page-level Escape hotkey, two exports in the shared spec helper, and the e2e README. They cover existing behavior and change no guidance.",
       "evidence": [
-        "Changed: e2e/adapters/apps.ts at a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a"
+        "git status and diff of e2e/ on 1158bb1a. pnpm test:pr passed; 2,238 unit tests in packages/hotkeys passed; pnpm test:e2e passed 333 checks; pnpm test:e2e:adapters passed 345 checks, 6 of them the new overlays spec in Chromium, Firefox and WebKit."
       ]
     },
     "source:e2e/adapters/apps/alpine/index.html": {
@@ -26322,6 +26324,54 @@
       "reason": "Recorder keeps symbols macOS reports with Command only when Shift typed them, verified against all 49 macOS fixture layouts, and ShiftableKey excludes only built-in symbols so custom uncased letters go with Shift. Covered by tests; the skills need no change.",
       "evidence": [
         "tests/invariants/recorder-layouts.test.ts Shift invariant in auto and key modes; tests/register-keys Mod+Shift+ا; tests/key-sets.test.ts BuiltInLayoutKey coverage."
+      ]
+    },
+    "source:e2e/adapters/apps/react-overlays/index.html": {
+      "fingerprint": "d04e3a117055a007eacfb18bc434e88cb38f005253ecd6d516a4f2f3537dc409",
+      "snapshot": {
+        "e2e/adapters/apps/react-overlays/index.html": "feaeebc2449bbcac9188e504ee54dfa36add5b47da8b13df1498a3f9b979e908"
+      },
+      "head": "1158bb1a4329b65c5fdb305cd795a62d7baeffce",
+      "outcome": "no-change",
+      "reason": "Test-only: a new adapter e2e app and spec that mount Radix UI and Headless UI dialogs next to a page-level Escape hotkey, two exports in the shared spec helper, and the e2e README. They cover existing behavior and change no guidance.",
+      "evidence": [
+        "git status and diff of e2e/ on 1158bb1a. pnpm test:pr passed; 2,238 unit tests in packages/hotkeys passed; pnpm test:e2e passed 333 checks; pnpm test:e2e:adapters passed 345 checks, 6 of them the new overlays spec in Chromium, Firefox and WebKit."
+      ]
+    },
+    "source:e2e/adapters/apps/react-overlays/src/main.tsx": {
+      "fingerprint": "8ef3d1ba547fc429a6d62e57d78264d6ab6a4904318c4069c616b1db801ac1b0",
+      "snapshot": {
+        "e2e/adapters/apps/react-overlays/src/main.tsx": "eb136db5ca8f730638ee5e556863d9f86f662e34f9b23e1452335e5eddef3aef"
+      },
+      "head": "1158bb1a4329b65c5fdb305cd795a62d7baeffce",
+      "outcome": "no-change",
+      "reason": "Test-only: a new adapter e2e app and spec that mount Radix UI and Headless UI dialogs next to a page-level Escape hotkey, two exports in the shared spec helper, and the e2e README. They cover existing behavior and change no guidance.",
+      "evidence": [
+        "git status and diff of e2e/ on 1158bb1a. pnpm test:pr passed; 2,238 unit tests in packages/hotkeys passed; pnpm test:e2e passed 333 checks; pnpm test:e2e:adapters passed 345 checks, 6 of them the new overlays spec in Chromium, Firefox and WebKit."
+      ]
+    },
+    "source:e2e/adapters/apps/react-overlays/vite.config.ts": {
+      "fingerprint": "4bae0b08d56e7828f7a971ed7aa51645e231f02b436d0ffdc5e19081920d0c54",
+      "snapshot": {
+        "e2e/adapters/apps/react-overlays/vite.config.ts": "15d3031850ef7bfeee216fd25e3b4f04b9ef87f683ccc6fd7332676ce52dd0ba"
+      },
+      "head": "1158bb1a4329b65c5fdb305cd795a62d7baeffce",
+      "outcome": "no-change",
+      "reason": "Test-only: a new adapter e2e app and spec that mount Radix UI and Headless UI dialogs next to a page-level Escape hotkey, two exports in the shared spec helper, and the e2e README. They cover existing behavior and change no guidance.",
+      "evidence": [
+        "git status and diff of e2e/ on 1158bb1a. pnpm test:pr passed; 2,238 unit tests in packages/hotkeys passed; pnpm test:e2e passed 333 checks; pnpm test:e2e:adapters passed 345 checks, 6 of them the new overlays spec in Chromium, Firefox and WebKit."
+      ]
+    },
+    "source:e2e/adapters/overlays.spec.ts": {
+      "fingerprint": "fa859dc6b042853b940952666f9d6e9bda3c4d12c41ba1b35a826892cf847e61",
+      "snapshot": {
+        "e2e/adapters/overlays.spec.ts": "987687504cc42de3e45358d30ba6725b0df5e64140e2980fc78a028c63533105"
+      },
+      "head": "1158bb1a4329b65c5fdb305cd795a62d7baeffce",
+      "outcome": "no-change",
+      "reason": "Test-only: a new adapter e2e app and spec that mount Radix UI and Headless UI dialogs next to a page-level Escape hotkey, two exports in the shared spec helper, and the e2e README. They cover existing behavior and change no guidance.",
+      "evidence": [
+        "git status and diff of e2e/ on 1158bb1a. pnpm test:pr passed; 2,238 unit tests in packages/hotkeys passed; pnpm test:e2e passed 333 checks; pnpm test:e2e:adapters passed 345 checks, 6 of them the new overlays spec in Chromium, Firefox and WebKit."
       ]
     }
   }

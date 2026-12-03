@@ -328,12 +328,14 @@ When writing your own `Escape` hotkeys:
 1. **Let the browser close native `<dialog>` and `popover`.** Build overlays on `<dialog>` with `showModal()` or `popover` (`"auto"`) without registering a custom `Escape` hotkey. A `popover="manual"` popover doesn't close on Escape, so close it with an `Escape` hotkey targeted at it. For a dialog users cannot dismiss, use `<dialog closedby="none">` and also call `preventDefault()` on its `cancel` event for browsers without `closedby`.
 2. **Target custom overlays directly.** For a custom ARIA dialog you manage yourself, pass `target` on the overlay element rather than registering a global `Escape`.
 3. **Guard global `Escape` when needed.** Automatic detection can't see overlays in these cases:
-   - An overlay without focus inside it (such as a popover in a shadow root while its trigger has focus)
+   - An overlay without focus inside it. This usually happens when the focused control is removed from the page, such as a row's delete button or a wizard's Next button, which moves focus to `<body>` in Chromium and Firefox. A popover in a shadow root while its trigger has focus is another case.
    - An overlay without one of the ARIA or native roles above (such as `@keydown.escape.window`)
    - An overlay inside a closed shadow root
    - An overlay closed by a `window` capture listener added before the first registered hotkey
 
    Wrap those in an `exclusive` scope while open, or pass `enabled: !open` to your global `Escape` hotkey while keeping the default `preventDefault` (not `'always'`) so the overlay still receives `Escape`.
+
+   With the exclusive scope, also set `ignoreDefaultPrevented: true` on the global `Escape` hotkey. Libraries such as Radix UI, cmdk, and the Angular CDK close the overlay before the hotkey's listener runs, so the scope is already released when the hotkey checks. They prevent the event as they close, and the option makes the hotkey skip it. `enabled: !open` needs no extra option, because a hotkey that turns on during a key press skips that press.
 4. **Keep `Escape` out of page sections and sequences.** Inside `role="dialog"` or `role="alertdialog"`, hotkeys in any named scope keep `Escape`, so a page section's `Escape` hotkey steals it from a library's dialog, and a sequence step on `Escape` competes with every overlay.
 
 While focus is inside a `role="dialog"` or `role="alertdialog"` element, hotkeys in any named scope keep `Escape` (regardless of `target`), so a dialog component using its own scope can still close itself while an inner combobox or menu still closes first. Native `<dialog>` and `popover` overlays take `Escape` before any hotkey outside them regardless of scope. Make a dialog's scope `exclusive` if other named scopes can stay active behind it.
@@ -342,9 +344,7 @@ While focus is inside a `role="dialog"` or `role="alertdialog"` element, hotkeys
 
 # React
 
-Tested: Radix UI and shadcn/ui dialogs and Headless UI `Dialog` close on Escape without triggering outer hotkeys. The first Escape in an open React Aria `ComboBox` closes its list, and the next runs your hotkey.
-
-Not yet tested with this rule: Ant Design and Mantine.
+Tested: dialogs from Radix UI and shadcn/ui, Headless UI, Mantine, MUI, Ant Design, Base UI, React Aria, and Ark UI close on Escape without triggering outer hotkeys. So do Radix UI popovers and dropdown menus, and cmdk's `Command.Dialog`. The first Escape in an open React Aria `ComboBox` closes its list, and the next runs your hotkey.
 
 See [Group hotkeys into scopes](../framework/react/guides/hotkeys-provider-and-scopes.md#group-hotkeys-into-scopes) to give an overlay its own scope.
 
@@ -362,7 +362,7 @@ See [Group hotkeys into scopes](../framework/solid/guides/hotkeys-provider-and-s
 
 # Angular
 
-Tested: Angular CDK dialogs and Angular Material dialogs close on Escape without triggering outer hotkeys.
+Tested: Angular CDK dialogs and Angular Material dialogs and menus close on Escape without triggering outer hotkeys.
 
 Not yet tested with this rule: ng-bootstrap and PrimeNG.
 
@@ -370,7 +370,7 @@ See [Group hotkeys into scopes](../framework/angular/guides/provide-hotkeys-and-
 
 # Vue
 
-Tested: Reka UI dialogs (plus shadcn-vue and Nuxt UI built on Reka UI), Headless UI `Dialog`, Vuetify dialogs, and PrimeVue dialogs close on Escape without triggering outer hotkeys.
+Tested: Reka UI dialogs and popovers (plus shadcn-vue and Nuxt UI built on Reka UI), Headless UI `Dialog`, Vuetify dialogs, and PrimeVue dialogs close on Escape without triggering outer hotkeys.
 
 Not yet tested with this rule: Naive UI, Quasar, and Element Plus.
 
@@ -379,6 +379,8 @@ See [Group hotkeys into scopes](../framework/vue/guides/hotkeys-provider-and-sco
 # Svelte
 
 Tested: Bits UI dialogs (and shadcn-svelte built on Bits UI) close on Escape without triggering outer hotkeys.
+
+Bits UI `Popover` content has no `role`, so it isn't detected while focus is inside it. Guard a global `Escape` hotkey next to it as described above.
 
 Not yet tested with this rule: Melt UI and Flowbite Svelte.
 

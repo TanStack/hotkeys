@@ -61,6 +61,12 @@ function composedParent(node: Node): Node | null {
   )
 }
 
+/** Whether `node` is `ancestor` or inside it, across slots and shadow roots. */
+function isInside(node: Node | null, ancestor: Node): boolean {
+  for (; node; node = composedParent(node)) if (node === ancestor) return true
+  return false
+}
+
 /**
  * Whether key presses reach a listener on `target` right now. Document and
  * window listeners receive every key press in their document. An element
@@ -68,15 +74,10 @@ function composedParent(node: Node): Node | null {
  * root it contains or on content slotted into it.
  */
 export function targetHasFocus(target: Target): boolean {
-  if (isDocumentLevel(target)) return true
-  for (
-    let node: Node | null = getDeepActiveElement(target.ownerDocument);
-    node;
-    node = composedParent(node)
-  ) {
-    if (node === target) return true
-  }
-  return false
+  return (
+    isDocumentLevel(target) ||
+    isInside(getDeepActiveElement(target.ownerDocument), target)
+  )
 }
 
 // What blocks a key
@@ -292,12 +293,6 @@ interface EscapeLayers {
 }
 
 const layerCache = new WeakMap<KeyboardEvent, EscapeLayers>()
-
-/** Whether `node` is `layer` or inside it, across shadow roots. */
-function isInside(node: Node | null, layer: Element): boolean {
-  for (; node; node = composedParent(node)) if (node === layer) return true
-  return false
-}
 
 /**
  * Whether the browser closes an open dialog on Escape: a modal one, unless
