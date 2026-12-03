@@ -23960,15 +23960,15 @@
       ]
     },
     "source:packages/hotkeys/tests/invariants/recorder-layouts.test.ts": {
-      "fingerprint": "83ee31eaf55d2ecfc04d069b3a4211717e67b5a31d0c9fb5198c9fd063154ccb",
+      "fingerprint": "445c4d0183e40252561fc98693d80588246b0e862796874d13e54a2bf18cdd9a",
       "snapshot": {
-        "packages/hotkeys/tests/invariants/recorder-layouts.test.ts": "1b88ea4194c647c28a29654bd35ff913df02aa8606e6e5918c927fd986eb84a9"
+        "packages/hotkeys/tests/invariants/recorder-layouts.test.ts": "906c62161f268d24d6bb72e3176d8902d000d4a2dd9e5e516f63706ab9caff93"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "cb6e0a6d351c07e9839e65d6a4be960b03704326",
       "outcome": "no-change",
-      "reason": "Recorder keeps symbols macOS reports with Command only when Shift typed them, verified against all 49 macOS fixture layouts, and ShiftableKey excludes only built-in symbols so custom uncased letters go with Shift. Covered by tests; the skills need no change.",
+      "reason": "Test only: the recorder Shift invariant now also checks the numpad operators, which caught the key-mode Mod++ regression when the numpad rule was removed.",
       "evidence": [
-        "tests/invariants/recorder-layouts.test.ts Shift invariant in auto and key modes; tests/register-keys Mod+Shift+ا; tests/key-sets.test.ts BuiltInLayoutKey coverage."
+        "packages/hotkeys/tests/invariants/recorder-layouts.test.ts; removing /^Numpad/ from shiftUnknown fails the key-mode case on every platform."
       ]
     },
     "source:.github/workflows/ember-compat.yml": {

@@ -166,6 +166,31 @@ describe.each(PLATFORMS)('recorded chords with Shift on %s', (platform) => {
     (recordBy) => {
       const log = failureLog()
       let checked = 0
+      const check = (
+        label: string,
+        shifted: EventCase['init'],
+        plain: EventCase['init'],
+      ) => {
+        const hotkey = hotkeyChordFromKeydown(
+          makeEvent('keydown', shifted),
+          platform,
+          recordBy,
+        )
+        if (hotkey === null) return
+        checked++
+        // A stand-in match by position fires a hand-written chord the same
+        // way, as AZERTY `1` fires on `&`, so only a closer match counts
+        const { score } = matchKeyboardEvent(
+          makeEvent('keydown', plain),
+          parseHotkey(hotkey, platform),
+          platform,
+        )
+        if (score > 1) {
+          log.add(
+            `${label}: recorded ${hotkey}, which also fires without Shift`,
+          )
+        }
+      }
       for (const layout of layoutsFor(platform)) {
         for (const code of layout.keys.keys()) {
           for (let i = 0; i < 8; i++) {
@@ -182,26 +207,32 @@ describe.each(PLATFORMS)('recorded chords with Shift on %s', (platform) => {
             ) {
               continue
             }
-            const hotkey = hotkeyChordFromKeydown(
-              makeEvent('keydown', shifted.init),
-              platform,
-              recordBy,
-            )
-            if (hotkey === null) continue
-            checked++
-            // A stand-in match by position fires a hand-written chord the same
-            // way, as AZERTY `1` fires on `&`, so only a closer match counts
-            const { score } = matchKeyboardEvent(
-              makeEvent('keydown', plain.init),
-              parseHotkey(hotkey, platform),
-              platform,
-            )
-            if (score > 1) {
-              log.add(
-                `${shifted.label}: recorded ${hotkey}, which also fires without Shift`,
-              )
-            }
+            check(shifted.label, shifted.init, plain.init)
           }
+        }
+      }
+      // Shift doesn't change what a numpad operator types, but its code is
+      // known, so the recording can still keep the two presses apart
+      for (const code of [
+        'NumpadAdd',
+        'NumpadSubtract',
+        'NumpadMultiply',
+        'NumpadDivide',
+      ]) {
+        const key = NUMPAD[code]![0]
+        for (let i = 0; i < 8; i++) {
+          const plain = {
+            key,
+            code,
+            ctrlKey: !!(i & 1),
+            altKey: !!(i & 2),
+            metaKey: !!(i & 4),
+          }
+          check(
+            `${platform} Shift+${code} ${JSON.stringify(plain)}`,
+            { ...plain, shiftKey: true },
+            plain,
+          )
         }
       }
       expect(log.report()).toEqual([])
