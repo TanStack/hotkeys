@@ -17,7 +17,7 @@ type ParsedHotkeyChord = ParsedModifiers &
 };
 ```
 
-Defined in: [hotkey.types.ts:168](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L168)
+Defined in: [hotkey.types.ts:167](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L167)
 
 A parsed chord matches either a logical key or a physical code, never both.
 Check `code !== undefined` to narrow to a physical binding. Its logical
