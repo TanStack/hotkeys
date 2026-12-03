@@ -13142,14 +13142,16 @@
       ]
     },
     "source:docs/reference/interfaces/HotkeyChordCallbackContext.md": {
-      "fingerprint": "e420885d48f739923904bc8750916f075975f001a1338ee88845912bf8492eaf",
+      "fingerprint": "94fd7ccf9e5bbad0e9c1d9ede48c46457833a9e584ca009333b54b183e4c18a3",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyChordCallbackContext.md": "41770b957ca77587e9a5f99b7774db4edfc433dfc167ead90592543ca3bb8b83"
+        "docs/reference/interfaces/HotkeyChordCallbackContext.md": "f34f479a491e9d0a250ebee4adcbfbbaf585580e0822f07ecb34e435aec2dfec"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "9e7abc9470bde0878cb8516f3673924033ce450c",
+      "outcome": "no-change",
+      "reason": "Generated reference docs: autofix-ci regenerated Defined-in line numbers after oxfmt joined one line in hotkey.types.ts. No content change.",
+      "evidence": [
+        "Commit 9e7abc94 (ci: apply automated fixes) changes only hotkey.types.ts line anchors in docs/reference."
+      ]
     },
     "source:docs/reference/interfaces/HotkeyConflict.md": {
       "fingerprint": "becbb1bd155ae0761631e9f933e5510470824ba749646a9ca0d83bb424971fa4",
@@ -13164,24 +13166,28 @@
       ]
     },
     "source:docs/reference/interfaces/HotkeyMeta.md": {
-      "fingerprint": "6d6bc76b446bdbbef4a805957650978f6b8700cb448757c515bed51dc67eecaf",
+      "fingerprint": "de79584dfd6314df8cfb188072a257f41131c75b02a8f1b7bc3d8a3c13f091b1",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyMeta.md": "589dbbf7fdffca859d725d9c421e8ba04fa954d1273ec16032795d8f28d09783"
+        "docs/reference/interfaces/HotkeyMeta.md": "67f3b2667982b9105cf3ec933480b5cfd9667b732cb0e5970ced79f64ff13046"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "9e7abc9470bde0878cb8516f3673924033ce450c",
+      "outcome": "no-change",
+      "reason": "Generated reference docs: autofix-ci regenerated Defined-in line numbers after oxfmt joined one line in hotkey.types.ts. No content change.",
+      "evidence": [
+        "Commit 9e7abc94 (ci: apply automated fixes) changes only hotkey.types.ts line anchors in docs/reference."
+      ]
     },
     "source:docs/reference/interfaces/HotkeySequenceCallbackContext.md": {
-      "fingerprint": "828ca7e73ceab8cabd389527df4e546cd2e55550f9ab65ec116878535bd45458",
+      "fingerprint": "7d2cf86de58cf478d8db11ff98fa895a2fee31de90bcf7613d2001415ecacf18",
       "snapshot": {
-        "docs/reference/interfaces/HotkeySequenceCallbackContext.md": "af52793e1c5569d1c0eadbb32814a02a3782634ebe5ae35102ef4e42a6afb72d"
+        "docs/reference/interfaces/HotkeySequenceCallbackContext.md": "a5855ea603ee33e71c1636770de7035c92b7b110ec5cae2c070a1bb370cdd2fd"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "9e7abc9470bde0878cb8516f3673924033ce450c",
+      "outcome": "no-change",
+      "reason": "Generated reference docs: autofix-ci regenerated Defined-in line numbers after oxfmt joined one line in hotkey.types.ts. No content change.",
+      "evidence": [
+        "Commit 9e7abc94 (ci: apply automated fixes) changes only hotkey.types.ts line anchors in docs/reference."
+      ]
     },
     "source:docs/reference/interfaces/NormalizedKeyboardEvent.md": {
       "fingerprint": "97d862806fcd8ae4d02351249a0cc7e744a74ab6b02b8b3ac0aa4ecdab280e59",
@@ -13194,24 +13200,28 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/interfaces/ParsedModifiers.md": {
-      "fingerprint": "b0a6f74416b3bb3c7952cf8f9424d992f1bb17f091527cb8ef22dc2d35f37a3f",
+      "fingerprint": "73fe98ab934b6ecf4270177de316741b6fd12ceb90d17ec3a904086c7128fb50",
       "snapshot": {
-        "docs/reference/interfaces/ParsedModifiers.md": "8d39a9d5361c3029a8025705f2eb577a1900a9b67911ce723077c2fc652da147"
+        "docs/reference/interfaces/ParsedModifiers.md": "1d64372f0adf770849b7b9edc134aa13396e7490e1f2870578a0ae6632e264c9"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "9e7abc9470bde0878cb8516f3673924033ce450c",
+      "outcome": "no-change",
+      "reason": "Generated reference docs: autofix-ci regenerated Defined-in line numbers after oxfmt joined one line in hotkey.types.ts. No content change.",
+      "evidence": [
+        "Commit 9e7abc94 (ci: apply automated fixes) changes only hotkey.types.ts line anchors in docs/reference."
+      ]
     },
     "source:docs/reference/interfaces/RawModifiers.md": {
-      "fingerprint": "602d8cae7a9893e5f86204fa5d931cc4733db96b2ab2468c308b568d48f0992b",
+      "fingerprint": "66ec3f73f4b805254ea16ef42458cd91c16efa5468b434dcda8c6e13c60805ec",
       "snapshot": {
-        "docs/reference/interfaces/RawModifiers.md": "c87cb3fbef69979fac3598f15918e67465f0c52d4acd897f8d887fa2ac9280f5"
+        "docs/reference/interfaces/RawModifiers.md": "370444313ed70269eb4d83622b0206351310fdca654d9ed718e26c47338d2f96"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "9e7abc9470bde0878cb8516f3673924033ce450c",
+      "outcome": "no-change",
+      "reason": "Generated reference docs: autofix-ci regenerated Defined-in line numbers after oxfmt joined one line in hotkey.types.ts. No content change.",
+      "evidence": [
+        "Commit 9e7abc94 (ci: apply automated fixes) changes only hotkey.types.ts line anchors in docs/reference."
+      ]
     },
     "source:docs/reference/type-aliases/CanonicalModifier.md": {
       "fingerprint": "bba4572e1f9798676b922901e004146d5fd89194676d2a60583017a730949a43",
@@ -13224,14 +13234,16 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/type-aliases/ConflictBehavior.md": {
-      "fingerprint": "d9b0213f0132c664be41c3fbe42688b3efecb106a3ae7f7bcc8216c2400876aa",
+      "fingerprint": "2611306bbd59020cea55cf7aa3c4c53a6690d05acfdfa9d7a62063c3d41f9d80",
       "snapshot": {
-        "docs/reference/type-aliases/ConflictBehavior.md": "1d1ea2b7688741b1b3a7bc9fc6c05c72b979444932bd3e7f4995577fdd79e642"
+        "docs/reference/type-aliases/ConflictBehavior.md": "74a58ac80cfa86f4ec28e5a8ed38b7bb72ceb25e73d115ab959339e1c78a0ebc"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "9e7abc9470bde0878cb8516f3673924033ce450c",
+      "outcome": "no-change",
+      "reason": "Generated reference docs: autofix-ci regenerated Defined-in line numbers after oxfmt joined one line in hotkey.types.ts. No content change.",
+      "evidence": [
+        "Commit 9e7abc94 (ci: apply automated fixes) changes only hotkey.types.ts line anchors in docs/reference."
+      ]
     },
     "source:docs/reference/type-aliases/EditingKey.md": {
       "fingerprint": "344778a50d81b54ddbc8f15201b0bb3cfc39fd818ba465eed3333a815f69c046",
@@ -13264,64 +13276,76 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/type-aliases/Hotkey.md": {
-      "fingerprint": "7b0b153abbe6b5da4ada3d7f6e8afb743a75b53d4284bec8902ff30e27d6523b",
+      "fingerprint": "2cca20e945fcd36bb80ee22449f497ce771d97862c43d8008ec29c1b1ea812f7",
       "snapshot": {
-        "docs/reference/type-aliases/Hotkey.md": "cc8beaef0a1ee83ddba2dea6db529f0038d2d586d18f87d68d3e693b95fbe096"
+        "docs/reference/type-aliases/Hotkey.md": "ecc0046ae71460949a69f360b52f1ffb626e9a5cd6580401fea01c9ba878978c"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "9e7abc9470bde0878cb8516f3673924033ce450c",
+      "outcome": "no-change",
+      "reason": "Generated reference docs: autofix-ci regenerated Defined-in line numbers after oxfmt joined one line in hotkey.types.ts. No content change.",
+      "evidence": [
+        "Commit 9e7abc94 (ci: apply automated fixes) changes only hotkey.types.ts line anchors in docs/reference."
+      ]
     },
     "source:docs/reference/type-aliases/HotkeyCallback.md": {
-      "fingerprint": "cc480be2cfc7178329178fc674a13ada3bb9f5fe44c3e26a8183bfdc6c419c67",
+      "fingerprint": "61b3fc408ad5e82a826ba803a7b0ca714a47278bf59be9d4bca9f2ac21f45f4c",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyCallback.md": "ee30d15d89a74fa848399947fbce3b76b02030384559f5a161018e0bf1a29084"
+        "docs/reference/type-aliases/HotkeyCallback.md": "8d2b4e57b2457cdcd786a4fa616af5941814f6b84180ea965a882f8eacf08307"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "9e7abc9470bde0878cb8516f3673924033ce450c",
+      "outcome": "no-change",
+      "reason": "Generated reference docs: autofix-ci regenerated Defined-in line numbers after oxfmt joined one line in hotkey.types.ts. No content change.",
+      "evidence": [
+        "Commit 9e7abc94 (ci: apply automated fixes) changes only hotkey.types.ts line anchors in docs/reference."
+      ]
     },
     "source:docs/reference/type-aliases/HotkeyCallbackContext.md": {
-      "fingerprint": "0e9d60ca8a326b960829d4e79d72b42b0a2b6d25929f80caa6e9ecf69178f07a",
+      "fingerprint": "ef653c8c320e0379875d68592f8f9e2b41ef6f68d22bde1b6cdd49e1e8c67582",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyCallbackContext.md": "e4b2849c83f11d1a2650db7693513b48944597e7d0da26e96f8ec12bcc80d547"
+        "docs/reference/type-aliases/HotkeyCallbackContext.md": "e0f62fea7c8dff602f49e1a2024304d706030e2a738b92669bf72ececda1b598"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "9e7abc9470bde0878cb8516f3673924033ce450c",
+      "outcome": "no-change",
+      "reason": "Generated reference docs: autofix-ci regenerated Defined-in line numbers after oxfmt joined one line in hotkey.types.ts. No content change.",
+      "evidence": [
+        "Commit 9e7abc94 (ci: apply automated fixes) changes only hotkey.types.ts line anchors in docs/reference."
+      ]
     },
     "source:docs/reference/type-aliases/HotkeyCallbackContextFor.md": {
-      "fingerprint": "2460866d5685a188aaef77af23bcd4959b0b8a3383d6b173208cde893e5560ab",
+      "fingerprint": "a39f9adefbd544016a0890ff1e6a556f7e3f6070f3657ad630708b117d501353",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyCallbackContextFor.md": "7c052258aa3101405ccaaa45fa1bc50c51b5f375a8f156391a347e772ce71b71"
+        "docs/reference/type-aliases/HotkeyCallbackContextFor.md": "69a216042ef9841cd8fa13b9dc1bed577d16b6f05422c27efcce30b10d4d4fd8"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "9e7abc9470bde0878cb8516f3673924033ce450c",
+      "outcome": "no-change",
+      "reason": "Generated reference docs: autofix-ci regenerated Defined-in line numbers after oxfmt joined one line in hotkey.types.ts. No content change.",
+      "evidence": [
+        "Commit 9e7abc94 (ci: apply automated fixes) changes only hotkey.types.ts line anchors in docs/reference."
+      ]
     },
     "source:docs/reference/type-aliases/HotkeyChord.md": {
-      "fingerprint": "143de2c768ed57671a3469f757f7d9871958426f62037817919036f231a1d133",
+      "fingerprint": "911c9b1e63368c22d65ce62d67a2d7c5d66fd18f3bfd5939b36baffab3f2549c",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyChord.md": "e69fbef9834e70694dc02fee0d0e509f6fa1278dbb6519f8dbc80e02cbde61cc"
+        "docs/reference/type-aliases/HotkeyChord.md": "7850b62d619a63f53f4be469332c43af892f3bf41541cfb3b7263c1c0e5e58b9"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "9e7abc9470bde0878cb8516f3673924033ce450c",
+      "outcome": "no-change",
+      "reason": "Generated reference docs: autofix-ci regenerated Defined-in line numbers after oxfmt joined one line in hotkey.types.ts. No content change.",
+      "evidence": [
+        "Commit 9e7abc94 (ci: apply automated fixes) changes only hotkey.types.ts line anchors in docs/reference."
+      ]
     },
     "source:docs/reference/type-aliases/HotkeySequence.md": {
-      "fingerprint": "09005f673f8258f00b625fcaaa33f728f49ebfd9c26a7391bd55395147d01d7c",
+      "fingerprint": "43f99c1e857e5a90b620953d41e8cc1f2eaf917f7fa7900a05e5f2487583809d",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeySequence.md": "b559bbc3f3ccfb804449238b3c0d360afae4c47e1776113fcd299ae72f268dde"
+        "docs/reference/type-aliases/HotkeySequence.md": "c2787fe23abd756c88026eaa66ce4248cea23785cb7196d8db7cabf809ed0a6e"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "9e7abc9470bde0878cb8516f3673924033ce450c",
+      "outcome": "no-change",
+      "reason": "Generated reference docs: autofix-ci regenerated Defined-in line numbers after oxfmt joined one line in hotkey.types.ts. No content change.",
+      "evidence": [
+        "Commit 9e7abc94 (ci: apply automated fixes) changes only hotkey.types.ts line anchors in docs/reference."
+      ]
     },
     "source:docs/reference/type-aliases/IndividualKey.md": {
       "fingerprint": "c83116e2f0f2adfbea2dee53d986808e513699be2b96ff121f388fa555025e8b",
@@ -13414,14 +13438,16 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/type-aliases/ParsedHotkeyChord.md": {
-      "fingerprint": "e8218081330fff924ada23e00c5898cfb811f2de17510dbe4fb9e2fea6be6394",
+      "fingerprint": "9ffa95ecfc65d93635a01bec357c1b6fe4e5cfb36e41690014512840290a12cf",
       "snapshot": {
-        "docs/reference/type-aliases/ParsedHotkeyChord.md": "fea2d3694ed079100ad01661c5410f9379b9f77ad6a6a471a531ae3e2a1fcea2"
+        "docs/reference/type-aliases/ParsedHotkeyChord.md": "f01e64f1035c44d76fa6ec08fc52b43d7eb8ee00334f5f1433b1122607ee4c68"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "9e7abc9470bde0878cb8516f3673924033ce450c",
+      "outcome": "no-change",
+      "reason": "Generated reference docs: autofix-ci regenerated Defined-in line numbers after oxfmt joined one line in hotkey.types.ts. No content change.",
+      "evidence": [
+        "Commit 9e7abc94 (ci: apply automated fixes) changes only hotkey.types.ts line anchors in docs/reference."
+      ]
     },
     "source:docs/reference/type-aliases/PhysicalKey.md": {
       "fingerprint": "2b6b7882dc5ef20cf8e79af78d1546973fbd1faed312d2eb3e32c9c1ae5674a1",
@@ -13444,44 +13470,52 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/type-aliases/RawHotkeyChord.md": {
-      "fingerprint": "b96ec5ca275a10333c7079bfe2930738d5183ee115b1e31fa70d932e6832f0cd",
+      "fingerprint": "1bb0ea7d99a601223c0cb40344d1b0a11da95c89dd761616110cb8de5fb75143",
       "snapshot": {
-        "docs/reference/type-aliases/RawHotkeyChord.md": "e063aeca91207e60ea5abbbbc587fe025893aeaaea9bfc8659ad2f35d51b359c"
+        "docs/reference/type-aliases/RawHotkeyChord.md": "4412c842ecfa33d5b2feab4ca568fe9e2fa4fc345bb1a223cd3bbd8aaeb97af8"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "9e7abc9470bde0878cb8516f3673924033ce450c",
+      "outcome": "no-change",
+      "reason": "Generated reference docs: autofix-ci regenerated Defined-in line numbers after oxfmt joined one line in hotkey.types.ts. No content change.",
+      "evidence": [
+        "Commit 9e7abc94 (ci: apply automated fixes) changes only hotkey.types.ts line anchors in docs/reference."
+      ]
     },
     "source:docs/reference/type-aliases/RegisterableHotkey.md": {
-      "fingerprint": "c1d9aae86852950fd72e8fed012a1aa4abac71704fcb0cd846bc555d23c82ce9",
+      "fingerprint": "198dfd19c208d753b1885cc9a9b303afc62c96b268e0cebb2a2301b37f649bc3",
       "snapshot": {
-        "docs/reference/type-aliases/RegisterableHotkey.md": "e4b8faef3f1e32056ee7d15593e202ec7842b3dea9288d4dd4ac5546c6917312"
+        "docs/reference/type-aliases/RegisterableHotkey.md": "154a5f1de7f7dcae11b8a06f2daaee80bbe27e7562d4f9534b9c1fc7a98b2a8e"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "9e7abc9470bde0878cb8516f3673924033ce450c",
+      "outcome": "no-change",
+      "reason": "Generated reference docs: autofix-ci regenerated Defined-in line numbers after oxfmt joined one line in hotkey.types.ts. No content change.",
+      "evidence": [
+        "Commit 9e7abc94 (ci: apply automated fixes) changes only hotkey.types.ts line anchors in docs/reference."
+      ]
     },
     "source:docs/reference/type-aliases/RegisterableHotkeyChord.md": {
-      "fingerprint": "d98a5d8f4e63e3b914c8e4f304d2ba6fe28cda1a879a593b702f1bfc44af9037",
+      "fingerprint": "a9d67dd7dbf940d850d7bb6653ca7db9ac7aed3bd51f5a3690b56ce6c5cd2884",
       "snapshot": {
-        "docs/reference/type-aliases/RegisterableHotkeyChord.md": "f566d1311a31f645f40f9af2b9166dd36deae678b72341c17f0c845f663cff5e"
+        "docs/reference/type-aliases/RegisterableHotkeyChord.md": "f275e3826026b939b2d2927f7b05c9a446b3e50030ed43b3b68d3cc5bdcaa1fa"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "9e7abc9470bde0878cb8516f3673924033ce450c",
+      "outcome": "no-change",
+      "reason": "Generated reference docs: autofix-ci regenerated Defined-in line numbers after oxfmt joined one line in hotkey.types.ts. No content change.",
+      "evidence": [
+        "Commit 9e7abc94 (ci: apply automated fixes) changes only hotkey.types.ts line anchors in docs/reference."
+      ]
     },
     "source:docs/reference/type-aliases/RegisterableHotkeySequence.md": {
-      "fingerprint": "36f802f6c6377480286b91c57aa955be9d9ee1fb856b07ec12ae419a05651435",
+      "fingerprint": "5e1846be66ff983b17a049dbd14500aa0fb4238816962c6816247ca608bce62c",
       "snapshot": {
-        "docs/reference/type-aliases/RegisterableHotkeySequence.md": "0d185e5a68f414329bd18efe280ac36c64d5b07278668764bc26f1abc94e5119"
+        "docs/reference/type-aliases/RegisterableHotkeySequence.md": "16e2d62aecda458606fe53c39820d8f78545fe3999fe642d1f6bdf80b7e76d5f"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "9e7abc9470bde0878cb8516f3673924033ce450c",
+      "outcome": "no-change",
+      "reason": "Generated reference docs: autofix-ci regenerated Defined-in line numbers after oxfmt joined one line in hotkey.types.ts. No content change.",
+      "evidence": [
+        "Commit 9e7abc94 (ci: apply automated fixes) changes only hotkey.types.ts line anchors in docs/reference."
+      ]
     },
     "source:docs/reference/type-aliases/SingleModifierHotkeyChord.md": {
       "fingerprint": "3d6d9b32f2009048136dd9aec0f334038d2dce0850a8c6731077ccadf251df4d",
@@ -21326,14 +21360,16 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/type-aliases/MaybeGetter.md": {
-      "fingerprint": "e548228dfa1c6e3e515ba66712fcad88880555f1a0a4b64030aee2e300b3de74",
+      "fingerprint": "fc47c5e6faae82a6c389b3604b6cd83d7a9c1e6ce1d9aa3eabd89756d0433b0f",
       "snapshot": {
-        "docs/reference/type-aliases/MaybeGetter.md": "844fffbcaceccdc3b8fd777c8385ff579e391717c23d13bc841b82d79959b8cf"
+        "docs/reference/type-aliases/MaybeGetter.md": "f1a2c5dbc9c91f6b43d660a65041af6d0d56583f5e7550c980c5e8318cee2038"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "9e7abc9470bde0878cb8516f3673924033ce450c",
+      "outcome": "no-change",
+      "reason": "Generated reference docs: autofix-ci regenerated Defined-in line numbers after oxfmt joined one line in hotkey.types.ts. No content change.",
+      "evidence": [
+        "Commit 9e7abc94 (ci: apply automated fixes) changes only hotkey.types.ts line anchors in docs/reference."
+      ]
     },
     "source:docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": {
       "fingerprint": "14a3bd60f535f528ce4aff34862dd8e7cb4b2ea214f3b52d4e292996defc8327",
