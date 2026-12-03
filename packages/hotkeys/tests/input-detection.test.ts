@@ -390,6 +390,33 @@ describe('what does not block a hotkey', () => {
   })
 })
 
+describe('focus that moves during a key press', () => {
+  // Presses K on the body while the page's own listener moves focus into a
+  // text field, between a capture-phase `J` hotkey and the bubble-phase `K`.
+  function pressWhileFocusMoves(earlier: HotkeyOptions) {
+    document.body.innerHTML = '<input>'
+    const input = document.querySelector('input')!
+    register('J', { ...earlier, capture: true })
+    const k = register('K')
+    const focusInput = () => input.focus()
+    document.body.addEventListener('keydown', focusInput)
+    keydown({ key: 'k', target: document.body })
+    document.body.removeEventListener('keydown', focusInput)
+    expect(document.activeElement).toBe(input)
+    return k
+  }
+
+  it('judges every hotkey by the focus read for the first one that skips text fields', () => {
+    // `J` is for another key, but it reads focus first, on the body.
+    expect(pressWhileFocusMoves({})).toHaveBeenCalledOnce()
+  })
+
+  it('reads focus later when no earlier hotkey skips text fields', () => {
+    // `J` never asks, so `K` is the first to read focus, now in the field.
+    expect(pressWhileFocusMoves({ ignoreInputs: false })).not.toHaveBeenCalled()
+  })
+})
+
 describe('keys dispatched by tests', () => {
   it('an unfocused custom element is not a hidden text field', () => {
     // Component tests often dispatch keys on a host element such as <app-root>

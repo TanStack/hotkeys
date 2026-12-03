@@ -33,7 +33,7 @@ import {
   simplifyHotkey,
 } from './parse'
 import { detectPlatform } from './platform'
-import type { KeyboardEventMatch } from './_match'
+import type { KeyboardEventMatch, KeyboardEventReads } from './_match'
 import type { Store } from './_store'
 import type { ListenerTarget } from './_target-listeners'
 import type { AppHotkey, AppHotkeysStore } from './app-hotkeys'
@@ -1468,22 +1468,19 @@ export class HotkeyManager {
     this.#sequenceResetTimers.delete(id)
   }
 
-  /** Registrations of one kind in the listener phase, in registration order. */
-  #registrationsIn<TKind extends HotkeyRegistration['kind']>(
-    ids: Set<string>,
+  /** The sequences among `ids` that listen in the phase, in registration order. */
+  #sequencesIn(
+    ids: Iterable<string>,
     capture: boolean,
-    kind: TKind,
-  ): Array<Extract<HotkeyRegistration, { kind: TKind }>> {
-    const result: Array<Extract<HotkeyRegistration, { kind: TKind }>> = []
+  ): Array<HotkeySequenceRegistration> {
+    const result: Array<HotkeySequenceRegistration> = []
     for (const id of ids) {
       const registration = this.registrations.state.get(id)
       if (
-        registration?.kind === kind &&
+        registration?.kind === 'sequence' &&
         !!registration.options.capture === capture
       ) {
-        result.push(
-          registration as Extract<HotkeyRegistration, { kind: TKind }>,
-        )
+        result.push(registration)
       }
     }
     return result
@@ -1520,8 +1517,11 @@ export class HotkeyManager {
       this.#sequenceOwned.set(event, this.#isOwnedBySequence(event, eventType))
       this.#endPresses(event, eventType)
     }
-    if (capture) {
-      // Capture listeners are always on the registrations' own target.
+    // One round is enough when every registration here listens on its own
+    // target: always in the capture phase, and in the bubble phase while no
+    // registration follows its element's root. An event that arrives stopped
+    // takes the rounds below, which leave some registrations out.
+    if (capture || (!this.#followers.size && !event.cancelBubble)) {
       this.#processRound(event, target as Target, eventType, capture, ids)
       return
     }
@@ -1574,19 +1574,31 @@ export class HotkeyManager {
     capture: boolean,
     ids: Set<string>,
   ): void {
-    this.#processChords(
-      event,
-      target,
-      eventType,
-      capture,
-      this.#registrationsIn(ids, capture, 'chord'),
-    )
+    const { state } = this.registrations
+    const chords: Array<HotkeyChordRegistration> = []
+    // Every other id: the sequences, and registrations that a callback moved
+    // to the other phase and may move back.
+    const rest: Array<string> = []
+    for (const id of ids) {
+      const registration = state.get(id)
+      if (
+        registration?.kind === 'chord' &&
+        !!registration.options.capture === capture
+      ) {
+        chords.push(registration)
+      } else {
+        rest.push(id)
+      }
+    }
+    this.#processChords(event, target, eventType, capture, chords)
+    // Look up the sequences after the chords ran: a callback may have
+    // unregistered or moved one.
     this.#processSequences(
       event,
       target,
       eventType,
       capture,
-      this.#registrationsIn(ids, capture, 'sequence'),
+      this.#sequencesIn(rest, capture),
     )
   }
 
@@ -1616,66 +1628,76 @@ export class HotkeyManager {
     }
     if (isRecordingEvent(event) || this.#sequenceOwned.get(event)) return
 
-    const matches = new Map<string, KeyboardEventMatch>()
+    // The chords that matched, in registration order.
+    const matches: Array<[HotkeyChordRegistration, KeyboardEventMatch]> = []
     // A chord that can't fire but has `preventDefault: 'always'` matched.
     let reserved = false
+    const reads: KeyboardEventReads = {}
+    const ended = this.#endedPresses.get(event)
 
     for (const registration of registrations) {
-      const live = this.#isLive(registration)
-      const { eventType: firesOn, preventDefault } = registration.options
+      const { parsedChord, id } = registration
+      const {
+        eventType: firesOn,
+        preventDefault,
+        platform,
+      } = registration.options
       // A keyup chord also sees its keydown, to prevent it and await the release.
       const press = eventType === 'keydown' && firesOn === 'keyup'
-      const skipped = this.#skips(registration, event)
-      const { parsedChord, id } = registration
-      const { platform } = registration.options
-      // The press this release ended, even while the hotkey can't fire.
-      const released = this.#endedPresses.get(event)?.get(id)
+      // The first chord to ask reads the focused element for the whole key
+      // press, so this stays ahead of the key comparison: a callback or
+      // another listener may move focus before a later chord asks.
       if (
         (firesOn !== eventType && !press) ||
         ignoredInInput(registration, event, target)
       ) {
         continue
       }
-      let result = matchKeyboardEvent(event, parsedChord, platform)
+      // The press this release ended, even while the hotkey can't fire. A
+      // keyup chord fires only for the release of a press it matched.
+      const released = ended?.get(id)
+      if (eventType === 'keyup' && !released) continue
+      let result = matchKeyboardEvent(event, parsedChord, platform, reads)
+      // Most chords are for another key, so compare keys before reading the
+      // registration's state.
+      if (!result.matched && !released) continue
+      const live = this.#isLive(registration)
+      const skipped = this.#skips(registration, event)
       if (press) {
-        if (result.matched) {
-          if (skipped) {
-            this.#pendingReleases.delete(id)
-          } else {
-            if (live && preventDefault) {
-              this.#prevent(event)
-            } else if (!live && preventDefault === 'always') {
-              // Like any reserved key, prevented only if no live hotkey handles it
-              reserved = true
-            }
-            // Recorded even while the hotkey can't fire, so a callback that
-            // enables it during this press, such as to end a mode, still
-            // gets the release. An auto-repeat continues a press and can't
-            // restart one that another key cancelled.
-            if (!event.repeat) this.#pendingReleases.set(id, result)
+        // Only a press that matched gets here: a keydown ends no press.
+        if (skipped) {
+          this.#pendingReleases.delete(id)
+        } else {
+          if (live && preventDefault) {
+            this.#prevent(event)
+          } else if (!live && preventDefault === 'always') {
+            // Like any reserved key, prevented only if no live hotkey handles it
+            reserved = true
           }
+          // Recorded even while the hotkey can't fire, so a callback that
+          // enables it during this press, such as to end a mode, still
+          // gets the release. An auto-repeat continues a press and can't
+          // restart one that another key cancelled.
+          if (!event.repeat) this.#pendingReleases.set(id, result)
         }
         continue
       }
-      if (!live && preventDefault !== 'always') continue
-      if (eventType === 'keyup') {
-        // A keyup chord fires only for the release of a press it matched. A
-        // release that another listener handled ends the press too.
-        if (!released || skipped) continue
-        if (!result.matched) result = released
-      }
-      if (skipped || !result.matched) continue
+      // A release that another listener handled ends the press too.
+      if ((!live && preventDefault !== 'always') || skipped) continue
       if (!live) {
         reserved = true
         continue
       }
-      matches.set(registration.id, result)
+      // A release can report another character than its press did, so the
+      // press it ended stands in for it.
+      if (released && !result.matched) result = released
+      matches.push([registration, result])
     }
 
     // A hotkey that fires, on any listener, decides what happens to the event.
     if (
       reserved &&
-      matches.size === 0 &&
+      !matches.length &&
       !this.#handledByLiveHotkey(event, eventType)
     ) {
       this.#prevent(event)
@@ -1684,33 +1706,25 @@ export class HotkeyManager {
     // The most recently activated scope with a match handles the key, on any
     // layout. Within it, exact matches outrank compatibility fallbacks.
     let bestRank = -1
-    for (const registration of registrations) {
-      if (matches.has(registration.id)) {
-        bestRank = Math.max(
-          bestRank,
-          this.#scopeRank(registration.options.scope),
-        )
-      }
-    }
     let bestScore = 0
-    for (const registration of registrations) {
-      const match = matches.get(registration.id)
-      if (match && this.#scopeRank(registration.options.scope) === bestRank) {
-        bestScore = Math.max(bestScore, match.score)
+    for (const [registration, { score }] of matches) {
+      const rank = this.#scopeRank(registration.options.scope)
+      if (rank > bestRank || (rank === bestRank && score > bestScore)) {
+        bestRank = rank
+        bestScore = score
       }
     }
 
     // Then a physical binding is the more specific one: Numpad Enter fires
     // `[NumpadEnter]` and not `Enter` too.
-    const best = registrations.filter(
-      (registration) =>
-        matches.get(registration.id)?.score === bestScore &&
+    const best = matches.filter(
+      ([registration, { score }]) =>
+        score === bestScore &&
         this.#scopeRank(registration.options.scope) === bestRank,
     )
-    const physical = best.some(({ parsedChord }) => parsedChord.code)
+    const physical = best.some(([{ parsedChord }]) => parsedChord.code)
 
-    for (const snapshot of best) {
-      const match = matches.get(snapshot.id)!
+    for (const [snapshot, match] of best) {
       if (physical && !snapshot.parsedChord.code) continue
       // An earlier callback may have released this registration's scope.
       if (this.#scopeRank(snapshot.options.scope) !== bestRank) continue
@@ -1831,6 +1845,7 @@ export class HotkeyManager {
 
     const now = Date.now()
     let changed = false
+    const reads: KeyboardEventReads = {}
     // Score eligible next steps (or restarts) before advancing any sequence.
     // Scores compete within a scope: the scope decides at completion.
     const candidates = new Map<
@@ -1864,17 +1879,15 @@ export class HotkeyManager {
         continue
       }
 
-      let match = matchKeyboardEvent(
-        event,
-        expected,
-        registration.options.platform,
-      )
+      const { platform } = registration.options
+      let match = matchKeyboardEvent(event, expected, platform, reads)
       let nextIndex = registration.currentIndex + 1
       if (!match.matched && registration.currentIndex > 0) {
         match = matchKeyboardEvent(
           event,
           registration.parsedSequence[0]!,
-          registration.options.platform,
+          platform,
+          reads,
         )
         nextIndex = 1
       }
