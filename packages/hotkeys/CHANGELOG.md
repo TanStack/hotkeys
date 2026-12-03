@@ -1,5 +1,11 @@
 # @tanstack/hotkeys
 
+## 0.41.1
+
+### Patch Changes
+
+- [#333](https://github.com/TanStack/hotkeys/pull/333) [`3bd9117`](https://github.com/TanStack/hotkeys/commit/3bd9117c48542fa15d8950ee2dd0477d9641e8b2) - Key presses cost less when many hotkeys are registered. With 100 hotkeys on the document, a key press takes about a fifth of the time it did in Chromium, and about a seventh with 1,000. The manager now reads each key event once for all hotkeys, compares the key before it checks a hotkey's state, and no longer copies its list of hotkeys several times per event. Which hotkeys fire is unchanged.
+
 ## 0.41.0
 
 ### Minor Changes
