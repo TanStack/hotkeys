@@ -9,6 +9,6 @@ title: Key
 type Key = LogicalKey | PhysicalKey;
 ```
 
-Defined in: [key.types.ts:293](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L293)
+Defined in: [key.types.ts:281](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L281)
 
 All supported logical keys and bracketed physical key tokens.

@@ -55,14 +55,16 @@ manager.register('Mod+Ñ', noop)
 // @ts-expect-error letters are written uppercase, as A-Z are
 manager.register('Mod+ö', noop)
 
-// Shift goes with letters
+// Shift goes with letters, never with a symbol
 manager.register('Shift+Ä', noop)
 manager.register('Mod+Shift+É', noop)
 manager.register('Shift+ß', noop)
 manager.register('Mod+Shift+ا', noop)
-// Shift with a symbol is accepted until the next minor release (issue #335)
+// @ts-expect-error Shift on `§` types a different symbol on each layout
 manager.register('Shift+§', noop)
+// @ts-expect-error Shift on `°` types a different symbol on each layout
 manager.register('Alt+Shift+°', noop)
+// @ts-expect-error the same holds with Mod
 manager.register('Mod+Shift+§', noop)
 
 const chord: HotkeyChord = 'Control+Alt+Ö'
