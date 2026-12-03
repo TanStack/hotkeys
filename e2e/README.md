@@ -39,7 +39,9 @@ These tests run every framework adapter in a real browser. Each adapter has a sm
 
 Two more tests run only for apps with a `portal` entry in `adapters/apps.ts`. In Solid, a `Portal` whose `mount` switches to a popup window keeps its hotkey without registering again. In React and Preact, a hotkey in a portal whose container joins the page after the hotkey registers still runs after the framework's `onKeyDown`, which can stop it.
 
-React also runs everything under `StrictMode` (`?strict`), which mounts, unmounts and remounts each effect. Preact's `StrictMode` is a Fragment, so its `?strict` run matches the plain one.
+React also runs all of these under `StrictMode` (`?strict`), which mounts, unmounts and remounts each effect. Preact's `StrictMode` is a Fragment, so its `?strict` run matches the plain one.
+
+A second spec, `adapters/overlays.spec.ts`, runs against `adapters/apps/react-overlays`, which renders a Radix UI dialog and a Headless UI dialog next to a page-level `Escape` hotkey. One press of Escape must close the dialog and leave the hotkey quiet. Radix UI closes its dialog before the hotkey's listener runs and Headless UI closes its dialog after, so the two cover both halves of the Escape rule.
 
 The apps use the adapters' built `dist` output, as an app would. Run `pnpm test:e2e:adapters` from the repository root: it builds the packages and the apps, then runs the tests. Run `pnpm --filter @tanstack/hotkeys-e2e test:e2e:adapters` to skip the build. Playwright serves each app's `dist` folder from `http://adapters.test/<adapter>/`, so no server starts.
 

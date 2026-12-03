@@ -53,7 +53,8 @@ export const adapterApps: Array<AdapterApp> = [
   { name: 'ember', folder: 'ember' },
 ]
 
-const ORIGIN = 'http://adapters.test'
+/** The made-up origin the apps are served from. */
+export const ORIGIN = 'http://adapters.test'
 
 const CONTENT_TYPES: Record<string, string> = {
   '.html': 'text/html',
@@ -62,7 +63,7 @@ const CONTENT_TYPES: Record<string, string> = {
 }
 
 /** Serves each app's `dist` folder from a made-up origin, so no server runs. */
-async function serveApps(page: Page): Promise<void> {
+export async function serveApps(page: Page): Promise<void> {
   await page.route(`${ORIGIN}/**`, async (route) => {
     const { pathname } = new URL(route.request().url())
     const [, folder, ...rest] = pathname.split('/')
