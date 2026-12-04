@@ -334,7 +334,7 @@ type ValidatedAppHotkeyInputs<T> = {
             ? Hotkey | null
             : // An object from a variable keeps extra keys, so name them.
               PlatformHotkeys<Hotkey> & {
-                [P in Exclude<keyof THotkey, HotkeyPlatform | 'default'>]: never
+                [P in Exclude<keyof THotkey, keyof PlatformHotkeys>]: never
               }
         } & AppHotkeyDeclarationDocs &
           ValidatedOptions<T[K], THotkey>

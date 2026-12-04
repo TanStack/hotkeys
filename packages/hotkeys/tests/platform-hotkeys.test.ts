@@ -542,5 +542,9 @@ describe('types found in review', () => {
     expect(defineAppHotkeys({ redo: { hotkey: redo } }).redo.hotkey).toEqual(
       redo,
     )
+    const typed: PlatformHotkeys<Hotkey> = { default: 'Mod+Y' }
+    expect(defineAppHotkeys({ redo: { hotkey: typed } }).redo.hotkey).toEqual(
+      typed,
+    )
   })
 })
