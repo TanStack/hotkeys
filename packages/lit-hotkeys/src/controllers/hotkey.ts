@@ -45,8 +45,10 @@ export type HotkeyControllerCommonOptions =
   AdapterCommonOptions<HotkeyControllerTarget>
 
 /** The options type for a hotkey: chord options for chords, sequence options for sequences. */
-export type HotkeyControllerOptionsFor<T extends RegisterableHotkey> =
-  AdapterOptionsFor<T, HotkeyControllerTarget>
+export type HotkeyControllerOptionsFor<T> = AdapterOptionsFor<
+  T,
+  HotkeyControllerTarget
+>
 
 /** Call-site options for an app hotkey, typed by its declared default kind. */
 export type AppHotkeyControllerOptions<T extends AppHotkey = AppHotkey> =

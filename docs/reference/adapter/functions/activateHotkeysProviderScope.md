@@ -9,7 +9,7 @@ title: activateHotkeysProviderScope
 function activateHotkeysProviderScope(key): () => void;
 ```
 
-Defined in: [adapter.ts:543](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L543)
+Defined in: [adapter.ts:561](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L561)
 
 Activates the scope described by a key from `getHotkeysProviderScopeKey`.
 Returns a function that releases the activation.

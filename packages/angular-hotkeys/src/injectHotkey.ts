@@ -4,7 +4,6 @@ import type { ElementRef, Signal } from '@angular/core'
 import type {
   AppHotkey,
   HotkeyCallback,
-  HotkeyCallbackContextFor,
   KnownHotkey,
   MaybeGetter,
   RegisterableHotkey,
@@ -12,8 +11,10 @@ import type {
 } from '@tanstack/hotkeys'
 import type {
   AdapterAppHotkeyOptions,
+  AdapterCallbackContextFor,
   AdapterChordOptions,
   AdapterCommonOptions,
+  AdapterHotkeyInput,
   AdapterHotkeyOptions,
   AdapterOptionsFor,
   AdapterSequenceOptions,
@@ -45,8 +46,7 @@ export type InjectHotkeySequenceOptions =
 export type InjectHotkeyCommonOptions = AdapterCommonOptions<InjectHotkeyTarget>
 
 /** The options type for a hotkey: chord options for chords, sequence options for sequences. */
-export type InjectHotkeyOptionsFor<T extends RegisterableHotkey> =
-  AdapterOptionsFor<T, InjectHotkeyTarget>
+export type InjectHotkeyOptionsFor<T> = AdapterOptionsFor<T, InjectHotkeyTarget>
 
 /** Call-site options for an app hotkey, typed by its declared default kind. */
 export type InjectAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
@@ -76,15 +76,14 @@ export type InjectAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
  * }
  * ```
  */
-export function injectHotkey<const T extends RegisterableHotkey>(
+export function injectHotkey<const T extends AdapterHotkeyInput>(
   hotkey: KnownHotkey<T, MaybeGetter<T | null | undefined>>,
-  callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
-  options?: MaybeGetter<InjectHotkeyOptionsFor<T>>,
-): void
-export function injectHotkey<T extends AppHotkey>(
-  hotkey: MaybeGetter<T | null | undefined>,
-  callback: HotkeyCallback,
-  options?: MaybeGetter<InjectAppHotkeyOptions<T>>,
+  callback: HotkeyCallback<AdapterCallbackContextFor<T>>,
+  options?: MaybeGetter<
+    [T] extends [AppHotkey]
+      ? InjectAppHotkeyOptions<Extract<T, AppHotkey>>
+      : InjectHotkeyOptionsFor<T>
+  >,
 ): void
 export function injectHotkey(
   hotkey: MaybeGetter<RegisterableHotkey | AppHotkey | null | undefined>,

@@ -2,15 +2,16 @@ import { useHotkeys } from './useHotkeys'
 import type {
   AppHotkey,
   HotkeyCallback,
-  HotkeyCallbackContextFor,
   KnownHotkey,
   RegisterableHotkey,
   Target,
 } from '@tanstack/hotkeys'
 import type {
   AdapterAppHotkeyOptions,
+  AdapterCallbackContextFor,
   AdapterChordOptions,
   AdapterCommonOptions,
+  AdapterHotkeyInput,
   AdapterHotkeyOptions,
   AdapterOptionsFor,
   AdapterSequenceOptions,
@@ -55,8 +56,9 @@ export type UseHotkeyCommonOptions = WithReactiveEnabled<
 >
 
 /** The options type for a hotkey: chord options for chords, sequence options for sequences. */
-export type UseHotkeyOptionsFor<T extends RegisterableHotkey> =
-  WithReactiveEnabled<AdapterOptionsFor<T, UseHotkeyTarget>>
+export type UseHotkeyOptionsFor<T> = WithReactiveEnabled<
+  AdapterOptionsFor<T, UseHotkeyTarget>
+>
 
 /** Call-site options for an app hotkey, typed by its declared default kind. */
 export type UseAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
@@ -80,18 +82,14 @@ export type UseAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
  * useHotkey('Escape', () => close(), { enabled: isOpen })
  * ```
  */
-// The plain-hotkey overload comes first. While TypeScript tries an overload it
-// fixes the return type of a getter such as `() => 'Mod+S'`, and the app-hotkey
-// overload would fix it to `string`, which no later overload accepts.
-export function useHotkey<const T extends RegisterableHotkey>(
+export function useHotkey<const T extends AdapterHotkeyInput>(
   hotkey: KnownHotkey<T, MaybeRefOrGetter<T | null | undefined>>,
-  callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
-  options?: MaybeRefOrGetter<UseHotkeyOptionsFor<T>>,
-): void
-export function useHotkey<T extends AppHotkey>(
-  hotkey: MaybeRefOrGetter<T | null | undefined>,
-  callback: HotkeyCallback,
-  options?: MaybeRefOrGetter<UseAppHotkeyOptions<T>>,
+  callback: HotkeyCallback<AdapterCallbackContextFor<T>>,
+  options?: MaybeRefOrGetter<
+    [T] extends [AppHotkey]
+      ? UseAppHotkeyOptions<Extract<T, AppHotkey>>
+      : UseHotkeyOptionsFor<T>
+  >,
 ): void
 export function useHotkey(
   hotkey: MaybeRefOrGetter<RegisterableHotkey | AppHotkey | null | undefined>,

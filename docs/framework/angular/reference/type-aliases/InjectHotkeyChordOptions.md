@@ -9,6 +9,6 @@ title: InjectHotkeyChordOptions
 type InjectHotkeyChordOptions = AdapterChordOptions<InjectHotkeyTarget>;
 ```
 
-Defined in: [injectHotkey.ts:38](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkey.ts#L38)
+Defined in: [injectHotkey.ts:39](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkey.ts#L39)
 
 Options for a chord such as `'Mod+S'`.

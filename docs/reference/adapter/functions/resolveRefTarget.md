@@ -9,7 +9,7 @@ title: resolveRefTarget
 function resolveRefTarget(target): Target | null | undefined;
 ```
 
-Defined in: [adapter.ts:755](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L755)
+Defined in: [adapter.ts:773](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L773)
 
 Resolves a ref object to its current element; other targets pass through.
 An unset ref resolves to `null` or `undefined`, so registration waits.

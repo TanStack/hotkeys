@@ -9,6 +9,6 @@ title: UseHotkeyCommonOptions
 type UseHotkeyCommonOptions = WithReactiveEnabled<AdapterCommonOptions<UseHotkeyTarget>>;
 ```
 
-Defined in: [useHotkey.ts:53](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L53)
+Defined in: [useHotkey.ts:54](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L54)
 
 Options applied to every hotkey, such as provider defaults. Each applies to the kinds that support it.

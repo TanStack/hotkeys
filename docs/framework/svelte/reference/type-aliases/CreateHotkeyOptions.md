@@ -9,6 +9,6 @@ title: CreateHotkeyOptions
 type CreateHotkeyOptions = AdapterHotkeyOptions<CreateHotkeyTarget>;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:27](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L27)
+Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:28](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L28)
 
 Options shared by chords and sequences.

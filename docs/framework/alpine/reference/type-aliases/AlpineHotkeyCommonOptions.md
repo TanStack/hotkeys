@@ -9,6 +9,6 @@ title: AlpineHotkeyCommonOptions
 type AlpineHotkeyCommonOptions = AdapterCommonOptions<AlpineHotkeyTarget>;
 ```
 
-Defined in: [types.ts:53](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L53)
+Defined in: [types.ts:54](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L54)
 
 Options for every kind; each applies to the kinds that support it.

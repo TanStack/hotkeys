@@ -9,6 +9,6 @@ title: InjectHotkeyOptions
 type InjectHotkeyOptions = AdapterHotkeyOptions<InjectHotkeyTarget>;
 ```
 
-Defined in: [injectHotkey.ts:35](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkey.ts#L35)
+Defined in: [injectHotkey.ts:36](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkey.ts#L36)
 
 Options shared by chords and sequences.

@@ -297,7 +297,7 @@ export type KnownHotkey<T, TParam = T> = [UnknownHotkeyKeys<T>] extends [never]
 // Checks each member of a union, so `condition ? { ... } : 'Mod+S'` is covered.
 type UnknownHotkeyKeys<T> = [T] extends [string | ReadonlyArray<unknown>]
   ? never
-  : T extends string | ReadonlyArray<unknown>
+  : T extends string | ReadonlyArray<unknown> | { '~appHotkey': true }
     ? never
     : Exclude<
         keyof T,
@@ -353,9 +353,9 @@ export type HotkeyCallbackContext =
  * is not known statically. A hotkey per platform takes the kinds of its
  * entries.
  */
-export type HotkeyCallbackContextFor<T extends RegisterableHotkey> = [
-  PlatformHotkeyEntries<T>,
-] extends [never]
+export type HotkeyCallbackContextFor<T> = [PlatformHotkeyEntries<T>] extends [
+  never,
+]
   ? HotkeyCallbackContext
   : PlatformHotkeyEntries<T> extends infer TEntry
     ? TEntry extends readonly [RegisterableHotkeyChord]

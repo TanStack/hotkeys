@@ -9,8 +9,6 @@ Defined in: [types.ts:74](https://github.com/TanStack/hotkeys/blob/main/packages
 
 Registers a hotkey: a chord, a sequence, or an app hotkey.
 
-## Call Signature
-
 ```ts
 AlpineCreateHotkey<T>(
    hotkey, 
@@ -23,64 +21,26 @@ Defined in: [types.ts:75](https://github.com/TanStack/hotkeys/blob/main/packages
 
 Registers a hotkey: a chord, a sequence, or an app hotkey.
 
-### Type Parameters
+## Type Parameters
 
-#### T
+### T
 
-`T` *extends* `RegisterableHotkey`
+`T` *extends* `AdapterHotkeyInput`
 
-### Parameters
+## Parameters
 
-#### hotkey
+### hotkey
 
 `KnownHotkey`\<`T`, `MaybeGetter`\<`T` \| `null` \| `undefined`\>\>
 
-#### callback
+### callback
 
-`HotkeyCallback`\<`HotkeyCallbackContextFor`\<`T`\>\>
+`HotkeyCallback`\<`AdapterCallbackContextFor`\<`T`\>\>
 
-#### options?
+### options?
 
-`MaybeGetter`\<`AdapterOptionsFor`\<`T`, [`AlpineHotkeyTarget`](../type-aliases/AlpineHotkeyTarget.md)\>\>
+`MaybeGetter`\<\[`T`\] *extends* \[`AppHotkey`\<`string`, `AppHotkeyBinding`\>\] ? `AdapterAppHotkeyOptions`\<`Extract`\<`T`, `AppHotkey`\<`string`, `AppHotkeyBinding`\>\>, [`AlpineHotkeyTarget`](../type-aliases/AlpineHotkeyTarget.md)\> : `AdapterOptionsFor`\<`T`, [`AlpineHotkeyTarget`](../type-aliases/AlpineHotkeyTarget.md)\>\>
 
-### Returns
-
-`void`
-
-## Call Signature
-
-```ts
-AlpineCreateHotkey<T>(
-   hotkey, 
-   callback, 
-   options?
-): void;
-```
-
-Defined in: [types.ts:80](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L80)
-
-Registers a hotkey: a chord, a sequence, or an app hotkey.
-
-### Type Parameters
-
-#### T
-
-`T` *extends* `AppHotkey`\<`string`, `AppHotkeyBinding`\>
-
-### Parameters
-
-#### hotkey
-
-`MaybeGetter`\<`T` \| `null` \| `undefined`\>
-
-#### callback
-
-`HotkeyCallback`
-
-#### options?
-
-`MaybeGetter`\<`AdapterAppHotkeyOptions`\<`T`, [`AlpineHotkeyTarget`](../type-aliases/AlpineHotkeyTarget.md)\>\>
-
-### Returns
+## Returns
 
 `void`

@@ -195,6 +195,21 @@ describe('a hotkey per platform', () => {
         () => {},
       )
       useHotkey(Math.random() ? redo : 'Mod+S', () => {})
+      // Each error is reported on the hotkey, not on the call.
+      useHotkey(
+        {
+          default: 'Mod+Y',
+          // @ts-expect-error macos is not a platform
+          macos: 'Mod+J',
+        },
+        () => {},
+      )
+      useHotkey(
+        // @ts-expect-error not a hotkey
+        { default: 'Mod+E', windows: 'Control+Ed', linux: 'Control+E' },
+        () => {},
+        { requireReset: true },
+      )
       // @ts-expect-error shfit is not a modifier
       useHotkey({ key: 'S', shfit: true }, () => {})
       useHotkey(redo as RegisterableHotkey, (_event, context) => {

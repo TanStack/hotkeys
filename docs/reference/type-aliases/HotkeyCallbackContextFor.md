@@ -20,4 +20,4 @@ entries.
 
 ### T
 
-`T` *extends* [`RegisterableHotkey`](RegisterableHotkey.md)
+`T`

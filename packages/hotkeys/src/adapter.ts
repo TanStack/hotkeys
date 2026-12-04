@@ -42,6 +42,8 @@ import type {
 } from './hotkey-recorder'
 import type {
   HotkeyCallback,
+  HotkeyCallbackContext,
+  HotkeyCallbackContextFor,
   HotkeyChord,
   HotkeyMeta,
   HotkeySequence,
@@ -216,9 +218,9 @@ export type AdapterCommonOptions<TTarget> = AdapterChordOptions<TTarget> &
   AdapterSequenceOptions<TTarget>
 
 /** Chord options for chords, sequence options for sequences. */
-export type AdapterOptionsFor<T extends RegisterableHotkey, TTarget> = [
-  PlatformHotkeyEntries<T>,
-] extends [never]
+export type AdapterOptionsFor<T, TTarget> = [PlatformHotkeyEntries<T>] extends [
+  never,
+]
   ? AdapterCommonOptions<TTarget>
   : PlatformHotkeyEntries<T> extends infer TEntry
     ? TEntry extends readonly [unknown]
@@ -227,6 +229,22 @@ export type AdapterOptionsFor<T extends RegisterableHotkey, TTarget> = [
         ? AdapterSequenceOptions<TTarget>
         : AdapterChordOptions<TTarget>
     : never
+
+/**
+ * The constraint for a function that takes a hotkey or an app hotkey in one
+ * signature. One signature puts a type error on the hotkey that caused it;
+ * with an overload per kind, TypeScript reports the error on the call. The
+ * app hotkey is named by its brand alone, so editors don't suggest its fields
+ * inside a hotkey object.
+ */
+export type AdapterHotkeyInput =
+  | RegisterableHotkey
+  | { readonly '~appHotkey': true }
+
+/** The callback context for an `AdapterHotkeyInput`. An app hotkey's kind can change, so it takes either. */
+export type AdapterCallbackContextFor<T> = [T] extends [AppHotkey]
+  ? HotkeyCallbackContext
+  : HotkeyCallbackContextFor<T>
 
 /**
  * Call-site options for an app hotkey. `meta` merges over the declared meta

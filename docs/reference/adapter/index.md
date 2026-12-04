@@ -15,9 +15,11 @@ title: "@tanstack/hotkeys"
 ## Type Aliases
 
 - [AdapterAppHotkeyOptions](type-aliases/AdapterAppHotkeyOptions.md)
+- [AdapterCallbackContextFor](type-aliases/AdapterCallbackContextFor.md)
 - [AdapterChordOptions](type-aliases/AdapterChordOptions.md)
 - [AdapterCommonOptions](type-aliases/AdapterCommonOptions.md)
 - [AdapterHotkeyDefinition](type-aliases/AdapterHotkeyDefinition.md)
+- [AdapterHotkeyInput](type-aliases/AdapterHotkeyInput.md)
 - [AdapterHotkeyOptions](type-aliases/AdapterHotkeyOptions.md)
 - [AdapterOptionsFor](type-aliases/AdapterOptionsFor.md)
 - [AdapterSequenceOptions](type-aliases/AdapterSequenceOptions.md)

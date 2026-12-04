@@ -17,7 +17,11 @@ import { createKeyLockState } from './createKeyLockState'
 import { createKeyboardLayout } from './createKeyboardLayout'
 import { createScope, ownerScopes } from './scope'
 import type { MaybeGetter } from '@tanstack/hotkeys'
-import type { AlpineHotkeys, DefaultHotkeysOptions } from './types'
+import type {
+  AlpineCreateHotkey,
+  AlpineHotkeys,
+  DefaultHotkeysOptions,
+} from './types'
 
 export type { AlpineHotkeys, DefaultHotkeysOptions } from './types'
 
@@ -31,11 +35,13 @@ export function createHotkeysScope(
 ): AlpineHotkeys {
   const scope = createScope(defaultOptions)
   const owner: AlpineHotkeys = {
-    createHotkey: (
+    // Cast: comparing the implementation with the generic signature is too
+    // complex for TypeScript to finish.
+    createHotkey: ((
       ...args: Parameters<typeof createHotkey> extends [unknown, ...infer TArgs]
         ? TArgs
         : never
-    ) => createHotkey(scope, ...args),
+    ) => createHotkey(scope, ...args)) as AlpineCreateHotkey,
     createHotkeys: (...args) => createHotkeys(scope, ...args),
     createHeldKeys: (...args) => createHeldKeys(scope, ...args),
     createHeldKeyCodes: (...args) => createHeldKeyCodes(scope, ...args),

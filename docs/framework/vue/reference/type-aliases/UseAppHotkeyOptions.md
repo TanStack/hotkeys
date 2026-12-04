@@ -9,7 +9,7 @@ title: UseAppHotkeyOptions
 type UseAppHotkeyOptions<T> = WithReactiveEnabled<AdapterAppHotkeyOptions<T, UseHotkeyTarget>>;
 ```
 
-Defined in: [useHotkey.ts:62](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L62)
+Defined in: [useHotkey.ts:64](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L64)
 
 Call-site options for an app hotkey, typed by its declared default kind.
 

@@ -3,7 +3,7 @@
   "baseline": "ad56a4b0dbf3c34d8552eca2cc88c5c7000d520a",
   "items": {
     "skill:packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": {
-      "fingerprint": "313018423c714eae02bf5bb8c3b5bd913f9c3f2b30406bed26f7643b7cc545c5",
+      "fingerprint": "e540e4c9673cb48ed70cd80f3390ae9418c9a325f6b76213b98865876a109f18",
       "snapshot": {
         "docs/framework/alpine/guides/app-hotkeys.md": "51a7098b586effe53c4f06b10bc385cf2fcb5222812ea3e2759308a1e60c417a",
         "docs/framework/alpine/quick-start.md": "822d70174d351fa7b2fe2e773b4fb3a2b558191386001025cdf2efac7b0c7854",
@@ -12,20 +12,20 @@
         "packages/alpine-hotkeys/src/createAppHotkeys.ts": "4b3745b96bdbf7971347bd930b9525b740abfffbd72dfed556d36cc0cbfa6757",
         "packages/alpine-hotkeys/src/createHotkey.ts": "bd60563781632082d7a6be702d7761f0652e45afc36ac8aa1efae1106ae98556",
         "packages/alpine-hotkeys/src/createHotkeyRecorder.ts": "d130aa263a4f38f8c3711cb7aa25125e09832b0915df70a14abe3e74f8d3ae5a",
-        "packages/alpine-hotkeys/src/createHotkeysScope.ts": "748fc2a101e310ba390f530b52d5baf53223eb7429d4f64eabd5121c2e16a5b3",
+        "packages/alpine-hotkeys/src/createHotkeysScope.ts": "2d0c753eec397000e97f2086361641591fb6f66be35ccb6bb6a01b0ddadf8fcf",
         "packages/alpine-hotkeys/src/hotkeyRecorderPlugin.ts": "8ff86447e513f47002c49ed9f60269d485b0cd65b87277bb52cf2d8286ddbd36",
         "packages/alpine-hotkeys/src/hotkeysPlugin.ts": "35ffb8b772a178690d956f3b3a165b577c40d1723e186f5ffdef4a985f7be90b",
         "packages/alpine-hotkeys/src/scope.ts": "4521cc6c2abb1706bdd2b73e158e67b2eef7f5d325e22b1f50b65cf473b56905"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
-      "outcome": "updated",
-      "reason": "The app hotkey sample in the skill's reference now falls back to 'Unassigned' when the label is empty, because a hotkey per platform with null for the platform is a truthy object that formats to an empty string.",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "outcome": "no-change",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "The reference sample reads (hotkey && formatForDisplay(hotkey)) || 'Unassigned', matching the guides."
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: packages/alpine-hotkeys/src/createHotkeysScope.ts"
       ]
     },
     "skill:packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": {
-      "fingerprint": "47e5c4516c5f7d34e3a9ba1c4a10b39e0aa16dffe5dcb929b6b185a43a615af2",
+      "fingerprint": "40ff46f2ab919dec9659dda00fbfff058e0247df112bc884d54fcc883878adc7",
       "snapshot": {
         "docs/framework/angular/guides/provide-hotkeys-and-scopes.md": "2cf7b561968f2caf257fd4676221a4f89f26ee039560b03c6731d37e851b0239",
         "docs/framework/angular/quick-start.md": "6853a3618a349160d18f61b97e8996c3ad4709930d4048192a724afa0b291690",
@@ -33,15 +33,15 @@
         "packages/angular-hotkeys/skills/angular-hotkeys/references/app-hotkeys.md": "f19e94a8fecc06d7c97a5062423368102dd841a7703018903129133a0b92d365",
         "packages/angular-hotkeys/src/hotkeys-provider.ts": "0c9f8e12b58925b0b0aade3b5700658501eab39ef617ef14f893d6ca0803c3d2",
         "packages/angular-hotkeys/src/injectAppHotkeys.ts": "4be08715cf59eeefc5c07d5dd77c2abfd60bdd5d9a4cab57d8c7fb39e632d257",
-        "packages/angular-hotkeys/src/injectHotkey.ts": "97e502349bbe147ae1292b5a151dd5e2abfcc4112edd214724cbd03454e3b4fb",
+        "packages/angular-hotkeys/src/injectHotkey.ts": "dfcdab04e5bbf19bb769b7ba6031912b48c377c00da0f1c339dd5fa479e8bb5d",
         "packages/angular-hotkeys/src/injectHotkeyRecorder.ts": "ae7602e6ba1b54bdb1029a703df1e286c699c0915e6001ae68863beefcb65636",
         "packages/angular-hotkeys/src/injectHotkeys.ts": "c923eba82e55ee9f0357ea0c355eca05719c0aea806a9acbb2b4de55d2d20d42"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
-      "outcome": "updated",
-      "reason": "The app hotkey sample in the skill's reference now falls back to 'Unassigned' when the label is empty, because a hotkey per platform with null for the platform is a truthy object that formats to an empty string.",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "outcome": "no-change",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "The reference sample reads (hotkey && formatForDisplay(hotkey)) || 'Unassigned', matching the guides."
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: packages/angular-hotkeys/src/injectHotkey.ts"
       ]
     },
     "skill:packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": {
@@ -121,7 +121,7 @@
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
-      "fingerprint": "9313fd3efacf56ab60f7741a539f3a0c256fcb6f95d80f31c9dd59213f84bcb4",
+      "fingerprint": "fda989a6d48b7ac37e7c1fe5f4fe34a632a1c1bfe5cc9cbf038abbcbbed8fbdf",
       "snapshot": {
         "docs/framework/lit/guides/app-hotkeys.md": "3b4eec146a626f4fde44c527205dff6eb79d023c3f12bc1f65ad40c27bf78b25",
         "docs/framework/lit/quick-start.md": "23152e6740cda01b503a85357b6cca35d948ae23d9dc4703c7fddc3b53c354f3",
@@ -129,18 +129,18 @@
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "9bd9074479f713e49acf4352b173f8fdeda2fdfc4b26d4e8ce26969d56e6cc8c",
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "b597a0682f4b4168794cef6a0f3f512649b01cd1796d059e220d73bee58968a4",
         "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "3ae6eb222ff71822af4d9c32a8b02797f227ce884320f4e528bcd35edb3d37c5",
-        "packages/lit-hotkeys/src/controllers/hotkey.ts": "79d2602f8855075599d0fb7250e865a3b525eda5a5dc274a3c386edd1abe734e",
-        "packages/lit-hotkeys/src/decorators/hotkey.ts": "0b46c6195eb78610e0ea85e4638175f2889a47de88e00c01226b51262b94c7b4"
+        "packages/lit-hotkeys/src/controllers/hotkey.ts": "f65cd4f6a0e235ef897a9947c90b813e789ce4d8c6a1ea5080f6257ebe6409ee",
+        "packages/lit-hotkeys/src/decorators/hotkey.ts": "32a27969c9b83a3bf0263851b2b2dd62168f706fd8b28a50618bc44bc19dbf5e"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
-      "outcome": "updated",
-      "reason": "The app hotkey sample in the skill's reference now falls back to 'Unassigned' when the label is empty, because a hotkey per platform with null for the platform is a truthy object that formats to an empty string.",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "outcome": "no-change",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "The reference sample reads (hotkey && formatForDisplay(hotkey)) || 'Unassigned', matching the guides."
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: packages/lit-hotkeys/src/controllers/hotkey.ts, packages/lit-hotkeys/src/decorators/hotkey.ts"
       ]
     },
     "skill:packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": {
-      "fingerprint": "57c7624afd8aab35f7475d9ec96c95b37ded0ed4bcfa842266ff0218d9d4e0a2",
+      "fingerprint": "a228fc483969ddca51eeeea52c7634c237400dfd8c03d55cf66b30e14d1a10f7",
       "snapshot": {
         "docs/framework/octane/guides/hotkeys-provider-and-scopes.md": "9cbd09514a6d869bb2a9da0b57b743a2fe5b233bc13f330a369316fc4c820f4b",
         "docs/framework/octane/quick-start.md": "239e2bc768ad1a9ebb0c6c972756d23ff6d78752d9355da6bb566eb4cd1591d1",
@@ -148,18 +148,18 @@
         "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "34b1019106db25bccb228a58c353354b4fcdb7b2b70b9ff31dbad964d5f1b290",
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "000f3421ab5f99e66516a73283c83814a1fb5d72f517fefccc1eacf0dd891ce5",
         "packages/octane-hotkeys/src/useAppHotkeys.ts": "e8b50b1c87560fd3d0169596405121326bd64b3f99108f83cf87c4d18802eed8",
-        "packages/octane-hotkeys/src/useHotkey.ts": "f28824677817b530de64cad47098c495113e2cd7bcc4a2363121ad61f125e4be",
+        "packages/octane-hotkeys/src/useHotkey.ts": "4aa51af6643086951744ca8d751cdab37c28420ddc8f2456f1dd5f08b435a51f",
         "packages/octane-hotkeys/src/useHotkeys.ts": "a6ce6be008bc44382444ed9c11e1e8fcee6901b49e58d40d3ce6c88e64e4f084"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
-      "outcome": "updated",
-      "reason": "The app hotkey sample in the skill's reference now falls back to 'Unassigned' when the label is empty, because a hotkey per platform with null for the platform is a truthy object that formats to an empty string.",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "outcome": "no-change",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "The reference sample reads (hotkey && formatForDisplay(hotkey)) || 'Unassigned', matching the guides."
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: packages/octane-hotkeys/src/useHotkey.ts"
       ]
     },
     "skill:packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": {
-      "fingerprint": "fefdc9bb4b5e0c6adafa338edd33563a6d39582dab03e24008dc8d93543c128a",
+      "fingerprint": "a53384f3f1cf1b4c1130c78dd8242f3977aaa144b9d2808408a9b4e3eea7014c",
       "snapshot": {
         "docs/framework/preact/guides/hotkeys-provider-and-scopes.md": "1bc452334df3ef96debf4377310266eca28dbc6330f38a403521c50e45fd076b",
         "docs/framework/preact/quick-start.md": "247a2beda75d6c50bc0345aa8a9ef0a247e588fe8f4cfe7ea7733c6c8c9f15db",
@@ -167,18 +167,18 @@
         "packages/preact-hotkeys/skills/preact-hotkeys/references/app-hotkeys.md": "5a085c1f20970900d432fa488a03562dd61f011304306aa6d4836b9ddff705d5",
         "packages/preact-hotkeys/src/HotkeysProvider.tsx": "0163a1bed2fa773280547ee5ae2a41172fe2ae8a0cac0e54d51833cde0e34531",
         "packages/preact-hotkeys/src/useAppHotkeys.ts": "fbb458f908868598903c1bdaccfe07371a8059939d5e327699097ce92aec15a4",
-        "packages/preact-hotkeys/src/useHotkey.ts": "05a81d80585bd76d9be63a3af89a9f373328edf5215571f375e6fcca532b98d9",
+        "packages/preact-hotkeys/src/useHotkey.ts": "d69261ddc2799ea3e5b2a65868acf09b5426644c874d50b172af76259dc4324d",
         "packages/preact-hotkeys/src/useHotkeys.ts": "94635ce9d32395201b7b140ca1bfd7bc5d8cf22a72709fc4e4f9383b30e359cb"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
-      "outcome": "updated",
-      "reason": "The app hotkey sample in the skill's reference now falls back to 'Unassigned' when the label is empty, because a hotkey per platform with null for the platform is a truthy object that formats to an empty string.",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "outcome": "no-change",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "The reference sample reads (hotkey && formatForDisplay(hotkey)) || 'Unassigned', matching the guides."
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: packages/preact-hotkeys/src/useHotkey.ts"
       ]
     },
     "skill:packages/react-hotkeys/skills/react-hotkeys/SKILL.md": {
-      "fingerprint": "f0358a111b057aca20b39046b99662d0b4d1deec2f6f66a205cf2afa35263525",
+      "fingerprint": "884ffda7b108a2e7e19bbaee498780b3349364ac95080a6086ce940c974a1175",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
         "docs/framework/react/quick-start.md": "f6024d88aae3520c0457cf3d8590a5cad61e9c5a9ff9278528cfebaedc523c49",
@@ -187,7 +187,7 @@
         "packages/react-hotkeys/src/AppHotkeysProvider.tsx": "b75dd646421fc7f5f5fa868607aa342aeb0b55c109c1adc666d78d968b1fad1a",
         "packages/react-hotkeys/src/HotkeysProvider.tsx": "fdd85693fa9b1d84341a0152601c606ca2be92d33e66019472d78029661dca78",
         "packages/react-hotkeys/src/useAppHotkeys.ts": "8d7efa7cc540e31fc1a36dc82cc87c710a71a0424bd49f09b9c09727f2dee307",
-        "packages/react-hotkeys/src/useHotkey.ts": "915f6f02315894f3b804679c36626b0911d107f2242dcde222f7f7777ada4f70",
+        "packages/react-hotkeys/src/useHotkey.ts": "46be7571521d982e22215d554f40fb2f906daa7ca86df4d2ab61e8b7e8e8a826",
         "packages/react-hotkeys/src/useHotkeys.ts": "2be13529121c560ffaedf7a74c3b62452d4110cbef7496cc085e62d9f2c5f949",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "73411ec7c25652244ed31ad4120880dfc08d6e10af959bef04d2df5360769fde",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx": "613a833bb6412b600925deb4009d16cfbfe7afa9a5dc0b82d1a39b8da8c0230b",
@@ -207,15 +207,15 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
-      "outcome": "updated",
-      "reason": "The app hotkey sample in the skill's reference now falls back to 'Unassigned' when the label is empty, because a hotkey per platform with null for the platform is a truthy object that formats to an empty string.",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "outcome": "no-change",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "The reference sample reads (hotkey && formatForDisplay(hotkey)) || 'Unassigned', matching the guides."
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: packages/react-hotkeys/src/useHotkey.ts"
       ]
     },
     "skill:packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": {
-      "fingerprint": "4df382ac7dc2f07031ed824f857d2a0e2414768c00ebfd7c74364b2dfe436905",
+      "fingerprint": "e33ddf19e587ea409be0e7882c44753e63b5015617d16cd3173b586526b8096b",
       "snapshot": {
         "docs/framework/solid/guides/hotkeys-provider-and-scopes.md": "bb0d2f900a842db0783c98be2e7aba49ddbc8e5230534ca4dbe3434663ade674",
         "docs/framework/solid/quick-start.md": "0f52444f47723a9340efdb2369a18dc6ede31b9afcdc0d8dc9344343bc5a4f5f",
@@ -223,18 +223,18 @@
         "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "970eaffa4e0022ed1bf76d06502825f9599d8eb51c3a279eb631093156b2571c",
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "06ca96422058799bbc2ef9b266fcbc790265ef0313f704763ed48d91a6ef597c",
         "packages/solid-hotkeys/src/appHotkeys.ts": "4494eabd3760ecc81a40936e03e34ea9a7ad26fb3998668b34d5f2c0cdd25136",
-        "packages/solid-hotkeys/src/createHotkey.ts": "e66979a5b2a4f8ca3ca9c013da92c6a384a1ed93f31ddab76ab78db9a5e74a8d",
+        "packages/solid-hotkeys/src/createHotkey.ts": "07ed60c0d1dee8f2a314b991525cda4e0286ec685aa7581709f011f31a4c7a2f",
         "packages/solid-hotkeys/src/createHotkeys.ts": "2370f32eb6740eb8799417fc233ac3c36a5f6470b1f439de05c29002fc545176"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
-      "outcome": "updated",
-      "reason": "The app hotkey sample in the skill's reference now falls back to 'Unassigned' when the label is empty, because a hotkey per platform with null for the platform is a truthy object that formats to an empty string.",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "outcome": "no-change",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "The reference sample reads (hotkey && formatForDisplay(hotkey)) || 'Unassigned', matching the guides."
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: packages/solid-hotkeys/src/createHotkey.ts"
       ]
     },
     "skill:packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": {
-      "fingerprint": "8ee110783a07bed4a3a5d5cff2fd723136b90b43d55c3398baa4abcfcae968ba",
+      "fingerprint": "fce86d5f27b4341c0d45a9c47f64fa0b0d4f1311934b466a8737e1615b6423fd",
       "snapshot": {
         "docs/framework/svelte/guides/hotkeys-provider-and-scopes.md": "5d2c01722fa2357435fe3216c462071f8c8815ebe21ef9acfbabf620e2335103",
         "docs/framework/svelte/quick-start.md": "d1995321a1c5032843ee5a802f3b699fa41cee6d17dd6f3c9349faed3c663b12",
@@ -242,20 +242,20 @@
         "packages/svelte-hotkeys/skills/svelte-hotkeys/references/app-hotkeys.md": "1405d5e8b8fa207c8c7a75c0e066523c6f7112a2b9773b35673d39f05ea1ac8a",
         "packages/svelte-hotkeys/src/HotkeysCtx.ts": "4fd46081dcce520aea19e850e1443f696353419940bc9a9801bd073817a6a585",
         "packages/svelte-hotkeys/src/HotkeysProvider.svelte": "abd035cea0913fb80716bd04b710267118c83ec761081b5de97047a2f98f5ce0",
-        "packages/svelte-hotkeys/src/createHotkey.svelte.ts": "7326cb793c48d39f5f23e9e595a22f37b0773c764663317cfb3d92ce80afcb8f",
+        "packages/svelte-hotkeys/src/createHotkey.svelte.ts": "7e405a2bcde0282a0cacb5ef325e433868e4d17de83cbaf20f5bb409aec38375",
         "packages/svelte-hotkeys/src/createHotkeyRecorder.svelte.ts": "78dc96dcc7127235a29ec03fb41920503bda7838b8e54b878cf5b7320d2c8f6b",
         "packages/svelte-hotkeys/src/createHotkeys.svelte.ts": "dcc7112c4a11a36198083d3f9c18dd6d5cdddb10248ed65ee14b8ff15f0c4757",
         "packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts": "5ec9bad56cc543b56d985c56324f5cb557e5fee624b209e8361a0002e4fd888e"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
-      "outcome": "updated",
-      "reason": "The app hotkey sample in the skill's reference now falls back to 'Unassigned' when the label is empty, because a hotkey per platform with null for the platform is a truthy object that formats to an empty string.",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "outcome": "no-change",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "The reference sample reads (hotkey && formatForDisplay(hotkey)) || 'Unassigned', matching the guides."
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: packages/svelte-hotkeys/src/createHotkey.svelte.ts"
       ]
     },
     "skill:packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": {
-      "fingerprint": "40e0b5c52d24c4ab01586f35106f763bc961e21cfd1f0637b21df7ab03dd1620",
+      "fingerprint": "d90487e25eefd24b7241904ec19ec8aa8401f0080af2d42d32075fcdf1b973d2",
       "snapshot": {
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "939a50350a1f9bd8d80f4b0ef903293a8441bf783991af28d96c57da0efb2564",
         "docs/framework/vue/quick-start.md": "00e4e57173a5e03a8299398a1611e0a309738b0563f69e765bc10cda8fa95be1",
@@ -264,19 +264,19 @@
         "packages/vue-hotkeys/src/HotkeysProvider.tsx": "c7b37b66dc4310be828619997ced75f1b6e4f6a8d7606bf3404c5f8abc5f2528",
         "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "2cc7eaec4d348401d36c7b1a06903e91b13ee41c3057eb2d0f7bda55f6c9fa3a",
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "b89d4a02c1b08fb51999e1b28bec8b911267375eca5cf39c73e04955511a5f17",
-        "packages/vue-hotkeys/src/useHotkey.ts": "ea7895346ff25dbdfc42856c59a3345133472315516d19c6db8fc11a93fb06ae",
+        "packages/vue-hotkeys/src/useHotkey.ts": "c580c5a667ab775ee54ceba161d8239ed324e89b7c7f861275f43834a1bb4254",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "219ded7bd27e250567817a9e74cb6c0032a58c1da6a6be81e820f4a67ab6c8c7"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
-      "outcome": "updated",
-      "reason": "The app hotkey sample in the skill's reference now falls back to 'Unassigned' when the label is empty, because a hotkey per platform with null for the platform is a truthy object that formats to an empty string.",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "outcome": "no-change",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "The reference sample reads (hotkey && formatForDisplay(hotkey)) || 'Unassigned', matching the guides."
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: packages/vue-hotkeys/src/useHotkey.ts"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "2ea6fa0383b8ecb019e9679c5dd08089ae96d9f8e8a1d37d966254ae3dc6890f",
+      "fingerprint": "979547f1acdbbf4ac13a97986d1f58932204d0e4bb75bb9ace8dec4e8ad6edc6",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a2a642e6d4870485210bda93518dd74564757b387afb9526fefaf43b5127fce8",
         "_artifacts/skill_spec.md": "fa4d4072fea3ba4de7aad126caae39ec88c659092ea1435da9c6bc279bfa628d",
@@ -312,7 +312,7 @@
         "packages/alpine-hotkeys/src/createAppHotkeys.ts": "4b3745b96bdbf7971347bd930b9525b740abfffbd72dfed556d36cc0cbfa6757",
         "packages/alpine-hotkeys/src/createHotkey.ts": "bd60563781632082d7a6be702d7761f0652e45afc36ac8aa1efae1106ae98556",
         "packages/alpine-hotkeys/src/createHotkeyRecorder.ts": "d130aa263a4f38f8c3711cb7aa25125e09832b0915df70a14abe3e74f8d3ae5a",
-        "packages/alpine-hotkeys/src/createHotkeysScope.ts": "748fc2a101e310ba390f530b52d5baf53223eb7429d4f64eabd5121c2e16a5b3",
+        "packages/alpine-hotkeys/src/createHotkeysScope.ts": "2d0c753eec397000e97f2086361641591fb6f66be35ccb6bb6a01b0ddadf8fcf",
         "packages/alpine-hotkeys/src/hotkeyRecorderPlugin.ts": "8ff86447e513f47002c49ed9f60269d485b0cd65b87277bb52cf2d8286ddbd36",
         "packages/alpine-hotkeys/src/hotkeysPlugin.ts": "35ffb8b772a178690d956f3b3a165b577c40d1723e186f5ffdef4a985f7be90b",
         "packages/alpine-hotkeys/src/scope.ts": "4521cc6c2abb1706bdd2b73e158e67b2eef7f5d325e22b1f50b65cf473b56905",
@@ -320,7 +320,7 @@
         "packages/angular-hotkeys/skills/angular-hotkeys/references/app-hotkeys.md": "f19e94a8fecc06d7c97a5062423368102dd841a7703018903129133a0b92d365",
         "packages/angular-hotkeys/src/hotkeys-provider.ts": "0c9f8e12b58925b0b0aade3b5700658501eab39ef617ef14f893d6ca0803c3d2",
         "packages/angular-hotkeys/src/injectAppHotkeys.ts": "4be08715cf59eeefc5c07d5dd77c2abfd60bdd5d9a4cab57d8c7fb39e632d257",
-        "packages/angular-hotkeys/src/injectHotkey.ts": "97e502349bbe147ae1292b5a151dd5e2abfcc4112edd214724cbd03454e3b4fb",
+        "packages/angular-hotkeys/src/injectHotkey.ts": "dfcdab04e5bbf19bb769b7ba6031912b48c377c00da0f1c339dd5fa479e8bb5d",
         "packages/angular-hotkeys/src/injectHotkeyRecorder.ts": "ae7602e6ba1b54bdb1029a703df1e286c699c0915e6001ae68863beefcb65636",
         "packages/angular-hotkeys/src/injectHotkeys.ts": "c923eba82e55ee9f0357ea0c355eca05719c0aea806a9acbb2b4de55d2d20d42",
         "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "80f84449e5baf6eee842e9885fe446ce673e388c9730ca62489d87a3e4f7f416",
@@ -346,26 +346,26 @@
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "9bd9074479f713e49acf4352b173f8fdeda2fdfc4b26d4e8ce26969d56e6cc8c",
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "b597a0682f4b4168794cef6a0f3f512649b01cd1796d059e220d73bee58968a4",
         "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "3ae6eb222ff71822af4d9c32a8b02797f227ce884320f4e528bcd35edb3d37c5",
-        "packages/lit-hotkeys/src/controllers/hotkey.ts": "79d2602f8855075599d0fb7250e865a3b525eda5a5dc274a3c386edd1abe734e",
-        "packages/lit-hotkeys/src/decorators/hotkey.ts": "0b46c6195eb78610e0ea85e4638175f2889a47de88e00c01226b51262b94c7b4",
+        "packages/lit-hotkeys/src/controllers/hotkey.ts": "f65cd4f6a0e235ef897a9947c90b813e789ce4d8c6a1ea5080f6257ebe6409ee",
+        "packages/lit-hotkeys/src/decorators/hotkey.ts": "32a27969c9b83a3bf0263851b2b2dd62168f706fd8b28a50618bc44bc19dbf5e",
         "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "06ea4ccbb6e9d980cda4d7e13a4c316e62a018a3c6e00c7d53f1c213a33a72b1",
         "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "34b1019106db25bccb228a58c353354b4fcdb7b2b70b9ff31dbad964d5f1b290",
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "000f3421ab5f99e66516a73283c83814a1fb5d72f517fefccc1eacf0dd891ce5",
         "packages/octane-hotkeys/src/useAppHotkeys.ts": "e8b50b1c87560fd3d0169596405121326bd64b3f99108f83cf87c4d18802eed8",
-        "packages/octane-hotkeys/src/useHotkey.ts": "f28824677817b530de64cad47098c495113e2cd7bcc4a2363121ad61f125e4be",
+        "packages/octane-hotkeys/src/useHotkey.ts": "4aa51af6643086951744ca8d751cdab37c28420ddc8f2456f1dd5f08b435a51f",
         "packages/octane-hotkeys/src/useHotkeys.ts": "a6ce6be008bc44382444ed9c11e1e8fcee6901b49e58d40d3ce6c88e64e4f084",
         "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "8381abcdc9fbc74d58c1d40a6edc77e04ab78bc6e635cfabd5167c318ea8c9a0",
         "packages/preact-hotkeys/skills/preact-hotkeys/references/app-hotkeys.md": "5a085c1f20970900d432fa488a03562dd61f011304306aa6d4836b9ddff705d5",
         "packages/preact-hotkeys/src/HotkeysProvider.tsx": "0163a1bed2fa773280547ee5ae2a41172fe2ae8a0cac0e54d51833cde0e34531",
         "packages/preact-hotkeys/src/useAppHotkeys.ts": "fbb458f908868598903c1bdaccfe07371a8059939d5e327699097ce92aec15a4",
-        "packages/preact-hotkeys/src/useHotkey.ts": "05a81d80585bd76d9be63a3af89a9f373328edf5215571f375e6fcca532b98d9",
+        "packages/preact-hotkeys/src/useHotkey.ts": "d69261ddc2799ea3e5b2a65868acf09b5426644c874d50b172af76259dc4324d",
         "packages/preact-hotkeys/src/useHotkeys.ts": "94635ce9d32395201b7b140ca1bfd7bc5d8cf22a72709fc4e4f9383b30e359cb",
         "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "4ead31b71e6b4421acd117a6dc88f9f99be166b1e97a27317871fd949df9994b",
         "packages/react-hotkeys/skills/react-hotkeys/references/app-hotkeys.md": "4e446e9bfbdcf748bd4b221358506794c6479f9f7ee9ec240c9eae6e7e5a7601",
         "packages/react-hotkeys/src/AppHotkeysProvider.tsx": "b75dd646421fc7f5f5fa868607aa342aeb0b55c109c1adc666d78d968b1fad1a",
         "packages/react-hotkeys/src/HotkeysProvider.tsx": "fdd85693fa9b1d84341a0152601c606ca2be92d33e66019472d78029661dca78",
         "packages/react-hotkeys/src/useAppHotkeys.ts": "8d7efa7cc540e31fc1a36dc82cc87c710a71a0424bd49f09b9c09727f2dee307",
-        "packages/react-hotkeys/src/useHotkey.ts": "915f6f02315894f3b804679c36626b0911d107f2242dcde222f7f7777ada4f70",
+        "packages/react-hotkeys/src/useHotkey.ts": "46be7571521d982e22215d554f40fb2f906daa7ca86df4d2ab61e8b7e8e8a826",
         "packages/react-hotkeys/src/useHotkeys.ts": "2be13529121c560ffaedf7a74c3b62452d4110cbef7496cc085e62d9f2c5f949",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "73411ec7c25652244ed31ad4120880dfc08d6e10af959bef04d2df5360769fde",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx": "613a833bb6412b600925deb4009d16cfbfe7afa9a5dc0b82d1a39b8da8c0230b",
@@ -388,13 +388,13 @@
         "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "970eaffa4e0022ed1bf76d06502825f9599d8eb51c3a279eb631093156b2571c",
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "06ca96422058799bbc2ef9b266fcbc790265ef0313f704763ed48d91a6ef597c",
         "packages/solid-hotkeys/src/appHotkeys.ts": "4494eabd3760ecc81a40936e03e34ea9a7ad26fb3998668b34d5f2c0cdd25136",
-        "packages/solid-hotkeys/src/createHotkey.ts": "e66979a5b2a4f8ca3ca9c013da92c6a384a1ed93f31ddab76ab78db9a5e74a8d",
+        "packages/solid-hotkeys/src/createHotkey.ts": "07ed60c0d1dee8f2a314b991525cda4e0286ec685aa7581709f011f31a4c7a2f",
         "packages/solid-hotkeys/src/createHotkeys.ts": "2370f32eb6740eb8799417fc233ac3c36a5f6470b1f439de05c29002fc545176",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "5eaa409fa539f4a0c6271a0535ba87cc47ea546e5bec7e7c36334418f8aa6755",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/references/app-hotkeys.md": "1405d5e8b8fa207c8c7a75c0e066523c6f7112a2b9773b35673d39f05ea1ac8a",
         "packages/svelte-hotkeys/src/HotkeysCtx.ts": "4fd46081dcce520aea19e850e1443f696353419940bc9a9801bd073817a6a585",
         "packages/svelte-hotkeys/src/HotkeysProvider.svelte": "abd035cea0913fb80716bd04b710267118c83ec761081b5de97047a2f98f5ce0",
-        "packages/svelte-hotkeys/src/createHotkey.svelte.ts": "7326cb793c48d39f5f23e9e595a22f37b0773c764663317cfb3d92ce80afcb8f",
+        "packages/svelte-hotkeys/src/createHotkey.svelte.ts": "7e405a2bcde0282a0cacb5ef325e433868e4d17de83cbaf20f5bb409aec38375",
         "packages/svelte-hotkeys/src/createHotkeyRecorder.svelte.ts": "78dc96dcc7127235a29ec03fb41920503bda7838b8e54b878cf5b7320d2c8f6b",
         "packages/svelte-hotkeys/src/createHotkeys.svelte.ts": "dcc7112c4a11a36198083d3f9c18dd6d5cdddb10248ed65ee14b8ff15f0c4757",
         "packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts": "5ec9bad56cc543b56d985c56324f5cb557e5fee624b209e8361a0002e4fd888e",
@@ -403,14 +403,16 @@
         "packages/vue-hotkeys/src/HotkeysProvider.tsx": "c7b37b66dc4310be828619997ced75f1b6e4f6a8d7606bf3404c5f8abc5f2528",
         "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "2cc7eaec4d348401d36c7b1a06903e91b13ee41c3057eb2d0f7bda55f6c9fa3a",
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "b89d4a02c1b08fb51999e1b28bec8b911267375eca5cf39c73e04955511a5f17",
-        "packages/vue-hotkeys/src/useHotkey.ts": "ea7895346ff25dbdfc42856c59a3345133472315516d19c6db8fc11a93fb06ae",
+        "packages/vue-hotkeys/src/useHotkey.ts": "c580c5a667ab775ee54ceba161d8239ed324e89b7c7f861275f43834a1bb4254",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "219ded7bd27e250567817a9e74cb6c0032a58c1da6a6be81e820f4a67ab6c8c7"
       },
-      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
-      "evidence": ["Changed files: packages/hotkeys/src/app-hotkeys.ts"]
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
+      "evidence": [
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: packages/alpine-hotkeys/src/createHotkeysScope.ts, packages/angular-hotkeys/src/injectHotkey.ts, packages/lit-hotkeys/src/controllers/hotkey.ts"
+      ]
     },
     "source:.changeset/intent-skills.md": {
       "fingerprint": "a3f3a7466ee28fed505a518e9cd18cfda96a2282d207d73317b00d60b4430f62",
@@ -1451,39 +1453,39 @@
       ]
     },
     "source:docs/framework/alpine/reference/functions/createHotkeysScope.md": {
-      "fingerprint": "2e94ba7a6b5615da65f758fd6e6ad1f2f43ba272a4e0fa7990d7b25083150f71",
+      "fingerprint": "bcdc5fd343a35b77f5c622bf63a20ee197d7de23a8eaca1886ca1df8ad8e879c",
       "snapshot": {
-        "docs/framework/alpine/reference/functions/createHotkeysScope.md": "10380b186b240bb4c239d876485c76a959c727c16d8fd1cc261d3723941b9daa"
+        "docs/framework/alpine/reference/functions/createHotkeysScope.md": "5839fa1cd44aa45e81bbd40631d00ca034b2aa591cb65445026f780e8c6aab47"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
-      "outcome": "out-of-scope",
-      "reason": "Generated API reference pages; the skills cite guides and source, not reference pages",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "outcome": "no-change",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "docs/framework/alpine/reference/functions/createHotkeysScope.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/alpine/reference/functions/createHotkeysScope.md"
       ]
     },
     "source:docs/framework/alpine/reference/interfaces/AlpineCreateHotkey.md": {
-      "fingerprint": "37bc9c8dfd7eecc6bc5d55b9936c6c3d63c85fa432def073799ff9b73e984e31",
+      "fingerprint": "3de7689f00bd851f41bb61f15552a65bde68c1c5c7587fb21a35a4319a24c2a5",
       "snapshot": {
-        "docs/framework/alpine/reference/interfaces/AlpineCreateHotkey.md": "6bf0e4289ba9a4dac0e6ca41110c6a5630142807ac32d7874530b455ba490832"
+        "docs/framework/alpine/reference/interfaces/AlpineCreateHotkey.md": "030edd1ea88d8202428a04cd8f05e4bc72f5dcfcdc12a332a352154fc1b7c790"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/alpine/reference/interfaces/AlpineCreateHotkey.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/alpine/reference/interfaces/AlpineCreateHotkey.md"
       ]
     },
     "source:docs/framework/alpine/reference/interfaces/AlpineCreateHotkeyRecorder.md": {
-      "fingerprint": "a90774e81ccd19eef301efe8d25811d892d0fd6b1a8cdcd5177b64b0fabb9b8f",
+      "fingerprint": "c14fa29161fbe287bcbd26e16c64ab1ba195598ff48ded7e9cbaecda7fd87aed",
       "snapshot": {
-        "docs/framework/alpine/reference/interfaces/AlpineCreateHotkeyRecorder.md": "63f06172d1a48c6c85c1bb7ced2c3c0909b7636be5a6f29dc2891aac3985aa0a"
+        "docs/framework/alpine/reference/interfaces/AlpineCreateHotkeyRecorder.md": "78db4314c313a67967cfefdd6351b7142011148fa038cf6127463a8631dd5be3"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/alpine/reference/interfaces/AlpineCreateHotkeyRecorder.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/alpine/reference/interfaces/AlpineCreateHotkeyRecorder.md"
       ]
     },
     "source:docs/framework/alpine/reference/interfaces/AlpineCustomHotkeys.md": {
@@ -1511,39 +1513,39 @@
       ]
     },
     "source:docs/framework/alpine/reference/interfaces/AlpineHotkeyState.md": {
-      "fingerprint": "2fab64cb375083c13d9fe8f403a09cacca9fcc251516daeae8ef246351dc12d4",
+      "fingerprint": "7ba8e6af9acb5f5dc3913d317394d56431b415970efb8ffc7db16abb85466a34",
       "snapshot": {
-        "docs/framework/alpine/reference/interfaces/AlpineHotkeyState.md": "20261fda7e9254acd8c490bf251e2b2c4950d15647b7cea49ee56e1955678353"
+        "docs/framework/alpine/reference/interfaces/AlpineHotkeyState.md": "7ca994d2d54f96e128f881eda0fc0ae63cc6c21d4fb3ac5a869ea3a1806e9ced"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/alpine/reference/interfaces/AlpineHotkeyState.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/alpine/reference/interfaces/AlpineHotkeyState.md"
       ]
     },
     "source:docs/framework/alpine/reference/interfaces/AlpineHotkeys.md": {
-      "fingerprint": "aa2332772262d1416b8ff6ee1d63020a8d6e6ee9b38d01804beb07356026ad93",
+      "fingerprint": "dccd88207b4ee0844fe8289639a4c04d43473b33b533b2f915f6ff5241b57d18",
       "snapshot": {
-        "docs/framework/alpine/reference/interfaces/AlpineHotkeys.md": "e1367ab4a7215a63cdd5fe9984e18f02af85333241d9aea80782b3ff5a2b47e7"
+        "docs/framework/alpine/reference/interfaces/AlpineHotkeys.md": "94943ffd4cc7a7ecea6a341c9f6e77b95b3b883d2d41be18765b8d20fc8b1921"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/alpine/reference/interfaces/AlpineHotkeys.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/alpine/reference/interfaces/AlpineHotkeys.md"
       ]
     },
     "source:docs/framework/alpine/reference/interfaces/DefaultHotkeysOptions.md": {
-      "fingerprint": "7608daa927bbeef57d9b9f4cec12289084a001b8656b5076fbf19a48b66c10d6",
+      "fingerprint": "34a07db82abd2aca1465b159eea045b2e95c4d4b12c173e9a87107e140cfd696",
       "snapshot": {
-        "docs/framework/alpine/reference/interfaces/DefaultHotkeysOptions.md": "b33666be36d35f163334a524bd9dca999c578c6192ef174fcc8680e6eb4efc0e"
+        "docs/framework/alpine/reference/interfaces/DefaultHotkeysOptions.md": "4013b983a660c3c0e9b945eba77975c707cba9a607cddf448a9a7e97fda34d30"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/alpine/reference/interfaces/DefaultHotkeysOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/alpine/reference/interfaces/DefaultHotkeysOptions.md"
       ]
     },
     "source:docs/framework/alpine/reference/interfaces/HotkeyRegistrationsResult.md": {
@@ -1571,51 +1573,51 @@
       ]
     },
     "source:docs/framework/alpine/reference/type-aliases/AlpineHotkeyCommonOptions.md": {
-      "fingerprint": "f162c6cc39c7e4b7b0ef2835c200cca52629a723c9715fe98d00be1cc3fea6ad",
+      "fingerprint": "605c5a7f44bab100d3fc872aa88df700c29c28937cfb1e1c13acd5c88d73004c",
       "snapshot": {
-        "docs/framework/alpine/reference/type-aliases/AlpineHotkeyCommonOptions.md": "86541711259bbb294e6fa9546cd4ddf9e07351123325639ea95ed509780503a3"
+        "docs/framework/alpine/reference/type-aliases/AlpineHotkeyCommonOptions.md": "858c0438c8e1f8c0eba48ca72750094ebdb7caaec1a0ef24f05010b4ad12cbd0"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/alpine/reference/type-aliases/AlpineHotkeyCommonOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/alpine/reference/type-aliases/AlpineHotkeyCommonOptions.md"
       ]
     },
     "source:docs/framework/alpine/reference/type-aliases/AlpineHotkeyDefinition.md": {
-      "fingerprint": "85f6492074bd64cfa9a389dd58e1e35b1bd441faf6c3dcd110259ad55fbc5dd1",
+      "fingerprint": "75348d2f94f596b4b3c1ca66d0d40b5417d0f7835a00c744648192af71bb498d",
       "snapshot": {
-        "docs/framework/alpine/reference/type-aliases/AlpineHotkeyDefinition.md": "d3d5dff0b5f3c033e32a1a9f5fa55078baa08e1586fa9dae35959d1b1f5e3b77"
+        "docs/framework/alpine/reference/type-aliases/AlpineHotkeyDefinition.md": "f6e6157a1a495801d30e1842333a74a1cdedbcc4235bf77dd6d5df75a3aa4296"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/alpine/reference/type-aliases/AlpineHotkeyDefinition.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/alpine/reference/type-aliases/AlpineHotkeyDefinition.md"
       ]
     },
     "source:docs/framework/alpine/reference/type-aliases/AlpineHotkeyOptionsFor.md": {
-      "fingerprint": "ad97e116fde57e7d469a2fad6caf899b18b5881f4f84a4e7620f519936440aa1",
+      "fingerprint": "13c4347e5a047a60191c58d17af95191d9d7ad3a75a34beff85f044ec6be0362",
       "snapshot": {
-        "docs/framework/alpine/reference/type-aliases/AlpineHotkeyOptionsFor.md": "25c4881039d830df8c7c1dd170b108a1a299ad0c8399dfee1cb7bed7c7495d20"
+        "docs/framework/alpine/reference/type-aliases/AlpineHotkeyOptionsFor.md": "176827b18c86a5d2954cdc3878b5321df18614011dd78118e8f93f63f2117830"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/alpine/reference/type-aliases/AlpineHotkeyOptionsFor.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/alpine/reference/type-aliases/AlpineHotkeyOptionsFor.md"
       ]
     },
     "source:docs/framework/alpine/reference/type-aliases/AlpineHotkeyTarget.md": {
-      "fingerprint": "05fb687dfc2cb9aef58811a0f67faf2ce354e61ca2cd8f5a76934ed5820cf075",
+      "fingerprint": "f939888575849974d080d1edd0c155efe2b1e0da2c30bf195bc67b72f1b4523e",
       "snapshot": {
-        "docs/framework/alpine/reference/type-aliases/AlpineHotkeyTarget.md": "16fd38e95d7a1d7704aa588b96cbb39d49ee4e9afba50095d25f13c47745ee50"
+        "docs/framework/alpine/reference/type-aliases/AlpineHotkeyTarget.md": "38e59462495fdda2c0200d60412f60d4dc5b4fa7681eae6f4e9b2330548d04bc"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/alpine/reference/type-aliases/AlpineHotkeyTarget.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/alpine/reference/type-aliases/AlpineHotkeyTarget.md"
       ]
     },
     "source:docs/framework/alpine/reference/type-aliases/MaybeGetter.md": {
@@ -2074,14 +2076,16 @@
       "evidence": ["packages/alpine-hotkeys/src/createHotkeyScopesState.ts"]
     },
     "source:packages/alpine-hotkeys/src/types.ts": {
-      "fingerprint": "95282213ce90faf0560ca0737312a816cde3199e771701f9a21cb31436808250",
+      "fingerprint": "c70556ee184317da0b302bd5c3676b595a053622ed324305c1e7757144eff92b",
       "snapshot": {
-        "packages/alpine-hotkeys/src/types.ts": "600bbf31609854b373858964a19f9b6dfaefbdc37e1966e3dc3f03aaa7f263dc"
+        "packages/alpine-hotkeys/src/types.ts": "016bf2e22fa4b6608d9cf78ff4eb073e9b3ca63b99128f8d08b424e1e151a61e"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
-      "evidence": ["Changed files: packages/alpine-hotkeys/src/types.ts"]
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
+      "evidence": [
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: packages/alpine-hotkeys/src/types.ts"
+      ]
     },
     "source:packages/angular-hotkeys/src/index.ts": {
       "fingerprint": "006e0602684042c84ef9ad57e9d617ccee4e2f0c97c63b3fb4c859f52b39aef8",
@@ -2941,15 +2945,15 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/framework/react/reference/functions/useHotkey.md": {
-      "fingerprint": "cb2447fd081fe29846288ab2b605e84920914502414d153b464bd568a542ab31",
+      "fingerprint": "136660826acc636129e11ed08f6cfce1cba888478abd11fa6ce7f204303c6dae",
       "snapshot": {
-        "docs/framework/react/reference/functions/useHotkey.md": "6e14d8f9f21d936a567e23445a12362a33ef7d76d80dc944f213657d82003ff5"
+        "docs/framework/react/reference/functions/useHotkey.md": "62bcf6c8382c0a74c4e2bd947f5204f39ff6d087677d17cba47cac08b943d013"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/react/reference/functions/useHotkey.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/react/reference/functions/useHotkey.md"
       ]
     },
     "source:docs/framework/react/reference/functions/useHotkeyRecorder.md": {
@@ -3061,27 +3065,27 @@
       ]
     },
     "source:docs/framework/react/reference/type-aliases/UseHotkeyChordOptions.md": {
-      "fingerprint": "f10ee120d6bcd429d04e4fa43eecf3fc9f85b26ed09c55ade864d70d22525186",
+      "fingerprint": "7696593c66e5cfc8efdf32ddd359bd1f2d5fe89882c7ebf46884efa63f760e97",
       "snapshot": {
-        "docs/framework/react/reference/type-aliases/UseHotkeyChordOptions.md": "e1d68448e9db2390bc9da161468a165d2277f5821cec3508bb6a4d15f37055ba"
+        "docs/framework/react/reference/type-aliases/UseHotkeyChordOptions.md": "dd418c65d7eba265fe43ed0e5338543967f008b90f1f3c5036c616f852a23b07"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/react/reference/type-aliases/UseHotkeyChordOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/react/reference/type-aliases/UseHotkeyChordOptions.md"
       ]
     },
     "source:docs/framework/react/reference/type-aliases/UseHotkeyCommonOptions.md": {
-      "fingerprint": "0fbfc6f877d003aadef79f51f6a56a8637e2cf2578bdb85b1dafd6e178cc03b7",
+      "fingerprint": "9ead88a720f7e46881bbd8492a218b1bef85ed36d1b0193a3f574e6f75c86af6",
       "snapshot": {
-        "docs/framework/react/reference/type-aliases/UseHotkeyCommonOptions.md": "42579f897a7012394f4f366ab842a78307c2bda5349711345e3269d60a2d023f"
+        "docs/framework/react/reference/type-aliases/UseHotkeyCommonOptions.md": "07ced16bc97be65f127e7b38321f2017e2d496de14f72cebd5ceb82d0d1e8164"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/react/reference/type-aliases/UseHotkeyCommonOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/react/reference/type-aliases/UseHotkeyCommonOptions.md"
       ]
     },
     "source:docs/framework/react/reference/type-aliases/UseHotkeyDefinition.md": {
@@ -3095,51 +3099,51 @@
       "evidence": ["Core, adapter and e2e suites; battery 159/159"]
     },
     "source:docs/framework/react/reference/type-aliases/UseHotkeyOptions.md": {
-      "fingerprint": "d8dfdabdddee8a21c25bdccdd02bd73c1a115260fa9161c8452bc9d452111fb0",
+      "fingerprint": "b76f0ddfa6aa5171e81c997dc63a5d36e20a6cf57a88ee4703f0308b6a09d959",
       "snapshot": {
-        "docs/framework/react/reference/type-aliases/UseHotkeyOptions.md": "af3174451edd209d84630e5e50dc33c0c79a04d145ae00363871ddb9f81bb44f"
+        "docs/framework/react/reference/type-aliases/UseHotkeyOptions.md": "fefe12dcf3f16d4dc60fa8cee937dc3ede02b012de1e7337e45a38bcfaa1778b"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/react/reference/type-aliases/UseHotkeyOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/react/reference/type-aliases/UseHotkeyOptions.md"
       ]
     },
     "source:docs/framework/react/reference/type-aliases/UseHotkeyOptionsFor.md": {
-      "fingerprint": "86965cd7d339c30b126b0060366c7e25b6753184a0e92d8bed1afd1e207f974f",
+      "fingerprint": "72d5bf254528342edc6842c3afa36c136ca5f63c6c8d758ad8e8a6900ad85a7d",
       "snapshot": {
-        "docs/framework/react/reference/type-aliases/UseHotkeyOptionsFor.md": "01d359703f385fb787c5232eb91fc0371356de6a7e5834b5ea186a8fee6ed753"
+        "docs/framework/react/reference/type-aliases/UseHotkeyOptionsFor.md": "4233d2977afc40af893e88121ea4399f3c7a44891cf56553964bd79619efecb6"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/react/reference/type-aliases/UseHotkeyOptionsFor.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/react/reference/type-aliases/UseHotkeyOptionsFor.md"
       ]
     },
     "source:docs/framework/react/reference/type-aliases/UseHotkeySequenceOptions.md": {
-      "fingerprint": "1599029c2f88e2e0eb127808f64f2591e7a6d0a45e516db3e478cc49883ed241",
+      "fingerprint": "39374275efbf290efee1a9cf6d01ca5c801f795e15f8d59db241346f3d6834ca",
       "snapshot": {
-        "docs/framework/react/reference/type-aliases/UseHotkeySequenceOptions.md": "00bc27e1ec1866d062665587c0a4ceebbc23691238b6d8748025e684d4682081"
+        "docs/framework/react/reference/type-aliases/UseHotkeySequenceOptions.md": "e2f2aeb2591f5d20b699c991dd1a89f2acbd70d50be2ba3167f1fbe0d80838f6"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/react/reference/type-aliases/UseHotkeySequenceOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/react/reference/type-aliases/UseHotkeySequenceOptions.md"
       ]
     },
     "source:docs/framework/react/reference/type-aliases/UseHotkeyTarget.md": {
-      "fingerprint": "b88f087de050c4a02c3c2bb99566778dbbfa062fd8564bb8e22ed872980759e7",
+      "fingerprint": "771990959e89d940959f6b20e2d4edf860b22be836e773ceabd6f0002408395a",
       "snapshot": {
-        "docs/framework/react/reference/type-aliases/UseHotkeyTarget.md": "74f78e0564fd3fce73e5f2da484e6b00fd0d00b07179e1e8f23daa0a6398a13c"
+        "docs/framework/react/reference/type-aliases/UseHotkeyTarget.md": "1351ed762b2e18e95d3eafe148adbd1cf241f2b9bed861fa6b1141d9a2bdae89"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/react/reference/type-aliases/UseHotkeyTarget.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/react/reference/type-aliases/UseHotkeyTarget.md"
       ]
     },
     "source:docs/framework/alpine/reference/functions/hotkeysPlugin.md": {
@@ -3673,27 +3677,27 @@
       "evidence": ["packages/vue-hotkeys-devtools/tsconfig.json"]
     },
     "source:docs/framework/svelte/reference/functions/createHotkey.md": {
-      "fingerprint": "e9f035ea29aedee86cdbdac0ed0bb43801fc330b4a24ba06af1e086504e45606",
+      "fingerprint": "58a9c7664a598ef53bf4caa338d85b760eaccab6420c297c7fcb214a1a8ee0d2",
       "snapshot": {
-        "docs/framework/svelte/reference/functions/createHotkey.md": "ae798e35ac73d116d8d3055a63c8c170234c6b15eb651fe142ac93603eac3f22"
+        "docs/framework/svelte/reference/functions/createHotkey.md": "a78dbbbee4ae1729f72ad10b2f32b725696ab04411e9c67ac44242926cadf477"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/svelte/reference/functions/createHotkey.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/svelte/reference/functions/createHotkey.md"
       ]
     },
     "source:docs/framework/svelte/reference/functions/createHotkeyAttachment.md": {
-      "fingerprint": "17df33f544a414ce69230b97bacd4f217b6f13c36df5d31e98717b7ef68a93b2",
+      "fingerprint": "930cc9ea71ae9935c7b3f8dca62e18b1d17c42b93ee5d75df7c713d0a347be08",
       "snapshot": {
-        "docs/framework/svelte/reference/functions/createHotkeyAttachment.md": "dbe8f2ebe21c00099adab87a0ef9a45dca36b34d7695b02a082fc9d848e243d8"
+        "docs/framework/svelte/reference/functions/createHotkeyAttachment.md": "61c2c1060f069886abce966045572031d7b1e5e35cb28461b08e7224d8e7424e"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/svelte/reference/functions/createHotkeyAttachment.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/svelte/reference/functions/createHotkeyAttachment.md"
       ]
     },
     "source:docs/framework/svelte/reference/type-aliases/CreateAppHotkeyOptions.md": {
@@ -3709,75 +3713,75 @@
       ]
     },
     "source:docs/framework/svelte/reference/type-aliases/CreateHotkeyChordOptions.md": {
-      "fingerprint": "3c7d48152fe2e8dfb61874bfca7624666adae8900f42fc3a9fea9e2e1b7e803d",
+      "fingerprint": "d2d00ed6292f9de2241a02b4b81da802bef2f9fbfae99c47010587ebf9a21f0d",
       "snapshot": {
-        "docs/framework/svelte/reference/type-aliases/CreateHotkeyChordOptions.md": "6440137f98247a20ad17d4bbb916b82cc7c912fb7ecd25cb34eb722a7e7ac20d"
+        "docs/framework/svelte/reference/type-aliases/CreateHotkeyChordOptions.md": "dc2b19ef3e035e0d706194f5ffad2f6da41821834660c86a2ba987adffa49422"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/svelte/reference/type-aliases/CreateHotkeyChordOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/svelte/reference/type-aliases/CreateHotkeyChordOptions.md"
       ]
     },
     "source:docs/framework/svelte/reference/type-aliases/CreateHotkeyCommonOptions.md": {
-      "fingerprint": "6060a2e72392cc0803f1acda4a90a7fb446dd1b36a74159a6a4bbaac3130e201",
+      "fingerprint": "4c6d61ffab694f471169fcc7235db75445f1c0873b3c76d17abf9da8aa68534c",
       "snapshot": {
-        "docs/framework/svelte/reference/type-aliases/CreateHotkeyCommonOptions.md": "ba1648d2048d79c2a1ad50e41c23dadc7f73ce857210af20bb680f309ba04e0c"
+        "docs/framework/svelte/reference/type-aliases/CreateHotkeyCommonOptions.md": "bc0ac253cf3bd41b06068da6f304d9d675cdab327fb3d29df8e2a7aa74bc3f6d"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/svelte/reference/type-aliases/CreateHotkeyCommonOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/svelte/reference/type-aliases/CreateHotkeyCommonOptions.md"
       ]
     },
     "source:docs/framework/svelte/reference/type-aliases/CreateHotkeyOptions.md": {
-      "fingerprint": "80908e8aee35dfce2546a84bcabfa65da784f5bfa90f796c7f67b28ff50c2bb4",
+      "fingerprint": "5b5910b845c376bdbbc01e161bf0ee631b9d91105070dc7c34b8426a90a30abc",
       "snapshot": {
-        "docs/framework/svelte/reference/type-aliases/CreateHotkeyOptions.md": "61d1d1471bc9334827a8c6383c13d3ce101005400fd242eedf56269f56131d9a"
+        "docs/framework/svelte/reference/type-aliases/CreateHotkeyOptions.md": "3cdd5bf025f2d88128d7b38f340cd0911a82f1849bc689465deb75e4560e6bbb"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/svelte/reference/type-aliases/CreateHotkeyOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/svelte/reference/type-aliases/CreateHotkeyOptions.md"
       ]
     },
     "source:docs/framework/svelte/reference/type-aliases/CreateHotkeyOptionsFor.md": {
-      "fingerprint": "de8e1f90e66d9f9d78c2d4aa606f5b7be71bf46b1e4c556303f374a627f05f47",
+      "fingerprint": "7350e3a64ab589f9f84ee9f1b498047f9491b3e57731e92ae541d69500897d29",
       "snapshot": {
-        "docs/framework/svelte/reference/type-aliases/CreateHotkeyOptionsFor.md": "ace8b1786d0c3dc4cf1b88a795af4b72a4bba0216620ca95d8081069e182e9cc"
+        "docs/framework/svelte/reference/type-aliases/CreateHotkeyOptionsFor.md": "2cb7067fd1ba51e44af7c1c2cb70a21b2a4fbfa8f7967bf3e7326b8e86bef635"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/svelte/reference/type-aliases/CreateHotkeyOptionsFor.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/svelte/reference/type-aliases/CreateHotkeyOptionsFor.md"
       ]
     },
     "source:docs/framework/svelte/reference/type-aliases/CreateHotkeySequenceOptions.md": {
-      "fingerprint": "7cd17a2ffd4defe5d4f52c7cfea8adf33bdbc568c3c1b19dada4a6fa09734189",
+      "fingerprint": "0bfa660bdf483cbe959891618fa43fd1a31b9115a5dcbea647b3faad52342ed7",
       "snapshot": {
-        "docs/framework/svelte/reference/type-aliases/CreateHotkeySequenceOptions.md": "01e29f7b97e44b22f7b68983419ab09dbc5a3d9240ede72b54c827668d1e7c7e"
+        "docs/framework/svelte/reference/type-aliases/CreateHotkeySequenceOptions.md": "d0888b0804bd4002d4d0e9c9352b53e27fd9b244a6ab5651e367ff1bb53d6dc2"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/svelte/reference/type-aliases/CreateHotkeySequenceOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/svelte/reference/type-aliases/CreateHotkeySequenceOptions.md"
       ]
     },
     "source:docs/framework/svelte/reference/type-aliases/CreateHotkeyTarget.md": {
-      "fingerprint": "41fbbefb13572595de1ff0d582787c32be82264bbad029f3562ac99962620211",
+      "fingerprint": "c29faa8e1d5ce100fb073246502dc06ceedad05030884ccc27b02a2d16112a77",
       "snapshot": {
-        "docs/framework/svelte/reference/type-aliases/CreateHotkeyTarget.md": "27632e5730b7ce22cf124789b36d77bbb62dc31cbc4316fe1333af3db59e1159"
+        "docs/framework/svelte/reference/type-aliases/CreateHotkeyTarget.md": "fb6f2968ca89e7be0c51eb14e437cb9d3f86397541adcad8eee4816d439b0249"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/svelte/reference/type-aliases/CreateHotkeyTarget.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/svelte/reference/type-aliases/CreateHotkeyTarget.md"
       ]
     },
     "source:docs/framework/vue/reference/functions/provideHotkeysContext.md": {
@@ -3998,15 +4002,15 @@
       "evidence": ["docs/framework/lit/reference/classes/HeldKeysController.md"]
     },
     "source:docs/framework/lit/reference/classes/HotkeyController.md": {
-      "fingerprint": "81ed17d9bf2b672b08a7fda71eaaa15ea7ff06e40e294ee302fee73892495684",
+      "fingerprint": "44f4d1879c3a9a12d36b913dde68abc8b254a5f584c9c078db3312280e2419b4",
       "snapshot": {
-        "docs/framework/lit/reference/classes/HotkeyController.md": "f4dd796ceed86bd472cc6bbf13b7206880e845142d9f2603ba807809f6d391ba"
+        "docs/framework/lit/reference/classes/HotkeyController.md": "300dbee2d7c0011d5ff68473ffafd0417a88173bcb72d4876d97efe912813be9"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/lit/reference/classes/HotkeyController.md"
       ]
     },
     "source:docs/framework/lit/reference/classes/HotkeyRecorderController.md": {
@@ -4044,15 +4048,15 @@
       ]
     },
     "source:docs/framework/lit/reference/type-aliases/AppHotkeyControllerOptions.md": {
-      "fingerprint": "7947fc28bfb7e1b7d24f209d92dda6237dda11662a2c794237ab417a731ac91d",
+      "fingerprint": "841ac84723fa7b7e9ab4109dc6b6c58d568ef012a06a488e3473cb2da4e8affe",
       "snapshot": {
-        "docs/framework/lit/reference/type-aliases/AppHotkeyControllerOptions.md": "bc54187552fcd26280ba61145eb2f8153333eb7e6fd4ba31668d24c90c750cc7"
+        "docs/framework/lit/reference/type-aliases/AppHotkeyControllerOptions.md": "61052d061f2b305d0a7221e589a58d5c7edca3ff0dd74e3a88077ef8539645dc"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/lit/reference/type-aliases/AppHotkeyControllerOptions.md"
       ]
     },
     "source:docs/framework/lit/reference/type-aliases/HotkeyControllerChordOptions.md": {
@@ -4092,15 +4096,15 @@
       ]
     },
     "source:docs/framework/lit/reference/type-aliases/HotkeyControllerOptionsFor.md": {
-      "fingerprint": "439a2df812e13da191a14a16094d9cebf4c293a650da0996be5652611e669e29",
+      "fingerprint": "541e046210ed5c904837b64fd798d6f4272a2cf8c1d4b7c5c88d22dac07dabfb",
       "snapshot": {
-        "docs/framework/lit/reference/type-aliases/HotkeyControllerOptionsFor.md": "9f1b92eea156a39142e0901209ba317b6c8c0f13049d0062799e4796c442d1bd"
+        "docs/framework/lit/reference/type-aliases/HotkeyControllerOptionsFor.md": "09a55d609828032d1ce1ebd9e0971e53f3f74b17b01ab4ba25b3e537ea006d6c"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/lit/reference/type-aliases/HotkeyControllerOptionsFor.md"
       ]
     },
     "source:docs/framework/lit/reference/type-aliases/HotkeyControllerSequenceOptions.md": {
@@ -4903,15 +4907,15 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/reference/adapter/functions/activateHotkeysProviderScope.md": {
-      "fingerprint": "df786862749cb9830cc7a05d71dffaa7716ed17286e60f87337dcde4eea71e09",
+      "fingerprint": "38159ce7e301537b3dedd1638afbbbe694c7e231c0f84432fe8db55351ebe827",
       "snapshot": {
-        "docs/reference/adapter/functions/activateHotkeysProviderScope.md": "8158eb5b9f9173a298105a8e19092483759c6a8ef6002c642b3b35ee33ee7bd0"
+        "docs/reference/adapter/functions/activateHotkeysProviderScope.md": "d4608ee59d344ccb9197a58e4398589ef5918700f5128f14c7a36d135990da98"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/functions/activateHotkeysProviderScope.md"
       ]
     },
     "source:docs/reference/adapter/functions/createAppHotkeysStore.md": {
@@ -4927,15 +4931,15 @@
       ]
     },
     "source:docs/reference/adapter/functions/createHotkeyBindings.md": {
-      "fingerprint": "fad781b078330a69856889a6123729e17eab6fe70c0cfa23ead391f7d46fac2f",
+      "fingerprint": "09e9239cf061cba9d634f455b8ba91accdf25bc67c9e87844942b0d138010ac4",
       "snapshot": {
-        "docs/reference/adapter/functions/createHotkeyBindings.md": "05ff89bc3ce4ba8167fb7787013566564d4fa82a5c120d567385152805914566"
+        "docs/reference/adapter/functions/createHotkeyBindings.md": "897bd3ed2a9b56454af576ce2818c416b6997e2df172da6875e2d6124548a385"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/functions/createHotkeyBindings.md"
       ]
     },
     "source:docs/reference/adapter/functions/createStore.md": {
@@ -4949,193 +4953,195 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/reference/adapter/functions/getHotkeysProviderScopeKey.md": {
-      "fingerprint": "1bceb54f5e5acf55114916eb8e4ee5bb049c3f128a5006969863fd5e1f98420a",
+      "fingerprint": "a68988192c0b19b0268de0b638b5e25f174587884fd2910ff1f89fef8a204d9f",
       "snapshot": {
-        "docs/reference/adapter/functions/getHotkeysProviderScopeKey.md": "b72b8ddb1c1b330445c3a070ce2e3d1f0bbf36c2b40b691292ff3f5a7fa95d2f"
+        "docs/reference/adapter/functions/getHotkeysProviderScopeKey.md": "e71f83ac96c68e026bb78859cb1467a854132c1a3ff9356870cbd30b7b740f95"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/functions/getHotkeysProviderScopeKey.md"
       ]
     },
     "source:docs/reference/adapter/functions/mergeHotkeysProviderDefaults.md": {
-      "fingerprint": "dbc41202e701a12049961a7b9fee0ffd105d5e376d5a82f4b4305e520ad7a856",
+      "fingerprint": "ea62051501d94182afebaadaa91ac9ccc183ce9caf4145bd657177ef6758217c",
       "snapshot": {
-        "docs/reference/adapter/functions/mergeHotkeysProviderDefaults.md": "5165320ce80563ada1a4822bb078fa51ae530adc57bc2c56fc2bb5d4de8d1719"
+        "docs/reference/adapter/functions/mergeHotkeysProviderDefaults.md": "2a60029c12cf4aaf1ddb988a07b60d11e06615bbe4fcc7c5003f4d3b796c3009"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/functions/mergeHotkeysProviderDefaults.md"
       ]
     },
     "source:docs/reference/adapter/functions/prepareHotkeyDefinitions.md": {
-      "fingerprint": "9862d2adcce0616d75a4e42effe741fed5fcfd4446e4c785df34a912bfbd7ca7",
+      "fingerprint": "311d4c2599e57c94d475637d670c266f8537700fd1866fc9a303919778026364",
       "snapshot": {
-        "docs/reference/adapter/functions/prepareHotkeyDefinitions.md": "4c49766b0fcbc39c6b33cc85f76c0446075434fed598f379a4b235565082be2f"
+        "docs/reference/adapter/functions/prepareHotkeyDefinitions.md": "e7d4db7d59b7e65be2a5b9ddbfab0670b83fd842e9d73830df4596d6029bcba3"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/functions/prepareHotkeyDefinitions.md"
       ]
     },
     "source:docs/reference/adapter/functions/subscribePublishedAppHotkeys.md": {
-      "fingerprint": "c3714768a279a424cb4bea6fa4d3c1bf67d2eb7e2acc94cbaa1b55ceeb27a931",
+      "fingerprint": "21ab6c8c04efc45df2a0e56c5a746a4adcb9080db855f087daa397e8e9a6b1a8",
       "snapshot": {
-        "docs/reference/adapter/functions/subscribePublishedAppHotkeys.md": "b2123955149330c02544dcfdbbba07a8bb4aa48038848f5e6ed2e3639cd3d77b"
+        "docs/reference/adapter/functions/subscribePublishedAppHotkeys.md": "5a4f2f0ee6d0bec4c4ffa4189f1a1638257303650313f1a544c7e205031842cf"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/functions/subscribePublishedAppHotkeys.md"
       ]
     },
     "source:docs/reference/adapter/index.md": {
-      "fingerprint": "76c86a54179e9b6f61e3ebcb61ec07dd1a062c079f8027261e76c69798fa52da",
+      "fingerprint": "c9def285630481622e2768efccaa012249aa717cad2116cbee769551004037d0",
       "snapshot": {
-        "docs/reference/adapter/index.md": "d2cda94f3d10fe272b822ffbaba80464df8784fc498e982b42092a00c518e78c"
+        "docs/reference/adapter/index.md": "1c059b992765fb0c12958b78d54afeddb1b946ceef7a237a00f1608e1128f198"
       },
-      "head": "95c311c273b9eb8df7854d28123f76b64fef478a",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Regenerated reference page. The skills cover the ARIA formatter and suspension changes.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
+      "evidence": [
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/index.md"
+      ]
     },
     "source:docs/reference/adapter/interfaces/HotkeysProviderScopeProps.md": {
-      "fingerprint": "0e561660602b649325aa6a63ee0f5862aeedfd74e359ac8cc483ce86cda28cef",
+      "fingerprint": "4c15f55caabb9e71ae1917ff5ddbfbe19cd67eb56039e5642b6767a09b3805a5",
       "snapshot": {
-        "docs/reference/adapter/interfaces/HotkeysProviderScopeProps.md": "e24efddc9a189c45aba7870110b19047aa12a6bfebbd5104e39c12183cef42e6"
+        "docs/reference/adapter/interfaces/HotkeysProviderScopeProps.md": "50181298af5a3166d54a019a3a021ee0e118ac3726c21f0ea658b61e3b96c198"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/interfaces/HotkeysProviderScopeProps.md"
       ]
     },
     "source:docs/reference/adapter/interfaces/PrepareHotkeyDefinitionsOptions.md": {
-      "fingerprint": "c39c85f5686564f44dea497b17bb8fdea63fed52d89bc4d6d8baa83810196943",
+      "fingerprint": "9848019ce0a1e274e0fa3ab2b4f2d8f585c1ce59dba6f9e3e50fa7629882a818",
       "snapshot": {
-        "docs/reference/adapter/interfaces/PrepareHotkeyDefinitionsOptions.md": "1ce5f062f166fa35548546e2ac7ffe0721e793f6dd5865233c8ccece046ee170"
+        "docs/reference/adapter/interfaces/PrepareHotkeyDefinitionsOptions.md": "fbb235d037fd467284ccfbb9972d04f4aee641bf94277840758cc70be8db656b"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/interfaces/PrepareHotkeyDefinitionsOptions.md"
       ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterAppHotkeyOptions.md": {
-      "fingerprint": "5a0d481ebaaaa2d2507fe393d710d9db7b8130ea7fc2c335c09bf8cf91e1f8e5",
+      "fingerprint": "bcd25d2dbcee14d3aacb1d63a65be2cc2cb2d38843fee2440a8929d018086d95",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterAppHotkeyOptions.md": "845dae816a3cb486d31432203cda4f2c91d8fe6a760cef8be1421c005b33e94e"
+        "docs/reference/adapter/type-aliases/AdapterAppHotkeyOptions.md": "fe6544852eac63f3fdbd2379ba886aee2bf2a089327c32ad6240b9e1b1e8968b"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/type-aliases/AdapterAppHotkeyOptions.md"
       ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterChordOptions.md": {
-      "fingerprint": "d523df5c4ad5d398c3cc20d753a09611e8431fdb009b97eb7c1d41e4c3c16a14",
+      "fingerprint": "de4277786d103b1f035184c085d5d45eac3304e0ab2dfa0b43462f75d5734bf5",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterChordOptions.md": "6c0f6591e5713993ba762a7741868fe7c16658102d3bf82113a33a366d36f98e"
+        "docs/reference/adapter/type-aliases/AdapterChordOptions.md": "4585f8fffb9b0f2aac85bc4f8dc0360ee656022401b748011fd0acdd35db1c96"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/type-aliases/AdapterChordOptions.md"
       ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterCommonOptions.md": {
-      "fingerprint": "16af772ee8564db49c648f88937b60d1b5b9861f0ca908c65c6cba50db7f3a2c",
+      "fingerprint": "773a20a1d7da4cad9cf5464e035c77a609490f8e6e906da5923daf2beff75db7",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterCommonOptions.md": "3d4dd46eada89abed33acbf6b302d145e629c5473540f473f27caa1d0d969095"
+        "docs/reference/adapter/type-aliases/AdapterCommonOptions.md": "a7b2bbe71e2b8e697fe38d4f8dc441992bdc883f31ce03c3fe226ea1a92d5cb9"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/type-aliases/AdapterCommonOptions.md"
       ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterHotkeyDefinition.md": {
-      "fingerprint": "c86336ce45ee562f5edfec819c7ad7167afa92a3ebcf2dca14cf90df18755dda",
+      "fingerprint": "310a8252b6b04c4081664569db2c441b5f497aee2d51fead923261ff64a75657",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterHotkeyDefinition.md": "f192c87a59d02588ff9a4f7e208baad73a93306c4fa35e4a9f56c036b95ff78c"
+        "docs/reference/adapter/type-aliases/AdapterHotkeyDefinition.md": "a12eefe60e6b5c6a7e502177fc5474de00d6fd5259eb1110169e9d1cb85a943a"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/type-aliases/AdapterHotkeyDefinition.md"
       ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterHotkeyOptions.md": {
-      "fingerprint": "43d9df0613608a3130145e98f61cb6a3329b5730d1f5281efaac9400248c93dc",
+      "fingerprint": "513846e385c692bed10b501d930084a5d5e71814edb4fa11e259032d5c4a76b2",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterHotkeyOptions.md": "3f82e2cbdbc9182b622fd50dff31363ed0d5599685e2cddbb5f5d8708b86b5e2"
+        "docs/reference/adapter/type-aliases/AdapterHotkeyOptions.md": "191ba57e63247e24d01fd10be92328c690c6134423676e0bf508ec5b484c1d83"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/type-aliases/AdapterHotkeyOptions.md"
       ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterOptionsFor.md": {
-      "fingerprint": "a7669a1dea36fd6a7d2466e1d4d69df15e5ffaca7881651fe6995b2089d665b8",
+      "fingerprint": "0efea923745e5a30f0e01cf6d7a5b95b9cfafda8afed0438155cd8bdb97be136",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterOptionsFor.md": "c72a77826faf11750be2d40dcdecdc8c1f91d52923689d335b3bcc18d320c90b"
+        "docs/reference/adapter/type-aliases/AdapterOptionsFor.md": "80c223b716080d75d52ad177c19618a8ebfa5790e5144ce97cc38acddd0a6738"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/type-aliases/AdapterOptionsFor.md"
       ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterSequenceOptions.md": {
-      "fingerprint": "3bf00b7f4ed168f0db1de2789901cae5e2dc7a7aa92a0003940cd089bdded1ff",
+      "fingerprint": "ea3331b10ef5b4b4199d469e18d0adbede1e4b92685bfa85c71eed00b9995891",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterSequenceOptions.md": "6301b32f4a88830f1680f4111dd7cde27fc66783bad4ee49921148323b691a35"
+        "docs/reference/adapter/type-aliases/AdapterSequenceOptions.md": "adc5b0b9b4a45de6c30d4d1d84a20a09c97bdb838acbf62a9d585eb8a4d46266"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/type-aliases/AdapterSequenceOptions.md"
       ]
     },
     "source:docs/reference/adapter/type-aliases/HotkeyBindingsCommonOptions.md": {
-      "fingerprint": "905f99b1a5fb8fcfd2ce4e22c633a7b882725d0fe85456b295cb7a181175c54d",
+      "fingerprint": "c09a58daf60389295d8e14cb486bdc9e819269563a2899b44e956ecb97c73f8c",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/HotkeyBindingsCommonOptions.md": "8d99ff651e292c643567585193804cd89ac561e7a80b6cce90cf3e40111a95e2"
+        "docs/reference/adapter/type-aliases/HotkeyBindingsCommonOptions.md": "03f73af0052411eb481ba3a1500db4aa748cbb7647185e5bb2d8dbed66762107"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/type-aliases/HotkeyBindingsCommonOptions.md"
       ]
     },
     "source:docs/reference/adapter/type-aliases/HotkeyDefinition.md": {
-      "fingerprint": "d4b140900693085d83c3a9d2c9a16683baf3494bbea2770c4a8826a1453ea000",
+      "fingerprint": "c624311d2fe6aae4c640af6532cd9bdad26e91d389fbb92d7ed89fe5ad87fad2",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/HotkeyDefinition.md": "8b326dd367c9a8bc4594f1874fb3c688d6a2bd7a65e4fe0e39dfbe9ab5532a7b"
+        "docs/reference/adapter/type-aliases/HotkeyDefinition.md": "2c1512017c7f637f26093002868a10fa647660711352288583bfa4f9cb77d774"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/type-aliases/HotkeyDefinition.md"
       ]
     },
     "source:docs/reference/adapter/type-aliases/Store.md": {
@@ -5149,15 +5155,15 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/reference/adapter/type-aliases/WithTarget.md": {
-      "fingerprint": "dace27819637a791c79d35b5427544797bd860ccc07774aacbfc161cf6f8a717",
+      "fingerprint": "15973e14cd498ff60b71ba58305525b6376def87a3302ff685baa90dcd2bbee9",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/WithTarget.md": "f421d6cf402f2936f6d193f6f73c03663ca4b51b3b6155f533e71b495d96df27"
+        "docs/reference/adapter/type-aliases/WithTarget.md": "8c7136eac34fde3e927702c3ebc110347faa0bd1f32b9817560222ba8ee2f8ce"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/type-aliases/WithTarget.md"
       ]
     },
     "source:docs/reference/classes/KeyStateTracker.md": {
@@ -5470,15 +5476,15 @@
       ]
     },
     "source:packages/hotkeys/src/adapter.ts": {
-      "fingerprint": "82c01a6f9ce3e453fe8dd463852850f08adc344c1b538e4d3d6c9133f3807f80",
+      "fingerprint": "e5d864b612d73d949b661312dbaec4d4b4035db05a299a48bfe6d3a00c9cdd9d",
       "snapshot": {
-        "packages/hotkeys/src/adapter.ts": "1edad995382a150ae59c018f2e4996959fe94cfc7707730b71b5a114c47126b9"
+        "packages/hotkeys/src/adapter.ts": "1e9208c3f4aa7c249e133550ee6aab2bbd2705003399059dbe8667d6e35cd061"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: packages/hotkeys/src/adapter.ts"
       ]
     },
     "source:packages/hotkeys/src/key-state-tracker.ts": {
@@ -6765,15 +6771,15 @@
       "evidence": ["Core, adapter and e2e suites; battery 159/159"]
     },
     "source:docs/framework/angular/reference/functions/injectHotkey.md": {
-      "fingerprint": "3b8974a1015449ca6b8ce9fc5ed335ded93c5ff6fe0e96da595f2e7e14a67dc7",
+      "fingerprint": "708a89a184c3aae927eba553a2d4e7f99fdc851c861ff27661ec459644d35739",
       "snapshot": {
-        "docs/framework/angular/reference/functions/injectHotkey.md": "fcdbebb71cef0f6eb2733e860dca6c55929eee25f1567b66f2ae13c3d4976f10"
+        "docs/framework/angular/reference/functions/injectHotkey.md": "37f68d1c85be5275ccd69f268e6f9028ff5725200f5a57f1ed214b3d901ac527"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/angular/reference/functions/injectHotkey.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/angular/reference/functions/injectHotkey.md"
       ]
     },
     "source:docs/framework/angular/reference/functions/injectHotkeyRecorder.md": {
@@ -6835,15 +6841,15 @@
       ]
     },
     "source:docs/framework/octane/reference/functions/useHotkey.md": {
-      "fingerprint": "912bf13f872e42d42cb536ba2d0c3e0b97c8bb1ac82eff10d51b92d8b56f246b",
+      "fingerprint": "be53e657162819c8bf154a4725e15d0db1bc776fe6ea25d5e0fe8ee05c95f21c",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useHotkey.md": "4d4416ddea314cd1d36045decb5db69ea4e10d7e84e3879770a7ab997b16085b"
+        "docs/framework/octane/reference/functions/useHotkey.md": "2ca3b4ed5cd4f3d3753f832bea94cf13af1bc344b4b4a85a2862a3d565f49f00"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/octane/reference/functions/useHotkey.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/octane/reference/functions/useHotkey.md"
       ]
     },
     "source:docs/framework/octane/reference/functions/useHotkeyRecorder.md": {
@@ -6859,15 +6865,15 @@
       ]
     },
     "source:docs/framework/preact/reference/functions/useHotkey.md": {
-      "fingerprint": "77cd3bfbeafbb889914d0475cc6c5fc5e1c4a2fba63b44c1d958e48c2c8c473b",
+      "fingerprint": "f848ee1c00024564bf6789058d9db60cee2b3866bc87fcdf8bb9fce90aa1154d",
       "snapshot": {
-        "docs/framework/preact/reference/functions/useHotkey.md": "f8ffdb5e128b016f0698ba7567eacf6e152e05699b1552b013823d5836259d8d"
+        "docs/framework/preact/reference/functions/useHotkey.md": "de3c9f0f1d46ce9a735c531f981b28d1a4192561586054c29cd2fd4929f6f944"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/preact/reference/functions/useHotkey.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/preact/reference/functions/useHotkey.md"
       ]
     },
     "source:docs/framework/preact/reference/functions/useHotkeyRecorder.md": {
@@ -6895,15 +6901,15 @@
       ]
     },
     "source:docs/framework/solid/reference/functions/createHotkey.md": {
-      "fingerprint": "80ad0a84115962f4861289aa0952b147c9cb970fc97ad75b72ae707b68154972",
+      "fingerprint": "0fed517076d262a818be05a62390abd6d402d0904069da0ae81f00b7d1607bce",
       "snapshot": {
-        "docs/framework/solid/reference/functions/createHotkey.md": "692bfcb503da231b59fd86fe83950e8fefc39e04628181d8eefc8c940aac8917"
+        "docs/framework/solid/reference/functions/createHotkey.md": "47219c15379317684c341a6643bf332884a4054dfbeb5e7e1ba340919501c585"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/solid/reference/functions/createHotkey.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/solid/reference/functions/createHotkey.md"
       ]
     },
     "source:docs/framework/solid/reference/functions/createHotkeyRecorder.md": {
@@ -6937,15 +6943,15 @@
       "evidence": ["Core 2,001 tests, adapter suites, e2e"]
     },
     "source:docs/framework/vue/reference/functions/useHotkey.md": {
-      "fingerprint": "3d583a23818c80b7a4e2abae02c328c2d9f15722655f9a3a94f3cef8e791dc89",
+      "fingerprint": "5f019903bc3843836e83292c3c8b74eee9017e4f4c0a4e2a53170118d1540089",
       "snapshot": {
-        "docs/framework/vue/reference/functions/useHotkey.md": "179dd7ac28ce7aca0c209d45f652eb327d0df79f6135aa48036e0063431cae79"
+        "docs/framework/vue/reference/functions/useHotkey.md": "50eae00ba157b2d066619dc65b9c1e5b0713f45682fb4260a0a137cb22f6daad"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/vue/reference/functions/useHotkey.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/vue/reference/functions/useHotkey.md"
       ]
     },
     "source:docs/framework/vue/reference/functions/useHotkeyRecorder.md": {
@@ -7511,27 +7517,27 @@
       ]
     },
     "source:docs/framework/angular/reference/type-aliases/InjectHotkeyChordOptions.md": {
-      "fingerprint": "2fce0acda0baac452ca4c73b3452c844bb60ad3d5aee3c43fa9869921bed033f",
+      "fingerprint": "e6c4c02ec3275810f172b29b0006b905d640b7b100b3a31556278a0e30dbe5ea",
       "snapshot": {
-        "docs/framework/angular/reference/type-aliases/InjectHotkeyChordOptions.md": "4c5c4b2df026810a9eadca37713df5061a8bd33bc35ec1a055157ad5bd636ecc"
+        "docs/framework/angular/reference/type-aliases/InjectHotkeyChordOptions.md": "653df29771bf4823e13a74aacb91af8387e11a27d0062ee45ae435c4fd32d937"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/angular/reference/type-aliases/InjectHotkeyChordOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/angular/reference/type-aliases/InjectHotkeyChordOptions.md"
       ]
     },
     "source:docs/framework/angular/reference/type-aliases/InjectHotkeyCommonOptions.md": {
-      "fingerprint": "b89de24ea87eb3c2c44cb2e78be3208eac91f62fca5a07524f602a72e4a9bff1",
+      "fingerprint": "7f436c3cb832a9c282698f64bf4ee6ff93103e1f6c01f1a981afd34e6b6620d5",
       "snapshot": {
-        "docs/framework/angular/reference/type-aliases/InjectHotkeyCommonOptions.md": "d5fac490d3b74bfe4c18c5cfd88844677d7b5af9371b04477167e857bfed4520"
+        "docs/framework/angular/reference/type-aliases/InjectHotkeyCommonOptions.md": "402855a13d082527548775a356f6c4a8029e8ad99accf18d7f60f1b438302a3e"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/angular/reference/type-aliases/InjectHotkeyCommonOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/angular/reference/type-aliases/InjectHotkeyCommonOptions.md"
       ]
     },
     "source:docs/framework/angular/reference/type-aliases/InjectHotkeyDefinition.md": {
@@ -7547,51 +7553,51 @@
       ]
     },
     "source:docs/framework/angular/reference/type-aliases/InjectHotkeyOptions.md": {
-      "fingerprint": "a6114f565fb82e6aeca164db46dd91404a6471c1050445cd32a6b3207608d3e6",
+      "fingerprint": "55a118facded6b26c1fb1c5c378a66d37d3ffc8587d09c4eda5d71e26b874b22",
       "snapshot": {
-        "docs/framework/angular/reference/type-aliases/InjectHotkeyOptions.md": "63b06bb27c600221ac1da4c6b969830ee1fa66eec7a68742baf5d2248bd482f1"
+        "docs/framework/angular/reference/type-aliases/InjectHotkeyOptions.md": "4cab38ac409e7c0edf28f27a02c5b833100b1d345f2fb37cc0f9b9a5205c05f8"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/angular/reference/type-aliases/InjectHotkeyOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/angular/reference/type-aliases/InjectHotkeyOptions.md"
       ]
     },
     "source:docs/framework/angular/reference/type-aliases/InjectHotkeyOptionsFor.md": {
-      "fingerprint": "165bf825a0527c48f4b2596126dd418c9155f4463f42edfcaa4bf1aafb761434",
+      "fingerprint": "366a56913b1dc9c639bc80838a84c345997916b2c645dfb9fb3a79ca4d3795cc",
       "snapshot": {
-        "docs/framework/angular/reference/type-aliases/InjectHotkeyOptionsFor.md": "d29e1ffb4bd3d316b10d2cd856acf363971601b95200cbf5e0826dbad54dac31"
+        "docs/framework/angular/reference/type-aliases/InjectHotkeyOptionsFor.md": "fb2f039641ea2fbfc11d57525d6b58b5300c6c4c56aa536a9a6a97caa8089f69"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/angular/reference/type-aliases/InjectHotkeyOptionsFor.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/angular/reference/type-aliases/InjectHotkeyOptionsFor.md"
       ]
     },
     "source:docs/framework/angular/reference/type-aliases/InjectHotkeySequenceOptions.md": {
-      "fingerprint": "832fb71f4040d93cf74427b2bbe411b45cb8dc2c9e2a6452035cc9f03f812ed1",
+      "fingerprint": "76dfacc682e4172b6995c85607d1d8a63c7937da74677d4d49332d8d5a6d29ce",
       "snapshot": {
-        "docs/framework/angular/reference/type-aliases/InjectHotkeySequenceOptions.md": "09d7e844d1b7a1754d6c981cd6b998a050fdd6cada335ee111fc98b9b9e502d8"
+        "docs/framework/angular/reference/type-aliases/InjectHotkeySequenceOptions.md": "62640dea6a1f23fa64d0a1ece5d7284b24f970c0792a4e8f7aa227ee5f2d0f39"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/angular/reference/type-aliases/InjectHotkeySequenceOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/angular/reference/type-aliases/InjectHotkeySequenceOptions.md"
       ]
     },
     "source:docs/framework/angular/reference/type-aliases/InjectHotkeyTarget.md": {
-      "fingerprint": "225118ccd845b46b7ede42f1522edf4c43b0f482b76b2e7c0f948063013c557f",
+      "fingerprint": "f3a1f0f308392878721fe56c2561b815ea5662684fc99196428bbab832a80c03",
       "snapshot": {
-        "docs/framework/angular/reference/type-aliases/InjectHotkeyTarget.md": "0e0971d664e5aeb28ba866777bcc712dd90becf5db811f17dbe2a4b87d02cb50"
+        "docs/framework/angular/reference/type-aliases/InjectHotkeyTarget.md": "f00925973681e0369ab0b4d0d5454d67bbac483ef769533f753006d7318404fb"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/angular/reference/type-aliases/InjectHotkeyTarget.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/angular/reference/type-aliases/InjectHotkeyTarget.md"
       ]
     },
     "source:docs/framework/ember/guides/custom-hotkey-recording.md": {
@@ -7645,27 +7651,27 @@
       ]
     },
     "source:docs/framework/lit/reference/functions/hotkey.md": {
-      "fingerprint": "e75c43d28dd5a5cf388f3c44266a32ea42e3862a0096d2569612d1ad244791c7",
+      "fingerprint": "bebe7521c6a82ead58a3004a3ff1747719be24908e554cb600907e0a89f64855",
       "snapshot": {
-        "docs/framework/lit/reference/functions/hotkey.md": "3d6a85ddc4b442569fe93152035c15bfb5e4360090f03aaea829bf538b5f3b81"
+        "docs/framework/lit/reference/functions/hotkey.md": "3c91c062042dc38814484dbedaa8c7d0b8261e8954dc4a0ad28102391ed77441"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/lit/reference/functions/hotkey.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/lit/reference/functions/hotkey.md"
       ]
     },
     "source:docs/framework/lit/reference/type-aliases/HotkeyDecorator.md": {
-      "fingerprint": "69bc7b27e8098b73a695814f20c8146198be74848ae8891f0aecff30e14c10ad",
+      "fingerprint": "53404f6f62fe1ceb7b77c385bbf8bedd55cb763678ce3a7ac39cd13c72870ce6",
       "snapshot": {
-        "docs/framework/lit/reference/type-aliases/HotkeyDecorator.md": "4d24e4ffbbf7d0b6bf412269563b8bc6a77b3378ccae205739c830770a24968b"
+        "docs/framework/lit/reference/type-aliases/HotkeyDecorator.md": "51024570792cbe0c801639e8440417917d8b760ea7fbaf886da576dafb53cb61"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/lit/reference/type-aliases/HotkeyDecorator.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/lit/reference/type-aliases/HotkeyDecorator.md"
       ]
     },
     "source:docs/reference/functions/createAppHotkeysStore.md": {
@@ -8107,15 +8113,15 @@
       ]
     },
     "source:docs/reference/adapter/functions/getServerPlatformSnapshot.md": {
-      "fingerprint": "00f1c17f1412768fa97c95370ceb3df84e29a8fb40ba93e45a249ea53c6e12ad",
+      "fingerprint": "094c431d3c6bfe55d7948e1c3bfab497473c3f4f7ba464cf03830e4fe0f148ab",
       "snapshot": {
-        "docs/reference/adapter/functions/getServerPlatformSnapshot.md": "48e5dfd35ace4aaf203ca9b4e190aeda94acfb09417fb540a352c7821a5db9be"
+        "docs/reference/adapter/functions/getServerPlatformSnapshot.md": "d379b0b2e17349126d4f44dfdda8d1d2af00121d3e924cdf9e3742c880e908b3"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/functions/getServerPlatformSnapshot.md"
       ]
     },
     "source:docs/reference/functions/detectPlatform.md": {
@@ -12500,27 +12506,27 @@
       ]
     },
     "source:docs/framework/octane/reference/type-aliases/UseHotkeyChordOptions.md": {
-      "fingerprint": "9f92f8854a34a0a93c59beec21ae26ef60340fb514c4cdcbd147f8a3e50a4e81",
+      "fingerprint": "1cea65b564092cd5d3861e0320645d45862dbfbdaf5e203509769562f4973e9c",
       "snapshot": {
-        "docs/framework/octane/reference/type-aliases/UseHotkeyChordOptions.md": "fa3cbe89318c118a151a8de6c5b90d92a7d914aee2b3a2871c5050498125c372"
+        "docs/framework/octane/reference/type-aliases/UseHotkeyChordOptions.md": "f98390ee508888e54c83fc75c8953068761d8c83a146caa67c188c6beabdfddd"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/octane/reference/type-aliases/UseHotkeyChordOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/octane/reference/type-aliases/UseHotkeyChordOptions.md"
       ]
     },
     "source:docs/framework/octane/reference/type-aliases/UseHotkeyCommonOptions.md": {
-      "fingerprint": "d67ac947cbbd820df3948da8e7448f2d1e0283f206dac684002ebcb720afc1af",
+      "fingerprint": "079edf75f38354af61b7224405f1b718479d99c56845e2bafe3f5aa6c28df91e",
       "snapshot": {
-        "docs/framework/octane/reference/type-aliases/UseHotkeyCommonOptions.md": "d3a3fc6144a64abe2789cc45e150bce47996cfff61927c5888601be492e97318"
+        "docs/framework/octane/reference/type-aliases/UseHotkeyCommonOptions.md": "cff9231716e9ff2dd4b522b7dd1bd3e6406f5cdad814ed0bc25d260ccef52198"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/octane/reference/type-aliases/UseHotkeyCommonOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/octane/reference/type-aliases/UseHotkeyCommonOptions.md"
       ]
     },
     "source:docs/framework/octane/reference/type-aliases/UseHotkeyDefinition.md": {
@@ -12536,51 +12542,51 @@
       ]
     },
     "source:docs/framework/octane/reference/type-aliases/UseHotkeyOptions.md": {
-      "fingerprint": "1d835bdd6101ae0dba5f44e1da9328e9cf3f68b22f7b96f83a7fd1a7764253f6",
+      "fingerprint": "f91a10891a1221dd1faab0e697db757d8a3a9503ac66aab73e9099060c0959d4",
       "snapshot": {
-        "docs/framework/octane/reference/type-aliases/UseHotkeyOptions.md": "97e6e89a5cda382f87aeb2a1faf140e977d400a3b73df7fe72464588a7ef00e2"
+        "docs/framework/octane/reference/type-aliases/UseHotkeyOptions.md": "a7dd2220c909fca62d154045c377e7bca8df458d1072922b5d0ba178372bed1c"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/octane/reference/type-aliases/UseHotkeyOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/octane/reference/type-aliases/UseHotkeyOptions.md"
       ]
     },
     "source:docs/framework/octane/reference/type-aliases/UseHotkeyOptionsFor.md": {
-      "fingerprint": "30ae566850d2db51e5e298dfeb9e85a6605f5abcde1bc68719ddce1bd8876e8e",
+      "fingerprint": "39eac8df70923e07c6310fd4273e3d092875f0daf5c61cb9a7865f34eae012b3",
       "snapshot": {
-        "docs/framework/octane/reference/type-aliases/UseHotkeyOptionsFor.md": "02e68c77142804bf0b4360b0ac6c8bc98fd99d8d69985fa3cf39f468f484f8a6"
+        "docs/framework/octane/reference/type-aliases/UseHotkeyOptionsFor.md": "6979c9291acbc34de61d43f9d5c4558f2f9f0223c5450be184367a971a52a2ae"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/octane/reference/type-aliases/UseHotkeyOptionsFor.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/octane/reference/type-aliases/UseHotkeyOptionsFor.md"
       ]
     },
     "source:docs/framework/octane/reference/type-aliases/UseHotkeySequenceOptions.md": {
-      "fingerprint": "3354021130e29fd40f087a136affdae0903be39b22efd3b4cd4da93078d6df8d",
+      "fingerprint": "0286be4812e71cb8895a57269e64827a41aa414975b81970c2bb9fc1eb9058cf",
       "snapshot": {
-        "docs/framework/octane/reference/type-aliases/UseHotkeySequenceOptions.md": "12efe6b4baa922087f6b29f54aa1d7f383ac53813b55d217e16aa2472fce59a9"
+        "docs/framework/octane/reference/type-aliases/UseHotkeySequenceOptions.md": "c60496dd9a22f67de5129c371fd87dd8f06c7c7a10773325b45d63fccd347fe0"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/octane/reference/type-aliases/UseHotkeySequenceOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/octane/reference/type-aliases/UseHotkeySequenceOptions.md"
       ]
     },
     "source:docs/framework/octane/reference/type-aliases/UseHotkeyTarget.md": {
-      "fingerprint": "e70752c5b9597cad3f1a27cf1676368811778ec82b07d7aacbcd1b50bcce3a36",
+      "fingerprint": "f0d62805b2021ced6ae95f268a6110c829f641f9cf167fbafde67fca5fa074af",
       "snapshot": {
-        "docs/framework/octane/reference/type-aliases/UseHotkeyTarget.md": "ee42364c762b05b41053f59bd4946d32d740c76235cb9d42145e962b49c435ee"
+        "docs/framework/octane/reference/type-aliases/UseHotkeyTarget.md": "e40032323ffa9d6ef32addf47f270c8a1cdb0ad005b13c946f3bbde0b03de9bf"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/octane/reference/type-aliases/UseHotkeyTarget.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/octane/reference/type-aliases/UseHotkeyTarget.md"
       ]
     },
     "source:docs/framework/preact/reference/functions/useAppHotkeyList.md": {
@@ -12676,27 +12682,27 @@
       ]
     },
     "source:docs/framework/preact/reference/type-aliases/UseHotkeyChordOptions.md": {
-      "fingerprint": "d50c5996e260739d596f290051b49a03134ffb5efcd5e70bdff3c25a6346aa5c",
+      "fingerprint": "fad4b29cc75ab13370939cc084cf14aae581c47799b1c4e7102fcabd1e0db9e2",
       "snapshot": {
-        "docs/framework/preact/reference/type-aliases/UseHotkeyChordOptions.md": "9a66629059aefc770866d2ed472d9ee3f0ebe1f8e18f0c1cea4a784a925303ad"
+        "docs/framework/preact/reference/type-aliases/UseHotkeyChordOptions.md": "80f4cffc98ca3cd91df4e9b0eae32e2e1ad80650d623af9c176434223e833f1a"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/preact/reference/type-aliases/UseHotkeyChordOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/preact/reference/type-aliases/UseHotkeyChordOptions.md"
       ]
     },
     "source:docs/framework/preact/reference/type-aliases/UseHotkeyCommonOptions.md": {
-      "fingerprint": "7fd6f65873b950fb88d21eafa95389fe5b3679ca3ffcdbf8bf8c6bcd2efa8cce",
+      "fingerprint": "a8d2de46454e7540d33518495e31d6197e89663c6c1305acfcaaa7ef5f409eea",
       "snapshot": {
-        "docs/framework/preact/reference/type-aliases/UseHotkeyCommonOptions.md": "9984b9ba49be37190368a8e526d05832ec3f6a8198e1f88c30c139017280be70"
+        "docs/framework/preact/reference/type-aliases/UseHotkeyCommonOptions.md": "94b006f59f692f81ab96eec092c974f35ea1057626e879507d5e7bf6768cbfc6"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/preact/reference/type-aliases/UseHotkeyCommonOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/preact/reference/type-aliases/UseHotkeyCommonOptions.md"
       ]
     },
     "source:docs/framework/preact/reference/type-aliases/UseHotkeyDefinition.md": {
@@ -12710,51 +12716,51 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/framework/preact/reference/type-aliases/UseHotkeyOptions.md": {
-      "fingerprint": "0d9f9ac62ff0f20a20cb71429e2aa3670c2f31ae60d2ae9ea302e7f3f5a504b8",
+      "fingerprint": "3ffa515db7e2fec76c0a69e3a84924a72bc2b22e8d3095e4e0ce2cfd659af60b",
       "snapshot": {
-        "docs/framework/preact/reference/type-aliases/UseHotkeyOptions.md": "2ad8665c23647e482024b251df690fe96d289d3f5aab6bb9c53f0e909d603022"
+        "docs/framework/preact/reference/type-aliases/UseHotkeyOptions.md": "8659cb8909e42a2a9fbc8fcf20de5ba515f4e4e4d67479a8f663a114b36f3a9a"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/preact/reference/type-aliases/UseHotkeyOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/preact/reference/type-aliases/UseHotkeyOptions.md"
       ]
     },
     "source:docs/framework/preact/reference/type-aliases/UseHotkeyOptionsFor.md": {
-      "fingerprint": "0f39a13358cbfba055e66382e8b62093b5ec156a804d89cad7e816c2e411acc2",
+      "fingerprint": "d60106e63ab0b317bb2ef9ba92fca1cc4cbb01801f73df3d12486c7fa7bf45d8",
       "snapshot": {
-        "docs/framework/preact/reference/type-aliases/UseHotkeyOptionsFor.md": "d9256891746276ee86ef2da6f3eae2b63b42607fd30849a811a64f70a251cc61"
+        "docs/framework/preact/reference/type-aliases/UseHotkeyOptionsFor.md": "0febb8f2fd852f7b1fa6b32b2d61959b113de88a396b4f8bca1fad5825c01aa1"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/preact/reference/type-aliases/UseHotkeyOptionsFor.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/preact/reference/type-aliases/UseHotkeyOptionsFor.md"
       ]
     },
     "source:docs/framework/preact/reference/type-aliases/UseHotkeySequenceOptions.md": {
-      "fingerprint": "af2a9defa86bd73ba9b0873b23bf06d386d16aaea3c88007cd08dc51b49c6b6d",
+      "fingerprint": "80e25f02e676e3d5b1abcd06a63ddf9e6fae4844e8952f47d9ab486c1d9f0dd2",
       "snapshot": {
-        "docs/framework/preact/reference/type-aliases/UseHotkeySequenceOptions.md": "d633f36dcfef3b8259438dae086d78e7b719024e5be5c056bd44330c2f6ce224"
+        "docs/framework/preact/reference/type-aliases/UseHotkeySequenceOptions.md": "e11244f8de4f1c4022d3025e7f67caae40dd90a46ec5d4b0fa15444f32c2a155"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/preact/reference/type-aliases/UseHotkeySequenceOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/preact/reference/type-aliases/UseHotkeySequenceOptions.md"
       ]
     },
     "source:docs/framework/preact/reference/type-aliases/UseHotkeyTarget.md": {
-      "fingerprint": "ae3bc80dc43e99e70f214aa8b465c00d3c66ab7de9bef0ff0ef2b7a4888ec177",
+      "fingerprint": "2367870657fde4ff5d5ef86c059cb133cda3c1a29d7cfba7b3b7a022d2dd259d",
       "snapshot": {
-        "docs/framework/preact/reference/type-aliases/UseHotkeyTarget.md": "d2d6a90858b761e0762d868b45d95570d303628d729cfe26232d3b91830c74b9"
+        "docs/framework/preact/reference/type-aliases/UseHotkeyTarget.md": "82f483e3aeb47de36e7f8bed1f9870a08005342297958a1747b1704397908779"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/preact/reference/type-aliases/UseHotkeyTarget.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/preact/reference/type-aliases/UseHotkeyTarget.md"
       ]
     },
     "source:docs/framework/solid/reference/functions/createAppHotkeyList.md": {
@@ -12828,75 +12834,75 @@
       ]
     },
     "source:docs/framework/solid/reference/type-aliases/CreateHotkeyChordOptions.md": {
-      "fingerprint": "def3878e36e73ef680df999447c6d3a56150eb4ae69668da740c3b55e895cf7d",
+      "fingerprint": "1fd702105c3ffc54a9e193f0dd92db3477a67c5f5135354133d6daffe701b060",
       "snapshot": {
-        "docs/framework/solid/reference/type-aliases/CreateHotkeyChordOptions.md": "00752f9ac616ae47b5cc3d20d23ef77d767b9ce9defd8fde56b5c937215850f4"
+        "docs/framework/solid/reference/type-aliases/CreateHotkeyChordOptions.md": "bff4701becae956cfe005dc9236150f9c85e02aaf013b88bb201dc0dc4e66590"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/solid/reference/type-aliases/CreateHotkeyChordOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/solid/reference/type-aliases/CreateHotkeyChordOptions.md"
       ]
     },
     "source:docs/framework/solid/reference/type-aliases/CreateHotkeyCommonOptions.md": {
-      "fingerprint": "a8fc29bac28d214c644e4d1fcd8e8d3692b257dc64ba4d88d56ec8c9765fc709",
+      "fingerprint": "eff7f80cd416e285a6951a8345443701d46a06c4e8ccf797de7e4116c504615c",
       "snapshot": {
-        "docs/framework/solid/reference/type-aliases/CreateHotkeyCommonOptions.md": "9dd4a743773e41a482360e55dc281a67ac13dc6eb86b49ef947b01ca3f84b320"
+        "docs/framework/solid/reference/type-aliases/CreateHotkeyCommonOptions.md": "1d3d1be557e0ac6015cda3d234a6e0f9801f1b4faccfda91e64c417f1f16d77d"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/solid/reference/type-aliases/CreateHotkeyCommonOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/solid/reference/type-aliases/CreateHotkeyCommonOptions.md"
       ]
     },
     "source:docs/framework/solid/reference/type-aliases/CreateHotkeyOptions.md": {
-      "fingerprint": "82e930c6517da8c757a764ce4bb512edf615dad790422709b35941d6430791b5",
+      "fingerprint": "c8bbd17e30d516e4145ec12e300d2d8a80fc0a0dec449f988cdf3070ff820961",
       "snapshot": {
-        "docs/framework/solid/reference/type-aliases/CreateHotkeyOptions.md": "ef2216395ad71312cc10a2d742cdcf2f260022c69a49955f569d2f0dab32ae26"
+        "docs/framework/solid/reference/type-aliases/CreateHotkeyOptions.md": "935312b8b2aea08f71360df945884ef90be29c5314f82da2648aeb3d64597591"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/solid/reference/type-aliases/CreateHotkeyOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/solid/reference/type-aliases/CreateHotkeyOptions.md"
       ]
     },
     "source:docs/framework/solid/reference/type-aliases/CreateHotkeyOptionsFor.md": {
-      "fingerprint": "f87548ebcaf00d13d70debd679873dc09dcb47a47d9061ae7f4fb95694995f09",
+      "fingerprint": "9058c71a497b7772d39b25259658178ac8d6dfe614bd0a7ce12bc5ce9dafc83f",
       "snapshot": {
-        "docs/framework/solid/reference/type-aliases/CreateHotkeyOptionsFor.md": "3baaccda14fd3584f7f30309a807836bcce5d64bd0dd0a75eb723171da3b9b80"
+        "docs/framework/solid/reference/type-aliases/CreateHotkeyOptionsFor.md": "236676211d553669d80faabe693b324811cda441a48bfd256c2682adeaa35874"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/solid/reference/type-aliases/CreateHotkeyOptionsFor.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/solid/reference/type-aliases/CreateHotkeyOptionsFor.md"
       ]
     },
     "source:docs/framework/solid/reference/type-aliases/CreateHotkeySequenceOptions.md": {
-      "fingerprint": "3d17b5d16d26c76c803e2be635beeb0f68f865c456922f3dfc2a9b2ba5de8522",
+      "fingerprint": "f0548bbcc0fae2708cecb314aef589216f34aba5f1f82d555eb3771bdb905d28",
       "snapshot": {
-        "docs/framework/solid/reference/type-aliases/CreateHotkeySequenceOptions.md": "9e7c65a69499b1820f5aa953836ef02a74363e2dbd5ab7782189bbf077ed74b7"
+        "docs/framework/solid/reference/type-aliases/CreateHotkeySequenceOptions.md": "feda9eacb7bc8911f7fe1237a895791cbf41586c40107c0fb471f285a6d5e0f7"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/solid/reference/type-aliases/CreateHotkeySequenceOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/solid/reference/type-aliases/CreateHotkeySequenceOptions.md"
       ]
     },
     "source:docs/framework/solid/reference/type-aliases/CreateHotkeyTarget.md": {
-      "fingerprint": "89810bae54e30c598dc8d3174c91e7a2bf0ac52cf1f3b55dbc2c0a6ef4e26c16",
+      "fingerprint": "7947c959245189d5af1d0048d556267d231c02f8372752dede0e76db0600bb32",
       "snapshot": {
-        "docs/framework/solid/reference/type-aliases/CreateHotkeyTarget.md": "37f781d93663767b65446b11035667fe6af9a21c06541988571cfcef25dc6c35"
+        "docs/framework/solid/reference/type-aliases/CreateHotkeyTarget.md": "5123891e23590921fcc4f1de334482c807d8da8ef5319410ad4d376f5f230dc2"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/solid/reference/type-aliases/CreateHotkeyTarget.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/solid/reference/type-aliases/CreateHotkeyTarget.md"
       ]
     },
     "source:docs/framework/svelte/reference/functions/getHeldKeyCodesMap.md": {
@@ -13034,87 +13040,87 @@
       ]
     },
     "source:docs/framework/vue/reference/type-aliases/UseAppHotkeyOptions.md": {
-      "fingerprint": "a78cd10df4ded5ad0f24d64641e7ae7f5e73bc366d2f5c531701057b7dede3b1",
+      "fingerprint": "40cdaf0f6b47c031a65c20098ca710fcd80bde36e84fbe74a0e88449522929fa",
       "snapshot": {
-        "docs/framework/vue/reference/type-aliases/UseAppHotkeyOptions.md": "ae619e7b15d3afc08cbcff1bec54123213149aceff2f88b14f300b082c47b4b4"
+        "docs/framework/vue/reference/type-aliases/UseAppHotkeyOptions.md": "01b563068ed2ccc5d71b3da6078647d03d2f4bae3bd06370e6aa8e5b2815fe72"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/vue/reference/type-aliases/UseAppHotkeyOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/vue/reference/type-aliases/UseAppHotkeyOptions.md"
       ]
     },
     "source:docs/framework/vue/reference/type-aliases/UseHotkeyChordOptions.md": {
-      "fingerprint": "66a1b0438f5f7e15c006e7b97fc92fd4ee04329f4ddcb315607a796158c6ac2e",
+      "fingerprint": "185e0d26c9c01d6f71e019317fb467663c8e58e38f361e350042c0781248076e",
       "snapshot": {
-        "docs/framework/vue/reference/type-aliases/UseHotkeyChordOptions.md": "9555ed9c286ab1c1a7384aa94ab802da6959e96dde0d4c7b773c7c408f3fb05a"
+        "docs/framework/vue/reference/type-aliases/UseHotkeyChordOptions.md": "8293dbd1540e0ca17dc2a2bad2c5a05cd009f8ed5aa730fc630bff16d5801865"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/vue/reference/type-aliases/UseHotkeyChordOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/vue/reference/type-aliases/UseHotkeyChordOptions.md"
       ]
     },
     "source:docs/framework/vue/reference/type-aliases/UseHotkeyCommonOptions.md": {
-      "fingerprint": "d85d1d97687bb5912a3ea6b1d12d232384493e380850187523ec5f27a9b89240",
+      "fingerprint": "a1f26a5152ebbb4b5a2ecb7c24fad94422b8cccfaaef925205e54cff10244e4f",
       "snapshot": {
-        "docs/framework/vue/reference/type-aliases/UseHotkeyCommonOptions.md": "4594206fe161f001765de724245ef6713d36d5f27ef1082d56afa33cd752de09"
+        "docs/framework/vue/reference/type-aliases/UseHotkeyCommonOptions.md": "d4d8928db5e41efd4b6f637496f78382f44ada64370d5f0c2d6c274f35ae969c"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/vue/reference/type-aliases/UseHotkeyCommonOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/vue/reference/type-aliases/UseHotkeyCommonOptions.md"
       ]
     },
     "source:docs/framework/vue/reference/type-aliases/UseHotkeyOptions.md": {
-      "fingerprint": "0c48a429849161280edb80bd26a309c424f90bb65a068f8f3de2438dce87396b",
+      "fingerprint": "b4c5cba7719748ab60c316ee7dccfd200f677760f8f12d89f1e95c050fc87e21",
       "snapshot": {
-        "docs/framework/vue/reference/type-aliases/UseHotkeyOptions.md": "45a25ddcbe97ed7368d53f1077df13829ccb1ae074807146960fe7269397d894"
+        "docs/framework/vue/reference/type-aliases/UseHotkeyOptions.md": "4c6d04c768b7b11292400010d6ce6ea2ef59cb296d41a2b950a28b6f29a9f479"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/vue/reference/type-aliases/UseHotkeyOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/vue/reference/type-aliases/UseHotkeyOptions.md"
       ]
     },
     "source:docs/framework/vue/reference/type-aliases/UseHotkeyOptionsFor.md": {
-      "fingerprint": "397c8cc97692cec7c5135d97e89c888289ad653c73775ce492bcc24fd58755b6",
+      "fingerprint": "3d3dc6ed4cd76a96ad3022b11392640e14f21f80974181d40f9e43cf84b04cdb",
       "snapshot": {
-        "docs/framework/vue/reference/type-aliases/UseHotkeyOptionsFor.md": "7935462afb47368fa6be7881027de93d8b79ab0e42929af14998bbda4c48496d"
+        "docs/framework/vue/reference/type-aliases/UseHotkeyOptionsFor.md": "0b0bcc7f316e73386b3c47189e0854bcbd6217fa8a157dedced1adebe3064884"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/vue/reference/type-aliases/UseHotkeyOptionsFor.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/vue/reference/type-aliases/UseHotkeyOptionsFor.md"
       ]
     },
     "source:docs/framework/vue/reference/type-aliases/UseHotkeySequenceOptions.md": {
-      "fingerprint": "10d95c2a1c4a724b2772718de26bbb32b5bc3377f4c381582e0d6fc6010e6757",
+      "fingerprint": "c6fd6e9364a9eddacefdf54fbd6c95305e7ae16a7cb4025e5725e80773bc44fe",
       "snapshot": {
-        "docs/framework/vue/reference/type-aliases/UseHotkeySequenceOptions.md": "de1fe7853670be6e1f076765b138aa102bfed3c10a669013b9eeae03ad130b43"
+        "docs/framework/vue/reference/type-aliases/UseHotkeySequenceOptions.md": "c03f6289385af448ea4d3fff8252d4d6e4829d999970b691db216a2e2c19ce5d"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/vue/reference/type-aliases/UseHotkeySequenceOptions.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/vue/reference/type-aliases/UseHotkeySequenceOptions.md"
       ]
     },
     "source:docs/framework/vue/reference/type-aliases/UseHotkeyTarget.md": {
-      "fingerprint": "09bce94d57558b2655042c3f728b3ba9359245bb5b0dad5846d29fedb1d0bcfc",
+      "fingerprint": "543ad8b3a4bc2b570f493b99be1877987f17c0e23a7b6a7b40b2c9ada51f5f17",
       "snapshot": {
-        "docs/framework/vue/reference/type-aliases/UseHotkeyTarget.md": "2d1f86669f78a43fc5fe441741e536cf686993586795ed0993bc4d7eccb41c31"
+        "docs/framework/vue/reference/type-aliases/UseHotkeyTarget.md": "0bb60e65aa26f230a96b320dc1cb9b6d53f10fcc434810591cd9839dbf91f905"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/framework/vue/reference/type-aliases/UseHotkeyTarget.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/vue/reference/type-aliases/UseHotkeyTarget.md"
       ]
     },
     "source:docs/reference/functions/findHotkeyConflicts.md": {
@@ -13322,15 +13328,15 @@
       ]
     },
     "source:docs/reference/type-aliases/HotkeyCallbackContextFor.md": {
-      "fingerprint": "87542e9adb79a8d0305a19c0da2d49e88c99002bfb53dfc94be2b3ac7b441483",
+      "fingerprint": "b9832447f591f3c26963fa86f23e88cc586ab218f362cd686b15947dba0d3d4a",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyCallbackContextFor.md": "89e0baa1283828793567a6eba6f5c9216e9cb739705924431fe4c3161853daa6"
+        "docs/reference/type-aliases/HotkeyCallbackContextFor.md": "762472881e906eecfd7631552ef0a3d13771e2993b03385833e3d09439c3c60f"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/reference/type-aliases/HotkeyCallbackContextFor.md. test:types passes for every package and example."
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/type-aliases/HotkeyCallbackContextFor.md"
       ]
     },
     "source:docs/reference/type-aliases/HotkeyChord.md": {
@@ -15271,14 +15277,16 @@
       ]
     },
     "source:examples/react/useHotkey/src/index.tsx": {
-      "fingerprint": "2d26292ad680d56e98537f876609c9cf3b2f14c68c53c6c439c48f8544be8341",
+      "fingerprint": "cc6f8c3a239b8239ba3d18273112f238ebd8030e386b2207057f06c1372e4e5f",
       "snapshot": {
-        "examples/react/useHotkey/src/index.tsx": "ee8d3da4021073d2a3caeacd2abba81cfdfc8f64663fae0ff819b021cada9a63"
+        "examples/react/useHotkey/src/index.tsx": "dace64b9636cb89b490cb12692be81bc6e0cf6798a435adb8debd746bce36f23"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Devtools display, two additive read-only fields in core, guide sentences, or regenerated reference pages. No skill covers them.",
-      "evidence": ["Changed files: examples/react/useHotkey/src/index.tsx"]
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
+      "evidence": [
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: examples/react/useHotkey/src/index.tsx"
+      ]
     },
     "source:examples/react/useHotkey/vite.config.ts": {
       "fingerprint": "dfc359fc5dfbf8cbe104151c28d4e8d7a85e53cf36c99b74d8b65682862614af",
@@ -17171,15 +17179,15 @@
       ]
     },
     "source:packages/hotkeys/src/hotkey.types.ts": {
-      "fingerprint": "43dcf92eab86422a7cc412d46fd43548abcdaa6289fed0940d70e0f1f5e4cc74",
+      "fingerprint": "64b6847d36d0316b17ca895134c47c25c1f407b91155312777d4efaadff38837",
       "snapshot": {
-        "packages/hotkeys/src/hotkey.types.ts": "4f1a2365f7067b298569faae1da7161f62367e84d9ce6be84de450bf3d0859b1"
+        "packages/hotkeys/src/hotkey.types.ts": "430423a52c2452f1c05f6f061f8c92b8750d45b874874f897ebd1cefe297c985"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: packages/hotkeys/src/hotkey.types.ts. test:types passes for every package and example."
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: packages/hotkeys/src/hotkey.types.ts"
       ]
     },
     "source:packages/lit-hotkeys/eslint.config.js": {
@@ -20124,15 +20132,15 @@
       ]
     },
     "source:docs/reference/adapter/functions/namesPhysicalKey.md": {
-      "fingerprint": "cf7ca6744163c63e6da004944039b08f0be94678de7e503b7c437874f64e9952",
+      "fingerprint": "a6ef25f215c34c72bf5b2b8b4f1e355914b5e67cdb0afa515cc3412140528bbb",
       "snapshot": {
-        "docs/reference/adapter/functions/namesPhysicalKey.md": "b66b4422f8cf534c8d2ad2030bb2e411bf06cc39f57f6f5bb21cb4c7c101c87e"
+        "docs/reference/adapter/functions/namesPhysicalKey.md": "22285245dc1249f6e51bc6c0fd87c6c9f68fd2dd4f0071723d61b06ec5007e35"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/functions/namesPhysicalKey.md"
       ]
     },
     "source:docs/reference/functions/getKeyboardLayoutStore.md": {
@@ -21169,87 +21177,87 @@
       ]
     },
     "source:docs/reference/adapter/functions/bindCustomHotkeyActions.md": {
-      "fingerprint": "2aa00b4f6b65eee2b64f629b022ef932ae230be5cd37afb3eaae79081ccd5277",
+      "fingerprint": "c501d72c1a162f227a9ce962ba34fdd51813d33a09d849399f51f81646a1bfae",
       "snapshot": {
-        "docs/reference/adapter/functions/bindCustomHotkeyActions.md": "5ca594f1f80eab1ebedb4014c57b877c1500d6cf1518c32818cc8633d637f35f"
+        "docs/reference/adapter/functions/bindCustomHotkeyActions.md": "2a20a1e1a1d12c490c4272a377beeb2b618f97714e385551e49cededaf2d55d5"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/functions/bindCustomHotkeyActions.md"
       ]
     },
     "source:docs/reference/adapter/functions/createFormatForDisplay.md": {
-      "fingerprint": "a7f3de4bb1286262be303a28b906c3f89096735de836fb939a7d829ef21b9d60",
+      "fingerprint": "a84647408d3ca895cdf074dedf26856d18e04a54f7ea1a44338d4b4df0b96bf8",
       "snapshot": {
-        "docs/reference/adapter/functions/createFormatForDisplay.md": "3012c3606351adb1ae306e668d3b852bf821a6666ef508a1a19a47501df14454"
+        "docs/reference/adapter/functions/createFormatForDisplay.md": "3b65f5d3b56acf304b85f4fed1688984cc24385be7bb3f6e0f4257caf7c68194"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: docs/reference/adapter/functions/createFormatForDisplay.md"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/functions/createFormatForDisplay.md"
       ]
     },
     "source:docs/reference/adapter/functions/followKeyboardLayout.md": {
-      "fingerprint": "006993f57c773ee5b40825f09bf3263245abab879667513c8f6f95ae8cb4b814",
+      "fingerprint": "c5b58f36e6e3f0b13c0a7c8391040cbd0a4e93d3f46bf9165365bad5bcdba673",
       "snapshot": {
-        "docs/reference/adapter/functions/followKeyboardLayout.md": "0364d66d83d097460eb6d38399e8b2d3f7601eb187c800ab986312c2eb13ef83"
+        "docs/reference/adapter/functions/followKeyboardLayout.md": "f770cad6de9b6c6de3613043d4242cfe7132fa6b6335649304e0d44cbdc154f7"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/functions/followKeyboardLayout.md"
       ]
     },
     "source:docs/reference/adapter/functions/getHotkeyRegistrationViews.md": {
-      "fingerprint": "027bf7cca0bf148b2be464f73f7f450c210d0eac408b142183a63cb289017d99",
+      "fingerprint": "3d5895b421aac7ab7df339e923513fd10342860332718f9ff298008610f8386d",
       "snapshot": {
-        "docs/reference/adapter/functions/getHotkeyRegistrationViews.md": "0e7c94b50c5d95ae20bed27e8d0dc13f00dbafbe683c80746ebd0db946995b7b"
+        "docs/reference/adapter/functions/getHotkeyRegistrationViews.md": "f9a08635e715d2bc24e269609ecbf9e3e037ffad502576cd6d43cbe33ce5570a"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/functions/getHotkeyRegistrationViews.md"
       ]
     },
     "source:docs/reference/adapter/functions/getPublishedAppHotkeysStore.md": {
-      "fingerprint": "3896502b53a403cff3579f7c62ae785e2acd529c30fe3adfadbd20e2d548b05f",
+      "fingerprint": "a8d578b996a0373a448d76f2e0f958c78df84afeccbafbef70d363bad364ba3d",
       "snapshot": {
-        "docs/reference/adapter/functions/getPublishedAppHotkeysStore.md": "d80e5254333769e001fad4f5310ec6aec6287b6e427678b110559cde6555f412"
+        "docs/reference/adapter/functions/getPublishedAppHotkeysStore.md": "a838950367987cd98e560851839043a0414f4bf72888ca3bceb17129f38ad329"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/functions/getPublishedAppHotkeysStore.md"
       ]
     },
     "source:docs/reference/adapter/functions/isHotkeyHintVisible.md": {
-      "fingerprint": "da2eba88f651c5856fa032473b044c425a8f08cb4185344424fd68aab8f2ee9d",
+      "fingerprint": "5d32dcad225c4c395bb1c81edf2bd64ac1d969fff088db9d9a5e61c6c162e9a5",
       "snapshot": {
-        "docs/reference/adapter/functions/isHotkeyHintVisible.md": "6653dfbe2249db6ecfd04306392a1a1ab9f0e0453302b863edcb2a1ce79075d1"
+        "docs/reference/adapter/functions/isHotkeyHintVisible.md": "32be843985bdc60718577ad5034bdbf6b371436921f45ee95ba15aa8025d4af4"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/functions/isHotkeyHintVisible.md"
       ]
     },
     "source:docs/reference/adapter/functions/requireAppHotkeysStore.md": {
-      "fingerprint": "738b661c9161960326fe3a710940729cebde505f32851c1060302bece14acdda",
+      "fingerprint": "652af6cf9aed7a1e12536ec42f54a5c79529a90d7a33e4ab9d86d23939d19ac6",
       "snapshot": {
-        "docs/reference/adapter/functions/requireAppHotkeysStore.md": "be64baa727c8d30b8e5a7c32a850963ab6c51b5e8544995be876dbf5f97a1c90"
+        "docs/reference/adapter/functions/requireAppHotkeysStore.md": "bfe0c8f3251171870cace156a00d5960a337472a386f8c7c8d48e2060eaee157"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/functions/requireAppHotkeysStore.md"
       ]
     },
     "source:docs/reference/adapter/functions/resolveMaybeGetter.md": {
@@ -21265,63 +21273,63 @@
       ]
     },
     "source:docs/reference/adapter/functions/resolveRefTarget.md": {
-      "fingerprint": "e1e4a75709bf6528d093117a8d7361cc9ec99fc8c49fde86bb1dc33c6ad07975",
+      "fingerprint": "4676e64d3d0cc277e5b98a9212d4045d5c34ddd6ed5f26e7906e3c9356989ee7",
       "snapshot": {
-        "docs/reference/adapter/functions/resolveRefTarget.md": "729e84d14375de9f5092af1203d018ffe694277d5d2a64de98c5ce883949f56a"
+        "docs/reference/adapter/functions/resolveRefTarget.md": "ada6ba8552ef2442583b6478946d8ae43430c805cb88dd2ced0547e794c37533"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/functions/resolveRefTarget.md"
       ]
     },
     "source:docs/reference/adapter/interfaces/HotkeysContextValue.md": {
-      "fingerprint": "afc5dab0cb8a4650bec5d37868aa448da73c1d6c8f41ef9018a428ddb4a4ced9",
+      "fingerprint": "42e02f8dfb878d5237a06dc0bbed75e5a837a2a74bac746b0ec87e815b29cb25",
       "snapshot": {
-        "docs/reference/adapter/interfaces/HotkeysContextValue.md": "ea17eafbc300f65ba8d84c0056ee6e699526475ce7f038dfd0f317b7dd2aad8d"
+        "docs/reference/adapter/interfaces/HotkeysContextValue.md": "1295e4cbbd439478072ccc263a989a3a5cfa51a22d15511eaa24c224bcbf9973"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/interfaces/HotkeysContextValue.md"
       ]
     },
     "source:docs/reference/adapter/interfaces/HotkeysDefaultOptions.md": {
-      "fingerprint": "0c9fb4281e41329eb094abf84c8aad2a99d7964b845315f145750e45f99e507a",
+      "fingerprint": "73f8cc774a64a349796367ffef004a875522bc658b360f19ff67c17dd731d469",
       "snapshot": {
-        "docs/reference/adapter/interfaces/HotkeysDefaultOptions.md": "0f686db304084b3fef772c025773b6ab6ca7b15323bc34ce2c72a78c90e85bd3"
+        "docs/reference/adapter/interfaces/HotkeysDefaultOptions.md": "c16b251d91370cb87e7dafd4821fd98c4c32f048863bf20810d4fb3f4a4cce45"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/interfaces/HotkeysDefaultOptions.md"
       ]
     },
     "source:docs/reference/adapter/type-aliases/HotkeyRecorderDefaults.md": {
-      "fingerprint": "de9fed1b374dccebe3c8e60cf6cab280fdc3d069323b20d496260450df3cda04",
+      "fingerprint": "f48dc70dcee224cea2c12ba564f1cf4123578d31ef87193589cf22aebc649e59",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/HotkeyRecorderDefaults.md": "e618bb30da33af70d0106a386d4de882b66fe3b0308690ff027dac1ecb19da13"
+        "docs/reference/adapter/type-aliases/HotkeyRecorderDefaults.md": "df39cfec7d8cc72815a083219b87ff8e9fc681ab4fb82ff234ce80dffae77423"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/type-aliases/HotkeyRecorderDefaults.md"
       ]
     },
     "source:docs/reference/adapter/type-aliases/RefTarget.md": {
-      "fingerprint": "8f6ecdb3bb60327e46948a7cdf4ae28726f78a210be80cd57a6d6e0863a552e0",
+      "fingerprint": "addb3040abedd7b6b27d17ab576305ddb7218473bf297e55175e7529b3271874",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/RefTarget.md": "b18b5e6e61d9dce0dfcced70e361386eddb5c6bf8e4371ef50be5320256f4fd9"
+        "docs/reference/adapter/type-aliases/RefTarget.md": "0cda6ca705fab6936a164b980365fd04f42e74c203b3334dd07d28aa49569b79"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/type-aliases/RefTarget.md"
       ]
     },
     "source:docs/reference/interfaces/CustomHotkeyActions.md": {
@@ -23925,15 +23933,15 @@
       "evidence": ["Internal file, not exported"]
     },
     "source:docs/reference/adapter/functions/syncRecorderOptions.md": {
-      "fingerprint": "2fe70961a4b1c3f152c0a8af2622314463965e67611d19c6245ed50b9803427c",
+      "fingerprint": "cbe35ea718766b5842963017bc8265d03cf470c9b19137fd6eb096e65f2412be",
       "snapshot": {
-        "docs/reference/adapter/functions/syncRecorderOptions.md": "075921dcafcc79e6c99181bd98fa64b07b66d11fa1a71f2f55750947a07d89e2"
+        "docs/reference/adapter/functions/syncRecorderOptions.md": "aa1851929bc1e8fe28f9870483c844f8157510297833033af8dd37a5107f8b46"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/functions/syncRecorderOptions.md"
       ]
     },
     "source:examples/alpine/createHotkeyRecorder/index.html": {
@@ -24463,15 +24471,15 @@
       "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
     },
     "source:docs/reference/adapter/functions/createFormatter.md": {
-      "fingerprint": "cfe3a7f17f3249289f49483893da7f69200d0b351b3e99c085e848af6c6de44c",
+      "fingerprint": "02d22fab4115a199af4151beb4e9ba35735010f92cd6a19dfe251e912f22a74d",
       "snapshot": {
-        "docs/reference/adapter/functions/createFormatter.md": "b575fa0ac46a39648c75ea703605732ba32b81ff3fc8a75633e3f35d5840e5ee"
+        "docs/reference/adapter/functions/createFormatter.md": "f2f0fb2bed6012f5272b58efb3ffce8671d4e879c2b165261068c3009d9cd66f"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/functions/createFormatter.md"
       ]
     },
     "source:docs/reference/functions/formatForAria.md": {
@@ -24769,15 +24777,15 @@
       "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
     },
     "source:docs/reference/adapter/functions/announceLiveHotkeys.md": {
-      "fingerprint": "55aec148f0f31f637a59244b1b1a90f31ff64dc1c9bd98f079143e2ba6697d90",
+      "fingerprint": "6d4b01b774d632b1778004efa3161ef7251bb2442b321acb16989ed34652a0e4",
       "snapshot": {
-        "docs/reference/adapter/functions/announceLiveHotkeys.md": "8655cc9675ee381b38e27cf6ab6c3c3ae54ca4aa21a9ac60b859f231d7172c04"
+        "docs/reference/adapter/functions/announceLiveHotkeys.md": "14aa9feb5597dd64da9c39f278fe481edc4990308a222246d1bd6c8e58cc963b"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/functions/announceLiveHotkeys.md"
       ]
     },
     "source:packages/ember-hotkeys/src/_registrations.ts": {
@@ -26485,15 +26493,15 @@
       ]
     },
     "source:packages/react-hotkeys/tests/platformHotkeys.test.tsx": {
-      "fingerprint": "bbee3212c3827427b8170f10dfeb1d9f06b5777bd7644f78633cf3647189236d",
+      "fingerprint": "f4f41231d455fa1d60d3bd5727984783105febb75021f346e6d6a5526445d206",
       "snapshot": {
-        "packages/react-hotkeys/tests/platformHotkeys.test.tsx": "b520ef7c7b915d8267abbd5dac27b88366a4b17553c0936bad6f3f99abdd4b87"
+        "packages/react-hotkeys/tests/platformHotkeys.test.tsx": "cfa78186b28bbe1a61d413f5b720f20d584feab522d8e000c2f36752383ad4f4"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
       "evidence": [
-        "Changed files: packages/react-hotkeys/tests/platformHotkeys.test.tsx. test:types passes for every package and example."
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: packages/react-hotkeys/tests/platformHotkeys.test.tsx"
       ]
     },
     "source:docs/reference/type-aliases/KnownHotkey.md": {
@@ -26515,6 +26523,30 @@
       "outcome": "no-change",
       "reason": "Devtools display, two additive read-only fields in core, guide sentences, or regenerated reference pages. No skill covers them.",
       "evidence": ["Changed files: packages/hotkeys-devtools/src/_platforms.ts"]
+    },
+    "source:docs/reference/adapter/type-aliases/AdapterCallbackContextFor.md": {
+      "fingerprint": "8c4cf3d228e222fb2cb5d351ff579a2f4cff343ff1405b4590f29a9ca21c45f4",
+      "snapshot": {
+        "docs/reference/adapter/type-aliases/AdapterCallbackContextFor.md": "04b9c0929db9ab332fddac6d8d193fb80fcdb0c46665bd94b7409666c4cf34fa"
+      },
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "outcome": "no-change",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
+      "evidence": [
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/type-aliases/AdapterCallbackContextFor.md"
+      ]
+    },
+    "source:docs/reference/adapter/type-aliases/AdapterHotkeyInput.md": {
+      "fingerprint": "473076141c26ff4711d7755124e031afc2e894434d2ea76d0ef4a26eb28b85a4",
+      "snapshot": {
+        "docs/reference/adapter/type-aliases/AdapterHotkeyInput.md": "c259c57c9b3b0f453f870ea6aa0569ce8e50ce0f03cc594046409e6b857fc726"
+      },
+      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "outcome": "no-change",
+      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
+      "evidence": [
+        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/reference/adapter/type-aliases/AdapterHotkeyInput.md"
+      ]
     }
   }
 }

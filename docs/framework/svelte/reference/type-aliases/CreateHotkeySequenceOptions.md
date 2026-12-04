@@ -9,6 +9,6 @@ title: CreateHotkeySequenceOptions
 type CreateHotkeySequenceOptions = AdapterSequenceOptions<CreateHotkeyTarget>;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:33](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L33)
+Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:34](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L34)
 
 Options for a sequence such as `['G', 'G']`.

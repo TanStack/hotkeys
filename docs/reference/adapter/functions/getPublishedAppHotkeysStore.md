@@ -11,7 +11,7 @@ function getPublishedAppHotkeysStore():
   | null;
 ```
 
-Defined in: [adapter.ts:592](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L592)
+Defined in: [adapter.ts:610](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L610)
 
 The store published with `publishAppHotkeysStore` or `provideAppHotkeys`,
 or `null`. For adapters that resolve app hotkeys without a provider.

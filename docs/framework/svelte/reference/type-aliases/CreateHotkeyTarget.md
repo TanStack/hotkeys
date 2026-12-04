@@ -9,6 +9,6 @@ title: CreateHotkeyTarget
 type CreateHotkeyTarget = Document | Window;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:24](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L24)
+Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:25](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L25)
 
 The document or window to listen on. Use an attachment for elements.

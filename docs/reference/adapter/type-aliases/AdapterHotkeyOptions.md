@@ -9,7 +9,7 @@ title: AdapterHotkeyOptions
 type AdapterHotkeyOptions<TTarget> = WithTarget<HotkeyOptions, TTarget>;
 ```
 
-Defined in: [adapter.ts:200](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L200)
+Defined in: [adapter.ts:202](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L202)
 
 Options shared by chords and sequences, with a framework target.
 
