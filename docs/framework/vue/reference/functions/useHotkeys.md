@@ -29,7 +29,7 @@ is set. A component target listens on its root element.
 
 ### commonOptions?
 
-`MaybeRefOrGetter`\<[`UseHotkeyCommonOptions`](../type-aliases/UseHotkeyCommonOptions.md)\> = `{}`
+`MaybeRefOrGetter`\<`Omit`\<`AdapterCommonOptions`\<[`UseHotkeyTarget`](../type-aliases/UseHotkeyTarget.md)\>, `"enabled"`\> & `object`\> = `{}`
 
 ## Returns
 

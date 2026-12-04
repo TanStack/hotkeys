@@ -36,6 +36,9 @@ describe('composable types', () => {
       useHotkey(() => ({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }), callback, {
         requireReset: true,
       })
+      useHotkey({ default: 'Mod+S', mac: ['G', 'G'] }, callback, {
+        timeout: 500,
+      })
       // @ts-expect-error macos is not a platform
       useHotkey({ default: 'Mod+Y', macos: 'Mod+J' }, callback)
       // @ts-expect-error macos is not a platform

@@ -255,7 +255,7 @@
       ]
     },
     "skill:packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": {
-      "fingerprint": "d90487e25eefd24b7241904ec19ec8aa8401f0080af2d42d32075fcdf1b973d2",
+      "fingerprint": "ff51885e786529f2a91baa2c6fc4182df7ab697bea9858a90987f800f9cdca73",
       "snapshot": {
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "939a50350a1f9bd8d80f4b0ef903293a8441bf783991af28d96c57da0efb2564",
         "docs/framework/vue/quick-start.md": "00e4e57173a5e03a8299398a1611e0a309738b0563f69e765bc10cda8fa95be1",
@@ -264,19 +264,17 @@
         "packages/vue-hotkeys/src/HotkeysProvider.tsx": "c7b37b66dc4310be828619997ced75f1b6e4f6a8d7606bf3404c5f8abc5f2528",
         "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "2cc7eaec4d348401d36c7b1a06903e91b13ee41c3057eb2d0f7bda55f6c9fa3a",
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "b89d4a02c1b08fb51999e1b28bec8b911267375eca5cf39c73e04955511a5f17",
-        "packages/vue-hotkeys/src/useHotkey.ts": "c580c5a667ab775ee54ceba161d8239ed324e89b7c7f861275f43834a1bb4254",
+        "packages/vue-hotkeys/src/useHotkey.ts": "4b6c298cf6d0a3625817f15926284e16fe151a2e2e9df13b32a056cda0b06d5f",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "219ded7bd27e250567817a9e74cb6c0032a58c1da6a6be81e820f4a67ab6c8c7"
       },
-      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "head": "8fd822ab1d7f9896248c3c87c88ce9af64123067",
       "outcome": "no-change",
-      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
-      "evidence": [
-        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: packages/vue-hotkeys/src/useHotkey.ts"
-      ]
+      "reason": "Vue keeps kind-specific options for a hotkey per platform that mixes chords and sequences, and two type tests were added. No skill covers this case.",
+      "evidence": ["Changed files: packages/vue-hotkeys/src/useHotkey.ts"]
     },
     "planning:_artifacts": {
-      "fingerprint": "979547f1acdbbf4ac13a97986d1f58932204d0e4bb75bb9ace8dec4e8ad6edc6",
+      "fingerprint": "502aa68b2292f7a5ba28896d8c98a0b5a750befa8810b1e8a32da5f09b82ca86",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a2a642e6d4870485210bda93518dd74564757b387afb9526fefaf43b5127fce8",
         "_artifacts/skill_spec.md": "fa4d4072fea3ba4de7aad126caae39ec88c659092ea1435da9c6bc279bfa628d",
@@ -403,16 +401,14 @@
         "packages/vue-hotkeys/src/HotkeysProvider.tsx": "c7b37b66dc4310be828619997ced75f1b6e4f6a8d7606bf3404c5f8abc5f2528",
         "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "2cc7eaec4d348401d36c7b1a06903e91b13ee41c3057eb2d0f7bda55f6c9fa3a",
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "b89d4a02c1b08fb51999e1b28bec8b911267375eca5cf39c73e04955511a5f17",
-        "packages/vue-hotkeys/src/useHotkey.ts": "c580c5a667ab775ee54ceba161d8239ed324e89b7c7f861275f43834a1bb4254",
+        "packages/vue-hotkeys/src/useHotkey.ts": "4b6c298cf6d0a3625817f15926284e16fe151a2e2e9df13b32a056cda0b06d5f",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "219ded7bd27e250567817a9e74cb6c0032a58c1da6a6be81e820f4a67ab6c8c7"
       },
-      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "head": "8fd822ab1d7f9896248c3c87c88ce9af64123067",
       "outcome": "no-change",
-      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
-      "evidence": [
-        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: packages/alpine-hotkeys/src/createHotkeysScope.ts, packages/angular-hotkeys/src/injectHotkey.ts, packages/lit-hotkeys/src/controllers/hotkey.ts"
-      ]
+      "reason": "Vue keeps kind-specific options for a hotkey per platform that mixes chords and sequences, and two type tests were added. No skill covers this case.",
+      "evidence": ["Changed files: packages/vue-hotkeys/src/useHotkey.ts"]
     },
     "source:.changeset/intent-skills.md": {
       "fingerprint": "a3f3a7466ee28fed505a518e9cd18cfda96a2282d207d73317b00d60b4430f62",
@@ -3825,15 +3821,15 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/framework/vue/reference/interfaces/HotkeysProviderOptions.md": {
-      "fingerprint": "bf9cdac4c2b291ccf54093c95343f059fd2f866ee332ad7d345b94bbf5981f83",
+      "fingerprint": "b203f1c3940d83c500695bbcaa4ffe3eebf3d1d44f975b6eb0726ee69f35092a",
       "snapshot": {
-        "docs/framework/vue/reference/interfaces/HotkeysProviderOptions.md": "811ab001e22ed6561b2af6a8128e92fac840a683710b579688fefadf0d929ea4"
+        "docs/framework/vue/reference/interfaces/HotkeysProviderOptions.md": "62bb7b2b86ca1343f6c59845dcae111c7587e6260fd0d6932f7b515d9d458505"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "8fd822ab1d7f9896248c3c87c88ce9af64123067",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Vue keeps kind-specific options for a hotkey per platform that mixes chords and sequences, and two type tests were added. No skill covers this case.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed files: docs/framework/vue/reference/interfaces/HotkeysProviderOptions.md"
       ]
     },
     "source:docs/framework/vue/reference/interfaces/ProvideHotkeysContextOptions.md": {
@@ -6943,15 +6939,15 @@
       "evidence": ["Core 2,001 tests, adapter suites, e2e"]
     },
     "source:docs/framework/vue/reference/functions/useHotkey.md": {
-      "fingerprint": "5f019903bc3843836e83292c3c8b74eee9017e4f4c0a4e2a53170118d1540089",
+      "fingerprint": "1d1f0c5c47f02b4b75d3ad91986766adeba9203086dc6ad5a7ef75014afa3870",
       "snapshot": {
-        "docs/framework/vue/reference/functions/useHotkey.md": "50eae00ba157b2d066619dc65b9c1e5b0713f45682fb4260a0a137cb22f6daad"
+        "docs/framework/vue/reference/functions/useHotkey.md": "30bbf4682d878f0be482de1dccd0e7cb3ef9db99d8dc0222a7f11bb4c4c5e87b"
       },
-      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "head": "8fd822ab1d7f9896248c3c87c88ce9af64123067",
       "outcome": "no-change",
-      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
+      "reason": "Vue keeps kind-specific options for a hotkey per platform that mixes chords and sequences, and two type tests were added. No skill covers this case.",
       "evidence": [
-        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/vue/reference/functions/useHotkey.md"
+        "Changed files: docs/framework/vue/reference/functions/useHotkey.md"
       ]
     },
     "source:docs/framework/vue/reference/functions/useHotkeyRecorder.md": {
@@ -6967,16 +6963,15 @@
       ]
     },
     "source:docs/framework/vue/reference/functions/useHotkeys.md": {
-      "fingerprint": "7a7fd0265d97942d0f15d851ea3196a26b6b7ab33dcbc84317c858d1a8343e78",
+      "fingerprint": "a5b5e027a89cc393a049dd6e52eeb135eacbef0e1394a48e916aafcbf54a99a9",
       "snapshot": {
-        "docs/framework/vue/reference/functions/useHotkeys.md": "aac2297dfe9963653d38b66f6c5e71fbdefc45c36c52d86d93a3b703983d92af"
+        "docs/framework/vue/reference/functions/useHotkeys.md": "a2def5ed58e6ccb274864a348f77b3592b9fce7e2877e87580f35eca1e14ac78"
       },
-      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "head": "8fd822ab1d7f9896248c3c87c88ce9af64123067",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs from the changed JSDoc and types; the guidance it reflects is reviewed under the app-hotkeys and hotkeys-core skills.",
+      "reason": "Vue keeps kind-specific options for a hotkey per platform that mixes chords and sequences, and two type tests were added. No skill covers this case.",
       "evidence": [
-        "docs/framework/vue/reference/functions/useHotkeys.md",
-        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+        "Changed files: docs/framework/vue/reference/functions/useHotkeys.md"
       ]
     },
     "source:docs/framework/vue/reference/interfaces/VueHotkeyRecorder.md": {
@@ -13040,75 +13035,75 @@
       ]
     },
     "source:docs/framework/vue/reference/type-aliases/UseAppHotkeyOptions.md": {
-      "fingerprint": "40cdaf0f6b47c031a65c20098ca710fcd80bde36e84fbe74a0e88449522929fa",
+      "fingerprint": "9c8d03cb9910fb6fabe7ae7185123bf8a0571ccd395bdad19bfba428edcf84c4",
       "snapshot": {
-        "docs/framework/vue/reference/type-aliases/UseAppHotkeyOptions.md": "01b563068ed2ccc5d71b3da6078647d03d2f4bae3bd06370e6aa8e5b2815fe72"
+        "docs/framework/vue/reference/type-aliases/UseAppHotkeyOptions.md": "a88662d020945f66c69d990ba64766300ab83758591053db651dae2fc29955bf"
       },
-      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "head": "8fd822ab1d7f9896248c3c87c88ce9af64123067",
       "outcome": "no-change",
-      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
+      "reason": "Vue keeps kind-specific options for a hotkey per platform that mixes chords and sequences, and two type tests were added. No skill covers this case.",
       "evidence": [
-        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/vue/reference/type-aliases/UseAppHotkeyOptions.md"
+        "Changed files: docs/framework/vue/reference/type-aliases/UseAppHotkeyOptions.md"
       ]
     },
     "source:docs/framework/vue/reference/type-aliases/UseHotkeyChordOptions.md": {
-      "fingerprint": "185e0d26c9c01d6f71e019317fb467663c8e58e38f361e350042c0781248076e",
+      "fingerprint": "d1507479633b68620d4c4565607b68ded6a841296c65e42931a188f2ac6bc95d",
       "snapshot": {
-        "docs/framework/vue/reference/type-aliases/UseHotkeyChordOptions.md": "8293dbd1540e0ca17dc2a2bad2c5a05cd009f8ed5aa730fc630bff16d5801865"
+        "docs/framework/vue/reference/type-aliases/UseHotkeyChordOptions.md": "0cd34d0f3208f965948c05f8548180bf4baa3d64fe3c38d367c3b7f648e3019a"
       },
-      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "head": "8fd822ab1d7f9896248c3c87c88ce9af64123067",
       "outcome": "no-change",
-      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
+      "reason": "Vue keeps kind-specific options for a hotkey per platform that mixes chords and sequences, and two type tests were added. No skill covers this case.",
       "evidence": [
-        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/vue/reference/type-aliases/UseHotkeyChordOptions.md"
+        "Changed files: docs/framework/vue/reference/type-aliases/UseHotkeyChordOptions.md"
       ]
     },
     "source:docs/framework/vue/reference/type-aliases/UseHotkeyCommonOptions.md": {
-      "fingerprint": "a1f26a5152ebbb4b5a2ecb7c24fad94422b8cccfaaef925205e54cff10244e4f",
+      "fingerprint": "f492b253767fba9bf5bbcf3288a2c764312611c7dc01948424a50be31188adc1",
       "snapshot": {
-        "docs/framework/vue/reference/type-aliases/UseHotkeyCommonOptions.md": "d4d8928db5e41efd4b6f637496f78382f44ada64370d5f0c2d6c274f35ae969c"
+        "docs/framework/vue/reference/type-aliases/UseHotkeyCommonOptions.md": "bbc37834d32928aa5a1458867830661f8d49e743f8caff9999ba0c1b38254d2a"
       },
-      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "head": "8fd822ab1d7f9896248c3c87c88ce9af64123067",
       "outcome": "no-change",
-      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
+      "reason": "Vue keeps kind-specific options for a hotkey per platform that mixes chords and sequences, and two type tests were added. No skill covers this case.",
       "evidence": [
-        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/vue/reference/type-aliases/UseHotkeyCommonOptions.md"
+        "Changed files: docs/framework/vue/reference/type-aliases/UseHotkeyCommonOptions.md"
       ]
     },
     "source:docs/framework/vue/reference/type-aliases/UseHotkeyOptions.md": {
-      "fingerprint": "b4c5cba7719748ab60c316ee7dccfd200f677760f8f12d89f1e95c050fc87e21",
+      "fingerprint": "e26daf870aab79af5c6ee6190c32d5503d8b4954a86be82b6abcb38e40aee96c",
       "snapshot": {
-        "docs/framework/vue/reference/type-aliases/UseHotkeyOptions.md": "4c6d04c768b7b11292400010d6ce6ea2ef59cb296d41a2b950a28b6f29a9f479"
+        "docs/framework/vue/reference/type-aliases/UseHotkeyOptions.md": "f32435214317edeb42b2045f552e02dcb639936f668a8911ee844dcb2d6bc875"
       },
-      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "head": "8fd822ab1d7f9896248c3c87c88ce9af64123067",
       "outcome": "no-change",
-      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
+      "reason": "Vue keeps kind-specific options for a hotkey per platform that mixes chords and sequences, and two type tests were added. No skill covers this case.",
       "evidence": [
-        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/vue/reference/type-aliases/UseHotkeyOptions.md"
+        "Changed files: docs/framework/vue/reference/type-aliases/UseHotkeyOptions.md"
       ]
     },
     "source:docs/framework/vue/reference/type-aliases/UseHotkeyOptionsFor.md": {
-      "fingerprint": "3d3dc6ed4cd76a96ad3022b11392640e14f21f80974181d40f9e43cf84b04cdb",
+      "fingerprint": "a3fcfbf19c877745bf18c6ea6dcc17fceb0af274204637e7e9b737e493f18014",
       "snapshot": {
-        "docs/framework/vue/reference/type-aliases/UseHotkeyOptionsFor.md": "0b0bcc7f316e73386b3c47189e0854bcbd6217fa8a157dedced1adebe3064884"
+        "docs/framework/vue/reference/type-aliases/UseHotkeyOptionsFor.md": "9f4d8cde8d44ab729ea4fcb3391be15fa02b570a42099bea5618d83b69b0fc87"
       },
-      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "head": "8fd822ab1d7f9896248c3c87c88ce9af64123067",
       "outcome": "no-change",
-      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
+      "reason": "Vue keeps kind-specific options for a hotkey per platform that mixes chords and sequences, and two type tests were added. No skill covers this case.",
       "evidence": [
-        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/vue/reference/type-aliases/UseHotkeyOptionsFor.md"
+        "Changed files: docs/framework/vue/reference/type-aliases/UseHotkeyOptionsFor.md"
       ]
     },
     "source:docs/framework/vue/reference/type-aliases/UseHotkeySequenceOptions.md": {
-      "fingerprint": "c6fd6e9364a9eddacefdf54fbd6c95305e7ae16a7cb4025e5725e80773bc44fe",
+      "fingerprint": "7b4fce012c5430699fe4356466d1e0bc3880b3c9ef16225396fe9e20371e339f",
       "snapshot": {
-        "docs/framework/vue/reference/type-aliases/UseHotkeySequenceOptions.md": "c03f6289385af448ea4d3fff8252d4d6e4829d999970b691db216a2e2c19ce5d"
+        "docs/framework/vue/reference/type-aliases/UseHotkeySequenceOptions.md": "3eb2251cf036f2e60eb02f0e421b74131a56ac16f9ae8482a2bfcd8f990e7234"
       },
-      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "head": "8fd822ab1d7f9896248c3c87c88ce9af64123067",
       "outcome": "no-change",
-      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
+      "reason": "Vue keeps kind-specific options for a hotkey per platform that mixes chords and sequences, and two type tests were added. No skill covers this case.",
       "evidence": [
-        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: docs/framework/vue/reference/type-aliases/UseHotkeySequenceOptions.md"
+        "Changed files: docs/framework/vue/reference/type-aliases/UseHotkeySequenceOptions.md"
       ]
     },
     "source:docs/framework/vue/reference/type-aliases/UseHotkeyTarget.md": {
@@ -15277,16 +15272,14 @@
       ]
     },
     "source:examples/react/useHotkey/src/index.tsx": {
-      "fingerprint": "cc6f8c3a239b8239ba3d18273112f238ebd8030e386b2207057f06c1372e4e5f",
+      "fingerprint": "2d26292ad680d56e98537f876609c9cf3b2f14c68c53c6c439c48f8544be8341",
       "snapshot": {
-        "examples/react/useHotkey/src/index.tsx": "dace64b9636cb89b490cb12692be81bc6e0cf6798a435adb8debd746bce36f23"
+        "examples/react/useHotkey/src/index.tsx": "ee8d3da4021073d2a3caeacd2abba81cfdfc8f64663fae0ff819b021cada9a63"
       },
-      "head": "27ef8ea682746be8dace7501e7a0230a7a3ceffb",
+      "head": "8fd822ab1d7f9896248c3c87c88ce9af64123067",
       "outcome": "no-change",
-      "reason": "Each adapter's hotkey function merged its two overloads into one signature so type errors land on the hotkey. Call syntax, accepted values and options are unchanged, so the skill's guidance and examples still hold.",
-      "evidence": [
-        "Existing type tests for hotkeys and app hotkey options pass unchanged in every adapter. Changed files: examples/react/useHotkey/src/index.tsx"
-      ]
+      "reason": "Vue keeps kind-specific options for a hotkey per platform that mixes chords and sequences, and two type tests were added. No skill covers this case.",
+      "evidence": ["Changed files: examples/react/useHotkey/src/index.tsx"]
     },
     "source:examples/react/useHotkey/vite.config.ts": {
       "fingerprint": "dfc359fc5dfbf8cbe104151c28d4e8d7a85e53cf36c99b74d8b65682862614af",
@@ -19898,13 +19891,13 @@
       "evidence": ["No skill references this file"]
     },
     "source:packages/vue-hotkeys/tests/composable-types.test.ts": {
-      "fingerprint": "58b7f62f369ad05e08e6a6eb2b929137b115bcd179258b8d448058ce2936b9dd",
+      "fingerprint": "7687cea1f4541e9866e5e77d1210641afff1ad0f214ac7bfc23ed7530b00915f",
       "snapshot": {
-        "packages/vue-hotkeys/tests/composable-types.test.ts": "5d9638929c3346373a8792dd04fbd43f05ee0290f0ccc37e1e9ebf7df755a6aa"
+        "packages/vue-hotkeys/tests/composable-types.test.ts": "f28bad5a55d64940cee9b45cddb166c17d1f0fbc7ea5f745f2cce644953efb02"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "8fd822ab1d7f9896248c3c87c88ce9af64123067",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "Vue keeps kind-specific options for a hotkey per platform that mixes chords and sequences, and two type tests were added. No skill covers this case.",
       "evidence": [
         "Changed files: packages/vue-hotkeys/tests/composable-types.test.ts"
       ]
@@ -19942,15 +19935,15 @@
       "evidence": ["e2e/layouts/alt-graph.spec.ts"]
     },
     "source:packages/alpine-hotkeys/tests/app-hotkeys.test.ts": {
-      "fingerprint": "058b998111701e0eba1f8bed741d5621f47e619016fe1193a42ea382edb09a50",
+      "fingerprint": "97ee091a060a2f6f937068e088f71ea39b01783983dda20bbdd50969301fb077",
       "snapshot": {
-        "packages/alpine-hotkeys/tests/app-hotkeys.test.ts": "bc145442926955a2d5248b27f5a27ce877c13caa79fbf99f3b8e88d6f8b8db3f"
+        "packages/alpine-hotkeys/tests/app-hotkeys.test.ts": "3c34c18aa577a62696584ded42ac7ea51bb2cd6e5194e497317a0b121ec866a0"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "8fd822ab1d7f9896248c3c87c88ce9af64123067",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "Vue keeps kind-specific options for a hotkey per platform that mixes chords and sequences, and two type tests were added. No skill covers this case.",
       "evidence": [
-        "Changed files: packages/alpine-hotkeys/tests/app-hotkeys.test.ts. test:types passes for every package and example."
+        "Changed files: packages/alpine-hotkeys/tests/app-hotkeys.test.ts"
       ]
     },
     "source:packages/angular-hotkeys/tests/change-detection.test.ts": {

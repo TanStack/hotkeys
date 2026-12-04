@@ -116,6 +116,13 @@ describe('app hotkeys', () => {
     expect(registrations()).toHaveLength(4)
     // Checked by the compiler only.
     void (() => {
+      hotkeys.createHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, () => {}, {
+        requireReset: true,
+      })
+      const declared = defineAppHotkeys({ home: { hotkey: ['G', 'H'] } })
+      hotkeys.createHotkey(declared.home, () => {}, { timeout: 500 })
+      // @ts-expect-error timeout applies only to sequences
+      hotkeys.createHotkey({ default: 'Mod+Y' }, () => {}, { timeout: 500 })
       // @ts-expect-error macos is not a platform
       hotkeys.createHotkey({ default: 'Mod+Y', macos: 'Mod+J' }, () => {})
     })

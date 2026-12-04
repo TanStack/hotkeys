@@ -29,11 +29,17 @@ export type UseHotkeyTarget = MaybeRefOrGetter<
   Target | ComponentPublicInstance | null | undefined
 >
 
-/** Lets `enabled` be a ref or getter. */
-type WithReactiveEnabled<TOptions> = Omit<TOptions, 'enabled'> & {
-  /** Whether the hotkey is active. Can be a ref, getter, or boolean. Defaults to true. */
-  enabled?: MaybeRefOrGetter<boolean>
-}
+/**
+ * Lets `enabled` be a ref or getter. Applied to each member of a union, so a
+ * hotkey per platform that mixes chords and sequences keeps both kinds'
+ * options.
+ */
+type WithReactiveEnabled<TOptions> = TOptions extends unknown
+  ? Omit<TOptions, 'enabled'> & {
+      /** Whether the hotkey is active. Can be a ref, getter, or boolean. Defaults to true. */
+      enabled?: MaybeRefOrGetter<boolean>
+    }
+  : never
 
 /** Options shared by chords and sequences. */
 export type UseHotkeyOptions = WithReactiveEnabled<

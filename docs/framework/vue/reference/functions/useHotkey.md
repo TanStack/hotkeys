@@ -13,7 +13,7 @@ function useHotkey<T>(
 ): void;
 ```
 
-Defined in: [useHotkey.ts:85](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L85)
+Defined in: [useHotkey.ts:91](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L91)
 
 Vue composable for registering a hotkey: a chord such as `'Mod+S'`, a
 sequence such as `['G', 'G']`, or an app hotkey from `defineAppHotkeys`.
@@ -43,7 +43,7 @@ declared meta and options, and registers nothing while unbound.
 
 ### options?
 
-`MaybeRefOrGetter`\<\[`T`\] *extends* \[`AppHotkey`\<`string`, `AppHotkeyBinding`\>\] ? [`UseAppHotkeyOptions`](../type-aliases/UseAppHotkeyOptions.md)\<`Extract`\<`T`, `AppHotkey`\<`string`, `AppHotkeyBinding`\>\>\> : [`UseHotkeyOptionsFor`](../type-aliases/UseHotkeyOptionsFor.md)\<`T`\>\>
+`MaybeRefOrGetter`\<\[`T`\] *extends* \[`AppHotkey`\<`string`, `AppHotkeyBinding`\>\] ? `WithReactiveEnabled`\<`AdapterAppHotkeyOptions`\<`Extract`\<`T`, `AppHotkey`\<`string`, `AppHotkeyBinding`\>\>, [`UseHotkeyTarget`](../type-aliases/UseHotkeyTarget.md)\>\> : `WithReactiveEnabled`\<`AdapterOptionsFor`\<`T`, [`UseHotkeyTarget`](../type-aliases/UseHotkeyTarget.md)\>\>\>
 
 ## Returns
 

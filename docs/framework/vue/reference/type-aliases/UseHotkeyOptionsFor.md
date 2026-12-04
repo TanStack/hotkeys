@@ -9,7 +9,7 @@ title: UseHotkeyOptionsFor
 type UseHotkeyOptionsFor<T> = WithReactiveEnabled<AdapterOptionsFor<T, UseHotkeyTarget>>;
 ```
 
-Defined in: [useHotkey.ts:59](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L59)
+Defined in: [useHotkey.ts:65](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L65)
 
 The options type for a hotkey: chord options for chords, sequence options for sequences.
 
