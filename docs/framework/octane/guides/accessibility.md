@@ -100,6 +100,12 @@ A hotkey with an element `target` fires only while focus is inside that element.
 
 List every shortcut in a [cheat sheet](./cheat-sheet-ui-helpers), and show [modifier hints](./hotkey-hints) while a modifier is held. For physical-key bindings, use `useFormatForDisplay()` so labels match the user's keyboard layout (see [Keyboard layouts](./keyboard-layouts)).
 
+## Keep labels in order on right-to-left pages
+
+On a page with `dir="rtl"`, the browser displays many visible labels in reverse order, and it mirrors brackets. `Ctrl+[` displays as `]+Ctrl`, which names a different key. Set `dir="ltr"` on the `<kbd>` that holds the label. Where the label is part of a longer string, such as a `placeholder`, pass `isolate: true` to the display formatter. See [Keep labels in order on right-to-left pages](./formatting-display#keep-labels-in-order-on-right-to-left-pages).
+
+`aria-keyshortcuts` needs neither. The browser doesn't display the attribute, so pass it the value from the ARIA formatter unchanged.
+
 ## Leave assistive technology its keys
 
 Screen readers use single keys in browse mode and handle them before the page sees them. NVDA, for example, moves by heading with `H` and by link with `K`. Use `Mod` chords for app-wide actions, and reserve single-key shortcuts for focused widgets or an opt-in setting. Avoid binding browser or system shortcuts such as `Mod+L` or `Mod+W`.

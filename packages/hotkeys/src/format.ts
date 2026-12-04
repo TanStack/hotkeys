@@ -111,6 +111,10 @@ export type DisplayHotkey =
  * Sequence steps are formatted individually and joined with `sequenceSeparator`
  * (a space by default).
  *
+ * On a right-to-left page, the browser can display a label in reverse order.
+ * Set `dir="ltr"` on the label's element, or pass `isolate` where the label
+ * is part of a longer string.
+ *
  * A key reported by a `KeyboardEvent`, such as a held key from
  * `KeyStateTracker`, can be outside the key types: pass it as `{ key }`.
  *
@@ -137,6 +141,9 @@ export type DisplayHotkey =
  *
  * formatForDisplay(['G', 'H'])
  * // Returns: 'G H'
+ *
+ * formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
+ * // Returns: 'Ctrl+[' between U+2066 and U+2069
  * ```
  */
 export function formatForDisplay(
@@ -163,14 +170,35 @@ export function formatForDisplay(
     const steps = (hotkey as ReadonlyArray<DisplayHotkeyChord>).map((step) =>
       formatChordParts(step, options),
     )
-    return options.parts
-      ? steps
-      : steps
-          .map((parts) => parts.join(chordSeparator(options)))
-          .join(options.sequenceSeparator ?? ' ')
+    if (options.parts) return steps
+    const labels = steps.map((parts) => parts.join(chordSeparator(options)))
+    const separator = options.sequenceSeparator ?? ' '
+    // One isolate keeps a chord in order, but two steps that are both
+    // right-to-left letters would still swap, so each step gets its own.
+    // A right-to-left separator would swap the steps between two of them,
+    // so the separator gets its own too.
+    return isolateLabel(
+      labels.length > 1
+        ? labels
+            .map((label) => isolateLabel(label, options))
+            .join(isolateLabel(separator, options))
+        : labels.join(separator),
+      options,
+    )
   }
   const parts = formatChordParts(hotkey as DisplayHotkeyChord, options)
-  return options.parts ? parts : parts.join(chordSeparator(options))
+  return options.parts
+    ? parts
+    : isolateLabel(parts.join(chordSeparator(options)), options)
+}
+
+/**
+ * Wraps a label in U+2066 LEFT-TO-RIGHT ISOLATE and U+2069 POP DIRECTIONAL
+ * ISOLATE when `isolate` is set, so right-to-left text around the label
+ * can't reorder its keys or mirror its brackets.
+ */
+function isolateLabel(label: string, options: FormatDisplayOptions): string {
+  return options.isolate && label ? `\u2066${label}\u2069` : label
 }
 
 /** Detects the platform for a label, warning in development on a server. */
@@ -304,6 +332,17 @@ export interface FormatDisplayOptions {
   separatorToken?: string | null
   /** Separator between sequence steps. Default: a space. */
   sequenceSeparator?: string
+  /**
+   * Wrap the label in the invisible Unicode characters U+2066 and U+2069,
+   * which keep its keys in left-to-right order inside right-to-left text.
+   * Each step of a sequence and each separator between steps is wrapped
+   * too. Use it on a right-to-left page
+   * where the label is part of a longer string, such as a `placeholder` or
+   * the text of an `<option>`. Where the label has its own element, set
+   * `dir="ltr"` on that element instead. Has no effect with `parts: true`.
+   * Default: false.
+   */
+  isolate?: boolean
 }
 
 /** Options for formatting a hotkey for `aria-keyshortcuts`. */

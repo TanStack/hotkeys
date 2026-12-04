@@ -184,6 +184,13 @@ skills:
         source: src/platform.ts; probe on 2026-10-18
         priority: MEDIUM
         status: active
+      - mistake: Rendering a label on a right-to-left page without dir="ltr"
+        mechanism: On a page with dir="rtl", the browser displays a label that starts or ends with a symbol or punctuation in reverse order and mirrors brackets, so Ctrl+[ displays as ]+Ctrl.
+        wrong_pattern: '<kbd>{formatForDisplay(''Mod+['')}</kbd> // on a dir="rtl" page'
+        correct_pattern: '<kbd dir="ltr">{formatForDisplay(''Mod+['')}</kbd>, or formatForDisplay(''Mod+['', { isolate: true }) inside a longer string'
+        source: src/format.ts; docs/framework/react/guides/formatting-display.md#keep-labels-in-order-on-right-to-left-pages; painted order read in Chromium, Firefox, and WebKit on 2026-12-03
+        priority: MEDIUM
+        status: active
   - name: app-hotkeys
     slug: app-hotkeys
     domain: app-hotkeys
