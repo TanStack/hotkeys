@@ -9,7 +9,7 @@ title: defineAppHotkeys
 function defineAppHotkeys<T>(definitions): DefinedAppHotkeys<T>;
 ```
 
-Defined in: [app-hotkeys.ts:434](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L434)
+Defined in: [app-hotkeys.ts:452](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L452)
 
 Declares every app hotkey up front, without registering any, so cheat
 sheets and settings screens can list hotkeys whose components have not

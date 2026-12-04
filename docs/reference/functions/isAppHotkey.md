@@ -9,7 +9,7 @@ title: isAppHotkey
 function isAppHotkey(value): value is AppHotkey<string, AppHotkeyBinding>;
 ```
 
-Defined in: [app-hotkeys.ts:477](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L477)
+Defined in: [app-hotkeys.ts:495](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L495)
 
 Whether a value is an app hotkey created by `defineAppHotkeys`.
 

@@ -542,6 +542,15 @@ describe('types found in review', () => {
     expect(defineAppHotkeys({ redo: { hotkey: redo } }).redo.hotkey).toEqual(
       redo,
     )
+    const either = {} as
+      | { default: 'Mod+Y'; macos: 'Mod+Shift+Z' }
+      | { default: 'Mod+Y'; windows: 'Mod+Shift+Y' }
+    const checkUnion = () =>
+      defineAppHotkeys({
+        // @ts-expect-error macos is not a platform
+        redo: { hotkey: either },
+      })
+    expect(checkUnion).toBeTypeOf('function')
     const typed: PlatformHotkeys<Hotkey> = { default: 'Mod+Y' }
     expect(defineAppHotkeys({ redo: { hotkey: typed } }).redo.hotkey).toEqual(
       typed,

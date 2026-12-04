@@ -266,9 +266,10 @@ type IsValidEntry<THotkey> = [THotkey] extends [null]
  * `default`, it names all three platforms or a `default`, and every entry is
  * a valid chord, sequence, or `null`.
  */
-type IsValidPlatformHotkeys<THotkey> = [keyof THotkey] extends [
-  HotkeyPlatform | 'default',
-]
+type IsValidPlatformHotkeys<THotkey> = [
+  // The keys of every member of a union, not only the keys they share.
+  THotkey extends unknown ? keyof THotkey : never,
+] extends [HotkeyPlatform | 'default']
   ? [THotkey] extends [
       { default: unknown } | { mac: unknown; windows: unknown; linux: unknown },
     ]
@@ -330,16 +331,33 @@ type ValidatedAppHotkeyInputs<T> = {
     ? IsValidHotkey<THotkey> extends true
       ? T[K] & AppHotkeyDeclarationDocs & ValidatedOptions<T[K], THotkey>
       : Omit<T[K], 'hotkey'> & {
-          hotkey: THotkey extends string | ReadonlyArray<unknown> | null
-            ? Hotkey | null
-            : // An object from a variable keeps extra keys, so name them.
-              PlatformHotkeys<Hotkey> & {
-                [P in Exclude<keyof THotkey, keyof PlatformHotkeys>]: never
-              }
+          hotkey: InvalidHotkeyFallback<THotkey>
         } & AppHotkeyDeclarationDocs &
           ValidatedOptions<T[K], THotkey>
     : never
 }
+
+/**
+ * What an invalid hotkey is checked against, so the error names the hotkey.
+ * An object from a variable keeps extra keys, so each key that
+ * `PlatformHotkeys` doesn't know becomes `never`, for every member of a union.
+ */
+type InvalidHotkeyFallback<THotkey> = (THotkey extends
+  | string
+  | ReadonlyArray<unknown>
+  | null
+  ? Hotkey | null
+  : PlatformHotkeys<Hotkey>) &
+  ([UnknownPlatformKeys<THotkey>] extends [never]
+    ? unknown
+    : { [P in UnknownPlatformKeys<THotkey>]: never })
+
+type UnknownPlatformKeys<THotkey> = THotkey extends
+  | string
+  | ReadonlyArray<unknown>
+  | null
+  ? never
+  : Exclude<keyof THotkey, keyof PlatformHotkeys>
 
 /**
  * The kind of a declared default hotkey; a one-step sequence is a chord. A

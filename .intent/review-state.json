@@ -67,14 +67,14 @@
       ]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "e88804caa17a065da3e2251aa0170f8306e6ef38a96fa5a90364c9337ca046a7",
+      "fingerprint": "56750eb97d9aaf75b4b1f9c8199ac5bce3bdce92bc5a8fd9d3eb4bec60fc61e0",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "3a3241f5b8f3f2f7d625aa2069b65f72c47a03f2425d243ab31d52a93f8b81f3",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "553ea5c656290be57190bd0e51aa5cf6858c3d6017199050c04176eab95e483d",
         "docs/framework/react/guides/custom-hotkey-recording.md": "a34ffc847cc182231a6b50754be4f6ee9f06e107a3599a74fd64cacca17b3d31",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "b64764207f1e74d0d20cffe61753c6fd932a177aebe8b420a22a71bdfd964d15",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "b77809c9b99f7b90917b57bc7b0baa999ad346ed82e6ad39d476438e504b40a1",
-        "packages/hotkeys/src/app-hotkeys.ts": "ac9d255cd1cd97b77f3c39718a0924a4c5b45daef36d53993cc4d4137c3a1a32",
+        "packages/hotkeys/src/app-hotkeys.ts": "c14b0e8c129c11a2b9767e1527f3cdda91c3ffae3fdd124e9390c87b28425e91",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
         "packages/hotkeys/src/hotkey-recorder.ts": "55c0e764812a4dd3907c915939904613fc3b7b66d967e09e5bedb754b143056a",
         "packages/react-hotkeys/tests/skills/shortcut-settings/fixture.tsx": "ecc6155241ebccca4ef4cd76e8925b3abeec73e9d88e6906bdf70e4c604788aa",
@@ -86,9 +86,9 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "ff9e66a4ce6985697386b768e14473ef3a4abc23",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "A defineAppHotkeys fallback type now accepts a hotkey typed as PlatformHotkeys<Hotkey>. No skill covers this type.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": ["Changed files: packages/hotkeys/src/app-hotkeys.ts"]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
@@ -276,7 +276,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "99f2b6854b8f1f97081865d90d6f4c141d1a57057371e7de601e502a43a18cd7",
+      "fingerprint": "2ea6fa0383b8ecb019e9679c5dd08089ae96d9f8e8a1d37d966254ae3dc6890f",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a2a642e6d4870485210bda93518dd74564757b387afb9526fefaf43b5127fce8",
         "_artifacts/skill_spec.md": "fa4d4072fea3ba4de7aad126caae39ec88c659092ea1435da9c6bc279bfa628d",
@@ -337,7 +337,7 @@
         "packages/hotkeys/skills/hotkeys-core/SKILL.md": "a8b9cce3e1844428f5be041478c7363c555faa4befdde286a84dfdae7832868b",
         "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1139da465c06e76ee1d489cb14fc3ce952011666b67f64855846805c241c2108",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
-        "packages/hotkeys/src/app-hotkeys.ts": "ac9d255cd1cd97b77f3c39718a0924a4c5b45daef36d53993cc4d4137c3a1a32",
+        "packages/hotkeys/src/app-hotkeys.ts": "c14b0e8c129c11a2b9767e1527f3cdda91c3ffae3fdd124e9390c87b28425e91",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
         "packages/hotkeys/src/hotkey-manager.ts": "fbf5e9a85a3e1704c8dc661ec9fe30087d41ed9cc30b8a8f8836e0ef84384f60",
         "packages/hotkeys/src/hotkey-recorder.ts": "55c0e764812a4dd3907c915939904613fc3b7b66d967e09e5bedb754b143056a",
@@ -407,9 +407,9 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "219ded7bd27e250567817a9e74cb6c0032a58c1da6a6be81e820f4a67ab6c8c7"
       },
-      "head": "ff9e66a4ce6985697386b768e14473ef3a4abc23",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "A defineAppHotkeys fallback type now accepts a hotkey typed as PlatformHotkeys<Hotkey>. No skill covers this type.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": ["Changed files: packages/hotkeys/src/app-hotkeys.ts"]
     },
     "source:.changeset/intent-skills.md": {
@@ -2373,91 +2373,91 @@
       ]
     },
     "source:docs/reference/classes/AppHotkeysStore.md": {
-      "fingerprint": "5d8c84a77464dd76f659c9d35f8d6828aabc8e8fa4d986b4105581fdf4bb6d13",
+      "fingerprint": "bc743e2136c8ecceaa91454206e107a49c1e41607c25649fae4682c3ac794501",
       "snapshot": {
-        "docs/reference/classes/AppHotkeysStore.md": "a2669188fd4939af2b976b243dec9753e46be1cc28b37b40abd3d10b12a5b0a9"
+        "docs/reference/classes/AppHotkeysStore.md": "b17469333e6d1ac5036a4b9378fbee8f1b19558a54089053b3b6b839f5bfcd26"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": ["Changed files: docs/reference/classes/AppHotkeysStore.md"]
     },
     "source:docs/reference/functions/defineAppHotkeys.md": {
-      "fingerprint": "41534f8a414810f3f2a2510375a53ef5d32fab7e194ce5998884437fe3075d10",
+      "fingerprint": "0243ba054b9cc24d293ace1d86f09d0572f9d02a53803941ecbc9054843aa3d6",
       "snapshot": {
-        "docs/reference/functions/defineAppHotkeys.md": "30cd36618fe1e46004a06c21be35e6a833d0615b175d0e16dcbe6ce37b9cb257"
+        "docs/reference/functions/defineAppHotkeys.md": "66937925fb032b46599db73a10c3411410f968a626c2d7fdd5829ad1b65109ec"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": [
         "Changed files: docs/reference/functions/defineAppHotkeys.md"
       ]
     },
     "source:docs/reference/functions/getAppHotkeyRegistrationOptions.md": {
-      "fingerprint": "9c75b9ec4fc6d56547e6f596dd79e333bd1aa120ac9790bdb019cae5ef71a19f",
+      "fingerprint": "3bd9bc57aeec3bc97a18aa294858464b3be157a46ccd78f39aaf1dc5afa2a83e",
       "snapshot": {
-        "docs/reference/functions/getAppHotkeyRegistrationOptions.md": "935f5a9c6b52ce955c0d812373b7779902b8b966645ec33e151cea56a8184cf1"
+        "docs/reference/functions/getAppHotkeyRegistrationOptions.md": "38bced567faaf264e980d7643525640ea070741726726d965d8c24c420fd7aa7"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": [
         "Changed files: docs/reference/functions/getAppHotkeyRegistrationOptions.md"
       ]
     },
     "source:docs/reference/functions/isAppHotkey.md": {
-      "fingerprint": "aa9fc31db392db52e01f28bd1b3d4695f1f4f0ea822bdc940bbac5ac7b984453",
+      "fingerprint": "23b63f0ff91c9ad7a30dab36a979bb3d573e050f0db77f65a9837dc2063f202f",
       "snapshot": {
-        "docs/reference/functions/isAppHotkey.md": "00eba919a29ad1bd76dbb4114fa9e7366673de7dfc0c7258cf5f98e77f8b0ac0"
+        "docs/reference/functions/isAppHotkey.md": "d8aa9156535238ff917af7a672db0429a4e78aa37c47c1fac0b457039acf3dae"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": ["Changed files: docs/reference/functions/isAppHotkey.md"]
     },
     "source:docs/reference/functions/isCustomHotkey.md": {
-      "fingerprint": "f21eec476307b70b9002fb03f166b5b6aa79bdd202efdec5107f303471792201",
+      "fingerprint": "e017fbec97d9601d3194e9980b6a5018e37f5704d367bf079709aa1b6956a92d",
       "snapshot": {
-        "docs/reference/functions/isCustomHotkey.md": "db367ea325f83a19803cca4b5fd55564d05f40d4511c14e54d53b150e2083d9f"
+        "docs/reference/functions/isCustomHotkey.md": "b43ad9fd327c2d2fec6526f6c2ed5db1535b095ce8cc4ad25903c48c49ea88b9"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": ["Changed files: docs/reference/functions/isCustomHotkey.md"]
     },
     "source:docs/reference/functions/provideAppHotkeys.md": {
-      "fingerprint": "b0410e5e508356253b959eadd4d7865fc97a6751c32a477182b880645bf0e529",
+      "fingerprint": "83620e9bb7def5d379994c8c18eb9a86348e18f8bb791f4eea185567386cc269",
       "snapshot": {
-        "docs/reference/functions/provideAppHotkeys.md": "2337b03159545d5066529b6d14df66b4875d91de1403e4c881954a0aa9edcd67"
+        "docs/reference/functions/provideAppHotkeys.md": "1172996aec057ad05f00800583a855b0935925a41dc1d8d7464cbe3210f953b1"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": [
         "Changed files: docs/reference/functions/provideAppHotkeys.md"
       ]
     },
     "source:docs/reference/functions/publishAppHotkeysStore.md": {
-      "fingerprint": "3919155813627cb8f0f76c0b908136b6a89b96fde9240642e806db6019c9d1dc",
+      "fingerprint": "926ed65139ab5ecb0bd21de4ab4333fb575c2c00f6c93c9628687f970435fa1a",
       "snapshot": {
-        "docs/reference/functions/publishAppHotkeysStore.md": "3206f2c486f335241f951a05a1e79bcbe5965a4054b3c8d48bf0b0da21f16586"
+        "docs/reference/functions/publishAppHotkeysStore.md": "7230089d82fa245077e2d308346e4908466d8d8d5399c473adb3731cbe59ceac"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": [
         "Changed files: docs/reference/functions/publishAppHotkeysStore.md"
       ]
     },
     "source:docs/reference/functions/resolveAppHotkey.md": {
-      "fingerprint": "61152dd4bd145ddd2d490244acb1964b5fa48d1f860bd985dbb2dd7ad42abeec",
+      "fingerprint": "331d91c73120b74a9076d3cbeba29ff63723fe20edb6fca78dc5c6c76eda3b69",
       "snapshot": {
-        "docs/reference/functions/resolveAppHotkey.md": "521f8f0b9ba1002abc8b984e4984caa539066ee615891b81bc8c3c8540ad11ad"
+        "docs/reference/functions/resolveAppHotkey.md": "efab289220a64d507ba011a7941351019d59c332b42b20d67c82358b1a6ab233"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": [
         "Changed files: docs/reference/functions/resolveAppHotkey.md"
       ]
@@ -2487,37 +2487,37 @@
       ]
     },
     "source:docs/reference/interfaces/AppHotkeyListItem.md": {
-      "fingerprint": "014a635394d3f12546a0c1d756bd9914b8add272e772b7c0d2145c177b12de74",
+      "fingerprint": "f9f69d5fcbe3716a83313566eb0e6c2823246cf9426b0f072d2a37bf35371137",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeyListItem.md": "f454af87278a6ae2b827c6e5af33872905d364ac9f792821aed4fa61bfb5861f"
+        "docs/reference/interfaces/AppHotkeyListItem.md": "96990f1c7a97498654cda99b0c882ebba850e9b2d2c95690264b9ea6e937ed86"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": [
         "Changed files: docs/reference/interfaces/AppHotkeyListItem.md"
       ]
     },
     "source:docs/reference/interfaces/AppHotkeysState.md": {
-      "fingerprint": "f643a7340e4990f1b06b21d7b239d28fe1a803216709c1c8b4f98bfd3d11c9da",
+      "fingerprint": "6626eb1cbd67aed36343d36fe63b65a98fd74ac5bfdc8b14055f32b93fe68bd2",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeysState.md": "7b9650dd95869e0e0ea9c3917ab572a1beed504291b932a13213e3e0fe654705"
+        "docs/reference/interfaces/AppHotkeysState.md": "8bb38514f1b7512917defdc00ddc4e7e20a864550e9eebc801a5057a5b5dcb46"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": [
         "Changed files: docs/reference/interfaces/AppHotkeysState.md"
       ]
     },
     "source:docs/reference/interfaces/AppHotkeysStoreOptions.md": {
-      "fingerprint": "6476577d824a9bab9dfcef22a835b3e76990038f018ead75c2e2af04f8346e67",
+      "fingerprint": "993d2957ddbb1d0d75069976675b491de909f1da845890b9d9162158d5d9c3da",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeysStoreOptions.md": "dda1209852b505f994fdfc8caf634f34359fb75b632c7e070bf53c7ebc3dbe99"
+        "docs/reference/interfaces/AppHotkeysStoreOptions.md": "62664d25f394a5db5fea187f646d9c815c3b9d11fae2a79f9346e50e5b065fc7"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": [
         "Changed files: docs/reference/interfaces/AppHotkeysStoreOptions.md"
       ]
@@ -2545,25 +2545,25 @@
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeyDefaultKind.md": {
-      "fingerprint": "320a39a5ff20ac1b888d3700aa027e60599fe9b7b7decacaa2b205b523714a46",
+      "fingerprint": "0aca48f26df6d617cdc71f0762040c895ec1ad164d2a23c126201665a8e74614",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyDefaultKind.md": "d100d8adbe5a32152c5a314f453960729ef2e629df64e719b76de4b491696eec"
+        "docs/reference/type-aliases/AppHotkeyDefaultKind.md": "3169b42f35a412bd11bd3af96f9663e7358966e13d1920f542d0370423258be1"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": [
         "Changed files: docs/reference/type-aliases/AppHotkeyDefaultKind.md"
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeyId.md": {
-      "fingerprint": "41992fc694ebda7d5a53e1944d330708dbffce130fcb39d2acfff8b0f9d2b566",
+      "fingerprint": "75110fa3e019a830cb98afc66adc2154f0007c0b8a70adb5e68b8c032095ea93",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyId.md": "52c5b632c11bfb9012137e78299a2b7cb38a41d75f546813c0cb8f640a92bb50"
+        "docs/reference/type-aliases/AppHotkeyId.md": "63d4aa8d3c98224785edd7b63b422aa0e2f35f7bd9338e00ac578f5eb69300ca"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": ["Changed files: docs/reference/type-aliases/AppHotkeyId.md"]
     },
     "source:docs/reference/type-aliases/AppHotkeyOptions.md": {
@@ -2591,13 +2591,13 @@
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeyStatus.md": {
-      "fingerprint": "cdb7d917055be7323cb575548f50c30f2eb0e661539fd0ef6ba1927d3641ad14",
+      "fingerprint": "e3f5053b5888049b66ee9d4aad7a0fcda76e05e038ddc50ed249091bcefe8ddf",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyStatus.md": "542d3bd7505e7275eebfdc5d3e6812166de47b8347f96bd74055b05789e2e061"
+        "docs/reference/type-aliases/AppHotkeyStatus.md": "ca25b4c8f50cd5b8946154def40c88f2192318d4437991cd8bab42cc3b075871"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": [
         "Changed files: docs/reference/type-aliases/AppHotkeyStatus.md"
       ]
@@ -2615,37 +2615,37 @@
       ]
     },
     "source:docs/reference/type-aliases/CustomHotkeys.md": {
-      "fingerprint": "909df44ba8734a3385e2e97a57eb51703eed691676b55b4e2bf85791e77c1daa",
+      "fingerprint": "d8ab4449cdc12d0dbb410a71eb1fdfdaa95f8b61b8f730e7771ac9ea7ff5b14f",
       "snapshot": {
-        "docs/reference/type-aliases/CustomHotkeys.md": "a8eb2c8caf83a16401b272a639dbac7c9648532b8b2e70b34286ccbd4dbec55d"
+        "docs/reference/type-aliases/CustomHotkeys.md": "a13071cc33455ca5590bb4cce986484f0796cb0321766eaec78b2b96f08eeade"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": [
         "Changed files: docs/reference/type-aliases/CustomHotkeys.md"
       ]
     },
     "source:docs/reference/type-aliases/DefinedAppHotkeys.md": {
-      "fingerprint": "4a3967418a400ad21152ef34d9589faf6fee24b96505747b57234c62814884ff",
+      "fingerprint": "13b7a7e7e33c92d5eed547a1144193d9cecffede343f24bc16a25cbe5f1c3f16",
       "snapshot": {
-        "docs/reference/type-aliases/DefinedAppHotkeys.md": "87881317073f10cb8b0ae50dce6d6da07cbd202c42e187eddadd22e99c8428cc"
+        "docs/reference/type-aliases/DefinedAppHotkeys.md": "58ce189212eb58d7e340533754d6b77a60ff14c38dce320af45606268e490e18"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": [
         "Changed files: docs/reference/type-aliases/DefinedAppHotkeys.md"
       ]
     },
     "source:docs/reference/type-aliases/RegisteredAppHotkeys.md": {
-      "fingerprint": "c4b81378cdd9c3701723e31d305203bd34b7dc00c8a8ed85284576c6758af4ce",
+      "fingerprint": "7b6c1be73b062dfb498351c1b917a1569263dbb7fc587676cf897452663f39f7",
       "snapshot": {
-        "docs/reference/type-aliases/RegisteredAppHotkeys.md": "23a12986735de47815d3b833ca325d494f19b2ac2ebde8b5e4df15d79e785c9d"
+        "docs/reference/type-aliases/RegisteredAppHotkeys.md": "2a924aff806f662b622c5ec4ec2cc6dc65c2a2d3feddb579cc2355dd3d672d78"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": [
         "Changed files: docs/reference/type-aliases/RegisteredAppHotkeys.md"
       ]
@@ -19912,13 +19912,13 @@
       "evidence": ["packages/vue-hotkeys/tests/provider-types.test.ts"]
     },
     "source:docs/reference/interfaces/RecordedKeyPresses.md": {
-      "fingerprint": "8606631daf4bacb7048575a2b12ace7fc9e11c9607ec6de644d81688dd9f4023",
+      "fingerprint": "6ed06be055e9195c53fb58dbf6e4e83555f939768d2cdac9b8237745a9d78313",
       "snapshot": {
-        "docs/reference/interfaces/RecordedKeyPresses.md": "7059ba6a8cccc9c8f727434185f7df3d4f8df3cc5ec1c4f8f8e898e788f28937"
+        "docs/reference/interfaces/RecordedKeyPresses.md": "fa9b3aae533cd46e70ee4f7d9e8c950c9535f1163d41fbf098d661961403e531"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": [
         "Changed files: docs/reference/interfaces/RecordedKeyPresses.md"
       ]
@@ -21325,13 +21325,13 @@
       ]
     },
     "source:docs/reference/interfaces/CustomHotkeyActions.md": {
-      "fingerprint": "fea09bc108ebda988975d04bd2cb3d30e45059519f28f563719bf26c1c2fb555",
+      "fingerprint": "810a2e2027f3c4db1b648e1bac55831966d3679f59ac11b4572027ee07cf0fb8",
       "snapshot": {
-        "docs/reference/interfaces/CustomHotkeyActions.md": "48e104cd7ef49ca5a6f82f3730a143943b8bc67198ea498b3447f86f953bffc6"
+        "docs/reference/interfaces/CustomHotkeyActions.md": "d26c1a6dcac78f54c492069e7aecca491b12138ac93c8de694973efe666daa2f"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": [
         "Changed files: docs/reference/interfaces/CustomHotkeyActions.md"
       ]
@@ -21407,13 +21407,13 @@
       ]
     },
     "source:docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": {
-      "fingerprint": "244b84baa47f22a182f8831ba34a719b5f24cd3108b3077b62105e40f9c4604d",
+      "fingerprint": "f4b75d7d7dce7045e2cfa932afadb333eaaabe83af61e47491636f2f0239758d",
       "snapshot": {
-        "docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": "579db692cdeed5855823ce5f7753a9b0356c5c0b05875b059a3a04d5dc86b771"
+        "docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": "b7d5516daecea07edca9362e7b494eb1fd8d569b581cf283ab2516d067e9fb0d"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": [
         "Changed files: docs/reference/type-aliases/RegisteredAppHotkeyListItem.md"
       ]
@@ -21677,25 +21677,25 @@
       "evidence": ["Core, adapter and e2e suites; battery 159/159"]
     },
     "source:docs/reference/adapter/functions/installAppHotkeysStore.md": {
-      "fingerprint": "7ef94e6606b17665e3757d07f823c2b7eab59e25281cbf91950140dc1830b0d1",
+      "fingerprint": "e9bdab26edc74eb0da383aba2c4f8311a6960fb9bf72ea58e6194e61d4e90e26",
       "snapshot": {
-        "docs/reference/adapter/functions/installAppHotkeysStore.md": "d49293380c22f052fe770f70e2452be94bcf9a2af5b8c8e53c8cf848445a2ccc"
+        "docs/reference/adapter/functions/installAppHotkeysStore.md": "ba574218fb2f6410821c39f01b5633b541c4aa099389d8ed3449b6b7091bc685"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": [
         "Changed files: docs/reference/adapter/functions/installAppHotkeysStore.md"
       ]
     },
     "source:docs/reference/functions/installAppHotkeysStore.md": {
-      "fingerprint": "b98b5bf1da597aa8c874540e92d1131db7536af3f47ce1480024fa4c3e7e47ad",
+      "fingerprint": "036c134c9be33558debc5064027e2a116b62b17ac322c147c1916f8f9d3916d8",
       "snapshot": {
-        "docs/reference/functions/installAppHotkeysStore.md": "d49293380c22f052fe770f70e2452be94bcf9a2af5b8c8e53c8cf848445a2ccc"
+        "docs/reference/functions/installAppHotkeysStore.md": "ba574218fb2f6410821c39f01b5633b541c4aa099389d8ed3449b6b7091bc685"
       },
-      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": [
         "Changed files: docs/reference/functions/installAppHotkeysStore.md"
       ]
@@ -26473,13 +26473,13 @@
       ]
     },
     "source:packages/hotkeys/tests/platform-hotkeys.test.ts": {
-      "fingerprint": "c470d336aac4b68e3697842b5e03c29ff907864be869d8df87b785a7add93bf8",
+      "fingerprint": "c9ab4074cf7f01a09749aadc19d725839f4698d6298e0cab477339e8d2a28b54",
       "snapshot": {
-        "packages/hotkeys/tests/platform-hotkeys.test.ts": "72e4d78c877295968b71293cf4bdc148341571b8fd8cc3c7c8a652e03a097905"
+        "packages/hotkeys/tests/platform-hotkeys.test.ts": "069ee5b66220500e2706e2f77578b4e2737c5b3db351285cd414122b307dd5a9"
       },
-      "head": "ff9e66a4ce6985697386b768e14473ef3a4abc23",
+      "head": "f83d225a86d0a43bf27ea737d245ccc0b2e591c1",
       "outcome": "no-change",
-      "reason": "A defineAppHotkeys fallback type now accepts a hotkey typed as PlatformHotkeys<Hotkey>. No skill covers this type.",
+      "reason": "defineAppHotkeys now checks the keys of every member of a union hotkey type. No skill covers this type.",
       "evidence": [
         "Changed files: packages/hotkeys/tests/platform-hotkeys.test.ts"
       ]
