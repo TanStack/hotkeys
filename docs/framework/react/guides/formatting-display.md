@@ -172,9 +172,9 @@ Where a label is part of a longer string, such as a `placeholder`, the text of a
 const placeholder = `${searchLabel} ${formatForDisplay('Mod+K', { isolate: true })}`
 ```
 
-`isolate: true` puts the invisible Unicode characters U+2066 and U+2069 around the label, and around each step of a sequence. The text between those two characters is a [left-to-right isolate](https://www.unicode.org/reports/tr9/#Explicit_Directional_Isolates), which the surrounding text can't reorder. The returned label contains the added characters, so it doesn't equal `'Ctrl+K'` in a comparison or a test assertion. `isolate` has no effect with `parts: true`.
+`isolate: true` puts the invisible Unicode characters U+2066 and U+2069 around the label. In a sequence, it also puts them around each step and each separator. The text between those two characters is a [left-to-right isolate](https://www.unicode.org/reports/tr9/#Explicit_Directional_Isolates), which the surrounding text can't reorder. The returned label contains the added characters, so it doesn't equal `'Ctrl+K'` in a comparison or a test assertion. `isolate` has no effect with `parts: true`.
 
-Inside `dir="ltr"`, a sequence still displays its steps in reverse order when each step's label is a right-to-left letter, such as `['[KeyA]', '[KeyS]']` on a Hebrew keyboard layout. For such a sequence, pass `isolate: true`.
+Inside `dir="ltr"`, a sequence still displays its steps in reverse order when each step's label is a right-to-left letter, such as `['[KeyA]', '[KeyS]']` on a Hebrew keyboard layout. For such a sequence, pass `isolate: true`. When you render it as keycaps, also set `dir="ltr"` on the element that wraps each step.
 
 On a left-to-right page, `dir="ltr"` and `isolate: true` put no label out of order, so a component that serves both directions can always set them.
 

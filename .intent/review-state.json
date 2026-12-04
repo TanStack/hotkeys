@@ -94,13 +94,13 @@
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "195744f7421ff08784487b6b98f166775d175d53d13aec872f9968bf8e0e4fa0",
+      "fingerprint": "88173b584e0b98b5200cdb0bc6df56085c0568a06910293bd4b752365c2ff4ac",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
         "docs/framework/react/guides/hotkeys.md": "14f8f41603cb30d71ae69a527b6f3d58c9ade5d9e1530818c56e4dd32bfcd7c0",
         "docs/framework/react/guides/sequences.md": "35a2042e6adb52cca5c10ad36a8cbe65783b38be3383af612f368007a5f4b724",
         "docs/guides/sensible-defaults.md": "02e5b795d853069118110f7889a90c2c3b9afdadae167b9d74b4e74ad4281ec7",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "51ac90afecf445f174937701ec26cf59a307af84bd484a8e0ee643f52f1cfcb0",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "b17531ccf9ff1eaa7fea03a12f5ef58de16be89f459d8772771dcb1db5c7ea30",
         "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1139da465c06e76ee1d489cb14fc3ce952011666b67f64855846805c241c2108",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
         "packages/hotkeys/src/hotkey-manager.ts": "004a43f4e82e78ece8aabecb61b43f45934c452c3f59f4a615c2622407fd933d",
@@ -115,13 +115,11 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "ec81379bf0e3a9950222cf8525f82f8abefeb6b46339550fd3a8622e61bf4f0d",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "9610d80e7add59f0433cbf210562ff8c481dc2c14371ce31c00a329d9ff1fedf"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "head": "4feeb216b6125804c55d949363dcbe5f301d172a",
       "outcome": "updated",
-      "reason": "formatForDisplay gained an isolate option for labels on right-to-left pages. The skill had no guidance on right-to-left pages, so its pitfall list gained one bullet: set dir=\"ltr\" on the label element, pass isolate: true inside a longer string, and do not use bdi.",
+      "reason": "Review round: isolate: true now also wraps each sequence separator, so a right-to-left separator keeps the step order. The hotkeys-core pitfall now says to pass isolate: true for sequences whose steps a layout can label with right-to-left letters. Checked in Chromium, Firefox, and WebKit.",
       "evidence": [
-        "packages/hotkeys/src/format.ts",
-        "packages/hotkeys/tests/format.test.ts",
-        "packages/hotkeys vitest run: 63 files, 2244 tests passed; nx run-many test:lib,test:types,test:eslint passed for every package; intent validate packages/hotkeys/skills passed. Painted order of 28 labels read in Chromium, Firefox, and WebKit on a dir=\"rtl\" page: 8 in written order as returned, 27 with dir=\"ltr\" on the kbd, 28 with isolate: true. Not run: fresh-consumer sessions."
+        "Changed: packages/hotkeys/skills/hotkeys-core/SKILL.md at 4feeb216b6125804c55d949363dcbe5f301d172a"
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
@@ -274,7 +272,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "c610437447405c7e3dabcc12b0da7ba94e35faa0233aa452bde0fc331355fe37",
+      "fingerprint": "49f042652fbfc8877037533fa08a928237f6c8ce672d7f9b6f7a29e95a44bf10",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a2a642e6d4870485210bda93518dd74564757b387afb9526fefaf43b5127fce8",
         "_artifacts/skill_spec.md": "fa4d4072fea3ba4de7aad126caae39ec88c659092ea1435da9c6bc279bfa628d",
@@ -332,7 +330,7 @@
         "packages/ember-hotkeys/src/useHotkeys.ts": "963345b3720ddefec8677b9b9d9dfa2b6346e22b32f9f2034d406b43e5c5ccf8",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "454b7d1321a4f4d1a5aa4dd363466fb3acdd5f85935daa519768dc0a64622bcd",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "b77809c9b99f7b90917b57bc7b0baa999ad346ed82e6ad39d476438e504b40a1",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "51ac90afecf445f174937701ec26cf59a307af84bd484a8e0ee643f52f1cfcb0",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "b17531ccf9ff1eaa7fea03a12f5ef58de16be89f459d8772771dcb1db5c7ea30",
         "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1139da465c06e76ee1d489cb14fc3ce952011666b67f64855846805c241c2108",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
         "packages/hotkeys/src/app-hotkeys.ts": "4620760d8409fb78a94319b6e52ca1a00c625121e29006fa1cef057fdeafa937",
@@ -405,11 +403,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "219ded7bd27e250567817a9e74cb6c0032a58c1da6a6be81e820f4a67ab6c8c7"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
-      "outcome": "no-change",
-      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "head": "4feeb216b6125804c55d949363dcbe5f301d172a",
+      "outcome": "updated",
+      "reason": "Review round: isolate: true now also wraps each sequence separator, so a right-to-left separator keeps the step order. The hotkeys-core pitfall now says to pass isolate: true for sequences whose steps a layout can label with right-to-left letters. Checked in Chromium, Firefox, and WebKit.",
       "evidence": [
-        "Changed: _artifacts/skill_spec.md, docs/framework/react/guides/cheat-sheet-ui-helpers.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+        "Changed: packages/hotkeys/skills/hotkeys-core/SKILL.md at 4feeb216b6125804c55d949363dcbe5f301d172a"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -6182,15 +6180,15 @@
       "evidence": ["packages/hotkeys/tests/key-tables.test.ts"]
     },
     "source:docs/framework/alpine/guides/formatting-display.md": {
-      "fingerprint": "d0e96bc3639f43cd50722d59a2398934459ca60db8b729d80d75cbd64464c18a",
+      "fingerprint": "4bf6560de5a2124a080472e8bb4d25e788dec8479b1bc16dc3f655e964749f68",
       "snapshot": {
-        "docs/framework/alpine/guides/formatting-display.md": "d575ef37200bf2c9b55f3894b6f9bd66b49430b30cec849a30ce80204acf20ec"
+        "docs/framework/alpine/guides/formatting-display.md": "72bd9645987110c6c5c0b63de0ee17478e26afbf17153b64756a14b106300d97"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
-      "outcome": "no-change",
-      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "head": "4feeb216b6125804c55d949363dcbe5f301d172a",
+      "outcome": "updated",
+      "reason": "Review round: isolate: true now also wraps each sequence separator, so a right-to-left separator keeps the step order. The hotkeys-core pitfall now says to pass isolate: true for sequences whose steps a layout can label with right-to-left letters. Checked in Chromium, Firefox, and WebKit.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+        "Changed: docs/framework/alpine/guides/formatting-display.md at 4feeb216b6125804c55d949363dcbe5f301d172a"
       ]
     },
     "source:docs/framework/alpine/guides/held-key-state-helpers.md": {
@@ -6204,15 +6202,15 @@
       "evidence": ["docs/framework/alpine/guides/held-key-state-helpers.md"]
     },
     "source:docs/framework/angular/guides/formatting-display.md": {
-      "fingerprint": "de76121f9be9aece20cb9c4d24df9c79eeebf272f42a513f4d4871c8cf5e56d4",
+      "fingerprint": "038a20225ada35d2d7c56794e33eaa20f13a1caac48d3f4111652e19e10dc2a1",
       "snapshot": {
-        "docs/framework/angular/guides/formatting-display.md": "e81747dcbc198df415ff6f432f150585d5168b673b47d7249cfd456f1c930739"
+        "docs/framework/angular/guides/formatting-display.md": "af622ad5569c06465987d23b132d8a112add715ab67198df02d56178b2f71199"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
-      "outcome": "no-change",
-      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "head": "4feeb216b6125804c55d949363dcbe5f301d172a",
+      "outcome": "updated",
+      "reason": "Review round: isolate: true now also wraps each sequence separator, so a right-to-left separator keeps the step order. The hotkeys-core pitfall now says to pass isolate: true for sequences whose steps a layout can label with right-to-left letters. Checked in Chromium, Firefox, and WebKit.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+        "Changed: docs/framework/angular/guides/formatting-display.md at 4feeb216b6125804c55d949363dcbe5f301d172a"
       ]
     },
     "source:docs/framework/angular/guides/held-key-state-helpers.md": {
@@ -6226,15 +6224,15 @@
       "evidence": ["docs/framework/angular/guides/held-key-state-helpers.md"]
     },
     "source:docs/framework/ember/guides/formatting-display.md": {
-      "fingerprint": "886b64976804b04baf1ffaa5a6956965afcb2ae09f105f42c8e72c6458503016",
+      "fingerprint": "69f88b5ec167e37e63dc94fe9567b1b66b4771f197581bc9d14b50fb5be5234f",
       "snapshot": {
-        "docs/framework/ember/guides/formatting-display.md": "f08c2e3704437eb056e5c12bee93a2c33415e2a94fb5819993af4b14a18ae247"
+        "docs/framework/ember/guides/formatting-display.md": "f6e88278091280c5279569974fa99625ba14b0dd789e27106212c2c60d2f4cbc"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
-      "outcome": "no-change",
-      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "head": "4feeb216b6125804c55d949363dcbe5f301d172a",
+      "outcome": "updated",
+      "reason": "Review round: isolate: true now also wraps each sequence separator, so a right-to-left separator keeps the step order. The hotkeys-core pitfall now says to pass isolate: true for sequences whose steps a layout can label with right-to-left letters. Checked in Chromium, Firefox, and WebKit.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+        "Changed: docs/framework/ember/guides/formatting-display.md at 4feeb216b6125804c55d949363dcbe5f301d172a"
       ]
     },
     "source:docs/framework/ember/guides/held-key-state-helpers.md": {
@@ -6248,27 +6246,27 @@
       "evidence": ["docs/framework/ember/guides/held-key-state-helpers.md"]
     },
     "source:docs/framework/lit/guides/formatting-display.md": {
-      "fingerprint": "961dbd2e45e0a5a6c61437ab46a5d2e011bd57da66f1566ff810e7052ea6e2f5",
+      "fingerprint": "9ff4a9fdc854dcd551c27be93b860fc59629e7a63dfd8a7fb42f1071b46884ac",
       "snapshot": {
-        "docs/framework/lit/guides/formatting-display.md": "4562c099f17b996951c00618d712a5f012716a67b8d9337d494db892163ea520"
+        "docs/framework/lit/guides/formatting-display.md": "67f0100a9c11e79375704fe681577397d685451bbd5157894217b2e42ac9b236"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
-      "outcome": "no-change",
-      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "head": "4feeb216b6125804c55d949363dcbe5f301d172a",
+      "outcome": "updated",
+      "reason": "Review round: isolate: true now also wraps each sequence separator, so a right-to-left separator keeps the step order. The hotkeys-core pitfall now says to pass isolate: true for sequences whose steps a layout can label with right-to-left letters. Checked in Chromium, Firefox, and WebKit.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+        "Changed: docs/framework/lit/guides/formatting-display.md at 4feeb216b6125804c55d949363dcbe5f301d172a"
       ]
     },
     "source:docs/framework/octane/guides/formatting-display.md": {
-      "fingerprint": "372b2088c7ff466b99d2cc5be221ebafa9bc0a6395e6539c4b25bd7b4a0cadeb",
+      "fingerprint": "943fedcb1ab99ad628be8c13b6d7c44ff340bbb320c1b99a967c314f049fa110",
       "snapshot": {
-        "docs/framework/octane/guides/formatting-display.md": "0d3652106c5652035286c714de261e9ef10a5e0d4bdbb491e4ceb41228cfc936"
+        "docs/framework/octane/guides/formatting-display.md": "0a4bd19ae26fe6b40ce1887d940f696b23cd4c4c6fdb825273ff3174a947dc9e"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
-      "outcome": "no-change",
-      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "head": "4feeb216b6125804c55d949363dcbe5f301d172a",
+      "outcome": "updated",
+      "reason": "Review round: isolate: true now also wraps each sequence separator, so a right-to-left separator keeps the step order. The hotkeys-core pitfall now says to pass isolate: true for sequences whose steps a layout can label with right-to-left letters. Checked in Chromium, Firefox, and WebKit.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+        "Changed: docs/framework/octane/guides/formatting-display.md at 4feeb216b6125804c55d949363dcbe5f301d172a"
       ]
     },
     "source:docs/framework/octane/guides/held-key-state-helpers.md": {
@@ -6282,15 +6280,15 @@
       "evidence": ["docs/framework/octane/guides/held-key-state-helpers.md"]
     },
     "source:docs/framework/preact/guides/formatting-display.md": {
-      "fingerprint": "e0b3a90b64277ea969d424141038e4889b381d9bcbc441e2c0f65f0d179816c6",
+      "fingerprint": "eed93c443d61a9a6f4c96a61eef9f3300a2cc2cfeadfd857a395412475240f3e",
       "snapshot": {
-        "docs/framework/preact/guides/formatting-display.md": "ced484544635021015cb0ed8e9a1b58ed7dba6525e02a91ce19784151ea2d993"
+        "docs/framework/preact/guides/formatting-display.md": "92ead21bd098718151b11ef7dda21b0a0303bcacc55c9579c0dffc92f6b14b64"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
-      "outcome": "no-change",
-      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "head": "4feeb216b6125804c55d949363dcbe5f301d172a",
+      "outcome": "updated",
+      "reason": "Review round: isolate: true now also wraps each sequence separator, so a right-to-left separator keeps the step order. The hotkeys-core pitfall now says to pass isolate: true for sequences whose steps a layout can label with right-to-left letters. Checked in Chromium, Firefox, and WebKit.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+        "Changed: docs/framework/preact/guides/formatting-display.md at 4feeb216b6125804c55d949363dcbe5f301d172a"
       ]
     },
     "source:docs/framework/preact/guides/held-key-state-helpers.md": {
@@ -6304,15 +6302,15 @@
       "evidence": ["docs/framework/preact/guides/held-key-state-helpers.md"]
     },
     "source:docs/framework/react/guides/formatting-display.md": {
-      "fingerprint": "0d84d0fe57f55085910b103b8b854c03e37af9543ca79c79a7eeed2f0b0fc2d1",
+      "fingerprint": "56cbe66bad5b7616edf45bf84ecc33d72f702f273710f4f1b83d2a8e198d9f73",
       "snapshot": {
-        "docs/framework/react/guides/formatting-display.md": "141c7246bfc75533e03125999bdad02211a3dc62f31d55cae7f1418038482633"
+        "docs/framework/react/guides/formatting-display.md": "0051705f4bb04e8d3468c458cbefb4d439fcd21442313acdc457954fcc140bef"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
-      "outcome": "no-change",
-      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "head": "4feeb216b6125804c55d949363dcbe5f301d172a",
+      "outcome": "updated",
+      "reason": "Review round: isolate: true now also wraps each sequence separator, so a right-to-left separator keeps the step order. The hotkeys-core pitfall now says to pass isolate: true for sequences whose steps a layout can label with right-to-left letters. Checked in Chromium, Firefox, and WebKit.",
       "evidence": [
-        "Changed: docs/framework/react/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+        "Changed: docs/framework/react/guides/formatting-display.md at 4feeb216b6125804c55d949363dcbe5f301d172a"
       ]
     },
     "source:docs/framework/react/guides/held-key-state-helpers.md": {
@@ -6326,15 +6324,15 @@
       "evidence": ["docs/framework/react/guides/held-key-state-helpers.md"]
     },
     "source:docs/framework/solid/guides/formatting-display.md": {
-      "fingerprint": "b1835f7f5e4dcc23f90067922d16d423b81fe22fd9e30c56d9e8f8fa70e8b2d0",
+      "fingerprint": "f7cb79eeeaf49d2ad4a22b1cb8c27dbcbcd17ea03f9bf39d83b2408bfc8807e8",
       "snapshot": {
-        "docs/framework/solid/guides/formatting-display.md": "7e652f701044aad5b0eacc75d71ed84b35a2835774dd56bdbdeadae2613293cb"
+        "docs/framework/solid/guides/formatting-display.md": "307b1b09ed5e15b7a55e218a8ece5cce559d3bae1531b8b677f65b4aee53ec79"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
-      "outcome": "no-change",
-      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "head": "4feeb216b6125804c55d949363dcbe5f301d172a",
+      "outcome": "updated",
+      "reason": "Review round: isolate: true now also wraps each sequence separator, so a right-to-left separator keeps the step order. The hotkeys-core pitfall now says to pass isolate: true for sequences whose steps a layout can label with right-to-left letters. Checked in Chromium, Firefox, and WebKit.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+        "Changed: docs/framework/solid/guides/formatting-display.md at 4feeb216b6125804c55d949363dcbe5f301d172a"
       ]
     },
     "source:docs/framework/solid/guides/held-key-state-helpers.md": {
@@ -6348,15 +6346,15 @@
       "evidence": ["docs/framework/solid/guides/held-key-state-helpers.md"]
     },
     "source:docs/framework/svelte/guides/formatting-display.md": {
-      "fingerprint": "98ac79c027daf350dbc576924b4287a24f006bc2482b1033cc2b939998982c98",
+      "fingerprint": "7973dc6abce19a6a6c1b6b02b10212565983639fb76153db02471f4ff9c6c3bd",
       "snapshot": {
-        "docs/framework/svelte/guides/formatting-display.md": "f306a6604f5a31ced139bab7866a364f26dd023b0fc212883f72e162eb5256c0"
+        "docs/framework/svelte/guides/formatting-display.md": "a66240216a570976a3efe31ab14d7d08f410cc7f466fdd36acd4bf80c5585afe"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
-      "outcome": "no-change",
-      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "head": "4feeb216b6125804c55d949363dcbe5f301d172a",
+      "outcome": "updated",
+      "reason": "Review round: isolate: true now also wraps each sequence separator, so a right-to-left separator keeps the step order. The hotkeys-core pitfall now says to pass isolate: true for sequences whose steps a layout can label with right-to-left letters. Checked in Chromium, Firefox, and WebKit.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+        "Changed: docs/framework/svelte/guides/formatting-display.md at 4feeb216b6125804c55d949363dcbe5f301d172a"
       ]
     },
     "source:docs/framework/svelte/guides/held-key-state-helpers.md": {
@@ -6370,15 +6368,15 @@
       "evidence": ["docs/framework/svelte/guides/held-key-state-helpers.md"]
     },
     "source:docs/framework/vue/guides/formatting-display.md": {
-      "fingerprint": "8704732618b089c0c96a7632e22365f37d9b7aec74a4872d19c151e441451027",
+      "fingerprint": "c623beada0d52a20d57092c2062b4c1567605cf9244baee89750d884c855c34b",
       "snapshot": {
-        "docs/framework/vue/guides/formatting-display.md": "fc8f4864f1b3d4e46bbe8588ab093286443a7300d65d67ae63087ee8993f8969"
+        "docs/framework/vue/guides/formatting-display.md": "f254bcb05acaf7f932b2df15c8d8f2cda50d0330fd3383cde1b638cad79325bc"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
-      "outcome": "no-change",
-      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "head": "4feeb216b6125804c55d949363dcbe5f301d172a",
+      "outcome": "updated",
+      "reason": "Review round: isolate: true now also wraps each sequence separator, so a right-to-left separator keeps the step order. The hotkeys-core pitfall now says to pass isolate: true for sequences whose steps a layout can label with right-to-left letters. Checked in Chromium, Firefox, and WebKit.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+        "Changed: docs/framework/vue/guides/formatting-display.md at 4feeb216b6125804c55d949363dcbe5f301d172a"
       ]
     },
     "source:docs/framework/vue/guides/held-key-state-helpers.md": {
@@ -6417,16 +6415,15 @@
       ]
     },
     "source:docs/reference/interfaces/FormatDisplayOptions.md": {
-      "fingerprint": "12fe9f91565e25cc97d35bd43a09f662b6e282b8fb0987888e34bd26e207fae9",
+      "fingerprint": "711e6762227da8b8dec9499545bf84332cf0197ea7682146a0ccb8ce78f961e3",
       "snapshot": {
-        "docs/reference/interfaces/FormatDisplayOptions.md": "67249b0fc2ca97ed008b3f79d58ef0c468d7f8ceb44c72f8bd81eb3205866adb"
+        "docs/reference/interfaces/FormatDisplayOptions.md": "b13b755add479a72d0d5376956b4518eab1e5437b53097b08c362ca885431e11"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
-      "outcome": "no-change",
-      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "head": "4feeb216b6125804c55d949363dcbe5f301d172a",
+      "outcome": "updated",
+      "reason": "Review round: isolate: true now also wraps each sequence separator, so a right-to-left separator keeps the step order. The hotkeys-core pitfall now says to pass isolate: true for sequences whose steps a layout can label with right-to-left letters. Checked in Chromium, Firefox, and WebKit.",
       "evidence": [
-        "docs/reference/interfaces/FormatDisplayOptions.md",
-        "pnpm generate-docs on the working tree"
+        "Changed: docs/reference/interfaces/FormatDisplayOptions.md at 4feeb216b6125804c55d949363dcbe5f301d172a"
       ]
     },
     "source:docs/reference/type-aliases/DisplayHotkey.md": {
@@ -6683,29 +6680,27 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:packages/hotkeys/src/format.ts": {
-      "fingerprint": "6fe8717fa3d3d9e37b63774e9663092fc07bc422957df76b37c3f679f55fb683",
+      "fingerprint": "0b92eb0e1158c5faefbe3997997c8c0e8539f0ad48be25d1492450db5de1a2f9",
       "snapshot": {
-        "packages/hotkeys/src/format.ts": "59d071bd73ae693c3573f9f1218491ff55b340906c3b5c718950c4931476d2da"
+        "packages/hotkeys/src/format.ts": "798cb42e4835a78892a0cba8e5d863663fc8dc4c2f2009a01c44d35b7b30bc35"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "head": "4feeb216b6125804c55d949363dcbe5f301d172a",
       "outcome": "updated",
-      "reason": "The file adds the isolate option or the section on labels on right-to-left pages. The pitfall is the same in every framework, so hotkeys-core carries it in one bullet and the framework skills are unchanged.",
+      "reason": "Review round: isolate: true now also wraps each sequence separator, so a right-to-left separator keeps the step order. The hotkeys-core pitfall now says to pass isolate: true for sequences whose steps a layout can label with right-to-left letters. Checked in Chromium, Firefox, and WebKit.",
       "evidence": [
-        "packages/hotkeys/src/format.ts",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
-        "packages/hotkeys vitest run: 63 files, 2244 tests passed; nx run-many test:lib,test:types,test:eslint passed for every package; intent validate packages/hotkeys/skills passed. Painted order of 28 labels read in Chromium, Firefox, and WebKit on a dir=\"rtl\" page: 8 in written order as returned, 27 with dir=\"ltr\" on the kbd, 28 with isolate: true. Not run: fresh-consumer sessions."
+        "Changed: packages/hotkeys/src/format.ts at 4feeb216b6125804c55d949363dcbe5f301d172a"
       ]
     },
     "source:packages/hotkeys/tests/format.test.ts": {
-      "fingerprint": "d85a7e214f09265dd72bacbb2d715f58e06778712f6e7550410c350c01704627",
+      "fingerprint": "ad213561e48eb29711221cb36dd2aa8e2da8690581ec4bf32a472c4f8ff46787",
       "snapshot": {
-        "packages/hotkeys/tests/format.test.ts": "851df4a8fd6e174a14969c813f9772d47a6bc47cae1c56d9b8c164f059c5dec2"
+        "packages/hotkeys/tests/format.test.ts": "dfd8cfda062805ab57ed26a0c608b9c5db03e1cac46bd10b50a3b13eabfbf941"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
-      "outcome": "no-change",
-      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "head": "4feeb216b6125804c55d949363dcbe5f301d172a",
+      "outcome": "updated",
+      "reason": "Review round: isolate: true now also wraps each sequence separator, so a right-to-left separator keeps the step order. The hotkeys-core pitfall now says to pass isolate: true for sequences whose steps a layout can label with right-to-left letters. Checked in Chromium, Firefox, and WebKit.",
       "evidence": [
-        "Changed: packages/hotkeys/tests/format.test.ts at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+        "Changed: packages/hotkeys/tests/format.test.ts at 4feeb216b6125804c55d949363dcbe5f301d172a"
       ]
     },
     "source:packages/hotkeys/tests/key-coverage.test.ts": {
@@ -24535,29 +24530,27 @@
       ]
     },
     "source:docs/reference/functions/formatForAria.md": {
-      "fingerprint": "decafc1ea6a827769574d72962251f1a907d768403f8146ab45fb7ad62018d6d",
+      "fingerprint": "4f3d20ac8f90e90353db901a36a4ec83380effef4462d1ada09c32e98204f037",
       "snapshot": {
-        "docs/reference/functions/formatForAria.md": "7ee7d01330803f4aa56ed65506cfa649f924d7fc8ebe1cc1d79f64b9ba6d9c3c"
+        "docs/reference/functions/formatForAria.md": "07db5494edeec95e1ac782560299c7f1651e4fb2512bc4d47eba0474404087c9"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
-      "outcome": "no-change",
-      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "head": "4feeb216b6125804c55d949363dcbe5f301d172a",
+      "outcome": "updated",
+      "reason": "Review round: isolate: true now also wraps each sequence separator, so a right-to-left separator keeps the step order. The hotkeys-core pitfall now says to pass isolate: true for sequences whose steps a layout can label with right-to-left letters. Checked in Chromium, Firefox, and WebKit.",
       "evidence": [
-        "docs/reference/functions/formatForAria.md",
-        "pnpm generate-docs on the working tree"
+        "Changed: docs/reference/functions/formatForAria.md at 4feeb216b6125804c55d949363dcbe5f301d172a"
       ]
     },
     "source:docs/reference/interfaces/FormatAriaOptions.md": {
-      "fingerprint": "f010df220ceae9c8437e31c0a57897b24999bd479fdcb739bedf2a53dc0576c7",
+      "fingerprint": "b71c889a869f781b76364a80e79c68719c93875717a17e59aeb9254952978e9a",
       "snapshot": {
-        "docs/reference/interfaces/FormatAriaOptions.md": "07cbcf49417368f1f25551f5ddedcd503b5b452dc3f28d30470c89e0d414697b"
+        "docs/reference/interfaces/FormatAriaOptions.md": "63e081338920246ed601428b5424e50b22d783a4bcdcc974fa957b0132237116"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
-      "outcome": "no-change",
-      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "head": "4feeb216b6125804c55d949363dcbe5f301d172a",
+      "outcome": "updated",
+      "reason": "Review round: isolate: true now also wraps each sequence separator, so a right-to-left separator keeps the step order. The hotkeys-core pitfall now says to pass isolate: true for sequences whose steps a layout can label with right-to-left letters. Checked in Chromium, Firefox, and WebKit.",
       "evidence": [
-        "docs/reference/interfaces/FormatAriaOptions.md",
-        "pnpm generate-docs on the working tree"
+        "Changed: docs/reference/interfaces/FormatAriaOptions.md at 4feeb216b6125804c55d949363dcbe5f301d172a"
       ]
     },
     "source:packages/alpine-hotkeys/src/createFormatForAria.ts": {

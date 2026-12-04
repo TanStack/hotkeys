@@ -74,14 +74,26 @@ describe('formatForDisplay with isolate', () => {
         layoutMap: hebrew,
         isolate: true,
       }),
-    ).toBe(`${LRI}${LRI}ש${PDI} ${LRI}ד${PDI}${PDI}`)
+    ).toBe(`${LRI}${LRI}ש${PDI}${LRI} ${PDI}${LRI}ד${PDI}${PDI}`)
     expect(
       formatForDisplay(['G', 'H'], {
         platform: 'mac',
         sequenceSeparator: ' → ',
         isolate: true,
       }),
-    ).toBe(`${LRI}${LRI}G${PDI} → ${LRI}H${PDI}${PDI}`)
+    ).toBe(`${LRI}${LRI}G${PDI}${LRI} → ${PDI}${LRI}H${PDI}${PDI}`)
+  })
+
+  it('isolates the separator, so a right-to-left one keeps the step order', () => {
+    expect(
+      formatForDisplay(['A', 'B', 'C'], {
+        platform: 'mac',
+        sequenceSeparator: ' ואז ',
+        isolate: true,
+      }),
+    ).toBe(
+      `${LRI}${LRI}A${PDI}${LRI} ואז ${PDI}${LRI}B${PDI}${LRI} ואז ${PDI}${LRI}C${PDI}${PDI}`,
+    )
   })
 
   it('formats a one-step sequence like its chord', () => {

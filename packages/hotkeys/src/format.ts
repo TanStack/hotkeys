@@ -172,13 +172,17 @@ export function formatForDisplay(
     )
     if (options.parts) return steps
     const labels = steps.map((parts) => parts.join(chordSeparator(options)))
+    const separator = options.sequenceSeparator ?? ' '
     // One isolate keeps a chord in order, but two steps that are both
     // right-to-left letters would still swap, so each step gets its own.
+    // A right-to-left separator would swap the steps between two of them,
+    // so the separator gets its own too.
     return isolateLabel(
-      (labels.length > 1
-        ? labels.map((label) => isolateLabel(label, options))
-        : labels
-      ).join(options.sequenceSeparator ?? ' '),
+      labels.length > 1
+        ? labels
+            .map((label) => isolateLabel(label, options))
+            .join(isolateLabel(separator, options))
+        : labels.join(separator),
       options,
     )
   }
@@ -331,7 +335,8 @@ export interface FormatDisplayOptions {
   /**
    * Wrap the label in the invisible Unicode characters U+2066 and U+2069,
    * which keep its keys in left-to-right order inside right-to-left text.
-   * Each step of a sequence is wrapped too. Use it on a right-to-left page
+   * Each step of a sequence and each separator between steps is wrapped
+   * too. Use it on a right-to-left page
    * where the label is part of a longer string, such as a `placeholder` or
    * the text of an `<option>`. Where the label has its own element, set
    * `dir="ltr"` on that element instead. Has no effect with `parts: true`.
