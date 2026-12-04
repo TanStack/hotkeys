@@ -67,10 +67,10 @@
       ]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "497481255242283b6a40d1f6e9e376251ccf2674e5376a3bffc5eb17c1b456d3",
+      "fingerprint": "899a0321a78cb3785785985bb1938f5fc911749047f9405f4cff3d42b4c2f1e2",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "84085c3644fe0fbeab6fc4850866e26d75404d02fad7039336ac5555bdfb9f7a",
-        "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "a2c4c3add145ef9f04043edc7e2ca8b3fe07acdfea8c17144011da967ddfc318",
+        "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "98f51a9989fda0eb03f91b7f2dbc25d59666cfba7c74ac03fefb3b8d3348cfc7",
         "docs/framework/react/guides/custom-hotkey-recording.md": "a34ffc847cc182231a6b50754be4f6ee9f06e107a3599a74fd64cacca17b3d31",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "454b7d1321a4f4d1a5aa4dd363466fb3acdd5f85935daa519768dc0a64622bcd",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "b77809c9b99f7b90917b57bc7b0baa999ad346ed82e6ad39d476438e504b40a1",
@@ -86,22 +86,21 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "updated",
-      "reason": "Hotkey string types now reject Shift with a symbol, and the recorder never records one. references/recording.md now says the recorder never records Shift with a symbol and records Dvorak Cmd+Shift+/ as `Mod+Shift+[BracketLeft]`.",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "no-change",
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
       "evidence": [
-        "packages/hotkeys/skills/app-hotkeys/references/recording.md",
-        "packages/hotkeys/tests/recorder-auto.test.ts"
+        "Changed: docs/framework/react/guides/cheat-sheet-ui-helpers.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "47c903818f4c2befc798bc826f368e992e2475234c446ef01651dac8d98a4f18",
+      "fingerprint": "195744f7421ff08784487b6b98f166775d175d53d13aec872f9968bf8e0e4fa0",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
         "docs/framework/react/guides/hotkeys.md": "14f8f41603cb30d71ae69a527b6f3d58c9ade5d9e1530818c56e4dd32bfcd7c0",
         "docs/framework/react/guides/sequences.md": "35a2042e6adb52cca5c10ad36a8cbe65783b38be3383af612f368007a5f4b724",
         "docs/guides/sensible-defaults.md": "02e5b795d853069118110f7889a90c2c3b9afdadae167b9d74b4e74ad4281ec7",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "e2ae21a220947136c8980d400724f34af508f0b4210c953e9359b1d57b06211b",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "51ac90afecf445f174937701ec26cf59a307af84bd484a8e0ee643f52f1cfcb0",
         "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1139da465c06e76ee1d489cb14fc3ce952011666b67f64855846805c241c2108",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
         "packages/hotkeys/src/hotkey-manager.ts": "004a43f4e82e78ece8aabecb61b43f45934c452c3f59f4a615c2622407fd933d",
@@ -116,11 +115,13 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "ec81379bf0e3a9950222cf8525f82f8abefeb6b46339550fd3a8622e61bf4f0d",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "9610d80e7add59f0433cbf210562ff8c481dc2c14371ce31c00a329d9ff1fedf"
       },
-      "head": "1158bb1a4329b65c5fdb305cd795a62d7baeffce",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "updated",
-      "reason": "The guide's Escape section now names how focus leaves an overlay (the focused control is removed from the page) and says a global Escape hotkey guarded by an exclusive scope also needs ignoreDefaultPrevented: true, while enabled: !open needs nothing more. The skill's global Escape bullet said neither, so it gained both points. No other section of the skill covers this.",
+      "reason": "formatForDisplay gained an isolate option for labels on right-to-left pages. The skill had no guidance on right-to-left pages, so its pitfall list gained one bullet: set dir=\"ltr\" on the label element, pass isolate: true inside a longer string, and do not use bdi.",
       "evidence": [
-        "docs/guides/sensible-defaults.md and packages/hotkeys/skills/hotkeys-core/SKILL.md in the working tree on 1158bb1a. Behavior checked in a real-browser run of 24 component-library overlays in Chromium: exclusive scope alone worked next to 16 of 23 with focus blurred, 22 of 23 with ignoreDefaultPrevented: true, and enabled: !open alone next to 23 of 24. pnpm test:pr passed; 2,238 unit tests in packages/hotkeys passed; pnpm test:e2e passed 333 checks; pnpm test:e2e:adapters passed 345 checks, 6 of them the new overlays spec in Chromium, Firefox and WebKit. No fresh-consumer check was run."
+        "packages/hotkeys/src/format.ts",
+        "packages/hotkeys/tests/format.test.ts",
+        "packages/hotkeys vitest run: 63 files, 2244 tests passed; nx run-many test:lib,test:types,test:eslint passed for every package; intent validate packages/hotkeys/skills passed. Painted order of 28 labels read in Chromium, Firefox, and WebKit on a dir=\"rtl\" page: 8 in written order as returned, 27 with dir=\"ltr\" on the kbd, 28 with isolate: true. Not run: fresh-consumer sessions."
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
@@ -273,10 +274,10 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "3c20035620fb65a4e8bee50aa0ca4c8387bce399ab4eb8deea491f621b79179c",
+      "fingerprint": "c610437447405c7e3dabcc12b0da7ba94e35faa0233aa452bde0fc331355fe37",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "81f47610362c2c3891c750e50a75b13b461f6304005af9bd7d51a801386bc098",
-        "_artifacts/skill_spec.md": "d77ed3bb07efdd8a167ae1b5ab08a23e1deba52832ad1bf1ea72625deb25082c",
+        "_artifacts/domain_map.yaml": "a2a642e6d4870485210bda93518dd74564757b387afb9526fefaf43b5127fce8",
+        "_artifacts/skill_spec.md": "fa4d4072fea3ba4de7aad126caae39ec88c659092ea1435da9c6bc279bfa628d",
         "_artifacts/skill_tree.yaml": "28586eb71e346a16cbaa064559562cb08199a684904db6dd0684251428afd35e",
         "docs/framework/alpine/guides/app-hotkeys.md": "9422d7d872521cc5fd2246b07408f10666790fa625fb78df519217b541873472",
         "docs/framework/alpine/quick-start.md": "822d70174d351fa7b2fe2e773b4fb3a2b558191386001025cdf2efac7b0c7854",
@@ -291,7 +292,7 @@
         "docs/framework/preact/guides/hotkeys-provider-and-scopes.md": "1bc452334df3ef96debf4377310266eca28dbc6330f38a403521c50e45fd076b",
         "docs/framework/preact/quick-start.md": "247a2beda75d6c50bc0345aa8a9ef0a247e588fe8f4cfe7ea7733c6c8c9f15db",
         "docs/framework/react/guides/app-hotkeys.md": "84085c3644fe0fbeab6fc4850866e26d75404d02fad7039336ac5555bdfb9f7a",
-        "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "a2c4c3add145ef9f04043edc7e2ca8b3fe07acdfea8c17144011da967ddfc318",
+        "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "98f51a9989fda0eb03f91b7f2dbc25d59666cfba7c74ac03fefb3b8d3348cfc7",
         "docs/framework/react/guides/custom-hotkey-recording.md": "a34ffc847cc182231a6b50754be4f6ee9f06e107a3599a74fd64cacca17b3d31",
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
         "docs/framework/react/guides/hotkeys.md": "14f8f41603cb30d71ae69a527b6f3d58c9ade5d9e1530818c56e4dd32bfcd7c0",
@@ -331,7 +332,7 @@
         "packages/ember-hotkeys/src/useHotkeys.ts": "963345b3720ddefec8677b9b9d9dfa2b6346e22b32f9f2034d406b43e5c5ccf8",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "454b7d1321a4f4d1a5aa4dd363466fb3acdd5f85935daa519768dc0a64622bcd",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "b77809c9b99f7b90917b57bc7b0baa999ad346ed82e6ad39d476438e504b40a1",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "e2ae21a220947136c8980d400724f34af508f0b4210c953e9359b1d57b06211b",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "51ac90afecf445f174937701ec26cf59a307af84bd484a8e0ee643f52f1cfcb0",
         "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1139da465c06e76ee1d489cb14fc3ce952011666b67f64855846805c241c2108",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
         "packages/hotkeys/src/app-hotkeys.ts": "4620760d8409fb78a94319b6e52ca1a00c625121e29006fa1cef057fdeafa937",
@@ -404,11 +405,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "219ded7bd27e250567817a9e74cb6c0032a58c1da6a6be81e820f4a67ab6c8c7"
       },
-      "head": "1158bb1a4329b65c5fdb305cd795a62d7baeffce",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "The change adds two sentences to one existing bullet of hotkeys-core. It adds no task, skill, dependency or failure mode, so domain_map.yaml, skill_spec.md and skill_tree.yaml stay accurate. The domain map already lists the overlay Escape failure modes this bullet belongs to.",
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
       "evidence": [
-        "_artifacts/domain_map.yaml, _artifacts/skill_spec.md and _artifacts/skill_tree.yaml read against the diff of packages/hotkeys/skills/hotkeys-core/SKILL.md on 1158bb1a."
+        "Changed: _artifacts/skill_spec.md, docs/framework/react/guides/cheat-sheet-ui-helpers.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -432,27 +433,27 @@
       "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
     },
     "source:docs/framework/alpine/guides/hotkey-hints.md": {
-      "fingerprint": "a36a97847805e75a2ae737545706cbc5d48f19b45f423f8a95be9774867c653f",
+      "fingerprint": "27bb8cd5e1195e08c8845a157d86200cb950854df6ae43acff4b12beb6f981ec",
       "snapshot": {
-        "docs/framework/alpine/guides/hotkey-hints.md": "65002cfb22193f5239ffd371615d2c3bcbf15c2d857042bd7c07ec832a4fd342"
+        "docs/framework/alpine/guides/hotkey-hints.md": "bce3f45374e778dedb0b1c4786ebdea604f362bb62a618ae02158cc7d20faa1e"
       },
-      "head": "bb8531891694fb630be3c91872f10a8377870d66",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Documentation reorganization and prose rewrite only; no public API, option, or runtime behavior changes, so skill guidance remains accurate.",
+      "reason": "The hotkey hints and cheat sheet guides gained a pointer to the section on labels on right-to-left pages. hotkeys-core already carries that pitfall, and no framework skill restates these guides.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/hotkey-hints.md at bb8531891694fb630be3c91872f10a8377870d66"
+        "Changed: docs/framework/alpine/guides/hotkey-hints.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:docs/framework/angular/guides/hotkey-hints.md": {
-      "fingerprint": "6205788df565e80b9f78a8e077bae498d25cb68878e36c5f96e03df94fb41000",
+      "fingerprint": "095214c46de34e7f4c3928a7fa231dc2cd5ee3ae85f61faa7aac1ccae1d4c82a",
       "snapshot": {
-        "docs/framework/angular/guides/hotkey-hints.md": "b632d5050b28b973ee5d5a7d161ead947cb752fdebd23a931b6d51e2e8d69045"
+        "docs/framework/angular/guides/hotkey-hints.md": "80141924de34ef73515644138b89d267fe07ccecb9d6ceb3a9b250e103c69e8c"
       },
-      "head": "bb8531891694fb630be3c91872f10a8377870d66",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Documentation reorganization and prose rewrite only; no public API, option, or runtime behavior changes, so skill guidance remains accurate.",
+      "reason": "The hotkey hints and cheat sheet guides gained a pointer to the section on labels on right-to-left pages. hotkeys-core already carries that pitfall, and no framework skill restates these guides.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/hotkey-hints.md at bb8531891694fb630be3c91872f10a8377870d66"
+        "Changed: docs/framework/angular/guides/hotkey-hints.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:docs/framework/angular/reference/functions/injectHotkeyHint.md": {
@@ -468,15 +469,15 @@
       ]
     },
     "source:docs/framework/ember/guides/hotkey-hints.md": {
-      "fingerprint": "1219483992718937c12a9a7ceb76ce155007365c0422b03f6b14f5088e805531",
+      "fingerprint": "c6bcdda42b170bc752580de009b85cb90f92db3803c4895d230742847529fa3a",
       "snapshot": {
-        "docs/framework/ember/guides/hotkey-hints.md": "8f322f3c3c51e8a2f71c48731b71c62837397ca37cb0652a4ce3071f422020d7"
+        "docs/framework/ember/guides/hotkey-hints.md": "f3a6473c5a23830101ed772bf823d02ac18abee1548fd5c70483ccf6963b9c13"
       },
-      "head": "bb8531891694fb630be3c91872f10a8377870d66",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Documentation reorganization and prose rewrite only; no public API, option, or runtime behavior changes, so skill guidance remains accurate.",
+      "reason": "The hotkey hints and cheat sheet guides gained a pointer to the section on labels on right-to-left pages. hotkeys-core already carries that pitfall, and no framework skill restates these guides.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/hotkey-hints.md at bb8531891694fb630be3c91872f10a8377870d66"
+        "Changed: docs/framework/ember/guides/hotkey-hints.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:docs/framework/ember/reference/functions/useHotkeyHint.md": {
@@ -490,15 +491,15 @@
       "evidence": ["docs/framework/ember/reference/functions/useHotkeyHint.md"]
     },
     "source:docs/framework/lit/guides/hotkey-hints.md": {
-      "fingerprint": "3f2fe13084fb9246f82751996420a904150d7d6b7d2d31c943281ae9f0661ff5",
+      "fingerprint": "c2ca04bbecdd0012d7252d2a3853004dd2569ed91bfcb6349562ae420a3d2951",
       "snapshot": {
-        "docs/framework/lit/guides/hotkey-hints.md": "12d4548a1a894d9cdb5273088c66010f11562bf73047a5ec6ee4436461ed849c"
+        "docs/framework/lit/guides/hotkey-hints.md": "b058ff673dd41548100fdee78a0ac74b8512ebb63035ff13644dd21ad064e875"
       },
-      "head": "bb8531891694fb630be3c91872f10a8377870d66",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Documentation reorganization and prose rewrite only; no public API, option, or runtime behavior changes, so skill guidance remains accurate.",
+      "reason": "The hotkey hints and cheat sheet guides gained a pointer to the section on labels on right-to-left pages. hotkeys-core already carries that pitfall, and no framework skill restates these guides.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/hotkey-hints.md at bb8531891694fb630be3c91872f10a8377870d66"
+        "Changed: docs/framework/lit/guides/hotkey-hints.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:docs/framework/lit/reference/classes/HotkeyHintController.md": {
@@ -514,15 +515,15 @@
       ]
     },
     "source:docs/framework/octane/guides/hotkey-hints.md": {
-      "fingerprint": "83d333522d576ba99101064f71e1c78fcd7850fdb9700149ff916a3861c14db3",
+      "fingerprint": "85c7cf9f1ec06f45e28b3db599712dbd267f9d5975c112ff31e68509210eb085",
       "snapshot": {
-        "docs/framework/octane/guides/hotkey-hints.md": "78dfa4710998b712efbfbb467813079ed4831efeb25cc096561a5aa0a825b44b"
+        "docs/framework/octane/guides/hotkey-hints.md": "4c44aec98cf691d41c467c257cbe019fd5a5a359bcd55005231d04db507e226b"
       },
-      "head": "bb8531891694fb630be3c91872f10a8377870d66",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Documentation reorganization and prose rewrite only; no public API, option, or runtime behavior changes, so skill guidance remains accurate.",
+      "reason": "The hotkey hints and cheat sheet guides gained a pointer to the section on labels on right-to-left pages. hotkeys-core already carries that pitfall, and no framework skill restates these guides.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/hotkey-hints.md at bb8531891694fb630be3c91872f10a8377870d66"
+        "Changed: docs/framework/octane/guides/hotkey-hints.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:docs/framework/octane/reference/functions/useHotkeyHint.md": {
@@ -538,15 +539,15 @@
       ]
     },
     "source:docs/framework/preact/guides/hotkey-hints.md": {
-      "fingerprint": "8715a0d54e9ea2009baf34ade31607b78963ca6a987f13a080dac19e6fa30a6c",
+      "fingerprint": "ddce1592f65542af538d49b7d54b362ab883c33e115396cbb208fc40f50f0a9a",
       "snapshot": {
-        "docs/framework/preact/guides/hotkey-hints.md": "fb1e9b11484a8f45dc15e69664e31aa7a4b0c177ca943240f204655cfd5b026f"
+        "docs/framework/preact/guides/hotkey-hints.md": "4f2e209ae1c1686f9698a9ef899c714a00edf43de529b14d12eeb4afeae368e9"
       },
-      "head": "bb8531891694fb630be3c91872f10a8377870d66",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Documentation reorganization and prose rewrite only; no public API, option, or runtime behavior changes, so skill guidance remains accurate.",
+      "reason": "The hotkey hints and cheat sheet guides gained a pointer to the section on labels on right-to-left pages. hotkeys-core already carries that pitfall, and no framework skill restates these guides.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/hotkey-hints.md at bb8531891694fb630be3c91872f10a8377870d66"
+        "Changed: docs/framework/preact/guides/hotkey-hints.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:docs/framework/preact/reference/functions/useHotkeyHint.md": {
@@ -560,15 +561,15 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/framework/react/guides/hotkey-hints.md": {
-      "fingerprint": "a08eb01c820c11a02cef955c33d60b88cb5611b1861f56a75643be9b6dd34da1",
+      "fingerprint": "fe7cfc895f3a0009f760f72358137f5fe0b03c55ea4a3ee5c3c1ee6c3f8ceedb",
       "snapshot": {
-        "docs/framework/react/guides/hotkey-hints.md": "b694aca3b758e66e1f02fec9416ffe191acefc19476c3117e5ce3b75d8908ffb"
+        "docs/framework/react/guides/hotkey-hints.md": "d81fd198e1c4877830ad2c50fba052e1ed4e2037ebe0ec463e6e0297ee8eae02"
       },
-      "head": "bb8531891694fb630be3c91872f10a8377870d66",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Documentation reorganization and prose rewrite only; no public API, option, or runtime behavior changes, so skill guidance remains accurate.",
+      "reason": "The hotkey hints and cheat sheet guides gained a pointer to the section on labels on right-to-left pages. hotkeys-core already carries that pitfall, and no framework skill restates these guides.",
       "evidence": [
-        "Changed: docs/framework/react/guides/hotkey-hints.md at bb8531891694fb630be3c91872f10a8377870d66"
+        "Changed: docs/framework/react/guides/hotkey-hints.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:docs/framework/react/reference/functions/useHotkeyHint.md": {
@@ -582,15 +583,15 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/framework/solid/guides/hotkey-hints.md": {
-      "fingerprint": "6fb4dfc8ad4b6f98cd0613304bb5ff61daaa3d3b473a779e90ed4231a32472cd",
+      "fingerprint": "e8c4db3c79d5d070fe619238daefec8120cb124373d76f442d30765e7ff1da9f",
       "snapshot": {
-        "docs/framework/solid/guides/hotkey-hints.md": "52bf334a71d05875576ef306e8c45e2990fb5db5390f5fc0eae2f8826ab073a6"
+        "docs/framework/solid/guides/hotkey-hints.md": "422777f2d9289b035b6b787828cbb15650f99334e4788d9bf92733bade9cbfda"
       },
-      "head": "bb8531891694fb630be3c91872f10a8377870d66",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Documentation reorganization and prose rewrite only; no public API, option, or runtime behavior changes, so skill guidance remains accurate.",
+      "reason": "The hotkey hints and cheat sheet guides gained a pointer to the section on labels on right-to-left pages. hotkeys-core already carries that pitfall, and no framework skill restates these guides.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/hotkey-hints.md at bb8531891694fb630be3c91872f10a8377870d66"
+        "Changed: docs/framework/solid/guides/hotkey-hints.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:docs/framework/solid/reference/functions/createHotkeyHint.md": {
@@ -606,15 +607,15 @@
       ]
     },
     "source:docs/framework/svelte/guides/hotkey-hints.md": {
-      "fingerprint": "a4c7bf068701b5db91ccadf9d4dc393906e361fe9742a0ead9f7e44a61e2e680",
+      "fingerprint": "195174e93565526982e10200d98c0084c9f3cb3a21057c58b496fd2ba7c936d0",
       "snapshot": {
-        "docs/framework/svelte/guides/hotkey-hints.md": "6eff5fba633793799948a13a6bb234af40a3e80b2ef58ac58fa36832018e4211"
+        "docs/framework/svelte/guides/hotkey-hints.md": "d7cfd50efdbe445595bc10d20578834dda16860b1026e0eefae3efa9b1a8843a"
       },
-      "head": "bb8531891694fb630be3c91872f10a8377870d66",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Documentation reorganization and prose rewrite only; no public API, option, or runtime behavior changes, so skill guidance remains accurate.",
+      "reason": "The hotkey hints and cheat sheet guides gained a pointer to the section on labels on right-to-left pages. hotkeys-core already carries that pitfall, and no framework skill restates these guides.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/hotkey-hints.md at bb8531891694fb630be3c91872f10a8377870d66"
+        "Changed: docs/framework/svelte/guides/hotkey-hints.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:docs/framework/svelte/reference/functions/getHotkeyHint.md": {
@@ -640,15 +641,15 @@
       ]
     },
     "source:docs/framework/vue/guides/hotkey-hints.md": {
-      "fingerprint": "e333182f101144fb790d12669843796c0fc92cafababd45394ff2d9d06dd0db7",
+      "fingerprint": "81a75a1b5fe575a310031caf000f03b91defb2706cf9e37787f0daba9f9dd7f3",
       "snapshot": {
-        "docs/framework/vue/guides/hotkey-hints.md": "fbe036890ae9460a5973a391e899c43afe1e6a6f6357d09c3402cec8730e2d0a"
+        "docs/framework/vue/guides/hotkey-hints.md": "5085cfb8b326693f3ef9998e5bd3cac48d622a5b34f6400026659ccb1fb0ba06"
       },
-      "head": "bb8531891694fb630be3c91872f10a8377870d66",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Documentation reorganization and prose rewrite only; no public API, option, or runtime behavior changes, so skill guidance remains accurate.",
+      "reason": "The hotkey hints and cheat sheet guides gained a pointer to the section on labels on right-to-left pages. hotkeys-core already carries that pitfall, and no framework skill restates these guides.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/hotkey-hints.md at bb8531891694fb630be3c91872f10a8377870d66"
+        "Changed: docs/framework/vue/guides/hotkey-hints.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:docs/framework/vue/reference/functions/useHotkeyHint.md": {
@@ -1443,16 +1444,15 @@
       "evidence": ["Core, adapter and e2e suites; battery 159/159"]
     },
     "source:docs/framework/alpine/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "109159b836cc29e634e342c5828a27d0aec3bef1b3d1356af41a7fd849ee1af2",
+      "fingerprint": "f428e31d1816f37ed1e8a3884c4521f6e7a4b37cb58d6dd03fdc85ffc6a507c0",
       "snapshot": {
-        "docs/framework/alpine/guides/cheat-sheet-ui-helpers.md": "1ae74e8161f02931cdc3b89f0e9b8296ca74a1be26398a0d022b98aa6a14c1a7"
+        "docs/framework/alpine/guides/cheat-sheet-ui-helpers.md": "fbe7bb82beacb8fca0bd6ba30c5be373f3c2c08dbc2a956a43f929acb78fee02"
       },
-      "head": "345b94ef72a6b78b6fa8de153b98fa6f73e8ecfd",
-      "outcome": "updated",
-      "reason": "Review feedback round: keyup chords keep their release when a getter enables them during their own keydown; app hotkey meta layers merge without declared meta; palette examples use buttons and filter status !== 'disabled'. Guide or source updated for review feedback; the core skills already state the resulting rules.",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "no-change",
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
       "evidence": [
-        "docs/framework/alpine/guides/cheat-sheet-ui-helpers.md",
-        "pnpm -C packages/hotkeys exec vitest run (all passed, including tests/trigger.test.ts); intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+        "Changed: docs/framework/alpine/guides/cheat-sheet-ui-helpers.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:docs/framework/alpine/guides/hotkey-manager.md": {
@@ -1542,15 +1542,16 @@
       ]
     },
     "source:docs/framework/alpine/reference/interfaces/AlpineHotkeys.md": {
-      "fingerprint": "cf80985f96bb16cc2f537dd2ac17a2d8b5660646eebae7a0e6c98aa8957b57ed",
+      "fingerprint": "190f6814264aa23163feae8901055ef01dcfca2ab5547b32b0499942901a8dc8",
       "snapshot": {
-        "docs/framework/alpine/reference/interfaces/AlpineHotkeys.md": "5ab2f60718d0c3a1e97c4f04e071658bb9977b45ff19d0e99233cb3bc29b3f06"
+        "docs/framework/alpine/reference/interfaces/AlpineHotkeys.md": "7d1cf72a582a29803237f5185ead0a1199546df16b7daf6244a4455af8b3b8c4"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
-      "outcome": "out-of-scope",
-      "reason": "Generated API reference pages regenerated after JSDoc wording fixes",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "no-change",
+      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
       "evidence": [
-        "docs/framework/alpine/reference/interfaces/AlpineHotkeys.md"
+        "docs/framework/alpine/reference/interfaces/AlpineHotkeys.md",
+        "pnpm generate-docs on the working tree"
       ]
     },
     "source:docs/framework/alpine/reference/interfaces/DefaultHotkeysOptions.md": {
@@ -1650,16 +1651,15 @@
       ]
     },
     "source:docs/framework/angular/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "0a58b5ce9ed1430d6cf774e51c2ce15e61ce36b7e33cad530072848d4d89850c",
+      "fingerprint": "9af03e1cee71c788ba82678d83671ef48ab255b111df2480a47f7ce77ed490fb",
       "snapshot": {
-        "docs/framework/angular/guides/cheat-sheet-ui-helpers.md": "f7fc554c452bc076f53d7c9ebf7ee483df05f4f736658fd6949bac1e4b16fe2d"
+        "docs/framework/angular/guides/cheat-sheet-ui-helpers.md": "e8675d5e49ae93feb610a14a3b85e1959b265db5b2fdf12816134ba61e60ecab"
       },
-      "head": "345b94ef72a6b78b6fa8de153b98fa6f73e8ecfd",
-      "outcome": "updated",
-      "reason": "Review feedback round: keyup chords keep their release when a getter enables them during their own keydown; app hotkey meta layers merge without declared meta; palette examples use buttons and filter status !== 'disabled'. Guide or source updated for review feedback; the core skills already state the resulting rules.",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "no-change",
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
       "evidence": [
-        "docs/framework/angular/guides/cheat-sheet-ui-helpers.md",
-        "pnpm -C packages/hotkeys exec vitest run (all passed, including tests/trigger.test.ts); intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+        "Changed: docs/framework/angular/guides/cheat-sheet-ui-helpers.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:docs/framework/angular/guides/hotkey-manager.md": {
@@ -1696,16 +1696,15 @@
       "evidence": ["docs/framework/angular/reference/index.md"]
     },
     "source:docs/framework/ember/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "23da3a9de4af243fddf7c652f1814adffaecd15afe154a72523ecb2973290523",
+      "fingerprint": "bb50bb5fa55213ba345a95ec7cdb89e9ce6587147bf39779a746b8f0dc45bbe0",
       "snapshot": {
-        "docs/framework/ember/guides/cheat-sheet-ui-helpers.md": "7e060645fc111d5551b60dc7a742aa92b360cb4647075a3345ca4d8c467ce859"
+        "docs/framework/ember/guides/cheat-sheet-ui-helpers.md": "2e3a8df4f6c96ed96a0d66d0741ad3737bd47c35828b2ae23e8adb30886c7bdb"
       },
-      "head": "345b94ef72a6b78b6fa8de153b98fa6f73e8ecfd",
-      "outcome": "updated",
-      "reason": "Review feedback round: keyup chords keep their release when a getter enables them during their own keydown; app hotkey meta layers merge without declared meta; palette examples use buttons and filter status !== 'disabled'. Guide or source updated for review feedback; the core skills already state the resulting rules.",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "no-change",
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
       "evidence": [
-        "docs/framework/ember/guides/cheat-sheet-ui-helpers.md",
-        "pnpm -C packages/hotkeys exec vitest run (all passed, including tests/trigger.test.ts); intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+        "Changed: docs/framework/ember/guides/cheat-sheet-ui-helpers.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:docs/framework/ember/guides/hotkey-manager.md": {
@@ -1744,16 +1743,15 @@
       "evidence": ["docs/framework/ember/reference/index.md"]
     },
     "source:docs/framework/lit/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "406333018636edd3f135ac0d8a2fbe09f207e0c43a6feff8ad8d839291aa2f77",
+      "fingerprint": "aa1c05055620e06725d41d2b7388a8f4232717c859f5ed9dca29ab2679eda1bd",
       "snapshot": {
-        "docs/framework/lit/guides/cheat-sheet-ui-helpers.md": "f2efbb6cc3f3dc2d7bef44622e6b22aa46d1f30e2867c2a7e47d800df4364dfe"
+        "docs/framework/lit/guides/cheat-sheet-ui-helpers.md": "cb3dd48660f18d229457e08e6943b82fac0451d5f44226abe39f4973f9d723a9"
       },
-      "head": "345b94ef72a6b78b6fa8de153b98fa6f73e8ecfd",
-      "outcome": "updated",
-      "reason": "Review feedback round: keyup chords keep their release when a getter enables them during their own keydown; app hotkey meta layers merge without declared meta; palette examples use buttons and filter status !== 'disabled'. Guide or source updated for review feedback; the core skills already state the resulting rules.",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "no-change",
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
       "evidence": [
-        "docs/framework/lit/guides/cheat-sheet-ui-helpers.md",
-        "pnpm -C packages/hotkeys exec vitest run (all passed, including tests/trigger.test.ts); intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+        "Changed: docs/framework/lit/guides/cheat-sheet-ui-helpers.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:docs/framework/lit/guides/hotkey-manager.md": {
@@ -1792,16 +1790,15 @@
       "evidence": ["docs/framework/lit/reference/index.md"]
     },
     "source:docs/framework/octane/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "8da71d47a83520e3204b112f94d5950384f885f2e40e03bf080e1d64a493d941",
+      "fingerprint": "7e2443ae0e49844bee726d825334ecaebd9f819a52b4ab4a27da016477a5a702",
       "snapshot": {
-        "docs/framework/octane/guides/cheat-sheet-ui-helpers.md": "30689d7d18402e5ca244c9157d24f7d7f169cfc0fa1785b4d3d97645e5115b98"
+        "docs/framework/octane/guides/cheat-sheet-ui-helpers.md": "d5028532efc1e438252568c84d6b8dea57995d083a57819392454449051a2346"
       },
-      "head": "345b94ef72a6b78b6fa8de153b98fa6f73e8ecfd",
-      "outcome": "updated",
-      "reason": "Review feedback round: keyup chords keep their release when a getter enables them during their own keydown; app hotkey meta layers merge without declared meta; palette examples use buttons and filter status !== 'disabled'. Guide or source updated for review feedback; the core skills already state the resulting rules.",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "no-change",
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
       "evidence": [
-        "docs/framework/octane/guides/cheat-sheet-ui-helpers.md",
-        "pnpm -C packages/hotkeys exec vitest run (all passed, including tests/trigger.test.ts); intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+        "Changed: docs/framework/octane/guides/cheat-sheet-ui-helpers.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:docs/framework/octane/guides/hotkey-manager.md": {
@@ -1838,16 +1835,15 @@
       "evidence": ["docs/framework/octane/reference/index.md"]
     },
     "source:docs/framework/preact/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "1b18a104419bd62c24b96dcaed77a778541888775ddba2d3ba70c01822e2c6a2",
+      "fingerprint": "9aeb734ec1c47fcbee9293f7fec223ffb1d58a3f37b2bb0003520532194d3fa0",
       "snapshot": {
-        "docs/framework/preact/guides/cheat-sheet-ui-helpers.md": "6565a4bf561228b48bfd126ca40f56a7ece68e6fbbf5d45b14ba6d83b0d8c6e9"
+        "docs/framework/preact/guides/cheat-sheet-ui-helpers.md": "050630fe2697859ac57c4b68c17f2fdd797cd5ab6bfcca6ae3b81a8404a85de3"
       },
-      "head": "345b94ef72a6b78b6fa8de153b98fa6f73e8ecfd",
-      "outcome": "updated",
-      "reason": "Review feedback round: keyup chords keep their release when a getter enables them during their own keydown; app hotkey meta layers merge without declared meta; palette examples use buttons and filter status !== 'disabled'. Guide or source updated for review feedback; the core skills already state the resulting rules.",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "no-change",
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
       "evidence": [
-        "docs/framework/preact/guides/cheat-sheet-ui-helpers.md",
-        "pnpm -C packages/hotkeys exec vitest run (all passed, including tests/trigger.test.ts); intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+        "Changed: docs/framework/preact/guides/cheat-sheet-ui-helpers.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:docs/framework/preact/guides/hotkey-manager.md": {
@@ -1917,16 +1913,15 @@
       "evidence": ["docs/framework/react/reference/index.md"]
     },
     "source:docs/framework/solid/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "88ce7ce9e8903d9cc9105d88430bdc2617c82182ce15d318da94c7fb9e9ea619",
+      "fingerprint": "de3ab7e23df2f13c05cb022ee4303d71519cedaa485620cbff253be562144583",
       "snapshot": {
-        "docs/framework/solid/guides/cheat-sheet-ui-helpers.md": "84a49c258218ed46a95c1731df87bda75a3378e91abb9884f088aca6a301a859"
+        "docs/framework/solid/guides/cheat-sheet-ui-helpers.md": "863e6f7090ffd7cba10cc0931e640b2ab725cae26f1b3d67da72e2a046be484a"
       },
-      "head": "345b94ef72a6b78b6fa8de153b98fa6f73e8ecfd",
-      "outcome": "updated",
-      "reason": "Review feedback round: keyup chords keep their release when a getter enables them during their own keydown; app hotkey meta layers merge without declared meta; palette examples use buttons and filter status !== 'disabled'. Guide or source updated for review feedback; the core skills already state the resulting rules.",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "no-change",
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
       "evidence": [
-        "docs/framework/solid/guides/cheat-sheet-ui-helpers.md",
-        "pnpm -C packages/hotkeys exec vitest run (all passed, including tests/trigger.test.ts); intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+        "Changed: docs/framework/solid/guides/cheat-sheet-ui-helpers.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:docs/framework/solid/guides/hotkey-manager.md": {
@@ -1963,16 +1958,15 @@
       "evidence": ["docs/framework/solid/reference/index.md"]
     },
     "source:docs/framework/svelte/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "52bc0a147c22df9e6f912d0b1aeb8eac4f5b614979627cda36bec0f6e23f9cc2",
+      "fingerprint": "2f495caad946519ae793962a92aedec619ee88e243b396c7ae59cca914d7507d",
       "snapshot": {
-        "docs/framework/svelte/guides/cheat-sheet-ui-helpers.md": "fc4f219be705fb1750cf6cd43d40997883558891260f53587aad9a1010133c87"
+        "docs/framework/svelte/guides/cheat-sheet-ui-helpers.md": "c78ce1bfcb55869f2074dee53ce0f0587849f74ddefabc76d6811c2ec0621a6d"
       },
-      "head": "345b94ef72a6b78b6fa8de153b98fa6f73e8ecfd",
-      "outcome": "updated",
-      "reason": "Review feedback round: keyup chords keep their release when a getter enables them during their own keydown; app hotkey meta layers merge without declared meta; palette examples use buttons and filter status !== 'disabled'. Guide or source updated for review feedback; the core skills already state the resulting rules.",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "no-change",
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
       "evidence": [
-        "docs/framework/svelte/guides/cheat-sheet-ui-helpers.md",
-        "pnpm -C packages/hotkeys exec vitest run (all passed, including tests/trigger.test.ts); intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+        "Changed: docs/framework/svelte/guides/cheat-sheet-ui-helpers.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:docs/framework/svelte/guides/hotkey-manager.md": {
@@ -2023,16 +2017,15 @@
       ]
     },
     "source:docs/framework/vue/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "2abb267f6e31244efd66d1326fb94d00da8d2ce5a598b53db554952f08292297",
+      "fingerprint": "12cfc1427565df2153e7e91dffc38d0ee77dc7d8bf911b2a1420e85dfed69bc9",
       "snapshot": {
-        "docs/framework/vue/guides/cheat-sheet-ui-helpers.md": "7844f2f972df7422b37f55adf27a3a6c4f132126395ac5706e5b704fb485e56f"
+        "docs/framework/vue/guides/cheat-sheet-ui-helpers.md": "9d2ef2237cde409a5d25e977fc486dc26feeb5f5f905f712e2cf94660aca9766"
       },
-      "head": "345b94ef72a6b78b6fa8de153b98fa6f73e8ecfd",
-      "outcome": "updated",
-      "reason": "Review feedback round: keyup chords keep their release when a getter enables them during their own keydown; app hotkey meta layers merge without declared meta; palette examples use buttons and filter status !== 'disabled'. Guide or source updated for review feedback; the core skills already state the resulting rules.",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "no-change",
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
       "evidence": [
-        "docs/framework/vue/guides/cheat-sheet-ui-helpers.md",
-        "pnpm -C packages/hotkeys exec vitest run (all passed, including tests/trigger.test.ts); intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+        "Changed: docs/framework/vue/guides/cheat-sheet-ui-helpers.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
       ]
     },
     "source:docs/framework/vue/guides/hotkey-manager.md": {
@@ -6189,14 +6182,16 @@
       "evidence": ["packages/hotkeys/tests/key-tables.test.ts"]
     },
     "source:docs/framework/alpine/guides/formatting-display.md": {
-      "fingerprint": "251670a5f7be5e8170f873f3f39991ac75e4b7edbc4fb34eb1debbd4af47f252",
+      "fingerprint": "d0e96bc3639f43cd50722d59a2398934459ca60db8b729d80d75cbd64464c18a",
       "snapshot": {
-        "docs/framework/alpine/guides/formatting-display.md": "8938d0881f7462148156773f326bab457e7045fd236bdb800d8421f6543b059c"
+        "docs/framework/alpine/guides/formatting-display.md": "d575ef37200bf2c9b55f3894b6f9bd66b49430b30cec849a30ce80204acf20ec"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md"]
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "evidence": [
+        "Changed: docs/framework/alpine/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+      ]
     },
     "source:docs/framework/alpine/guides/held-key-state-helpers.md": {
       "fingerprint": "18a4fa8920ec43bf229bcd72ea3f60447c5b9877ab6085c9374b9a67b3e6cf4f",
@@ -6209,14 +6204,16 @@
       "evidence": ["docs/framework/alpine/guides/held-key-state-helpers.md"]
     },
     "source:docs/framework/angular/guides/formatting-display.md": {
-      "fingerprint": "a9287d55c45357db1189ff522ea9f0376b8296d920378042e638e5fb9a3af403",
+      "fingerprint": "de76121f9be9aece20cb9c4d24df9c79eeebf272f42a513f4d4871c8cf5e56d4",
       "snapshot": {
-        "docs/framework/angular/guides/formatting-display.md": "981077986bad9ccbd73c4df8826582d292d268283affd9bf6f2fdf66416c7a65"
+        "docs/framework/angular/guides/formatting-display.md": "e81747dcbc198df415ff6f432f150585d5168b673b47d7249cfd456f1c930739"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md"]
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "evidence": [
+        "Changed: docs/framework/angular/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+      ]
     },
     "source:docs/framework/angular/guides/held-key-state-helpers.md": {
       "fingerprint": "0b8c61574a5ad5881e906c5a96fd9454b2e8b83f3d9330314fc086eec2949058",
@@ -6229,14 +6226,16 @@
       "evidence": ["docs/framework/angular/guides/held-key-state-helpers.md"]
     },
     "source:docs/framework/ember/guides/formatting-display.md": {
-      "fingerprint": "be4fcb8b83244da213fa905b5e83c8cb7b1f5140c07c42c0ac8f2991df94ac09",
+      "fingerprint": "886b64976804b04baf1ffaa5a6956965afcb2ae09f105f42c8e72c6458503016",
       "snapshot": {
-        "docs/framework/ember/guides/formatting-display.md": "2e98e5c59de687d2d84a74af69c8d1f659c035c9c235565396e844ba1656dd74"
+        "docs/framework/ember/guides/formatting-display.md": "f08c2e3704437eb056e5c12bee93a2c33415e2a94fb5819993af4b14a18ae247"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md"]
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "evidence": [
+        "Changed: docs/framework/ember/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+      ]
     },
     "source:docs/framework/ember/guides/held-key-state-helpers.md": {
       "fingerprint": "8079b7a98f07df0f507cced4bd54b1e08d434c972e4910ebdc07fba6ae5681c9",
@@ -6249,24 +6248,28 @@
       "evidence": ["docs/framework/ember/guides/held-key-state-helpers.md"]
     },
     "source:docs/framework/lit/guides/formatting-display.md": {
-      "fingerprint": "c221d7d222f645d080d3a78519fe0f0d7e36fed2bd9ad9826fae3a52186ccaac",
+      "fingerprint": "961dbd2e45e0a5a6c61437ab46a5d2e011bd57da66f1566ff810e7052ea6e2f5",
       "snapshot": {
-        "docs/framework/lit/guides/formatting-display.md": "d12a186f68ec2fcfa296051db39bb1dc352cebc4f2e58fae6b9b48c55d545d93"
+        "docs/framework/lit/guides/formatting-display.md": "4562c099f17b996951c00618d712a5f012716a67b8d9337d494db892163ea520"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md"]
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "evidence": [
+        "Changed: docs/framework/lit/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+      ]
     },
     "source:docs/framework/octane/guides/formatting-display.md": {
-      "fingerprint": "4773114ad4f803baad8f2d098a2bf3ad9416ff46e957cb5634581f866099b161",
+      "fingerprint": "372b2088c7ff466b99d2cc5be221ebafa9bc0a6395e6539c4b25bd7b4a0cadeb",
       "snapshot": {
-        "docs/framework/octane/guides/formatting-display.md": "3278f36b8ca5b3763f15d23c3dff33834bb4f7c63c6cda60e1d6b893ec4d2bb9"
+        "docs/framework/octane/guides/formatting-display.md": "0d3652106c5652035286c714de261e9ef10a5e0d4bdbb491e4ceb41228cfc936"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md"]
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "evidence": [
+        "Changed: docs/framework/octane/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+      ]
     },
     "source:docs/framework/octane/guides/held-key-state-helpers.md": {
       "fingerprint": "b67eee15ca4ec6eb15a056c147ffd1210b98a189feefae5e92e501fad7a3ecc0",
@@ -6279,14 +6282,16 @@
       "evidence": ["docs/framework/octane/guides/held-key-state-helpers.md"]
     },
     "source:docs/framework/preact/guides/formatting-display.md": {
-      "fingerprint": "cd88eb7141fa7a4661ff9160614d75f89c91267c3adca0ba25a9719a010c271a",
+      "fingerprint": "e0b3a90b64277ea969d424141038e4889b381d9bcbc441e2c0f65f0d179816c6",
       "snapshot": {
-        "docs/framework/preact/guides/formatting-display.md": "1b4d06b6d0522c79622d16a36656130f10a3409491f8d09b34f0dcafb0dce0cf"
+        "docs/framework/preact/guides/formatting-display.md": "ced484544635021015cb0ed8e9a1b58ed7dba6525e02a91ce19784151ea2d993"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md"]
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "evidence": [
+        "Changed: docs/framework/preact/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+      ]
     },
     "source:docs/framework/preact/guides/held-key-state-helpers.md": {
       "fingerprint": "fd096c76800dbcb6247afeded75c6f28e2fd1244427afa89a8d097a563999609",
@@ -6299,14 +6304,16 @@
       "evidence": ["docs/framework/preact/guides/held-key-state-helpers.md"]
     },
     "source:docs/framework/react/guides/formatting-display.md": {
-      "fingerprint": "16a776fe6ff815e51968a4b5eca37c594db223eaa9b6a46735449631ce6128f2",
+      "fingerprint": "0d84d0fe57f55085910b103b8b854c03e37af9543ca79c79a7eeed2f0b0fc2d1",
       "snapshot": {
-        "docs/framework/react/guides/formatting-display.md": "6c35a26a013c6faaf23303ad73fdc54346e8edcfc7892417560507c3c3715603"
+        "docs/framework/react/guides/formatting-display.md": "141c7246bfc75533e03125999bdad02211a3dc62f31d55cae7f1418038482633"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/react-hotkeys/skills/react-hotkeys/SKILL.md"]
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "evidence": [
+        "Changed: docs/framework/react/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+      ]
     },
     "source:docs/framework/react/guides/held-key-state-helpers.md": {
       "fingerprint": "f717673508e03501fdab23a87678c65ac06dda40b01d6089384ee349763aba06",
@@ -6319,14 +6326,16 @@
       "evidence": ["docs/framework/react/guides/held-key-state-helpers.md"]
     },
     "source:docs/framework/solid/guides/formatting-display.md": {
-      "fingerprint": "60987da2c564a019aa5cd2b5aa57dfb9ad2362d6eb76b7ffcc57a8926b8fabfa",
+      "fingerprint": "b1835f7f5e4dcc23f90067922d16d423b81fe22fd9e30c56d9e8f8fa70e8b2d0",
       "snapshot": {
-        "docs/framework/solid/guides/formatting-display.md": "7b02b5411b523bd97a66dc8c1ed7ba27985edb2fa64eb196ccf1277f3581d6e6"
+        "docs/framework/solid/guides/formatting-display.md": "7e652f701044aad5b0eacc75d71ed84b35a2835774dd56bdbdeadae2613293cb"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "evidence": [
+        "Changed: docs/framework/solid/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+      ]
     },
     "source:docs/framework/solid/guides/held-key-state-helpers.md": {
       "fingerprint": "0c93c7849efe2bae18d3174e8f54bb29f7f74dddcd9c0fee74db60ecb9410678",
@@ -6339,14 +6348,16 @@
       "evidence": ["docs/framework/solid/guides/held-key-state-helpers.md"]
     },
     "source:docs/framework/svelte/guides/formatting-display.md": {
-      "fingerprint": "60ceceb94aac2b2af00037249057cb67de8b5a82d6fe089e92bcb044a8074810",
+      "fingerprint": "98ac79c027daf350dbc576924b4287a24f006bc2482b1033cc2b939998982c98",
       "snapshot": {
-        "docs/framework/svelte/guides/formatting-display.md": "8861a49ff17da1db102c124b8bc0dc2fd4e9d4ec43b5d90d780d588b037555ce"
+        "docs/framework/svelte/guides/formatting-display.md": "f306a6604f5a31ced139bab7866a364f26dd023b0fc212883f72e162eb5256c0"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md"]
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "evidence": [
+        "Changed: docs/framework/svelte/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+      ]
     },
     "source:docs/framework/svelte/guides/held-key-state-helpers.md": {
       "fingerprint": "fe1ea172979df9b9cbe5df5e52d41a3c9b91d68907af6fcb6e55dd74d940d929",
@@ -6359,14 +6370,16 @@
       "evidence": ["docs/framework/svelte/guides/held-key-state-helpers.md"]
     },
     "source:docs/framework/vue/guides/formatting-display.md": {
-      "fingerprint": "bbd5c39d50e0c6c5e25041d31348602c17bb9114bf91528337d81349581db46f",
+      "fingerprint": "8704732618b089c0c96a7632e22365f37d9b7aec74a4872d19c151e441451027",
       "snapshot": {
-        "docs/framework/vue/guides/formatting-display.md": "ce9e0d05d759cddd7354762286fb7e33512ab412b5d28cd9f983048a8224c7af"
+        "docs/framework/vue/guides/formatting-display.md": "fc8f4864f1b3d4e46bbe8588ab093286443a7300d65d67ae63087ee8993f8969"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "evidence": [
+        "Changed: docs/framework/vue/guides/formatting-display.md at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+      ]
     },
     "source:docs/framework/vue/guides/held-key-state-helpers.md": {
       "fingerprint": "bb14579b2991b155a88e1ad92871ba400eee6112ddcefc9356a640777be771a5",
@@ -6379,14 +6392,17 @@
       "evidence": ["docs/framework/vue/guides/held-key-state-helpers.md"]
     },
     "source:docs/reference/functions/formatForDisplay.md": {
-      "fingerprint": "e96868a2bd99841b3c30ca8b62f63c23b65e07d735fecf9a9b6c962270394a8a",
+      "fingerprint": "34f252644f00b1f8e12075bf54c4950c9c718a73551029c127a35e782e165104",
       "snapshot": {
-        "docs/reference/functions/formatForDisplay.md": "6a47e8de0b4ab7bc2f59c4b4f3c5c0433ac71326f885bbeb3a9a1f7c7e8d1ac4"
+        "docs/reference/functions/formatForDisplay.md": "318456535f9da06a71fe338741f444197b319d39e79dc5d727d2e2b80eb0d815"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "no-change",
+      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "evidence": [
+        "docs/reference/functions/formatForDisplay.md",
+        "pnpm generate-docs on the working tree"
+      ]
     },
     "source:docs/reference/functions/formatKeyForDisplay.md": {
       "fingerprint": "22f378a7170ecee1ae241e883a41bd6dc41fde438827d1d40be8a4d140488a45",
@@ -6401,14 +6417,17 @@
       ]
     },
     "source:docs/reference/interfaces/FormatDisplayOptions.md": {
-      "fingerprint": "8329b828c0df9c634c13a8215534206a25216772b6a08a262977342c738a8271",
+      "fingerprint": "12fe9f91565e25cc97d35bd43a09f662b6e282b8fb0987888e34bd26e207fae9",
       "snapshot": {
-        "docs/reference/interfaces/FormatDisplayOptions.md": "b16e01be3cfbe318faa793757b0d48366dbddc993be842b83f120551814dbc5d"
+        "docs/reference/interfaces/FormatDisplayOptions.md": "67249b0fc2ca97ed008b3f79d58ef0c468d7f8ceb44c72f8bd81eb3205866adb"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "no-change",
+      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "evidence": [
+        "docs/reference/interfaces/FormatDisplayOptions.md",
+        "pnpm generate-docs on the working tree"
+      ]
     },
     "source:docs/reference/type-aliases/DisplayHotkey.md": {
       "fingerprint": "0ce1e8d67878dabf3873688a82992659d6bc04e22aae6fec560efade1f0706c5",
@@ -6664,26 +6683,30 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:packages/hotkeys/src/format.ts": {
-      "fingerprint": "f610cea4a7419eb1ac4b5ce33072d5d3cd3f3917e6d1ce4c1fe114d660c5f07f",
+      "fingerprint": "6fe8717fa3d3d9e37b63774e9663092fc07bc422957df76b37c3f679f55fb683",
       "snapshot": {
-        "packages/hotkeys/src/format.ts": "2bffe27ba45b61412cb93587ba676007354ea49757cd8df113e1fe08857ef9fe"
+        "packages/hotkeys/src/format.ts": "59d071bd73ae693c3573f9f1218491ff55b340906c3b5c718950c4931476d2da"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "no-change",
-      "reason": "formatForDisplay and formatForAria accept Mod on its own again; the skills never told agents to avoid it, so no guidance changes.",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "updated",
+      "reason": "The file adds the isolate option or the section on labels on right-to-left pages. The pitfall is the same in every framework, so hotkeys-core carries it in one bullet and the framework skills are unchanged.",
       "evidence": [
-        "git grep \"formatForDisplay('Mod')\" packages/*/skills finds nothing"
+        "packages/hotkeys/src/format.ts",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
+        "packages/hotkeys vitest run: 63 files, 2244 tests passed; nx run-many test:lib,test:types,test:eslint passed for every package; intent validate packages/hotkeys/skills passed. Painted order of 28 labels read in Chromium, Firefox, and WebKit on a dir=\"rtl\" page: 8 in written order as returned, 27 with dir=\"ltr\" on the kbd, 28 with isolate: true. Not run: fresh-consumer sessions."
       ]
     },
     "source:packages/hotkeys/tests/format.test.ts": {
-      "fingerprint": "018a35db721d3f9670153868a131d04fa74e9cf39b0af8eb6c93cb4e0431b616",
+      "fingerprint": "d85a7e214f09265dd72bacbb2d715f58e06778712f6e7550410c350c01704627",
       "snapshot": {
-        "packages/hotkeys/tests/format.test.ts": "8a2f2dfd09b804b8ce36a73f700d7becd07db75a6127da5aea29a7c6e54c7463"
+        "packages/hotkeys/tests/format.test.ts": "851df4a8fd6e174a14969c813f9772d47a6bc47cae1c56d9b8c164f059c5dec2"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "no-change",
+      "reason": "Review fixes to wording: the cheat sheet pointer names the keycap wrapper, and the sequence note recommends only isolate: true. The hotkeys-core pitfall already says both.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/format.test.ts at 4a4ed4553c8b7102edf3ef69788361bf4697c15f"
+      ]
     },
     "source:packages/hotkeys/tests/key-coverage.test.ts": {
       "fingerprint": "d7d20f11eab2618f750ce752f7a1cdce5e9d655d0802111d5563abf8566f1079",
@@ -8034,27 +8057,29 @@
       ]
     },
     "source:docs/framework/angular/reference/functions/injectFormatForDisplay.md": {
-      "fingerprint": "e393af48b7564c4257a95b8bee3528b1fd89e1283d5b9e92ba3a3d50f6e10d50",
+      "fingerprint": "1aa86b0a1b8c4718f2439c520e2a7192107ef1e0d075029671ef09864d15b4bc",
       "snapshot": {
-        "docs/framework/angular/reference/functions/injectFormatForDisplay.md": "7fa70b65760e5395956fac68479651b206afbc6db3416f5d137ab5f8c65120e2"
+        "docs/framework/angular/reference/functions/injectFormatForDisplay.md": "36632cd0485bb6d6b5d95114d39e47b2fb376ccb515dde7a545cee84d278da40"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "docs/framework/angular/reference/functions/injectFormatForDisplay.md",
+        "pnpm generate-docs on the working tree"
       ]
     },
     "source:docs/framework/ember/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "3a9a73f28a2fd519c77b6763477b14624613aa99a4bc1c099324a54166de5493",
+      "fingerprint": "a24ef30cf155cb3b13d341f59430cdb7136b5d5eec43192fb1ebc11a64f1fb52",
       "snapshot": {
-        "docs/framework/ember/reference/functions/useFormatForDisplay.md": "b359f2c6a7d182ef2900b64ed3dbd2c506a566f9768f30825f203651818b8bbb"
+        "docs/framework/ember/reference/functions/useFormatForDisplay.md": "f179ec9f590c190fbd778649ea04920a2d4fc2b262f98b07a816c9de4616a48e"
       },
-      "head": "26de2dac2e72cec969405f8f76b72dc94a9fc928",
-      "outcome": "out-of-scope",
-      "reason": "Generated API reference pages; CI regenerated their source links",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "no-change",
+      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
       "evidence": [
-        "docs/framework/ember/reference/functions/useFormatForDisplay.md"
+        "docs/framework/ember/reference/functions/useFormatForDisplay.md",
+        "pnpm generate-docs on the working tree"
       ]
     },
     "source:docs/framework/ember/reference/interfaces/DefaultHotkeysOptions.md": {
@@ -8070,66 +8095,82 @@
       ]
     },
     "source:docs/framework/octane/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "2ce8b0c78949c6549ef8be60097e10fc8da6e1f0e658051b31e580cf8a77a252",
+      "fingerprint": "6579a579efeee80e6a111ad123bc4bf88b0052ac35686562032e4c6152986ac6",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useFormatForDisplay.md": "e4eb148cb4628342e8a5cbab617711b385a65179fadaf789d6016eb8cd08b171"
+        "docs/framework/octane/reference/functions/useFormatForDisplay.md": "88f5fa9467e3e101f2842f5d02809f4347085d05af192f27449c41884d4b014d"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Regenerated reference page. The skills cover the formatForAria, createFormatter, and suspendCharacterKeys API changes.",
-      "evidence": ["packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md"]
+      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "evidence": [
+        "docs/framework/octane/reference/functions/useFormatForDisplay.md",
+        "pnpm generate-docs on the working tree"
+      ]
     },
     "source:docs/framework/preact/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "cb70338254dffbcb81986d400b90584feef5b2d6ea00a981e71ac063bf44b069",
+      "fingerprint": "df0110ba9660970c953d5034656d46c5f86551f44bb25a3bf5e1554366d7e319",
       "snapshot": {
-        "docs/framework/preact/reference/functions/useFormatForDisplay.md": "f211898d9e9e40fcde6088018a66c1124004d7ed7c11001069c7920d6d96ded9"
+        "docs/framework/preact/reference/functions/useFormatForDisplay.md": "bee9810819f6e3a23142688853982883cd2a66db2710f0d63976cdff514ecd07"
       },
-      "head": "b627bb89ca8120dc83d9664c938ee06117579761",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Regenerated TypeDoc page for the deprecated formatForDisplay export, the new Lit and Alpine label primitives, and Defined-in line shifts.",
-      "evidence": ["pnpm generate-docs"]
+      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "evidence": [
+        "docs/framework/preact/reference/functions/useFormatForDisplay.md",
+        "pnpm generate-docs on the working tree"
+      ]
     },
     "source:docs/framework/react/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "ff1479b7a49dce136ed6998dc1c06471f08cb4de0c2886beb35d4f54d8d0aa45",
+      "fingerprint": "c5e2d8a3b1ec1a27085afe7fc6da5920bf7f98ef7f0d7bd65f99f5b1ee64f325",
       "snapshot": {
-        "docs/framework/react/reference/functions/useFormatForDisplay.md": "1c55692715f18ba9f5ce8f677b8c1603df93b162a1906319d64deea071830618"
+        "docs/framework/react/reference/functions/useFormatForDisplay.md": "57d227541c2257b32d35f934a6f99de171fc07bc9d19f6cf44ad8696fc0ca2b7"
       },
-      "head": "b627bb89ca8120dc83d9664c938ee06117579761",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Regenerated TypeDoc page for the deprecated formatForDisplay export, the new Lit and Alpine label primitives, and Defined-in line shifts.",
-      "evidence": ["pnpm generate-docs"]
+      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "evidence": [
+        "docs/framework/react/reference/functions/useFormatForDisplay.md",
+        "pnpm generate-docs on the working tree"
+      ]
     },
     "source:docs/framework/solid/reference/functions/createFormatForDisplay.md": {
-      "fingerprint": "9a63e08cd07cc47ff359fe0208c1dbd1dec5001ebf3f4221fc8348c4bc7585ce",
+      "fingerprint": "6c6be281cd6ddbf64cba3fbbb571d238d90be0899e8594b41d3e55d0bba6dca3",
       "snapshot": {
-        "docs/framework/solid/reference/functions/createFormatForDisplay.md": "7f5aeca928726493b1b00056637c6d8c17b10b2d957b29cbfa47b13a98b9e4f7"
+        "docs/framework/solid/reference/functions/createFormatForDisplay.md": "be77af83581b807c9f3e66a99df874420359474fb0affdd38181adca79d2ae8d"
       },
-      "head": "b627bb89ca8120dc83d9664c938ee06117579761",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Regenerated TypeDoc page for the deprecated formatForDisplay export, the new Lit and Alpine label primitives, and Defined-in line shifts.",
-      "evidence": ["pnpm generate-docs"]
+      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "evidence": [
+        "docs/framework/solid/reference/functions/createFormatForDisplay.md",
+        "pnpm generate-docs on the working tree"
+      ]
     },
     "source:docs/framework/svelte/reference/functions/getFormatForDisplay.md": {
-      "fingerprint": "5b47b0ce67d73c81f3117b72c2720cb52b4e0bc0296c7b3f4121016ec345b647",
+      "fingerprint": "29e3573d21e4ce145b9484f782a5647f58b22ce746631d26cd5130196a15172f",
       "snapshot": {
-        "docs/framework/svelte/reference/functions/getFormatForDisplay.md": "2b76ad44f00d8cbed2f5d1c996276a6bf80031b31d4a38263a0dcb2292a1ee83"
+        "docs/framework/svelte/reference/functions/getFormatForDisplay.md": "bfecd5ac689394855963268f78e8ce39bcfa999118c28090da48e1cb500ea2cf"
       },
-      "head": "26de2dac2e72cec969405f8f76b72dc94a9fc928",
-      "outcome": "out-of-scope",
-      "reason": "Generated API reference pages; CI regenerated their source links",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "no-change",
+      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
       "evidence": [
-        "docs/framework/svelte/reference/functions/getFormatForDisplay.md"
+        "docs/framework/svelte/reference/functions/getFormatForDisplay.md",
+        "pnpm generate-docs on the working tree"
       ]
     },
     "source:docs/framework/vue/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "4d45fdc7a581520e41690f3f90376354d9a47ab9a843be527368a22e4a0a9018",
+      "fingerprint": "9d50e09b85a71f3d81e3a093a67c9ec55cf1c7b0f5a76489a78ddb8931dd6e15",
       "snapshot": {
-        "docs/framework/vue/reference/functions/useFormatForDisplay.md": "eb530d44a047ea7b9238954209b3a335916e993d4c8732f31b58d00f98bcf186"
+        "docs/framework/vue/reference/functions/useFormatForDisplay.md": "46ec69060d2cd792df8420cc57de7aaff298d1702a62507ab1c60c4cfb19a015"
       },
-      "head": "b627bb89ca8120dc83d9664c938ee06117579761",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Regenerated TypeDoc page for the deprecated formatForDisplay export, the new Lit and Alpine label primitives, and Defined-in line shifts.",
-      "evidence": ["pnpm generate-docs"]
+      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "evidence": [
+        "docs/framework/vue/reference/functions/useFormatForDisplay.md",
+        "pnpm generate-docs on the working tree"
+      ]
     },
     "source:docs/reference/adapter/functions/getServerPlatformSnapshot.md": {
       "fingerprint": "cea882ba7e3693447123028690f9b31c5064b646c8f8cfc3b9289869b683bc3f",
@@ -20617,14 +20658,17 @@
       ]
     },
     "source:docs/framework/lit/reference/classes/FormatForDisplayController.md": {
-      "fingerprint": "65899a67d17b4f8757073a732cc6b02e84981e41f5cfb4068de8cb58af276779",
+      "fingerprint": "71b78d344ba3136d66bf11de284636d292fb3d5190d217e526b0dbecd47159c0",
       "snapshot": {
-        "docs/framework/lit/reference/classes/FormatForDisplayController.md": "4a55efb3b4d9636e967f3a32f4930f814238a416f3974fa80ada02c2a44916b7"
+        "docs/framework/lit/reference/classes/FormatForDisplayController.md": "95ff0a1835da183777f5833f0d858a6e349a2ab59a781c65285650e9ad4008a4"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Regenerated reference page. The skills cover the formatForAria, createFormatter, and suspendCharacterKeys API changes.",
-      "evidence": ["packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md"]
+      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "evidence": [
+        "docs/framework/lit/reference/classes/FormatForDisplayController.md",
+        "pnpm generate-docs on the working tree"
+      ]
     },
     "source:docs/framework/lit/reference/interfaces/FormatForDisplayControllerOptions.md": {
       "fingerprint": "366093346466e18c240f7998be362ca30506dfc6e484bd3db70c42172bab6d7c",
@@ -21192,16 +21236,16 @@
       ]
     },
     "source:docs/reference/adapter/functions/createFormatForDisplay.md": {
-      "fingerprint": "d9d4320045329b532f86df14ba626f18b8a28d1aed31a5c4595bfd80937b99c2",
+      "fingerprint": "50a2c52e8c36d4ea648d329ef1ce830168b165964ea84cccb04b2be2d72aba7d",
       "snapshot": {
-        "docs/reference/adapter/functions/createFormatForDisplay.md": "e8b80b3bf28cc2fc0dc1f85a6bca15e701ede3e80f7b1a539f18643def72c508"
+        "docs/reference/adapter/functions/createFormatForDisplay.md": "7c9e51e2a4e832e7d24ebb8f4d8241c79a5c2a529c69755260922d0609bf7a94"
       },
-      "head": "345b94ef72a6b78b6fa8de153b98fa6f73e8ecfd",
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
       "outcome": "no-change",
-      "reason": "Generated by pnpm generate-docs from changed JSDoc; line numbers or doc text only. Guidance reviewed under app-hotkeys and hotkeys-core.",
+      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
       "evidence": [
         "docs/reference/adapter/functions/createFormatForDisplay.md",
-        "pnpm -C packages/hotkeys exec vitest run (all passed, including tests/trigger.test.ts); intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+        "pnpm generate-docs on the working tree"
       ]
     },
     "source:docs/reference/adapter/functions/followKeyboardLayout.md": {
@@ -24134,14 +24178,18 @@
       "evidence": ["packages/ember-hotkeys/src/tracked.ts"]
     },
     "source:docs/framework/alpine/guides/accessibility.md": {
-      "fingerprint": "599ecb2055d4f96800174b4fbea06ede535ffa37c06cf9c69bb0ecb3e2a0b568",
+      "fingerprint": "d237dae78d01438daa612ea7bdaadeeb32f8abb07a50cef8b410798e743655fe",
       "snapshot": {
-        "docs/framework/alpine/guides/accessibility.md": "8d41809da7a7e36604c5decadf8ec282f2063a0f31e56cc098454be5e55f24b0"
+        "docs/framework/alpine/guides/accessibility.md": "622a8c9c322f712e60444846b71300af34d3a6ca67bf1a889d0109e7df689429"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
-      "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md"]
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "updated",
+      "reason": "The file adds the isolate option or the section on labels on right-to-left pages. The pitfall is the same in every framework, so hotkeys-core carries it in one bullet and the framework skills are unchanged.",
+      "evidence": [
+        "docs/framework/alpine/guides/accessibility.md",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
+        "packages/hotkeys vitest run: 63 files, 2244 tests passed; nx run-many test:lib,test:types,test:eslint passed for every package; intent validate packages/hotkeys/skills passed. Painted order of 28 labels read in Chromium, Firefox, and WebKit on a dir=\"rtl\" page: 8 in written order as returned, 27 with dir=\"ltr\" on the kbd, 28 with isolate: true. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/alpine/reference/variables/formatForAria.md": {
       "fingerprint": "5e0f2fb7181690020e55001c1a3596c4a94ef68ce8d14cc77f7034862ba80bbf",
@@ -24154,14 +24202,18 @@
       "evidence": ["packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md"]
     },
     "source:docs/framework/angular/guides/accessibility.md": {
-      "fingerprint": "2d30a2e984b2d420d75cc9d71f7d018656048ab14e78cd70cc45ea22d9d99f3c",
+      "fingerprint": "00130583cae775faf646435f2fddd7939aaddfc4991ef8d97394d32b1c772c5b",
       "snapshot": {
-        "docs/framework/angular/guides/accessibility.md": "6d2859eefc22ad65e3295feebf66b36b4d2c19e0fa91e5acdfe66f86a041733c"
+        "docs/framework/angular/guides/accessibility.md": "8ad541ea6203267d94e0c6ac42d0973a9e4baa2c4b3f918803098af3ce2ee0b3"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
-      "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md"]
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "updated",
+      "reason": "The file adds the isolate option or the section on labels on right-to-left pages. The pitfall is the same in every framework, so hotkeys-core carries it in one bullet and the framework skills are unchanged.",
+      "evidence": [
+        "docs/framework/angular/guides/accessibility.md",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
+        "packages/hotkeys vitest run: 63 files, 2244 tests passed; nx run-many test:lib,test:types,test:eslint passed for every package; intent validate packages/hotkeys/skills passed. Painted order of 28 labels read in Chromium, Firefox, and WebKit on a dir=\"rtl\" page: 8 in written order as returned, 27 with dir=\"ltr\" on the kbd, 28 with isolate: true. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/angular/reference/functions/injectFormatForAria.md": {
       "fingerprint": "7b39aeb4543890d8cf417f1e5499668f336900bea1afdda614484707c2f32ad5",
@@ -24184,14 +24236,18 @@
       "evidence": ["packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md"]
     },
     "source:docs/framework/ember/guides/accessibility.md": {
-      "fingerprint": "6959091f8f8f2255e81b2dd6bd8c96f55a85114b60e1294a4a13897519433159",
+      "fingerprint": "310bd6dee0000745d974f09056c40572f25819c6e53db0eed031690687244d28",
       "snapshot": {
-        "docs/framework/ember/guides/accessibility.md": "de08b04ca63317ecdbb1839e5acc483731ec229f2445a68a6c2d69abd82ab876"
+        "docs/framework/ember/guides/accessibility.md": "74f099bfa9c3ee37bc280cd39aac0582396a2e757b69ce9ad14aff783dfdff62"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
-      "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md"]
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "updated",
+      "reason": "The file adds the isolate option or the section on labels on right-to-left pages. The pitfall is the same in every framework, so hotkeys-core carries it in one bullet and the framework skills are unchanged.",
+      "evidence": [
+        "docs/framework/ember/guides/accessibility.md",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
+        "packages/hotkeys vitest run: 63 files, 2244 tests passed; nx run-many test:lib,test:types,test:eslint passed for every package; intent validate packages/hotkeys/skills passed. Painted order of 28 labels read in Chromium, Firefox, and WebKit on a dir=\"rtl\" page: 8 in written order as returned, 27 with dir=\"ltr\" on the kbd, 28 with isolate: true. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/ember/reference/functions/useFormatForAria.md": {
       "fingerprint": "61f2c4bc56d7fabd543c74d5191ef21063ef325627f93af7a780e19e0f4e4845",
@@ -24216,14 +24272,18 @@
       "evidence": ["docs/framework/ember/reference/variables/formatForAria.md"]
     },
     "source:docs/framework/lit/guides/accessibility.md": {
-      "fingerprint": "24470585e6f53940f38384d960db19d4668bc8f8c73227aa56d8b24c8f46d5ce",
+      "fingerprint": "a66ab968f4a67b50e712bd874c7e5ca9178e255d6647017ddf6c9e77a2843e59",
       "snapshot": {
-        "docs/framework/lit/guides/accessibility.md": "78c8f760358efccbab941e4101e21cf656e4fabb569784d57b4e08b95c2885a7"
+        "docs/framework/lit/guides/accessibility.md": "814ac2883416888711115dac6bea8b44db05067c5a905e1c093a50a8d1850822"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
-      "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md"]
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "updated",
+      "reason": "The file adds the isolate option or the section on labels on right-to-left pages. The pitfall is the same in every framework, so hotkeys-core carries it in one bullet and the framework skills are unchanged.",
+      "evidence": [
+        "docs/framework/lit/guides/accessibility.md",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
+        "packages/hotkeys vitest run: 63 files, 2244 tests passed; nx run-many test:lib,test:types,test:eslint passed for every package; intent validate packages/hotkeys/skills passed. Painted order of 28 labels read in Chromium, Firefox, and WebKit on a dir=\"rtl\" page: 8 in written order as returned, 27 with dir=\"ltr\" on the kbd, 28 with isolate: true. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/lit/reference/classes/FormatForAriaController.md": {
       "fingerprint": "baa08a20ea3fecc0aaf78d8cb29a8da60f3c015bb477e13a6ecf048235652d3e",
@@ -24256,14 +24316,18 @@
       "evidence": ["packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md"]
     },
     "source:docs/framework/octane/guides/accessibility.md": {
-      "fingerprint": "195b615535b01d1818fe12f5da6f474a63acf63b38f3051ce43ffbf353e681d2",
+      "fingerprint": "65b8440e76972f4791611de34b840209923ddcf89ce68b34bbef8799a512cfba",
       "snapshot": {
-        "docs/framework/octane/guides/accessibility.md": "78379202b8295ada4320d1a876e85a73f6d416880f918cb79b21620ece6b3f77"
+        "docs/framework/octane/guides/accessibility.md": "7dd7e9b0e4879be46b20a5e287b873f656637aa57355dddd294d4f47e5b89804"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
-      "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md"]
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "updated",
+      "reason": "The file adds the isolate option or the section on labels on right-to-left pages. The pitfall is the same in every framework, so hotkeys-core carries it in one bullet and the framework skills are unchanged.",
+      "evidence": [
+        "docs/framework/octane/guides/accessibility.md",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
+        "packages/hotkeys vitest run: 63 files, 2244 tests passed; nx run-many test:lib,test:types,test:eslint passed for every package; intent validate packages/hotkeys/skills passed. Painted order of 28 labels read in Chromium, Firefox, and WebKit on a dir=\"rtl\" page: 8 in written order as returned, 27 with dir=\"ltr\" on the kbd, 28 with isolate: true. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/octane/reference/functions/useFormatForAria.md": {
       "fingerprint": "ce9b775b23b28f57289d5513023821be4d99f07d0e5c467a956af5b3649ba975",
@@ -24286,14 +24350,18 @@
       "evidence": ["packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md"]
     },
     "source:docs/framework/preact/guides/accessibility.md": {
-      "fingerprint": "a0c1e5090c6f7afa7a03762c07ccd4a107bb5eb5d20a74333093dee10b86b6c5",
+      "fingerprint": "605d4c35f6b8bfbc773334dbadcdd7bf2cbf8f5f939a395ee7a0ed76ed545ded",
       "snapshot": {
-        "docs/framework/preact/guides/accessibility.md": "a597d23a6508e4fc376f36182c671cd4c29d8ee9aea3d61c580847612a81ea3c"
+        "docs/framework/preact/guides/accessibility.md": "74967bbd873e10b771b9109c014cce4b3595359b4dc3ae457320967994f9d578"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
-      "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md"]
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "updated",
+      "reason": "The file adds the isolate option or the section on labels on right-to-left pages. The pitfall is the same in every framework, so hotkeys-core carries it in one bullet and the framework skills are unchanged.",
+      "evidence": [
+        "docs/framework/preact/guides/accessibility.md",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
+        "packages/hotkeys vitest run: 63 files, 2244 tests passed; nx run-many test:lib,test:types,test:eslint passed for every package; intent validate packages/hotkeys/skills passed. Painted order of 28 labels read in Chromium, Firefox, and WebKit on a dir=\"rtl\" page: 8 in written order as returned, 27 with dir=\"ltr\" on the kbd, 28 with isolate: true. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/preact/reference/functions/useFormatForAria.md": {
       "fingerprint": "8f339ee3c842b54f0dcb483e190aef02be5cd7e177ab4590684e2acea008b5d4",
@@ -24316,14 +24384,18 @@
       "evidence": ["packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md"]
     },
     "source:docs/framework/react/guides/accessibility.md": {
-      "fingerprint": "6d81928aa9de7c3fb018a238bc5b51a85d5caf0a618f407e1a0868b169cb2722",
+      "fingerprint": "f7e15be6d163de29b8fa8a9db0e9dd256314d70f8fdc19f93a2e2492ffa5e97b",
       "snapshot": {
-        "docs/framework/react/guides/accessibility.md": "55d1e78431219bf228b7ecc6f6f8bb7ac4a2d29442bb43f0a469c4e41c89132d"
+        "docs/framework/react/guides/accessibility.md": "71ec29c1b0b7c11a8d53038284426bdd6b77b9b0e9614048719b7572cb8d2eae"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
-      "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/react-hotkeys/skills/react-hotkeys/SKILL.md"]
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "updated",
+      "reason": "The file adds the isolate option or the section on labels on right-to-left pages. The pitfall is the same in every framework, so hotkeys-core carries it in one bullet and the framework skills are unchanged.",
+      "evidence": [
+        "docs/framework/react/guides/accessibility.md",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
+        "packages/hotkeys vitest run: 63 files, 2244 tests passed; nx run-many test:lib,test:types,test:eslint passed for every package; intent validate packages/hotkeys/skills passed. Painted order of 28 labels read in Chromium, Firefox, and WebKit on a dir=\"rtl\" page: 8 in written order as returned, 27 with dir=\"ltr\" on the kbd, 28 with isolate: true. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/react/reference/functions/useFormatForAria.md": {
       "fingerprint": "a3df2982bed406589f23a6bc4a7a6e89f9d482b37ebc880fa236609e53149dad",
@@ -24346,14 +24418,18 @@
       "evidence": ["packages/react-hotkeys/skills/react-hotkeys/SKILL.md"]
     },
     "source:docs/framework/solid/guides/accessibility.md": {
-      "fingerprint": "f1b0f4d46e3b35bc3713c6f253b9c100ade6bd0b42d0b45d3f75bb60ba16690a",
+      "fingerprint": "92bd387046cda50dbe19b84162646b2408420febbf1cf250e977b9da64c82b80",
       "snapshot": {
-        "docs/framework/solid/guides/accessibility.md": "6cdf594ad9abe0aa28ad0265e154fdea60733b431607b09f5a80592c13d3c354"
+        "docs/framework/solid/guides/accessibility.md": "4cc81075c4d4f07f23f67eb9fe5e15e6d33aad1758dfd86db937988d88961375"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
-      "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "updated",
+      "reason": "The file adds the isolate option or the section on labels on right-to-left pages. The pitfall is the same in every framework, so hotkeys-core carries it in one bullet and the framework skills are unchanged.",
+      "evidence": [
+        "docs/framework/solid/guides/accessibility.md",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
+        "packages/hotkeys vitest run: 63 files, 2244 tests passed; nx run-many test:lib,test:types,test:eslint passed for every package; intent validate packages/hotkeys/skills passed. Painted order of 28 labels read in Chromium, Firefox, and WebKit on a dir=\"rtl\" page: 8 in written order as returned, 27 with dir=\"ltr\" on the kbd, 28 with isolate: true. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/solid/reference/functions/createFormatForAria.md": {
       "fingerprint": "294ef13f6b75411fd25aac9f4d5c0feaa76538c46e699b2fafb11d13863bbefa",
@@ -24376,14 +24452,18 @@
       "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
     },
     "source:docs/framework/svelte/guides/accessibility.md": {
-      "fingerprint": "ee3c1f035e36300bd90c5311d330538621e8fddae15bf36fbda2984b987285b6",
+      "fingerprint": "ad54df3019358ef1a9b2607df906298ed5ec342a3f0bb2ef26545f9d38b42356",
       "snapshot": {
-        "docs/framework/svelte/guides/accessibility.md": "e0bcbd4579e2cbefe9e288db84d047daa200e096cd343efb5f20060356b6d8d5"
+        "docs/framework/svelte/guides/accessibility.md": "6af399e4ab5e243b810ede73e018c178c70cb0942c7202ce3c2ef1e1b2158250"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
-      "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md"]
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "updated",
+      "reason": "The file adds the isolate option or the section on labels on right-to-left pages. The pitfall is the same in every framework, so hotkeys-core carries it in one bullet and the framework skills are unchanged.",
+      "evidence": [
+        "docs/framework/svelte/guides/accessibility.md",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
+        "packages/hotkeys vitest run: 63 files, 2244 tests passed; nx run-many test:lib,test:types,test:eslint passed for every package; intent validate packages/hotkeys/skills passed. Painted order of 28 labels read in Chromium, Firefox, and WebKit on a dir=\"rtl\" page: 8 in written order as returned, 27 with dir=\"ltr\" on the kbd, 28 with isolate: true. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/svelte/reference/functions/getFormatForAria.md": {
       "fingerprint": "a7c3c92040f2ac2b87d0fcfe1dd03d5bb12d2d1b459017b184fc2da62376b73b",
@@ -24408,14 +24488,18 @@
       "evidence": ["docs/framework/svelte/reference/variables/formatForAria.md"]
     },
     "source:docs/framework/vue/guides/accessibility.md": {
-      "fingerprint": "f8d9437ec3b1f6e3fc9fd5c5efa54af9ec7f736a4b6602f4db4bc95831fe149b",
+      "fingerprint": "ef62d48adc2267b1389b20c824e48d037ab5298caac8b446244a0cc60a0211e7",
       "snapshot": {
-        "docs/framework/vue/guides/accessibility.md": "f81d41c95bc4a27267aba840de441a4d1b5f64a04215c2e649bb23553a50b321"
+        "docs/framework/vue/guides/accessibility.md": "e10ef37a1e3af22ff1fa3afb5dd0af4913c2dc4e71c294fadcfd453f044808ec"
       },
-      "head": "6f837e4d688f72b762181737c4589fbde7606b36",
-      "outcome": "no-change",
-      "reason": "Review fix to the ARIA availability check, Lit reconnection, docs wording, or examples. The skill reflects the behavior.",
-      "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "updated",
+      "reason": "The file adds the isolate option or the section on labels on right-to-left pages. The pitfall is the same in every framework, so hotkeys-core carries it in one bullet and the framework skills are unchanged.",
+      "evidence": [
+        "docs/framework/vue/guides/accessibility.md",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
+        "packages/hotkeys vitest run: 63 files, 2244 tests passed; nx run-many test:lib,test:types,test:eslint passed for every package; intent validate packages/hotkeys/skills passed. Painted order of 28 labels read in Chromium, Firefox, and WebKit on a dir=\"rtl\" page: 8 in written order as returned, 27 with dir=\"ltr\" on the kbd, 28 with isolate: true. Not run: fresh-consumer sessions."
+      ]
     },
     "source:docs/framework/vue/reference/functions/useFormatForAria.md": {
       "fingerprint": "f573ae75000d4afbb19fc62a8cfc96c459272aa1ea12e0340f3d0ea7f566e092",
@@ -24451,24 +24535,30 @@
       ]
     },
     "source:docs/reference/functions/formatForAria.md": {
-      "fingerprint": "fd345f7c4e2b76a69fc106426275316d599971e9993ac387521a8ec9aadab942",
+      "fingerprint": "decafc1ea6a827769574d72962251f1a907d768403f8146ab45fb7ad62018d6d",
       "snapshot": {
-        "docs/reference/functions/formatForAria.md": "a6b4b436b672dbf8750ff3f9081053ee5a1eff8e30a545229761f9f656d1fbe4"
+        "docs/reference/functions/formatForAria.md": "7ee7d01330803f4aa56ed65506cfa649f924d7fc8ebe1cc1d79f64b9ba6d9c3c"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "no-change",
+      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "evidence": [
+        "docs/reference/functions/formatForAria.md",
+        "pnpm generate-docs on the working tree"
+      ]
     },
     "source:docs/reference/interfaces/FormatAriaOptions.md": {
-      "fingerprint": "c3b3c65c28688bf1a83e3c4667879fd277336d3f8d8f2236a31dd09bacc84f83",
+      "fingerprint": "f010df220ceae9c8437e31c0a57897b24999bd479fdcb739bedf2a53dc0576c7",
       "snapshot": {
-        "docs/reference/interfaces/FormatAriaOptions.md": "4fc0b69370716c0583e5a573727c9ae240edccc584ab6a6696ff469f62e3be49"
+        "docs/reference/interfaces/FormatAriaOptions.md": "07cbcf49417368f1f25551f5ddedcd503b5b452dc3f28d30470c89e0d414697b"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "outcome": "no-change",
+      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "evidence": [
+        "docs/reference/interfaces/FormatAriaOptions.md",
+        "pnpm generate-docs on the working tree"
+      ]
     },
     "source:packages/alpine-hotkeys/src/createFormatForAria.ts": {
       "fingerprint": "02504c990852362497132cd38a14f89dc5609131308d67e3115193bcb99741c1",

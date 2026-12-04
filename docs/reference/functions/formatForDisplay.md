@@ -11,7 +11,7 @@ title: formatForDisplay
 function formatForDisplay(hotkey, options): string[][];
 ```
 
-Defined in: [format.ts:142](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L142)
+Defined in: [format.ts:149](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L149)
 
 Formats a hotkey for display in a user interface.
 
@@ -33,6 +33,10 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+
+On a right-to-left page, the browser can display a label in reverse order.
+Set `dir="ltr"` on the label's element, or pass `isolate` where the label
+is part of a longer string.
 
 A key reported by a `KeyboardEvent`, such as a held key from
 `KeyStateTracker`, can be outside the key types: pass it as `{ key }`.
@@ -77,6 +81,9 @@ formatForDisplay({ key: heldKey })
 
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
+
+formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
+// Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
 
 ## Call Signature
@@ -85,7 +92,7 @@ formatForDisplay(['G', 'H'])
 function formatForDisplay(hotkey, options): string[];
 ```
 
-Defined in: [format.ts:146](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L146)
+Defined in: [format.ts:153](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L153)
 
 Formats a hotkey for display in a user interface.
 
@@ -107,6 +114,10 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+
+On a right-to-left page, the browser can display a label in reverse order.
+Set `dir="ltr"` on the label's element, or pass `isolate` where the label
+is part of a longer string.
 
 A key reported by a `KeyboardEvent`, such as a held key from
 `KeyStateTracker`, can be outside the key types: pass it as `{ key }`.
@@ -151,6 +162,9 @@ formatForDisplay({ key: heldKey })
 
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
+
+formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
+// Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
 
 ## Call Signature
@@ -159,7 +173,7 @@ formatForDisplay(['G', 'H'])
 function formatForDisplay(hotkey, options?): string;
 ```
 
-Defined in: [format.ts:150](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L150)
+Defined in: [format.ts:157](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L157)
 
 Formats a hotkey for display in a user interface.
 
@@ -181,6 +195,10 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+
+On a right-to-left page, the browser can display a label in reverse order.
+Set `dir="ltr"` on the label's element, or pass `isolate` where the label
+is part of a longer string.
 
 A key reported by a `KeyboardEvent`, such as a held key from
 `KeyStateTracker`, can be outside the key types: pass it as `{ key }`.
@@ -225,6 +243,9 @@ formatForDisplay({ key: heldKey })
 
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
+
+formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
+// Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
 
 ## Call Signature
@@ -233,7 +254,7 @@ formatForDisplay(['G', 'H'])
 function formatForDisplay(hotkey, options): string | string[] | string[][];
 ```
 
-Defined in: [format.ts:154](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L154)
+Defined in: [format.ts:161](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L161)
 
 Formats a hotkey for display in a user interface.
 
@@ -255,6 +276,10 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+
+On a right-to-left page, the browser can display a label in reverse order.
+Set `dir="ltr"` on the label's element, or pass `isolate` where the label
+is part of a longer string.
 
 A key reported by a `KeyboardEvent`, such as a held key from
 `KeyStateTracker`, can be outside the key types: pass it as `{ key }`.
@@ -299,4 +324,7 @@ formatForDisplay({ key: heldKey })
 
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
+
+formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
+// Returns: 'Ctrl+[' between U+2066 and U+2069
 ```

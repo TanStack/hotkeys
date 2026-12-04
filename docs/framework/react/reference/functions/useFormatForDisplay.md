@@ -58,6 +58,10 @@ overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
 
+On a right-to-left page, the browser can display a label in reverse order.
+Set `dir="ltr"` on the label's element, or pass `isolate` where the label
+is part of a longer string.
+
 A key reported by a `KeyboardEvent`, such as a held key from
 `KeyStateTracker`, can be outside the key types: pass it as `{ key }`.
 
@@ -101,6 +105,9 @@ formatForDisplay({ key: heldKey })
 
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
+
+formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
+// Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
 
 ```ts
@@ -127,6 +134,10 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+
+On a right-to-left page, the browser can display a label in reverse order.
+Set `dir="ltr"` on the label's element, or pass `isolate` where the label
+is part of a longer string.
 
 A key reported by a `KeyboardEvent`, such as a held key from
 `KeyStateTracker`, can be outside the key types: pass it as `{ key }`.
@@ -171,6 +182,9 @@ formatForDisplay({ key: heldKey })
 
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
+
+formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
+// Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
 
 ```ts
@@ -197,6 +211,10 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+
+On a right-to-left page, the browser can display a label in reverse order.
+Set `dir="ltr"` on the label's element, or pass `isolate` where the label
+is part of a longer string.
 
 A key reported by a `KeyboardEvent`, such as a held key from
 `KeyStateTracker`, can be outside the key types: pass it as `{ key }`.
@@ -241,6 +259,9 @@ formatForDisplay({ key: heldKey })
 
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
+
+formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
+// Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
 
 ```ts
@@ -267,6 +288,10 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+
+On a right-to-left page, the browser can display a label in reverse order.
+Set `dir="ltr"` on the label's element, or pass `isolate` where the label
+is part of a longer string.
 
 A key reported by a `KeyboardEvent`, such as a held key from
 `KeyStateTracker`, can be outside the key types: pass it as `{ key }`.
@@ -311,6 +336,9 @@ formatForDisplay({ key: heldKey })
 
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
+
+formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
+// Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
 
 ## Example
