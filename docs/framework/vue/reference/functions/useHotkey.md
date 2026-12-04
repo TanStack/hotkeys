@@ -15,7 +15,7 @@ function useHotkey<T>(
 ): void;
 ```
 
-Defined in: [useHotkey.ts:85](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L85)
+Defined in: [useHotkey.ts:86](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L86)
 
 Vue composable for registering a hotkey: a chord such as `'Mod+S'`, a
 sequence such as `['G', 'G']`, or an app hotkey from `defineAppHotkeys`.
@@ -37,7 +37,7 @@ declared meta and options, and registers nothing while unbound.
 
 #### hotkey
 
-`MaybeRefOrGetter`\<`T` \| `null` \| `undefined`\>
+`KnownHotkey`\<`T`, `MaybeRefOrGetter`\<`T` \| `null` \| `undefined`\>\>
 
 #### callback
 
@@ -69,7 +69,7 @@ function useHotkey<T>(
 ): void;
 ```
 
-Defined in: [useHotkey.ts:90](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L90)
+Defined in: [useHotkey.ts:91](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L91)
 
 Vue composable for registering a hotkey: a chord such as `'Mod+S'`, a
 sequence such as `['G', 'G']`, or an app hotkey from `defineAppHotkeys`.
@@ -85,7 +85,7 @@ declared meta and options, and registers nothing while unbound.
 
 #### T
 
-`T` *extends* `AppHotkey`\<`string`, `HotkeyChord` \| `HotkeySequence` \| `null`\>
+`T` *extends* `AppHotkey`\<`string`, `AppHotkeyBinding`\>
 
 ### Parameters
 

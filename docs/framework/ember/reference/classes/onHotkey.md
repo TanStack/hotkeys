@@ -46,7 +46,7 @@ An instance of an Owner (for service injection etc.).
      `Named`: [`ElementHotkeyOptions`](../type-aliases/ElementHotkeyOptions.md);
      `Positional`: \[
         \| `RegisterableHotkey`
-        \| `AppHotkey`\<`string`, HotkeyChord \| HotkeySequence \| null\>
+        \| `AppHotkey`\<`string`, `AppHotkeyBinding`\>
         \| `null`
        \| `undefined`, `HotkeyCallback`\];
   \};
@@ -94,7 +94,7 @@ Defined in: node\_modules/.pnpm/@glint+template@1.11.1/node\_modules/@glint/temp
 
 ...\[
   \| `RegisterableHotkey`
-  \| `AppHotkey`\<`string`, HotkeyChord \| HotkeySequence \| null\>
+  \| `AppHotkey`\<`string`, `AppHotkeyBinding`\>
   \| `null`
   \| `undefined`, `HotkeyCallback`, `named?`: `NamedArgs`\<[`ElementHotkeyOptions`](../type-aliases/ElementHotkeyOptions.md)\>\]
 
@@ -164,7 +164,7 @@ The element to which the modifier is applied.
 
 \[
   \| `RegisterableHotkey`
-  \| `AppHotkey`\<`string`, HotkeyChord \| HotkeySequence \| null\>
+  \| `AppHotkey`\<`string`, `AppHotkeyBinding`\>
   \| `null`
   \| `undefined`, `HotkeyCallback`\]
 

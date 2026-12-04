@@ -15,7 +15,7 @@ function createHotkey<T>(
 ): void;
 ```
 
-Defined in: [createHotkey.ts:66](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L66)
+Defined in: [createHotkey.ts:67](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L67)
 
 Solid primitive for registering a hotkey: a chord such as `'Mod+S'`, a
 sequence such as `['G', 'G']`, or an app hotkey from `defineAppHotkeys`.
@@ -31,21 +31,21 @@ declared meta and options, and registers nothing while unbound.
 
 #### T
 
-`T` *extends* `AppHotkey`\<`string`, `HotkeyChord` \| `HotkeySequence` \| `null`\>
+`T` *extends* `RegisterableHotkey`
 
 ### Parameters
 
 #### hotkey
 
-`MaybeGetter`\<`T` \| `null` \| `undefined`\>
+`KnownHotkey`\<`T`, `MaybeGetter`\<`T` \| `null` \| `undefined`\>\>
 
 #### callback
 
-`HotkeyCallback`
+`HotkeyCallback`\<`HotkeyCallbackContextFor`\<`T`\>\>
 
 #### options?
 
-`MaybeGetter`\<`AdapterAppHotkeyOptions`\<`T`, [`CreateHotkeyTarget`](../type-aliases/CreateHotkeyTarget.md)\>\>
+`MaybeGetter`\<`AdapterOptionsFor`\<`T`, [`CreateHotkeyTarget`](../type-aliases/CreateHotkeyTarget.md)\>\>
 
 ### Returns
 
@@ -69,7 +69,7 @@ function createHotkey<T>(
 ): void;
 ```
 
-Defined in: [createHotkey.ts:71](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L71)
+Defined in: [createHotkey.ts:72](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L72)
 
 Solid primitive for registering a hotkey: a chord such as `'Mod+S'`, a
 sequence such as `['G', 'G']`, or an app hotkey from `defineAppHotkeys`.
@@ -85,7 +85,7 @@ declared meta and options, and registers nothing while unbound.
 
 #### T
 
-`T` *extends* `RegisterableHotkey`
+`T` *extends* `AppHotkey`\<`string`, `AppHotkeyBinding`\>
 
 ### Parameters
 
@@ -95,11 +95,11 @@ declared meta and options, and registers nothing while unbound.
 
 #### callback
 
-`HotkeyCallback`\<`HotkeyCallbackContextFor`\<`T`\>\>
+`HotkeyCallback`
 
 #### options?
 
-`MaybeGetter`\<`AdapterOptionsFor`\<`T`, [`CreateHotkeyTarget`](../type-aliases/CreateHotkeyTarget.md)\>\>
+`MaybeGetter`\<`AdapterAppHotkeyOptions`\<`T`, [`CreateHotkeyTarget`](../type-aliases/CreateHotkeyTarget.md)\>\>
 
 ### Returns
 

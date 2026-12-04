@@ -4,6 +4,7 @@ import type {
   HotkeyCallback,
   HotkeyCallbackContext,
   HotkeyCallbackContextFor,
+  KnownHotkey,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
 import type { ReactiveElement } from 'lit'
@@ -66,14 +67,14 @@ export type HotkeyDecorator<
  * }
  * ```
  */
+export function hotkey<const T extends RegisterableHotkey>(
+  hotkey: KnownHotkey<T>,
+  options?: HotkeyControllerOptionsFor<T>,
+): HotkeyDecorator<HotkeyCallbackContextFor<T>>
 export function hotkey<T extends AppHotkey>(
   hotkey: T,
   options?: AppHotkeyControllerOptions<T>,
 ): HotkeyDecorator
-export function hotkey<const T extends RegisterableHotkey>(
-  hotkey: T,
-  options?: HotkeyControllerOptionsFor<T>,
-): HotkeyDecorator<HotkeyCallbackContextFor<T>>
 export function hotkey(
   hotkey: RegisterableHotkey | AppHotkey,
   options?: HotkeyControllerCommonOptions,

@@ -17,7 +17,7 @@ type TwoModifierHotkeyChord =
   | `Mod+Shift+${ShiftableKey}`;
 ```
 
-Defined in: [hotkey.types.ts:45](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L45)
+Defined in: [hotkey.types.ts:46](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L46)
 
 Two modifier + key combinations.
 

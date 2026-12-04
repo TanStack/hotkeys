@@ -18,7 +18,7 @@ Custom hotkey state and actions returned by `injectCustomHotkeys`.
 ### customHotkeys
 
 ```ts
-readonly customHotkeys: Signal<CustomHotkeys<Readonly<Record<string, AppHotkey<string, HotkeyChord | HotkeySequence | null>>>>>;
+readonly customHotkeys: Signal<CustomHotkeys<Readonly<Record<string, AppHotkey<string, AppHotkeyBinding>>>>>;
 ```
 
 Defined in: [injectAppHotkeys.ts:66](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectAppHotkeys.ts#L66)

@@ -25,7 +25,7 @@ Only visibility changes cause a rerender. This helper does not register a shortc
 ### hotkey
 
   \| `RegisterableHotkey`
-  \| `AppHotkey`\<`string`, HotkeyChord \| HotkeySequence \| null\>
+  \| `AppHotkey`\<`string`, `AppHotkeyBinding`\>
   \| `null`
   \| `undefined`
 

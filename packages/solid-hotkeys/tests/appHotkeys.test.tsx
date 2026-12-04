@@ -122,6 +122,21 @@ describe('app hotkeys', () => {
       createHotkey('Mod+S', () => {}, { requireReset: true })
       createHotkey(['G', 'G'], () => {}, { timeout: 500 })
       createHotkey(appHotkeys['nav.home'], () => {}, { timeout: 300 })
+      createHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, () => {})
+      createHotkey(
+        () => ({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }),
+        () => {},
+        {
+          requireReset: true,
+        },
+      )
+      // @ts-expect-error macos is not a platform
+      createHotkey({ default: 'Mod+Y', macos: 'Mod+J' }, () => {})
+      createHotkey(
+        // @ts-expect-error macos is not a platform
+        () => ({ default: 'Mod+Y', macos: 'Mod+J' }),
+        () => {},
+      )
       // @ts-expect-error timeout applies only to sequences
       createHotkey('Mod+S', () => {}, { timeout: 500 })
       // @ts-expect-error requireReset applies only to chords

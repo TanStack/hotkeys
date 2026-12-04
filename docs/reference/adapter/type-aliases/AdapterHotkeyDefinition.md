@@ -19,6 +19,16 @@ type AdapterHotkeyDefinition<TTarget> =
 }
   | {
   callback: HotkeyCallback;
+  hotkey: PlatformHotkeys<RegisterableHotkeyChord>;
+  options?: AdapterChordOptions<TTarget>;
+}
+  | {
+  callback: HotkeyCallback;
+  hotkey: PlatformHotkeys<RegisterableHotkeySequence>;
+  options?: AdapterSequenceOptions<TTarget>;
+}
+  | {
+  callback: HotkeyCallback;
   hotkey: AppHotkey;
   options?: AdapterCommonOptions<TTarget>;
 }
@@ -29,7 +39,7 @@ type AdapterHotkeyDefinition<TTarget> =
 };
 ```
 
-Defined in: [adapter.ts:243](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L243)
+Defined in: [adapter.ts:254](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L254)
 
 One hotkey and its callback for adapter APIs such as `useHotkeys`. Chords
 accept `requireReset`; sequences accept `timeout`; hotkeys of unknown kind
@@ -102,6 +112,70 @@ hotkey: RegisterableHotkeySequence;
 ```
 
 A sequence such as `['G', 'G']`, with each step a string or an object
+
+#### options?
+
+```ts
+optional options?: AdapterSequenceOptions<TTarget>;
+```
+
+***
+
+### Type Literal
+
+```ts
+{
+  callback: HotkeyCallback;
+  hotkey: PlatformHotkeys<RegisterableHotkeyChord>;
+  options?: AdapterChordOptions<TTarget>;
+}
+```
+
+#### callback
+
+```ts
+callback: HotkeyCallback;
+```
+
+#### hotkey
+
+```ts
+hotkey: PlatformHotkeys<RegisterableHotkeyChord>;
+```
+
+A chord per platform, such as `{ default: 'Mod+Y', mac: 'Mod+Shift+Z' }`
+
+#### options?
+
+```ts
+optional options?: AdapterChordOptions<TTarget>;
+```
+
+***
+
+### Type Literal
+
+```ts
+{
+  callback: HotkeyCallback;
+  hotkey: PlatformHotkeys<RegisterableHotkeySequence>;
+  options?: AdapterSequenceOptions<TTarget>;
+}
+```
+
+#### callback
+
+```ts
+callback: HotkeyCallback;
+```
+
+#### hotkey
+
+```ts
+hotkey: PlatformHotkeys<RegisterableHotkeySequence>;
+```
+
+A sequence per platform
 
 #### options?
 

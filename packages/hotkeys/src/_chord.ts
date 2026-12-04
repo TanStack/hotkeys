@@ -2,7 +2,7 @@ import { keysEqual, ownValue } from './_keys'
 import { MODIFIER_ALIASES } from './constants'
 import type {
   ParsedHotkeyChord,
-  RegisterableHotkey,
+  RegisterableChordOrSequence,
   RegisterableHotkeyChord,
 } from './hotkey.types'
 import type { ResolvableModifier } from './key.types'
@@ -111,7 +111,7 @@ export function parsedStepsEqual(
 
 /** The steps of a hotkey: a sequence's chords, or a chord as one step. */
 export function hotkeySteps(
-  hotkey: RegisterableHotkey,
+  hotkey: RegisterableChordOrSequence,
 ): ReadonlyArray<RegisterableHotkeyChord> {
   return Array.isArray(hotkey) ? hotkey : [hotkey as RegisterableHotkeyChord]
 }

@@ -25,7 +25,7 @@ uses its effective hotkey (false while unbound). No hotkey (`undefined`,
 
 `MaybeGetter`\<
   \| `RegisterableHotkey`
-  \| `AppHotkey`\<`string`, HotkeyChord \| HotkeySequence \| null\>
+  \| `AppHotkey`\<`string`, `AppHotkeyBinding`\>
   \| `null`
   \| `undefined`\>
 

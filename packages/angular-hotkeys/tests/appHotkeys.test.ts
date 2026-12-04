@@ -114,6 +114,8 @@ describe('app hotkeys', () => {
     TestBed.runInInjectionContext(() => {
       injectHotkey('Mod+S', () => {}, { requireReset: true })
       injectHotkey(['G', 'G'], () => {}, { timeout: 500 })
+      // @ts-expect-error macos is not a platform
+      injectHotkey({ default: 'Mod+Y', macos: 'Mod+J' }, () => {})
       // @ts-expect-error timeout applies only to sequences
       injectHotkey('Mod+F', () => {}, { timeout: 500 })
       // @ts-expect-error requireReset applies only to chords

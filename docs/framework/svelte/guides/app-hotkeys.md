@@ -39,7 +39,7 @@ declare module '@tanstack/svelte-hotkeys' {
 ```
 
 - **IDs are your storage contract.** Keep object keys (`'doc.save'`) stable because persisted user overrides key off them.
-- **Defaults (`hotkey`).** Pass a chord, a sequence, or `null` for an unassigned action that registers nothing until the user sets one.
+- **Defaults (`hotkey`).** Pass a chord, a sequence, or `null` for an unassigned action that registers nothing until the user sets one. To give each platform its own default, pass an object such as `{ default: 'Mod+Y', mac: 'Mod+Shift+Z' }`. See [Give each platform its own hotkey](./hotkeys#give-each-platform-its-own-hotkey). A custom hotkey replaces the whole object, so it applies on every platform. The app hotkey's `hotkey` is then the object, even where the entry for the platform is `null`, and `formatForDisplay` returns `''` for it. To find an unassigned action, read `status === 'unbound'` from the app hotkey list.
 - **Options (`options`).** Accepts hotkey behavior options (`capture`, `conflictBehavior`, `eventType`, `ignoreInputs`, `preventDefault`, `stopPropagation`, plus `requireReset` for chords or `timeout` for sequences). See [Hotkey options](./hotkeys#hotkey-options). Options mismatched to the default's kind are type errors. Pass `target` and `enabled` at registration time instead.
 - **Scopes (`scope`).** Overrides the [scope](./hotkeys-provider-and-scopes) of whichever provider the hotkey registers under. Declarations in different scopes can share keys.
 

@@ -10,7 +10,7 @@ import type {
   HotkeyChord,
   HotkeyChordCallbackContext,
   ParsedHotkeyChord,
-  RegisterableHotkey,
+  RegisterableChordOrSequence,
   RegisterableHotkeyChord,
   RegisterableHotkeySequence,
 } from './hotkey.types'
@@ -223,8 +223,8 @@ export function createMultiHotkeyChordHandler(
  * remain distinct even when one keyboard event could match both.
  */
 export function areHotkeysEqual(
-  left: RegisterableHotkey,
-  right: RegisterableHotkey,
+  left: RegisterableChordOrSequence,
+  right: RegisterableChordOrSequence,
   platform = detectPlatform(),
 ): boolean {
   const a = hotkeySteps(left)

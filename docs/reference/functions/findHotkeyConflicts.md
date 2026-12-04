@@ -19,7 +19,7 @@ discover unmounted handlers, external listeners, or other keyboard layouts.
 
 ### candidate
 
-[`RegisterableHotkey`](../type-aliases/RegisterableHotkey.md)
+[`RegisterableChordOrSequence`](../type-aliases/RegisterableChordOrSequence.md)
 
 ### options?
 

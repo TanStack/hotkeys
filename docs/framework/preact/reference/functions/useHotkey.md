@@ -15,7 +15,7 @@ function useHotkey<T>(
 ): void;
 ```
 
-Defined in: [useHotkey.ts:93](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useHotkey.ts#L93)
+Defined in: [useHotkey.ts:94](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useHotkey.ts#L94)
 
 Preact hook for registering a hotkey: a chord such as `'Mod+S'`, a sequence
 such as `['G', 'G']`, or an app hotkey from `defineAppHotkeys`.
@@ -37,26 +37,26 @@ call-site options.
 
 #### T
 
-`T` *extends* `AppHotkey`\<`string`, `HotkeyChord` \| `HotkeySequence` \| `null`\>
+`T` *extends* `RegisterableHotkey`
 
 ### Parameters
 
 #### hotkey
 
-`T` \| `null` \| `undefined`
+`KnownHotkey`\<`T`, `T` \| `null` \| `undefined`\>
 
 A chord string, RawHotkeyChord object, sequence, or app hotkey.
   `undefined`, `null`, or `''` registers nothing, for an optional shortcut.
 
 #### callback
 
-`HotkeyCallback`
+`HotkeyCallback`\<`HotkeyCallbackContextFor`\<`T`\>\>
 
 The function to call when the hotkey is pressed
 
 #### options?
 
-`AdapterAppHotkeyOptions`\<`T`, [`UseHotkeyTarget`](../type-aliases/UseHotkeyTarget.md)\>
+`AdapterOptionsFor`\<`T`, [`UseHotkeyTarget`](../type-aliases/UseHotkeyTarget.md)\>
 
 Options for the hotkey behavior
 
@@ -93,7 +93,7 @@ function useHotkey<T>(
 ): void;
 ```
 
-Defined in: [useHotkey.ts:98](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useHotkey.ts#L98)
+Defined in: [useHotkey.ts:99](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useHotkey.ts#L99)
 
 Preact hook for registering a hotkey: a chord such as `'Mod+S'`, a sequence
 such as `['G', 'G']`, or an app hotkey from `defineAppHotkeys`.
@@ -115,7 +115,7 @@ call-site options.
 
 #### T
 
-`T` *extends* `RegisterableHotkey`
+`T` *extends* `AppHotkey`\<`string`, `AppHotkeyBinding`\>
 
 ### Parameters
 
@@ -128,13 +128,13 @@ A chord string, RawHotkeyChord object, sequence, or app hotkey.
 
 #### callback
 
-`HotkeyCallback`\<`HotkeyCallbackContextFor`\<`T`\>\>
+`HotkeyCallback`
 
 The function to call when the hotkey is pressed
 
 #### options?
 
-`AdapterOptionsFor`\<`T`, [`UseHotkeyTarget`](../type-aliases/UseHotkeyTarget.md)\>
+`AdapterAppHotkeyOptions`\<`T`, [`UseHotkeyTarget`](../type-aliases/UseHotkeyTarget.md)\>
 
 Options for the hotkey behavior
 

@@ -22,7 +22,7 @@ Options for `setHotkeysContext` and props for `HotkeysProvider`.
 ### appHotkeys?
 
 ```ts
-optional appHotkeys?: Readonly<Record<string, AppHotkey<string, HotkeyChord | HotkeySequence | null>>>;
+optional appHotkeys?: Readonly<Record<string, AppHotkey<string, AppHotkeyBinding>>>;
 ```
 
 Defined in: [packages/svelte-hotkeys/src/HotkeysCtx.ts:59](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/HotkeysCtx.ts#L59)
@@ -37,7 +37,7 @@ later, such as from a lazy import.
 
 ```ts
 optional customHotkeys?: 
-  | CustomHotkeys<Readonly<Record<string, AppHotkey<string, HotkeyChord | HotkeySequence | null>>>>
+  | CustomHotkeys<Readonly<Record<string, AppHotkey<string, AppHotkeyBinding>>>>
   | null;
 ```
 

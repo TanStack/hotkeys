@@ -32,6 +32,14 @@ describe('composable types', () => {
       useHotkey(() => (open ? 'Escape' : null), callback)
       useHotkey(() => props.hotkey, callback)
       useHotkey(() => ['G', 'G'] as const, callback, { timeout: 500 })
+      useHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, callback)
+      useHotkey(() => ({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }), callback, {
+        requireReset: true,
+      })
+      // @ts-expect-error macos is not a platform
+      useHotkey({ default: 'Mod+Y', macos: 'Mod+J' }, callback)
+      // @ts-expect-error macos is not a platform
+      useHotkey(() => ({ default: 'Mod+Y', macos: 'Mod+J' }), callback)
       // @ts-expect-error not a hotkey
       useHotkey(() => 'Mod+NotAKey', callback)
       // @ts-expect-error not a hotkey

@@ -15,7 +15,7 @@ function createHotkeyAttachment<T>(
 ): Attachment<HTMLElement>;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:99](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L99)
+Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:100](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L100)
 
 Create an attachment for an element-scoped hotkey: a chord, a sequence, or
 an app hotkey that listens on the attached element. `undefined`, `null`,
@@ -25,21 +25,21 @@ or `''` registers nothing, for an optional shortcut.
 
 #### T
 
-`T` *extends* `AppHotkey`\<`string`, `HotkeyChord` \| `HotkeySequence` \| `null`\>
+`T` *extends* `RegisterableHotkey`
 
 ### Parameters
 
 #### hotkey
 
-`MaybeGetter`\<`T` \| `null` \| `undefined`\>
+`KnownHotkey`\<`T`, `MaybeGetter`\<`T` \| `null` \| `undefined`\>\>
 
 #### callback
 
-`HotkeyCallback`
+`HotkeyCallback`\<`HotkeyCallbackContextFor`\<`T`\>\>
 
 #### options?
 
-`MaybeGetter`\<`AdapterAppHotkeyOptions`\<`T`, [`CreateHotkeyTarget`](../type-aliases/CreateHotkeyTarget.md)\>\>
+`MaybeGetter`\<`AdapterOptionsFor`\<`T`, [`CreateHotkeyTarget`](../type-aliases/CreateHotkeyTarget.md)\>\>
 
 ### Returns
 
@@ -65,7 +65,7 @@ function createHotkeyAttachment<T>(
 ): Attachment<HTMLElement>;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:104](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L104)
+Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:105](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L105)
 
 Create an attachment for an element-scoped hotkey: a chord, a sequence, or
 an app hotkey that listens on the attached element. `undefined`, `null`,
@@ -75,7 +75,7 @@ or `''` registers nothing, for an optional shortcut.
 
 #### T
 
-`T` *extends* `RegisterableHotkey`
+`T` *extends* `AppHotkey`\<`string`, `AppHotkeyBinding`\>
 
 ### Parameters
 
@@ -85,11 +85,11 @@ or `''` registers nothing, for an optional shortcut.
 
 #### callback
 
-`HotkeyCallback`\<`HotkeyCallbackContextFor`\<`T`\>\>
+`HotkeyCallback`
 
 #### options?
 
-`MaybeGetter`\<`AdapterOptionsFor`\<`T`, [`CreateHotkeyTarget`](../type-aliases/CreateHotkeyTarget.md)\>\>
+`MaybeGetter`\<`AdapterAppHotkeyOptions`\<`T`, [`CreateHotkeyTarget`](../type-aliases/CreateHotkeyTarget.md)\>\>
 
 ### Returns
 

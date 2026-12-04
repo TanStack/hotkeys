@@ -17,7 +17,7 @@ Creates the store for app hotkeys from `defineAppHotkeys`.
 
 ### T
 
-`T` *extends* `Readonly`\<`Record`\<`string`, `AppHotkey`\<`string`, `HotkeyChord` \| `HotkeySequence` \| `null`\>\>\>
+`T` *extends* `Readonly`\<`Record`\<`string`, `AppHotkey`\<`string`, `AppHotkeyBinding`\>\>\>
 
 ## Parameters
 

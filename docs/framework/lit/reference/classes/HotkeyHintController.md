@@ -40,7 +40,7 @@ Attaches to the host; getter arguments can read changing reactive properties.
 
 `MaybeGetter`\<
   \| `RegisterableHotkey`
-  \| `AppHotkey`\<`string`, HotkeyChord \| HotkeySequence \| null\>
+  \| `AppHotkey`\<`string`, `AppHotkeyBinding`\>
   \| `null`
   \| `undefined`\>
 

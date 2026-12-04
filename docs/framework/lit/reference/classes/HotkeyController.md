@@ -54,10 +54,7 @@ The Lit component that owns this controller. The controller adds itself to it.
 
 ##### hotkey
 
-`MaybeGetter`\<
-  \| `AppHotkey`\<`string`, `HotkeyChord` \| `HotkeySequence` \| `null`\>
-  \| `null`
-  \| `undefined`\>
+`MaybeGetter`\<`AppHotkey`\<`string`, `AppHotkeyBinding`\> \| `null` \| `undefined`\>
 
 The chord, sequence, or app hotkey to register, or a getter. A getter is read on connection and after host updates. `undefined`, `null`, or `''` registers nothing, for an optional shortcut.
 

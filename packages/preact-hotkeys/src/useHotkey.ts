@@ -3,6 +3,7 @@ import type {
   AppHotkey,
   HotkeyCallback,
   HotkeyCallbackContextFor,
+  KnownHotkey,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
 import type {
@@ -90,15 +91,15 @@ export type UseAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
  * }
  * ```
  */
+export function useHotkey<const T extends RegisterableHotkey>(
+  hotkey: KnownHotkey<T, T | null | undefined>,
+  callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
+  options?: UseHotkeyOptionsFor<T>,
+): void
 export function useHotkey<T extends AppHotkey>(
   hotkey: T | null | undefined,
   callback: HotkeyCallback,
   options?: UseAppHotkeyOptions<T>,
-): void
-export function useHotkey<const T extends RegisterableHotkey>(
-  hotkey: T | null | undefined,
-  callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
-  options?: UseHotkeyOptionsFor<T>,
 ): void
 export function useHotkey(
   hotkey: RegisterableHotkey | AppHotkey | null | undefined,

@@ -165,6 +165,23 @@ Sequence steps can be strings, objects, or a mix:
 
 Every chord and sequence step registers as a string, so `context.hotkey` shows `'Mod+Shift+S'` for the first object above. [Match a key's position instead](../../../guides/sensible-defaults.md#match-a-keys-position-instead) explains codes such as `[KeyW]`.
 
+### Give each platform its own hotkey
+
+`Mod` covers a shortcut that differs only by the Command or Control key. When platforms use different keys for one action, pass an object keyed by platform:
+
+```hbs
+{{useHotkey (hash default='Mod+Y' mac='Mod+Shift+Z') this.redo}}
+{{! macOS only }}
+{{useHotkey (hash default=null mac='Mod+,') this.openPreferences}}
+{{useHotkey (hash mac='Mod+G' windows='F3' linux='F3') this.findNext}}
+```
+
+- Name `mac`, `windows`, and `linux`, or give a `default` and name only the platforms that differ. In TypeScript, an object that does neither is a type error, and so is any other key, such as `macos`. In a template, `(hash …)` reports only the unknown key.
+- `null` leaves a platform without a hotkey, so nothing registers there.
+- Each entry is a chord or a sequence, so an array inside the object is still a sequence.
+
+The entry is chosen by the same platform that resolves `Mod`. `context.hotkey` reports the entry that registered. The [devtools](../../../devtools) list the entry of each platform. The [display formatters](./formatting-display) accept the same object and format the entry for their platform. To read the entry yourself, call `resolvePlatformHotkey(hotkey, platform)`.
+
 ## Hotkey options
 
 Pass options as named arguments:

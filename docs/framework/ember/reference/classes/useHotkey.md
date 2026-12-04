@@ -74,7 +74,7 @@ Defined in: node\_modules/.pnpm/@glint+template@1.11.1/node\_modules/@glint/temp
 
 ...\[
   \| `RegisterableHotkey`
-  \| `AppHotkey`\<`string`, HotkeyChord \| HotkeySequence \| null\>
+  \| `AppHotkey`\<`string`, `AppHotkeyBinding`\>
   \| `null`
   \| `undefined`, `HotkeyCallback`, `named?`: `NamedArgs`\<[`EmberHotkeyCommonOptions`](../type-aliases/EmberHotkeyCommonOptions.md)\>\]
 
@@ -908,7 +908,7 @@ Override this function when writing a class-based helper.
 
 \[
   \| `RegisterableHotkey`
-  \| `AppHotkey`\<`string`, HotkeyChord \| HotkeySequence \| null\>
+  \| `AppHotkey`\<`string`, `AppHotkeyBinding`\>
   \| `null`
   \| `undefined`, `HotkeyCallback`\]
 

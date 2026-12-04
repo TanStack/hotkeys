@@ -23,7 +23,7 @@ const options = { platform: 'windows', conflictBehavior: 'allow' } as const
 let dispose: (() => void) | undefined
 
 /** Mount the shared UI with its real subscriptions and an optional selected registration. */
-function mount(selectedId?: string) {
+function mount(selectedId?: string, selectedAppHotkeyId?: string) {
   const container = document.createElement('div')
   document.body.append(container)
   function Panel() {
@@ -39,6 +39,10 @@ function mount(selectedId?: string) {
             const registration = state
               .registrations()
               .find((r) => r.id === selectedId)
+            const item = state
+              .appHotkeys()
+              .find((i) => i.appHotkey.id === selectedAppHotkeyId)
+            if (item) return { type: 'appHotkey', item }
             return registration ? { type: 'registration', registration } : null
           }}
         />
@@ -286,6 +290,71 @@ describe('shared devtools registrations', () => {
     await Promise.resolve()
     flush()
     expect(declared()[1]).not.toContain('Unassigned')
+  })
+
+  it('lists the entry of each platform for a registration from a hotkey per platform', () => {
+    const manager = HotkeyManager.getInstance()
+    const redo = manager.register(
+      { default: 'Mod+Y', mac: 'Mod+Shift+Z', linux: null },
+      () => {},
+      options,
+    )
+    const save = manager.register('Mod+S', () => {}, options)
+    const rows = (ui: HTMLElement, section: string) =>
+      Array.from(
+        ui.querySelectorAll(`${section} .platformBreakdownRow`),
+        (row) => row.textContent?.replace(/\s+/g, ' '),
+      )
+
+    let ui = mount(redo.id)
+    expect(rows(ui, '[data-platform-entries]')).toEqual([
+      'macOS⇧ ⌘ Z',
+      'WindowsCtrl+Y',
+      'LinuxNone',
+    ])
+    // The chord registered here is not the chord of the other platforms.
+    expect(rows(ui, '.keyBreakdownSplitRight')).toEqual(['WindowsCtrl+Y'])
+    expect(
+      Array.from(
+        ui.querySelectorAll('.hotkeyRow'),
+        (row) => row.querySelectorAll('.badgePlatform').length,
+      ),
+    ).toEqual([1, 0])
+    dispose?.()
+
+    ui = mount(save.id)
+    expect(ui.querySelector('[data-platform-entries]')).toBeNull()
+    expect(rows(ui, '.keyBreakdownSplitRight')).toHaveLength(3)
+  })
+
+  it('shows an app hotkey per platform on the platform of its store', () => {
+    const appHotkeys = defineAppHotkeys({
+      'edit.redo': { hotkey: { default: 'Mod+Y', mac: 'Mod+Shift+Z' } },
+      'app.preferences': { hotkey: { default: null, mac: 'Mod+,' } },
+      'doc.save': { hotkey: 'Mod+S' },
+    })
+    const store = new AppHotkeysStore(appHotkeys, { platform: 'windows' })
+    HotkeyManager.getInstance().appHotkeys.setState(() => store)
+    const text = (element: Element | null) =>
+      element?.textContent?.replace(/\s+/g, ' ')
+
+    let ui = mount(undefined, 'edit.redo')
+    const [redo, preferences, save] = ui.querySelectorAll('.hotkeyRowInactive')
+    expect(text(redo!)).toContain('Ctrl+Y')
+    expect(redo!.querySelector('.badgePlatform')).not.toBeNull()
+    expect(text(preferences!)).toContain('No hotkey on Windows')
+    expect(save!.querySelector('.badgePlatform')).toBeNull()
+    expect(text(ui.querySelector('.stateTitle'))).toBe('Ctrl+Y')
+    expect(
+      Array.from(
+        ui.querySelectorAll('[data-platform-entries] .platformBreakdownRow'),
+        text,
+      ),
+    ).toEqual(['macOS⇧ ⌘ Z', 'WindowsCtrl+Y', 'LinuxCtrl+Y'])
+    dispose?.()
+
+    ui = mount(undefined, 'doc.save')
+    expect(ui.querySelector('[data-platform-entries]')).toBeNull()
   })
 
   it('shows the newly selected hotkey after switching selections', () => {

@@ -8,9 +8,11 @@ title: DisplayHotkey
 ```ts
 type DisplayHotkey = 
   | DisplayHotkeyChord
-| ReadonlyArray<DisplayHotkeyChord>;
+  | ReadonlyArray<DisplayHotkeyChord>
+  | PlatformHotkeys;
 ```
 
-Defined in: [format.ts:88](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L88)
+Defined in: [format.ts:99](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L99)
 
-A hotkey to display: a chord or a sequence of chords.
+A hotkey to display: a chord, a sequence of chords, or a hotkey per
+platform, which displays its entry for the platform.

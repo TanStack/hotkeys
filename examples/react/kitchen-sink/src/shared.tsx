@@ -7,7 +7,7 @@ import {
 } from '@tanstack/react-hotkeys'
 import { createContext, useContext, useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import type { AppHotkeyId, Hotkey } from '@tanstack/react-hotkeys'
+import type { AppHotkeyBinding, AppHotkeyId } from '@tanstack/react-hotkeys'
 import type { ReactNode } from 'react'
 
 export const ActivityContext = createContext<(message: string) => void>(
@@ -32,15 +32,15 @@ export function useCharacterKeysSetting() {
 }
 
 /**
- * Returns a function that formats a chord or sequence, or reports that none
- * is assigned.
+ * Returns a function that formats an app hotkey's hotkey, or reports that
+ * none is assigned. A hotkey per platform formats its entry for the platform,
+ * which is empty when the platform has none.
  */
-export function useFormatHotkey(): (hotkey: Hotkey | null) => string {
+export function useFormatHotkey(): (hotkey: AppHotkeyBinding) => string {
   const formatForDisplay = useFormatForDisplay()
   return (hotkey) =>
-    hotkey
-      ? formatForDisplay(hotkey, { sequenceSeparator: ' → ' })
-      : 'Unassigned'
+    (hotkey && formatForDisplay(hotkey, { sequenceSeparator: ' → ' })) ||
+    'Unassigned'
 }
 
 /**

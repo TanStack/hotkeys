@@ -9,6 +9,6 @@ title: InjectHotkeySequenceOptions
 type InjectHotkeySequenceOptions = AdapterSequenceOptions<InjectHotkeyTarget>;
 ```
 
-Defined in: [injectHotkey.ts:40](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkey.ts#L40)
+Defined in: [injectHotkey.ts:41](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkey.ts#L41)
 
 Options for a sequence such as `['G', 'G']`.

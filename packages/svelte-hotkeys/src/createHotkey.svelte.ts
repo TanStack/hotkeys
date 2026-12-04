@@ -6,6 +6,7 @@ import type {
   AppHotkey,
   HotkeyCallback,
   HotkeyCallbackContextFor,
+  KnownHotkey,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
 import type {
@@ -64,15 +65,15 @@ export type CreateAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
  * </script>
  * ```
  */
+export function createHotkey<const T extends RegisterableHotkey>(
+  hotkey: KnownHotkey<T, MaybeGetter<T | null | undefined>>,
+  callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
+  options?: MaybeGetter<CreateHotkeyOptionsFor<T>>,
+): void
 export function createHotkey<T extends AppHotkey>(
   hotkey: MaybeGetter<T | null | undefined>,
   callback: HotkeyCallback,
   options?: MaybeGetter<CreateAppHotkeyOptions<T>>,
-): void
-export function createHotkey<const T extends RegisterableHotkey>(
-  hotkey: MaybeGetter<T | null | undefined>,
-  callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
-  options?: MaybeGetter<CreateHotkeyOptionsFor<T>>,
 ): void
 export function createHotkey(
   hotkey: MaybeGetter<RegisterableHotkey | AppHotkey | null | undefined>,
@@ -96,15 +97,15 @@ export function createHotkey(
  * <div tabindex="0" {@attach saveKey}>Editor content</div>
  * ```
  */
+export function createHotkeyAttachment<const T extends RegisterableHotkey>(
+  hotkey: KnownHotkey<T, MaybeGetter<T | null | undefined>>,
+  callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
+  options?: MaybeGetter<CreateHotkeyOptionsFor<T>>,
+): Attachment<HTMLElement>
 export function createHotkeyAttachment<T extends AppHotkey>(
   hotkey: MaybeGetter<T | null | undefined>,
   callback: HotkeyCallback,
   options?: MaybeGetter<CreateAppHotkeyOptions<T>>,
-): Attachment<HTMLElement>
-export function createHotkeyAttachment<const T extends RegisterableHotkey>(
-  hotkey: MaybeGetter<T | null | undefined>,
-  callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
-  options?: MaybeGetter<CreateHotkeyOptionsFor<T>>,
 ): Attachment<HTMLElement>
 export function createHotkeyAttachment(
   hotkey: MaybeGetter<RegisterableHotkey | AppHotkey | null | undefined>,

@@ -3,6 +3,7 @@ import type {
   AppHotkey,
   HotkeyCallback,
   HotkeyCallbackContextFor,
+  KnownHotkey,
   RegisterableHotkey,
   Target,
 } from '@tanstack/hotkeys'
@@ -83,7 +84,7 @@ export type UseAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
 // fixes the return type of a getter such as `() => 'Mod+S'`, and the app-hotkey
 // overload would fix it to `string`, which no later overload accepts.
 export function useHotkey<const T extends RegisterableHotkey>(
-  hotkey: MaybeRefOrGetter<T | null | undefined>,
+  hotkey: KnownHotkey<T, MaybeRefOrGetter<T | null | undefined>>,
   callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
   options?: MaybeRefOrGetter<UseHotkeyOptionsFor<T>>,
 ): void

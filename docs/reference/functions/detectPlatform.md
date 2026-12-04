@@ -9,7 +9,7 @@ title: detectPlatform
 function detectPlatform(userAgent?): HotkeyPlatform;
 ```
 
-Defined in: [platform.ts:32](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/platform.ts#L32)
+Defined in: [platform.ts:33](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/platform.ts#L33)
 
 Detects a platform from a user agent string, or from the browser's
 `navigator` when called without one.

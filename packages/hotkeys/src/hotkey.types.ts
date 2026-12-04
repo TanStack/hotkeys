@@ -4,6 +4,7 @@ import type {
   LogicalKey,
   ShiftableKey,
 } from './key.types'
+import type { HotkeyPlatform } from './platform'
 
 /** An element, document, or window that hotkeys can listen on. */
 export type Target = HTMLElement | Document | Window
@@ -203,9 +204,12 @@ export interface RawModifiers {
  * useHotkey({ code: 'NumpadAdd', mod: true }, handler)      // Physical numpad plus
  * ```
  */
-export type RawHotkeyChord =
+export type RawHotkeyChord = (
   | ({ key: LogicalKey | (string & {}); code?: never } & RawModifiers)
   | ({ code: string; key?: never } & RawModifiers)
+) &
+  // A chord object can't also name platforms. See `PlatformHotkeys`.
+  { [K in HotkeyPlatform | 'default']?: never }
 
 /**
  * A sequence of chord strings pressed one after another (Vim-style), such as
@@ -234,12 +238,88 @@ export type RegisterableHotkeyChord = HotkeyChord | RawHotkeyChord
 export type RegisterableHotkeySequence = ReadonlyArray<RegisterableHotkeyChord>
 
 /**
- * Anything that can be registered: a chord or a sequence, with each chord
- * written as a string or an object.
+ * A chord or a sequence, with each chord written as a string or an object.
+ * `RegisterableHotkey` also accepts one of these per platform.
  */
-export type RegisterableHotkey =
+export type RegisterableChordOrSequence =
   | RegisterableHotkeyChord
   | RegisterableHotkeySequence
+
+/**
+ * A hotkey per platform, for a shortcut that follows each platform's
+ * convention. Name all three platforms, or give a `default` and name the
+ * platforms that differ. `null` leaves a platform without a hotkey.
+ *
+ * The entry is chosen by the same platform that resolves `Mod`: the
+ * `platform` option, then a provider's, then detection. Each entry is a chord
+ * or a sequence, so an array inside is still a sequence.
+ *
+ * @example
+ * ```ts
+ * useHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, redo)
+ * useHotkey({ default: null, mac: 'Mod+,' }, openPreferences)
+ * useHotkey({ mac: 'Mod+G', windows: 'F3', linux: 'F3' }, findNext)
+ * ```
+ */
+export type PlatformHotkeys<T = RegisterableChordOrSequence> = (
+  | (Record<HotkeyPlatform, T | null> & { default?: never })
+  | ({ default: T | null } & Partial<Record<HotkeyPlatform, T | null>>)
+) &
+  // A platform object can't also be a chord object. See `RawHotkeyChord`.
+  { [K in 'key' | 'code' | keyof RawModifiers]?: never }
+
+/**
+ * Anything that can be registered: a chord or a sequence, with each chord
+ * written as a string or an object, or one of those per platform.
+ */
+export type RegisterableHotkey = RegisterableChordOrSequence | PlatformHotkeys
+
+/**
+ * The parameter type for a function that infers its hotkey's type `T`. It is
+ * `TParam`, unless the hotkey is an object with a key that no hotkey object
+ * has, such as a misspelled platform (`macos`) or modifier (`shfit`). That
+ * key is then an error. A type parameter alone accepts extra keys.
+ *
+ * @example
+ * ```ts
+ * function useHotkey<const T extends RegisterableHotkey>(
+ *   hotkey: KnownHotkey<T, T | null | undefined>,
+ * ): void
+ * ```
+ */
+export type KnownHotkey<T, TParam = T> = [UnknownHotkeyKeys<T>] extends [never]
+  ? TParam
+  : // `infer` keeps `T` from being inferred from this branch.
+    [T] extends [infer THotkey]
+    ? THotkey & { [K in UnknownHotkeyKeys<THotkey>]: never }
+    : never
+
+// Checks each member of a union, so `condition ? { ... } : 'Mod+S'` is covered.
+type UnknownHotkeyKeys<T> = [T] extends [string | ReadonlyArray<unknown>]
+  ? never
+  : T extends string | ReadonlyArray<unknown>
+    ? never
+    : Exclude<
+        keyof T,
+        HotkeyPlatform | 'default' | 'key' | 'code' | keyof RawModifiers
+      >
+
+/**
+ * The hotkeys a registerable hotkey can resolve to: every entry of a
+ * `PlatformHotkeys` object that isn't `null`, or the hotkey itself.
+ */
+export type PlatformHotkeyEntries<T> =
+  // Most hotkeys are strings and arrays. This skips checking each member of a
+  // union of them, such as `Hotkey`.
+  [T] extends [string | ReadonlyArray<unknown>]
+    ? T
+    : T extends
+          | string
+          | ReadonlyArray<unknown>
+          | { key: unknown }
+          | { code: unknown }
+      ? T
+      : Exclude<T[keyof T], null | undefined>
 
 /** Context passed to a chord's callback. */
 export interface HotkeyChordCallbackContext {
@@ -270,17 +350,20 @@ export type HotkeyCallbackContext =
 /**
  * The callback context for a hotkey: chord context for chords (including
  * one-step tuples), sequence context for sequences, and either when the kind
- * is not known statically.
+ * is not known statically. A hotkey per platform takes the kinds of its
+ * entries.
  */
 export type HotkeyCallbackContextFor<T extends RegisterableHotkey> = [
-  T,
+  PlatformHotkeyEntries<T>,
 ] extends [never]
   ? HotkeyCallbackContext
-  : T extends readonly [RegisterableHotkeyChord]
-    ? HotkeyChordCallbackContext
-    : T extends RegisterableHotkeySequence
-      ? HotkeySequenceCallbackContext
-      : HotkeyChordCallbackContext
+  : PlatformHotkeyEntries<T> extends infer TEntry
+    ? TEntry extends readonly [RegisterableHotkeyChord]
+      ? HotkeyChordCallbackContext
+      : TEntry extends RegisterableHotkeySequence
+        ? HotkeySequenceCallbackContext
+        : HotkeyChordCallbackContext
+    : never
 
 /**
  * Callback function type for hotkey handlers.

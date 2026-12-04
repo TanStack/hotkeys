@@ -9,7 +9,7 @@ title: HotkeyRecorderDefaults
 type HotkeyRecorderDefaults = Partial<Omit<HotkeyChordRecorderOptions & HotkeySequenceRecorderOptions, "maxSteps" | "onRecord" | "validate">>;
 ```
 
-Defined in: [adapter.ts:418](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L418)
+Defined in: [adapter.ts:441](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L441)
 
 Provider defaults for every recorder. Each recorder sets its own
 `maxSteps`, `onRecord`, and `validate`.

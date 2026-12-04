@@ -63,7 +63,7 @@
       "name": "HotkeyManager",
       "path": "packages/hotkeys/dist/index.js",
       "import": "{ getHotkeyManager }",
-      "limit": "9.3 KB"
+      "limit": "9.4 KB"
     },
     {
       "name": "HotkeyRecorder",
@@ -129,7 +129,7 @@
         "react",
         "react-dom"
       ],
-      "limit": "12.1 KB"
+      "limit": "12.2 KB"
     },
     {
       "name": "Preact useHotkey",
@@ -140,7 +140,7 @@
         "preact/hooks",
         "preact/jsx-runtime"
       ],
-      "limit": "10.25 KB"
+      "limit": "10.35 KB"
     },
     {
       "name": "Vue useHotkey",
@@ -149,7 +149,7 @@
       "ignore": [
         "vue"
       ],
-      "limit": "10.25 KB"
+      "limit": "10.35 KB"
     },
     {
       "name": "Solid createHotkey",
@@ -169,7 +169,7 @@
         "svelte",
         "svelte/reactivity"
       ],
-      "limit": "10 KB"
+      "limit": "10.1 KB"
     },
     {
       "name": "Angular injectHotkey",
@@ -179,7 +179,7 @@
         "@angular/core",
         "@angular/common"
       ],
-      "limit": "10.25 KB"
+      "limit": "10.35 KB"
     },
     {
       "name": "Lit hotkey decorator",
@@ -188,7 +188,7 @@
       "ignore": [
         "lit"
       ],
-      "limit": "10.25 KB"
+      "limit": "10.35 KB"
     },
     {
       "name": "Alpine createHotkeysScope + hotkeysPlugin",
@@ -197,7 +197,7 @@
       "ignore": [
         "alpinejs"
       ],
-      "limit": "13.1 KB"
+      "limit": "13.25 KB"
     },
     {
       "name": "Alpine hotkeyDirective",
@@ -229,7 +229,7 @@
       "ignore": [
         "octane"
       ],
-      "limit": "10.25 KB"
+      "limit": "10.35 KB"
     },
     {
       "name": "React devtools in production",

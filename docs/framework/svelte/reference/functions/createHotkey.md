@@ -15,7 +15,7 @@ function createHotkey<T>(
 ): void;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:67](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L67)
+Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:68](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L68)
 
 Svelte function for registering a hotkey on the document: a chord such as
 `'Mod+S'`, a sequence such as `['G', 'G']`, or an app hotkey from
@@ -32,21 +32,21 @@ declared meta and options, and registers nothing while unbound.
 
 #### T
 
-`T` *extends* `AppHotkey`\<`string`, `HotkeyChord` \| `HotkeySequence` \| `null`\>
+`T` *extends* `RegisterableHotkey`
 
 ### Parameters
 
 #### hotkey
 
-`MaybeGetter`\<`T` \| `null` \| `undefined`\>
+`KnownHotkey`\<`T`, `MaybeGetter`\<`T` \| `null` \| `undefined`\>\>
 
 #### callback
 
-`HotkeyCallback`
+`HotkeyCallback`\<`HotkeyCallbackContextFor`\<`T`\>\>
 
 #### options?
 
-`MaybeGetter`\<`AdapterAppHotkeyOptions`\<`T`, [`CreateHotkeyTarget`](../type-aliases/CreateHotkeyTarget.md)\>\>
+`MaybeGetter`\<`AdapterOptionsFor`\<`T`, [`CreateHotkeyTarget`](../type-aliases/CreateHotkeyTarget.md)\>\>
 
 ### Returns
 
@@ -72,7 +72,7 @@ function createHotkey<T>(
 ): void;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:72](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L72)
+Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:73](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L73)
 
 Svelte function for registering a hotkey on the document: a chord such as
 `'Mod+S'`, a sequence such as `['G', 'G']`, or an app hotkey from
@@ -89,7 +89,7 @@ declared meta and options, and registers nothing while unbound.
 
 #### T
 
-`T` *extends* `RegisterableHotkey`
+`T` *extends* `AppHotkey`\<`string`, `AppHotkeyBinding`\>
 
 ### Parameters
 
@@ -99,11 +99,11 @@ declared meta and options, and registers nothing while unbound.
 
 #### callback
 
-`HotkeyCallback`\<`HotkeyCallbackContextFor`\<`T`\>\>
+`HotkeyCallback`
 
 #### options?
 
-`MaybeGetter`\<`AdapterOptionsFor`\<`T`, [`CreateHotkeyTarget`](../type-aliases/CreateHotkeyTarget.md)\>\>
+`MaybeGetter`\<`AdapterAppHotkeyOptions`\<`T`, [`CreateHotkeyTarget`](../type-aliases/CreateHotkeyTarget.md)\>\>
 
 ### Returns
 

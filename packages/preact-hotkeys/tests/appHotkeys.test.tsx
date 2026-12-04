@@ -179,6 +179,8 @@ describe('useHotkey with chords and sequences', () => {
     renderHook(() => {
       useHotkey('Mod+S', () => {}, { requireReset: true })
       useHotkey(['G', 'G'], () => {}, { timeout: 500 })
+      // @ts-expect-error macos is not a platform
+      useHotkey({ default: 'Mod+Y', macos: 'Mod+J' }, () => {})
       // @ts-expect-error timeout applies only to sequences
       useHotkey('Mod+S', () => {}, { timeout: 500 })
       // @ts-expect-error requireReset applies only to chords

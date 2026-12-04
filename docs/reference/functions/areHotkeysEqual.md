@@ -24,11 +24,11 @@ remain distinct even when one keyboard event could match both.
 
 ### left
 
-[`RegisterableHotkey`](../type-aliases/RegisterableHotkey.md)
+[`RegisterableChordOrSequence`](../type-aliases/RegisterableChordOrSequence.md)
 
 ### right
 
-[`RegisterableHotkey`](../type-aliases/RegisterableHotkey.md)
+[`RegisterableChordOrSequence`](../type-aliases/RegisterableChordOrSequence.md)
 
 ### platform?
 

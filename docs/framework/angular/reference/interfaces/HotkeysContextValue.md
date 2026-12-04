@@ -13,7 +13,7 @@ Defined in: [hotkeys-provider.ts:97](https://github.com/TanStack/hotkeys/blob/ma
 
 ```ts
 readonly appHotkeysState: Signal<
-  | AppHotkeysState<Readonly<Record<string, AppHotkey<string, HotkeyChord | HotkeySequence | null>>>>
+  | AppHotkeysState<Readonly<Record<string, AppHotkey<string, AppHotkeyBinding>>>>
 | null>;
 ```
 
@@ -27,7 +27,7 @@ Tracks app hotkeys and custom hotkeys so signals and effects re-run.
 
 ```ts
 readonly appHotkeysStore: 
-  | AppHotkeysStore<Readonly<Record<string, AppHotkey<string, HotkeyChord | HotkeySequence | null>>>>
+  | AppHotkeysStore<Readonly<Record<string, AppHotkey<string, AppHotkeyBinding>>>>
   | null;
 ```
 

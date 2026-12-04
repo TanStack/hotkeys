@@ -28,6 +28,11 @@ function typeOnly() {
   hotkey(['Escape'])(proto, 'chord', { value: chord })
   // @ts-expect-error a sequence's context has no parsedChord
   hotkey(['G', 'H'])(proto, 'chord', { value: chord })
+  hotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' })(proto, 'chord', {
+    value: chord,
+  })
+  // @ts-expect-error macos is not a platform
+  hotkey({ default: 'Mod+Y', macos: 'Mod+J' })(proto, 'chord', { value: chord })
   // @ts-expect-error only Lit elements
   hotkey('Mod+S')({}, 'chord', { value: chord })
 

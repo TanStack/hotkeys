@@ -24,7 +24,7 @@ false. This helper does not register a shortcut. A hotkey on an element counts o
 ### hotkey
 
 `MaybeRefOrGetter`\<
-  \| `AppHotkey`\<`string`, HotkeyChord \| HotkeySequence \| null\>
+  \| `AppHotkey`\<`string`, `AppHotkeyBinding`\>
   \| `RegisterableHotkey`
   \| `null`
   \| `undefined`\>

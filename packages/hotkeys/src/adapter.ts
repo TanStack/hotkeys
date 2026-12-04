@@ -7,6 +7,7 @@ import {
   getHotkeyManager,
   getKeyboardLayoutStore,
   isAppHotkey,
+  isPlatformHotkeys,
   loadKeyboardLayout,
   matchesHeldModifiers,
   resolveAppHotkey,
@@ -44,6 +45,8 @@ import type {
   HotkeyChord,
   HotkeyMeta,
   HotkeySequence,
+  PlatformHotkeyEntries,
+  PlatformHotkeys,
   RegisterableHotkey,
   RegisterableHotkeyChord,
   RegisterableHotkeySequence,
@@ -75,6 +78,12 @@ export type HotkeyDefinition =
       hotkey: RegisterableHotkeySequence
       callback: HotkeyCallback
       options?: HotkeySequenceOptions
+    }
+  | {
+      /** A hotkey per platform. Options apply to the kind it resolves to. */
+      hotkey: PlatformHotkeys
+      callback: HotkeyCallback
+      options?: HotkeyCommonOptions
     }
   | {
       /** No hotkey. Registers nothing. */
@@ -208,14 +217,16 @@ export type AdapterCommonOptions<TTarget> = AdapterChordOptions<TTarget> &
 
 /** Chord options for chords, sequence options for sequences. */
 export type AdapterOptionsFor<T extends RegisterableHotkey, TTarget> = [
-  T,
+  PlatformHotkeyEntries<T>,
 ] extends [never]
   ? AdapterCommonOptions<TTarget>
-  : T extends readonly [unknown]
-    ? AdapterChordOptions<TTarget>
-    : T extends ReadonlyArray<unknown>
-      ? AdapterSequenceOptions<TTarget>
-      : AdapterChordOptions<TTarget>
+  : PlatformHotkeyEntries<T> extends infer TEntry
+    ? TEntry extends readonly [unknown]
+      ? AdapterChordOptions<TTarget>
+      : TEntry extends ReadonlyArray<unknown>
+        ? AdapterSequenceOptions<TTarget>
+        : AdapterChordOptions<TTarget>
+    : never
 
 /**
  * Call-site options for an app hotkey. `meta` merges over the declared meta
@@ -229,9 +240,9 @@ export type AdapterOptionsFor<T extends RegisterableHotkey, TTarget> = [
  */
 export type AdapterAppHotkeyOptions<T extends AppHotkey, TTarget> = [
   T['defaultHotkey'],
-] extends [HotkeySequence]
+] extends [HotkeySequence | PlatformHotkeys<HotkeySequence>]
   ? AdapterSequenceOptions<TTarget>
-  : [T['defaultHotkey']] extends [HotkeyChord]
+  : [T['defaultHotkey']] extends [HotkeyChord | PlatformHotkeys<HotkeyChord>]
     ? AdapterChordOptions<TTarget>
     : AdapterCommonOptions<TTarget>
 
@@ -252,6 +263,18 @@ export type AdapterHotkeyDefinition<TTarget> =
   | {
       /** A sequence such as `['G', 'G']`, with each step a string or an object */
       hotkey: RegisterableHotkeySequence
+      callback: HotkeyCallback
+      options?: AdapterSequenceOptions<TTarget>
+    }
+  | {
+      /** A chord per platform, such as `{ default: 'Mod+Y', mac: 'Mod+Shift+Z' }` */
+      hotkey: PlatformHotkeys<RegisterableHotkeyChord>
+      callback: HotkeyCallback
+      options?: AdapterChordOptions<TTarget>
+    }
+  | {
+      /** A sequence per platform */
+      hotkey: PlatformHotkeys<RegisterableHotkeySequence>
       callback: HotkeyCallback
       options?: AdapterSequenceOptions<TTarget>
     }
@@ -539,6 +562,12 @@ export function namesPhysicalKey(hotkey: DisplayHotkey): boolean {
   // `Mod+[` names the character, not a position.
   if (typeof hotkey === 'string') return /\[\w+\]/.test(hotkey)
   if (Array.isArray(hotkey)) return hotkey.some(namesPhysicalKey)
+  // Any platform's entry, so the label follows the layout on that platform.
+  if (isPlatformHotkeys(hotkey)) {
+    return Object.values(hotkey).some(
+      (entry) => !!entry && namesPhysicalKey(entry as DisplayHotkey),
+    )
+  }
   return (hotkey as { code?: unknown }).code !== undefined
 }
 
@@ -604,7 +633,6 @@ export function isHotkeyHintVisible(
     ? resolveAppHotkey(hotkey, appHotkeysStore).hotkey
     : hotkey
   return (
-    resolved !== null &&
     matchesHeldModifiers(resolved, heldKeys, options) &&
     getHotkeyManager().hasActiveRegistration(hotkey)
   )

@@ -9,7 +9,7 @@ title: UseHotkeyTarget
 type UseHotkeyTarget = RefTarget;
 ```
 
-Defined in: [useHotkey.ts:24](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkey.ts#L24)
+Defined in: [useHotkey.ts:25](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkey.ts#L25)
 
 A ref object, element, document, or window to listen on. A `null` or
 `undefined` target, or a ref that is still unset, waits for the element.

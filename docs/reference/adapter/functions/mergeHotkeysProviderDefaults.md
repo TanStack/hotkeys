@@ -13,7 +13,7 @@ function mergeHotkeysProviderDefaults<T>(
 ): T;
 ```
 
-Defined in: [adapter.ts:455](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L455)
+Defined in: [adapter.ts:478](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L478)
 
 Merges a provider's default options over its parent's. A provider with a
 `scope` sets `hotkey.scope`, so hotkeys registered inside it use that scope.

@@ -5,6 +5,7 @@ import type {
   AppHotkey,
   HotkeyCallback,
   HotkeyCallbackContextFor,
+  KnownHotkey,
   MaybeGetter,
   RegisterableHotkey,
   Target,
@@ -75,15 +76,15 @@ export type InjectAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
  * }
  * ```
  */
+export function injectHotkey<const T extends RegisterableHotkey>(
+  hotkey: KnownHotkey<T, MaybeGetter<T | null | undefined>>,
+  callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
+  options?: MaybeGetter<InjectHotkeyOptionsFor<T>>,
+): void
 export function injectHotkey<T extends AppHotkey>(
   hotkey: MaybeGetter<T | null | undefined>,
   callback: HotkeyCallback,
   options?: MaybeGetter<InjectAppHotkeyOptions<T>>,
-): void
-export function injectHotkey<const T extends RegisterableHotkey>(
-  hotkey: MaybeGetter<T | null | undefined>,
-  callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
-  options?: MaybeGetter<InjectHotkeyOptionsFor<T>>,
 ): void
 export function injectHotkey(
   hotkey: MaybeGetter<RegisterableHotkey | AppHotkey | null | undefined>,

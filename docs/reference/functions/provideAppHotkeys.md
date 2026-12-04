@@ -9,7 +9,7 @@ title: provideAppHotkeys
 function provideAppHotkeys<T>(appHotkeys, options?): object;
 ```
 
-Defined in: [app-hotkeys.ts:916](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L916)
+Defined in: [app-hotkeys.ts:1029](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L1029)
 
 Creates an app hotkeys store and publishes it on the HotkeyManager, for
 adapters without a provider component (such as Lit and Alpine). Hotkey
@@ -21,10 +21,7 @@ that unpublishes it.
 
 ### T
 
-`T` *extends* `Readonly`\<`Record`\<`string`, [`AppHotkey`](../interfaces/AppHotkey.md)\<`string`, 
-  \| [`HotkeyChord`](../type-aliases/HotkeyChord.md)
-  \| [`HotkeySequence`](../type-aliases/HotkeySequence.md)
-  \| `null`\>\>\>
+`T` *extends* `Readonly`\<`Record`\<`string`, [`AppHotkey`](../interfaces/AppHotkey.md)\<`string`, [`AppHotkeyBinding`](../type-aliases/AppHotkeyBinding.md)\>\>\>
 
 ## Parameters
 

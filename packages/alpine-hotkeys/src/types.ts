@@ -17,6 +17,7 @@ import type {
   HotkeySequenceRecorderOptions,
   IndividualKey,
   KeyboardLayoutMap,
+  KnownHotkey,
   LockKey,
   MaybeGetter,
   RegisterableHotkey,
@@ -71,15 +72,15 @@ export interface AlpineCustomHotkeys extends CustomHotkeyActions {
 
 /** Registers a hotkey: a chord, a sequence, or an app hotkey. */
 export interface AlpineCreateHotkey {
+  <const T extends RegisterableHotkey>(
+    hotkey: KnownHotkey<T, MaybeGetter<T | null | undefined>>,
+    callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
+    options?: MaybeGetter<AlpineHotkeyOptionsFor<T>>,
+  ): void
   <T extends AppHotkey>(
     hotkey: MaybeGetter<T | null | undefined>,
     callback: HotkeyCallback,
     options?: MaybeGetter<AlpineAppHotkeyOptions<T>>,
-  ): void
-  <const T extends RegisterableHotkey>(
-    hotkey: MaybeGetter<T | null | undefined>,
-    callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
-    options?: MaybeGetter<AlpineHotkeyOptionsFor<T>>,
   ): void
 }
 

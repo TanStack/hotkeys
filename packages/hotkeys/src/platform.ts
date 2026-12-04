@@ -1,4 +1,5 @@
 import { isServerRuntime } from './_server'
+import type { PlatformHotkeyEntries } from './hotkey.types'
 import type { CanonicalModifier, ResolvableModifier } from './key.types'
 
 /** A platform for resolving `Mod` and formatting labels. */
@@ -79,4 +80,52 @@ export function resolveModifier(
     return platform === 'mac' ? 'Meta' : 'Control'
   }
   return modifier
+}
+
+/**
+ * Resolves a hotkey per platform to the hotkey for one platform: its entry
+ * for the platform, or its `default`. Returns `null` when the platform has
+ * no hotkey. A chord, a sequence, or a chord object is returned as is, and no
+ * hotkey (`null` or `undefined`) returns `null`.
+ *
+ * Registration and formatting resolve these objects themselves. Call this
+ * to read the hotkey yourself, such as an app hotkey's in a settings screen.
+ *
+ * @param hotkey - A hotkey per platform, or any other hotkey
+ * @param platform - The target platform. Defaults to auto-detection.
+ *
+ * @example
+ * ```ts
+ * resolvePlatformHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, 'mac') // 'Mod+Shift+Z'
+ * resolvePlatformHotkey({ default: null, mac: 'Mod+,' }, 'windows') // null
+ * resolvePlatformHotkey('Mod+S', 'mac') // 'Mod+S'
+ * ```
+ */
+export function resolvePlatformHotkey<T>(
+  hotkey: T,
+  platform?: HotkeyPlatform,
+): PlatformHotkeyEntries<NonNullable<T>> | null {
+  type Resolved = PlatformHotkeyEntries<NonNullable<T>> | null
+  if (!isPlatformHotkeys(hotkey)) return (hotkey ?? null) as Resolved
+  const entry = hotkey[platform ?? detectPlatform()]
+  return ((entry === undefined ? hotkey.default : entry) ?? null) as Resolved
+}
+
+/**
+ * Whether a hotkey is an object keyed by platform, not a chord object: it
+ * names `default` or a platform, and neither `key` nor `code`.
+ */
+export function isPlatformHotkeys(
+  hotkey: unknown,
+): hotkey is Partial<Record<HotkeyPlatform | 'default', unknown>> {
+  return (
+    typeof hotkey === 'object' &&
+    !!hotkey &&
+    !Array.isArray(hotkey) &&
+    !('key' in hotkey || 'code' in hotkey) &&
+    ('default' in hotkey ||
+      'mac' in hotkey ||
+      'windows' in hotkey ||
+      'linux' in hotkey)
+  )
 }

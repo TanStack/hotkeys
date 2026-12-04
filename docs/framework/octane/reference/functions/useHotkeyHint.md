@@ -23,7 +23,7 @@ hotkey on an element counts only while focus is inside it.
 ### hotkey
 
   \| `RegisterableHotkey`
-  \| `AppHotkey`\<`string`, HotkeyChord \| HotkeySequence \| null\>
+  \| `AppHotkey`\<`string`, `AppHotkeyBinding`\>
   \| `null`
   \| `undefined`
 

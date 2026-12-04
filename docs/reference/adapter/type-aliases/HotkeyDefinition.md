@@ -19,12 +19,17 @@ type HotkeyDefinition =
 }
   | {
   callback: HotkeyCallback;
+  hotkey: PlatformHotkeys;
+  options?: HotkeyCommonOptions;
+}
+  | {
+  callback: HotkeyCallback;
   hotkey: null | undefined;
   options?: HotkeyCommonOptions;
 };
 ```
 
-Defined in: [adapter.ts:68](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L68)
+Defined in: [adapter.ts:71](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L71)
 
 A hotkey and its callback, with optional per-binding options. Chords accept
 `requireReset`; sequences accept `timeout`.
@@ -51,6 +56,38 @@ A hotkey and its callback, with optional per-binding options. Chords accept
   hotkey: RegisterableHotkeySequence;
   options?: HotkeySequenceOptions;
 }
+```
+
+***
+
+### Type Literal
+
+```ts
+{
+  callback: HotkeyCallback;
+  hotkey: PlatformHotkeys;
+  options?: HotkeyCommonOptions;
+}
+```
+
+#### callback
+
+```ts
+callback: HotkeyCallback;
+```
+
+#### hotkey
+
+```ts
+hotkey: PlatformHotkeys;
+```
+
+A hotkey per platform. Options apply to the kind it resolves to.
+
+#### options?
+
+```ts
+optional options?: HotkeyCommonOptions;
 ```
 
 ***

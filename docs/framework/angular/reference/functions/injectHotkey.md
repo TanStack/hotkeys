@@ -15,7 +15,7 @@ function injectHotkey<T>(
 ): void;
 ```
 
-Defined in: [injectHotkey.ts:78](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkey.ts#L78)
+Defined in: [injectHotkey.ts:79](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkey.ts#L79)
 
 Angular inject-based API for registering a hotkey: a chord such as
 `'Mod+S'`, a sequence such as `['G', 'G']`, or an app hotkey from
@@ -32,21 +32,21 @@ such as `() => this.shortcut()`; when it changes to a hotkey, it registers.
 
 #### T
 
-`T` *extends* `AppHotkey`\<`string`, `HotkeyChord` \| `HotkeySequence` \| `null`\>
+`T` *extends* `RegisterableHotkey`
 
 ### Parameters
 
 #### hotkey
 
-`MaybeGetter`\<`T` \| `null` \| `undefined`\>
+`KnownHotkey`\<`T`, `MaybeGetter`\<`T` \| `null` \| `undefined`\>\>
 
 #### callback
 
-`HotkeyCallback`
+`HotkeyCallback`\<`HotkeyCallbackContextFor`\<`T`\>\>
 
 #### options?
 
-`MaybeGetter`\<`AdapterAppHotkeyOptions`\<`T`, [`InjectHotkeyTarget`](../type-aliases/InjectHotkeyTarget.md)\>\>
+`MaybeGetter`\<`AdapterOptionsFor`\<`T`, [`InjectHotkeyTarget`](../type-aliases/InjectHotkeyTarget.md)\>\>
 
 ### Returns
 
@@ -75,7 +75,7 @@ function injectHotkey<T>(
 ): void;
 ```
 
-Defined in: [injectHotkey.ts:83](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkey.ts#L83)
+Defined in: [injectHotkey.ts:84](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkey.ts#L84)
 
 Angular inject-based API for registering a hotkey: a chord such as
 `'Mod+S'`, a sequence such as `['G', 'G']`, or an app hotkey from
@@ -92,7 +92,7 @@ such as `() => this.shortcut()`; when it changes to a hotkey, it registers.
 
 #### T
 
-`T` *extends* `RegisterableHotkey`
+`T` *extends* `AppHotkey`\<`string`, `AppHotkeyBinding`\>
 
 ### Parameters
 
@@ -102,11 +102,11 @@ such as `() => this.shortcut()`; when it changes to a hotkey, it registers.
 
 #### callback
 
-`HotkeyCallback`\<`HotkeyCallbackContextFor`\<`T`\>\>
+`HotkeyCallback`
 
 #### options?
 
-`MaybeGetter`\<`AdapterOptionsFor`\<`T`, [`InjectHotkeyTarget`](../type-aliases/InjectHotkeyTarget.md)\>\>
+`MaybeGetter`\<`AdapterAppHotkeyOptions`\<`T`, [`InjectHotkeyTarget`](../type-aliases/InjectHotkeyTarget.md)\>\>
 
 ### Returns
 

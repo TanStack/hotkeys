@@ -1,4 +1,8 @@
-import { formatForDisplay } from '@tanstack/hotkeys'
+import {
+  formatForDisplay,
+  isPlatformHotkeys,
+  resolvePlatformHotkey,
+} from '@tanstack/hotkeys'
 import clsx from 'clsx'
 import { matchSorter } from 'match-sorter'
 import {
@@ -10,6 +14,7 @@ import {
   onSettled,
 } from 'solid-js'
 import { useHotkeysDevtoolsState } from '../HotkeysContextProvider'
+import { platformLabel } from '../_platforms'
 import {
   formatRegistration,
   getBindingKind,
@@ -38,6 +43,21 @@ function buildRowTooltip(meta?: HotkeyMeta): string | undefined {
   if (meta.name) parts.push(meta.name)
   if (meta.description) parts.push(meta.description)
   return parts.length > 0 ? parts.join(' — ') : undefined
+}
+
+/** Marks a row whose hotkey came from a hotkey per platform. */
+function PlatformBadge() {
+  const styles = useStyles()
+  return (
+    <span
+      class={clsx(styles().badge, styles().badgePlatform, styles().tooltip)}
+    >
+      per platform
+      <span class={styles().tooltipText} data-tooltip>
+        This hotkey differs by platform. Select it to see each platform's keys
+      </span>
+    </span>
+  )
 }
 
 /** Formats a hotkey step by step, highlighting matched sequence steps. */
@@ -171,6 +191,9 @@ function RegistrationRow(props: {
         >
           {getBindingKind(liveReg())}
         </span>
+        <Show when={liveReg().platformHotkeys}>
+          <PlatformBadge />
+        </Show>
         <Show when={appHotkey()?.isCustom}>
           <span
             class={clsx(styles().badge, styles().badgeCustom, styles().tooltip)}
@@ -251,8 +274,15 @@ function AppHotkeyRow(props: {
   setSelectedId: (id: string | null) => void
 }) {
   const styles = useStyles()
+  const state = useHotkeysDevtoolsState()
   const id = () => appHotkeySelectionId(props.item.appHotkey.id)
-  const hotkey = () => props.item.appHotkey.hotkey
+  const platform = () => state.appHotkeysPlatform()
+  const perPlatform = () => isPlatformHotkeys(props.item.appHotkey.hotkey)
+  // A hotkey per platform shows its entry for the store's platform.
+  const hotkey = () =>
+    resolvePlatformHotkey(props.item.appHotkey.hotkey, platform())
+  const noHotkey = () =>
+    perPlatform() ? `No hotkey on ${platformLabel(platform())}` : 'Unassigned'
   return (
     <div
       class={clsx(
@@ -265,8 +295,11 @@ function AppHotkeyRow(props: {
       <span class={styles().hotkeyLabel} data-row-label>
         <span class={styles().hotkeyLabelKeys}>
           {hotkey()
-            ? formatForDisplay(hotkey()!, { sequenceSeparator: ' → ' })
-            : 'Unassigned'}
+            ? formatForDisplay(hotkey()!, {
+                sequenceSeparator: ' → ',
+                platform: platform(),
+              })
+            : noHotkey()}
         </span>
         <span class={styles().hotkeyLabelName}>
           {props.item.appHotkey.meta?.name ?? props.item.appHotkey.id}
@@ -280,6 +313,9 @@ function AppHotkeyRow(props: {
             </span>
           )}
         </Show>
+        <Show when={perPlatform()}>
+          <PlatformBadge />
+        </Show>
         <Show when={props.item.isCustom}>
           <span class={clsx(styles().badge, styles().badgeCustom)}>custom</span>
         </Show>
@@ -289,7 +325,9 @@ function AppHotkeyRow(props: {
           {props.item.status}
           <span class={styles().tooltipText} data-tooltip>
             {props.item.status === 'unbound'
-              ? 'Declared without a hotkey'
+              ? perPlatform()
+                ? `Declared without a hotkey on ${platformLabel(platform())}`
+                : 'Declared without a hotkey'
               : 'Declared but not registered on this page'}
           </span>
         </span>

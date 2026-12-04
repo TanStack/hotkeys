@@ -114,5 +114,10 @@ describe('app hotkeys', () => {
     // @ts-expect-error requireReset applies only to chords
     hotkeys.createHotkey(['D', 'D'], () => {}, { requireReset: true })
     expect(registrations()).toHaveLength(4)
+    // Checked by the compiler only.
+    void (() => {
+      // @ts-expect-error macos is not a platform
+      hotkeys.createHotkey({ default: 'Mod+Y', macos: 'Mod+J' }, () => {})
+    })
   })
 })

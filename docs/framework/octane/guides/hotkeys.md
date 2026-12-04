@@ -136,6 +136,22 @@ export function useEditorShortcuts(editor: Editor) {
 
 Without the pragma, only `Mod+I` would register. The same happens when one component uses two such custom hooks that each call `useHotkey` once. To register a list in one call, use [`useHotkeys`](#register-multiple-hotkeys).
 
+### Give each platform its own hotkey
+
+`Mod` covers a shortcut that differs only by the Command or Control key. When platforms use different keys for one action, pass an object keyed by platform:
+
+```tsx
+useHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, () => redo())
+useHotkey({ default: null, mac: 'Mod+,' }, () => openPreferences()) // macOS only
+useHotkey({ mac: 'Mod+G', windows: 'F3', linux: 'F3' }, () => findNext())
+```
+
+- Name `mac`, `windows`, and `linux`, or give a `default` and name only the platforms that differ. An object that does neither is a type error. So is any other key, such as `macos`.
+- `null` leaves a platform without a hotkey, so nothing registers there.
+- Each entry is a chord or a sequence, so an array inside the object is still a sequence.
+
+The entry is chosen by the same platform that resolves `Mod`. `context.hotkey` reports the entry that registered. The [devtools](../../../devtools) list the entry of each platform. The [display formatters](./formatting-display) accept the same object and format the entry for their platform. To read the entry yourself, call `resolvePlatformHotkey(hotkey, platform)`.
+
 ## Hotkey options
 
 Pass options as the third argument:

@@ -9,6 +9,6 @@ title: Target
 type Target = HTMLElement | Document | Window;
 ```
 
-Defined in: [hotkey.types.ts:9](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L9)
+Defined in: [hotkey.types.ts:10](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L10)
 
 An element, document, or window that hotkeys can listen on.

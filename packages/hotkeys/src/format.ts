@@ -23,8 +23,16 @@ import {
   WINDOWS_MODIFIER_LABELS,
 } from './display-labels'
 import { normalizeHotkey, parseHotkey } from './parse'
-import { detectPlatform } from './platform'
-import type { ParsedHotkeyChord, RegisterableHotkeyChord } from './hotkey.types'
+import {
+  detectPlatform,
+  isPlatformHotkeys,
+  resolvePlatformHotkey,
+} from './platform'
+import type {
+  ParsedHotkeyChord,
+  PlatformHotkeys,
+  RegisterableHotkeyChord,
+} from './hotkey.types'
 import type { CanonicalModifier, ResolvableModifier } from './key.types'
 import type { HotkeyPlatform } from './platform'
 
@@ -84,10 +92,14 @@ export type DisplayHotkeyChord =
   | ParsedHotkeyChord
   | ResolvableModifier
 
-/** A hotkey to display: a chord or a sequence of chords. */
+/**
+ * A hotkey to display: a chord, a sequence of chords, or a hotkey per
+ * platform, which displays its entry for the platform.
+ */
 export type DisplayHotkey =
   | DisplayHotkeyChord
   | ReadonlyArray<DisplayHotkeyChord>
+  | PlatformHotkeys
 
 /**
  * Formats a hotkey for display in a user interface.
@@ -166,6 +178,11 @@ export function formatForDisplay(
   hotkey: DisplayHotkey,
   options: FormatDisplayOptions = {},
 ): string | Array<string> | Array<Array<string>> {
+  if (isPlatformHotkeys(hotkey)) {
+    const entry = resolveDisplayHotkey(hotkey, options)
+    // A platform without a hotkey has no label.
+    return entry ? formatForDisplay(entry, options) : options.parts ? [] : ''
+  }
   if (Array.isArray(hotkey)) {
     const steps = (hotkey as ReadonlyArray<DisplayHotkeyChord>).map((step) =>
       formatChordParts(step, options),
@@ -199,6 +216,16 @@ export function formatForDisplay(
  */
 function isolateLabel(label: string, options: FormatDisplayOptions): string {
   return options.isolate && label ? `\u2066${label}\u2069` : label
+}
+
+/** The entry of a hotkey per platform to display, or the hotkey itself. */
+function resolveDisplayHotkey<T>(
+  hotkey: T,
+  options: { platform?: HotkeyPlatform },
+) {
+  return isPlatformHotkeys(hotkey)
+    ? resolvePlatformHotkey(hotkey, options.platform ?? detectDisplayPlatform())
+    : hotkey
 }
 
 /** Detects the platform for a label, warning in development on a server. */
@@ -421,9 +448,13 @@ function ariaCodeName(
  * ```
  */
 export function formatForAria(
-  hotkey: DisplayHotkey | null | undefined,
+  input: DisplayHotkey | null | undefined,
   options: FormatAriaOptions = {},
 ): string | undefined {
+  const hotkey = resolveDisplayHotkey(input, options) as Exclude<
+    DisplayHotkey,
+    PlatformHotkeys
+  > | null
   if (!hotkey) return undefined
   let chord: DisplayHotkeyChord
   if (Array.isArray(hotkey)) {

@@ -4,6 +4,7 @@ import type {
   AppHotkey,
   HotkeyCallback,
   HotkeyCallbackContextFor,
+  KnownHotkey,
   MaybeGetter,
   RegisterableHotkey,
   Target,
@@ -63,15 +64,15 @@ export type CreateAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
  * createHotkey('Escape', () => close(), () => ({ enabled: isOpen() }))
  * ```
  */
+export function createHotkey<const T extends RegisterableHotkey>(
+  hotkey: KnownHotkey<T, MaybeGetter<T | null | undefined>>,
+  callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
+  options?: MaybeGetter<CreateHotkeyOptionsFor<T>>,
+): void
 export function createHotkey<T extends AppHotkey>(
   hotkey: MaybeGetter<T | null | undefined>,
   callback: HotkeyCallback,
   options?: MaybeGetter<CreateAppHotkeyOptions<T>>,
-): void
-export function createHotkey<const T extends RegisterableHotkey>(
-  hotkey: MaybeGetter<T | null | undefined>,
-  callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
-  options?: MaybeGetter<CreateHotkeyOptionsFor<T>>,
 ): void
 export function createHotkey(
   hotkey: MaybeGetter<RegisterableHotkey | AppHotkey | null | undefined>,

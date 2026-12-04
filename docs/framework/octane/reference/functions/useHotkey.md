@@ -15,48 +15,7 @@ function useHotkey<T>(
 ): void;
 ```
 
-Defined in: [useHotkey.ts:52](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkey.ts#L52)
-
-Registers one hotkey: a chord such as `'Mod+S'`, a sequence such as
-`['G', 'G']`, or an app hotkey from `defineAppHotkeys`. The callback and
-options are refreshed after every commit. `undefined`, `null`, or `''`
-registers nothing, for an optional shortcut.
-
-### Type Parameters
-
-#### T
-
-`T` *extends* `AppHotkey`\<`string`, `HotkeyChord` \| `HotkeySequence` \| `null`\>
-
-### Parameters
-
-#### hotkey
-
-`T` \| `null` \| `undefined`
-
-#### callback
-
-`HotkeyCallback`
-
-#### options?
-
-`AdapterAppHotkeyOptions`\<`T`, [`UseHotkeyTarget`](../type-aliases/UseHotkeyTarget.md)\>
-
-### Returns
-
-`void`
-
-## Call Signature
-
-```ts
-function useHotkey<T>(
-   hotkey, 
-   callback, 
-   options?
-): void;
-```
-
-Defined in: [useHotkey.ts:57](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkey.ts#L57)
+Defined in: [useHotkey.ts:53](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkey.ts#L53)
 
 Registers one hotkey: a chord such as `'Mod+S'`, a sequence such as
 `['G', 'G']`, or an app hotkey from `defineAppHotkeys`. The callback and
@@ -73,7 +32,7 @@ registers nothing, for an optional shortcut.
 
 #### hotkey
 
-`T` \| `null` \| `undefined`
+`KnownHotkey`\<`T`, `T` \| `null` \| `undefined`\>
 
 #### callback
 
@@ -82,6 +41,47 @@ registers nothing, for an optional shortcut.
 #### options?
 
 `AdapterOptionsFor`\<`T`, [`UseHotkeyTarget`](../type-aliases/UseHotkeyTarget.md)\>
+
+### Returns
+
+`void`
+
+## Call Signature
+
+```ts
+function useHotkey<T>(
+   hotkey, 
+   callback, 
+   options?
+): void;
+```
+
+Defined in: [useHotkey.ts:58](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkey.ts#L58)
+
+Registers one hotkey: a chord such as `'Mod+S'`, a sequence such as
+`['G', 'G']`, or an app hotkey from `defineAppHotkeys`. The callback and
+options are refreshed after every commit. `undefined`, `null`, or `''`
+registers nothing, for an optional shortcut.
+
+### Type Parameters
+
+#### T
+
+`T` *extends* `AppHotkey`\<`string`, `AppHotkeyBinding`\>
+
+### Parameters
+
+#### hotkey
+
+`T` \| `null` \| `undefined`
+
+#### callback
+
+`HotkeyCallback`
+
+#### options?
+
+`AdapterAppHotkeyOptions`\<`T`, [`UseHotkeyTarget`](../type-aliases/UseHotkeyTarget.md)\>
 
 ### Returns
 

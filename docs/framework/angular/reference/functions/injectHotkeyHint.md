@@ -25,7 +25,7 @@ helper does not register a shortcut. A hotkey on an element counts only while fo
 
 `MaybeGetter`\<
   \| `RegisterableHotkey`
-  \| `AppHotkey`\<`string`, HotkeyChord \| HotkeySequence \| null\>
+  \| `AppHotkey`\<`string`, `AppHotkeyBinding`\>
   \| `null`
   \| `undefined`\>
 

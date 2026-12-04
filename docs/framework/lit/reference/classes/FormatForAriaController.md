@@ -75,7 +75,7 @@ Options or a getter. `platform` is read for each value. `keyboardLayout` is read
 ### format
 
 ```ts
-format: (hotkey, options) => string | undefined;
+format: (input, options) => string | undefined;
 ```
 
 Defined in: [controllers/format-for-aria.ts:70](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/format-for-aria.ts#L70)
@@ -108,11 +108,9 @@ like `formatForDisplay`.
 
 #### Parameters
 
-##### hotkey
+##### input
 
 `DisplayHotkey` \| `null` \| `undefined`
-
-A hotkey string, raw object, parsed chord, or nothing
 
 ##### options?
 
