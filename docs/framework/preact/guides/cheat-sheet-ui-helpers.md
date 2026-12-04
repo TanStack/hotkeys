@@ -138,7 +138,7 @@ function CheatSheet() {
       {items.map(({ appHotkey, status, isCustom }) => (
         <li key={appHotkey.id} data-status={status}>
           {appHotkey.meta?.name}:{' '}
-          {appHotkey.hotkey ? formatForDisplay(appHotkey.hotkey) : 'Unassigned'}
+          {(appHotkey.hotkey && formatForDisplay(appHotkey.hotkey)) || 'Unassigned'}
           {isCustom && ' (custom)'}
         </li>
       ))}

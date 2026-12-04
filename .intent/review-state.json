@@ -3,12 +3,12 @@
   "baseline": "ad56a4b0dbf3c34d8552eca2cc88c5c7000d520a",
   "items": {
     "skill:packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": {
-      "fingerprint": "5f54cb3ddab6253fe392f240b114bccdece1e207d04b4a15298448e8531b7a08",
+      "fingerprint": "313018423c714eae02bf5bb8c3b5bd913f9c3f2b30406bed26f7643b7cc545c5",
       "snapshot": {
-        "docs/framework/alpine/guides/app-hotkeys.md": "a3fe657524f2b93bd81afdd82cf713ce6cba68f6a384b903b80e32f06ca92159",
+        "docs/framework/alpine/guides/app-hotkeys.md": "51a7098b586effe53c4f06b10bc385cf2fcb5222812ea3e2759308a1e60c417a",
         "docs/framework/alpine/quick-start.md": "822d70174d351fa7b2fe2e773b4fb3a2b558191386001025cdf2efac7b0c7854",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "9fbcfd1931996b186aed72bd06bae929b68dd83840b170a33cad1065c11db2e9",
-        "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "0fb12f409b5aec0999df3799f86d116b24d4d4d00131041e63d59264a7af1c98",
+        "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "29777d04033b7031a070c8020dc483d137d21dbcc73b1de8427bfaf6d7941e47",
         "packages/alpine-hotkeys/src/createAppHotkeys.ts": "4b3745b96bdbf7971347bd930b9525b740abfffbd72dfed556d36cc0cbfa6757",
         "packages/alpine-hotkeys/src/createHotkey.ts": "bd60563781632082d7a6be702d7761f0652e45afc36ac8aa1efae1106ae98556",
         "packages/alpine-hotkeys/src/createHotkeyRecorder.ts": "d130aa263a4f38f8c3711cb7aa25125e09832b0915df70a14abe3e74f8d3ae5a",
@@ -17,40 +17,40 @@
         "packages/alpine-hotkeys/src/hotkeysPlugin.ts": "35ffb8b772a178690d956f3b3a165b577c40d1723e186f5ffdef4a985f7be90b",
         "packages/alpine-hotkeys/src/scope.ts": "4521cc6c2abb1706bdd2b73e158e67b2eef7f5d325e22b1f50b65cf473b56905"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
-      "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "outcome": "updated",
+      "reason": "The app hotkey sample in the skill's reference now falls back to 'Unassigned' when the label is empty, because a hotkey per platform with null for the platform is a truthy object that formats to an empty string.",
       "evidence": [
-        "Changed files: docs/framework/alpine/guides/app-hotkeys.md. test:types passes for every package and example."
+        "The reference sample reads (hotkey && formatForDisplay(hotkey)) || 'Unassigned', matching the guides."
       ]
     },
     "skill:packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": {
-      "fingerprint": "cae62a6f3ba0c4a43969dd945256d33d348101aac9977df4bad8dd81439a0866",
+      "fingerprint": "47e5c4516c5f7d34e3a9ba1c4a10b39e0aa16dffe5dcb929b6b185a43a615af2",
       "snapshot": {
         "docs/framework/angular/guides/provide-hotkeys-and-scopes.md": "2cf7b561968f2caf257fd4676221a4f89f26ee039560b03c6731d37e851b0239",
         "docs/framework/angular/quick-start.md": "6853a3618a349160d18f61b97e8996c3ad4709930d4048192a724afa0b291690",
         "packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": "14c17a31e61eb0dec8a73ef9537fef7806eca0e4b189f4a670623db7c5fbcd9c",
-        "packages/angular-hotkeys/skills/angular-hotkeys/references/app-hotkeys.md": "afe63a82c2e4b9269b0fece249317a1ad197481cb8d4ae434c5da48d64f0a2b5",
+        "packages/angular-hotkeys/skills/angular-hotkeys/references/app-hotkeys.md": "f19e94a8fecc06d7c97a5062423368102dd841a7703018903129133a0b92d365",
         "packages/angular-hotkeys/src/hotkeys-provider.ts": "0c9f8e12b58925b0b0aade3b5700658501eab39ef617ef14f893d6ca0803c3d2",
         "packages/angular-hotkeys/src/injectAppHotkeys.ts": "4be08715cf59eeefc5c07d5dd77c2abfd60bdd5d9a4cab57d8c7fb39e632d257",
         "packages/angular-hotkeys/src/injectHotkey.ts": "97e502349bbe147ae1292b5a151dd5e2abfcc4112edd214724cbd03454e3b4fb",
         "packages/angular-hotkeys/src/injectHotkeyRecorder.ts": "ae7602e6ba1b54bdb1029a703df1e286c699c0915e6001ae68863beefcb65636",
         "packages/angular-hotkeys/src/injectHotkeys.ts": "c923eba82e55ee9f0357ea0c355eca05719c0aea806a9acbb2b4de55d2d20d42"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
-      "outcome": "no-change",
-      "reason": "The adapter hotkey functions now reject an unknown key in a hotkey object at compile time. No skill describes extra keys, and the examples in this skill still compile.",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "outcome": "updated",
+      "reason": "The app hotkey sample in the skill's reference now falls back to 'Unassigned' when the label is empty, because a hotkey per platform with null for the platform is a truthy object that formats to an empty string.",
       "evidence": [
-        "test:types passes for every package with the new KnownHotkey parameter type; the skill's platform object guidance is unchanged."
+        "The reference sample reads (hotkey && formatForDisplay(hotkey)) || 'Unassigned', matching the guides."
       ]
     },
     "skill:packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": {
-      "fingerprint": "fcd338d1399fcada8962533f6204239d08a045354ae6e7e02586f0a95f36a78d",
+      "fingerprint": "a5b7c1e7907784befe04258f0345c46d1c82ee2da7219c14dd4aa6a17c759923",
       "snapshot": {
-        "docs/framework/ember/guides/app-hotkeys.md": "5a2fa7616e3d77656f2d1d09f5315332f74fad15218ca49a617bea2b7b734fb9",
+        "docs/framework/ember/guides/app-hotkeys.md": "1b6d97f59b106973dc94f4820a80797d08ece024566e1ad5b4059b635c6ba569",
         "docs/framework/ember/quick-start.md": "2c8dc08cae925871408200ef4636adbac20cb23312d18773d726ca340c91f0e1",
         "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "80f84449e5baf6eee842e9885fe446ce673e388c9730ca62489d87a3e4f7f416",
-        "packages/ember-hotkeys/skills/ember-hotkeys/references/app-hotkeys.md": "46d43786e0d2a5fca97c203f3e998bb6295ce45c16f181612973fd3788c1acc8",
+        "packages/ember-hotkeys/skills/ember-hotkeys/references/app-hotkeys.md": "c05e28c04a262a096adc28cf0fd3fdcc108d8e0c5740dda41a53a00f11f7e038",
         "packages/ember-hotkeys/src/createHotkeysScope.ts": "d7ff70b05c966c0cc62fa41254c8a0b40d4cb96cd081be5eb49878a3e148cbac",
         "packages/ember-hotkeys/src/onHotkey.ts": "0cd156d6a90b341d7f1006df47911b3033ba523a68758274c00df7c8cb9dfbff",
         "packages/ember-hotkeys/src/onHotkeys.ts": "a0ef3d3d1065ea4a28021827b363701a7efd2bb07606f9689fe58259080decc2",
@@ -59,22 +59,22 @@
         "packages/ember-hotkeys/src/useHotkeyRecorder.ts": "67e6ac60574e3d510f8d6199a5eb92303b6315051d1fb8a42decf75dcebc070b",
         "packages/ember-hotkeys/src/useHotkeys.ts": "963345b3720ddefec8677b9b9d9dfa2b6346e22b32f9f2034d406b43e5c5ccf8"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
-      "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "outcome": "updated",
+      "reason": "The app hotkey sample in the skill's reference now falls back to 'Unassigned' when the label is empty, because a hotkey per platform with null for the platform is a truthy object that formats to an empty string.",
       "evidence": [
-        "Changed files: docs/framework/ember/guides/app-hotkeys.md. test:types passes for every package and example."
+        "The reference sample reads (hotkey && formatForDisplay(hotkey)) || 'Unassigned', matching the guides."
       ]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "15308480dda37f19db038c4d31f43e0e4d557df3dd5caedd43208d54f8de5352",
+      "fingerprint": "06f49d10c52a94229d821cb546b47667472039746b49f60dbae6b4b475d6c675",
       "snapshot": {
-        "docs/framework/react/guides/app-hotkeys.md": "95d074d939109513460831c2f41046a1aa0160c8bbe0ae57c4acbc58b487684c",
-        "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "2b0318a7e4bd46212676409efbc131134773ded480b2b0d00f860f9691558bbf",
+        "docs/framework/react/guides/app-hotkeys.md": "3a3241f5b8f3f2f7d625aa2069b65f72c47a03f2425d243ab31d52a93f8b81f3",
+        "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "553ea5c656290be57190bd0e51aa5cf6858c3d6017199050c04176eab95e483d",
         "docs/framework/react/guides/custom-hotkey-recording.md": "a34ffc847cc182231a6b50754be4f6ee9f06e107a3599a74fd64cacca17b3d31",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "b64764207f1e74d0d20cffe61753c6fd932a177aebe8b420a22a71bdfd964d15",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "b77809c9b99f7b90917b57bc7b0baa999ad346ed82e6ad39d476438e504b40a1",
-        "packages/hotkeys/src/app-hotkeys.ts": "65a53c0f26bee55334ecb55d3435cca3d1e8dc590528ceda0f088fc9a4c3f008",
+        "packages/hotkeys/src/app-hotkeys.ts": "824234a3410039fc9e58fb9acafbf74a6b035338728f55179936a1ef1563ac7d",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
         "packages/hotkeys/src/hotkey-recorder.ts": "55c0e764812a4dd3907c915939904613fc3b7b66d967e09e5bedb754b143056a",
         "packages/react-hotkeys/tests/skills/shortcut-settings/fixture.tsx": "ecc6155241ebccca4ef4cd76e8925b3abeec73e9d88e6906bdf70e4c604788aa",
@@ -86,11 +86,11 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/framework/react/guides/app-hotkeys.md, packages/hotkeys/src/app-hotkeys.ts. test:types passes for every package and example."
+        "Changed files: docs/framework/react/guides/app-hotkeys.md, docs/framework/react/guides/cheat-sheet-ui-helpers.md, packages/hotkeys/src/app-hotkeys.ts"
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
@@ -123,72 +123,72 @@
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
-      "fingerprint": "3c87ffea9d6e105e13ad60a1cfebbf9fc66e7bac59b59c437079c94aacaf1452",
+      "fingerprint": "9313fd3efacf56ab60f7741a539f3a0c256fcb6f95d80f31c9dd59213f84bcb4",
       "snapshot": {
-        "docs/framework/lit/guides/app-hotkeys.md": "c9e55fe34c04f859f3509e4448a5cc51e7eeaea09dc91b2d1bc31d43ec318e7f",
+        "docs/framework/lit/guides/app-hotkeys.md": "3b4eec146a626f4fde44c527205dff6eb79d023c3f12bc1f65ad40c27bf78b25",
         "docs/framework/lit/quick-start.md": "23152e6740cda01b503a85357b6cca35d948ae23d9dc4703c7fddc3b53c354f3",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "326b0a1ddd9579c65389e755d5a2e0a69512ef7f91aca21bda7db9c0ddb51521",
-        "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "3c5b805f628d0b14361e43944283f3b7271362cc5831def6406e677ce21f2678",
+        "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "9bd9074479f713e49acf4352b173f8fdeda2fdfc4b26d4e8ce26969d56e6cc8c",
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "b597a0682f4b4168794cef6a0f3f512649b01cd1796d059e220d73bee58968a4",
         "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "3ae6eb222ff71822af4d9c32a8b02797f227ce884320f4e528bcd35edb3d37c5",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "79d2602f8855075599d0fb7250e865a3b525eda5a5dc274a3c386edd1abe734e",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "0b46c6195eb78610e0ea85e4638175f2889a47de88e00c01226b51262b94c7b4"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
-      "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "outcome": "updated",
+      "reason": "The app hotkey sample in the skill's reference now falls back to 'Unassigned' when the label is empty, because a hotkey per platform with null for the platform is a truthy object that formats to an empty string.",
       "evidence": [
-        "Changed files: docs/framework/lit/guides/app-hotkeys.md. test:types passes for every package and example."
+        "The reference sample reads (hotkey && formatForDisplay(hotkey)) || 'Unassigned', matching the guides."
       ]
     },
     "skill:packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": {
-      "fingerprint": "5b5fde27980bfc445da1f535c4e468526aa1238debd5d3cf42926fc0ac157688",
+      "fingerprint": "57c7624afd8aab35f7475d9ec96c95b37ded0ed4bcfa842266ff0218d9d4e0a2",
       "snapshot": {
         "docs/framework/octane/guides/hotkeys-provider-and-scopes.md": "9cbd09514a6d869bb2a9da0b57b743a2fe5b233bc13f330a369316fc4c820f4b",
         "docs/framework/octane/quick-start.md": "239e2bc768ad1a9ebb0c6c972756d23ff6d78752d9355da6bb566eb4cd1591d1",
         "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "06ea4ccbb6e9d980cda4d7e13a4c316e62a018a3c6e00c7d53f1c213a33a72b1",
-        "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "ddb3f0f9457fa245b29e8cf8e98088a3bafbf493e4d702a6228795f6ee358442",
+        "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "34b1019106db25bccb228a58c353354b4fcdb7b2b70b9ff31dbad964d5f1b290",
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "000f3421ab5f99e66516a73283c83814a1fb5d72f517fefccc1eacf0dd891ce5",
         "packages/octane-hotkeys/src/useAppHotkeys.ts": "e8b50b1c87560fd3d0169596405121326bd64b3f99108f83cf87c4d18802eed8",
         "packages/octane-hotkeys/src/useHotkey.ts": "f28824677817b530de64cad47098c495113e2cd7bcc4a2363121ad61f125e4be",
         "packages/octane-hotkeys/src/useHotkeys.ts": "a6ce6be008bc44382444ed9c11e1e8fcee6901b49e58d40d3ce6c88e64e4f084"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
-      "outcome": "no-change",
-      "reason": "The adapter hotkey functions now reject an unknown key in a hotkey object at compile time. No skill describes extra keys, and the examples in this skill still compile.",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "outcome": "updated",
+      "reason": "The app hotkey sample in the skill's reference now falls back to 'Unassigned' when the label is empty, because a hotkey per platform with null for the platform is a truthy object that formats to an empty string.",
       "evidence": [
-        "test:types passes for every package with the new KnownHotkey parameter type; the skill's platform object guidance is unchanged."
+        "The reference sample reads (hotkey && formatForDisplay(hotkey)) || 'Unassigned', matching the guides."
       ]
     },
     "skill:packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": {
-      "fingerprint": "59ce8ba6d57c77e60f44eff73ff37ec91c3dcf0afecf2027da9f2146d1b1f1a9",
+      "fingerprint": "fefdc9bb4b5e0c6adafa338edd33563a6d39582dab03e24008dc8d93543c128a",
       "snapshot": {
         "docs/framework/preact/guides/hotkeys-provider-and-scopes.md": "1bc452334df3ef96debf4377310266eca28dbc6330f38a403521c50e45fd076b",
         "docs/framework/preact/quick-start.md": "247a2beda75d6c50bc0345aa8a9ef0a247e588fe8f4cfe7ea7733c6c8c9f15db",
         "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "8381abcdc9fbc74d58c1d40a6edc77e04ab78bc6e635cfabd5167c318ea8c9a0",
-        "packages/preact-hotkeys/skills/preact-hotkeys/references/app-hotkeys.md": "e28a5865d89549981131050565cbf6a9e9d7ed658c3d9254036d09888b5e42cb",
+        "packages/preact-hotkeys/skills/preact-hotkeys/references/app-hotkeys.md": "5a085c1f20970900d432fa488a03562dd61f011304306aa6d4836b9ddff705d5",
         "packages/preact-hotkeys/src/HotkeysProvider.tsx": "0163a1bed2fa773280547ee5ae2a41172fe2ae8a0cac0e54d51833cde0e34531",
-        "packages/preact-hotkeys/src/useAppHotkeys.ts": "493b6e75c203964b8f3b4e9ff455938d0dbfb041e3a44961164452ff9b1dde8c",
+        "packages/preact-hotkeys/src/useAppHotkeys.ts": "fbb458f908868598903c1bdaccfe07371a8059939d5e327699097ce92aec15a4",
         "packages/preact-hotkeys/src/useHotkey.ts": "05a81d80585bd76d9be63a3af89a9f373328edf5215571f375e6fcca532b98d9",
         "packages/preact-hotkeys/src/useHotkeys.ts": "94635ce9d32395201b7b140ca1bfd7bc5d8cf22a72709fc4e4f9383b30e359cb"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
-      "outcome": "no-change",
-      "reason": "The adapter hotkey functions now reject an unknown key in a hotkey object at compile time. No skill describes extra keys, and the examples in this skill still compile.",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "outcome": "updated",
+      "reason": "The app hotkey sample in the skill's reference now falls back to 'Unassigned' when the label is empty, because a hotkey per platform with null for the platform is a truthy object that formats to an empty string.",
       "evidence": [
-        "test:types passes for every package with the new KnownHotkey parameter type; the skill's platform object guidance is unchanged."
+        "The reference sample reads (hotkey && formatForDisplay(hotkey)) || 'Unassigned', matching the guides."
       ]
     },
     "skill:packages/react-hotkeys/skills/react-hotkeys/SKILL.md": {
-      "fingerprint": "7694560e0fc3863aa571100590750deb4b3141cb489ad6144c18d816649f1bd6",
+      "fingerprint": "f0358a111b057aca20b39046b99662d0b4d1deec2f6f66a205cf2afa35263525",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
         "docs/framework/react/quick-start.md": "f6024d88aae3520c0457cf3d8590a5cad61e9c5a9ff9278528cfebaedc523c49",
         "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "4ead31b71e6b4421acd117a6dc88f9f99be166b1e97a27317871fd949df9994b",
-        "packages/react-hotkeys/skills/react-hotkeys/references/app-hotkeys.md": "61b0ecf75e33407b23df56c9aa121af21c9710f6ea5fd40f7778805ce88a9933",
+        "packages/react-hotkeys/skills/react-hotkeys/references/app-hotkeys.md": "4e446e9bfbdcf748bd4b221358506794c6479f9f7ee9ec240c9eae6e7e5a7601",
         "packages/react-hotkeys/src/AppHotkeysProvider.tsx": "b75dd646421fc7f5f5fa868607aa342aeb0b55c109c1adc666d78d968b1fad1a",
         "packages/react-hotkeys/src/HotkeysProvider.tsx": "fdd85693fa9b1d84341a0152601c606ca2be92d33e66019472d78029661dca78",
-        "packages/react-hotkeys/src/useAppHotkeys.ts": "863185672c9c9aaa86c4a28f49707fa3332fba1826ab7a37a43405c667caae93",
+        "packages/react-hotkeys/src/useAppHotkeys.ts": "8d7efa7cc540e31fc1a36dc82cc87c710a71a0424bd49f09b9c09727f2dee307",
         "packages/react-hotkeys/src/useHotkey.ts": "915f6f02315894f3b804679c36626b0911d107f2242dcde222f7f7777ada4f70",
         "packages/react-hotkeys/src/useHotkeys.ts": "2be13529121c560ffaedf7a74c3b62452d4110cbef7496cc085e62d9f2c5f949",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "73411ec7c25652244ed31ad4120880dfc08d6e10af959bef04d2df5360769fde",
@@ -209,39 +209,39 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
-      "outcome": "no-change",
-      "reason": "The adapter hotkey functions now reject an unknown key in a hotkey object at compile time. No skill describes extra keys, and the examples in this skill still compile.",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "outcome": "updated",
+      "reason": "The app hotkey sample in the skill's reference now falls back to 'Unassigned' when the label is empty, because a hotkey per platform with null for the platform is a truthy object that formats to an empty string.",
       "evidence": [
-        "test:types passes for every package with the new KnownHotkey parameter type; the skill's platform object guidance is unchanged."
+        "The reference sample reads (hotkey && formatForDisplay(hotkey)) || 'Unassigned', matching the guides."
       ]
     },
     "skill:packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": {
-      "fingerprint": "74e33996f4e5f50c938fe87e63785eaf844a0c8c4bdc16fcc9da6de022274648",
+      "fingerprint": "4df382ac7dc2f07031ed824f857d2a0e2414768c00ebfd7c74364b2dfe436905",
       "snapshot": {
         "docs/framework/solid/guides/hotkeys-provider-and-scopes.md": "bb0d2f900a842db0783c98be2e7aba49ddbc8e5230534ca4dbe3434663ade674",
         "docs/framework/solid/quick-start.md": "0f52444f47723a9340efdb2369a18dc6ede31b9afcdc0d8dc9344343bc5a4f5f",
         "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "601752f5bc3f738a0914d900f90a9e96c16328f52377e91211267b230178957c",
-        "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "336b062c42f81d57ef2da8a5a1432976298fb90b8fb8a40121c38a8a0eda7c3c",
+        "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "970eaffa4e0022ed1bf76d06502825f9599d8eb51c3a279eb631093156b2571c",
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "06ca96422058799bbc2ef9b266fcbc790265ef0313f704763ed48d91a6ef597c",
         "packages/solid-hotkeys/src/appHotkeys.ts": "4494eabd3760ecc81a40936e03e34ea9a7ad26fb3998668b34d5f2c0cdd25136",
         "packages/solid-hotkeys/src/createHotkey.ts": "e66979a5b2a4f8ca3ca9c013da92c6a384a1ed93f31ddab76ab78db9a5e74a8d",
         "packages/solid-hotkeys/src/createHotkeys.ts": "2370f32eb6740eb8799417fc233ac3c36a5f6470b1f439de05c29002fc545176"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
-      "outcome": "no-change",
-      "reason": "The adapter hotkey functions now reject an unknown key in a hotkey object at compile time. No skill describes extra keys, and the examples in this skill still compile.",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "outcome": "updated",
+      "reason": "The app hotkey sample in the skill's reference now falls back to 'Unassigned' when the label is empty, because a hotkey per platform with null for the platform is a truthy object that formats to an empty string.",
       "evidence": [
-        "test:types passes for every package with the new KnownHotkey parameter type; the skill's platform object guidance is unchanged."
+        "The reference sample reads (hotkey && formatForDisplay(hotkey)) || 'Unassigned', matching the guides."
       ]
     },
     "skill:packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": {
-      "fingerprint": "f41d0dcc2a0572c3efbf1c678ef28b95b9ea2239c2b5d03e9537bb9f0967b7ed",
+      "fingerprint": "8ee110783a07bed4a3a5d5cff2fd723136b90b43d55c3398baa4abcfcae968ba",
       "snapshot": {
         "docs/framework/svelte/guides/hotkeys-provider-and-scopes.md": "5d2c01722fa2357435fe3216c462071f8c8815ebe21ef9acfbabf620e2335103",
         "docs/framework/svelte/quick-start.md": "d1995321a1c5032843ee5a802f3b699fa41cee6d17dd6f3c9349faed3c663b12",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "5eaa409fa539f4a0c6271a0535ba87cc47ea546e5bec7e7c36334418f8aa6755",
-        "packages/svelte-hotkeys/skills/svelte-hotkeys/references/app-hotkeys.md": "f60367e6667d76633886af1398807b5ad54e4586e58b41b2f6d7ee180ab0e1c4",
+        "packages/svelte-hotkeys/skills/svelte-hotkeys/references/app-hotkeys.md": "1405d5e8b8fa207c8c7a75c0e066523c6f7112a2b9773b35673d39f05ea1ac8a",
         "packages/svelte-hotkeys/src/HotkeysCtx.ts": "4fd46081dcce520aea19e850e1443f696353419940bc9a9801bd073817a6a585",
         "packages/svelte-hotkeys/src/HotkeysProvider.svelte": "abd035cea0913fb80716bd04b710267118c83ec761081b5de97047a2f98f5ce0",
         "packages/svelte-hotkeys/src/createHotkey.svelte.ts": "7326cb793c48d39f5f23e9e595a22f37b0773c764663317cfb3d92ce80afcb8f",
@@ -249,20 +249,20 @@
         "packages/svelte-hotkeys/src/createHotkeys.svelte.ts": "dcc7112c4a11a36198083d3f9c18dd6d5cdddb10248ed65ee14b8ff15f0c4757",
         "packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts": "5ec9bad56cc543b56d985c56324f5cb557e5fee624b209e8361a0002e4fd888e"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
-      "outcome": "no-change",
-      "reason": "The adapter hotkey functions now reject an unknown key in a hotkey object at compile time. No skill describes extra keys, and the examples in this skill still compile.",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "outcome": "updated",
+      "reason": "The app hotkey sample in the skill's reference now falls back to 'Unassigned' when the label is empty, because a hotkey per platform with null for the platform is a truthy object that formats to an empty string.",
       "evidence": [
-        "test:types passes for every package with the new KnownHotkey parameter type; the skill's platform object guidance is unchanged."
+        "The reference sample reads (hotkey && formatForDisplay(hotkey)) || 'Unassigned', matching the guides."
       ]
     },
     "skill:packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": {
-      "fingerprint": "a9b745974d4ddf6180bb734472b5518cdcb13a4aa0650d66ded00e4b6c366fa0",
+      "fingerprint": "40e0b5c52d24c4ab01586f35106f763bc961e21cfd1f0637b21df7ab03dd1620",
       "snapshot": {
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "939a50350a1f9bd8d80f4b0ef903293a8441bf783991af28d96c57da0efb2564",
         "docs/framework/vue/quick-start.md": "00e4e57173a5e03a8299398a1611e0a309738b0563f69e765bc10cda8fa95be1",
         "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "9b05d9755ea133380817aa2ff46b4bc11fd7b5cbb7cf8a9ea70788a7ac3d9663",
-        "packages/vue-hotkeys/skills/vue-hotkeys/references/app-hotkeys.md": "9ff677a8ff993fb9a8e749e6885cbff28fd08bd1dc0f8d0150da19d29ec18736",
+        "packages/vue-hotkeys/skills/vue-hotkeys/references/app-hotkeys.md": "ce819188202687967b789a1c6a4fc080fcc83780eafd5203706da3a5aa92035c",
         "packages/vue-hotkeys/src/HotkeysProvider.tsx": "c7b37b66dc4310be828619997ced75f1b6e4f6a8d7606bf3404c5f8abc5f2528",
         "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "2cc7eaec4d348401d36c7b1a06903e91b13ee41c3057eb2d0f7bda55f6c9fa3a",
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "b89d4a02c1b08fb51999e1b28bec8b911267375eca5cf39c73e04955511a5f17",
@@ -270,33 +270,33 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "219ded7bd27e250567817a9e74cb6c0032a58c1da6a6be81e820f4a67ab6c8c7"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
-      "outcome": "no-change",
-      "reason": "The adapter hotkey functions now reject an unknown key in a hotkey object at compile time. No skill describes extra keys, and the examples in this skill still compile.",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
+      "outcome": "updated",
+      "reason": "The app hotkey sample in the skill's reference now falls back to 'Unassigned' when the label is empty, because a hotkey per platform with null for the platform is a truthy object that formats to an empty string.",
       "evidence": [
-        "test:types passes for every package with the new KnownHotkey parameter type; the skill's platform object guidance is unchanged."
+        "The reference sample reads (hotkey && formatForDisplay(hotkey)) || 'Unassigned', matching the guides."
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "c89aec32181f7ada847d3457453b8c399b11466cdd4a97056e1bc0603c64ab9d",
+      "fingerprint": "1b3b2aa04d140fc4297b6fdaee253bbe1c97c9f26e166cc27d992b903cf154aa",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a2a642e6d4870485210bda93518dd74564757b387afb9526fefaf43b5127fce8",
         "_artifacts/skill_spec.md": "fa4d4072fea3ba4de7aad126caae39ec88c659092ea1435da9c6bc279bfa628d",
         "_artifacts/skill_tree.yaml": "28586eb71e346a16cbaa064559562cb08199a684904db6dd0684251428afd35e",
-        "docs/framework/alpine/guides/app-hotkeys.md": "a3fe657524f2b93bd81afdd82cf713ce6cba68f6a384b903b80e32f06ca92159",
+        "docs/framework/alpine/guides/app-hotkeys.md": "51a7098b586effe53c4f06b10bc385cf2fcb5222812ea3e2759308a1e60c417a",
         "docs/framework/alpine/quick-start.md": "822d70174d351fa7b2fe2e773b4fb3a2b558191386001025cdf2efac7b0c7854",
         "docs/framework/angular/guides/provide-hotkeys-and-scopes.md": "2cf7b561968f2caf257fd4676221a4f89f26ee039560b03c6731d37e851b0239",
         "docs/framework/angular/quick-start.md": "6853a3618a349160d18f61b97e8996c3ad4709930d4048192a724afa0b291690",
-        "docs/framework/ember/guides/app-hotkeys.md": "5a2fa7616e3d77656f2d1d09f5315332f74fad15218ca49a617bea2b7b734fb9",
+        "docs/framework/ember/guides/app-hotkeys.md": "1b6d97f59b106973dc94f4820a80797d08ece024566e1ad5b4059b635c6ba569",
         "docs/framework/ember/quick-start.md": "2c8dc08cae925871408200ef4636adbac20cb23312d18773d726ca340c91f0e1",
-        "docs/framework/lit/guides/app-hotkeys.md": "c9e55fe34c04f859f3509e4448a5cc51e7eeaea09dc91b2d1bc31d43ec318e7f",
+        "docs/framework/lit/guides/app-hotkeys.md": "3b4eec146a626f4fde44c527205dff6eb79d023c3f12bc1f65ad40c27bf78b25",
         "docs/framework/lit/quick-start.md": "23152e6740cda01b503a85357b6cca35d948ae23d9dc4703c7fddc3b53c354f3",
         "docs/framework/octane/guides/hotkeys-provider-and-scopes.md": "9cbd09514a6d869bb2a9da0b57b743a2fe5b233bc13f330a369316fc4c820f4b",
         "docs/framework/octane/quick-start.md": "239e2bc768ad1a9ebb0c6c972756d23ff6d78752d9355da6bb566eb4cd1591d1",
         "docs/framework/preact/guides/hotkeys-provider-and-scopes.md": "1bc452334df3ef96debf4377310266eca28dbc6330f38a403521c50e45fd076b",
         "docs/framework/preact/quick-start.md": "247a2beda75d6c50bc0345aa8a9ef0a247e588fe8f4cfe7ea7733c6c8c9f15db",
-        "docs/framework/react/guides/app-hotkeys.md": "95d074d939109513460831c2f41046a1aa0160c8bbe0ae57c4acbc58b487684c",
-        "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "2b0318a7e4bd46212676409efbc131134773ded480b2b0d00f860f9691558bbf",
+        "docs/framework/react/guides/app-hotkeys.md": "3a3241f5b8f3f2f7d625aa2069b65f72c47a03f2425d243ab31d52a93f8b81f3",
+        "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "553ea5c656290be57190bd0e51aa5cf6858c3d6017199050c04176eab95e483d",
         "docs/framework/react/guides/custom-hotkey-recording.md": "a34ffc847cc182231a6b50754be4f6ee9f06e107a3599a74fd64cacca17b3d31",
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
         "docs/framework/react/guides/hotkeys.md": "d81568e77aa6b39a2fd5e343910525504da674526cb26406e1d702755fc4ab49",
@@ -310,7 +310,7 @@
         "docs/framework/vue/quick-start.md": "00e4e57173a5e03a8299398a1611e0a309738b0563f69e765bc10cda8fa95be1",
         "docs/guides/sensible-defaults.md": "02e5b795d853069118110f7889a90c2c3b9afdadae167b9d74b4e74ad4281ec7",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "9fbcfd1931996b186aed72bd06bae929b68dd83840b170a33cad1065c11db2e9",
-        "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "0fb12f409b5aec0999df3799f86d116b24d4d4d00131041e63d59264a7af1c98",
+        "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "29777d04033b7031a070c8020dc483d137d21dbcc73b1de8427bfaf6d7941e47",
         "packages/alpine-hotkeys/src/createAppHotkeys.ts": "4b3745b96bdbf7971347bd930b9525b740abfffbd72dfed556d36cc0cbfa6757",
         "packages/alpine-hotkeys/src/createHotkey.ts": "bd60563781632082d7a6be702d7761f0652e45afc36ac8aa1efae1106ae98556",
         "packages/alpine-hotkeys/src/createHotkeyRecorder.ts": "d130aa263a4f38f8c3711cb7aa25125e09832b0915df70a14abe3e74f8d3ae5a",
@@ -319,14 +319,14 @@
         "packages/alpine-hotkeys/src/hotkeysPlugin.ts": "35ffb8b772a178690d956f3b3a165b577c40d1723e186f5ffdef4a985f7be90b",
         "packages/alpine-hotkeys/src/scope.ts": "4521cc6c2abb1706bdd2b73e158e67b2eef7f5d325e22b1f50b65cf473b56905",
         "packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": "14c17a31e61eb0dec8a73ef9537fef7806eca0e4b189f4a670623db7c5fbcd9c",
-        "packages/angular-hotkeys/skills/angular-hotkeys/references/app-hotkeys.md": "afe63a82c2e4b9269b0fece249317a1ad197481cb8d4ae434c5da48d64f0a2b5",
+        "packages/angular-hotkeys/skills/angular-hotkeys/references/app-hotkeys.md": "f19e94a8fecc06d7c97a5062423368102dd841a7703018903129133a0b92d365",
         "packages/angular-hotkeys/src/hotkeys-provider.ts": "0c9f8e12b58925b0b0aade3b5700658501eab39ef617ef14f893d6ca0803c3d2",
         "packages/angular-hotkeys/src/injectAppHotkeys.ts": "4be08715cf59eeefc5c07d5dd77c2abfd60bdd5d9a4cab57d8c7fb39e632d257",
         "packages/angular-hotkeys/src/injectHotkey.ts": "97e502349bbe147ae1292b5a151dd5e2abfcc4112edd214724cbd03454e3b4fb",
         "packages/angular-hotkeys/src/injectHotkeyRecorder.ts": "ae7602e6ba1b54bdb1029a703df1e286c699c0915e6001ae68863beefcb65636",
         "packages/angular-hotkeys/src/injectHotkeys.ts": "c923eba82e55ee9f0357ea0c355eca05719c0aea806a9acbb2b4de55d2d20d42",
         "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "80f84449e5baf6eee842e9885fe446ce673e388c9730ca62489d87a3e4f7f416",
-        "packages/ember-hotkeys/skills/ember-hotkeys/references/app-hotkeys.md": "46d43786e0d2a5fca97c203f3e998bb6295ce45c16f181612973fd3788c1acc8",
+        "packages/ember-hotkeys/skills/ember-hotkeys/references/app-hotkeys.md": "c05e28c04a262a096adc28cf0fd3fdcc108d8e0c5740dda41a53a00f11f7e038",
         "packages/ember-hotkeys/src/createHotkeysScope.ts": "d7ff70b05c966c0cc62fa41254c8a0b40d4cb96cd081be5eb49878a3e148cbac",
         "packages/ember-hotkeys/src/onHotkey.ts": "0cd156d6a90b341d7f1006df47911b3033ba523a68758274c00df7c8cb9dfbff",
         "packages/ember-hotkeys/src/onHotkeys.ts": "a0ef3d3d1065ea4a28021827b363701a7efd2bb07606f9689fe58259080decc2",
@@ -339,34 +339,34 @@
         "packages/hotkeys/skills/hotkeys-core/SKILL.md": "a8b9cce3e1844428f5be041478c7363c555faa4befdde286a84dfdae7832868b",
         "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1139da465c06e76ee1d489cb14fc3ce952011666b67f64855846805c241c2108",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
-        "packages/hotkeys/src/app-hotkeys.ts": "65a53c0f26bee55334ecb55d3435cca3d1e8dc590528ceda0f088fc9a4c3f008",
+        "packages/hotkeys/src/app-hotkeys.ts": "824234a3410039fc9e58fb9acafbf74a6b035338728f55179936a1ef1563ac7d",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
         "packages/hotkeys/src/hotkey-manager.ts": "fbf5e9a85a3e1704c8dc661ec9fe30087d41ed9cc30b8a8f8836e0ef84384f60",
         "packages/hotkeys/src/hotkey-recorder.ts": "55c0e764812a4dd3907c915939904613fc3b7b66d967e09e5bedb754b143056a",
         "packages/hotkeys/src/match.ts": "eab4841eed7a205a2c775aaf2c58fe8671a60554333eaf8d2b1e4ad4070f8d06",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "326b0a1ddd9579c65389e755d5a2e0a69512ef7f91aca21bda7db9c0ddb51521",
-        "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "3c5b805f628d0b14361e43944283f3b7271362cc5831def6406e677ce21f2678",
+        "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "9bd9074479f713e49acf4352b173f8fdeda2fdfc4b26d4e8ce26969d56e6cc8c",
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "b597a0682f4b4168794cef6a0f3f512649b01cd1796d059e220d73bee58968a4",
         "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "3ae6eb222ff71822af4d9c32a8b02797f227ce884320f4e528bcd35edb3d37c5",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "79d2602f8855075599d0fb7250e865a3b525eda5a5dc274a3c386edd1abe734e",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "0b46c6195eb78610e0ea85e4638175f2889a47de88e00c01226b51262b94c7b4",
         "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "06ea4ccbb6e9d980cda4d7e13a4c316e62a018a3c6e00c7d53f1c213a33a72b1",
-        "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "ddb3f0f9457fa245b29e8cf8e98088a3bafbf493e4d702a6228795f6ee358442",
+        "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "34b1019106db25bccb228a58c353354b4fcdb7b2b70b9ff31dbad964d5f1b290",
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "000f3421ab5f99e66516a73283c83814a1fb5d72f517fefccc1eacf0dd891ce5",
         "packages/octane-hotkeys/src/useAppHotkeys.ts": "e8b50b1c87560fd3d0169596405121326bd64b3f99108f83cf87c4d18802eed8",
         "packages/octane-hotkeys/src/useHotkey.ts": "f28824677817b530de64cad47098c495113e2cd7bcc4a2363121ad61f125e4be",
         "packages/octane-hotkeys/src/useHotkeys.ts": "a6ce6be008bc44382444ed9c11e1e8fcee6901b49e58d40d3ce6c88e64e4f084",
         "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "8381abcdc9fbc74d58c1d40a6edc77e04ab78bc6e635cfabd5167c318ea8c9a0",
-        "packages/preact-hotkeys/skills/preact-hotkeys/references/app-hotkeys.md": "e28a5865d89549981131050565cbf6a9e9d7ed658c3d9254036d09888b5e42cb",
+        "packages/preact-hotkeys/skills/preact-hotkeys/references/app-hotkeys.md": "5a085c1f20970900d432fa488a03562dd61f011304306aa6d4836b9ddff705d5",
         "packages/preact-hotkeys/src/HotkeysProvider.tsx": "0163a1bed2fa773280547ee5ae2a41172fe2ae8a0cac0e54d51833cde0e34531",
-        "packages/preact-hotkeys/src/useAppHotkeys.ts": "493b6e75c203964b8f3b4e9ff455938d0dbfb041e3a44961164452ff9b1dde8c",
+        "packages/preact-hotkeys/src/useAppHotkeys.ts": "fbb458f908868598903c1bdaccfe07371a8059939d5e327699097ce92aec15a4",
         "packages/preact-hotkeys/src/useHotkey.ts": "05a81d80585bd76d9be63a3af89a9f373328edf5215571f375e6fcca532b98d9",
         "packages/preact-hotkeys/src/useHotkeys.ts": "94635ce9d32395201b7b140ca1bfd7bc5d8cf22a72709fc4e4f9383b30e359cb",
         "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "4ead31b71e6b4421acd117a6dc88f9f99be166b1e97a27317871fd949df9994b",
-        "packages/react-hotkeys/skills/react-hotkeys/references/app-hotkeys.md": "61b0ecf75e33407b23df56c9aa121af21c9710f6ea5fd40f7778805ce88a9933",
+        "packages/react-hotkeys/skills/react-hotkeys/references/app-hotkeys.md": "4e446e9bfbdcf748bd4b221358506794c6479f9f7ee9ec240c9eae6e7e5a7601",
         "packages/react-hotkeys/src/AppHotkeysProvider.tsx": "b75dd646421fc7f5f5fa868607aa342aeb0b55c109c1adc666d78d968b1fad1a",
         "packages/react-hotkeys/src/HotkeysProvider.tsx": "fdd85693fa9b1d84341a0152601c606ca2be92d33e66019472d78029661dca78",
-        "packages/react-hotkeys/src/useAppHotkeys.ts": "863185672c9c9aaa86c4a28f49707fa3332fba1826ab7a37a43405c667caae93",
+        "packages/react-hotkeys/src/useAppHotkeys.ts": "8d7efa7cc540e31fc1a36dc82cc87c710a71a0424bd49f09b9c09727f2dee307",
         "packages/react-hotkeys/src/useHotkey.ts": "915f6f02315894f3b804679c36626b0911d107f2242dcde222f7f7777ada4f70",
         "packages/react-hotkeys/src/useHotkeys.ts": "2be13529121c560ffaedf7a74c3b62452d4110cbef7496cc085e62d9f2c5f949",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "73411ec7c25652244ed31ad4120880dfc08d6e10af959bef04d2df5360769fde",
@@ -387,13 +387,13 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea",
         "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "601752f5bc3f738a0914d900f90a9e96c16328f52377e91211267b230178957c",
-        "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "336b062c42f81d57ef2da8a5a1432976298fb90b8fb8a40121c38a8a0eda7c3c",
+        "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "970eaffa4e0022ed1bf76d06502825f9599d8eb51c3a279eb631093156b2571c",
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "06ca96422058799bbc2ef9b266fcbc790265ef0313f704763ed48d91a6ef597c",
         "packages/solid-hotkeys/src/appHotkeys.ts": "4494eabd3760ecc81a40936e03e34ea9a7ad26fb3998668b34d5f2c0cdd25136",
         "packages/solid-hotkeys/src/createHotkey.ts": "e66979a5b2a4f8ca3ca9c013da92c6a384a1ed93f31ddab76ab78db9a5e74a8d",
         "packages/solid-hotkeys/src/createHotkeys.ts": "2370f32eb6740eb8799417fc233ac3c36a5f6470b1f439de05c29002fc545176",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "5eaa409fa539f4a0c6271a0535ba87cc47ea546e5bec7e7c36334418f8aa6755",
-        "packages/svelte-hotkeys/skills/svelte-hotkeys/references/app-hotkeys.md": "f60367e6667d76633886af1398807b5ad54e4586e58b41b2f6d7ee180ab0e1c4",
+        "packages/svelte-hotkeys/skills/svelte-hotkeys/references/app-hotkeys.md": "1405d5e8b8fa207c8c7a75c0e066523c6f7112a2b9773b35673d39f05ea1ac8a",
         "packages/svelte-hotkeys/src/HotkeysCtx.ts": "4fd46081dcce520aea19e850e1443f696353419940bc9a9801bd073817a6a585",
         "packages/svelte-hotkeys/src/HotkeysProvider.svelte": "abd035cea0913fb80716bd04b710267118c83ec761081b5de97047a2f98f5ce0",
         "packages/svelte-hotkeys/src/createHotkey.svelte.ts": "7326cb793c48d39f5f23e9e595a22f37b0773c764663317cfb3d92ce80afcb8f",
@@ -401,7 +401,7 @@
         "packages/svelte-hotkeys/src/createHotkeys.svelte.ts": "dcc7112c4a11a36198083d3f9c18dd6d5cdddb10248ed65ee14b8ff15f0c4757",
         "packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts": "5ec9bad56cc543b56d985c56324f5cb557e5fee624b209e8361a0002e4fd888e",
         "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "9b05d9755ea133380817aa2ff46b4bc11fd7b5cbb7cf8a9ea70788a7ac3d9663",
-        "packages/vue-hotkeys/skills/vue-hotkeys/references/app-hotkeys.md": "9ff677a8ff993fb9a8e749e6885cbff28fd08bd1dc0f8d0150da19d29ec18736",
+        "packages/vue-hotkeys/skills/vue-hotkeys/references/app-hotkeys.md": "ce819188202687967b789a1c6a4fc080fcc83780eafd5203706da3a5aa92035c",
         "packages/vue-hotkeys/src/HotkeysProvider.tsx": "c7b37b66dc4310be828619997ced75f1b6e4f6a8d7606bf3404c5f8abc5f2528",
         "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "2cc7eaec4d348401d36c7b1a06903e91b13ee41c3057eb2d0f7bda55f6c9fa3a",
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "b89d4a02c1b08fb51999e1b28bec8b911267375eca5cf39c73e04955511a5f17",
@@ -409,11 +409,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "219ded7bd27e250567817a9e74cb6c0032a58c1da6a6be81e820f4a67ab6c8c7"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "Skill reference samples updated in the same change; nothing else to cover.",
       "evidence": [
-        "Changed files: docs/framework/alpine/guides/app-hotkeys.md, docs/framework/ember/guides/app-hotkeys.md, docs/framework/lit/guides/app-hotkeys.md. test:types passes for every package and example."
+        "Changed files: packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md, packages/angular-hotkeys/skills/angular-hotkeys/references/app-hotkeys.md, packages/ember-hotkeys/skills/ember-hotkeys/references/app-hotkeys.md"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -1430,13 +1430,13 @@
       "evidence": ["Core, adapter and e2e suites; battery 159/159"]
     },
     "source:docs/framework/alpine/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "ba17081e5753715890e9d63baba357536f34134ef2b06bdd559272e722401ee2",
+      "fingerprint": "a5488f97d146b98e2b49496585bedd1693372c0b434251a44ee643b1979669d2",
       "snapshot": {
-        "docs/framework/alpine/guides/cheat-sheet-ui-helpers.md": "cf419d4846ed2bc1bb4f965808298d5be8f25033d797668b9d461cf4ed7e86b8"
+        "docs/framework/alpine/guides/cheat-sheet-ui-helpers.md": "7c3d67e690409f1bdbc1268c8b4d1dced61420c306e8c76bae81cf2f852fe3a2"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Devtools display, two additive read-only fields in core, guide sentences, or regenerated reference pages. No skill covers them.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
         "Changed files: docs/framework/alpine/guides/cheat-sheet-ui-helpers.md"
       ]
@@ -1527,13 +1527,13 @@
       ]
     },
     "source:docs/framework/alpine/reference/interfaces/AlpineHotkeys.md": {
-      "fingerprint": "d756e32ab7de34a415c48f66c0086790a63c0ca65751dcba668970cf0690d964",
+      "fingerprint": "aa2332772262d1416b8ff6ee1d63020a8d6e6ee9b38d01804beb07356026ad93",
       "snapshot": {
-        "docs/framework/alpine/reference/interfaces/AlpineHotkeys.md": "2ad97bd1da9217a3de055cb43bfa5e3c588e5b64fd7f9f45d229ff621eb56bbe"
+        "docs/framework/alpine/reference/interfaces/AlpineHotkeys.md": "e1367ab4a7215a63cdd5fe9984e18f02af85333241d9aea80782b3ff5a2b47e7"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Type-only change to hotkey parameters, type tests, or regenerated reference pages. No skill covers it.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
         "Changed files: docs/framework/alpine/reference/interfaces/AlpineHotkeys.md"
       ]
@@ -1635,13 +1635,13 @@
       ]
     },
     "source:docs/framework/angular/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "b91ec715c9606fce8589575e02352a60ba6ecb64cec805610bdfe71c5ea9c0ee",
+      "fingerprint": "c8fe5e18cb05dfb7c97bbcd02f0a99f7153e0e54f3cc29d670918109e66d6ca0",
       "snapshot": {
-        "docs/framework/angular/guides/cheat-sheet-ui-helpers.md": "5ca647fb7c7064e0c02a4e71fe2538f596b765f43978b64bb038eb26ead3088c"
+        "docs/framework/angular/guides/cheat-sheet-ui-helpers.md": "b44f2280eff1a8b2483052705106d2f92b679417f82522134602331ae7aaf72c"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Devtools display, two additive read-only fields in core, guide sentences, or regenerated reference pages. No skill covers them.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
         "Changed files: docs/framework/angular/guides/cheat-sheet-ui-helpers.md"
       ]
@@ -1680,13 +1680,13 @@
       "evidence": ["docs/framework/angular/reference/index.md"]
     },
     "source:docs/framework/ember/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "466aeabdecfd4d4a8dc564f385c9c3275c707126be9b2c071ad7e11485dd4285",
+      "fingerprint": "f90dd467d1087a94986927d3383b3fc092ea539dafda5148e922a65c6f733177",
       "snapshot": {
-        "docs/framework/ember/guides/cheat-sheet-ui-helpers.md": "b2ade39fee28e062ac8c3c466be943b14ac6a6f74e162dc63f5e5ea9dd5033d2"
+        "docs/framework/ember/guides/cheat-sheet-ui-helpers.md": "d5d497230e9671c75ddc1ddd0e7599e9be88c7ec345f3758a0361f4822e9fed9"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Devtools display, two additive read-only fields in core, guide sentences, or regenerated reference pages. No skill covers them.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
         "Changed files: docs/framework/ember/guides/cheat-sheet-ui-helpers.md"
       ]
@@ -1727,13 +1727,13 @@
       "evidence": ["docs/framework/ember/reference/index.md"]
     },
     "source:docs/framework/lit/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "dedde7c5849cdaf998809c88286f4897cdb8238d8efc9c5e0278a0b5cd6fa76b",
+      "fingerprint": "7643d064be038fd1ee6cf7e9a2b6912de84d8ff02cea1cbfdb5595d0b7ff18d4",
       "snapshot": {
-        "docs/framework/lit/guides/cheat-sheet-ui-helpers.md": "62e452bbc8ec2531a9bba62fc595e3149251037e796ef073c78ac65da0c95c7c"
+        "docs/framework/lit/guides/cheat-sheet-ui-helpers.md": "0151db893ecb4aea0c104635cae127a0ec287bc56b5981b7938a2402fe5b11be"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Devtools display, two additive read-only fields in core, guide sentences, or regenerated reference pages. No skill covers them.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
         "Changed files: docs/framework/lit/guides/cheat-sheet-ui-helpers.md"
       ]
@@ -1774,13 +1774,13 @@
       "evidence": ["docs/framework/lit/reference/index.md"]
     },
     "source:docs/framework/octane/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "cddeedde585755674d3ba8093a200bf004a0f13e2a2d8679d0900ab523c564c7",
+      "fingerprint": "71af65b1f4934c65498618fc7dd7409d6c7b151fd13c78905d3d4c65271d13a4",
       "snapshot": {
-        "docs/framework/octane/guides/cheat-sheet-ui-helpers.md": "19beea1627f7f91f8248f7c603a6a2766d8116e494e295efaea1f8a41859a0ec"
+        "docs/framework/octane/guides/cheat-sheet-ui-helpers.md": "16b65101c9cae3b839cd03e732fead544087358d8d92c03bdd5b016602bb2c7f"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Devtools display, two additive read-only fields in core, guide sentences, or regenerated reference pages. No skill covers them.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
         "Changed files: docs/framework/octane/guides/cheat-sheet-ui-helpers.md"
       ]
@@ -1819,13 +1819,13 @@
       "evidence": ["docs/framework/octane/reference/index.md"]
     },
     "source:docs/framework/preact/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "325d5754a1c085efce9a6ca3b24bf826d53db1d7e6fa750889ed52bff677b662",
+      "fingerprint": "92edb7b39f70b4a328ea102ca5780cdc6ce5a9d9aaa165886d7699871487a390",
       "snapshot": {
-        "docs/framework/preact/guides/cheat-sheet-ui-helpers.md": "4e23b1efb1ad5f03902014a1f7f1c59d3152e263980370116a18289332a502db"
+        "docs/framework/preact/guides/cheat-sheet-ui-helpers.md": "233035cd1f5af44f45b8e27fd9d87f97d4a30dae793e02e8420c170cab96b03c"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Devtools display, two additive read-only fields in core, guide sentences, or regenerated reference pages. No skill covers them.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
         "Changed files: docs/framework/preact/guides/cheat-sheet-ui-helpers.md"
       ]
@@ -1897,13 +1897,13 @@
       "evidence": ["docs/framework/react/reference/index.md"]
     },
     "source:docs/framework/solid/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "6c0b42a2bb20a8120b05b827bea3382b9430c89e2e2721ee6256d10c518b6687",
+      "fingerprint": "1d7c56adfeb2919b3d4b381f1c34b4cb0d2bf0d447d231c26ce260fa1cfcf413",
       "snapshot": {
-        "docs/framework/solid/guides/cheat-sheet-ui-helpers.md": "1ac47d8ede8eb7e80de1eeb20a5b0c25361fb77023d7bdba1b54cf348ea40af5"
+        "docs/framework/solid/guides/cheat-sheet-ui-helpers.md": "7ac39cdc457a52130ca96ed22862c7e9f4be22f51e1186699982d84f5a9a741c"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Devtools display, two additive read-only fields in core, guide sentences, or regenerated reference pages. No skill covers them.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
         "Changed files: docs/framework/solid/guides/cheat-sheet-ui-helpers.md"
       ]
@@ -1942,13 +1942,13 @@
       "evidence": ["docs/framework/solid/reference/index.md"]
     },
     "source:docs/framework/svelte/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "a1b913059d35502d805c6e4f8dd297af0033b8e2caf44338940528992fda2658",
+      "fingerprint": "72aa9cc5b1043cbca78db5cb41d5d179fa357df05e07f4177a365715b10ecd19",
       "snapshot": {
-        "docs/framework/svelte/guides/cheat-sheet-ui-helpers.md": "458abb0b1d5f027fe5cdb33a388db709fe8b630d2e0893b4a4ed7274c66beded"
+        "docs/framework/svelte/guides/cheat-sheet-ui-helpers.md": "f0616f8673ad877b4e1b1fcab6e5215745dfa18d2df2dfacd56d22ebd4929ffd"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Devtools display, two additive read-only fields in core, guide sentences, or regenerated reference pages. No skill covers them.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
         "Changed files: docs/framework/svelte/guides/cheat-sheet-ui-helpers.md"
       ]
@@ -2001,13 +2001,13 @@
       ]
     },
     "source:docs/framework/vue/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "9893d1a13296b47b6ca82e6f4832acc220882d25b544f787631a57d03e0d51dd",
+      "fingerprint": "4c2c5499c8a3e323183f8baa8ccb67b215679df8f653be79b7e212ceb75369cb",
       "snapshot": {
-        "docs/framework/vue/guides/cheat-sheet-ui-helpers.md": "1495267252ec066f1e3d07e625b429d33a1ae202b249865879c3505625a3d29b"
+        "docs/framework/vue/guides/cheat-sheet-ui-helpers.md": "a97a02c386cc2f780cd18fd7ccde7d2d004c9f9ea9ae1ca9631f76ade2916137"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Devtools display, two additive read-only fields in core, guide sentences, or regenerated reference pages. No skill covers them.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
         "Changed files: docs/framework/vue/guides/cheat-sheet-ui-helpers.md"
       ]
@@ -2377,99 +2377,93 @@
       ]
     },
     "source:docs/reference/classes/AppHotkeysStore.md": {
-      "fingerprint": "cb6c91a31e8704ee6c9ef635a78bb02362c5ba7f13106241967de1505ea6d5bd",
+      "fingerprint": "5d8c84a77464dd76f659c9d35f8d6828aabc8e8fa4d986b4105581fdf4bb6d13",
       "snapshot": {
-        "docs/reference/classes/AppHotkeysStore.md": "212805e379af74bfbaf2b2a2bec0c0200606492d8e7c50d775d3278332d57b19"
+        "docs/reference/classes/AppHotkeysStore.md": "a2669188fd4939af2b976b243dec9753e46be1cc28b37b40abd3d10b12a5b0a9"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
-      "evidence": [
-        "Changed files: docs/reference/classes/AppHotkeysStore.md. test:types passes for every package and example."
-      ]
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "evidence": ["Changed files: docs/reference/classes/AppHotkeysStore.md"]
     },
     "source:docs/reference/functions/defineAppHotkeys.md": {
-      "fingerprint": "dd4479cff48751af5b61f9ad1956b8fd8bf0e202d41a71a6635c7304fcbf7230",
+      "fingerprint": "41534f8a414810f3f2a2510375a53ef5d32fab7e194ce5998884437fe3075d10",
       "snapshot": {
-        "docs/reference/functions/defineAppHotkeys.md": "b3d5c8c85684f95d8e0bf0b3757b35c112c3c5737aed3f05822afa442d1af147"
+        "docs/reference/functions/defineAppHotkeys.md": "30cd36618fe1e46004a06c21be35e6a833d0615b175d0e16dcbe6ce37b9cb257"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/reference/functions/defineAppHotkeys.md. test:types passes for every package and example."
+        "Changed files: docs/reference/functions/defineAppHotkeys.md"
       ]
     },
     "source:docs/reference/functions/getAppHotkeyRegistrationOptions.md": {
-      "fingerprint": "360ddacbfc73c0094310c242ba766b9fe816b831d0039f217edca53040a7b0c5",
+      "fingerprint": "9c75b9ec4fc6d56547e6f596dd79e333bd1aa120ac9790bdb019cae5ef71a19f",
       "snapshot": {
-        "docs/reference/functions/getAppHotkeyRegistrationOptions.md": "ec22739348e06fb5e7843f8253589edb0bb083b0786ddafaf02c80109b44c201"
+        "docs/reference/functions/getAppHotkeyRegistrationOptions.md": "935f5a9c6b52ce955c0d812373b7779902b8b966645ec33e151cea56a8184cf1"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/reference/functions/getAppHotkeyRegistrationOptions.md. test:types passes for every package and example."
+        "Changed files: docs/reference/functions/getAppHotkeyRegistrationOptions.md"
       ]
     },
     "source:docs/reference/functions/isAppHotkey.md": {
-      "fingerprint": "0dd410f2f63d5a7b3d5c2e621491123e86bdfd5c046831f97d009a0b968066f0",
+      "fingerprint": "aa9fc31db392db52e01f28bd1b3d4695f1f4f0ea822bdc940bbac5ac7b984453",
       "snapshot": {
-        "docs/reference/functions/isAppHotkey.md": "7baabcfe1e69f8cb77c075d87b48ac4d05f00f660f9143f7c408b7432b107bba"
+        "docs/reference/functions/isAppHotkey.md": "00eba919a29ad1bd76dbb4114fa9e7366673de7dfc0c7258cf5f98e77f8b0ac0"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
-      "evidence": [
-        "Changed files: docs/reference/functions/isAppHotkey.md. test:types passes for every package and example."
-      ]
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "evidence": ["Changed files: docs/reference/functions/isAppHotkey.md"]
     },
     "source:docs/reference/functions/isCustomHotkey.md": {
-      "fingerprint": "6decaf0c72f53d3ffdbc41d86d9cad5b5a320421f0625529743b154ed220e2c7",
+      "fingerprint": "f21eec476307b70b9002fb03f166b5b6aa79bdd202efdec5107f303471792201",
       "snapshot": {
-        "docs/reference/functions/isCustomHotkey.md": "ac56ee7cc2b8cc8eb3986a8f41d89453e0d0e66a29b04d9e721de8287248f20d"
+        "docs/reference/functions/isCustomHotkey.md": "db367ea325f83a19803cca4b5fd55564d05f40d4511c14e54d53b150e2083d9f"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
-      "evidence": [
-        "Changed files: docs/reference/functions/isCustomHotkey.md. test:types passes for every package and example."
-      ]
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "evidence": ["Changed files: docs/reference/functions/isCustomHotkey.md"]
     },
     "source:docs/reference/functions/provideAppHotkeys.md": {
-      "fingerprint": "b789850502887ed0df73fcfcc59dfcb1391b8ab2b81efa73ce6a0f9ec38b43d8",
+      "fingerprint": "b0410e5e508356253b959eadd4d7865fc97a6751c32a477182b880645bf0e529",
       "snapshot": {
-        "docs/reference/functions/provideAppHotkeys.md": "6ebde1cde804d1798219e11869d64727a8808be9aa5bfb1afbab7322320ee421"
+        "docs/reference/functions/provideAppHotkeys.md": "2337b03159545d5066529b6d14df66b4875d91de1403e4c881954a0aa9edcd67"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/reference/functions/provideAppHotkeys.md. test:types passes for every package and example."
+        "Changed files: docs/reference/functions/provideAppHotkeys.md"
       ]
     },
     "source:docs/reference/functions/publishAppHotkeysStore.md": {
-      "fingerprint": "d13dc288ba67893ae749e4c922236dc7096d8f8e8bd90a333b04412b6c59b99c",
+      "fingerprint": "3919155813627cb8f0f76c0b908136b6a89b96fde9240642e806db6019c9d1dc",
       "snapshot": {
-        "docs/reference/functions/publishAppHotkeysStore.md": "2f9336af75f5bd8310e25f9de2ec4209c197fc9cf2253345fa79501aea1e7499"
+        "docs/reference/functions/publishAppHotkeysStore.md": "3206f2c486f335241f951a05a1e79bcbe5965a4054b3c8d48bf0b0da21f16586"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/reference/functions/publishAppHotkeysStore.md. test:types passes for every package and example."
+        "Changed files: docs/reference/functions/publishAppHotkeysStore.md"
       ]
     },
     "source:docs/reference/functions/resolveAppHotkey.md": {
-      "fingerprint": "165b2e19415ed9ff7e0dc77654b760b534b90fdcea31270e31bbebfa81864860",
+      "fingerprint": "61152dd4bd145ddd2d490244acb1964b5fa48d1f860bd985dbb2dd7ad42abeec",
       "snapshot": {
-        "docs/reference/functions/resolveAppHotkey.md": "d120cfad61f528b0c9f898993f2ac89cf52f259a042e6b27c64577c0443b981a"
+        "docs/reference/functions/resolveAppHotkey.md": "521f8f0b9ba1002abc8b984e4984caa539066ee615891b81bc8c3c8540ad11ad"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/reference/functions/resolveAppHotkey.md. test:types passes for every package and example."
+        "Changed files: docs/reference/functions/resolveAppHotkey.md"
       ]
     },
     "source:docs/reference/interfaces/AppHotkey.md": {
@@ -2497,39 +2491,39 @@
       ]
     },
     "source:docs/reference/interfaces/AppHotkeyListItem.md": {
-      "fingerprint": "f3bc17300db1303c8adab2544deafd8a00b5335adb5379e9681203e10cb42c8f",
+      "fingerprint": "014a635394d3f12546a0c1d756bd9914b8add272e772b7c0d2145c177b12de74",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeyListItem.md": "902298b5a17b5e24f4bd868d2115cf58d234796a89a31a8d9979c1f3fefa1453"
+        "docs/reference/interfaces/AppHotkeyListItem.md": "f454af87278a6ae2b827c6e5af33872905d364ac9f792821aed4fa61bfb5861f"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/reference/interfaces/AppHotkeyListItem.md. test:types passes for every package and example."
+        "Changed files: docs/reference/interfaces/AppHotkeyListItem.md"
       ]
     },
     "source:docs/reference/interfaces/AppHotkeysState.md": {
-      "fingerprint": "271064920873b40b289f8881f9d764244c1b293e36addab0d65e09c9576546ea",
+      "fingerprint": "f643a7340e4990f1b06b21d7b239d28fe1a803216709c1c8b4f98bfd3d11c9da",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeysState.md": "8ab66d47851077f0a002f3df47fa2ce6e99c5d354b2d8a5a52c54b4c5cda936f"
+        "docs/reference/interfaces/AppHotkeysState.md": "7b9650dd95869e0e0ea9c3917ab572a1beed504291b932a13213e3e0fe654705"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/reference/interfaces/AppHotkeysState.md. test:types passes for every package and example."
+        "Changed files: docs/reference/interfaces/AppHotkeysState.md"
       ]
     },
     "source:docs/reference/interfaces/AppHotkeysStoreOptions.md": {
-      "fingerprint": "145a03f76b08ee222ec928453305f6eb5e81965da2600e350dc87cc5d762cb0c",
+      "fingerprint": "6476577d824a9bab9dfcef22a835b3e76990038f018ead75c2e2af04f8346e67",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeysStoreOptions.md": "0a7b0671598267d62910c6d28d3fd3d7c85cbfd6811e65f3b503cc8471c2de2d"
+        "docs/reference/interfaces/AppHotkeysStoreOptions.md": "dda1209852b505f994fdfc8caf634f34359fb75b632c7e070bf53c7ebc3dbe99"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/reference/interfaces/AppHotkeysStoreOptions.md. test:types passes for every package and example."
+        "Changed files: docs/reference/interfaces/AppHotkeysStoreOptions.md"
       ]
     },
     "source:docs/reference/interfaces/Register.md": {
@@ -2555,28 +2549,26 @@
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeyDefaultKind.md": {
-      "fingerprint": "b7465ea7d209525c9bb7d4b9f61306afcb8c7278a9c92956e7b82e9b00005795",
+      "fingerprint": "320a39a5ff20ac1b888d3700aa027e60599fe9b7b7decacaa2b205b523714a46",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyDefaultKind.md": "75fc167f61cfcb2c12f1adf65f710e0eb8e6c5b315403c1625c3ddede69a6ea3"
+        "docs/reference/type-aliases/AppHotkeyDefaultKind.md": "d100d8adbe5a32152c5a314f453960729ef2e629df64e719b76de4b491696eec"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/reference/type-aliases/AppHotkeyDefaultKind.md. test:types passes for every package and example."
+        "Changed files: docs/reference/type-aliases/AppHotkeyDefaultKind.md"
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeyId.md": {
-      "fingerprint": "07b28e05d151df692ab68da2de27409daa27439fa9b27ea42a7b07a71d6358dc",
+      "fingerprint": "41992fc694ebda7d5a53e1944d330708dbffce130fcb39d2acfff8b0f9d2b566",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyId.md": "d13fbcc43618489d7faf9aace5b607f61a5c7113be8ac07dc0e40e36ac2f0af5"
+        "docs/reference/type-aliases/AppHotkeyId.md": "52c5b632c11bfb9012137e78299a2b7cb38a41d75f546813c0cb8f640a92bb50"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
-      "evidence": [
-        "Changed files: docs/reference/type-aliases/AppHotkeyId.md. test:types passes for every package and example."
-      ]
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "evidence": ["Changed files: docs/reference/type-aliases/AppHotkeyId.md"]
     },
     "source:docs/reference/type-aliases/AppHotkeyOptions.md": {
       "fingerprint": "45c5531ce8b9960200b3489aeb61fe4ce798d34432091461e25968be9b1caefe",
@@ -2603,15 +2595,15 @@
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeyStatus.md": {
-      "fingerprint": "2700a6a3e1f30175f823daa3e5871adbdc691d015c352f571890c11d95577fda",
+      "fingerprint": "cdb7d917055be7323cb575548f50c30f2eb0e661539fd0ef6ba1927d3641ad14",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyStatus.md": "f93648c1f9615ceaf896721a1229e752e856e8b071ad03b0786c8cc1f402d161"
+        "docs/reference/type-aliases/AppHotkeyStatus.md": "542d3bd7505e7275eebfdc5d3e6812166de47b8347f96bd74055b05789e2e061"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/reference/type-aliases/AppHotkeyStatus.md. test:types passes for every package and example."
+        "Changed files: docs/reference/type-aliases/AppHotkeyStatus.md"
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeys.md": {
@@ -2627,39 +2619,39 @@
       ]
     },
     "source:docs/reference/type-aliases/CustomHotkeys.md": {
-      "fingerprint": "de3a0ac49cf325b858df60d59c43de10436ecec76b6480f773fbcc5adb4cdf8f",
+      "fingerprint": "909df44ba8734a3385e2e97a57eb51703eed691676b55b4e2bf85791e77c1daa",
       "snapshot": {
-        "docs/reference/type-aliases/CustomHotkeys.md": "54a4752f7aa92d0a69cdd3f281e3471abea70d4c2d5834817e3d1c70e49f282b"
+        "docs/reference/type-aliases/CustomHotkeys.md": "a8eb2c8caf83a16401b272a639dbac7c9648532b8b2e70b34286ccbd4dbec55d"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/reference/type-aliases/CustomHotkeys.md. test:types passes for every package and example."
+        "Changed files: docs/reference/type-aliases/CustomHotkeys.md"
       ]
     },
     "source:docs/reference/type-aliases/DefinedAppHotkeys.md": {
-      "fingerprint": "9727e32a5ac9cca20d4ccdae2f86264fbcbb6cb141023e1d1996954b9e64b70e",
+      "fingerprint": "4a3967418a400ad21152ef34d9589faf6fee24b96505747b57234c62814884ff",
       "snapshot": {
-        "docs/reference/type-aliases/DefinedAppHotkeys.md": "a32f432018985abf09d93a875db4d20d20e5ea126dd0093b07f38ad8a30e32c0"
+        "docs/reference/type-aliases/DefinedAppHotkeys.md": "87881317073f10cb8b0ae50dce6d6da07cbd202c42e187eddadd22e99c8428cc"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/reference/type-aliases/DefinedAppHotkeys.md. test:types passes for every package and example."
+        "Changed files: docs/reference/type-aliases/DefinedAppHotkeys.md"
       ]
     },
     "source:docs/reference/type-aliases/RegisteredAppHotkeys.md": {
-      "fingerprint": "5d048c55402358dc32d931307094eafd99aa636ba6e4234fbb3da5f3204cf9e0",
+      "fingerprint": "c4b81378cdd9c3701723e31d305203bd34b7dc00c8a8ed85284576c6758af4ce",
       "snapshot": {
-        "docs/reference/type-aliases/RegisteredAppHotkeys.md": "d73705dffe5ae9c669257eaacbe5bb91ec1e53fcc28dc0b017e5ea3f7f426c4e"
+        "docs/reference/type-aliases/RegisteredAppHotkeys.md": "23a12986735de47815d3b833ca325d494f19b2ac2ebde8b5e4df15d79e785c9d"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/reference/type-aliases/RegisteredAppHotkeys.md. test:types passes for every package and example."
+        "Changed files: docs/reference/type-aliases/RegisteredAppHotkeys.md"
       ]
     },
     "source:docs/reference/type-aliases/Target.md": {
@@ -2887,15 +2879,15 @@
       ]
     },
     "source:docs/framework/react/reference/functions/useAppHotkeyList.md": {
-      "fingerprint": "2fad5ac22783505caad552a2ace16a9c1f1f8391820c82635d423ecd5646016b",
+      "fingerprint": "4c0ad572777bfb4d6c11b96c63f6b80fb9abc18ceaa315b6a65e4b8cffe0c188",
       "snapshot": {
-        "docs/framework/react/reference/functions/useAppHotkeyList.md": "09c97f5b2ca37b8bbfedec5181f800e9baf2e736630cc053bd821438f948f1bb"
+        "docs/framework/react/reference/functions/useAppHotkeyList.md": "ad0dd1fac6f507ac2b78952355c5aa911df8a8963120edd15b4bff84f4214f22"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed files: docs/framework/react/reference/functions/useAppHotkeyList.md"
       ]
     },
     "source:docs/framework/react/reference/functions/useAppHotkeys.md": {
@@ -4435,15 +4427,15 @@
       "evidence": [".gitignore"]
     },
     "source:docs/framework/angular/guides/app-hotkeys.md": {
-      "fingerprint": "36ca811d3f3efad374527a9d148a9fa0b904989d42a77315fdaaead57e8562b3",
+      "fingerprint": "127ad29562cf135b805d1657946753ee90a31499d825abea3c4af48c3a05107e",
       "snapshot": {
-        "docs/framework/angular/guides/app-hotkeys.md": "9565b142eb5957a4a2bc8d228581a6740d896822e8e1817a00e8d57f16325c25"
+        "docs/framework/angular/guides/app-hotkeys.md": "a0ba642d409f15c5342cfba8f1f4b4a0b16126964f6728a8b0a2dd48d56aa38e"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/framework/angular/guides/app-hotkeys.md. test:types passes for every package and example."
+        "Changed files: docs/framework/angular/guides/app-hotkeys.md"
       ]
     },
     "source:docs/framework/angular/reference/functions/injectDefaultHotkeysOptions.md": {
@@ -4535,16 +4527,14 @@
       "evidence": ["packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md"]
     },
     "source:docs/framework/octane/guides/app-hotkeys.md": {
-      "fingerprint": "70e45003eab2d4a06c00bce33cc2b9d689b06b885e28f4f57d18f7c29da56b17",
+      "fingerprint": "b5932c8d574324f7dc3a53d4d7ef149b63ae9116211053a1e037b70e59f9f446",
       "snapshot": {
-        "docs/framework/octane/guides/app-hotkeys.md": "ea47e2362d2238650585a4df65e494716eee79e4cab29f7c6650e7bf4f34da8f"
+        "docs/framework/octane/guides/app-hotkeys.md": "ebceea302f563b6332ccd8b61105c5a4e56b5acb1936d190e6eb29bb670e1d9f"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
-      "evidence": [
-        "Changed files: docs/framework/octane/guides/app-hotkeys.md. test:types passes for every package and example."
-      ]
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "evidence": ["Changed files: docs/framework/octane/guides/app-hotkeys.md"]
     },
     "source:docs/framework/octane/reference/functions/HotkeysProvider.md": {
       "fingerprint": "6f6ed60d8c718e89e8efdb4ce0661f21b87bf747b22cef0fe40058e48ace553e",
@@ -4619,16 +4609,14 @@
       ]
     },
     "source:docs/framework/preact/guides/app-hotkeys.md": {
-      "fingerprint": "c0b84f908a320a87d30c32dc2894bbb9240f023583573e3f44883bd9f3dfc1a9",
+      "fingerprint": "9a3fbfd43a5df2ed6a4d884268b98e9af73f9487c22f6552c39ad047468b4816",
       "snapshot": {
-        "docs/framework/preact/guides/app-hotkeys.md": "f04946e171d35f7c1993c6ed11fec082b12a16bcddd4c4fdfd5f5a0982f346c3"
+        "docs/framework/preact/guides/app-hotkeys.md": "bdf0ed0f8713d89f33b8e3da6c21b99bf5c80748b09a0a7ee6e4a05e05380ac6"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
-      "evidence": [
-        "Changed files: docs/framework/preact/guides/app-hotkeys.md. test:types passes for every package and example."
-      ]
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "evidence": ["Changed files: docs/framework/preact/guides/app-hotkeys.md"]
     },
     "source:docs/framework/preact/reference/functions/HotkeysProvider.md": {
       "fingerprint": "7b9eeb2f13f342fd6fc560fe82e398c1aa03d3328707585bfdb80ab31d4b613a",
@@ -4707,16 +4695,14 @@
       ]
     },
     "source:docs/framework/solid/guides/app-hotkeys.md": {
-      "fingerprint": "953cc74d51bee0403d65eae8294759dbb28544568cb324741091819cdcc832fd",
+      "fingerprint": "7baed0213e846f9e6a37fd8d84d195d38ba357e897599bca1737ffd4b50b8316",
       "snapshot": {
-        "docs/framework/solid/guides/app-hotkeys.md": "24f15ad26d71a1bf02283b395540d0c49bc28612e259f0fd088fc4470b009007"
+        "docs/framework/solid/guides/app-hotkeys.md": "4f67c34ba0548ab653a413a4a3063921abdab9aa475fa632d901106b7752ed97"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
-      "evidence": [
-        "Changed files: docs/framework/solid/guides/app-hotkeys.md. test:types passes for every package and example."
-      ]
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "evidence": ["Changed files: docs/framework/solid/guides/app-hotkeys.md"]
     },
     "source:docs/framework/solid/reference/functions/createHeldKeyCodes.md": {
       "fingerprint": "e4150389b3de2875d43111c6730ebfc7709021ca141866911917e0fd5cbf1099",
@@ -4807,16 +4793,14 @@
       ]
     },
     "source:docs/framework/svelte/guides/app-hotkeys.md": {
-      "fingerprint": "473b56a8bca2f215f410d6d93898115d963651700ce11d2ab23051dbac41ea3b",
+      "fingerprint": "321533dc2528bb4eb76d693dd4061dca629d6807cfd1d7583c4df50064051182",
       "snapshot": {
-        "docs/framework/svelte/guides/app-hotkeys.md": "456c723d4e7d2ed85f04be1aaf4fda250e99996501bf4d82d400a06650d9ffd2"
+        "docs/framework/svelte/guides/app-hotkeys.md": "523170239c4a846a445a21ae2d9a647a7991ad6539e4d5313951179ddc627df2"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
-      "evidence": [
-        "Changed files: docs/framework/svelte/guides/app-hotkeys.md. test:types passes for every package and example."
-      ]
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "evidence": ["Changed files: docs/framework/svelte/guides/app-hotkeys.md"]
     },
     "source:docs/framework/svelte/reference/functions/getDefaultHotkeysOptions.md": {
       "fingerprint": "29818e4c0292fdbdad6935fa738f8be959c85b8b928ef8035ff4dd55c2a88960",
@@ -4903,16 +4887,14 @@
       ]
     },
     "source:docs/framework/vue/guides/app-hotkeys.md": {
-      "fingerprint": "5bdffc498203250bcd845b9cfddb9f1cac1f3d9aae345b24d6157832cc10979c",
+      "fingerprint": "ecbc0e862f5ad62ba07d1c1e88cbb6cd9f6446422f1219a8516ca290f8e93db0",
       "snapshot": {
-        "docs/framework/vue/guides/app-hotkeys.md": "95deb3729996f7af35637fffdac2fc6cffa349b74b961105e2ccf7de310f8411"
+        "docs/framework/vue/guides/app-hotkeys.md": "5d13b5f71ebf8e7a67feb59c75bb5e5f866a0f8234421baacd1f93856270ce92"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
-      "evidence": [
-        "Changed files: docs/framework/vue/guides/app-hotkeys.md. test:types passes for every package and example."
-      ]
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "evidence": ["Changed files: docs/framework/vue/guides/app-hotkeys.md"]
     },
     "source:docs/framework/vue/reference/functions/useHeldKeys.md": {
       "fingerprint": "cd5cfda2c33e31587443971a0b0d1e5a3cdd092d90902d696d311bb684cd57f8",
@@ -6351,15 +6333,15 @@
       "evidence": ["docs/framework/vue/guides/held-key-state-helpers.md"]
     },
     "source:docs/reference/functions/formatForDisplay.md": {
-      "fingerprint": "070ec45b90b118d64096149b2a89dddecc6c3f18b0b6f71e62629a0a59c3352a",
+      "fingerprint": "d746ea8058f3c80f2007ff775e8f1acc9d9539cd48660bb5f5783774e1dadcf8",
       "snapshot": {
-        "docs/reference/functions/formatForDisplay.md": "4d6fb1c6c7092862b21e9dbce48bda903aae58546c1a46eb981fd19101fc32e2"
+        "docs/reference/functions/formatForDisplay.md": "cf4cf4c760365f1042f8a27495f14894019bda0ca15db9a708e552228b930a80"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Changed files: docs/reference/functions/formatForDisplay.md"
       ]
     },
     "source:docs/reference/functions/formatKeyForDisplay.md": {
@@ -6375,39 +6357,39 @@
       ]
     },
     "source:docs/reference/interfaces/FormatDisplayOptions.md": {
-      "fingerprint": "230d56aec0e6fc38c19982ea7d14c53406fd01469b81b270257f49f5613d85c0",
+      "fingerprint": "50103451adbfabd1d13e6f38820d913ab61378cd66dd455f14b16b0854e1d049",
       "snapshot": {
-        "docs/reference/interfaces/FormatDisplayOptions.md": "82a3abd12cf3a9cb6370b48f60fe8852aed5913ec0737431a2dea02a695df82a"
+        "docs/reference/interfaces/FormatDisplayOptions.md": "33cb5b1deffc1d8f279cbb31b7d1b1f7abaa603db50cb84730eb88b3aff2b371"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Changed files: docs/reference/interfaces/FormatDisplayOptions.md"
       ]
     },
     "source:docs/reference/type-aliases/DisplayHotkey.md": {
-      "fingerprint": "b907a809d94ba7325d1cc3d08e82e580f7dacbb1fe4263e6d0071f59bdddee77",
+      "fingerprint": "313e92cb8f090ff7665acb935263b102df463fd8b57e619d837166426bb8e731",
       "snapshot": {
-        "docs/reference/type-aliases/DisplayHotkey.md": "c9b7ef71412c5c6017937bce3be9e1fda92a61f55e17a468866790e5a715cd9c"
+        "docs/reference/type-aliases/DisplayHotkey.md": "de8b268e5369be1b80f364487fcbd7800bb69071f28eda27c8d3aa478a5ed8d8"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Changed files: docs/reference/type-aliases/DisplayHotkey.md"
       ]
     },
     "source:docs/reference/type-aliases/DisplayHotkeyChord.md": {
-      "fingerprint": "ea64499b2a28105984501c0c3c162ac01601824caba24b4b167b6ff4acaeb7ec",
+      "fingerprint": "7c51cf0e382f1ead915d56d541b6befa98b8a5ac776c7ac577b6d6728d3daa5d",
       "snapshot": {
-        "docs/reference/type-aliases/DisplayHotkeyChord.md": "373e07d469aeafe3fa84bf869282b488a9dce5d9e8f3225d1808c7d507a1779f"
+        "docs/reference/type-aliases/DisplayHotkeyChord.md": "30aab4c72efa1458de89ae19458adec1686e3ab736ac34bb68da378470b2fd66"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Changed files: docs/reference/type-aliases/DisplayHotkeyChord.md"
       ]
     },
     "source:examples/alpine/createHeldKeys/index.html": {
@@ -6644,16 +6626,14 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:packages/hotkeys/src/format.ts": {
-      "fingerprint": "4791051bd583e50b3ab354f6a57bad3ffb4af91bf423b221ee70749a29433fd1",
+      "fingerprint": "5d65394628aa31c23c2cd836c07ea8758a940558b98f20798c100a991cf78a14",
       "snapshot": {
-        "packages/hotkeys/src/format.ts": "212aa5238a89257d9b5cc099fd88c7f9f4653e232bcec21e801ddb05d31a42cd"
+        "packages/hotkeys/src/format.ts": "0214057dee6dfd6e4704217a0d8ff75851d322f0f52d2ffc1176eb24cfa22cf8"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
-      "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
-      ]
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "evidence": ["Changed files: packages/hotkeys/src/format.ts"]
     },
     "source:packages/hotkeys/tests/format.test.ts": {
       "fingerprint": "ad213561e48eb29711221cb36dd2aa8e2da8690581ec4bf32a472c4f8ff46787",
@@ -8023,29 +8003,27 @@
       ]
     },
     "source:docs/framework/angular/reference/functions/injectFormatForDisplay.md": {
-      "fingerprint": "1aa86b0a1b8c4718f2439c520e2a7192107ef1e0d075029671ef09864d15b4bc",
+      "fingerprint": "8cc489ad12a08d2377782315d4297b0a9d9388e48d3d40ec0c05f5d0e62dbf78",
       "snapshot": {
-        "docs/framework/angular/reference/functions/injectFormatForDisplay.md": "36632cd0485bb6d6b5d95114d39e47b2fb376ccb515dde7a545cee84d278da40"
+        "docs/framework/angular/reference/functions/injectFormatForDisplay.md": "45d92be54911b792e9d5e33e40ca4393f385fc4d7e70ce9f13d26a8f39dccb1d"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "docs/framework/angular/reference/functions/injectFormatForDisplay.md",
-        "pnpm generate-docs on the working tree"
+        "Changed files: docs/framework/angular/reference/functions/injectFormatForDisplay.md"
       ]
     },
     "source:docs/framework/ember/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "a24ef30cf155cb3b13d341f59430cdb7136b5d5eec43192fb1ebc11a64f1fb52",
+      "fingerprint": "5ae36b8ce2452a66d280198dcc243ac0230fbaeb5ef57fb1626573ca25355f56",
       "snapshot": {
-        "docs/framework/ember/reference/functions/useFormatForDisplay.md": "f179ec9f590c190fbd778649ea04920a2d4fc2b262f98b07a816c9de4616a48e"
+        "docs/framework/ember/reference/functions/useFormatForDisplay.md": "8b8299e8d2bad6fa903dafd258d39e6dd173d3cce1325f4bbfdd08c32f06e923"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "docs/framework/ember/reference/functions/useFormatForDisplay.md",
-        "pnpm generate-docs on the working tree"
+        "Changed files: docs/framework/ember/reference/functions/useFormatForDisplay.md"
       ]
     },
     "source:docs/framework/ember/reference/interfaces/DefaultHotkeysOptions.md": {
@@ -8061,81 +8039,75 @@
       ]
     },
     "source:docs/framework/octane/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "6579a579efeee80e6a111ad123bc4bf88b0052ac35686562032e4c6152986ac6",
+      "fingerprint": "0be3052f5a40908c6e25fc6f2bfa574322121ab1b5cba419ccd5193e6bc770ac",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useFormatForDisplay.md": "88f5fa9467e3e101f2842f5d02809f4347085d05af192f27449c41884d4b014d"
+        "docs/framework/octane/reference/functions/useFormatForDisplay.md": "070b3c6a7206db0697918596c625605cff1ce4fc12ee8aa4ec74ad32dac817db"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "docs/framework/octane/reference/functions/useFormatForDisplay.md",
-        "pnpm generate-docs on the working tree"
+        "Changed files: docs/framework/octane/reference/functions/useFormatForDisplay.md"
       ]
     },
     "source:docs/framework/preact/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "df0110ba9660970c953d5034656d46c5f86551f44bb25a3bf5e1554366d7e319",
+      "fingerprint": "a93014ceff7b68877afb72a9691f2590b831b56a04fec731ff0ee592318557da",
       "snapshot": {
-        "docs/framework/preact/reference/functions/useFormatForDisplay.md": "bee9810819f6e3a23142688853982883cd2a66db2710f0d63976cdff514ecd07"
+        "docs/framework/preact/reference/functions/useFormatForDisplay.md": "f570ed8d091cbd8d52df579b7bf7d4e20c910f3d12ce1310874ac15d43855233"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "docs/framework/preact/reference/functions/useFormatForDisplay.md",
-        "pnpm generate-docs on the working tree"
+        "Changed files: docs/framework/preact/reference/functions/useFormatForDisplay.md"
       ]
     },
     "source:docs/framework/react/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "c5e2d8a3b1ec1a27085afe7fc6da5920bf7f98ef7f0d7bd65f99f5b1ee64f325",
+      "fingerprint": "c890ebf31300f1e7e76129aa124c184b12a1e99817ab4de17d7d70effea7af8d",
       "snapshot": {
-        "docs/framework/react/reference/functions/useFormatForDisplay.md": "57d227541c2257b32d35f934a6f99de171fc07bc9d19f6cf44ad8696fc0ca2b7"
+        "docs/framework/react/reference/functions/useFormatForDisplay.md": "bcce61aa6ea52ab1c725e634bcc5fdfb83af2faafdcd0d3f51bdfae8bfac3082"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "docs/framework/react/reference/functions/useFormatForDisplay.md",
-        "pnpm generate-docs on the working tree"
+        "Changed files: docs/framework/react/reference/functions/useFormatForDisplay.md"
       ]
     },
     "source:docs/framework/solid/reference/functions/createFormatForDisplay.md": {
-      "fingerprint": "6c6be281cd6ddbf64cba3fbbb571d238d90be0899e8594b41d3e55d0bba6dca3",
+      "fingerprint": "4c81bf3a2bf29e5167a6fec4222aad67b66788756e8a9151b994d1f2f23b6963",
       "snapshot": {
-        "docs/framework/solid/reference/functions/createFormatForDisplay.md": "be77af83581b807c9f3e66a99df874420359474fb0affdd38181adca79d2ae8d"
+        "docs/framework/solid/reference/functions/createFormatForDisplay.md": "b368d0f88d156592144cb3c989e888a2a91bc5ed26476d6c2f66f53ec2290dc0"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "docs/framework/solid/reference/functions/createFormatForDisplay.md",
-        "pnpm generate-docs on the working tree"
+        "Changed files: docs/framework/solid/reference/functions/createFormatForDisplay.md"
       ]
     },
     "source:docs/framework/svelte/reference/functions/getFormatForDisplay.md": {
-      "fingerprint": "29e3573d21e4ce145b9484f782a5647f58b22ce746631d26cd5130196a15172f",
+      "fingerprint": "54a26239533b151acf8752f045f6ef9d3aba0751278895ce460ac6ae19f94498",
       "snapshot": {
-        "docs/framework/svelte/reference/functions/getFormatForDisplay.md": "bfecd5ac689394855963268f78e8ce39bcfa999118c28090da48e1cb500ea2cf"
+        "docs/framework/svelte/reference/functions/getFormatForDisplay.md": "06e1d3a0f5075259f39cb8faef93c53d51734254a2c47621b70a15fdb981a5c7"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "docs/framework/svelte/reference/functions/getFormatForDisplay.md",
-        "pnpm generate-docs on the working tree"
+        "Changed files: docs/framework/svelte/reference/functions/getFormatForDisplay.md"
       ]
     },
     "source:docs/framework/vue/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "9d50e09b85a71f3d81e3a093a67c9ec55cf1c7b0f5a76489a78ddb8931dd6e15",
+      "fingerprint": "e66c1bd9c429f013c9c149aeeccae27156b54b98f462286f843b75f4e2eb0ac6",
       "snapshot": {
-        "docs/framework/vue/reference/functions/useFormatForDisplay.md": "46ec69060d2cd792df8420cc57de7aaff298d1702a62507ab1c60c4cfb19a015"
+        "docs/framework/vue/reference/functions/useFormatForDisplay.md": "9fd8da8e6b5c9937c7fe837570fc8f4a946f0717bce5d5028125b8e3248805a9"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "docs/framework/vue/reference/functions/useFormatForDisplay.md",
-        "pnpm generate-docs on the working tree"
+        "Changed files: docs/framework/vue/reference/functions/useFormatForDisplay.md"
       ]
     },
     "source:docs/reference/adapter/functions/getServerPlatformSnapshot.md": {
@@ -8163,16 +8135,14 @@
       ]
     },
     "source:docs/reference/functions/formatHotkey.md": {
-      "fingerprint": "73a2b005d255b17b1736e8f36474dd7895c5624e10507827328a60f591385216",
+      "fingerprint": "bfcf9b06b812a2032b0f768c356ba37d7e4c07cd0f4b29ba296a162e3e48c59a",
       "snapshot": {
-        "docs/reference/functions/formatHotkey.md": "1cd80dac894f92a356e889077b1eb4291c1fc652ca2aa79349d206ebcc65f806"
+        "docs/reference/functions/formatHotkey.md": "794784df771e71c1c728f35b7ac26ae205c6afaac5dc13580e289c8a5dfc9ed6"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
-      "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
-      ]
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "evidence": ["Changed files: docs/reference/functions/formatHotkey.md"]
     },
     "source:docs/reference/functions/resolveModifier.md": {
       "fingerprint": "9df31c117a1e6d024c0a4c4bb74e6ded0666ef030ea30084db8fc420f58d43d1",
@@ -12618,15 +12588,15 @@
       ]
     },
     "source:docs/framework/preact/reference/functions/useAppHotkeyList.md": {
-      "fingerprint": "91b391e9962baf139e1e7f3a98e8304b3cab361e745ed2fb7a5f3d651a0a043f",
+      "fingerprint": "79fe562fff99443d0dba4b4617ee6903b693a680ff19eda052364aca1a419a6d",
       "snapshot": {
-        "docs/framework/preact/reference/functions/useAppHotkeyList.md": "7f471352984f8f4071778fce75cc203e93c107e2d6bd49f8a131792e00263382"
+        "docs/framework/preact/reference/functions/useAppHotkeyList.md": "045a250035b45b6a6201a997a8374a42dfff20fb473caf2761f288abd614700e"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed files: docs/framework/preact/reference/functions/useAppHotkeyList.md"
       ]
     },
     "source:docs/framework/preact/reference/functions/useAppHotkeys.md": {
@@ -19946,15 +19916,15 @@
       "evidence": ["packages/vue-hotkeys/tests/provider-types.test.ts"]
     },
     "source:docs/reference/interfaces/RecordedKeyPresses.md": {
-      "fingerprint": "2af1140f034fbebc4807fda303a6b3ecaa9917c36e0afa02834ecbb40930604b",
+      "fingerprint": "8606631daf4bacb7048575a2b12ace7fc9e11c9607ec6de644d81688dd9f4023",
       "snapshot": {
-        "docs/reference/interfaces/RecordedKeyPresses.md": "43254a0f244b9fee3afa02f1e3159e878ad4da1d6eb2b47672d4a07ba6ac2b20"
+        "docs/reference/interfaces/RecordedKeyPresses.md": "7059ba6a8cccc9c8f727434185f7df3d4f8df3cc5ec1c4f8f8e898e788f28937"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/reference/interfaces/RecordedKeyPresses.md. test:types passes for every package and example."
+        "Changed files: docs/reference/interfaces/RecordedKeyPresses.md"
       ]
     },
     "source:e2e/layouts/alt-graph.spec.ts": {
@@ -20639,16 +20609,15 @@
       ]
     },
     "source:docs/framework/lit/reference/classes/FormatForDisplayController.md": {
-      "fingerprint": "71b78d344ba3136d66bf11de284636d292fb3d5190d217e526b0dbecd47159c0",
+      "fingerprint": "c3564d57447c73aaef977fb4f9aebe94006e7c69178bb7da01f8e4c59d8a9e25",
       "snapshot": {
-        "docs/framework/lit/reference/classes/FormatForDisplayController.md": "95ff0a1835da183777f5833f0d858a6e349a2ab59a781c65285650e9ad4008a4"
+        "docs/framework/lit/reference/classes/FormatForDisplayController.md": "3ba5fb46b01d04a1b7f5f75c9333cc7cc4e5739cbfff6ec7306c950eedea5eea"
       },
-      "head": "4a4ed4553c8b7102edf3ef69788361bf4697c15f",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Reference page regenerated from source comments: it gains the isolate option of FormatDisplayOptions or shifted source line links. No skill restates option lists; hotkeys-core carries the pitfall.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "docs/framework/lit/reference/classes/FormatForDisplayController.md",
-        "pnpm generate-docs on the working tree"
+        "Changed files: docs/framework/lit/reference/classes/FormatForDisplayController.md"
       ]
     },
     "source:docs/framework/lit/reference/interfaces/FormatForDisplayControllerOptions.md": {
@@ -21216,15 +21185,15 @@
       ]
     },
     "source:docs/reference/adapter/functions/createFormatForDisplay.md": {
-      "fingerprint": "7ff4ad77de346f6689dd86d5b7cfcba859468b8e12c6875566110348f8fc1807",
+      "fingerprint": "a7f3de4bb1286262be303a28b906c3f89096735de836fb939a7d829ef21b9d60",
       "snapshot": {
-        "docs/reference/adapter/functions/createFormatForDisplay.md": "4a86b63091bcd6de974073ee510aa37e62f39aa93fac95ec7bc2aef1aa0cbc78"
+        "docs/reference/adapter/functions/createFormatForDisplay.md": "3012c3606351adb1ae306e668d3b852bf821a6666ef508a1a19a47501df14454"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Changed files: docs/reference/adapter/functions/createFormatForDisplay.md"
       ]
     },
     "source:docs/reference/adapter/functions/followKeyboardLayout.md": {
@@ -21360,15 +21329,15 @@
       ]
     },
     "source:docs/reference/interfaces/CustomHotkeyActions.md": {
-      "fingerprint": "d4ca1cde09f764f84eda0b4c1ddb43cc08c3a21280cf957586db102d85343fa4",
+      "fingerprint": "fea09bc108ebda988975d04bd2cb3d30e45059519f28f563719bf26c1c2fb555",
       "snapshot": {
-        "docs/reference/interfaces/CustomHotkeyActions.md": "e540a46fd772b120d4a6351d802081631ee9cb6602a4dbc3ef400b14490b6e22"
+        "docs/reference/interfaces/CustomHotkeyActions.md": "48e104cd7ef49ca5a6f82f3730a143943b8bc67198ea498b3447f86f953bffc6"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/reference/interfaces/CustomHotkeyActions.md. test:types passes for every package and example."
+        "Changed files: docs/reference/interfaces/CustomHotkeyActions.md"
       ]
     },
     "source:docs/reference/interfaces/HotkeyRecorderActions.md": {
@@ -21442,15 +21411,15 @@
       ]
     },
     "source:docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": {
-      "fingerprint": "d1ae8aa9b9ece8a3cdc820799b44bbddb6d25a6c08611a6cc594edcb1083af6f",
+      "fingerprint": "244b84baa47f22a182f8831ba34a719b5f24cd3108b3077b62105e40f9c4604d",
       "snapshot": {
-        "docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": "9c78e6401fca76a88c5f2670cffce13d423a4df7580832a5ac08ef3ba18be613"
+        "docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": "579db692cdeed5855823ce5f7753a9b0356c5c0b05875b059a3a04d5dc86b771"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/reference/type-aliases/RegisteredAppHotkeyListItem.md. test:types passes for every package and example."
+        "Changed files: docs/reference/type-aliases/RegisteredAppHotkeyListItem.md"
       ]
     },
     "source:docs/reference/type-aliases/ResolvableModifier.md": {
@@ -21712,27 +21681,27 @@
       "evidence": ["Core, adapter and e2e suites; battery 159/159"]
     },
     "source:docs/reference/adapter/functions/installAppHotkeysStore.md": {
-      "fingerprint": "73e3b3b77a672c944d6720e07bd4cd8d41f231c1f1d78f9e4477a31b0bc511b0",
+      "fingerprint": "7ef94e6606b17665e3757d07f823c2b7eab59e25281cbf91950140dc1830b0d1",
       "snapshot": {
-        "docs/reference/adapter/functions/installAppHotkeysStore.md": "a0550f666fe5b4ed0cf7d12d24ee9e18bd450c4e0fe7a7f2b151a30e42e44114"
+        "docs/reference/adapter/functions/installAppHotkeysStore.md": "d49293380c22f052fe770f70e2452be94bcf9a2af5b8c8e53c8cf848445a2ccc"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/reference/adapter/functions/installAppHotkeysStore.md. test:types passes for every package and example."
+        "Changed files: docs/reference/adapter/functions/installAppHotkeysStore.md"
       ]
     },
     "source:docs/reference/functions/installAppHotkeysStore.md": {
-      "fingerprint": "73ea1598c2072bc491c9ea4b9f4628bdc07db365a3fad06ceadcac2947c13088",
+      "fingerprint": "b98b5bf1da597aa8c874540e92d1131db7536af3f47ce1480024fa4c3e7e47ad",
       "snapshot": {
-        "docs/reference/functions/installAppHotkeysStore.md": "a0550f666fe5b4ed0cf7d12d24ee9e18bd450c4e0fe7a7f2b151a30e42e44114"
+        "docs/reference/functions/installAppHotkeysStore.md": "d49293380c22f052fe770f70e2452be94bcf9a2af5b8c8e53c8cf848445a2ccc"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: docs/reference/functions/installAppHotkeysStore.md. test:types passes for every package and example."
+        "Changed files: docs/reference/functions/installAppHotkeysStore.md"
       ]
     },
     "source:packages/hotkeys/tests/app-hotkeys-factory.test.ts": {
@@ -24510,27 +24479,25 @@
       ]
     },
     "source:docs/reference/functions/formatForAria.md": {
-      "fingerprint": "83e8e454e36e1f155f0129db8395a1ce0dc8cff1e2857b97fde3a36f9bf88e8f",
+      "fingerprint": "ff703f2598cfcbb0ef1669233f4add8b263d546e126cc9b95385fe8680f6950c",
       "snapshot": {
-        "docs/reference/functions/formatForAria.md": "4b0d3f160f50f5d39333be38cc21f1d53df2ff39e038baa08e5a6d918c5306b1"
+        "docs/reference/functions/formatForAria.md": "72156bb767e7daa2375f0a3af7398bf1bc8cf41fadcdfc069c2acb44bc413eb6"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
-      "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
-      ]
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
+      "evidence": ["Changed files: docs/reference/functions/formatForAria.md"]
     },
     "source:docs/reference/interfaces/FormatAriaOptions.md": {
-      "fingerprint": "22d3284da69d3d52622e139cd2a3fe17633fb074cbcfc6bcb0e27962a565ab5b",
+      "fingerprint": "a439a430a06cf8b474afc68ef1adcd799057e6af573b5623fdc86a7d535521a7",
       "snapshot": {
-        "docs/reference/interfaces/FormatAriaOptions.md": "bf4e9e3b4a0af534108f1bc54e492885509e311b08546cea52fc2fda966e22df"
+        "docs/reference/interfaces/FormatAriaOptions.md": "2177546a551864f6fa2bf0df41d14dbdd27e032a613af1e5917868b002aaffb8"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Changed files: docs/reference/interfaces/FormatAriaOptions.md"
       ]
     },
     "source:packages/alpine-hotkeys/src/createFormatForAria.ts": {
@@ -26510,15 +26477,15 @@
       ]
     },
     "source:packages/hotkeys/tests/platform-hotkeys.test.ts": {
-      "fingerprint": "9ee084e6924d496592569776570c1f60f3d88e6e9e64202f6d3b470547163f75",
+      "fingerprint": "ef24c6e9255483f922b50fa384f7d5701b70162fc8e6244967e9d4935b1ad6ab",
       "snapshot": {
-        "packages/hotkeys/tests/platform-hotkeys.test.ts": "a2235ac3892d206649b7427cd4d93ff48f0802c8a0c7a11249fe0ef79e41be6a"
+        "packages/hotkeys/tests/platform-hotkeys.test.ts": "a79e0485e3829d43d8d2356eeb6409601123409f819a7f9368ad004dc9f08681"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bc6d439cf6946166f1f22598d5a1bb8b9ce21abe",
       "outcome": "no-change",
-      "reason": "Review fixes: tighter types for hotkey objects, a stricter isPlatformHotkeys guard, a cheaper options type, guide sentences and regenerated reference pages. The skill guidance on hotkeys per platform still holds.",
+      "reason": "PR review fixes: formatForDisplay parts overloads for a hotkey per platform, a stricter defineAppHotkeys fallback type, and guide samples that fall back to 'Unassigned' for an empty label. No skill shows the changed sample or these types.",
       "evidence": [
-        "Changed files: packages/hotkeys/tests/platform-hotkeys.test.ts. test:types passes for every package and example."
+        "Changed files: packages/hotkeys/tests/platform-hotkeys.test.ts"
       ]
     },
     "source:packages/react-hotkeys/tests/platformHotkeys.test.tsx": {

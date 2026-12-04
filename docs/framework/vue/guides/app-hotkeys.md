@@ -196,7 +196,7 @@ const recorder = useHotkeyRecorder({
 <template>
   <div>
     {{ appHotkey.meta?.name }}:
-    {{ appHotkey.hotkey ? formatForDisplay(appHotkey.hotkey) : 'Unassigned' }}
+    {{ (appHotkey.hotkey && formatForDisplay(appHotkey.hotkey)) || 'Unassigned' }}
     <button @click="recorder.startRecording">Change</button>
     <button @click="resetCustomHotkey(id)">Reset</button>
   </div>

@@ -9,7 +9,7 @@ title: publishAppHotkeysStore
 function publishAppHotkeysStore(store): () => void;
 ```
 
-Defined in: [app-hotkeys.ts:1003](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L1003)
+Defined in: [app-hotkeys.ts:1006](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L1006)
 
 Publishes a provider's store on the HotkeyManager so devtools can list
 declared hotkeys. Returns a cleanup function that unpublishes it if it is

@@ -110,7 +110,7 @@ function CheatSheet() @{
     @for (const item of items; key item.appHotkey.id) {
       <li data-status={item.status}>
         {item.appHotkey.meta?.name}:{' '}
-        {item.appHotkey.hotkey ? formatForDisplay(item.appHotkey.hotkey) : 'Unassigned'}
+        {(item.appHotkey.hotkey && formatForDisplay(item.appHotkey.hotkey)) || 'Unassigned'}
         {item.isCustom ? ' (custom)' : ''}
       </li>
     }

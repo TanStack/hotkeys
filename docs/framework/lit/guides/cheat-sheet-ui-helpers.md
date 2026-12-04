@@ -123,7 +123,7 @@ class CheatSheet extends LitElement {
         ({ appHotkey, status, isCustom }) => html`
           <li data-status=${status}>
             ${appHotkey.meta?.name}:
-            ${appHotkey.hotkey ? this.formatForDisplay.format(appHotkey.hotkey) : 'Unassigned'}
+            ${(appHotkey.hotkey && this.formatForDisplay.format(appHotkey.hotkey)) || 'Unassigned'}
             ${isCustom ? '(custom)' : ''}
           </li>
         `,

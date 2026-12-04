@@ -115,7 +115,7 @@ Filter the palette's list with `status !== 'disabled'`, not `status === 'active'
   {#each items.current as { appHotkey, status, isCustom } (appHotkey.id)}
     <li data-status={status}>
       {appHotkey.meta?.name}:
-      {appHotkey.hotkey ? formatForDisplay(appHotkey.hotkey) : 'Unassigned'}
+      {(appHotkey.hotkey && formatForDisplay(appHotkey.hotkey)) || 'Unassigned'}
       {#if isCustom}(custom){/if}
     </li>
   {/each}

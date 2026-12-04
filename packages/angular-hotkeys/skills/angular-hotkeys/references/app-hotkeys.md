@@ -56,7 +56,8 @@ import type { AppHotkeyId } from '@tanstack/angular-hotkeys'
   template: `
     {{ appHotkey().meta?.name }}:
     {{
-      appHotkey().hotkey ? formatForDisplay(appHotkey().hotkey!) : 'Unassigned'
+      (appHotkey().hotkey && formatForDisplay(appHotkey().hotkey!)) ||
+        'Unassigned'
     }}
     <button (click)="recorder.startRecording()">Change</button>
     <button (click)="custom.resetCustomHotkey(id())">Reset</button>

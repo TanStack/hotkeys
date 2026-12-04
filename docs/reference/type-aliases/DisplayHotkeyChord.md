@@ -12,7 +12,7 @@ type DisplayHotkeyChord =
   | ResolvableModifier;
 ```
 
-Defined in: [format.ts:90](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L90)
+Defined in: [format.ts:91](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L91)
 
 A single chord to display: a hotkey string, which includes single keys, a
 modifier on its own (including `Mod`, which resolves per platform), a raw

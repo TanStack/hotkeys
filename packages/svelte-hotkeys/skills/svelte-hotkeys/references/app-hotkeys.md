@@ -72,9 +72,9 @@ A settings row records with `createHotkeyRecorder` and saves through `getCustomH
   }))
 </script>
 
-{appHotkey.meta?.name}: {appHotkey.hotkey
-  ? formatForDisplay(appHotkey.hotkey)
-  : 'Unassigned'}
+{appHotkey.meta?.name}: {(appHotkey.hotkey &&
+  formatForDisplay(appHotkey.hotkey)) ||
+  'Unassigned'}
 <button onclick={recorder.startRecording}>Change</button>
 <button onclick={() => custom.resetCustomHotkey(id)}>Reset</button>
 ```

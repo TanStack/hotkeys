@@ -121,7 +121,7 @@ export default class CheatSheet extends Component {
   items = useAppHotkeyList(this)
 
   label = (appHotkey: AppHotkey) =>
-    appHotkey.hotkey ? this.formatForDisplay(appHotkey.hotkey) : 'Unassigned'
+    (appHotkey.hotkey && this.formatForDisplay(appHotkey.hotkey)) || 'Unassigned'
 
   <template>
     <ul>

@@ -119,7 +119,7 @@ const items = useAppHotkeyList()
       :data-status="status"
     >
       {{ appHotkey.meta?.name }}:
-      {{ appHotkey.hotkey ? formatForDisplay(appHotkey.hotkey) : 'Unassigned' }}
+      {{ (appHotkey.hotkey && formatForDisplay(appHotkey.hotkey)) || 'Unassigned' }}
       <span v-if="isCustom">(custom)</span>
     </li>
   </ul>

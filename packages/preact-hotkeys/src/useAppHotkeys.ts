@@ -50,7 +50,7 @@ export function useAppHotkeys(): RegisteredAppHotkeys {
  *       {items.map(({ appHotkey, status }) => (
  *         <li key={appHotkey.id} data-status={status}>
  *           {appHotkey.meta?.name}:{' '}
- *           {appHotkey.hotkey ? formatForDisplay(appHotkey.hotkey) : 'Unassigned'}
+ *           {(appHotkey.hotkey && formatForDisplay(appHotkey.hotkey)) || 'Unassigned'}
  *         </li>
  *       ))}
  *     </ul>

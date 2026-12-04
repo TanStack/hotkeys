@@ -519,3 +519,28 @@ describe('keys a hotkey per platform cannot have', () => {
     expect(check).toBeTypeOf('function')
   })
 })
+
+describe('types found in review', () => {
+  it('returns parts for a hotkey per platform', () => {
+    const options = { platform: 'windows', parts: true } as const
+    const chord = formatForDisplay(redo, options)
+    expectTypeOf(chord).toEqualTypeOf<Array<string>>()
+    expect(chord).toEqual(['Ctrl', 'Y'])
+    const sequence = formatForDisplay({ default: ['G', 'B'] }, options)
+    expectTypeOf(sequence).toEqualTypeOf<Array<Array<string>>>()
+    expect(sequence).toEqual([['G'], ['B']])
+  })
+
+  it('rejects an unknown key on a hotkey held in a variable', () => {
+    const binding = { default: 'Mod+Y', macos: 'Mod+Shift+Z' } as const
+    const check = () =>
+      defineAppHotkeys({
+        // @ts-expect-error macos is not a platform
+        redo: { hotkey: binding },
+      })
+    expect(check).toBeTypeOf('function')
+    expect(defineAppHotkeys({ redo: { hotkey: redo } }).redo.hotkey).toEqual(
+      redo,
+    )
+  })
+})

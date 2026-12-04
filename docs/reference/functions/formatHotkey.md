@@ -11,7 +11,7 @@ title: formatHotkey
 function formatHotkey(parsed): string;
 ```
 
-Defined in: [format.ts:53](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L53)
+Defined in: [format.ts:54](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L54)
 
 Converts a parsed hotkey back to a string, with each platform modifier
 spelled out, such as `Control+Shift+S`. A parsed chord returns a string, and
@@ -43,7 +43,7 @@ formatHotkey(parseHotkey(['G', 'Mod+K'], 'mac')) // ['G', 'Meta+K']
 function formatHotkey(parsed): string[];
 ```
 
-Defined in: [format.ts:54](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L54)
+Defined in: [format.ts:55](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L55)
 
 Converts a parsed hotkey back to a string, with each platform modifier
 spelled out, such as `Control+Shift+S`. A parsed chord returns a string, and
@@ -75,7 +75,7 @@ formatHotkey(parseHotkey(['G', 'Mod+K'], 'mac')) // ['G', 'Meta+K']
 function formatHotkey(parsed): string | string[];
 ```
 
-Defined in: [format.ts:57](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L57)
+Defined in: [format.ts:58](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L58)
 
 Converts a parsed hotkey back to a string, with each platform modifier
 spelled out, such as `Control+Shift+S`. A parsed chord returns a string, and

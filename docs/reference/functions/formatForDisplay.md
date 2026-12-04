@@ -11,7 +11,7 @@ title: formatForDisplay
 function formatForDisplay(hotkey, options): string[][];
 ```
 
-Defined in: [format.ts:161](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L161)
+Defined in: [format.ts:162](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L162)
 
 Formats a hotkey for display in a user interface.
 
@@ -92,7 +92,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options): string[];
 ```
 
-Defined in: [format.ts:165](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L165)
+Defined in: [format.ts:166](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L166)
 
 Formats a hotkey for display in a user interface.
 
@@ -170,10 +170,253 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 ## Call Signature
 
 ```ts
+function formatForDisplay(hotkey, options): string[];
+```
+
+Defined in: [format.ts:170](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L170)
+
+Formats a hotkey for display in a user interface.
+
+In a server-rendered app, format labels with your adapter's formatter,
+such as `useFormatForDisplay`, or pass `platform`. Called directly,
+`formatForDisplay` never reads a provider's `platform`. Without a
+`platform` option, it renders Linux labels on the server, so Mac users get
+a different label after hydration.
+
+On macOS, uses symbols (⇧⌘S) in Control, Option, Shift, Command order.
+Display ordering does not change the normalized hotkey used for registration.
+On Windows/Linux, uses text (Ctrl+Shift+S) with `+` separators.
+The separator can be customized with `separatorToken`.
+Physical codes use conventional display labels: `[KeyS]` becomes `S` and
+`[Digit2]` becomes `2`. Keys with no US key use their keycap legends:
+`[IntlBackslash]` and `[IntlRo]` become `\` and `[IntlYen]` becomes `¥`.
+These labels do not infer the active keyboard layout or change matching.
+Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
+overrides both layout entries and fallback labels.
+Sequence steps are formatted individually and joined with `sequenceSeparator`
+(a space by default).
+
+On a right-to-left page, the browser can display a label in reverse order.
+Set `dir="ltr"` on the label's element, or pass `isolate` where the label
+is part of a longer string.
+
+A key reported by a `KeyboardEvent`, such as a held key from
+`KeyStateTracker`, can be outside the key types: pass it as `{ key }`.
+
+### Parameters
+
+#### hotkey
+
+[`PlatformHotkeys`](../type-aliases/PlatformHotkeys.md)\<[`RegisterableHotkeyChord`](../type-aliases/RegisterableHotkeyChord.md)\>
+
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+
+#### options
+
+[`FormatDisplayOptions`](../interfaces/FormatDisplayOptions.md) & `object`
+
+Formatting options
+
+### Returns
+
+`string`[]
+
+Display text, or individual key labels when parts is true (one array per step for sequences)
+
+### Example
+
+```ts
+formatForDisplay('Mod+Shift+S', { platform: 'mac' })
+// Returns: '⇧ ⌘ S' (symbols separated by spaces on macOS)
+
+formatForDisplay('Mod+Shift+S', { platform: 'windows' })
+// Returns: 'Ctrl+Shift+S'
+
+formatForDisplay('Escape')
+// Returns: 'Esc' (on all platforms)
+
+formatForDisplay('Shift', { platform: 'mac' })
+// Returns: '⇧'
+
+formatForDisplay({ key: heldKey })
+// A key from a KeyboardEvent, such as a held key
+
+formatForDisplay(['G', 'H'])
+// Returns: 'G H'
+
+formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
+// Returns: 'Ctrl+[' between U+2066 and U+2069
+```
+
+## Call Signature
+
+```ts
+function formatForDisplay(hotkey, options): string[][];
+```
+
+Defined in: [format.ts:174](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L174)
+
+Formats a hotkey for display in a user interface.
+
+In a server-rendered app, format labels with your adapter's formatter,
+such as `useFormatForDisplay`, or pass `platform`. Called directly,
+`formatForDisplay` never reads a provider's `platform`. Without a
+`platform` option, it renders Linux labels on the server, so Mac users get
+a different label after hydration.
+
+On macOS, uses symbols (⇧⌘S) in Control, Option, Shift, Command order.
+Display ordering does not change the normalized hotkey used for registration.
+On Windows/Linux, uses text (Ctrl+Shift+S) with `+` separators.
+The separator can be customized with `separatorToken`.
+Physical codes use conventional display labels: `[KeyS]` becomes `S` and
+`[Digit2]` becomes `2`. Keys with no US key use their keycap legends:
+`[IntlBackslash]` and `[IntlRo]` become `\` and `[IntlYen]` becomes `¥`.
+These labels do not infer the active keyboard layout or change matching.
+Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
+overrides both layout entries and fallback labels.
+Sequence steps are formatted individually and joined with `sequenceSeparator`
+(a space by default).
+
+On a right-to-left page, the browser can display a label in reverse order.
+Set `dir="ltr"` on the label's element, or pass `isolate` where the label
+is part of a longer string.
+
+A key reported by a `KeyboardEvent`, such as a held key from
+`KeyStateTracker`, can be outside the key types: pass it as `{ key }`.
+
+### Parameters
+
+#### hotkey
+
+[`PlatformHotkeys`](../type-aliases/PlatformHotkeys.md)\<[`RegisterableHotkeySequence`](../type-aliases/RegisterableHotkeySequence.md)\>
+
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+
+#### options
+
+[`FormatDisplayOptions`](../interfaces/FormatDisplayOptions.md) & `object`
+
+Formatting options
+
+### Returns
+
+`string`[][]
+
+Display text, or individual key labels when parts is true (one array per step for sequences)
+
+### Example
+
+```ts
+formatForDisplay('Mod+Shift+S', { platform: 'mac' })
+// Returns: '⇧ ⌘ S' (symbols separated by spaces on macOS)
+
+formatForDisplay('Mod+Shift+S', { platform: 'windows' })
+// Returns: 'Ctrl+Shift+S'
+
+formatForDisplay('Escape')
+// Returns: 'Esc' (on all platforms)
+
+formatForDisplay('Shift', { platform: 'mac' })
+// Returns: '⇧'
+
+formatForDisplay({ key: heldKey })
+// A key from a KeyboardEvent, such as a held key
+
+formatForDisplay(['G', 'H'])
+// Returns: 'G H'
+
+formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
+// Returns: 'Ctrl+[' between U+2066 and U+2069
+```
+
+## Call Signature
+
+```ts
+function formatForDisplay(hotkey, options): string[] | string[][];
+```
+
+Defined in: [format.ts:178](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L178)
+
+Formats a hotkey for display in a user interface.
+
+In a server-rendered app, format labels with your adapter's formatter,
+such as `useFormatForDisplay`, or pass `platform`. Called directly,
+`formatForDisplay` never reads a provider's `platform`. Without a
+`platform` option, it renders Linux labels on the server, so Mac users get
+a different label after hydration.
+
+On macOS, uses symbols (⇧⌘S) in Control, Option, Shift, Command order.
+Display ordering does not change the normalized hotkey used for registration.
+On Windows/Linux, uses text (Ctrl+Shift+S) with `+` separators.
+The separator can be customized with `separatorToken`.
+Physical codes use conventional display labels: `[KeyS]` becomes `S` and
+`[Digit2]` becomes `2`. Keys with no US key use their keycap legends:
+`[IntlBackslash]` and `[IntlRo]` become `\` and `[IntlYen]` becomes `¥`.
+These labels do not infer the active keyboard layout or change matching.
+Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
+overrides both layout entries and fallback labels.
+Sequence steps are formatted individually and joined with `sequenceSeparator`
+(a space by default).
+
+On a right-to-left page, the browser can display a label in reverse order.
+Set `dir="ltr"` on the label's element, or pass `isolate` where the label
+is part of a longer string.
+
+A key reported by a `KeyboardEvent`, such as a held key from
+`KeyStateTracker`, can be outside the key types: pass it as `{ key }`.
+
+### Parameters
+
+#### hotkey
+
+[`PlatformHotkeys`](../type-aliases/PlatformHotkeys.md)
+
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+
+#### options
+
+[`FormatDisplayOptions`](../interfaces/FormatDisplayOptions.md) & `object`
+
+Formatting options
+
+### Returns
+
+`string`[] \| `string`[][]
+
+Display text, or individual key labels when parts is true (one array per step for sequences)
+
+### Example
+
+```ts
+formatForDisplay('Mod+Shift+S', { platform: 'mac' })
+// Returns: '⇧ ⌘ S' (symbols separated by spaces on macOS)
+
+formatForDisplay('Mod+Shift+S', { platform: 'windows' })
+// Returns: 'Ctrl+Shift+S'
+
+formatForDisplay('Escape')
+// Returns: 'Esc' (on all platforms)
+
+formatForDisplay('Shift', { platform: 'mac' })
+// Returns: '⇧'
+
+formatForDisplay({ key: heldKey })
+// A key from a KeyboardEvent, such as a held key
+
+formatForDisplay(['G', 'H'])
+// Returns: 'G H'
+
+formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
+// Returns: 'Ctrl+[' between U+2066 and U+2069
+```
+
+## Call Signature
+
+```ts
 function formatForDisplay(hotkey, options?): string;
 ```
 
-Defined in: [format.ts:169](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L169)
+Defined in: [format.ts:182](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L182)
 
 Formats a hotkey for display in a user interface.
 
@@ -254,7 +497,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options): string | string[] | string[][];
 ```
 
-Defined in: [format.ts:173](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L173)
+Defined in: [format.ts:186](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L186)
 
 Formats a hotkey for display in a user interface.
 

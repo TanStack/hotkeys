@@ -192,7 +192,7 @@ Use `getCustomHotkeys` alongside the hotkey recorder to build a shortcut setting
 
 <div>
   {appHotkey.meta?.name}:
-  {appHotkey.hotkey ? formatForDisplay(appHotkey.hotkey) : 'Unassigned'}
+  {(appHotkey.hotkey && formatForDisplay(appHotkey.hotkey)) || 'Unassigned'}
   <button onclick={recorder.startRecording}>Change</button>
   <button onclick={() => custom.resetCustomHotkey(id)}>Reset</button>
 </div>

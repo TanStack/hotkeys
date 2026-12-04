@@ -119,7 +119,7 @@ import { injectAppHotkeyList, injectFormatForDisplay } from '@tanstack/angular-h
       @for (item of items(); track item.appHotkey.id) {
         <li [attr.data-status]="item.status">
           {{ item.appHotkey.meta?.name }}:
-          {{ item.appHotkey.hotkey ? formatForDisplay(item.appHotkey.hotkey) : 'Unassigned' }}
+          {{ (item.appHotkey.hotkey && formatForDisplay(item.appHotkey.hotkey)) || 'Unassigned' }}
           @if (item.isCustom) { (custom) }
         </li>
       }

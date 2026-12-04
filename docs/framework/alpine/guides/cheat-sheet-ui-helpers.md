@@ -138,7 +138,7 @@ Alpine.data('cheatSheet', () => {
   <template x-for="item in items" :key="item.appHotkey.id">
     <li :data-status="item.status">
       <span x-text="item.appHotkey.meta?.name"></span>:
-      <span x-text="item.appHotkey.hotkey ? formatForDisplay(item.appHotkey.hotkey) : 'Unassigned'"></span>
+      <span x-text="(item.appHotkey.hotkey && formatForDisplay(item.appHotkey.hotkey)) || 'Unassigned'"></span>
       <span x-show="item.isCustom">(custom)</span>
     </li>
   </template>

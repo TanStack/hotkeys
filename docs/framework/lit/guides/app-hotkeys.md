@@ -177,7 +177,7 @@ class ShortcutRow extends LitElement {
     const appHotkey = this.app.appHotkeys[this.hotkeyId]
     return html`
       ${appHotkey.meta?.name}:
-      ${appHotkey.hotkey ? this.formatForDisplay.format(appHotkey.hotkey) : 'Unassigned'}
+      ${(appHotkey.hotkey && this.formatForDisplay.format(appHotkey.hotkey)) || 'Unassigned'}
       <button @click=${() => this.recorder.startRecording()}>Change</button>
       <button @click=${() => this.app.resetCustomHotkey(this.hotkeyId)}>Reset</button>
     `

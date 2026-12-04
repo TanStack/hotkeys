@@ -32,6 +32,7 @@ import type {
   ParsedHotkeyChord,
   PlatformHotkeys,
   RegisterableHotkeyChord,
+  RegisterableHotkeySequence,
 } from './hotkey.types'
 import type { CanonicalModifier, ResolvableModifier } from './key.types'
 import type { HotkeyPlatform } from './platform'
@@ -166,6 +167,18 @@ export function formatForDisplay(
   hotkey: DisplayHotkeyChord,
   options: FormatDisplayOptions & { parts: true },
 ): Array<string>
+export function formatForDisplay(
+  hotkey: PlatformHotkeys<RegisterableHotkeyChord>,
+  options: FormatDisplayOptions & { parts: true },
+): Array<string>
+export function formatForDisplay(
+  hotkey: PlatformHotkeys<RegisterableHotkeySequence>,
+  options: FormatDisplayOptions & { parts: true },
+): Array<Array<string>>
+export function formatForDisplay(
+  hotkey: PlatformHotkeys,
+  options: FormatDisplayOptions & { parts: true },
+): Array<string> | Array<Array<string>>
 export function formatForDisplay(
   hotkey: DisplayHotkey,
   options?: FormatDisplayOptions & { parts?: false },
