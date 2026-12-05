@@ -1,240 +1,223 @@
 import { createRoot, useState } from 'octane'
 
-import { HotkeysProvider, useHotkey } from '@tanstack/octane-hotkeys'
+import {
+  HotkeysProvider,
+  getHotkeyManager,
+  useFormatForDisplay,
+  useHotkey,
+  useHotkeyRegistrations,
+} from '@tanstack/octane-hotkeys'
 
 import './index.css'
 
 function App() @{
-  const [lastSequence, setLastSequence] = useState<string | null>(null)
-  const [history, setHistory] = useState<Array<string>>([])
-  const [helloSequenceEnabled, setHelloSequenceEnabled] = useState(true)
-  const addToHistory = (action: string) => {
-    setLastSequence(action)
-    setHistory((h) => [...h.slice(-9), action])
-  }
-  useHotkey(['G', 'G'], () => addToHistory('gg → Go to top'))
-  useHotkey(['Shift+G'], () => addToHistory('G → Go to bottom'))
-  useHotkey(['D', 'D'], () => addToHistory('dd → Delete line'))
-  useHotkey(['Y', 'Y'], () => addToHistory('yy → Yank (copy) line'))
-  useHotkey(['D', 'W'], () => addToHistory('dw → Delete word'))
-  useHotkey(['C', 'I', 'W'], () =>
-    addToHistory('ciw → Change inner word'),
-  )
+  const formatForDisplay = useFormatForDisplay()
+  const [lastCommand, setLastCommand] = useState('none')
+  const [konamiCount, setKonamiCount] = useState(0)
+  const [helloEnabled, setHelloEnabled] = useState(true)
+  const [helloCount, setHelloCount] = useState(0)
+  const [saveCount, setSaveCount] = useState(0)
+  const [renameCount, setRenameCount] = useState(0)
+  const [runTestsCount, setRunTestsCount] = useState(0)
+
+  // An array is a sequence: press each step in order, within 1 second of the
+  // step before it. `['D', 'D']` and `['D', 'W']` share a first step, and the
+  // second key decides which one fires.
+  useHotkey(['G', 'G'], () => setLastCommand('Go to top'))
+  // A one-step array is a plain chord, the same as `'Shift+G'`.
+  useHotkey(['Shift+G'], () => setLastCommand('Go to bottom'))
+  useHotkey(['D', 'D'], () => setLastCommand('Delete line'))
+  useHotkey(['Y', 'Y'], () => setLastCommand('Yank line'))
+  useHotkey(['D', 'W'], () => setLastCommand('Delete word'))
+  useHotkey(['C', 'I', 'W'], () => setLastCommand('Change inner word'))
+
+  // Sequences only: allow 1.5 seconds between steps instead of the default
+  // 1 second. A longer gap clears the progress, and the next ArrowUp starts
+  // over.
   useHotkey(
     ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'],
-    () => addToHistory('↑↑↓↓ → Konami code (partial)'),
+    () => setKonamiCount((c) => c + 1),
     { timeout: 1500 },
   )
-  useHotkey(
-    ['ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight'],
-    () => addToHistory('←→←→ → Side to side!'),
-    { timeout: 1500 },
-  )
-  useHotkey(
-    ['H', 'E', 'L', 'L', 'O'],
-    () => addToHistory('hello → Hello World!'),
-    { enabled: helloSequenceEnabled },
-  )
-  useHotkey(['Shift+[KeyR]', 'Shift+[KeyT]'], () =>
-    addToHistory('⇧R ⇧T → Chained Shift+letter (2 steps)'),
-  )
-  useHotkey('Escape', () => {
-    setLastSequence(null)
-    setHistory([])
+
+  // While `enabled` is false, the sequence stays registered but doesn't
+  // advance or fire, and H E L L O reach the page as plain keys. A sequence
+  // of letters counts as a character-key shortcut, so give users a way to
+  // turn it off.
+  useHotkey(['H', 'E', 'L', 'L', 'O'], () => setHelloCount((c) => c + 1), {
+    enabled: helloEnabled,
   })
+
+  // A 5 second timeout leaves time to click Reset progress between the two
+  // presses of Z.
+  useHotkey(['Z', 'Z'], () => setSaveCount((c) => c + 1), { timeout: 5000 })
+
+  // By default, a sequence whose first step types a character, such as
+  // `['G', 'G']`, doesn't advance while focus is in a text field.
+  // A sequence that starts with F2 still fires there, and the R that
+  // finishes it doesn't type into the field.
+  useHotkey(['F2', 'R'], () => setRenameCount((c) => c + 1))
+
+  // Each step is a chord. Shift can stay held between steps, and a Shift
+  // press on its own doesn't reset progress. `[KeyR]` and `[KeyT]` name
+  // physical keys, so the sequence fires on those positions on any layout.
+  useHotkey(['Shift+[KeyR]', 'Shift+[KeyT]'], () =>
+    setRunTestsCount((c) => c + 1),
+  )
+
+  // Every sequence's progress, from its registration. Show the one with the
+  // most steps matched. matchedStepCount is 0 when a sequence is idle, and
+  // resets on completion, a wrong key, or a timeout.
+  const pending = useHotkeyRegistrations()
+    .hotkeys.filter((reg) => reg.kind === 'sequence')
+    .sort((a, b) => b.matchedStepCount - a.matchedStepCount)
+    .at(0)
+  const pendingKeys = pending?.matchedStepCount
+    ? formatForDisplay(pending.hotkey.slice(0, pending.matchedStepCount))
+    : 'none'
+
   <div className="app">
-        <header>
-          <h1>Sequences with useHotkey</h1>
-          <p>
-            Pass an array of chords to <code>useHotkey</code> to register a
-            multi-key sequence (like Vim commands). Keys must be pressed within
-            the timeout window (default: 1000ms).
-          </p>
-        </header>
+    <header>
+      <h1>Sequences with useHotkey</h1>
+      <p>
+        Pass an array of chords to useHotkey to register a sequence, such as G
+        then G in Vim. Each key must follow the previous one within the
+        timeout.
+      </p>
+    </header>
 
-        <main>
-          <section className="demo-section">
-            <h2>Vim-Style Commands</h2>
-            <table className="sequence-table">
-              <thead>
-                <tr>
-                  <th>Sequence</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    <kbd>g</kbd> <kbd>g</kbd>
-                  </td>
-                  <td>Go to top</td>
-                </tr>
-                <tr>
-                  <td>
-                    <kbd>G</kbd> (Shift+G)
-                  </td>
-                  <td>Go to bottom</td>
-                </tr>
-                <tr>
-                  <td>
-                    <kbd>d</kbd> <kbd>d</kbd>
-                  </td>
-                  <td>Delete line</td>
-                </tr>
-                <tr>
-                  <td>
-                    <kbd>y</kbd> <kbd>y</kbd>
-                  </td>
-                  <td>Yank (copy) line</td>
-                </tr>
-                <tr>
-                  <td>
-                    <kbd>d</kbd> <kbd>w</kbd>
-                  </td>
-                  <td>Delete word</td>
-                </tr>
-                <tr>
-                  <td>
-                    <kbd>c</kbd> <kbd>i</kbd> <kbd>w</kbd>
-                  </td>
-                  <td>Change inner word</td>
-                </tr>
-              </tbody>
-            </table>
-          </section>
+    <main>
+      <section className="demo-section">
+        <h2>Vim-style commands</h2>
+        <table className="sequence-table">
+          <thead>
+            <tr>
+              <th>Keys</th>
+              <th>Command</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <kbd>{formatForDisplay(['G', 'G'])}</kbd>
+              </td>
+              <td>Go to top</td>
+            </tr>
+            <tr>
+              <td>
+                <kbd>{formatForDisplay('Shift+G')}</kbd>
+              </td>
+              <td>Go to bottom</td>
+            </tr>
+            <tr>
+              <td>
+                <kbd>{formatForDisplay(['D', 'D'])}</kbd>
+              </td>
+              <td>Delete line</td>
+            </tr>
+            <tr>
+              <td>
+                <kbd>{formatForDisplay(['Y', 'Y'])}</kbd>
+              </td>
+              <td>Yank line</td>
+            </tr>
+            <tr>
+              <td>
+                <kbd>{formatForDisplay(['D', 'W'])}</kbd>
+              </td>
+              <td>Delete word</td>
+            </tr>
+            <tr>
+              <td>
+                <kbd>{formatForDisplay(['C', 'I', 'W'])}</kbd>
+              </td>
+              <td>Change inner word</td>
+            </tr>
+          </tbody>
+        </table>
+        <p role="status">Last command: {lastCommand}</p>
+      </section>
 
-          <section className="demo-section">
-            <h2>Fun Sequences</h2>
-            <div className="fun-sequences">
-              <div className="sequence-card">
-                <h3>Konami Code (Partial)</h3>
-                <p>
-                  <kbd>↑</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↓</kbd>
-                </p>
-                <span className="hint">Use arrow keys within 1.5 seconds</span>
-              </div>
-              <div className="sequence-card">
-                <h3>Side to Side</h3>
-                <p>
-                  <kbd>←</kbd> <kbd>→</kbd> <kbd>←</kbd> <kbd>→</kbd>
-                </p>
-                <span className="hint">Arrow keys within 1.5 seconds</span>
-              </div>
-              <div className="sequence-card">
-                <h3>Spell It Out</h3>
-                <p>
-                  <kbd>h</kbd> <kbd>e</kbd> <kbd>l</kbd> <kbd>l</kbd> <kbd>o</kbd>
-                </p>
-                <span className="hint">Type "hello" quickly</span>
-                <p className="sequence-toggle-status">
-                  This sequence is{' '}
-                  <strong>{helloSequenceEnabled ? 'enabled' : 'disabled'}</strong>
-                  .
-                </p>
-                <button type="button" onClick={() => setHelloSequenceEnabled((v) => !v)}>
-                  {helloSequenceEnabled ? 'Disable' : 'Enable'} sequence
-                </button>
-              </div>
-            </div>
-          </section>
+      <section className="demo-section">
+        <h2>Set the time between steps</h2>
+        <p>
+          Press{' '}
+          <kbd>
+            {formatForDisplay(['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'])}
+          </kbd>{' '}
+          with up to 1.5 seconds between keys.
+        </p>
+        <p role="status">Konami code: {konamiCount}</p>
+      </section>
 
-          @if (lastSequence) { <div className="info-box success">
-              <strong>Triggered:</strong> {lastSequence}
-            </div> }
+      <section className="demo-section">
+        <h2>Turn a sequence on and off</h2>
+        <label>
+          <input
+            type="checkbox"
+            checked={helloEnabled}
+            onInput={(e) => setHelloEnabled(e.currentTarget.checked)}
+          />{' '}
+          Enable the hello sequence
+        </label>
+        <p>
+          Type <kbd>{formatForDisplay(['H', 'E', 'L', 'L', 'O'])}</kbd>.
+        </p>
+        <p role="status">Hello: {helloCount}</p>
+      </section>
 
-          <section className="demo-section">
-            <h2>Input handling</h2>
-            <p>
-              Sequences are not detected when typing in text inputs, textareas,
-              selects, or contenteditable elements. Button-type inputs (
-              <code>type="button"</code>, <code>submit</code>, <code>reset</code>)
-              still receive sequences. Focus the input below and try <kbd>g</kbd>{' '}
-              <kbd>g</kbd> or <kbd>h</kbd>
-              <kbd>e</kbd>
-              <kbd>l</kbd>
-              <kbd>l</kbd>
-              <kbd>o</kbd> — nothing will trigger. Click outside to try again.
-            </p>
-            <input type="text" className="demo-input" placeholder="Focus here – sequences won't trigger while typing..." />
-          </section>
+      <section className="demo-section">
+        <h2>Show and reset progress</h2>
+        <p>
+          Press <kbd>{formatForDisplay('Z')}</kbd> once, then reset before the
+          second <kbd>{formatForDisplay('Z')}</kbd>. Any other sequence in
+          progress shows here too.
+        </p>
+        {/* A click isn't a key press, so it can't cancel a sequence the way
+            a wrong key does. resetSequenceProgress clears every sequence
+            in progress. */}
+        <button
+          type="button"
+          onClick={() => getHotkeyManager().resetSequenceProgress()}
+        >
+          Reset progress
+        </button>
+        <p role="status">
+          Pending: {pendingKeys}, Save and quit: {saveCount}
+        </p>
+      </section>
 
-          <section className="demo-section">
-            <h2>Chained Shift+letter sequences</h2>
-            <p>
-              These steps use physical R and T positions (<code>[KeyR]</code> and{' '}
-              <code>[KeyT]</code>), independent of the characters they produce.
-              Hold <kbd>Shift</kbd> and press each position. You can press{' '}
-              <kbd>Shift</kbd> alone between steps—those modifier-only presses do
-              not reset progress, so the next chord still counts. Holding a key
-              does not count as additional steps.
-            </p>
-            <table className="sequence-table">
-              <thead>
-                <tr>
-                  <th>Sequence</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    <kbd>Shift</kbd>+<kbd>r</kbd> then <kbd>Shift</kbd>+
-                    <kbd>t</kbd>
-                  </td>
-                  <td>Chained Shift+letter (2 steps)</td>
-                </tr>
-              </tbody>
-            </table>
-          </section>
+      <section className="demo-section">
+        <h2>Typing in a text field</h2>
+        <p>
+          Type <kbd>{formatForDisplay(['G', 'G'])}</kbd> in the field: it types
+          text and doesn't go to top. Press{' '}
+          <kbd>{formatForDisplay(['F2', 'R'])}</kbd> in the field to rename.
+        </p>
+        <label>
+          Notes <input type="text" className="demo-input" />
+        </label>
+        <p role="status">Rename: {renameCount}</p>
+      </section>
 
-          <section className="demo-section">
-            <h2>Usage</h2>
-            <pre className="code-block">{`import { useHotkey } from '@tanstack/octane-hotkeys'
-
-  function VimEditor() @{
-    // Basic sequence
-    useHotkey(['G', 'G'], () => {
-      scrollToTop()
-    })
-
-    // With custom timeout (1.5 seconds)
-    useHotkey(
-      ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'],
-      () => activateCheatMode(),
-      { timeout: 1500 }
-    )
-
-    // Three-key sequence
-    useHotkey(['C', 'I', 'W'], () => {
-      changeInnerWord()
-    })
-
-    // Same modifier on each step (Shift+letter, then Shift+letter)
-    useHotkey(['Shift+[KeyR]', 'Shift+[KeyT]'], () => {
-      doSomething()
-    })
-  }`}</pre>
-          </section>
-
-          @if (history.length > 0) { <section className="demo-section">
-              <h2>History</h2>
-              <ul className="history-list">
-                @for (const [i, item] of Array.from(history.entries()); key i) {
-  <li>{item}</li> }
-              </ul>
-              <button onClick={() => setHistory([])}>Clear History</button>
-            </section> }
-
-          <p className="hint">
-            Press <kbd>Escape</kbd> to clear history
-          </p>
-        </main>
-
-      </div>
+      <section className="demo-section">
+        <h2>Hold Shift between steps</h2>
+        <p>
+          Press <kbd>{formatForDisplay(['Shift+[KeyR]', 'Shift+[KeyT]'])}</kbd>.
+          Shift can stay down between the two keys.
+        </p>
+        <p role="status">Run tests: {runTestsCount}</p>
+      </section>
+    </main>
+  </div>
 }
 
+// To change the default timeout for every sequence, pass
+// `defaultOptions={{ hotkey: { timeout: 1500 } }}` to HotkeysProvider.
 function Root() @{
-<HotkeysProvider><App /></HotkeysProvider>
+  <HotkeysProvider>
+    <App />
+  </HotkeysProvider>
 }
 
 const root = createRoot(document.getElementById('root')!)

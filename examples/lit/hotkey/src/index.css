@@ -47,12 +47,6 @@ kbd {
   font-family: monospace;
   font-size: 13px;
 }
-.counter {
-  font-size: 28px;
-  font-weight: bold;
-  color: #0066cc;
-  margin: 16px 0;
-}
 .hint {
   font-size: 13px;
   color: #888;
@@ -62,7 +56,7 @@ kbd {
   background: #e3f2fd;
   border-radius: 8px;
   padding: 12px 16px;
-  margin: 20px 0;
+  margin: 16px 0 0;
 }
 button {
   background: #0066cc;
@@ -76,134 +70,24 @@ button {
 button:hover {
   background: #0052a3;
 }
-.code-block {
-  background: #1e1e1e;
-  color: #d4d4d4;
-  padding: 16px;
-  border-radius: 8px;
-  overflow-x: auto;
-  font-size: 13px;
-  line-height: 1.5;
-  margin-top: 16px;
+.control {
+  display: block;
+  margin: 8px 0;
 }
-.hotkey-grid {
+.target-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
-  margin: 16px 0;
+  gap: 16px;
 }
-.hotkey-grid > div {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  background: #f8f9fa;
-  border-radius: 6px;
-  font-size: 14px;
-}
-.hotkey-grid kbd {
-  flex-shrink: 0;
-}
-
-/* Scoped shortcuts section */
-.scoped-section {
-  margin-top: 40px;
-}
-
-.scoped-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
-  margin: 24px 0;
-}
-
-.scoped-area {
+.target-area {
   background: #f8f9fa;
   border: 2px dashed #0066cc;
   border-radius: 8px;
   padding: 20px;
-  position: relative;
+  margin: 12px 0 0;
 }
-
-.scoped-area:focus-within {
-  border-color: #0052a3;
+.target-area:focus {
   border-style: solid;
   background: #f0f7ff;
-  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
-}
-
-.scoped-area h3 {
-  margin: 0 0 12px;
-  font-size: 18px;
-  color: #0066cc;
-}
-
-.scoped-area .hotkey-list {
-  margin: 12px 0;
-}
-
-.scoped-area .hotkey-list > div {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 0;
-  font-size: 14px;
-}
-
-.scoped-editor {
-  width: 100%;
-  margin: 12px 0;
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-family: 'Courier New', monospace;
-  font-size: 14px;
-  resize: vertical;
-  min-height: 120px;
-}
-
-.scoped-editor:focus {
-  outline: 2px solid #0066cc;
-  outline-offset: 2px;
-  border-color: #0066cc;
-}
-
-/* Modal styles */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-}
-
-.modal-content {
-  background: white;
-  border-radius: 12px;
-  padding: 24px;
-  max-width: 500px;
-  width: 90%;
-  max-height: 80vh;
-  overflow-y: auto;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-}
-
-.modal-content:focus {
-  outline: 3px solid #0066cc;
-  outline-offset: 2px;
-}
-
-.modal-content h3 {
-  margin: 0 0 16px;
-  font-size: 20px;
-  color: #0066cc;
-}
-
-.modal-content button {
-  margin-top: 16px;
+  outline: none;
 }

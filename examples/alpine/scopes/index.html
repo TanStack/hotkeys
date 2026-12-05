@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TanStack Hotkeys | Alpine Scopes</title>
+  </head>
+  <body>
+    <div x-data="app" class="app">
+      <header>
+        <h1>Hotkey scopes</h1>
+        <p>
+          Each scope groups the hotkeys registered in it. They fire while the
+          scope is active, and no exclusive scope suspends them.
+        </p>
+      </header>
+
+      <main>
+        <section class="demo-section">
+          <h2>Global scope</h2>
+          <p>
+            <kbd x-text="formatForDisplay('Alt+[KeyH]')"></kbd> opens help. It's
+            in <code>global</code>, which is always active. Only an exclusive
+            scope suspends it.
+          </p>
+          <p
+            role="status"
+            x-text="`Help opened ${helpOpened} ${helpOpened === 1 ? 'time' : 'times'}`"
+          ></p>
+        </section>
+
+        <section class="demo-section">
+          <h2>Command palette</h2>
+          <p>
+            <kbd x-text="formatForDisplay('Mod+K')"></kbd> opens the palette.
+            It's in the <code>palette</code> scope.
+          </p>
+          <p
+            role="status"
+            x-text="`Palette opened ${paletteOpened} ${paletteOpened === 1 ? 'time' : 'times'}`"
+          ></p>
+        </section>
+
+        <section class="demo-section">
+          <h2>Nested scopes</h2>
+          <p>
+            The document and its comment box both register
+            <kbd x-text="formatForDisplay('Mod+S')"></kbd>. The
+            <code>comments</code> scope is nested in <code>document</code>, so
+            it wins while it's active. Hide the comment box and the document
+            saves again.
+          </p>
+          <label>
+            <input
+              type="checkbox"
+              :checked="showComments"
+              @change="setShowComments($event.target.checked)"
+            />
+            Show comment box
+          </label>
+          <template x-if="showComments">
+            <div class="panel">Comment box</div>
+          </template>
+          <p
+            role="status"
+            x-text="`Document saves: ${saves}. Comments posted: ${posts}.`"
+          ></p>
+        </section>
+
+        <section class="demo-section">
+          <h2>Enabled scopes</h2>
+          <p>
+            All three folders register
+            <kbd x-text="formatForDisplay('Alt+[KeyN]')"></kbd>. Only the
+            selected folder's scope is active, so the key adds to that one.
+            Select with <kbd x-text="formatForDisplay('Alt+[KeyI]')"></kbd>,
+            <kbd x-text="formatForDisplay('Alt+[KeyA]')"></kbd>, and
+            <kbd x-text="formatForDisplay('Alt+[KeyS]')"></kbd>.
+          </p>
+          <div class="folders">
+            <button
+              class="panel folder"
+              :aria-pressed="current === 'Inbox'"
+              @click="selectFolder('Inbox')"
+              x-text="`Inbox: ${items.Inbox} ${items.Inbox === 1 ? 'item' : 'items'}`"
+            ></button>
+            <button
+              class="panel folder"
+              :aria-pressed="current === 'Archive'"
+              @click="selectFolder('Archive')"
+              x-text="`Archive: ${items.Archive} ${items.Archive === 1 ? 'item' : 'items'}`"
+            ></button>
+            <button
+              class="panel folder"
+              :aria-pressed="current === 'Spam'"
+              @click="selectFolder('Spam')"
+              x-text="`Spam: ${items.Spam} ${items.Spam === 1 ? 'item' : 'items'}`"
+            ></button>
+          </div>
+          <p
+            role="status"
+            x-text="`Selected: ${current}. Items: Inbox ${items.Inbox}, Archive ${items.Archive}, Spam ${items.Spam}`"
+          ></p>
+        </section>
+
+        <section class="demo-section">
+          <h2>Exclusive scopes</h2>
+          <p>
+            While the dialog is open, its exclusive scope suspends every other
+            scope, including <code>global</code>. Scopes nested in it keep
+            working, and so do the scopes it allows.
+          </p>
+          <fieldset>
+            <legend>Allow while the dialog is open</legend>
+            <label>
+              <input type="checkbox" x-model="allowGlobal" />
+              global
+            </label>
+            <label>
+              <input type="checkbox" x-model="allowPalette" />
+              palette
+            </label>
+          </fieldset>
+          <button @click="openDialog()">
+            Open dialog <kbd x-text="formatForDisplay('Alt+[KeyO]')"></kbd>
+          </button>
+          <!-- The dialog's hotkeys take their scope from the `scope` option and
+               the activation in openDialog(), not from where the dialog
+               renders. -->
+          <template x-if="open">
+            <div class="backdrop">
+              <div
+                class="dialog"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="dialog-title"
+              >
+                <h2 id="dialog-title">Edit settings</h2>
+                <p>
+                  <kbd x-text="formatForDisplay('Mod+S')"></kbd> saves this
+                  dialog instead of the document.
+                  <kbd x-text="formatForDisplay('Escape')"></kbd> closes it.
+                </p>
+                <p class="panel">
+                  Step <span x-text="step"></span> of 3.
+                  <kbd x-text="formatForDisplay('Alt+[KeyN]')"></kbd> moves to
+                  the next step.
+                </p>
+                <div class="actions">
+                  <button class="secondary" @click="closeDialog()">
+                    Cancel
+                  </button>
+                  <button @click="saveDialog()">Save</button>
+                </div>
+              </div>
+            </div>
+          </template>
+          <p
+            role="status"
+            x-text="`Dialog is ${open ? 'open' : 'closed'}. Saved ${dialogSaves} ${dialogSaves === 1 ? 'time' : 'times'}.`"
+          ></p>
+        </section>
+
+        <section class="demo-section">
+          <h2>Scope state</h2>
+          <div role="status">
+            <p x-text="`Active: ${list(scopes.value.active)}`"></p>
+            <p x-text="`Exclusive: ${scopes.value.exclusive ?? 'none'}`"></p>
+            <p x-text="`Allowed: ${list(scopes.value.allowed)}`"></p>
+            <p x-text="`Suspended: ${list(scopes.value.suspended)}`"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

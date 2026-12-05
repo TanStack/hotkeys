@@ -59,6 +59,7 @@ kbd {
 .hotkey-list {
   display: grid;
   gap: 8px;
+  margin-bottom: 12px;
 }
 .hotkey-row {
   display: flex;
@@ -71,13 +72,4 @@ kbd {
 .note {
   color: #666;
   font-size: 14px;
-}
-.code-block {
-  background: #1e1e1e;
-  color: #d4d4d4;
-  padding: 16px;
-  border-radius: 8px;
-  overflow-x: auto;
-  font-size: 13px;
-  line-height: 1.5;
 }

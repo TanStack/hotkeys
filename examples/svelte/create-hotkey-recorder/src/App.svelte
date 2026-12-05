@@ -1,280 +1,342 @@
 <script lang="ts">
   import {
-    createHotkeys,
+    createHotkey,
     createHotkeyRecorder,
+    createHotkeys,
     getFormatForDisplay,
-    getHotkeyRegistrations,
   } from '@tanstack/svelte-hotkeys'
-  import ShortcutListItem from './ShortcutListItem.svelte'
-  import type { Shortcut } from './types'
+  import type { HotkeyChord } from '@tanstack/svelte-hotkeys'
 
   const formatForDisplay = getFormatForDisplay()
 
-  let nextId = 0
-  function createId(): string {
-    return `shortcut_${++nextId}`
-  }
-
-  let shortcuts = $state<Array<Shortcut>>([
-    {
-      id: createId(),
-      name: 'Save',
-      description: 'Save the current document',
-      hotkey: 'Mod+K',
-    },
-    {
-      id: createId(),
-      name: 'Open',
-      description: 'Open a file from disk',
-      hotkey: 'Mod+E',
-    },
-    {
-      id: createId(),
-      name: 'New',
-      description: 'Create a new document',
-      hotkey: 'Mod+G',
-    },
-    {
-      id: createId(),
-      name: 'Close',
-      description: 'Close the current tab',
-      hotkey: 'Mod+Shift+K',
-    },
-    {
-      id: createId(),
-      name: 'Undo',
-      description: 'Undo the last action',
-      hotkey: 'Mod+Shift+E',
-    },
-    {
-      id: createId(),
-      name: 'Redo',
-      description: 'Redo the last undone action',
-      hotkey: 'Mod+Shift+G',
-    },
+  // Shortcut list
+  let listStatus = $state('Not recording')
+  let editing = $state<string | null>(null)
+  let shortcuts = $state<Array<{ name: string; hotkey: HotkeyChord | null }>>([
+    { name: 'Save', hotkey: 'Mod+S' },
+    { name: 'Open', hotkey: 'Mod+O' },
+    { name: 'Toggle sidebar', hotkey: 'Mod+B' },
   ])
 
-  let editingId = $state<string | null>(null)
-  let draftName = $state('')
-  let draftDescription = $state('')
-
+  // One recorder serves every row; `editing` says which row it records for.
+  // The callbacks read `editing` when they run, so they see the row the user
+  // clicked last. With the default `maxSteps: 1`, the first chord the user
+  // presses ends the recording.
   const recorder = createHotkeyRecorder({
     onRecord: (hotkey) => {
-      if (editingId) {
-        shortcuts = shortcuts.map((s) =>
-          s.id === editingId
-            ? { ...s, hotkey, name: draftName, description: draftDescription }
-            : s,
-        )
-        editingId = null
-      }
+      const row = shortcuts.find((s) => s.name === editing)
+      if (row) row.hotkey = hotkey
+      listStatus = `${editing} is now ${hotkey}`
+      editing = null
     },
+    // Escape, `cancelRecording()`, Tab, or the window losing focus. The old
+    // shortcut stays.
     onCancel: () => {
-      if (editingId) {
-        const shortcut = shortcuts.find((s) => s.id === editingId)
-        if (shortcut && shortcut.hotkey === null) {
-          shortcuts = shortcuts.filter((s) => s.id !== editingId)
-        }
-      }
-      editingId = null
+      listStatus = `${editing} unchanged`
+      editing = null
     },
+    // Backspace or Delete. The recorder only reports it; this app decides
+    // that clearing unbinds the shortcut.
     onClear: () => {
-      if (editingId) {
-        shortcuts = shortcuts.map((s) =>
-          s.id === editingId
-            ? {
-                ...s,
-                hotkey: null,
-                name: draftName,
-                description: draftDescription,
-              }
-            : s,
-        )
-        editingId = null
-      }
+      const row = shortcuts.find((s) => s.name === editing)
+      if (row) row.hotkey = null
+      listStatus = `${editing} cleared`
+      editing = null
     },
   })
 
-  let isRecording = $derived(recorder.isRecording)
-
-  // Register all shortcuts with meta. A null hotkey registers nothing.
+  // The shortcuts are user data held in state, so mapping them into one
+  // `createHotkeys` call is the point here. Passed as a function, the list
+  // registers again when a shortcut changes. A null hotkey registers nothing.
+  // Mod+S and Mod+O would open the browser's Save and Open dialogs; a matched
+  // hotkey calls `preventDefault` by default. While any recorder is
+  // recording, these hotkeys pause, so recording Mod+S doesn't also run Save.
   createHotkeys(() =>
     shortcuts.map((s) => ({
       hotkey: s.hotkey,
-      callback: () => {
-        console.log(`${s.name} triggered:`, s.hotkey)
-      },
-      options: {
-        meta: { name: s.name, description: s.description },
-      },
+      callback: () => (listStatus = `Ran ${s.name}`),
+      options: { meta: { name: s.name } },
     })),
   )
 
-  function handleEdit(id: string) {
-    const shortcut = shortcuts.find((s) => s.id === id)
-    if (!shortcut) return
-    editingId = id
-    draftName = shortcut.name
-    draftDescription = shortcut.description
-    recorder.startRecording()
-  }
+  // Validation
+  let validationStatus = $state('Not recording')
 
-  function handleSaveEditing() {
-    if (editingId) {
-      shortcuts = shortcuts.map((s) =>
-        s.id === editingId
-          ? { ...s, name: draftName, description: draftDescription }
-          : s,
-      )
-      recorder.stopRecording()
-      editingId = null
-    }
-  }
+  // Return true to accept, or a message to reject. A rejected chord keeps
+  // the recorder listening for another one, and `onReject` gets the message.
+  const validated = createHotkeyRecorder({
+    validate: (_hotkey, { parsedChord }) =>
+      parsedChord.modifiers.length > 0 ||
+      'Include a modifier, such as Mod or Alt.',
+    onReject: ({ reason, message }) =>
+      (validationStatus = message
+        ? `Rejected: ${message}`
+        : `Rejected (${reason})`),
+    onRecord: (hotkey) => (validationStatus = `Recorded ${hotkey}`),
+    onCancel: () => (validationStatus = 'Cancelled'),
+  })
 
-  function handleCancel() {
-    recorder.cancelRecording()
-  }
+  // Conflicts
+  let conflictsStatus = $state('Not recording')
 
-  function handleDelete(id: string) {
-    shortcuts = shortcuts.filter((s) => s.id !== id)
-  }
+  createHotkey('Mod+K', () => (conflictsStatus = 'Ran Command palette'), {
+    meta: { name: 'Command palette' },
+  })
 
-  function handleCreateNew() {
-    const newShortcut: Shortcut = {
-      id: createId(),
-      name: '',
-      description: '',
-      hotkey: null,
-    }
-    shortcuts = [...shortcuts, newShortcut]
-    editingId = newShortcut.id
-    draftName = ''
-    draftDescription = ''
-    recorder.startRecording()
-  }
+  // `detectConflicts` rejects a chord that a mounted hotkey already uses,
+  // including the ones in the shortcut list above. Each conflict carries the
+  // registration, so its `meta.name` can name the owner. Without it, the
+  // recorder accepts the chord and two hotkeys fire on the same press.
+  const conflictChecked = createHotkeyRecorder({
+    detectConflicts: true,
+    onReject: ({ reason, hotkey, conflicts }) =>
+      (conflictsStatus =
+        reason === 'conflict'
+          ? `Rejected: ${hotkey} is used by ${conflicts
+              ?.map((c) => c.registration.options.meta?.name)
+              .join(', ')}`
+          : `Rejected (${reason})`),
+    onRecord: (hotkey) => (conflictsStatus = `Recorded ${hotkey}`),
+    onCancel: () => (conflictsStatus = 'Cancelled'),
+  })
 
-  // Registrations viewer
-  const registrations = getHotkeyRegistrations()
+  // Record by
+  let recordByStatus = $state('Not recording')
+
+  // The default. Writes what the press typed, the way you'd write the hotkey
+  // by hand: Shift+/ records `?`, which matches wherever the user's layout
+  // types `?`. (`recordBy: 'key'` also writes the typed character, even for
+  // macOS Option+S, which types `ß`.)
+  const byTypedKey = createHotkeyRecorder({
+    recordBy: 'auto',
+    onRecord: (hotkey) => (recordByStatus = `Recorded ${hotkey}`),
+    onCancel: () => (recordByStatus = 'Cancelled'),
+  })
+
+  // Writes the physical key: Shift+/ records `Shift+[Slash]`, which matches
+  // that key position on every layout, whatever it types.
+  const byPosition = createHotkeyRecorder({
+    recordBy: 'code',
+    onRecord: (hotkey) => (recordByStatus = `Recorded ${hotkey}`),
+    onCancel: () => (recordByStatus = 'Cancelled'),
+  })
+
+  // Cancel on blur
+  let blurStatus = $state('Not recording')
+
+  // By default, recording cancels when the window loses focus, as when the
+  // user switches apps or tabs. Keys pressed elsewhere never reach the page,
+  // so the recorder would otherwise wait for a press that isn't coming.
+  const cancelsOnBlur = createHotkeyRecorder({
+    onRecord: (hotkey) => (blurStatus = `Recorded ${hotkey}`),
+    onCancel: () => (blurStatus = 'Cancelled'),
+  })
+
+  // With `cancelOnBlur: false`, recording waits until the user comes back.
+  const keepsRecording = createHotkeyRecorder({
+    cancelOnBlur: false,
+    onRecord: (hotkey) => (blurStatus = `Recorded ${hotkey}`),
+    onCancel: () => (blurStatus = 'Cancelled'),
+  })
+
+  // Record Tab
+  let tabStatus = $state('Not recording')
+
+  // By default, Tab and Shift+Tab cancel recording and move focus as usual,
+  // so a keyboard user can leave the recorder.
+  const tabLeaves = createHotkeyRecorder({
+    onRecord: (hotkey) => (tabStatus = `Recorded ${hotkey}`),
+    onCancel: () => (tabStatus = 'Cancelled'),
+  })
+
+  // With `recordTab: true`, Tab and Shift+Tab are recorded like any other
+  // chord, and only Escape cancels. Tell users so, as the text below does.
+  const tabRecords = createHotkeyRecorder({
+    recordTab: true,
+    onRecord: (hotkey) => (tabStatus = `Recorded ${hotkey}`),
+    onCancel: () => (tabStatus = 'Cancelled'),
+  })
 </script>
 
 <div class="app">
   <header>
-    <h1>Keyboard Shortcuts Settings</h1>
+    <h1>Hotkey Recorder</h1>
     <p>
-      Customize your keyboard shortcuts. Click "Edit" to record a new shortcut,
-      or press Escape to cancel.
+      <code>createHotkeyRecorder</code> records the next key combination the user
+      presses. Each section shows one recorder option.
     </p>
   </header>
 
   <main>
     <section class="demo-section">
-      <h2>Shortcuts</h2>
-      <div class="shortcuts-list">
-        {#each shortcuts as shortcut (shortcut.id)}
-          <ShortcutListItem
-            {shortcut}
-            isEditing={editingId === shortcut.id}
-            draftName={editingId === shortcut.id ? draftName : shortcut.name}
-            draftDescription={editingId === shortcut.id
-              ? draftDescription
-              : shortcut.description}
-            onDraftNameChange={(v) => (draftName = v)}
-            onDraftDescriptionChange={(v) => (draftDescription = v)}
-            onEdit={() => handleEdit(shortcut.id)}
-            onSave={handleSaveEditing}
-            onCancel={handleCancel}
-            onDelete={() => handleDelete(shortcut.id)}
-          />
-        {/each}
-      </div>
-      <button
-        type="button"
-        class="create-button"
-        onclick={handleCreateNew}
-        disabled={isRecording}
-      >
-        + Create New Shortcut
-      </button>
-    </section>
-
-    {#if recorder.isRecording}
-      <div class="info-box recording-notice">
-        <strong>Recording shortcut...</strong> Press any key combination or Escape
-        to cancel. Press Backspace/Delete to clear the shortcut.
-      </div>
-    {/if}
-
-    <!-- Registrations Viewer -->
-    <section class="demo-section">
-      <h2>Live Registrations</h2>
+      <h2>Shortcut list</h2>
       <p>
-        This table is powered by <code>getHotkeyRegistrations()</code> — trigger counts,
-        names, and descriptions update in real-time as you use your shortcuts.
+        Click Edit, then press a key combination. Escape cancels and keeps the
+        old shortcut. Backspace or Delete clears it.
       </p>
-      <table class="registrations-table">
-        <thead>
-          <tr>
-            <th>Hotkey</th>
-            <th>Name</th>
-            <th>Description</th>
-            <th>Enabled</th>
-            <th>Triggers</th>
-          </tr>
-        </thead>
-        <tbody>
-          {#each registrations.hotkeys as reg (reg.id)}
-            <tr>
-              <td>
-                <kbd>{formatForDisplay(reg.hotkey)}</kbd>
-              </td>
-              <td>{reg.options.meta?.name ?? '—'}</td>
-              <td class="description-cell">
-                {reg.options.meta?.description ?? '—'}
-              </td>
-              <td>
-                <span
-                  class={reg.options.enabled !== false
-                    ? 'status-on'
-                    : 'status-off'}
-                >
-                  {reg.options.enabled !== false ? 'yes' : 'no'}
-                </span>
-              </td>
-              <td class="trigger-count">{reg.triggerCount}</td>
-            </tr>
-          {/each}
-          {#if registrations.hotkeys.length === 0}
-            <tr>
-              <td colspan="5" class="empty-row">No hotkeys registered</td>
-            </tr>
-          {/if}
-        </tbody>
-      </table>
+      <ul class="shortcut-list">
+        {#each shortcuts as s (s.name)}
+          <li>
+            <span>{s.name}</span
+            >{#if editing === s.name && recorder.isRecording}
+              <span>Press keys</span>
+            {:else if s.hotkey}
+              <kbd>{formatForDisplay(s.hotkey)}</kbd>
+            {:else}
+              <span>No shortcut</span>
+            {/if}{#if editing === s.name && recorder.isRecording}
+              <button type="button" onclick={recorder.cancelRecording}>
+                Cancel
+              </button>
+            {:else}
+              <button
+                type="button"
+                onclick={() => {
+                  // Starting while already recording does nothing, so a click
+                  // on another row moves the recording to that row.
+                  recorder.startRecording()
+                  editing = s.name
+                  listStatus = `Recording ${s.name}`
+                }}
+              >
+                Edit
+              </button>
+            {/if}
+          </li>
+        {/each}
+      </ul>
+      <p role="status" class="status">{listStatus}</p>
     </section>
 
     <section class="demo-section">
-      <h2>Usage</h2>
-      <pre class="code-block">{`import {
-  createHotkeys,
-  createHotkeyRecorder,
-  getHotkeyRegistrations,
-} from '@tanstack/svelte-hotkeys'
+      <h2>Validation</h2>
+      <p>
+        This recorder rejects a key without a modifier. Press
+        <kbd>{formatForDisplay('K')}</kbd>, then
+        <kbd>{formatForDisplay('Mod+Shift+K')}</kbd>.
+      </p>
+      <div class="buttons">
+        <button
+          type="button"
+          onclick={() => {
+            validated.startRecording()
+            validationStatus = 'Recording'
+          }}
+        >
+          Record
+        </button>
+      </div>
+      <p role="status" class="status">{validationStatus}</p>
+    </section>
 
-// Register shortcuts dynamically with meta
-createHotkeys(() =>
-  shortcuts.map((s) => ({
-    hotkey: s.hotkey,
-    callback: () => handleAction(s.id),
-    options: {
-      meta: { name: s.name, description: s.description },
-    },
-  })),
-)
+    <section class="demo-section">
+      <h2>Conflicts</h2>
+      <p>
+        This section registers <kbd>{formatForDisplay('Mod+K')}</kbd> for a
+        command palette. Record it, or <kbd>{formatForDisplay('Mod+S')}</kbd>
+        from the list above, to see the conflict. Then record
+        <kbd>{formatForDisplay('Mod+J')}</kbd>.
+      </p>
+      <div class="buttons">
+        <button
+          type="button"
+          onclick={() => {
+            conflictChecked.startRecording()
+            conflictsStatus = 'Recording'
+          }}
+        >
+          Record
+        </button>
+      </div>
+      <p role="status" class="status">{conflictsStatus}</p>
+    </section>
 
-// Read all registrations reactively
-const registrations = getHotkeyRegistrations()
-// registrations.hotkeys[0].options.meta?.name → 'Save'
-// registrations.hotkeys[0].triggerCount → 3`}</pre>
+    <section class="demo-section">
+      <h2>Record by</h2>
+      <p>
+        Press <kbd>{formatForDisplay('Shift+[Slash]')}</kbd> with each button to compare
+        what gets saved.
+      </p>
+      <div class="buttons">
+        <button
+          type="button"
+          onclick={() => {
+            byTypedKey.startRecording()
+            recordByStatus = 'Recording'
+          }}
+        >
+          Record what it types
+        </button>
+        <button
+          type="button"
+          onclick={() => {
+            byPosition.startRecording()
+            recordByStatus = 'Recording'
+          }}
+        >
+          Record key position
+        </button>
+      </div>
+      <p role="status" class="status">{recordByStatus}</p>
+    </section>
+
+    <section class="demo-section">
+      <h2>Cancel on blur</h2>
+      <p>
+        Start recording, switch to another app or tab, then come back and press
+        a key combination.
+      </p>
+      <div class="buttons">
+        <button
+          type="button"
+          onclick={() => {
+            cancelsOnBlur.startRecording()
+            blurStatus = 'Recording'
+          }}
+        >
+          Record (default)
+        </button>
+        <button
+          type="button"
+          onclick={() => {
+            keepsRecording.startRecording()
+            blurStatus = 'Recording'
+          }}
+        >
+          Record (cancelOnBlur: false)
+        </button>
+      </div>
+      <p role="status" class="status">{blurStatus}</p>
+    </section>
+
+    <section class="demo-section">
+      <h2>Record Tab</h2>
+      <p>
+        Start recording and press <kbd>{formatForDisplay('Tab')}</kbd> or
+        <kbd>{formatForDisplay('Shift+Tab')}</kbd>. With recordTab, press
+        <kbd>{formatForDisplay('Escape')}</kbd> to cancel.
+      </p>
+      <div class="buttons">
+        <button
+          type="button"
+          onclick={() => {
+            tabLeaves.startRecording()
+            tabStatus = 'Recording'
+          }}
+        >
+          Record (default)
+        </button>
+        <button
+          type="button"
+          onclick={() => {
+            tabRecords.startRecording()
+            tabStatus = 'Recording'
+          }}
+        >
+          Record (recordTab: true)
+        </button>
+      </div>
+      <p role="status" class="status">{tabStatus}</p>
     </section>
   </main>
 </div>

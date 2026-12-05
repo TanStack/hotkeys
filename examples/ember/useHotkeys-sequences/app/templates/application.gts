@@ -1,418 +1,173 @@
 import Component from '@glimmer/component'
 import { tracked } from '@glimmer/tracking'
-
+import { array } from '@ember/helper'
 import { on } from '@ember/modifier'
-
 import {
   defineHotkey,
   useFormatForDisplay,
-  useHotkey,
   useHotkeyRegistrations,
   useHotkeys,
 } from '@tanstack/ember-hotkeys'
 import type {
-  Hotkey,
+  EmberHotkeyDefinition,
   HotkeyRegistrationView,
-  HotkeyCallback,
 } from '@tanstack/ember-hotkeys'
-const eq = (a: unknown, b: unknown) => a === b
-const neq = (a: unknown, b: unknown) => a !== b
-const gt = (a: number, b: number) => a > b
-const and = (a: unknown, b: unknown) => a && b
-const or = <T, U>(a: T, b: U) => a || b
 
+// Sequence views carry matchedStepCount, the steps pressed so far in the
+// current attempt. Chord views don't.
 const progress = (reg: HotkeyRegistrationView) =>
   reg.kind === 'sequence'
-    ? `${reg.matchedStepCount}/${reg.hotkey.length}`
-    : '\u2014'
+    ? `${reg.matchedStepCount} of ${reg.hotkey.length}`
+    : 'chord'
 
-class App extends Component {
-  usage0 =
-    "get definitions() {\n  return [\n    defineHotkey({ hotkey: ['G', 'G'], callback: this.scrollToTop,\n      options: { meta: { name: 'Go to top' } } }),\n    defineHotkey({ hotkey: ['C', 'I', 'W'], callback: this.changeInnerWord,\n      options: { meta: { name: 'Change inner word' } } }),\n  ]\n}\nregistrations = useHotkeyRegistrations(this)\n\n<template>{{useHotkeys this.definitions}}</template>"
-  @tracked lastSequence: string | null = null
-  @tracked history: Array<string> = []
-  @tracked helloSequenceEnabled: boolean = true
-  toggleHello = () => (this.helloSequenceEnabled = !this.helloSequenceEnabled)
-  clearHistory = () => (this.history = [])
-  addToHistory = (action: string) => {
-    this.lastSequence = action
-    this.history = [...this.history.slice(-9), action]
-  }
-  get sequenceDefinitions() {
-    return [
-      defineHotkey({
-        hotkey: ['G', 'G'],
-        callback: () => this.addToHistory('gg → Go to top'),
-        options: {
-          meta: {
-            name: 'Go to top',
-            description: 'Scroll to the beginning of the document',
-          },
-        },
-      }),
-      defineHotkey({
-        hotkey: ['Shift+G'],
-        callback: () => this.addToHistory('G → Go to bottom'),
-        options: {
-          meta: {
-            name: 'Go to bottom',
-            description: 'Scroll to the end of the document',
-          },
-        },
-      }),
-      defineHotkey({
-        hotkey: ['D', 'D'],
-        callback: () => this.addToHistory('dd → Delete line'),
-        options: {
-          meta: { name: 'Delete line', description: 'Delete the current line' },
-        },
-      }),
-      defineHotkey({
-        hotkey: ['Y', 'Y'],
-        callback: () => this.addToHistory('yy → Yank (copy) line'),
-        options: {
-          meta: {
-            name: 'Yank line',
-            description: 'Copy the current line to clipboard',
-          },
-        },
-      }),
-      defineHotkey({
-        hotkey: ['D', 'W'],
-        callback: () => this.addToHistory('dw → Delete word'),
-        options: {
-          meta: {
-            name: 'Delete word',
-            description: 'Delete from cursor to end of word',
-          },
-        },
-      }),
-      defineHotkey({
-        hotkey: ['C', 'I', 'W'],
-        callback: () => this.addToHistory('ciw → Change inner word'),
-        options: {
-          meta: {
-            name: 'Change inner word',
-            description: 'Delete word under cursor and enter insert mode',
-          },
-        },
-      }),
-      defineHotkey({
-        hotkey: ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'],
-        callback: () => this.addToHistory('↑↑↓↓ → Konami code (partial)'),
-        options: {
-          timeout: 1500,
-          meta: {
-            name: 'Konami code',
-            description: 'Partial Konami code using arrow keys',
-          },
-        },
-      }),
-      defineHotkey({
-        hotkey: ['ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight'],
-        callback: () => this.addToHistory('←→←→ → Side to side!'),
-        options: {
-          timeout: 1500,
-          meta: {
-            name: 'Side to side',
-            description: 'Left-right-left-right arrow pattern',
-          },
-        },
-      }),
-      defineHotkey({
-        hotkey: ['H', 'E', 'L', 'L', 'O'],
-        callback: () => this.addToHistory('hello → Hello World!'),
-        options: {
-          enabled: this.helloSequenceEnabled,
-          meta: { name: 'Hello', description: 'Spell out hello to trigger' },
-        },
-      }),
-      defineHotkey({
-        hotkey: ['Shift+R', 'Shift+T'],
-        callback: () =>
-          this.addToHistory('⇧R ⇧T → Chained Shift+letter (2 steps)'),
-        options: {
-          meta: {
-            name: 'Chained Shift',
-            description: 'Two consecutive Shift+letter chords',
-          },
-        },
-      }),
-    ]
-  }
-  onEscape: HotkeyCallback = () => {
-    this.lastSequence = null
-    this.history = []
-  }
+export default class App extends Component {
+  formatForDisplay = useFormatForDisplay()
+  @tracked lastCommand = 'none'
+  @tracked vimEnabled = true
+  @tracked konamiCount = 0
+  @tracked konamiSteps = 0
+  @tracked sideCount = 0
+
+  toggleVim = (event: Event) =>
+    (this.vimEnabled = (event.target as HTMLInputElement).checked)
+
+  // Arrays are sequences, and chords can share the list. A sequence of
+  // letters counts as a character-key shortcut, so the checkbox gives users
+  // a way to turn the list off.
+  vimCommands: Array<EmberHotkeyDefinition> = [
+    {
+      hotkey: ['G', 'G'],
+      callback: () => (this.lastCommand = 'Go to top'),
+      options: { meta: { name: 'Go to top' } },
+    },
+    {
+      hotkey: 'Shift+G',
+      callback: () => (this.lastCommand = 'Go to bottom'),
+      options: { meta: { name: 'Go to bottom' } },
+    },
+    {
+      hotkey: ['D', 'D'],
+      callback: () => (this.lastCommand = 'Delete line'),
+      options: { meta: { name: 'Delete line' } },
+    },
+    {
+      hotkey: ['D', 'W'],
+      callback: () => (this.lastCommand = 'Delete word'),
+      options: { meta: { name: 'Delete word' } },
+    },
+    {
+      hotkey: ['C', 'I', 'W'],
+      callback: () => (this.lastCommand = 'Change inner word'),
+      options: { meta: { name: 'Change inner word' } },
+    },
+  ]
+
+  // useHotkeys gives every array item one type that fits any hotkey, so an
+  // item's callback `context` can be a chord or a sequence. defineHotkey
+  // types one definition by its hotkey and returns it unchanged. This hotkey
+  // is a sequence, so `context.parsedSequence` needs no kind check, and
+  // `requireReset` would be a type error because it applies only to chords.
+  konami = defineHotkey({
+    hotkey: ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'],
+    callback: (_event, context) => {
+      this.konamiCount++
+      this.konamiSteps = context.parsedSequence.length
+    },
+    // Allow 2 seconds between steps instead of the default 1 second.
+    options: { timeout: 2000, meta: { name: 'Konami code' } },
+  })
+
+  // A defined hotkey and an inline item can share one array.
+  arrowSequences: Array<EmberHotkeyDefinition> = [
+    this.konami,
+    {
+      hotkey: ['ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight'],
+      callback: () => this.sideCount++,
+      options: { meta: { name: 'Side to side' } },
+    },
+  ]
+
+  // Every registration on the page, chords and sequences.
+  registrations = useHotkeyRegistrations(this)
 
   <template>
-    {{useHotkeys this.sequenceDefinitions}}
-    {{useHotkey 'Escape' this.onEscape}}
+    {{! Named arguments hold options for every item. timeout reaches only
+        the sequences, so the Shift+G chord ignores it. }}
+    {{useHotkeys this.vimCommands timeout=1500 enabled=this.vimEnabled}}
+    {{useHotkeys this.arrowSequences}}
+
     <div class='app'>
       <header>
         <h1>Sequences with useHotkeys</h1>
         <p>
-          Register many multi-key sequences in one
-          <code>useHotkeys</code>
-          call by passing arrays of chords (like Vim commands). Keys must be
-          pressed within the timeout window (default: 1000ms).
+          Register several sequences, such as Vim commands, in one useHotkeys
+          call. Each key must follow the previous one within the timeout.
         </p>
       </header>
 
       <main>
         <section class='demo-section'>
-          <h2>Vim-Style Commands</h2>
-          <table class='sequence-table'>
-            <thead>
-              <tr>
-                <th>Sequence</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <kbd>g</kbd>
-                  <kbd>g</kbd>
-                </td>
-                <td>Go to top</td>
-              </tr>
-              <tr>
-                <td>
-                  <kbd>G</kbd>
-                  (Shift+G)
-                </td>
-                <td>Go to bottom</td>
-              </tr>
-              <tr>
-                <td>
-                  <kbd>d</kbd>
-                  <kbd>d</kbd>
-                </td>
-                <td>Delete line</td>
-              </tr>
-              <tr>
-                <td>
-                  <kbd>y</kbd>
-                  <kbd>y</kbd>
-                </td>
-                <td>Yank (copy) line</td>
-              </tr>
-              <tr>
-                <td>
-                  <kbd>d</kbd>
-                  <kbd>w</kbd>
-                </td>
-                <td>Delete word</td>
-              </tr>
-              <tr>
-                <td>
-                  <kbd>c</kbd>
-                  <kbd>i</kbd>
-                  <kbd>w</kbd>
-                </td>
-                <td>Change inner word</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-
-        <section class='demo-section'>
-          <h2>Fun Sequences</h2>
-          <div class='fun-sequences'>
-            <div class='sequence-card'>
-              <h3>Konami Code (Partial)</h3>
-              <p>
-                <kbd>↑</kbd>
-                <kbd>↑</kbd>
-                <kbd>↓</kbd>
-                <kbd>↓</kbd>
-              </p>
-              <span class='hint'>Use arrow keys within 1.5 seconds</span>
-            </div>
-            <div class='sequence-card'>
-              <h3>Side to Side</h3>
-              <p>
-                <kbd>←</kbd>
-                <kbd>→</kbd>
-                <kbd>←</kbd>
-                <kbd>→</kbd>
-              </p>
-              <span class='hint'>Arrow keys within 1.5 seconds</span>
-            </div>
-            <div class='sequence-card'>
-              <h3>Spell It Out</h3>
-              <p>
-                <kbd>h</kbd>
-                <kbd>e</kbd>
-                <kbd>l</kbd>
-                <kbd>l</kbd>
-                <kbd>o</kbd>
-              </p>
-              <span class='hint'>Type "hello" quickly</span>
-              <p class='sequence-toggle-status'>
-                This sequence is
-                <strong>{{if
-                    this.helloSequenceEnabled
-                    'enabled'
-                    'disabled'
-                  }}</strong>
-                .
-              </p>
-              <button type='button' {{on 'click' this.toggleHello}}>
-                {{if this.helloSequenceEnabled 'Disable' 'Enable'}}
-                sequence
-              </button>
-            </div>
-          </div>
-        </section>
-
-        {{#if this.lastSequence}}<div class='info-box success'>
-            <strong>Triggered:</strong>
-            {{this.lastSequence}}
-          </div>{{/if}}
-
-        <section class='demo-section'>
-          <h2>Input handling</h2>
+          <h2>Vim-style commands</h2>
+          <label>
+            <input
+              type='checkbox'
+              checked={{this.vimEnabled}}
+              {{on 'change' this.toggleVim}}
+            />
+            Enable Vim commands
+          </label>
           <p>
-            Sequences are not detected when typing in text inputs, textareas,
-            selects, or contenteditable elements. Button-type inputs (
-            <code>type="button"</code>,
-            <code>submit</code>,
-            <code>reset</code>) still receive sequences. Focus the input below and
-            try
-            <kbd>g</kbd>
-            <kbd>g</kbd>
+            Press
+            <kbd>{{this.formatForDisplay (array 'G' 'G')}}</kbd>,
+            <kbd>{{this.formatForDisplay 'Shift+G'}}</kbd>,
+            <kbd>{{this.formatForDisplay (array 'D' 'D')}}</kbd>,
+            <kbd>{{this.formatForDisplay (array 'D' 'W')}}</kbd>, or
+            <kbd>{{this.formatForDisplay (array 'C' 'I' 'W')}}</kbd>, with up
+            to 1.5 seconds between keys.
+          </p>
+          <p role='status'>Last command: {{this.lastCommand}}</p>
+        </section>
+
+        <section class='demo-section'>
+          <h2>Check one definition with defineHotkey</h2>
+          <p>
+            Press
+            <kbd>{{this.formatForDisplay
+                (array 'ArrowUp' 'ArrowUp' 'ArrowDown' 'ArrowDown')
+              }}</kbd>
             or
-            <kbd>h</kbd>
-            <kbd>e</kbd>
-            <kbd>l</kbd>
-            <kbd>l</kbd>
-            <kbd>o</kbd>
-            — nothing will trigger. Click outside to try again.
+            <kbd>{{this.formatForDisplay
+                (array 'ArrowLeft' 'ArrowRight' 'ArrowLeft' 'ArrowRight')
+              }}</kbd>.
           </p>
-          <input
-            type='text'
-            class='demo-input'
-            placeholder="Focus here – sequences won't trigger while typing..."
-          />
+          <p role='status'>Konami code: {{this.konamiCount}}{{#if this.konamiSteps}} ({{this.konamiSteps}} steps){{/if}}, Side to side: {{this.sideCount}}</p>
         </section>
 
         <section class='demo-section'>
-          <h2>Chained Shift+letter sequences</h2>
-          <p>
-            Each step is a chord: hold
-            <kbd>Shift</kbd>
-            and press a letter. You can press
-            <kbd>Shift</kbd>
-            alone between steps—those modifier-only presses do not reset progress,
-            so the next chord still counts.
-          </p>
-          <table class='sequence-table'>
+          <h2>List the registrations</h2>
+          <p role='status'>{{this.registrations.hotkeys.length}} hotkeys registered</p>
+          <table class='registrations-table'>
             <thead>
               <tr>
-                <th>Sequence</th>
-                <th>Action</th>
+                <th>Hotkey</th>
+                <th>Name</th>
+                <th>Progress</th>
+                <th>Fired</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>
-                  <kbd>Shift</kbd>+<kbd>r</kbd>
-                  then
-                  <kbd>Shift</kbd>+
-                  <kbd>t</kbd>
-                </td>
-                <td>Chained Shift+letter (2 steps)</td>
-              </tr>
+              {{#each this.registrations.hotkeys key='id' as |reg|}}
+                <tr>
+                  <td><kbd>{{this.formatForDisplay reg.hotkey}}</kbd></td>
+                  <td>{{reg.options.meta.name}}</td>
+                  <td>{{progress reg}}</td>
+                  <td>{{reg.triggerCount}}</td>
+                </tr>
+              {{/each}}
             </tbody>
           </table>
         </section>
-
-        <RegistrationsViewer />
-
-        <section class='demo-section'>
-          <h2>Usage</h2>
-          <pre class='code-block'>{{this.usage0}}</pre>
-        </section>
-
-        {{#if (gt this.history.length 0)}}<section class='demo-section'>
-            <h2>History</h2>
-            <ul class='history-list'>
-              {{#each this.history as |item i|}}<li>{{item}}</li>{{/each}}
-            </ul>
-            <button {{on 'click' this.clearHistory}}>Clear History</button>
-          </section>{{/if}}
-
-        <p class='hint'>
-          Press
-          <kbd>Escape</kbd>
-          to clear history
-        </p>
       </main>
-
     </div>
   </template>
 }
-
-class RegistrationsViewer extends Component {
-  formatForDisplay = useFormatForDisplay()
-  registrationsState = useHotkeyRegistrations(this)
-  get hotkeys() {
-    return this.registrationsState.hotkeys
-  }
-  <template>
-    <section class='demo-section'>
-      <h2>Live Registrations (useHotkeyRegistrations)</h2>
-      <p>
-        This table is rendered from
-        <code>useHotkeyRegistrations()</code>
-        — a reactive view of all registered hotkeys and sequences. Progress and
-        trigger counts update in real-time.
-      </p>
-
-      <table class='registrations-table'>
-        <thead>
-          <tr>
-            <th>Hotkey</th>
-            <th>Name</th>
-            <th>Description</th>
-            <th>Progress</th>
-            <th>Enabled</th>
-            <th>Triggers</th>
-          </tr>
-        </thead>
-        <tbody>
-          {{#each this.hotkeys key='id' as |reg|}}<tr>
-              <td>
-                <kbd>{{this.formatForDisplay reg.hotkey}}</kbd>
-              </td>
-              <td>{{or reg.options.meta.name '—'}}</td>
-              <td class='description-cell'>
-                {{or reg.options.meta.description '—'}}
-              </td>
-              <td>{{progress reg}}</td>
-              <td>
-                <span
-                  class={{if
-                    (neq reg.options.enabled false)
-                    'status-on'
-                    'status-off'
-                  }}
-                >
-                  {{if (neq reg.options.enabled false) 'yes' 'no'}}
-                </span>
-              </td>
-              <td class='trigger-count'>{{reg.triggerCount}}</td>
-            </tr>{{/each}}
-          {{#if (eq this.hotkeys.length 0)}}<tr>
-              <td colspan={{6}} class='hint'>
-                No hotkeys registered
-              </td>
-            </tr>{{/if}}
-        </tbody>
-      </table>
-    </section>
-  </template>
-}
-export default App

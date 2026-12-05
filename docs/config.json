@@ -2844,6 +2844,14 @@
               "to": "framework/react/examples/kitchen-sink"
             },
             {
+              "label": "App Hotkeys",
+              "to": "framework/react/examples/app-hotkeys"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/react/examples/accessibility"
+            },
+            {
               "label": "Scopes",
               "to": "framework/react/examples/scopes"
             },
@@ -2917,6 +2925,14 @@
               "to": "framework/preact/examples/kitchen-sink"
             },
             {
+              "label": "App Hotkeys",
+              "to": "framework/preact/examples/app-hotkeys"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/preact/examples/accessibility"
+            },
+            {
               "label": "Scopes",
               "to": "framework/preact/examples/scopes"
             },
@@ -2928,7 +2944,6 @@
               "label": "useHotkey (sequences)",
               "to": "framework/preact/examples/useHotkey-sequences"
             },
-
             {
               "label": "useHotkey (platforms and alternates)",
               "to": "framework/preact/examples/useHotkey-alternates"
@@ -2983,6 +2998,14 @@
               "to": "framework/solid/examples/kitchen-sink"
             },
             {
+              "label": "App Hotkeys",
+              "to": "framework/solid/examples/app-hotkeys"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/solid/examples/accessibility"
+            },
+            {
               "label": "Scopes",
               "to": "framework/solid/examples/scopes"
             },
@@ -2994,7 +3017,6 @@
               "label": "createHotkey (sequences)",
               "to": "framework/solid/examples/createHotkey-sequences"
             },
-
             {
               "label": "createHotkey (platforms and alternates)",
               "to": "framework/solid/examples/createHotkey-alternates"
@@ -3053,6 +3075,14 @@
               "to": "framework/angular/examples/kitchen-sink"
             },
             {
+              "label": "App Hotkeys",
+              "to": "framework/angular/examples/app-hotkeys"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/angular/examples/accessibility"
+            },
+            {
               "label": "Scopes",
               "to": "framework/angular/examples/scopes"
             },
@@ -3064,7 +3094,6 @@
               "label": "injectHotkey (sequences)",
               "to": "framework/angular/examples/injectHotkey-sequences"
             },
-
             {
               "label": "injectHotkey (platforms and alternates)",
               "to": "framework/angular/examples/injectHotkey-alternates"
@@ -3119,6 +3148,14 @@
               "to": "framework/vue/examples/kitchen-sink"
             },
             {
+              "label": "App Hotkeys",
+              "to": "framework/vue/examples/app-hotkeys"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/vue/examples/accessibility"
+            },
+            {
               "label": "Scopes",
               "to": "framework/vue/examples/scopes"
             },
@@ -3130,7 +3167,6 @@
               "label": "useHotkey (sequences)",
               "to": "framework/vue/examples/useHotkey-sequences"
             },
-
             {
               "label": "useHotkey (platforms and alternates)",
               "to": "framework/vue/examples/useHotkey-alternates"
@@ -3193,6 +3229,18 @@
               "to": "framework/lit/examples/kitchen-sink"
             },
             {
+              "label": "App Hotkeys",
+              "to": "framework/lit/examples/app-hotkeys"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/lit/examples/accessibility"
+            },
+            {
+              "label": "Scopes",
+              "to": "framework/lit/examples/scopes"
+            },
+            {
               "label": "hotkey",
               "to": "framework/lit/examples/hotkey"
             },
@@ -3200,7 +3248,6 @@
               "label": "hotkey (sequences)",
               "to": "framework/lit/examples/hotkey-sequences"
             },
-
             {
               "label": "hotkey (platforms and alternates)",
               "to": "framework/lit/examples/hotkey-alternates"
@@ -3239,6 +3286,14 @@
               "to": "framework/svelte/examples/kitchen-sink"
             },
             {
+              "label": "App Hotkeys",
+              "to": "framework/svelte/examples/app-hotkeys"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/svelte/examples/accessibility"
+            },
+            {
               "label": "Scopes",
               "to": "framework/svelte/examples/scopes"
             },
@@ -3250,7 +3305,6 @@
               "label": "create-hotkey (sequences)",
               "to": "framework/svelte/examples/create-hotkey-sequences"
             },
-
             {
               "label": "create-hotkey (platforms and alternates)",
               "to": "framework/svelte/examples/create-hotkey-alternates"
@@ -3305,6 +3359,18 @@
               "to": "framework/alpine/examples/kitchen-sink"
             },
             {
+              "label": "App Hotkeys",
+              "to": "framework/alpine/examples/app-hotkeys"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/alpine/examples/accessibility"
+            },
+            {
+              "label": "Scopes",
+              "to": "framework/alpine/examples/scopes"
+            },
+            {
               "label": "createHotkey",
               "to": "framework/alpine/examples/createHotkey"
             },
@@ -3312,7 +3378,6 @@
               "label": "createHotkey (sequences)",
               "to": "framework/alpine/examples/createHotkey-sequences"
             },
-
             {
               "label": "createHotkey (platforms and alternates)",
               "to": "framework/alpine/examples/createHotkey-alternates"
@@ -3359,6 +3424,18 @@
               "to": "framework/ember/examples/kitchen-sink"
             },
             {
+              "label": "App Hotkeys",
+              "to": "framework/ember/examples/app-hotkeys"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/ember/examples/accessibility"
+            },
+            {
+              "label": "Scopes",
+              "to": "framework/ember/examples/scopes"
+            },
+            {
               "label": "useHotkey",
               "to": "framework/ember/examples/useHotkey"
             },
@@ -3366,7 +3443,6 @@
               "label": "useHotkey (sequences)",
               "to": "framework/ember/examples/useHotkey-sequences"
             },
-
             {
               "label": "useHotkey (platforms and alternates)",
               "to": "framework/ember/examples/useHotkey-alternates"
@@ -3413,6 +3489,14 @@
               "to": "framework/octane/examples/kitchen-sink"
             },
             {
+              "label": "App Hotkeys",
+              "to": "framework/octane/examples/app-hotkeys"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/octane/examples/accessibility"
+            },
+            {
               "label": "Scopes",
               "to": "framework/octane/examples/scopes"
             },
@@ -3424,7 +3508,6 @@
               "label": "useHotkey (sequences)",
               "to": "framework/octane/examples/useHotkey-sequences"
             },
-
             {
               "label": "useHotkey (platforms and alternates)",
               "to": "framework/octane/examples/useHotkey-alternates"

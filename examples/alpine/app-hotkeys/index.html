@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TanStack Hotkeys | Alpine App Hotkeys</title>
+  </head>
+  <body>
+    <div x-data="app" class="app">
+      <header>
+        <h1>App Hotkeys</h1>
+        <p>
+          Declare every hotkey once with <code>defineAppHotkeys</code>, register
+          handlers by id, list them in a cheat sheet, and let users change them.
+        </p>
+      </header>
+
+      <main>
+        <section class="demo-section">
+          <h2>Register app hotkeys</h2>
+          <p>
+            Components register a handler for an app hotkey by its id. The
+            labels follow the hotkeys you change below.
+          </p>
+          <ul>
+            <li>
+              Save:
+              <kbd
+                x-text="(appHotkeys.value['doc.save'].hotkey && formatForDisplay(appHotkeys.value['doc.save'].hotkey)) || 'Unassigned'"
+              ></kbd>
+            </li>
+            <li>
+              Go to inbox:
+              <kbd
+                x-text="(appHotkeys.value['nav.inbox'].hotkey && formatForDisplay(appHotkeys.value['nav.inbox'].hotkey)) || 'Unassigned'"
+              ></kbd>
+            </li>
+            <li>
+              Archive:
+              <kbd
+                x-text="(appHotkeys.value['doc.archive'].hotkey && formatForDisplay(appHotkeys.value['doc.archive'].hotkey)) || 'Unassigned'"
+              ></kbd>
+            </li>
+          </ul>
+          <p
+            role="status"
+            x-text="lastAction ? `Last action: ${lastAction}` : 'No action yet'"
+          ></p>
+        </section>
+
+        <section class="demo-section">
+          <h2>Enabled getter and call-site meta</h2>
+          <p>
+            Type a note, then press
+            <kbd
+              x-text="(appHotkeys.value['doc.publish'].hotkey && formatForDisplay(appHotkeys.value['doc.publish'].hotkey)) || 'Unassigned'"
+            ></kbd
+            >. Publish does nothing while the note is empty.
+          </p>
+          <label>
+            Note
+            <textarea x-ref="note" rows="3"></textarea>
+          </label>
+          <p
+            role="status"
+            x-text="published ? `Published: ${published}` : 'Nothing published'"
+          ></p>
+        </section>
+
+        <section class="demo-section">
+          <h2>Run actions without a key press</h2>
+          <p>
+            Each button calls the registration's <code>trigger()</code>, which
+            runs its handler and returns whether it ran. It checks only
+            <code>enabled</code>.
+          </p>
+          <div class="toolbar">
+            <template x-for="reg in appRegistrations" :key="reg.id">
+              <button
+                type="button"
+                @click="run(reg)"
+                x-text="reg.options.meta?.name"
+              ></button>
+            </template>
+          </div>
+          <p role="status" x-text="result || 'No button clicked'"></p>
+        </section>
+
+        <section class="demo-section">
+          <h2>Cheat sheet</h2>
+          <p>
+            Lists every app hotkey, including ones no mounted component
+            registers, such as Archive before it has a hotkey.
+          </p>
+          <template x-for="group in groups" :key="group">
+            <div>
+              <h3 x-text="group"></h3>
+              <ul>
+                <template
+                  x-for="item in items.value.filter((item) => item.appHotkey.meta?.group === group)"
+                  :key="item.appHotkey.id"
+                >
+                  <li>
+                    <span x-text="`${item.appHotkey.meta?.name}: `"></span
+                    ><kbd
+                      x-text="(item.appHotkey.hotkey && formatForDisplay(item.appHotkey.hotkey)) || 'Unassigned'"
+                    ></kbd
+                    ><template x-if="item.isCustom"
+                      ><span> (custom)</span></template
+                    ><br /><small
+                      x-text="item.appHotkey.meta?.description"
+                    ></small>
+                  </li>
+                </template>
+              </ul>
+            </div>
+          </template>
+          <p
+            role="status"
+            x-text="`Customized: ${customCount} of ${items.value.length}`"
+          ></p>
+        </section>
+
+        <section class="demo-section">
+          <h2>Change hotkeys</h2>
+          <p>
+            Changes are saved to <code>localStorage</code> and survive a reload.
+            Only differences from the declared defaults are saved, so users who
+            never changed a hotkey get your new defaults.
+          </p>
+          <table>
+            <tbody>
+              <template x-for="item in items.value" :key="item.appHotkey.id">
+                <tr>
+                  <th scope="row" x-text="item.appHotkey.meta?.name"></th>
+                  <td>
+                    <kbd
+                      x-text="editing === item.appHotkey.id ? formatForDisplay(recorder.steps) || 'Press keys' : (item.appHotkey.hotkey && formatForDisplay(item.appHotkey.hotkey)) || 'Unassigned'"
+                    ></kbd>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      :disabled="recorder.isRecording"
+                      @click="change(item.appHotkey.id)"
+                    >
+                      Change
+                    </button>
+                    <button
+                      type="button"
+                      :disabled="recorder.isRecording || !item.isCustom"
+                      @click="reset(item.appHotkey.id)"
+                    >
+                      Reset
+                    </button>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+          <p>Saved: <code x-text="JSON.stringify(custom.value)"></code></p>
+          <button
+            type="button"
+            :disabled="recorder.isRecording"
+            @click="resetAll()"
+          >
+            Reset all
+          </button>
+          <p role="status" x-text="message"></p>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

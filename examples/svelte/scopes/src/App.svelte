@@ -1,47 +1,76 @@
 <script lang="ts">
-  import { HotkeysProvider } from '@tanstack/svelte-hotkeys'
-  import ActivityLog from './ActivityLog.svelte'
-  import DialogDemo from './DialogDemo.svelte'
-  import NestedDemo from './NestedDemo.svelte'
+  import {
+    HotkeysProvider,
+    createHotkey,
+    getFormatForDisplay,
+    getHotkeyScopesState,
+  } from '@tanstack/svelte-hotkeys'
+  import EnabledScopes from './EnabledScopes.svelte'
+  import ExclusiveScopes from './ExclusiveScopes.svelte'
+  import NestedScopes from './NestedScopes.svelte'
   import Palette from './Palette.svelte'
-  import ScopeFrame from './ScopeFrame.svelte'
-  import TabsDemo from './TabsDemo.svelte'
 
   // Every hotkey in this example is a plain `createHotkey` call with no
   // `scope` option. It registers in the scope of the nearest
-  // `HotkeysProvider` that sets one.
+  // `HotkeysProvider` that sets one, or in `global` when no provider above it
+  // sets a scope.
+
+  const formatForDisplay = getFormatForDisplay()
+  let helpOpened = $state(0)
+  // Under the root provider in Root.svelte, which sets no scope, so it's in
+  // `global`.
+  createHotkey('Alt+[KeyH]', () => helpOpened++)
+
+  // The hotkey manager's scope state, which updates as scopes change.
+  const scopes = getHotkeyScopesState()
+  // Sorted, because the order scopes activate in depends on the order the
+  // framework mounts components. `global` is always active and isn't listed.
+  const list = (names: ReadonlyArray<string>) =>
+    names.length > 0 ? [...names].sort().join(', ') : 'none'
 </script>
 
 <div class="app">
   <header>
     <h1>Hotkey scopes</h1>
     <p>
-      Each nested <code>HotkeysProvider</code> with a <code>scope</code> is a scope.
-      Its hotkeys fire while it is mounted and enabled. Open the hotkeys devtools
-      to see which scopes are active, suspended, or allowed.
+      Each <code>HotkeysProvider</code> with a <code>scope</code> groups the hotkeys
+      inside it. They fire while the provider is mounted and enabled, and no exclusive
+      scope suspends them.
     </p>
   </header>
-  <ScopeFrame>
+  <main>
+    <section class="demo-section">
+      <h2>Global scope</h2>
+      <p>
+        <kbd>{formatForDisplay('Alt+[KeyH]')}</kbd> opens help. It's in
+        <code>global</code>, which is always active. Only an exclusive scope
+        suspends it.
+      </p>
+      <p role="status">
+        Help opened {helpOpened}
+        {helpOpened === 1 ? 'time' : 'times'}
+      </p>
+    </section>
     <HotkeysProvider scope="palette">
-      <ScopeFrame scope="palette">
-        <Palette />
-      </ScopeFrame>
+      <Palette />
     </HotkeysProvider>
     <HotkeysProvider scope="document">
-      <ScopeFrame scope="document">
-        <NestedDemo />
-      </ScopeFrame>
+      <NestedScopes />
     </HotkeysProvider>
     <HotkeysProvider scope="mail">
-      <ScopeFrame scope="mail">
-        <TabsDemo />
-      </ScopeFrame>
+      <EnabledScopes />
     </HotkeysProvider>
     <HotkeysProvider scope="settings">
-      <ScopeFrame scope="settings">
-        <DialogDemo />
-      </ScopeFrame>
+      <ExclusiveScopes />
     </HotkeysProvider>
-    <ActivityLog />
-  </ScopeFrame>
+    <section class="demo-section">
+      <h2>Scope state</h2>
+      <div role="status">
+        <p>Active: {list(scopes.state.active)}</p>
+        <p>Exclusive: {scopes.state.exclusive ?? 'none'}</p>
+        <p>Allowed: {list(scopes.state.allowed)}</p>
+        <p>Suspended: {list(scopes.state.suspended)}</p>
+      </div>
+    </section>
+  </main>
 </div>

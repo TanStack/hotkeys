@@ -1,214 +1,180 @@
 import { Component, signal } from '@angular/core'
 import {
   injectFormatForDisplay,
-  injectHeldKeys,
   injectHotkeyRecorder,
-  injectHotkeyRegistrations,
   injectHotkeys,
 } from '@tanstack/angular-hotkeys'
 import type { Hotkey } from '@tanstack/angular-hotkeys'
 
-interface Shortcut {
-  id: string
-  name: string
-  description: string
-  /** A chord or a sequence; null when unassigned */
-  hotkey: Hotkey | null
+// A recorded hotkey as text: `Mod+S` for a chord, `G H` for a sequence. A
+// sequence is an array of chords, such as `['G', 'H']`.
+function hotkeyText(hotkey: Hotkey) {
+  return Array.isArray(hotkey) ? hotkey.join(' ') : hotkey
 }
-
-let nextId = 0
-function createId(): string {
-  return `shortcut_${++nextId}`
-}
-
-const INITIAL_SHORTCUTS: Array<Shortcut> = [
-  {
-    id: createId(),
-    name: 'Save',
-    description: 'Save the current document',
-    hotkey: 'Mod+S',
-  },
-  {
-    id: createId(),
-    name: 'Open (gg)',
-    description: 'Open the file browser',
-    hotkey: ['G', 'G'],
-  },
-  {
-    id: createId(),
-    name: 'New (dd)',
-    description: 'Create a new document',
-    hotkey: ['D', 'D'],
-  },
-  {
-    id: createId(),
-    name: 'Close',
-    description: 'Close the current tab',
-    hotkey: 'Mod+Shift+K',
-  },
-  {
-    id: createId(),
-    name: 'Undo (yy)',
-    description: 'Undo the last action',
-    hotkey: ['Y', 'Y'],
-  },
-  {
-    id: createId(),
-    name: 'Redo',
-    description: 'Redo the last undone action',
-    hotkey: 'Mod+Shift+G',
-  },
-]
 
 @Component({
   selector: 'app-root',
   standalone: true,
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css',
 })
 export class AppComponent {
-  shortcuts = signal<Array<Shortcut>>(INITIAL_SHORTCUTS)
-  editingId = signal<string | null>(null)
-  draftName = signal('')
-  draftDescription = signal('')
+  protected readonly formatForDisplay = injectFormatForDisplay()
 
-  readonly formatForDisplay = injectFormatForDisplay()
-  heldKeys = injectHeldKeys()
+  // Shortcut list
+  protected readonly listStatus = signal('Not recording')
+  protected readonly editing = signal<string | null>(null)
+  protected readonly shortcuts = signal<
+    Array<{ name: string; hotkey: Hotkey | null }>
+  >([
+    { name: 'Save', hotkey: 'Mod+S' },
+    { name: 'Go to inbox', hotkey: ['G', 'I'] },
+    { name: 'Go to settings', hotkey: ['G', 'S'] },
+  ])
 
-  private readonly recorder = injectHotkeyRecorder({
-    // Record up to four chords; Enter or the fourth chord commits.
-    maxSteps: 4,
+  // With `maxSteps: Infinity`, each chord adds a step and Enter saves. One
+  // step saves as a chord string such as 'Mod+S'; two or more save as a
+  // sequence such as ['G', 'H']. Backspace removes the last step, and on an
+  // empty recording calls `onClear`. Escape cancels. The callbacks read the
+  // `editing` signal when they run, so they see the current row.
+  protected readonly listRecorder = injectHotkeyRecorder({
+    maxSteps: Infinity,
     onRecord: (hotkey) => {
-      const id = this.editingId()
-      if (id) {
-        this.shortcuts.update((prev) =>
-          prev.map((s) =>
-            s.id === id
-              ? {
-                  ...s,
-                  hotkey,
-                  name: this.draftName(),
-                  description: this.draftDescription(),
-                }
-              : s,
-          ),
-        )
-        this.editingId.set(null)
-      }
+      const editing = this.editing()
+      this.shortcuts.update((prev) =>
+        prev.map((s) => (s.name === editing ? { ...s, hotkey } : s)),
+      )
+      this.listStatus.set(`${editing} is now ${hotkeyText(hotkey)}`)
+      this.editing.set(null)
     },
     onCancel: () => {
-      const id = this.editingId()
-      if (id) {
-        this.shortcuts.update((prev) => {
-          const shortcut = prev.find((s) => s.id === id)
-          if (shortcut && shortcut.hotkey === null) {
-            return prev.filter((s) => s.id !== id)
-          }
-          return prev
-        })
-      }
-      this.editingId.set(null)
+      this.listStatus.set(`${this.editing()} unchanged`)
+      this.editing.set(null)
     },
+    // The recorder only reports the clear; this app decides that clearing
+    // unbinds the shortcut.
     onClear: () => {
-      const id = this.editingId()
-      if (id) {
-        this.shortcuts.update((prev) =>
-          prev.map((s) =>
-            s.id === id
-              ? {
-                  ...s,
-                  hotkey: null,
-                  name: this.draftName(),
-                  description: this.draftDescription(),
-                }
-              : s,
-          ),
-        )
-        this.editingId.set(null)
-      }
+      const editing = this.editing()
+      this.shortcuts.update((prev) =>
+        prev.map((s) => (s.name === editing ? { ...s, hotkey: null } : s)),
+      )
+      this.listStatus.set(`${editing} cleared`)
+      this.editing.set(null)
     },
   })
 
-  readonly isRecording = this.recorder.isRecording
-  readonly recorderSteps = this.recorder.steps
+  // Max steps
+  protected readonly maxStepsStatus = signal('Not recording')
 
-  readonly registrations = injectHotkeyRegistrations()
+  // Recording saves by itself when it reaches `maxSteps`, here the second
+  // chord. Enter still saves a single chord before that.
+  protected readonly maxStepsRecorder = injectHotkeyRecorder({
+    maxSteps: 2,
+    onRecord: (hotkey) =>
+      this.maxStepsStatus.set(`Recorded ${hotkeyText(hotkey)}`),
+    onCancel: () => this.maxStepsStatus.set('Cancelled'),
+  })
+
+  // Commit keys
+  protected readonly commitStatus = signal('Not recording')
+
+  // The default, `commitKeys: 'enter'`: plain Enter saves the steps.
+  protected readonly enterSaves = injectHotkeyRecorder({
+    maxSteps: Infinity,
+    commitKeys: 'enter',
+    onRecord: (hotkey) =>
+      this.commitStatus.set(`Recorded ${hotkeyText(hotkey)}`),
+    onCancel: () => this.commitStatus.set('Cancelled'),
+  })
+
+  // With `commitKeys: 'none'`, Enter is recorded as a step, so a sequence
+  // can end in Enter. Save with `commitRecording()`, `idleTimeoutMs`, or
+  // `maxSteps` instead.
+  protected readonly enterRecords = injectHotkeyRecorder({
+    maxSteps: Infinity,
+    commitKeys: 'none',
+    onRecord: (hotkey) =>
+      this.commitStatus.set(`Recorded ${hotkeyText(hotkey)}`),
+    onCancel: () => this.commitStatus.set('Cancelled'),
+  })
+
+  // Idle timeout
+  protected readonly idleStatus = signal('Not recording')
+
+  // Saves one second after the last chord, so the user doesn't need Enter.
+  // Each new chord restarts the wait. Without it, a recording waits for
+  // Enter or `maxSteps`.
+  protected readonly idleRecorder = injectHotkeyRecorder({
+    maxSteps: Infinity,
+    idleTimeoutMs: 1000,
+    onRecord: (hotkey) => this.idleStatus.set(`Recorded ${hotkeyText(hotkey)}`),
+    onCancel: () => this.idleStatus.set('Cancelled'),
+  })
+
+  // Validation
+  protected readonly validationStatus = signal('Not recording')
+
+  // `validate` runs when the recording saves. Check `context.kind` before
+  // reading `parsedChord` (one step) or `parsedSequence` (two or more). A
+  // rejected recording keeps its steps, so the user can add a chord or press
+  // Backspace instead of starting over.
+  protected readonly validationRecorder = injectHotkeyRecorder({
+    maxSteps: Infinity,
+    validate: (_hotkey, context) =>
+      context.kind === 'sequence' ||
+      context.parsedChord.modifiers.length > 0 ||
+      'A single chord needs a modifier.',
+    onReject: ({ reason, message }) =>
+      this.validationStatus.set(
+        message ? `Rejected: ${message}` : `Rejected (${reason})`,
+      ),
+    onRecord: (hotkey) =>
+      this.validationStatus.set(`Recorded ${hotkeyText(hotkey)}`),
+    onCancel: () => this.validationStatus.set('Cancelled'),
+  })
+
+  // Conflicts
+  protected readonly conflictsStatus = signal('Not recording')
+
+  // `detectConflicts` rejects a recording that a registered hotkey already
+  // uses, including prefixes: a chord conflicts with a sequence that starts
+  // with it, so `G` conflicts with G I. A sequence conflicts with a chord
+  // equal to its first step. G H and G I don't conflict.
+  protected readonly conflictsRecorder = injectHotkeyRecorder({
+    maxSteps: Infinity,
+    detectConflicts: true,
+    onReject: ({ reason, hotkey, conflicts }) =>
+      this.conflictsStatus.set(
+        reason === 'conflict' && hotkey
+          ? `Rejected: ${hotkeyText(hotkey)} is used by ${conflicts
+              ?.map((c) => c.registration.options.meta?.name)
+              .join(', ')}`
+          : `Rejected (${reason})`,
+      ),
+    onRecord: (hotkey) =>
+      this.conflictsStatus.set(`Recorded ${hotkeyText(hotkey)}`),
+    onCancel: () => this.conflictsStatus.set('Cancelled'),
+  })
 
   constructor() {
-    // Register every shortcut, chords and sequences alike, with meta. A null
-    // hotkey registers nothing.
+    // The shortcuts are user data held in a signal, so mapping them into one
+    // `injectHotkeys` getter is the point here. Chords and sequences register
+    // the same way, and a null hotkey registers nothing. Mod+S would open the
+    // browser's Save dialog; a matched hotkey calls `preventDefault` by
+    // default. While any recorder is recording, these hotkeys pause.
     injectHotkeys(() =>
       this.shortcuts().map((s) => ({
         hotkey: s.hotkey,
-        callback: () => {
-          console.log(`${s.name} triggered:`, s.hotkey)
-        },
-        options: {
-          meta: { name: s.name, description: s.description },
-        },
+        callback: () => this.listStatus.set(`Ran ${s.name}`),
+        options: { meta: { name: s.name } },
       })),
     )
   }
 
-  handleEdit(id: string): void {
-    const shortcut = this.shortcuts().find((s) => s.id === id)
-    if (!shortcut) return
-    this.editingId.set(id)
-    this.draftName.set(shortcut.name)
-    this.draftDescription.set(shortcut.description)
-    this.recorder.startRecording()
-  }
-
-  handleSaveEditing(): void {
-    const id = this.editingId()
-    if (id) {
-      this.shortcuts.update((prev) =>
-        prev.map((s) =>
-          s.id === id
-            ? {
-                ...s,
-                name: this.draftName(),
-                description: this.draftDescription(),
-              }
-            : s,
-        ),
-      )
-      this.recorder.stopRecording()
-      this.editingId.set(null)
-    }
-  }
-
-  handleCancel(): void {
-    this.recorder.cancelRecording()
-  }
-
-  handleDelete(id: string): void {
-    this.shortcuts.update((prev) => prev.filter((s) => s.id !== id))
-  }
-
-  handleCreateNew(): void {
-    const newShortcut: Shortcut = {
-      id: createId(),
-      name: '',
-      description: '',
-      hotkey: null,
-    }
-    this.shortcuts.update((prev) => [...prev, newShortcut])
-    this.editingId.set(newShortcut.id)
-    this.draftName.set('')
-    this.draftDescription.set('')
-    this.recorder.startRecording()
-  }
-
-  onDraftNameInput(event: Event): void {
-    this.draftName.set((event.target as HTMLInputElement).value)
-  }
-
-  onDraftDescriptionInput(event: Event): void {
-    this.draftDescription.set((event.target as HTMLInputElement).value)
-  }
-
-  recordingStepsLabel(): string {
-    return this.formatForDisplay(this.recorder.steps())
+  protected edit(name: string) {
+    // Starting while already recording does nothing, so a click on another
+    // row moves the recording to that row.
+    this.listRecorder.startRecording()
+    this.editing.set(name)
+    this.listStatus.set(`Recording ${name}`)
   }
 }

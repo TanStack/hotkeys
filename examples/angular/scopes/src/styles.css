@@ -47,23 +47,6 @@ kbd {
   font-family: monospace;
   font-size: 13px;
 }
-.counter {
-  font-size: 28px;
-  font-weight: bold;
-  color: #0066cc;
-  margin: 16px 0;
-}
-.hint {
-  font-size: 13px;
-  color: #888;
-  font-style: italic;
-}
-.info-box {
-  background: #e3f2fd;
-  border-radius: 8px;
-  padding: 12px 16px;
-  margin: 20px 0;
-}
 button {
   background: #0066cc;
   color: white;
@@ -75,20 +58,6 @@ button {
 }
 button:hover {
   background: #0052a3;
-}
-button:disabled {
-  background: #aaa;
-  cursor: not-allowed;
-}
-.code-block {
-  background: #1e1e1e;
-  color: #d4d4d4;
-  padding: 16px;
-  border-radius: 8px;
-  overflow-x: auto;
-  font-size: 13px;
-  line-height: 1.5;
-  margin-top: 16px;
 }
 code {
   font-size: 13px;
@@ -116,12 +85,10 @@ button.secondary:hover {
   border: 1px solid #e5e5e5;
   border-radius: 8px;
 }
-.panel p {
-  margin: 4px 0 0;
-}
 .folders {
   display: grid;
   gap: 12px;
+  margin-bottom: 12px;
 }
 .folder {
   display: flex;
@@ -136,7 +103,7 @@ button.secondary:hover {
 .folder:hover {
   background: #eef4fb;
 }
-.folder[data-current='true'] {
+.folder[aria-pressed='true'] {
   border-color: #0066cc;
   background: #e3f2fd;
 }
@@ -167,82 +134,9 @@ button.secondary:hover {
   margin-top: 20px;
 }
 
-/* Activity */
-.log {
-  max-height: 240px;
-  overflow-y: auto;
-  background: #f8f9fa;
-  border-radius: 8px;
-  padding: 12px;
-  font-size: 14px;
-}
-.log-entry {
-  padding: 4px 0;
-  border-bottom: 1px solid #eee;
-}
-.log-entry:last-child {
-  border-bottom: none;
-}
-.log-scope {
-  display: inline-block;
-  min-width: 110px;
-  margin-right: 8px;
-  color: #0052a3;
-}
 button kbd {
   margin-left: 6px;
   background: rgba(255, 255, 255, 0.2);
   border-color: rgba(255, 255, 255, 0.4);
   color: white;
-}
-
-/* Provider boxes */
-.scope-frame {
-  min-width: 0;
-  margin: 0 0 24px;
-  padding: 16px;
-  border: 2px solid #90c2f0;
-  border-radius: 12px;
-}
-.scope-frame:last-child,
-.scope-frame > :last-child {
-  margin-bottom: 0;
-}
-.scope-frame > legend {
-  padding: 0 6px;
-  font-size: 13px;
-  color: #555;
-}
-.scope-frame[data-exclusive='true'] {
-  border-color: #6b3fa0;
-}
-.scope-frame[data-enabled='false'] {
-  border-style: dashed;
-  border-color: #c8c8c8;
-}
-.scope-frame[data-enabled='false'] > :not(legend) {
-  opacity: 0.6;
-}
-.scope-frame .scope-frame {
-  margin: 12px 0 0;
-}
-.folders .scope-frame {
-  margin: 0;
-  padding: 4px 8px 8px;
-}
-.dialog > .scope-frame {
-  margin: 0;
-}
-
-/* Angular host elements */
-app-scope-frame,
-app-palette,
-app-nested-demo,
-app-comment-box,
-app-tabs-demo,
-app-folder-pane,
-app-dialog-demo,
-app-steps,
-app-activity-log {
-  display: block;
 }

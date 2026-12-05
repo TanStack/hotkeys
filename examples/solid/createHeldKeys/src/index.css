@@ -12,6 +12,10 @@ body {
   margin: 0 auto;
   padding: 20px;
 }
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
 header h1 {
   margin: 0 0 10px;
   color: #0066cc;
@@ -52,10 +56,6 @@ kbd {
 kbd.large {
   font-size: 24px;
   padding: 8px 16px;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
 }
 .key-display {
   display: flex;
@@ -68,38 +68,10 @@ kbd.large {
   border-radius: 8px;
   padding: 20px;
 }
-.key-display .plus {
-  font-size: 24px;
-  color: #666;
-}
-.placeholder {
-  color: #999;
-  font-style: italic;
-}
-.stats {
-  text-align: center;
-  margin-top: 16px;
-  font-size: 16px;
-  color: #666;
-}
-.code-block {
-  background: #1e1e1e;
-  color: #d4d4d4;
-  padding: 16px;
-  border-radius: 8px;
-  overflow-x: auto;
-  font-size: 13px;
-}
 .history-list {
-  list-style: none;
-  padding: 0;
   margin: 0 0 16px;
 }
 .history-list li {
-  padding: 8px 12px;
-  background: #f0f0f0;
-  border-radius: 4px;
-  margin-bottom: 4px;
   font-family: monospace;
   font-size: 14px;
 }
@@ -110,4 +82,21 @@ button {
   padding: 10px 20px;
   border-radius: 6px;
   cursor: pointer;
+  font-size: 14px;
+}
+button:hover {
+  background: #0052a3;
+}
+.demo-section p {
+  margin: 0 0 12px;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+button kbd {
+  margin-left: 6px;
+  color: #333;
 }

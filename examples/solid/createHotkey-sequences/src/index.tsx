@@ -2,260 +2,243 @@
 
 import { render } from '@solidjs/web'
 import { TanStackDevtools } from '@tanstack/solid-devtools'
-import { createHotkey, HotkeysProvider } from '@tanstack/solid-hotkeys'
+import {
+  HotkeysProvider,
+  createFormatForDisplay,
+  createHotkey,
+  createHotkeyRegistrations,
+  getHotkeyManager,
+} from '@tanstack/solid-hotkeys'
 import { hotkeysDevtoolsPlugin } from '@tanstack/solid-hotkeys-devtools'
-import { createSignal, Show } from 'solid-js'
+import { createSignal } from 'solid-js'
 import './index.css'
 
+const devtoolsPlugins = [hotkeysDevtoolsPlugin()]
+
 function App() {
-  const [lastSequence, setLastSequence] = createSignal<string | null>(null)
-  const [history, setHistory] = createSignal<Array<string>>([])
-  const [helloSequenceEnabled, setHelloSequenceEnabled] = createSignal(true)
-  const addToHistory = (action: string) => {
-    setLastSequence(action)
-    setHistory((h) => [...h.slice(-9), action])
-  }
+  const formatForDisplay = createFormatForDisplay()
+  const [lastCommand, setLastCommand] = createSignal('none')
+  const [konamiCount, setKonamiCount] = createSignal(0)
+  const [helloEnabled, setHelloEnabled] = createSignal(true)
+  const [helloCount, setHelloCount] = createSignal(0)
+  const [saveCount, setSaveCount] = createSignal(0)
+  const [renameCount, setRenameCount] = createSignal(0)
+  const [runTestsCount, setRunTestsCount] = createSignal(0)
 
-  createHotkey(['G', 'G'], () => addToHistory('gg → Go to top'))
-  createHotkey(['Shift+G'], () => addToHistory('G → Go to bottom'))
-  createHotkey(['D', 'D'], () => addToHistory('dd → Delete line'))
-  createHotkey(['Y', 'Y'], () => addToHistory('yy → Yank (copy) line'))
-  createHotkey(['D', 'W'], () => addToHistory('dw → Delete word'))
-  createHotkey(['C', 'I', 'W'], () => addToHistory('ciw → Change inner word'))
+  // An array is a sequence: press each step in order, within 1 second of the
+  // step before it. `['D', 'D']` and `['D', 'W']` share a first step, and the
+  // second key decides which one fires.
+  createHotkey(['G', 'G'], () => setLastCommand('Go to top'))
+  // A one-step array is a plain chord, the same as `'Shift+G'`.
+  createHotkey(['Shift+G'], () => setLastCommand('Go to bottom'))
+  createHotkey(['D', 'D'], () => setLastCommand('Delete line'))
+  createHotkey(['Y', 'Y'], () => setLastCommand('Yank line'))
+  createHotkey(['D', 'W'], () => setLastCommand('Delete word'))
+  createHotkey(['C', 'I', 'W'], () => setLastCommand('Change inner word'))
 
+  // Sequences only: allow 1.5 seconds between steps instead of the default
+  // 1 second. A longer gap clears the progress, and the next ArrowUp starts
+  // over.
   createHotkey(
     ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'],
-    () => addToHistory('↑↑↓↓ → Konami code (partial)'),
+    () => setKonamiCount((c) => c + 1),
     { timeout: 1500 },
   )
 
-  createHotkey(
-    ['ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight'],
-    () => addToHistory('←→←→ → Side to side!'),
-    { timeout: 1500 },
-  )
-
+  // While `enabled` is false, the sequence stays registered but doesn't
+  // advance or fire, and H E L L O reach the page as plain keys. A sequence
+  // of letters counts as a character-key shortcut, so give users a way to
+  // turn it off. The options are an accessor so they follow the signal.
   createHotkey(
     ['H', 'E', 'L', 'L', 'O'],
-    () => addToHistory('hello → Hello World!'),
-    () => ({ enabled: helloSequenceEnabled() }),
+    () => setHelloCount((c) => c + 1),
+    () => ({ enabled: helloEnabled() }),
   )
 
-  createHotkey(['Shift+R', 'Shift+T'], () =>
-    addToHistory('⇧R ⇧T → Chained Shift+letter (2 steps)'),
+  // A 5 second timeout leaves time to click Reset progress between the two
+  // presses of Z.
+  createHotkey(['Z', 'Z'], () => setSaveCount((c) => c + 1), { timeout: 5000 })
+
+  // By default, a sequence whose first step types a character, such as
+  // `['G', 'G']`, doesn't advance while focus is in a text field.
+  // A sequence that starts with F2 still fires there, and the R that
+  // finishes it doesn't type into the field.
+  createHotkey(['F2', 'R'], () => setRenameCount((c) => c + 1))
+
+  // Each step is a chord. Shift can stay held between steps, and a Shift
+  // press on its own doesn't reset progress. `[KeyR]` and `[KeyT]` name
+  // physical keys, so the sequence fires on those positions on any layout.
+  createHotkey(['Shift+[KeyR]', 'Shift+[KeyT]'], () =>
+    setRunTestsCount((c) => c + 1),
   )
 
-  createHotkey('Escape', () => {
-    setLastSequence(null)
-    setHistory([])
-  })
+  // Every sequence's progress, from its registration. Show the one with the
+  // most steps matched. matchedStepCount is 0 when a sequence is idle, and
+  // resets on completion, a wrong key, or a timeout.
+  const registrations = createHotkeyRegistrations()
+  const pendingKeys = () => {
+    const pending = registrations()
+      .filter((reg) => reg.kind === 'sequence')
+      .sort((a, b) => b.matchedStepCount - a.matchedStepCount)
+      .at(0)
+    return pending?.matchedStepCount
+      ? formatForDisplay(pending.hotkey.slice(0, pending.matchedStepCount))
+      : 'none'
+  }
 
   return (
     <div class="app">
       <header>
         <h1>Sequences with createHotkey</h1>
         <p>
-          Register multi-key sequences (like Vim commands). Keys must be pressed
-          within the timeout window (default: 1000ms).
+          Pass an array of chords to createHotkey to register a sequence, such
+          as G then G in Vim. Each key must follow the previous one within the
+          timeout.
         </p>
       </header>
 
       <main>
         <section class="demo-section">
-          <h2>Vim-Style Commands</h2>
+          <h2>Vim-style commands</h2>
           <table class="sequence-table">
             <thead>
               <tr>
-                <th>Sequence</th>
-                <th>Action</th>
+                <th>Keys</th>
+                <th>Command</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>
-                  <kbd>g</kbd> <kbd>g</kbd>
+                  <kbd>{formatForDisplay(['G', 'G'])}</kbd>
                 </td>
                 <td>Go to top</td>
               </tr>
               <tr>
                 <td>
-                  <kbd>G</kbd> (Shift+G)
+                  <kbd>{formatForDisplay('Shift+G')}</kbd>
                 </td>
                 <td>Go to bottom</td>
               </tr>
               <tr>
                 <td>
-                  <kbd>d</kbd> <kbd>d</kbd>
+                  <kbd>{formatForDisplay(['D', 'D'])}</kbd>
                 </td>
                 <td>Delete line</td>
               </tr>
               <tr>
                 <td>
-                  <kbd>y</kbd> <kbd>y</kbd>
+                  <kbd>{formatForDisplay(['Y', 'Y'])}</kbd>
                 </td>
-                <td>Yank (copy) line</td>
+                <td>Yank line</td>
               </tr>
               <tr>
                 <td>
-                  <kbd>d</kbd> <kbd>w</kbd>
+                  <kbd>{formatForDisplay(['D', 'W'])}</kbd>
                 </td>
                 <td>Delete word</td>
               </tr>
               <tr>
                 <td>
-                  <kbd>c</kbd> <kbd>i</kbd> <kbd>w</kbd>
+                  <kbd>{formatForDisplay(['C', 'I', 'W'])}</kbd>
                 </td>
                 <td>Change inner word</td>
               </tr>
             </tbody>
           </table>
+          <p role="status">Last command: {lastCommand()}</p>
         </section>
 
         <section class="demo-section">
-          <h2>Fun Sequences</h2>
-          <div class="fun-sequences">
-            <div class="sequence-card">
-              <h3>Konami Code (Partial)</h3>
-              <p>
-                <kbd>↑</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↓</kbd>
-              </p>
-              <span class="hint">Use arrow keys within 1.5 seconds</span>
-            </div>
-            <div class="sequence-card">
-              <h3>Side to Side</h3>
-              <p>
-                <kbd>←</kbd> <kbd>→</kbd> <kbd>←</kbd> <kbd>→</kbd>
-              </p>
-              <span class="hint">Arrow keys within 1.5 seconds</span>
-            </div>
-            <div class="sequence-card">
-              <h3>Spell It Out</h3>
-              <p>
-                <kbd>h</kbd> <kbd>e</kbd> <kbd>l</kbd> <kbd>l</kbd> <kbd>o</kbd>
-              </p>
-              <span class="hint">Type "hello" quickly</span>
-              <p class="sequence-toggle-status">
-                This sequence is{' '}
-                <strong>
-                  {helloSequenceEnabled() ? 'enabled' : 'disabled'}
-                </strong>
-                .
-              </p>
-              <button
-                type="button"
-                onClick={() => setHelloSequenceEnabled(!helloSequenceEnabled())}
-              >
-                {helloSequenceEnabled() ? 'Disable' : 'Enable'} sequence
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <Show when={lastSequence()}>
-          <div class="info-box success">
-            <strong>Triggered:</strong> {lastSequence()}
-          </div>
-        </Show>
-
-        <section class="demo-section">
-          <h2>Input handling</h2>
+          <h2>Set the time between steps</h2>
           <p>
-            Sequences are not detected when typing in text inputs, textareas,
-            selects, or contenteditable elements. Button-type inputs (
-            <code>type="button"</code>, <code>submit</code>, <code>reset</code>)
-            still receive sequences. Focus the input below and try <kbd>g</kbd>{' '}
-            <kbd>g</kbd> or <kbd>h</kbd>
-            <kbd>e</kbd>
-            <kbd>l</kbd>
-            <kbd>l</kbd>
-            <kbd>o</kbd> — nothing will trigger. Click outside to try again.
+            Press{' '}
+            <kbd>
+              {formatForDisplay([
+                'ArrowUp',
+                'ArrowUp',
+                'ArrowDown',
+                'ArrowDown',
+              ])}
+            </kbd>{' '}
+            with up to 1.5 seconds between keys.
           </p>
-          <input
-            type="text"
-            class="demo-input"
-            placeholder="Focus here – sequences won't trigger while typing..."
-          />
+          <p role="status">Konami code: {konamiCount()}</p>
         </section>
 
         <section class="demo-section">
-          <h2>Chained Shift+letter sequences</h2>
+          <h2>Turn a sequence on and off</h2>
+          <label>
+            <input
+              type="checkbox"
+              checked={helloEnabled()}
+              onChange={(e) => setHelloEnabled(e.currentTarget.checked)}
+            />{' '}
+            Enable the hello sequence
+          </label>
           <p>
-            Each step is a chord: hold <kbd>Shift</kbd> and press a letter. You
-            can press <kbd>Shift</kbd> alone between steps—those modifier-only
-            presses do not reset progress, so the next chord still counts.
+            Type <kbd>{formatForDisplay(['H', 'E', 'L', 'L', 'O'])}</kbd>.
           </p>
-          <table class="sequence-table">
-            <thead>
-              <tr>
-                <th>Sequence</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <kbd>Shift</kbd>+<kbd>r</kbd> then <kbd>Shift</kbd>+
-                  <kbd>t</kbd>
-                </td>
-                <td>Chained Shift+letter (2 steps)</td>
-              </tr>
-            </tbody>
-          </table>
+          <p role="status">Hello: {helloCount()}</p>
         </section>
 
         <section class="demo-section">
-          <h2>Usage</h2>
-          <pre class="code-block">{`import { createHotkey } from '@tanstack/solid-hotkeys'
-
-function VimEditor() {
-  createHotkey(['G', 'G'], () => {
-    scrollToTop()
-  })
-
-  createHotkey(
-    ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'],
-    () => activateCheatMode(),
-    { timeout: 1500 }
-  )
-
-  createHotkey(['C', 'I', 'W'], () => {
-    changeInnerWord()
-  })
-
-  createHotkey(['Shift+R', 'Shift+T'], () => {
-    doSomething()
-  })
-}`}</pre>
+          <h2>Show and reset progress</h2>
+          <p>
+            Press <kbd>{formatForDisplay('Z')}</kbd> once, then reset before the
+            second <kbd>{formatForDisplay('Z')}</kbd>. Any other sequence in
+            progress shows here too.
+          </p>
+          {/* A click isn't a key press, so it can't cancel a sequence the way
+              a wrong key does. resetSequenceProgress clears every sequence
+              in progress. */}
+          <button
+            type="button"
+            onClick={() => getHotkeyManager().resetSequenceProgress()}
+          >
+            Reset progress
+          </button>
+          <p role="status">
+            Pending: {pendingKeys()}, Save and quit: {saveCount()}
+          </p>
         </section>
 
-        <Show when={history().length > 0}>
-          <section class="demo-section">
-            <h2>History</h2>
-            <ul class="history-list">
-              {history().map((item, i) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-            <button onClick={() => setHistory([])}>Clear History</button>
-          </section>
-        </Show>
+        <section class="demo-section">
+          <h2>Typing in a text field</h2>
+          <p>
+            Type <kbd>{formatForDisplay(['G', 'G'])}</kbd> in the field: it
+            types text and doesn't go to top. Press{' '}
+            <kbd>{formatForDisplay(['F2', 'R'])}</kbd> in the field to rename.
+          </p>
+          <label>
+            Notes <input type="text" class="demo-input" />
+          </label>
+          <p role="status">Rename: {renameCount()}</p>
+        </section>
 
-        <p class="hint">
-          Press <kbd>Escape</kbd> to clear history
-        </p>
+        <section class="demo-section">
+          <h2>Hold Shift between steps</h2>
+          <p>
+            Press{' '}
+            <kbd>{formatForDisplay(['Shift+[KeyR]', 'Shift+[KeyT]'])}</kbd>.
+            Shift can stay down between the two keys.
+          </p>
+          <p role="status">Run tests: {runTestsCount()}</p>
+        </section>
       </main>
 
-      <TanStackDevtools plugins={[hotkeysDevtoolsPlugin()]} />
+      <TanStackDevtools plugins={devtoolsPlugins} />
     </div>
   )
 }
 
-const root = document.getElementById('root')!
 render(
   () => (
+    // To change the default timeout for every sequence, pass
+    // `defaultOptions={{ hotkey: { timeout: 1500 } }}` to HotkeysProvider.
     <HotkeysProvider>
       <App />
     </HotkeysProvider>
   ),
-  root,
+  document.getElementById('root')!,
 )
