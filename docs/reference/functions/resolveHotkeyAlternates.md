@@ -9,7 +9,7 @@ title: resolveHotkeyAlternates
 function resolveHotkeyAlternates<T>(hotkey, platform?): PlatformHotkeyEntries<NonNullable<T>>[];
 ```
 
-Defined in: alternates.ts:30
+Defined in: [alternates.ts:30](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/alternates.ts#L30)
 
 Resolves the alternates of a hotkey object for one platform: the hotkeys
 that fire the same callback besides the one `resolvePlatformHotkey`
