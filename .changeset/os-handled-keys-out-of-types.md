@@ -14,7 +14,7 @@
 
 Breaking: hotkey string types no longer accept keys that the operating system or the keyboard firmware handles before a page sees them:
 
-- `PrintScreen` and `[PrintScreen]`. Desktops take it for screenshots, and Windows reports only its release, so no hotkey with it could fire there.
+- `PrintScreen` and `[PrintScreen]`. Desktops take it for screenshots, and Windows reports only its release, so a chord with it can't fire there.
 - `Fn`, `FnLock`, `[Fn]`, and `[FnLock]`. The keyboard firmware handles them.
 - `Super`, `Hyper`, `[Super]`, and `[Hyper]`. These are modifier keys, and browsers report the Super key as `Meta`.
 - `Power`, `WakeUp`, `Eject`, and their codes, and `Standby` with its code, `[Sleep]`. The operating system handles them.

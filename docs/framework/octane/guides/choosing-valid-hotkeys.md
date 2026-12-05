@@ -182,7 +182,7 @@ The operating system or the keyboard firmware handles a few keys before a page d
 - `Super` and `Hyper`. These are modifiers, and browsers report the Super key as `Meta`.
 - `Power`, `WakeUp`, `Standby`, `Eject`, and `[Sleep]`. The operating system handles them.
 
-Their physical codes, such as `[PrintScreen]`, are left out too. A string from storage that names one of these keys still matches at runtime.
+Their physical codes, such as `[PrintScreen]`, are left out too. A string from storage that uses one of these keys as its key, such as `'PrintScreen'` or `'[Fn]'`, still matches at runtime as before. `Super` and `Hyper` were never modifiers in a hotkey string, so `Super+S` matches nothing. Write the Super key as `Meta`.
 
 ### Chords that can't fire on some layouts
 

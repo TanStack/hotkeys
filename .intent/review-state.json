@@ -26292,123 +26292,123 @@
       ]
     },
     "source:docs/framework/react/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "76f8f07f3f74602248a9e3ab52e28b7f2e3aa3c43cd1fe43048b559f6f4a8dbb",
+      "fingerprint": "595cd423ee7d5b3f418afd521026725b255f310e6e1a9cc2de8f02ab1aaed0c7",
       "snapshot": {
-        "docs/framework/react/guides/choosing-valid-hotkeys.md": "db8875f87f8a56533bd3e0af1c48335793c3e2d6be728780b21f0c1eaa8fbf6d"
+        "docs/framework/react/guides/choosing-valid-hotkeys.md": "ad86f41d5be6f4dd10fce20e9b6036b30693e413aa0dbbd47e0d9f1c509531bc"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "b88f10203252388781253563ffbc47f336998e1c",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/react/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/react/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
       ]
     },
     "source:docs/framework/alpine/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "c7eaf5622acf02f0b0389e9c592843c42dbba440eb6231487a16b2d979a5db6e",
+      "fingerprint": "5043ba3630b35621143e987330bdc6544222108b9b804bb3e8bc99d4808f7852",
       "snapshot": {
-        "docs/framework/alpine/guides/choosing-valid-hotkeys.md": "a91a59257b0a88516f99f479943a59f614254e629180737637989b52b5962d63"
+        "docs/framework/alpine/guides/choosing-valid-hotkeys.md": "42659ed70bdecdefb639fa52fcd444b73953d2122ab5e5d628b2f7f3eb2a0080"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "b88f10203252388781253563ffbc47f336998e1c",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/alpine/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
       ]
     },
     "source:docs/framework/angular/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "bf7551c46b306656b40b61193fb5d8a6dd7eb7ebec1fee842b3afc4fb86b79c1",
+      "fingerprint": "60b27122f99dddcbc494bfb5fa657d8c1141f8b6f2c2eaffde1cac4f38b668e3",
       "snapshot": {
-        "docs/framework/angular/guides/choosing-valid-hotkeys.md": "5b9bd06dfd2ccc65dcc519de3f6c7681172f9f7094591f312bface532384f405"
+        "docs/framework/angular/guides/choosing-valid-hotkeys.md": "a1ef5723d8a8ec2e2bc43f6357de6ba1b88e1d87af981216fc6de72f3478b76d"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "b88f10203252388781253563ffbc47f336998e1c",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/angular/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
       ]
     },
     "source:docs/framework/ember/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "78a270e237305988837275248be279ba8532749f1b4890fbf70cb36440af1e13",
+      "fingerprint": "defa8f810bee09933bfe0497394a720ddece50faf282c77d272c7f328cefad53",
       "snapshot": {
-        "docs/framework/ember/guides/choosing-valid-hotkeys.md": "db41629fb69665ba1ef10542ccc6ea6f23f66df0e17b030d4cb8f805b4f8b824"
+        "docs/framework/ember/guides/choosing-valid-hotkeys.md": "d353bf0d40c8ca210a7873a2f271e82f181a58b930dc04663dfd236a3f2dcf09"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "b88f10203252388781253563ffbc47f336998e1c",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/ember/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
       ]
     },
     "source:docs/framework/lit/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "de8e716007297bf113d78f1cd04dd865e77aea46c0c038714614aae85b3f3a13",
+      "fingerprint": "032a062ab6faf6eda799cf398466d83a4a0723089721e93694c1a9b24aade0e3",
       "snapshot": {
-        "docs/framework/lit/guides/choosing-valid-hotkeys.md": "4d0524c215fefdf0342e65874ab487e46a6d1601cae0463b5f4e567d7ba9f7bc"
+        "docs/framework/lit/guides/choosing-valid-hotkeys.md": "39273b90d090c67a81d3723b710078c6df0b394101912cc10ef2b813191d0b61"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "b88f10203252388781253563ffbc47f336998e1c",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/lit/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
       ]
     },
     "source:docs/framework/octane/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "aa87c000f76eea26f11d2d3da9ab0fc087ccb9b392c8a79781f4229cfecd618a",
+      "fingerprint": "92cd4b20d4bed4341ef54127215b2b301df753c0915a8bb3936d561c0e7d0bde",
       "snapshot": {
-        "docs/framework/octane/guides/choosing-valid-hotkeys.md": "bed4b067f4e5b1fb97af57c12c452b6ac4cd86c08597ddb6738ca5c927e5e732"
+        "docs/framework/octane/guides/choosing-valid-hotkeys.md": "fc90b6e3aec03a4c4eeed080d2efb6a931b568872947415b814ef4f7420ed641"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "b88f10203252388781253563ffbc47f336998e1c",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/octane/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
       ]
     },
     "source:docs/framework/preact/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "5250e9de3de8d746a5f32fe68d6a256099ea0d5d27c609c1b5278f3aa94a0132",
+      "fingerprint": "f324bdcfe88ccffe5bb3189e14fd7e26b59c5653848ffc2e83cba781f2a385d1",
       "snapshot": {
-        "docs/framework/preact/guides/choosing-valid-hotkeys.md": "06e82021fc984d78fd00d644a571a7a8c082d88e98fd79411e1bebc168703b80"
+        "docs/framework/preact/guides/choosing-valid-hotkeys.md": "c863a2ba5c8c837590eeb75fe58eeea6de7f5bf4794119de1c9338c83e1ae499"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "b88f10203252388781253563ffbc47f336998e1c",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/preact/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
       ]
     },
     "source:docs/framework/solid/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "ef78d72e5fb921ff3c9e9bd084bc16793e32d6af6cd8d9600bb2f42f1b4b665a",
+      "fingerprint": "d653bdea5a9a2dfe9fd8d759e75e19b67011013b3b5f52ed176a162129508d06",
       "snapshot": {
-        "docs/framework/solid/guides/choosing-valid-hotkeys.md": "76f58f6dbd9ef66bad57204156f74d8f4b72279a4be0f946805439acf43e58b5"
+        "docs/framework/solid/guides/choosing-valid-hotkeys.md": "9c90e6489d3de1e7f7f6d6e08f9dd312457436c051c4d25a8b81aaee0ad8f6d0"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "b88f10203252388781253563ffbc47f336998e1c",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/solid/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
       ]
     },
     "source:docs/framework/svelte/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "6a003d7d09e55c26e28cc694148d6471377b96f4a44abc8e7d3d585c5d4cf2a2",
+      "fingerprint": "010603734e6b745be43442030d7a7df3bbb9eeb7deb303ce514e9ffb84f93611",
       "snapshot": {
-        "docs/framework/svelte/guides/choosing-valid-hotkeys.md": "3b41fd70f60fa53c31bf3f2f7f88ba0b0369c590f42326578d0c1a9c8fde0691"
+        "docs/framework/svelte/guides/choosing-valid-hotkeys.md": "d04c33db5663c2bdb5c248580a4014e85d677a53489f2709cfa22305c32f293a"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "b88f10203252388781253563ffbc47f336998e1c",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/svelte/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
       ]
     },
     "source:docs/framework/vue/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "e2766533fa75866104b6b80fb37a90c15cdab1f384711fb14390c9de73fa4e08",
+      "fingerprint": "c5326644b367c312ccf75ebbd45a4ae9b92cfecd3e8b5741792cba2403ce56c9",
       "snapshot": {
-        "docs/framework/vue/guides/choosing-valid-hotkeys.md": "53b300eeed1ace1b6a823c95f988c16a6db7f7c70bc01facebd39ec3f6fec81c"
+        "docs/framework/vue/guides/choosing-valid-hotkeys.md": "e81daf08b4a3d7996b7d1b06d5a186c01f754427254bef7b621452c0affe7f93"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "b88f10203252388781253563ffbc47f336998e1c",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/vue/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
       ]
     },
     "source:packages/hotkeys/src/key-sets/_all.ts": {
