@@ -9,6 +9,6 @@ title: AppHotkeyId
 type AppHotkeyId = keyof RegisteredAppHotkeys & string;
 ```
 
-Defined in: [app-hotkeys.ts:423](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L423)
+Defined in: [app-hotkeys.ts:447](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L447)
 
 Ids of the registered app hotkeys.

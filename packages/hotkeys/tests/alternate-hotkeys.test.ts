@@ -1,0 +1,507 @@
+import { keydown, keyup } from '@tanstack/hotkeys-test-utils'
+import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest'
+import {
+  AppHotkeysStore,
+  HotkeyManager,
+  defineAppHotkeys,
+  formatForDisplay,
+  isCustomHotkey,
+  resolveHotkeyAlternates,
+  resolvePlatformHotkey,
+  toHotkeyRegistrationView,
+} from '../src'
+import { createHotkeyBindings, prepareHotkeyDefinitions } from '../src/adapter'
+import type {
+  Hotkey,
+  HotkeyCallbackContext,
+  HotkeyChordCallbackContext,
+  HotkeyPlatform,
+  HotkeySequenceCallbackContext,
+  RegisterableHotkey,
+} from '../src'
+
+function press(key: string, init: KeyboardEventInit = {}) {
+  keydown({ key, ...init, target: document })
+  keyup({ key, ...init, target: document })
+}
+
+function registered(manager: HotkeyManager) {
+  return [...manager.registrations.state.values()].map(
+    (registration) => registration.hotkey,
+  )
+}
+
+const redo = {
+  default: 'Mod+Y',
+  mac: 'Mod+Shift+Z',
+  alternates: [{ default: 'Mod+Shift+Z', mac: null }],
+} as const
+
+afterEach(() => {
+  HotkeyManager.resetInstance()
+  vi.restoreAllMocks()
+})
+
+describe('resolveHotkeyAlternates', () => {
+  it('returns the alternates for the platform', () => {
+    expect(resolveHotkeyAlternates(redo, 'windows')).toEqual(['Mod+Shift+Z'])
+    expect(resolveHotkeyAlternates(redo, 'mac')).toEqual([])
+    expect(
+      resolveHotkeyAlternates(
+        { default: 'Mod+K', alternates: ['/', ['G', 'S']] },
+        'mac',
+      ),
+    ).toEqual(['/', ['G', 'S']])
+  })
+
+  it('leaves out an alternate equal to the primary or to an earlier one', () => {
+    expect(
+      resolveHotkeyAlternates(
+        {
+          default: 'Mod+Y',
+          mac: 'Mod+Shift+Z',
+          alternates: ['Mod+Shift+Z', 'Mod+J', { key: 'J', mod: true }],
+        },
+        'mac',
+      ),
+    ).toEqual(['Mod+J'])
+  })
+
+  it('returns none for a hotkey without alternates', () => {
+    expect(resolveHotkeyAlternates('Mod+S', 'mac')).toEqual([])
+    expect(resolveHotkeyAlternates(['G', 'G'], 'mac')).toEqual([])
+    expect(resolveHotkeyAlternates({ default: 'Mod+Y' }, 'mac')).toEqual([])
+    expect(resolveHotkeyAlternates(null, 'mac')).toEqual([])
+  })
+
+  it('keeps the primary out of the alternates', () => {
+    expect(resolvePlatformHotkey(redo, 'windows')).toBe('Mod+Y')
+    expect(resolvePlatformHotkey(redo, 'mac')).toBe('Mod+Shift+Z')
+  })
+})
+
+describe('HotkeyManager with alternates', () => {
+  it('fires the callback for the primary and for each alternate', () => {
+    const manager = HotkeyManager.getInstance()
+    const callback = vi.fn()
+    manager.register(
+      { default: 'Space', alternates: ['K', 'MediaPlayPause'] },
+      callback,
+    )
+    expect(registered(manager)).toEqual(['Space', 'K', 'MediaPlayPause'])
+
+    press(' ')
+    press('k')
+    press('MediaPlayPause')
+    expect(callback.mock.calls.map((call) => call[1].hotkey)).toEqual([
+      'Space',
+      'K',
+      'MediaPlayPause',
+    ])
+  })
+
+  it('resolves an alternate per platform like the primary', () => {
+    const on = (platform: HotkeyPlatform) => {
+      HotkeyManager.resetInstance()
+      const manager = HotkeyManager.getInstance()
+      manager.register(redo, () => {}, { platform })
+      return registered(manager)
+    }
+    expect(on('windows')).toEqual(['Mod+Y', 'Mod+Shift+Z'])
+    expect(on('linux')).toEqual(['Mod+Y', 'Mod+Shift+Z'])
+    expect(on('mac')).toEqual(['Mod+Shift+Z'])
+  })
+
+  it('registers a duplicate once', () => {
+    const manager = HotkeyManager.getInstance()
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    manager.register(
+      { default: 'Mod+Y', mac: 'Mod+Shift+Z', alternates: ['Mod+Shift+Z'] },
+      () => {},
+      { platform: 'mac' },
+    )
+    expect(registered(manager)).toEqual(['Mod+Shift+Z'])
+    expect(warn).not.toHaveBeenCalled()
+  })
+
+  it('registers the alternates of a platform without a primary', () => {
+    const manager = HotkeyManager.getInstance()
+    manager.register(
+      { default: null, mac: 'Mod+,', alternates: ['F12'] },
+      () => {},
+      { platform: 'windows' },
+    )
+    expect(registered(manager)).toEqual(['F12'])
+  })
+
+  it('registers a chord and a sequence from one call', () => {
+    vi.useFakeTimers()
+    const manager = HotkeyManager.getInstance()
+    const callback = vi.fn()
+    manager.register({ default: 'Mod+K', alternates: [['G', 'S']] }, callback, {
+      platform: 'mac',
+      timeout: 500,
+      requireReset: true,
+    })
+    const [chord, sequence] = [...manager.registrations.state.values()]
+    expect(chord).toMatchObject({ kind: 'chord', hotkey: 'Mod+K' })
+    expect(chord!.options).toMatchObject({ requireReset: true })
+    expect(chord!.options).not.toHaveProperty('timeout')
+    expect(sequence).toMatchObject({ kind: 'sequence', hotkey: ['G', 'S'] })
+    expect(sequence!.options).toMatchObject({ timeout: 500 })
+    expect(sequence!.options).not.toHaveProperty('requireReset')
+
+    press('g')
+    press('s')
+    expect(callback).toHaveBeenCalledTimes(1)
+    expect(callback.mock.calls[0]![1]).toMatchObject({
+      kind: 'sequence',
+      hotkey: ['G', 'S'],
+    })
+    vi.useRealTimers()
+  })
+
+  it('updates and removes every registration through one handle', () => {
+    const manager = HotkeyManager.getInstance()
+    const first = vi.fn()
+    const second = vi.fn()
+    const handle = manager.register(
+      { default: 'Space', alternates: ['K'] },
+      first,
+    )
+    expect(handle.isActive).toBe(true)
+
+    handle.callback = second
+    press('k')
+    expect(first).not.toHaveBeenCalled()
+    expect(second).toHaveBeenCalledTimes(1)
+
+    handle.setOptions({ enabled: false })
+    press(' ')
+    press('k')
+    expect(second).toHaveBeenCalledTimes(1)
+
+    handle.setOptions({ enabled: true })
+    expect(handle.trigger()).toBe(true)
+    expect(second).toHaveBeenCalledTimes(2)
+
+    handle.unregister()
+    expect(manager.registrations.state.size).toBe(0)
+    expect(handle.isActive).toBe(false)
+  })
+
+  it('names the object and the alternates in registration views', () => {
+    const manager = HotkeyManager.getInstance()
+    const hotkey = { default: 'Space', alternates: ['K'] } as const
+    manager.register(hotkey, () => {})
+    const views = [...manager.registrations.state.values()].map(
+      toHotkeyRegistrationView,
+    )
+    expect(views.map((view) => view.platformHotkeys)).toEqual([hotkey, hotkey])
+    expect(views.map((view) => view.isAlternate)).toEqual([undefined, true])
+  })
+
+  it('removes the registrations made before a conflict error', () => {
+    const manager = HotkeyManager.getInstance()
+    manager.register('K', () => {})
+    expect(() =>
+      manager.register({ default: 'Space', alternates: ['K'] }, () => {}, {
+        conflictBehavior: 'error',
+      }),
+    ).toThrow()
+    expect(registered(manager)).toEqual(['K'])
+  })
+
+  it('finds a registration by its primary, an alternate, or the object', () => {
+    const manager = HotkeyManager.getInstance()
+    const hotkey = { default: 'Space', alternates: ['K'] } as const
+    manager.register(hotkey, () => {})
+    expect(manager.isRegistered('Space')).toBe(true)
+    expect(manager.isRegistered('K')).toBe(true)
+    expect(manager.isRegistered(hotkey)).toBe(true)
+    expect(manager.isRegistered({ default: 'J', alternates: ['K'] })).toBe(true)
+    expect(manager.isRegistered('J')).toBe(false)
+    expect(manager.hasActiveRegistration(hotkey)).toBe(true)
+  })
+
+  it('registers alternates written without a default, which the types reject', () => {
+    const manager = HotkeyManager.getInstance()
+    manager.register({ alternates: ['K'] } as never, () => {})
+    expect(registered(manager)).toEqual(['K'])
+  })
+
+  it('ignores an empty list of alternates', () => {
+    const manager = HotkeyManager.getInstance()
+    manager.register({ default: 'Space', alternates: [] }, () => {})
+    expect(registered(manager)).toEqual(['Space'])
+  })
+})
+
+describe('formatting a hotkey with alternates', () => {
+  it('formats the primary', () => {
+    expect(
+      formatForDisplay(
+        { default: 'Mod+K', alternates: ['/'] },
+        { platform: 'windows' },
+      ),
+    ).toBe('Ctrl+K')
+    expect(formatForDisplay(redo, { platform: 'windows' })).toBe('Ctrl+Y')
+  })
+})
+
+describe('app hotkeys with alternates', () => {
+  const appHotkeys = defineAppHotkeys({
+    'edit.redo': {
+      hotkey: {
+        default: 'Mod+Y',
+        mac: 'Mod+Shift+Z',
+        alternates: [{ default: ['Mod+Shift+Z'], mac: null }],
+      },
+      options: { requireReset: true },
+    },
+    'media.toggle': { hotkey: { default: 'Space', alternates: ['K', ['M']] } },
+    'search.open': {
+      hotkey: { default: 'Mod+K', alternates: [['G', 'S']] },
+      options: { timeout: 500, requireReset: true },
+    },
+    'help.open': { hotkey: { default: null, alternates: ['F1'] } },
+    'doc.save': { hotkey: 'Mod+S' },
+  })
+
+  it('keeps the object and collapses one-step sequences', () => {
+    expect(appHotkeys['edit.redo'].hotkey).toEqual(redo)
+    expect(appHotkeys['media.toggle'].hotkey).toEqual({
+      default: 'Space',
+      alternates: ['K', 'M'],
+    })
+    expect(appHotkeys['search.open'].defaultHotkey).toEqual({
+      default: 'Mod+K',
+      alternates: [['G', 'S']],
+    })
+  })
+
+  it('registers the primary and the alternates through an adapter', () => {
+    const store = new AppHotkeysStore(appHotkeys, { platform: 'windows' })
+    const bindings = createHotkeyBindings()
+    bindings.update(
+      prepareHotkeyDefinitions(
+        [{ hotkey: appHotkeys['edit.redo'], callback: () => {} }],
+        { appHotkeysStore: store, defaults: { platform: 'windows' } },
+      ),
+    )
+    const registrations = [
+      ...HotkeyManager.getInstance().registrations.state.values(),
+    ]
+    expect(registrations.map((registration) => registration.hotkey)).toEqual([
+      'Mod+Y',
+      'Mod+Shift+Z',
+    ])
+    expect(
+      registrations.map((registration) => registration.options.appHotkeyId),
+    ).toEqual(['edit.redo', 'edit.redo'])
+    bindings.destroy()
+    expect(HotkeyManager.getInstance().registrations.state.size).toBe(0)
+  })
+
+  it('is bound while the platform has a primary or an alternate', () => {
+    const status = (id: string) =>
+      new AppHotkeysStore(appHotkeys, { platform: 'mac' })
+        .getList([])
+        .find((item) => item.appHotkey.id === id)!.status
+    expect(status('help.open')).toBe('inactive')
+    expect(status('edit.redo')).toBe('inactive')
+  })
+
+  it('finds conflicts with an alternate', () => {
+    const conflicts = (platform: HotkeyPlatform, hotkey: Hotkey) =>
+      new AppHotkeysStore(appHotkeys, { platform })
+        .findConflicts('doc.save', hotkey)
+        .map((appHotkey) => appHotkey.id)
+    expect(conflicts('windows', 'Mod+Shift+Z')).toEqual(['edit.redo'])
+    expect(conflicts('windows', 'K')).toEqual(['media.toggle'])
+    expect(conflicts('windows', 'G')).toEqual(['search.open'])
+    expect(conflicts('windows', 'F1')).toEqual(['help.open'])
+    expect(conflicts('windows', 'Mod+J')).toEqual([])
+  })
+
+  it('replaces the primary and the alternates with a custom hotkey', () => {
+    const store = new AppHotkeysStore(appHotkeys, { platform: 'windows' })
+    store.setCustomHotkey('media.toggle', 'P')
+    expect(store.get('media.toggle')!.hotkey).toBe('P')
+
+    const bindings = createHotkeyBindings()
+    bindings.update(
+      prepareHotkeyDefinitions(
+        [{ hotkey: appHotkeys['media.toggle'], callback: () => {} }],
+        { appHotkeysStore: store },
+      ),
+    )
+    expect(registered(HotkeyManager.getInstance())).toEqual(['P'])
+    bindings.destroy()
+  })
+
+  it('keeps a custom hotkey equal to the primary, which drops the alternates', () => {
+    const store = new AppHotkeysStore(appHotkeys, { platform: 'windows' })
+    store.setCustomHotkey('media.toggle', 'Space')
+    expect(store.customHotkeys).toEqual({ 'media.toggle': 'Space' })
+    expect(isCustomHotkey(store.get('media.toggle')!, 'windows')).toBe(true)
+    // Without alternates on this platform, the primary alone is the default.
+    const mac = new AppHotkeysStore(appHotkeys, { platform: 'mac' })
+    mac.setCustomHotkey('edit.redo', 'Mod+Shift+Z')
+    expect(mac.customHotkeys).toEqual({})
+  })
+})
+
+describe('types of a hotkey with alternates', () => {
+  it('is a registerable hotkey', () => {
+    expectTypeOf(redo).toExtend<RegisterableHotkey>()
+    expectTypeOf<{
+      default: 'Mod+K'
+      alternates: ['/', { key: 'F'; mod: true }, ['G', 'S']]
+    }>().toExtend<RegisterableHotkey>()
+    expectTypeOf<{
+      default: null
+      alternates: []
+    }>().toExtend<RegisterableHotkey>()
+    expectTypeOf<{ alternates: ['K'] }>().not.toExtend<RegisterableHotkey>()
+    expectTypeOf<{
+      default: 'X'
+      alternates: 'K'
+    }>().not.toExtend<RegisterableHotkey>()
+    expectTypeOf<{
+      default: 'X'
+      alternates: ['Mdo+K']
+    }>().not.toExtend<RegisterableHotkey>()
+    expectTypeOf<{
+      default: 'X'
+      alternates: [{ default: 'K'; alternates: ['J'] }]
+    }>().not.toExtend<RegisterableHotkey>()
+    expectTypeOf<{
+      key: 'S'
+      alternates: ['K']
+    }>().not.toExtend<RegisterableHotkey>()
+  })
+
+  it('keeps the literal types of an inline hotkey when resolving it', () => {
+    expectTypeOf(
+      resolveHotkeyAlternates(
+        { default: 'Space', alternates: ['K', ['G', 'S']] },
+        'mac',
+      ),
+      // The entries of the whole object, the first hotkey included.
+    ).toEqualTypeOf<Array<'Space' | 'K' | readonly ['G', 'S']>>()
+    expectTypeOf(
+      resolvePlatformHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, 'mac'),
+    ).toEqualTypeOf<'Mod+Y' | 'Mod+Shift+Z' | null>()
+    // A label for each, with no cast.
+    expect(
+      resolveHotkeyAlternates(
+        { default: 'Space', alternates: ['K', ['G', 'S']] },
+        'mac',
+      ).map((alternate) => formatForDisplay(alternate)),
+    ).toEqual(['K', 'G S'])
+  })
+
+  it('types the callback and the options by every binding', () => {
+    const check = () => {
+      const manager = HotkeyManager.getInstance()
+      manager.register(
+        { default: 'Space', alternates: ['K', { key: 'J' }] },
+        (_event, context) => {
+          expectTypeOf(context).toEqualTypeOf<HotkeyChordCallbackContext>()
+        },
+        { requireReset: true },
+      )
+      manager.register(
+        { default: ['G', 'G'], alternates: [['G', 'T']] },
+        (_event, context) => {
+          expectTypeOf(context).toEqualTypeOf<HotkeySequenceCallbackContext>()
+        },
+        { timeout: 500 },
+      )
+      manager.register(
+        { default: 'Mod+K', alternates: [['G', 'S']] },
+        (_event, context) => {
+          expectTypeOf(context).toEqualTypeOf<HotkeyCallbackContext>()
+        },
+        { timeout: 500, requireReset: true },
+      )
+      manager.register(
+        {
+          default: 'Mod+Y',
+          alternates: [{ default: ['G', 'R'], mac: null }],
+        },
+        (_event, context) => {
+          expectTypeOf(context).toEqualTypeOf<HotkeyCallbackContext>()
+        },
+        { timeout: 500 },
+      )
+      manager.register(
+        { default: 'Space', alternates: ['K'] },
+        () => {},
+        // @ts-expect-error timeout applies only to sequences
+        { timeout: 500 },
+      )
+    }
+    expect(check).toBeTypeOf('function')
+  })
+
+  it('rejects an invalid hotkey object', () => {
+    const check = () => {
+      const manager = HotkeyManager.getInstance()
+      // @ts-expect-error there is no default
+      manager.register({ alternates: ['K'] }, () => {})
+      // @ts-expect-error alternates is a list
+      manager.register({ default: 'X', alternates: 'K' }, () => {})
+      // @ts-expect-error not a hotkey
+      manager.register({ default: 'X', alternates: ['Mdo+K'] }, () => {})
+      manager.register(
+        // @ts-expect-error an alternate has no alternates
+        { default: 'X', alternates: [{ default: 'K', alternates: ['J'] }] },
+        () => {},
+      )
+      manager.register(
+        // @ts-expect-error an alternate per platform needs a default
+        { default: 'X', alternates: [{ mac: 'K' }] },
+        () => {},
+      )
+      manager.register(
+        // @ts-expect-error macos is not a platform
+        { default: 'X', alternates: [{ default: 'K', macos: 'J' }] },
+        () => {},
+      )
+      // @ts-expect-error a chord object has no alternates
+      manager.register({ key: 'S', alternates: ['K'] }, () => {})
+      defineAppHotkeys({
+        // @ts-expect-error not a hotkey
+        a: { hotkey: { default: 'X', alternates: ['Mdo+K'] } },
+        // @ts-expect-error an alternate per platform needs a default
+        b: { hotkey: { default: 'X', alternates: [{ mac: 'K' }] } },
+        c: {
+          hotkey: {
+            default: 'X',
+            // @ts-expect-error an alternate has no alternates
+            alternates: [{ default: 'K', alternates: ['J'] }],
+          },
+        },
+        d: {
+          hotkey: {
+            default: 'X',
+            // @ts-expect-error macos is not a platform
+            alternates: [{ default: 'K', macos: 'J' }],
+          },
+        },
+        e: {
+          hotkey: { default: 'Space', alternates: ['K'] },
+          // @ts-expect-error timeout applies only to sequences
+          options: { timeout: 1 },
+        },
+        f: {
+          hotkey: { default: 'Space', alternates: [['G', 'S']] },
+          options: { timeout: 1, requireReset: true },
+        },
+      })
+    }
+    expect(check).toBeTypeOf('function')
+  })
+})

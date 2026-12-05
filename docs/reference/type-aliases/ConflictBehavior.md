@@ -9,7 +9,7 @@ title: ConflictBehavior
 type ConflictBehavior = "warn" | "error" | "allow";
 ```
 
-Defined in: [hotkey.types.ts:422](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L422)
+Defined in: [hotkey.types.ts:493](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L493)
 
 Behavior when registering a hotkey/sequence that conflicts with an existing registration.
 

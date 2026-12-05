@@ -116,6 +116,19 @@ describe('app hotkeys', () => {
       injectHotkey(['G', 'G'], () => {}, { timeout: 500 })
       // @ts-expect-error macos is not a platform
       injectHotkey({ default: 'Mod+Y', macos: 'Mod+J' }, () => {})
+      injectHotkey(
+        { default: 'Mod+B', alternates: ['Mod+I', ['G', 'P']] },
+        () => {},
+        { timeout: 500, requireReset: true },
+      )
+      injectHotkey(
+        { default: 'Mod+U', alternates: ['Mod+E'] },
+        () => {},
+        // @ts-expect-error timeout applies only to sequences
+        { timeout: 500 },
+      )
+      // @ts-expect-error `default` is required
+      injectHotkey({ alternates: ['Mod+L'] }, () => {})
       // @ts-expect-error timeout applies only to sequences
       injectHotkey('Mod+F', () => {}, { timeout: 500 })
       // @ts-expect-error requireReset applies only to chords

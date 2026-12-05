@@ -1,3 +1,4 @@
+import { resolveHotkeys } from './_alternates'
 import { setAppHotkeysStoreFactory } from './_app-hotkeys-factory'
 import { hotkeySteps } from './_chord'
 import { GLOBAL_SCOPE } from './_constants'
@@ -8,11 +9,7 @@ import { createStore } from './_store'
 import { getHotkeyManager } from './hotkey-manager'
 import { areHotkeysEqual } from './match'
 import { simplifyHotkey } from './parse'
-import {
-  detectPlatform,
-  isPlatformHotkeys,
-  resolvePlatformHotkey,
-} from './platform'
+import { detectPlatform, isPlatformHotkeys } from './platform'
 import { validateHotkey } from './validate'
 import type { Store } from './_store'
 import type {
@@ -127,10 +124,10 @@ type AllowedOptions<THotkey> =
       ? AppHotkeyOptions
       : THotkey extends string | UncheckedHotkey
         ? AppHotkeyChordOptions
-        : AllowedEntryOptions<Exclude<THotkey[keyof THotkey], null | undefined>>
+        : AllowedEntryOptions<PlatformHotkeyEntries<THotkey>>
 
-// Every entry of a hotkey per platform must take the option, so mixed kinds
-// and an object of only `null` take both kinds' options.
+// Every entry of a hotkey object must take the option, its alternates too,
+// so mixed kinds and an object of only `null` take both kinds' options.
 type AllowedEntryOptions<TEntry> = [TEntry] extends [never]
   ? AppHotkeyOptions
   : [TEntry] extends [ReadonlyArray<unknown>]
@@ -154,12 +151,19 @@ interface UncheckedHotkey {
   readonly [uncheckedHotkey]: true
 }
 
-/** A hotkey per platform before `defineAppHotkeys` checks its entries. */
-type UncheckedPlatformHotkeys = {
+/** The entries of a hotkey object before `defineAppHotkeys` checks them. */
+type UncheckedPlatformEntries = {
   readonly [K in HotkeyPlatform | 'default']?:
     | string
     | ReadonlyArray<string>
     | null
+}
+
+/** A hotkey object before `defineAppHotkeys` checks its entries. */
+type UncheckedPlatformHotkeys = UncheckedPlatformEntries & {
+  readonly alternates?: ReadonlyArray<
+    string | ReadonlyArray<string> | UncheckedPlatformEntries
+  >
 }
 
 /**
@@ -262,22 +266,42 @@ type IsValidEntry<THotkey> = [THotkey] extends [null]
         : false
 
 /**
- * Whether a hotkey per platform is valid: it names only platforms and
- * `default`, it names all three platforms or a `default`, and every entry is
- * a valid chord, sequence, or `null`.
+ * Whether a hotkey object is valid: it names only platforms, `default`, and
+ * `alternates`, it has a `default`, every entry is a valid chord, sequence,
+ * or `null`, and every alternate is a valid chord, sequence, or object of
+ * entries.
  */
 type IsValidPlatformHotkeys<THotkey> = [
   // The keys of every member of a union, not only the keys they share.
   THotkey extends unknown ? keyof THotkey : never,
-] extends [HotkeyPlatform | 'default']
-  ? [THotkey] extends [
-      { default: unknown } | { mac: unknown; windows: unknown; linux: unknown },
-    ]
-    ? [
-        { [K in keyof THotkey]: IsValidEntry<THotkey[K]> }[keyof THotkey],
-      ] extends [true]
-      ? true
-      : false
+] extends [HotkeyPlatform | 'default' | 'alternates']
+  ? [IsValidPlatformEntries<THotkey>] extends [true]
+    ? [THotkey] extends [{ alternates: infer TAlternates }]
+      ? [TAlternates] extends [ReadonlyArray<infer TAlternate>]
+        ? [
+            TAlternate extends string | ReadonlyArray<unknown>
+              ? IsValidEntry<TAlternate>
+              : TAlternate extends object
+                ? keyof TAlternate extends HotkeyPlatform | 'default'
+                  ? IsValidPlatformEntries<TAlternate>
+                  : false
+                : false,
+          ] extends [true]
+          ? true
+          : false
+        : false
+      : true
+    : false
+  : false
+
+/** Whether an object has a `default` and only valid entries. */
+type IsValidPlatformEntries<THotkey> = [THotkey] extends [{ default: unknown }]
+  ? [
+      {
+        [K in Exclude<keyof THotkey, 'alternates'>]: IsValidEntry<THotkey[K]>
+      }[Exclude<keyof THotkey, 'alternates'>],
+    ] extends [true]
+    ? true
     : false
   : false
 
@@ -458,15 +482,8 @@ export function defineAppHotkeys<
     definitions as Record<string, AppHotkeyInput>,
   )) {
     const declared = input.hotkey
-    const hotkey = isPlatformHotkeys(declared)
-      ? // Kept as an object: the platform is not known at module scope.
-        (Object.fromEntries(
-          Object.entries(declared).map(([platform, entry]) => [
-            platform,
-            entry && simplifyHotkey(entry as Hotkey),
-          ]),
-        ) as PlatformHotkeys<Hotkey>)
-      : declared && simplifyHotkey(declared)
+    // Kept as an object: the platform is not known at module scope.
+    const hotkey = simplifyBinding(declared)
     result[id] = {
       '~appHotkey': true,
       id,
@@ -478,6 +495,19 @@ export function defineAppHotkeys<
     }
   }
   return result as DefinedAppHotkeys<T>
+}
+
+/** Collapses the one-step sequences of a hotkey, an entry, or an alternate. */
+function simplifyBinding(hotkey: AppHotkeyBinding): AppHotkeyBinding {
+  if (!isPlatformHotkeys(hotkey)) return hotkey && simplifyHotkey(hotkey)
+  return Object.fromEntries(
+    Object.entries(hotkey).map(([key, entry]) => [
+      key,
+      key === 'alternates'
+        ? (entry as ReadonlyArray<AppHotkeyBinding>).map(simplifyBinding)
+        : simplifyBinding(entry as Hotkey | null),
+    ]),
+  ) as unknown as PlatformHotkeys<Hotkey>
 }
 
 /**
@@ -505,10 +535,13 @@ function hotkeysEqual(
   right: AppHotkeyBinding,
   platform: HotkeyPlatform,
 ): boolean {
-  const a = resolvePlatformHotkey(left, platform)
-  const b = resolvePlatformHotkey(right, platform)
-  if (a === null || b === null) return a === b
-  return areHotkeysEqual(a, b, platform)
+  // With alternates, each hotkey in order.
+  const a = resolveHotkeys(left, platform)
+  const b = resolveHotkeys(right, platform)
+  return (
+    a.length === b.length &&
+    a.every((hotkey, index) => areHotkeysEqual(hotkey, b[index]!, platform))
+  )
 }
 
 /** Whether an app hotkey's effective hotkey differs from its default. */
@@ -872,12 +905,13 @@ export class AppHotkeysStore<T extends AppHotkeys = AppHotkeys> {
       recordedWith?.events ?? (recordedWith?.event && [recordedWith.event])
     const platform = this.platform
     return Object.values(this.store.state.appHotkeys).filter((other) => {
-      const theirs = resolvePlatformHotkey(other.hotkey, platform)
       return (
         other.id !== id &&
-        theirs !== null &&
         scopesOverlap(self, other) &&
-        hotkeysOverlap(candidate, theirs, platform, events)
+        // Its hotkey for the platform, or any of its alternates.
+        resolveHotkeys(other.hotkey, platform).some((theirs) =>
+          hotkeysOverlap(candidate, theirs, platform, events),
+        )
       )
     })
   }
@@ -967,7 +1001,7 @@ export class AppHotkeysStore<T extends AppHotkeys = AppHotkeys> {
       return {
         appHotkey: appHotkey as T[keyof T],
         status:
-          resolvePlatformHotkey(appHotkey.hotkey, this.platform) === null
+          resolveHotkeys(appHotkey.hotkey, this.platform).length === 0
             ? 'unbound'
             : registered.length === 0
               ? 'inactive'

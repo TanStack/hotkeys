@@ -357,6 +357,74 @@ describe('shared devtools registrations', () => {
     expect(ui.querySelector('[data-platform-entries]')).toBeNull()
   })
 
+  it('lists the alternates of each platform and marks the alternate rows', () => {
+    const manager = HotkeyManager.getInstance()
+    const redo = manager.register(
+      {
+        default: 'Mod+Y',
+        mac: 'Mod+Shift+Z',
+        alternates: [{ default: 'Mod+Shift+Z', mac: null }, ['G', 'R']],
+      },
+      () => {},
+      options,
+    )
+    const play = manager.register(
+      { default: 'Space', alternates: ['K'] },
+      () => {},
+      options,
+    )
+    const text = (element: Element) => element.textContent?.replace(/\s+/g, ' ')
+    const rows = (ui: HTMLElement, section: string) =>
+      Array.from(ui.querySelectorAll(`${section} .platformBreakdownRow`), text)
+    const badges = (ui: HTMLElement, badge: string) =>
+      Array.from(
+        ui.querySelectorAll('.hotkeyRow'),
+        (row) => row.querySelectorAll(badge).length,
+      )
+
+    let ui = mount(redo.id)
+    expect(rows(ui, '[data-platform-entries]')).toEqual([
+      'macOS⇧ ⌘ Zalso G → R',
+      'WindowsCtrl+Yalso Ctrl+Shift+Z, G → R',
+      'LinuxCtrl+Yalso Ctrl+Shift+Z, G → R',
+    ])
+    // Five registrations: redo and its two alternates, play and its one.
+    expect(badges(ui, '.badgeAlternate')).toEqual([0, 1, 1, 0, 1])
+    // Only redo differs by platform.
+    expect(badges(ui, '.badgePlatform')).toEqual([1, 1, 1, 0, 0])
+    dispose?.()
+
+    ui = mount(play.id)
+    expect(rows(ui, '[data-platform-entries]')).toEqual([
+      'macOS␣also K',
+      'Windows␣also K',
+      'Linux␣also K',
+    ])
+    // The same chord on every platform, so each platform is broken down.
+    expect(rows(ui, '.keyBreakdownSplitRight')).toHaveLength(3)
+  })
+
+  it('shows an app hotkey with only alternates on a platform as assigned', () => {
+    const appHotkeys = defineAppHotkeys({
+      'help.open': {
+        hotkey: { default: null, mac: 'Mod+/', alternates: ['F1'] },
+      },
+    })
+    const store = new AppHotkeysStore(appHotkeys, { platform: 'windows' })
+    HotkeyManager.getInstance().appHotkeys.setState(() => store)
+    const ui = mount(undefined, 'help.open')
+    const text = (element: Element | null) =>
+      element?.textContent?.replace(/\s+/g, ' ')
+    expect(text(ui.querySelector('.hotkeyRowInactive'))).toContain('F1')
+    expect(text(ui.querySelector('.stateTitle'))).toBe('F1')
+    expect(
+      Array.from(
+        ui.querySelectorAll('[data-platform-entries] .platformBreakdownRow'),
+        text,
+      ),
+    ).toEqual(['macOS⌘ /also F1', 'WindowsNonealso F1', 'LinuxNonealso F1'])
+  })
+
   it('shows the newly selected hotkey after switching selections', () => {
     const manager = HotkeyManager.getInstance()
     const save = manager.register('Control+S', () => {}, options)

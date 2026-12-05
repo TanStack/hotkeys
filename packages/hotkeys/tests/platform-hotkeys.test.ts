@@ -237,7 +237,7 @@ describe('app hotkeys with a hotkey per platform', () => {
     },
     'app.preferences': { hotkey: { default: null, mac: ['Mod+,'] } },
     'nav.back': {
-      hotkey: { mac: ['G', 'B'], windows: ['G', 'B'], linux: ['G', 'P'] },
+      hotkey: { default: ['G', 'B'], linux: ['G', 'P'] },
       options: { timeout: 500 },
     },
     'doc.save': { hotkey: 'Mod+S' },
@@ -385,8 +385,8 @@ describe('app hotkeys with a hotkey per platform', () => {
       },
       // @ts-expect-error not a hotkey
       d: { hotkey: { default: 'Mdo+Y', mac: 'Mod+J' } },
-      // @ts-expect-error a platform is missing and there is no default
-      e: { hotkey: { mac: 'Mod+J', windows: 'Mod+Y' } },
+      // @ts-expect-error there is no default
+      e: { hotkey: { mac: 'Mod+J', windows: 'Mod+Y', linux: 'Mod+Y' } },
       // @ts-expect-error not a platform
       f: { hotkey: { default: 'Mod+Y', macos: 'Mod+J' } },
     })
@@ -397,13 +397,14 @@ describe('types of a hotkey per platform', () => {
   it('is a registerable hotkey', () => {
     expectTypeOf(redo).toExtend<RegisterableHotkey>()
     expectTypeOf<{
-      mac: 'Mod+J'
+      default: 'Mod+J'
       windows: null
       linux: ['G', 'G']
     }>().toExtend<RegisterableHotkey>()
     expectTypeOf<{
       mac: 'Mod+J'
       windows: 'Mod+Y'
+      linux: 'Mod+Y'
     }>().not.toExtend<RegisterableHotkey>()
     expectTypeOf<{ default: 'Mdo+Y' }>().not.toExtend<RegisterableHotkey>()
   })
@@ -509,6 +510,8 @@ describe('keys a hotkey per platform cannot have', () => {
     const check = (manager: HotkeyManager) => {
       // @ts-expect-error macos is not a platform
       manager.register({ default: 'Mod+Y', macos: 'Mod+J' }, () => {})
+      // @ts-expect-error there is no default
+      manager.register({ mac: 'Mod+G', windows: 'F3', linux: 'F3' }, () => {})
       // @ts-expect-error a platform object can't name a modifier
       manager.register({ default: 'Mod+Y', shift: true }, () => {})
       defineAppHotkeys({

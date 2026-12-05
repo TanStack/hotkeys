@@ -171,7 +171,7 @@ describe('a hotkey per platform', () => {
         { requireReset: true },
       )
       useHotkey(
-        { mac: ['G', 'P'], windows: ['G', 'B'], linux: null },
+        { default: ['G', 'B'], mac: ['G', 'P'], linux: null },
         (_event, context) => {
           expectTypeOf(context).toEqualTypeOf<HotkeySequenceCallbackContext>()
         },
@@ -181,8 +181,8 @@ describe('a hotkey per platform', () => {
       useHotkey({ default: 'Mod+Y', mac: 'Mod+J' }, () => {}, { timeout: 1 })
       // @ts-expect-error not a hotkey
       useHotkey({ default: 'Mdo+Y', mac: 'Mod+J' }, () => {})
-      // @ts-expect-error a platform is missing and there is no default
-      useHotkey({ mac: 'Mod+J', windows: 'Mod+Y' }, () => {})
+      // @ts-expect-error there is no default
+      useHotkey({ mac: 'Mod+J', windows: 'Mod+Y', linux: 'Mod+Y' }, () => {})
       // @ts-expect-error a chord object can't name a platform
       useHotkey({ key: 'S', mod: true, mac: 'Mod+S' }, () => {})
       // @ts-expect-error a platform object can't name a key

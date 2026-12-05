@@ -12,7 +12,7 @@ type AppHotkeyBinding =
   | null;
 ```
 
-Defined in: [app-hotkeys.ts:63](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L63)
+Defined in: [app-hotkeys.ts:60](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L60)
 
 The hotkey of an app hotkey: a chord, a sequence, one of those per
 platform, or `null` for none. Resolve a hotkey per platform with

@@ -1,8 +1,4 @@
-import {
-  formatForDisplay,
-  isPlatformHotkeys,
-  resolvePlatformHotkey,
-} from '@tanstack/hotkeys'
+import { formatForDisplay, isPlatformHotkeys } from '@tanstack/hotkeys'
 import clsx from 'clsx'
 import { matchSorter } from 'match-sorter'
 import {
@@ -14,7 +10,7 @@ import {
   onSettled,
 } from 'solid-js'
 import { useHotkeysDevtoolsState } from '../HotkeysContextProvider'
-import { platformLabel } from '../_platforms'
+import { differsByPlatform, platformLabel, shownHotkey } from '../_platforms'
 import {
   formatRegistration,
   getBindingKind,
@@ -55,6 +51,21 @@ function PlatformBadge() {
       per platform
       <span class={styles().tooltipText} data-tooltip>
         This hotkey differs by platform. Select it to see each platform's keys
+      </span>
+    </span>
+  )
+}
+
+/** Marks a row registered from the alternates of a hotkey object. */
+function AlternateBadge() {
+  const styles = useStyles()
+  return (
+    <span
+      class={clsx(styles().badge, styles().badgeAlternate, styles().tooltip)}
+    >
+      alternate
+      <span class={styles().tooltipText} data-tooltip>
+        Another hotkey for the same action. Select it to see them all
       </span>
     </span>
   )
@@ -191,8 +202,11 @@ function RegistrationRow(props: {
         >
           {getBindingKind(liveReg())}
         </span>
-        <Show when={liveReg().platformHotkeys}>
+        <Show when={differsByPlatform(liveReg().platformHotkeys)}>
           <PlatformBadge />
+        </Show>
+        <Show when={liveReg().isAlternate}>
+          <AlternateBadge />
         </Show>
         <Show when={appHotkey()?.isCustom}>
           <span
@@ -277,12 +291,13 @@ function AppHotkeyRow(props: {
   const state = useHotkeysDevtoolsState()
   const id = () => appHotkeySelectionId(props.item.appHotkey.id)
   const platform = () => state.appHotkeysPlatform()
-  const perPlatform = () => isPlatformHotkeys(props.item.appHotkey.hotkey)
+  const perPlatform = () => differsByPlatform(props.item.appHotkey.hotkey)
   // A hotkey per platform shows its entry for the store's platform.
-  const hotkey = () =>
-    resolvePlatformHotkey(props.item.appHotkey.hotkey, platform())
+  const hotkey = () => shownHotkey(props.item.appHotkey.hotkey, platform())
   const noHotkey = () =>
-    perPlatform() ? `No hotkey on ${platformLabel(platform())}` : 'Unassigned'
+    isPlatformHotkeys(props.item.appHotkey.hotkey)
+      ? `No hotkey on ${platformLabel(platform())}`
+      : 'Unassigned'
   return (
     <div
       class={clsx(

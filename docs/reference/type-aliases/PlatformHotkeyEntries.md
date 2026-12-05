@@ -14,13 +14,24 @@ type PlatformHotkeyEntries<T> = [T] extends [string | ReadonlyArray<unknown>] ? 
 }
   | {
   code: unknown;
-} ? T : Exclude<T[keyof T], null | undefined>;
+} ? T : 
+  | OwnPlatformEntries<T>
+  | T extends object ? TAlternate extends 
+  | string
+  | ReadonlyArray<unknown>
+  | {
+  key: unknown;
+}
+  | {
+  code: unknown;
+} ? TAlternate : OwnPlatformEntries<TAlternate> : never;
 ```
 
-Defined in: [hotkey.types.ts:311](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L311)
+Defined in: [hotkey.types.ts:367](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L367)
 
 The hotkeys a registerable hotkey can resolve to: every entry of a
-`PlatformHotkeys` object that isn't `null`, or the hotkey itself.
+`PlatformHotkeys` object that isn't `null`, including the entries of its
+alternates, or the hotkey itself.
 
 ## Type Parameters
 

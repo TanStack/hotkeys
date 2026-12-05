@@ -101,7 +101,7 @@ export function resolveModifier(
  * resolvePlatformHotkey('Mod+S', 'mac') // 'Mod+S'
  * ```
  */
-export function resolvePlatformHotkey<T>(
+export function resolvePlatformHotkey<const T>(
   hotkey: T,
   platform?: HotkeyPlatform,
 ): PlatformHotkeyEntries<NonNullable<T>> | null {
@@ -112,12 +112,15 @@ export function resolvePlatformHotkey<T>(
 }
 
 /**
- * Whether a hotkey is an object keyed by platform, not a chord object: it
- * names `default` or a platform, and neither `key` nor `code`.
+ * Whether a hotkey is a hotkey object with a `default`, platforms, and
+ * alternates, not a chord object: it names `default`, a platform, or
+ * `alternates`, and neither `key` nor `code`.
  */
-export function isPlatformHotkeys(
-  hotkey: unknown,
-): hotkey is Partial<Record<HotkeyPlatform | 'default', unknown>> {
+export function isPlatformHotkeys(hotkey: unknown): hotkey is Partial<
+  Record<HotkeyPlatform | 'default', unknown>
+> & {
+  alternates?: ReadonlyArray<unknown>
+} {
   return (
     typeof hotkey === 'object' &&
     !!hotkey &&
@@ -126,6 +129,7 @@ export function isPlatformHotkeys(
     ('default' in hotkey ||
       'mac' in hotkey ||
       'windows' in hotkey ||
-      'linux' in hotkey)
+      'linux' in hotkey ||
+      'alternates' in hotkey)
   )
 }

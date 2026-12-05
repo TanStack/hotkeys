@@ -125,6 +125,19 @@ describe('app hotkeys', () => {
       hotkeys.createHotkey({ default: 'Mod+Y' }, () => {}, { timeout: 500 })
       // @ts-expect-error macos is not a platform
       hotkeys.createHotkey({ default: 'Mod+Y', macos: 'Mod+J' }, () => {})
+      hotkeys.createHotkey(
+        { default: 'Space', alternates: ['K', ['G', 'P']] },
+        () => {},
+        { timeout: 500, requireReset: true },
+      )
+      hotkeys.createHotkey(
+        { default: 'Space', alternates: ['K'] },
+        () => {},
+        // @ts-expect-error timeout applies only to sequences
+        { timeout: 500 },
+      )
+      // @ts-expect-error `default` is required
+      hotkeys.createHotkey({ alternates: ['K'] }, () => {})
     })
   })
 })

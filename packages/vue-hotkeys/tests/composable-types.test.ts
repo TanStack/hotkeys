@@ -41,6 +41,22 @@ describe('composable types', () => {
       })
       // @ts-expect-error macos is not a platform
       useHotkey({ default: 'Mod+Y', macos: 'Mod+J' }, callback)
+      useHotkey({ default: 'Space', alternates: ['K'] }, callback, {
+        requireReset: true,
+      })
+      useHotkey(
+        () => ({ default: 'Space', alternates: ['K', ['G', 'P']] }),
+        callback,
+        { timeout: 500, requireReset: true },
+      )
+      useHotkey(
+        { default: 'Space', alternates: ['K'] },
+        callback,
+        // @ts-expect-error timeout applies only to sequences
+        { timeout: 500 },
+      )
+      // @ts-expect-error `default` is required
+      useHotkey({ alternates: ['K'] }, callback)
       // @ts-expect-error macos is not a platform
       useHotkey(() => ({ default: 'Mod+Y', macos: 'Mod+J' }), callback)
       // @ts-expect-error not a hotkey

@@ -468,6 +468,10 @@ const stylesFactory = (theme: HotkeysDevtoolsTheme) => {
       color: ${t(colors.gray[700], colors.gray[300])};
       background: ${t(colors.gray[200], colors.darkGray[500])};
     `,
+    badgeAlternate: css`
+      color: ${t(colors.gray[700], colors.gray[300])};
+      background: ${t(colors.gray[200], colors.darkGray[500])};
+    `,
     badgeDisabled: css`
       color: ${t(colors.red[700], colors.red[400])};
       background: ${t(colors.red[100], colors.red[900] + alpha[30])};

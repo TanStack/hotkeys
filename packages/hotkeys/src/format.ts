@@ -464,7 +464,8 @@ export function formatForAria(
   input: DisplayHotkey | null | undefined,
   options: FormatAriaOptions = {},
 ): string | undefined {
-  const hotkey = resolveDisplayHotkey(input, options) as Exclude<
+  // Through `unknown`: comparing the two types costs TypeScript over 1s.
+  const hotkey = resolveDisplayHotkey(input, options) as unknown as Exclude<
     DisplayHotkey,
     PlatformHotkeys
   > | null

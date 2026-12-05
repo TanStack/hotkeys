@@ -33,6 +33,18 @@ function typeOnly() {
   })
   // @ts-expect-error macos is not a platform
   hotkey({ default: 'Mod+Y', macos: 'Mod+J' })(proto, 'chord', { value: chord })
+  hotkey({ default: 'Space', alternates: ['K'] })(proto, 'chord', {
+    value: chord,
+  })
+  hotkey({ default: 'Space', alternates: [['G', 'P']] })(proto, 'either', {
+    value: either,
+  })
+  hotkey({ default: 'Space', alternates: [['G', 'P']] })(proto, 'chord', {
+    // @ts-expect-error one alternate is a sequence, whose context has no parsedChord
+    value: chord,
+  })
+  // @ts-expect-error `default` is required
+  hotkey({ alternates: ['K'] })(proto, 'chord', { value: chord })
   // @ts-expect-error only Lit elements
   hotkey('Mod+S')({}, 'chord', { value: chord })
 

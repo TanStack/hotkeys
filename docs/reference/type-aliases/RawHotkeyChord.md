@@ -8,7 +8,7 @@ title: RawHotkeyChord
 ```ts
 type RawHotkeyChord = 
   | object & RawModifiers
-| object & RawModifiers & { [K in HotkeyPlatform | "default"]?: never };
+| object & RawModifiers & { [K in HotkeyPlatform | "default" | "alternates"]?: never };
 ```
 
 Defined in: [hotkey.types.ts:207](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L207)

@@ -159,14 +159,39 @@ injectHotkey(['G', { key: 'H', shift: true }], () => this.goToHistory())
 ```ts
 injectHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, () => this.redo())
 injectHotkey({ default: null, mac: 'Mod+,' }, () => this.openPreferences()) // macOS only
-injectHotkey({ mac: 'Mod+G', windows: 'F3', linux: 'F3' }, () => this.findNext())
+injectHotkey({ default: 'F3', mac: 'Mod+G' }, () => this.findNext())
 ```
 
-- Name `mac`, `windows`, and `linux`, or give a `default` and name only the platforms that differ. An object that does neither is a type error. So is any other key, such as `macos`.
+- Give a `default` and name only the platforms that differ: `mac`, `windows`, or `linux`. An object without a `default` is a type error. So is any other key, such as `macos`.
 - `null` leaves a platform without a hotkey, so nothing registers there.
 - Each entry is a chord or a sequence, so an array inside the object is still a sequence.
 
 The entry is chosen by the same platform that resolves `Mod`. `context.hotkey` reports the entry that registered. The [devtools](../../../devtools) list the entry of each platform. The [display formatters](./formatting-display) accept the same object and format the entry for their platform. To read the entry yourself, call `resolvePlatformHotkey(hotkey, platform)`.
+
+### Add more hotkeys for one action
+
+To fire one callback from more than one hotkey, list the others in `alternates`:
+
+```ts
+injectHotkey({ default: 'Space', alternates: ['K', 'MediaPlayPause'] }, () => this.togglePlay())
+injectHotkey({ default: 'Mod+K', alternates: ['/', ['G', 'S']] }, () => this.openSearch())
+injectHotkey(
+  {
+    default: 'Mod+Y',
+    mac: 'Mod+Shift+Z',
+    alternates: [{ default: 'Mod+Shift+Z', mac: null }], // not on macOS
+  },
+  () => this.redo(),
+)
+```
+
+- Every alternate is active together with the first hotkey. Options such as `enabled` and `target` apply to all of them.
+- An alternate is a chord, a sequence, or an object with a `default` and platforms. The object resolves the same way as the first hotkey. An alternate can't have `alternates` of its own.
+- An array in the list is a sequence. `alternates: ['G', 'P']` is two alternates, G or P. `alternates: [['G', 'P']]` is one alternate, G then P.
+- When the hotkeys mix chords and sequences, the callback's `context` can be either kind, so check `context.kind`. Both `requireReset` and `timeout` are then accepted, and each applies to the hotkeys of its kind.
+- An alternate equal to the first hotkey on a platform registers once.
+
+`context.hotkey` reports the hotkey that fired. Labels show the first hotkey, because the [display formatters](./formatting-display) ignore `alternates`. To list the alternates, such as in a cheat sheet, call `resolveHotkeyAlternates(hotkey, platform)`. Each alternate is its own registration, so the [devtools](../../../devtools) show one row for each hotkey and mark the alternates.
 
 ## Hotkey options
 

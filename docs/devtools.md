@@ -17,6 +17,7 @@ Use the Hotkeys panel to:
 - Watch multi-step sequence progress live as keys are pressed
 - See declared [app hotkeys](./overview#app-hotkeys) before their components mount, including user-customized bindings
 - Compare the keys of each platform for a [hotkey per platform](./framework/react/guides/hotkeys#give-each-platform-its-own-hotkey). Its row has a **per platform** badge, and its details list the macOS, Windows, and Linux entries
+- See every hotkey of an action with [alternates](./framework/react/guides/hotkeys#add-more-hotkeys-for-one-action). Each alternate has its own row with an **alternate** badge, and the details list the alternates of each platform after `also`
 - Monitor held keys in real time
 - Check whether Caps Lock, Num Lock, and Scroll Lock are on, off, or unknown (`?`) in the **Locks** group of the top bar. Num Lock and Scroll Lock show `n/a` on macOS and iOS, where browsers don't report them
 - Trigger hotkey callbacks from the UI without pressing physical keys

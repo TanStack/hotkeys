@@ -209,7 +209,7 @@ export type RawHotkeyChord = (
   | ({ code: string; key?: never } & RawModifiers)
 ) &
   // A chord object can't also name platforms. See `PlatformHotkeys`.
-  { [K in HotkeyPlatform | 'default']?: never }
+  { [K in HotkeyPlatform | 'default' | 'alternates']?: never }
 
 /**
  * A sequence of chord strings pressed one after another (Vim-style), such as
@@ -245,28 +245,57 @@ export type RegisterableChordOrSequence =
   | RegisterableHotkeyChord
   | RegisterableHotkeySequence
 
+/** The `default` and the platform entries of a hotkey object. */
+type PlatformEntries<T> = {
+  default: T | null
+} & Partial<Record<HotkeyPlatform, T | null>> &
+  // A platform object can't also be a chord object. See `RawHotkeyChord`.
+  { [K in 'key' | 'code' | keyof RawModifiers]?: never }
+
 /**
- * A hotkey per platform, for a shortcut that follows each platform's
- * convention. Name all three platforms, or give a `default` and name the
- * platforms that differ. `null` leaves a platform without a hotkey.
+ * One more hotkey for the same action: a chord, a sequence, or one of those
+ * per platform. It can't have alternates of its own.
+ */
+export type HotkeyAlternate<T = RegisterableChordOrSequence> =
+  | T
+  | (PlatformEntries<T> & { alternates?: never })
+
+/**
+ * A hotkey object, for a shortcut that follows each platform's convention or
+ * has more than one hotkey.
  *
- * The entry is chosen by the same platform that resolves `Mod`: the
- * `platform` option, then a provider's, then detection. Each entry is a chord
- * or a sequence, so an array inside is still a sequence.
+ * `default` is the hotkey. `mac`, `windows`, and `linux` replace it on that
+ * platform. `null` leaves a platform without a hotkey, and a `default` of
+ * `null` leaves every platform you don't name without one. The entry is
+ * chosen by the same platform that resolves `Mod`: the `platform` option,
+ * then a provider's, then detection. Each entry is a chord or a sequence, so
+ * an array inside is still a sequence.
+ *
+ * `alternates` lists more hotkeys that fire the same callback. Each is a
+ * chord, a sequence, or an object with a `default` and platforms, resolved
+ * the same way. An array in the list is a sequence: `['G', 'P']` is two
+ * alternates and `[['G', 'P']]` is one. Labels show the first hotkey, not
+ * the alternates.
  *
  * @example
  * ```ts
  * useHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, redo)
  * useHotkey({ default: null, mac: 'Mod+,' }, openPreferences)
- * useHotkey({ mac: 'Mod+G', windows: 'F3', linux: 'F3' }, findNext)
+ * useHotkey({ default: 'Space', alternates: ['K', 'MediaPlayPause'] }, togglePlay)
+ * useHotkey(
+ *   {
+ *     default: 'Mod+Y',
+ *     mac: 'Mod+Shift+Z',
+ *     alternates: [{ default: 'Mod+Shift+Z', mac: null }],
+ *   },
+ *   redo,
+ * )
  * ```
  */
-export type PlatformHotkeys<T = RegisterableChordOrSequence> = (
-  | (Record<HotkeyPlatform, T | null> & { default?: never })
-  | ({ default: T | null } & Partial<Record<HotkeyPlatform, T | null>>)
-) &
-  // A platform object can't also be a chord object. See `RawHotkeyChord`.
-  { [K in 'key' | 'code' | keyof RawModifiers]?: never }
+export type PlatformHotkeys<T = RegisterableChordOrSequence> =
+  PlatformEntries<T> & {
+    alternates?: ReadonlyArray<HotkeyAlternate<T>>
+  }
 
 /**
  * Anything that can be registered: a chord or a sequence, with each chord
@@ -287,12 +316,33 @@ export type RegisterableHotkey = RegisterableChordOrSequence | PlatformHotkeys
  * ): void
  * ```
  */
-export type KnownHotkey<T, TParam = T> = [UnknownHotkeyKeys<T>] extends [never]
+export type KnownHotkey<T, TParam = T> = [
+  UnknownHotkeyKeys<T> | UnknownAlternateKeys<T>,
+] extends [never]
   ? TParam
   : // `infer` keeps `T` from being inferred from this branch.
     [T] extends [infer THotkey]
-    ? THotkey & { [K in UnknownHotkeyKeys<THotkey>]: never }
+    ? THotkey & { [K in UnknownHotkeyKeys<THotkey>]: never } & ([
+          UnknownAlternateKeys<THotkey>,
+        ] extends [never]
+          ? unknown
+          : { alternates: KnownAlternates<THotkey> })
     : never
+
+// The unknown keys of the objects in `alternates`.
+type UnknownAlternateKeys<T> = [T] extends [string | ReadonlyArray<unknown>]
+  ? never
+  : T extends { alternates: ReadonlyArray<infer TAlternate> }
+    ? UnknownHotkeyKeys<TAlternate>
+    : never
+
+type KnownAlternates<T> = T extends { alternates: infer TAlternates }
+  ? {
+      [I in keyof TAlternates]: TAlternates[I] & {
+        [K in UnknownHotkeyKeys<TAlternates[I]>]: never
+      }
+    }
+  : never
 
 // Checks each member of a union, so `condition ? { ... } : 'Mod+S'` is covered.
 type UnknownHotkeyKeys<T> = [T] extends [string | ReadonlyArray<unknown>]
@@ -301,12 +351,18 @@ type UnknownHotkeyKeys<T> = [T] extends [string | ReadonlyArray<unknown>]
     ? never
     : Exclude<
         keyof T,
-        HotkeyPlatform | 'default' | 'key' | 'code' | keyof RawModifiers
+        | HotkeyPlatform
+        | 'default'
+        | 'alternates'
+        | 'key'
+        | 'code'
+        | keyof RawModifiers
       >
 
 /**
  * The hotkeys a registerable hotkey can resolve to: every entry of a
- * `PlatformHotkeys` object that isn't `null`, or the hotkey itself.
+ * `PlatformHotkeys` object that isn't `null`, including the entries of its
+ * alternates, or the hotkey itself.
  */
 export type PlatformHotkeyEntries<T> =
   // Most hotkeys are strings and arrays. This skips checking each member of a
@@ -319,7 +375,22 @@ export type PlatformHotkeyEntries<T> =
           | { key: unknown }
           | { code: unknown }
       ? T
-      : Exclude<T[keyof T], null | undefined>
+      :
+          | OwnPlatformEntries<T>
+          | (T extends { alternates: ReadonlyArray<infer TAlternate> }
+              ? TAlternate extends
+                  | string
+                  | ReadonlyArray<unknown>
+                  | { key: unknown }
+                  | { code: unknown }
+                ? TAlternate
+                : OwnPlatformEntries<TAlternate>
+              : never)
+
+type OwnPlatformEntries<T> = Exclude<
+  T[Exclude<keyof T, 'alternates'>],
+  null | undefined
+>
 
 /** Context passed to a chord's callback. */
 export interface HotkeyChordCallbackContext {

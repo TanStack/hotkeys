@@ -133,6 +133,19 @@ describe('app hotkeys', () => {
       // @ts-expect-error macos is not a platform
       createHotkey({ default: 'Mod+Y', macos: 'Mod+J' }, () => {})
       createHotkey(
+        () => ({ default: 'Mod+B', alternates: ['Mod+I', ['G', 'P']] }),
+        () => {},
+        { timeout: 500, requireReset: true },
+      )
+      createHotkey(
+        { default: 'Mod+U', alternates: ['Mod+E'] },
+        () => {},
+        // @ts-expect-error timeout applies only to sequences
+        { timeout: 500 },
+      )
+      // @ts-expect-error `default` is required
+      createHotkey({ alternates: ['Mod+L'] }, () => {})
+      createHotkey(
         // @ts-expect-error macos is not a platform
         () => ({ default: 'Mod+Y', macos: 'Mod+J' }),
         () => {},

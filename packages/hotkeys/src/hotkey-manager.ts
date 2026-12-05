@@ -1,3 +1,4 @@
+import { resolveHotkeys } from './_alternates'
 import { chordHasKey, isKeyNameShape, parsedStepsEqual } from './_chord'
 import { GLOBAL_SCOPE, defaultHotkeyOptions } from './_constants'
 import { canWarn } from './_dev'
@@ -56,6 +57,7 @@ import type {
   ParsedHotkeyChord,
   PlatformHotkeyEntries,
   PlatformHotkeys,
+  RegisterableChordOrSequence,
   RegisterableHotkey,
   RegisterableHotkeyChord,
   RegisterableHotkeySequence,
@@ -231,8 +233,13 @@ interface RegistrationBase<TOptions extends HotkeyOptions> {
   triggerCount: number
   /** Whether this registration has fired (and, for requireReset chords, needs a reset) */
   hasFired: boolean
-  /** The hotkey per platform this was registered with, if any. `hotkey` is its entry for this platform. */
+  /**
+   * The hotkey object this was registered with, if any. `hotkey` is its
+   * entry for this platform, or one of its alternates.
+   */
   platformHotkeys?: PlatformHotkeys
+  /** Whether `hotkey` is one of the alternates of `platformHotkeys`. */
+  isAlternate?: boolean
 }
 
 /** A registered chord in the HotkeyManager. */
@@ -277,8 +284,13 @@ interface RegistrationViewBase {
   target: Target
   triggerCount: number
   hasFired: boolean
-  /** The hotkey per platform this was registered with, if any. `hotkey` is its entry for this platform. */
+  /**
+   * The hotkey object this was registered with, if any. `hotkey` is its
+   * entry for this platform, or one of its alternates.
+   */
   platformHotkeys?: PlatformHotkeys
+  /** Whether `hotkey` is one of the alternates of `platformHotkeys`. */
+  isAlternate?: boolean
   /**
    * Runs the registration's callback, as for a command palette entry. See
    * `HotkeyManager.trigger`.
@@ -385,6 +397,7 @@ export function toHotkeyRegistrationView(
     triggerCount: reg.triggerCount,
     hasFired: reg.hasFired,
     platformHotkeys: reg.platformHotkeys,
+    isAlternate: reg.isAlternate,
     trigger: (event?: KeyboardEvent) =>
       manager?.trigger(reg.id, event) ?? false,
   }
@@ -520,6 +533,34 @@ function inactiveHandle(callback: HotkeyCallback): HotkeyRegistrationHandle {
   }
 }
 
+/** One handle for a hotkey and its alternates. */
+function joinHandles(
+  handles: ReadonlyArray<HotkeyRegistrationHandle>,
+): HotkeyRegistrationHandle {
+  const first = handles[0]!
+  return {
+    get id() {
+      return first.id
+    },
+    unregister: () => {
+      for (const handle of handles) handle.unregister()
+    },
+    get callback() {
+      return first.callback
+    },
+    set callback(newCallback: HotkeyCallback) {
+      for (const handle of handles) handle.callback = newCallback
+    },
+    setOptions: (options) => {
+      for (const handle of handles) handle.setOptions(options)
+    },
+    trigger: (event) => first.trigger(event),
+    get isActive() {
+      return handles.some((handle) => handle.isActive)
+    },
+  }
+}
+
 /** Defaults for a registration of the given kind. */
 function registrationDefaults(
   kind: HotkeyRegistration['kind'],
@@ -625,14 +666,18 @@ function ignoredInInput(
   return ignoresInputs(registration) && shouldIgnoreInputEvent(event, target)
 }
 
-/** Whether a registration has a hotkey, resolved for the registration's platform. */
+/**
+ * Whether a registration has a hotkey, resolved for the registration's
+ * platform. A hotkey with alternates matches by any of them.
+ */
 function sameHotkey(
   registration: HotkeyRegistration,
   hotkey: RegisterableHotkey,
 ): boolean {
   const { platform } = registration.options
-  const resolved = resolvePlatformHotkey(hotkey, platform)
-  return !!resolved && areHotkeysEqual(registration.hotkey, resolved, platform)
+  return resolveHotkeys(hotkey, platform).some((resolved) =>
+    areHotkeysEqual(registration.hotkey, resolved, platform),
+  )
 }
 
 /** The longest pause a sequence allows between two steps, in milliseconds. */
@@ -1157,8 +1202,49 @@ export class HotkeyManager {
     options: HotkeyCommonOptions = {},
   ): HotkeyRegistrationHandle {
     const platform = options.platform ?? this.#platform
+    const source = isPlatformHotkeys(input)
+      ? (input as PlatformHotkeys)
+      : undefined
     // A hotkey per platform registers its entry for this platform.
-    const resolved = resolvePlatformHotkey(input, platform)
+    const primary = resolvePlatformHotkey(input, platform)
+    // Each alternate is a registration of its own, behind one handle.
+    const hotkeys = source?.alternates
+      ? resolveHotkeys(input, platform)
+      : [primary]
+    const handles: Array<HotkeyRegistrationHandle> = []
+    try {
+      for (const hotkey of hotkeys) {
+        handles.push(
+          this.#registerOne(
+            hotkey,
+            source,
+            hotkey !== primary,
+            callback,
+            options,
+          ),
+        )
+      }
+    } catch (error) {
+      // `conflictBehavior: 'error'` threw part way through.
+      for (const handle of handles) handle.unregister()
+      throw error
+    }
+    return handles.length === 1
+      ? handles[0]!
+      : handles.length > 1
+        ? joinHandles(handles)
+        : inactiveHandle(callback)
+  }
+
+  /** Registers one chord or sequence. */
+  #registerOne(
+    resolved: RegisterableChordOrSequence | null,
+    source: PlatformHotkeys | undefined,
+    isAlternate: boolean,
+    callback: HotkeyCallback,
+    options: HotkeyCommonOptions,
+  ): HotkeyRegistrationHandle {
+    const platform = options.platform ?? this.#platform
     const hotkey = resolved && simplifyHotkey(resolved)
     // Nothing to listen for: no hotkey, an empty sequence, a `null` target
     // (such as a selector that found nothing), or no DOM during server
@@ -1192,9 +1278,8 @@ export class HotkeyManager {
       target,
       triggerCount: 0,
       hasFired: false,
-      platformHotkeys: isPlatformHotkeys(input)
-        ? (input as PlatformHotkeys)
-        : undefined,
+      platformHotkeys: source,
+      ...(isAlternate && { isAlternate }),
     }
     let registration: HotkeyRegistration
     if (sequence) {
