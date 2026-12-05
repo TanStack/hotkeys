@@ -2856,6 +2856,10 @@
               "to": "framework/react/examples/useHotkey-sequences"
             },
             {
+              "label": "useHotkey (platforms and alternates)",
+              "to": "framework/react/examples/useHotkey-alternates"
+            },
+            {
               "label": "useHotkeys",
               "to": "framework/react/examples/useHotkeys"
             },
