@@ -9,7 +9,7 @@ title: useHotkeyHint
 function useHotkeyHint<T>(hotkey, options?): boolean;
 ```
 
-Defined in: [useHotkeyHint.ts:31](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/useHotkeyHint.ts#L31)
+Defined in: [useHotkeyHint.ts:32](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/useHotkeyHint.ts#L32)
 
 Returns a boolean indicating whether held modifiers reveal this shortcut.
 The hint shows only while the hotkey can fire: some registration of it is

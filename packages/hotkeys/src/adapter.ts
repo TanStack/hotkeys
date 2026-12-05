@@ -3,6 +3,7 @@
 // a second HotkeyManager and app hotkeys factory.
 import {
   formatForDisplay,
+  formatHotkey,
   getAppHotkeyRegistrationOptions,
   getHotkeyManager,
   getKeyboardLayoutStore,
@@ -10,6 +11,7 @@ import {
   isPlatformHotkeys,
   loadKeyboardLayout,
   matchesHeldModifiers,
+  parseHotkey,
   resolveAppHotkey,
   resolveHotkeys,
   toHotkeyRegistrationView,
@@ -662,13 +664,41 @@ export function isHotkeyHintVisible(
   const resolved = isAppHotkey(hotkey)
     ? resolveAppHotkey(hotkey, appHotkeysStore).hotkey
     : hotkey
-  if (!matchesHeldModifiers(resolved, heldKeys, options)) return false
-  // The hint belongs to the hotkey the label shows, so that one must be able
-  // to fire, not just an alternate of it.
+  return (
+    matchesHeldModifiers(resolved, heldKeys, options) &&
+    canHintedHotkeyFire(hotkey, options, appHotkeysStore)
+  )
+}
+
+/**
+ * Whether the hotkey that a hint belongs to can fire: the hotkey its label
+ * shows, not just an alternate of it. For an app hotkey, one of its own
+ * registrations must have it. Adapters that read registrations and held keys
+ * apart select on this, so a hint follows its hotkey when an alternate stays
+ * registered.
+ */
+export function canHintedHotkeyFire(
+  hotkey: RegisterableHotkey | AppHotkey | null | undefined,
+  options: Pick<HeldModifierOptions, 'platform'> = {},
+  appHotkeysStore?: AppHotkeysStore | null,
+): boolean {
+  const resolved = isAppHotkey(hotkey)
+    ? resolveAppHotkey(hotkey, appHotkeysStore).hotkey
+    : hotkey
   const shown = resolveHotkeys(resolved, options.platform)[0]
-  // For an app hotkey, one of its own registrations.
+  if (shown === undefined) return false
+  let explicit: RegisterableHotkey
+  try {
+    // With `Mod` spelled out for the hint's platform. A registration made
+    // for another platform would read `Mod` as its own modifier.
+    explicit = formatHotkey(
+      parseHotkey(shown, options.platform),
+    ) as RegisterableHotkey
+  } catch {
+    return false
+  }
   return getHotkeyManager().hasActiveRegistration(
-    shown,
+    explicit,
     isAppHotkey(hotkey) ? hotkey : undefined,
   )
 }

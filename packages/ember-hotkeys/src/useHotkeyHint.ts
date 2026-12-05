@@ -4,6 +4,7 @@ import {
   isAppHotkey,
 } from '@tanstack/hotkeys'
 import {
+  canHintedHotkeyFire,
   isHotkeyHintVisible,
   resolveMaybeGetter,
 } from '@tanstack/hotkeys/adapter'
@@ -45,9 +46,15 @@ export function useHotkeyHint(
   const manager = getHotkeyManager()
   // Tracks registration, enabled, and scope changes, but invalidates only
   // when this hotkey's result changes (firing any hotkey publishes too).
-  const active = select(owner, manager.registrations, () =>
-    manager.hasActiveRegistration(resolveMaybeGetter(hotkey)),
-  )
+  const active = select(owner, manager.registrations, () => {
+    const value = resolveMaybeGetter(hotkey)
+    // The hotkey the label shows, not just an alternate of it.
+    return canHintedHotkeyFire(
+      value,
+      resolveMaybeGetter(options),
+      isAppHotkey(value) ? appHotkeys() : null,
+    )
+  })
   return select(owner, getKeyStateTracker().store, (state) => {
     // Read it first, so a render that returns false still tracks it. A
     // hotkey registered while its modifier is held then shows.

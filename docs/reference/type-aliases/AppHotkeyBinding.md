@@ -15,5 +15,5 @@ type AppHotkeyBinding =
 Defined in: [app-hotkeys.ts:61](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L61)
 
 The hotkey of an app hotkey: a chord, a sequence, one of those per
-platform, or `null` for none. Resolve a hotkey per platform with
-`resolvePlatformHotkey`.
+platform, or `null` for none. Read every hotkey of one for a platform with
+`resolveHotkeys`, or its entry alone with `resolvePlatformHotkey`.

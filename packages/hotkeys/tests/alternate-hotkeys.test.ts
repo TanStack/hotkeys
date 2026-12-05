@@ -16,6 +16,7 @@ import {
 } from '../src'
 import {
   announceLiveHotkeys,
+  canHintedHotkeyFire,
   createFormatter,
   createHotkeyBindings,
   getHotkeyRegistrationViews,
@@ -444,6 +445,22 @@ describe('formatting a hotkey with alternates', () => {
     resume()
     bindings.destroy()
     input.remove()
+  })
+
+  it('reads the hinted hotkey on the hint platform, not the registration one', () => {
+    const manager = HotkeyManager.getInstance()
+    const hotkey = {
+      default: 'F1',
+      mac: 'Mod+K',
+      alternates: ['Control+K'],
+    } as const
+    // Registered for Windows: F1 and Control+K. Nothing fires on Meta+K.
+    manager.register(hotkey, () => {}, { platform: 'windows' })
+    expect(isHotkeyHintVisible(hotkey, ['Meta'], { platform: 'mac' })).toBe(
+      false,
+    )
+    expect(canHintedHotkeyFire(hotkey, { platform: 'mac' })).toBe(false)
+    expect(canHintedHotkeyFire(hotkey, { platform: 'windows' })).toBe(true)
   })
 
   it('skips an empty sequence', () => {

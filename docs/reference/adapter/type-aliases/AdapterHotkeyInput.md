@@ -13,7 +13,7 @@ type AdapterHotkeyInput =
 };
 ```
 
-Defined in: [adapter.ts:242](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L242)
+Defined in: [adapter.ts:244](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L244)
 
 The constraint for a function that takes a hotkey or an app hotkey in one
 signature. One signature puts a type error on the hotkey that caused it;

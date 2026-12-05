@@ -149,6 +149,32 @@ describe('a hotkey with alternates', () => {
     expect(callback).toHaveBeenCalledTimes(1)
   })
 
+  it('shows a hint only while the hotkey its label shows is registered', () => {
+    const hotkey = { default: 'Control+K', alternates: ['Alt+J'] } as const
+    const options = { platform: 'windows' } as const
+    const manager = HotkeyManager.getInstance()
+    // Only the alternate is registered.
+    manager.register('Alt+J', () => {}, options)
+    const { result } = renderHook(() => useHotkeyHint(hotkey, options))
+    act(() => {
+      document.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Control', ctrlKey: true }),
+      )
+    })
+    expect(result.current).toBe(false)
+    let handle: ReturnType<typeof manager.register>
+    act(() => {
+      handle = manager.register('Control+K', () => {}, options)
+    })
+    expect(result.current).toBe(true)
+    // It goes away again with the registration, while Control is still held.
+    act(() => handle.unregister())
+    expect(result.current).toBe(false)
+    act(() => {
+      document.dispatchEvent(new KeyboardEvent('keyup', { key: 'Control' }))
+    })
+  })
+
   it('labels the primary', () => {
     const { result } = renderHook(() => useFormatForDisplay(), {
       wrapper: wrapperFor('windows'),

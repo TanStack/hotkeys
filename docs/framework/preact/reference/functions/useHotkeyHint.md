@@ -9,7 +9,7 @@ title: useHotkeyHint
 function useHotkeyHint<T>(hotkey, options?): boolean;
 ```
 
-Defined in: [useHotkeyHint.ts:29](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useHotkeyHint.ts#L29)
+Defined in: [useHotkeyHint.ts:30](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useHotkeyHint.ts#L30)
 
 Returns a boolean indicating whether held modifiers reveal this shortcut.
 The hint shows only while the hotkey can fire: some registration of it is

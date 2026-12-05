@@ -7,6 +7,7 @@ import {
   matchesHeldModifiers,
   resolveAppHotkey,
 } from '@tanstack/hotkeys'
+import { canHintedHotkeyFire } from '@tanstack/hotkeys/adapter'
 import { useAppHotkeysStoreState } from './_appHotkeysStore'
 import { useSelector } from './_useSelector'
 import type {
@@ -45,9 +46,9 @@ export function useHotkeyHint(
     ? resolveAppHotkey(hotkey, store).hotkey
     : hotkey
   const manager = getHotkeyManager()
-  const active = useSelector(
-    manager.registrations,
-    () => resolved !== null && manager.hasActiveRegistration(hotkey),
+  // The hotkey the label shows must be able to fire, not just an alternate.
+  const active = useSelector(manager.registrations, () =>
+    canHintedHotkeyFire(hotkey, options, store),
   )
   const held = useSelector(
     getKeyStateTracker().store,

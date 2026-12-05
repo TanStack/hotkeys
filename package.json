@@ -197,7 +197,7 @@
       "ignore": [
         "alpinejs"
       ],
-      "limit": "13.6 KB"
+      "limit": "13.65 KB"
     },
     {
       "name": "Alpine hotkeyDirective",

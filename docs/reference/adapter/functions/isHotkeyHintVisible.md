@@ -14,7 +14,7 @@ function isHotkeyHintVisible(
 ): boolean;
 ```
 
-Defined in: [adapter.ts:656](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L656)
+Defined in: [adapter.ts:658](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L658)
 
 Whether a hotkey's hint shows: its modifiers are held and a registration
 that can fire exists. App hotkeys resolve through `appHotkeysStore`.

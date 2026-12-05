@@ -35,6 +35,7 @@ title: "@tanstack/hotkeys"
 - [activateHotkeysProviderScope](functions/activateHotkeysProviderScope.md)
 - [announceLiveHotkeys](functions/announceLiveHotkeys.md)
 - [bindCustomHotkeyActions](functions/bindCustomHotkeyActions.md)
+- [canHintedHotkeyFire](functions/canHintedHotkeyFire.md)
 - [createAppHotkeysStore](functions/createAppHotkeysStore.md)
 - [createFormatForDisplay](functions/createFormatForDisplay.md)
 - [createFormatter](functions/createFormatter.md)

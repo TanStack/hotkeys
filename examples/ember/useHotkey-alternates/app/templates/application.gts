@@ -14,7 +14,6 @@ import {
 } from '@tanstack/ember-hotkeys'
 import type {
   EmberHotkeyDefinition,
-  Hotkey,
   HotkeyCallback,
   HotkeyPlatform,
 } from '@tanstack/ember-hotkeys'

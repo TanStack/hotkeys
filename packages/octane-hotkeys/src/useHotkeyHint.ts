@@ -1,5 +1,8 @@
 import { getHotkeyManager, getKeyStateTracker } from '@tanstack/hotkeys'
-import { isHotkeyHintVisible } from '@tanstack/hotkeys/adapter'
+import {
+  canHintedHotkeyFire,
+  isHotkeyHintVisible,
+} from '@tanstack/hotkeys/adapter'
 import { useHotkeysContext } from './HotkeysProvider'
 import { select, splitSlot, subSlot, useAppHotkeysStore } from './internal'
 import type {
@@ -41,7 +44,13 @@ export function useHotkeyHint(
   // re-renders only when the hint flips.
   const active = select(
     manager.registrations,
-    () => manager.hasActiveRegistration(hotkey),
+    // The hotkey the label shows, not just an alternate of it.
+    () =>
+      canHintedHotkeyFire(
+        hotkey,
+        args[0] as HeldModifierOptions | undefined,
+        store,
+      ),
     subSlot(slot, 'hint-active'),
   )
   const visible = select(
