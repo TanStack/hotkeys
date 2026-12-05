@@ -24,7 +24,7 @@
     }
   },
   "dependencies": {
-    "@tanstack/svelte-hotkeys": "0.28.1",
+    "@tanstack/svelte-hotkeys": "0.29.0",
     "svelte": "^5.57.3"
   },
   "devDependencies": {
