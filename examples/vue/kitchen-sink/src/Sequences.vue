@@ -14,7 +14,7 @@ const timeout = ref(1000)
 // An array of chords registers a sequence.
 useHotkey(
   ['[KeyG]', '[KeyG]'],
-  () => log('Go to top'),
+  () => log('Sequence: go to top'),
   () => ({
     timeout: timeout.value,
     meta: { name: 'Go to top', group: 'Sequences' },
@@ -24,13 +24,13 @@ useHotkeys(
   [
     {
       hotkey: ['[KeyG]', '[KeyI]'],
-      callback: () => log('Inbox'),
-      options: { meta: { name: 'Inbox', group: 'Sequences' } },
+      callback: () => log('Sequence: inbox'),
+      options: { meta: { name: 'Open inbox', group: 'Sequences' } },
     },
     {
       hotkey: ['Shift+[KeyR]', 'Shift+[KeyT]'],
-      callback: () => log('Shift chain'),
-      options: { meta: { name: 'Shift chain', group: 'Sequences' } },
+      callback: () => log('Sequence: shifted chord chain'),
+      options: { meta: { name: 'Shifted chain', group: 'Sequences' } },
     },
   ],
   () => ({ timeout: timeout.value }),
@@ -44,12 +44,12 @@ const sequences = computed(() =>
   <section>
     <h2>Sequences</h2>
     <p>
-      Physical G then G, G then I, or Shift + R then Shift + T. Repeats do not
-      advance steps. Every step is a key that types a character, so turning off
+      Try the physical G position twice, G then I, or hold Shift and press R
+      then T. Every step is a key that types a character, so turning off
       Single-key shortcuts in the header suspends all three.
     </p>
     <label
-      >Timeout: {{ timeout }} ms
+      >Time between steps: {{ timeout }} ms
       <input
         type="range"
         min="300"
@@ -58,6 +58,13 @@ const sequences = computed(() =>
         v-model.number="timeout"
     /></label>
     <table>
+      <thead>
+        <tr>
+          <th>Action</th>
+          <th>Sequence</th>
+          <th>Progress</th>
+        </tr>
+      </thead>
       <tbody>
         <tr v-for="reg in sequences" :key="reg.id">
           <td>{{ reg.options.meta?.name }}</td>
@@ -71,5 +78,9 @@ const sequences = computed(() =>
         </tr>
       </tbody>
     </table>
+    <p>
+      Wrong keys and timeouts reset progress. Modifier-only presses and
+      automatic repeats do not advance a sequence.
+    </p>
   </section>
 </template>

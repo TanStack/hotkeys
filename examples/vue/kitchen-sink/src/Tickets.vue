@@ -10,34 +10,45 @@ const create = () => {
   count.value++
   log('Ticket created')
 }
-const save = () => log('Ticket saved')
+const save = () => log('Pending ticket saved')
 useHotkey('Alt+[KeyC]', create, () => ({
   enabled: enabled.value,
   ignoreInputs: false,
-  meta: { name: 'Create ticket', group: 'Tickets' },
+  meta: {
+    name: 'Create ticket',
+    description: 'Also works while entering a ticket note',
+    group: 'Tickets',
+  },
 }))
 useHotkey('Alt+[KeyS]', save, () => ({
   enabled: enabled.value,
-  meta: { name: 'Save ticket', group: 'Tickets' },
+  meta: { name: 'Save pending ticket', group: 'Tickets' },
 }))
 </script>
 <template>
   <section>
     <h2>Tickets</h2>
-    <p>Created: {{ count }}. Buttons and shortcuts share handlers.</p>
+    <p>
+      Created: {{ count }}. Hold Alt / Option for hints. Release and press again
+      to create another ticket.
+    </p>
     <label
       ><input type="checkbox" v-model="enabled" /> Enable ticket actions</label
     >
-    <button :disabled="!enabled" @click="create">
-      Create ticket <Hint hotkey="Alt+[KeyC]" />
-    </button>
-    <button :disabled="!enabled" @click="save">
-      Save pending <Hint hotkey="Alt+[KeyS]" />
-    </button>
-    <label>Ticket note <input placeholder="Try Alt + C while typing" /></label>
     <p>
-      Create uses ignoreInputs: false. Save uses default filtering. The provider
-      requires release before firing again.
+      <button :disabled="!enabled" @click="create">
+        Create ticket <Hint hotkey="Alt+[KeyC]" /></button
+      ><button :disabled="!enabled" @click="save">
+        Save pending <Hint hotkey="Alt+[KeyS]" />
+      </button>
+    </p>
+    <label
+      >Ticket note
+      <input placeholder="Try Alt + the physical C key while typing"
+    /></label>
+    <p>
+      Create uses <code>ignoreInputs: false</code>; Save uses the default input
+      filtering. The provider supplies <code>requireReset: true</code>.
     </p>
   </section>
 </template>

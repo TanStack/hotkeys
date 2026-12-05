@@ -86,7 +86,10 @@ export class Hint {
   imports: [Hint],
   template: ` <section>
     <h2>Tickets</h2>
-    <p>Created: {{ count() }}. Buttons and shortcuts share handlers.</p>
+    <p>
+      Created: {{ count() }}. Hold Alt / Option for hints. Release and press
+      again to create another ticket.
+    </p>
     <label
       ><input
         #toggle
@@ -96,16 +99,21 @@ export class Hint {
       />
       Enable ticket actions</label
     >
-    <button [disabled]="!enabled()" (click)="create()">
-      Create ticket <shortcut-hint hotkey="Alt+[KeyC]" />
-    </button>
-    <button [disabled]="!enabled()" (click)="save()">
-      Save pending <shortcut-hint hotkey="Alt+[KeyS]" />
-    </button>
-    <label>Ticket note <input placeholder="Try Alt + C while typing" /></label>
     <p>
-      Create uses ignoreInputs: false; Save uses default filtering. Release
-      before firing again.
+      <button [disabled]="!enabled()" (click)="create()">
+        Create ticket <shortcut-hint hotkey="Alt+[KeyC]" />
+      </button>
+      <button [disabled]="!enabled()" (click)="save()">
+        Save pending <shortcut-hint hotkey="Alt+[KeyS]" />
+      </button>
+    </p>
+    <label
+      >Ticket note
+      <input placeholder="Try Alt + the physical C key while typing"
+    /></label>
+    <p>
+      Create uses <code>ignoreInputs: false</code>; Save uses the default input
+      filtering. The provider supplies <code>requireReset: true</code>.
     </p>
   </section>`,
 })
@@ -117,16 +125,20 @@ export class Tickets {
     this.count.update((n) => n + 1)
     this.activity.log('Ticket created')
   }
-  save = () => this.activity.log('Ticket saved')
+  save = () => this.activity.log('Pending ticket saved')
   constructor() {
     injectHotkey('Alt+[KeyC]', this.create, () => ({
       enabled: this.enabled(),
       ignoreInputs: false,
-      meta: { name: 'Create ticket', group: 'Tickets' },
+      meta: {
+        name: 'Create ticket',
+        description: 'Also works while entering a ticket note',
+        group: 'Tickets',
+      },
     }))
     injectHotkey('Alt+[KeyS]', this.save, () => ({
       enabled: this.enabled(),
-      meta: { name: 'Save ticket', group: 'Tickets' },
+      meta: { name: 'Save pending ticket', group: 'Tickets' },
     }))
   }
 }
@@ -166,11 +178,20 @@ export class EditorPane {
             this.saves.update((n) => n + 1)
             this.activity.log(`${this.name()} saved`)
           },
-          options: { meta: { name: `Save ${this.name()}`, group: 'Editor' } },
+          options: {
+            meta: {
+              name: `Save ${this.name()}`,
+              group: 'Editor',
+              description: 'Limited to this editor',
+            },
+          },
         },
         {
           hotkey: 'Alt+[Backspace]',
-          callback: () => this.text.set(''),
+          callback: () => {
+            this.text.set('')
+            this.activity.log(`${this.name()} cleared`)
+          },
           options: { meta: { name: `Clear ${this.name()}`, group: 'Editor' } },
         },
       ],
@@ -187,8 +208,12 @@ export class EditorPane {
   imports: [EditorPane],
   template: ` <section>
     <h2>Editor targets</h2>
-    <p>Focus an editor to choose its Save handler.</p>
+    <p>
+      Save is registered in both editors. Focus a textarea to choose which
+      handler receives it.
+    </p>
     <editor-pane name="Draft" /><editor-pane name="Notes" />
+    <h3>Repeat and keyup</h3>
     <label
       ><input
         #repeatToggle
@@ -196,10 +221,12 @@ export class EditorPane {
         [checked]="repeat()"
         (change)="repeat.set(repeatToggle.checked)"
       />
-      Allow repeat</label
+      Allow key repeat</label
     >
     <p>
-      Hold Alt + ArrowRight: {{ count() }}. Release Alt + U for a keyup event.
+      Hold <kbd>{{ formatForDisplay('Alt+[ArrowRight]') }}</kbd> to advance:
+      {{ count() }}. Release <kbd>{{ formatForDisplay('Alt+[KeyU]') }}</kbd> to
+      log a keyup event.
     </p>
     <fieldset #scope tabindex="0">
       <legend>Propagation</legend>
@@ -212,7 +239,11 @@ export class EditorPane {
         />
         Allow bubbling and browser defaults</label
       >
-      <p>Focus here and press Alt + B; watch Activity.</p>
+      <p>
+        Focus this area and press
+        <kbd>{{ formatForDisplay('Alt+[KeyB]') }}</kbd
+        >. Activity shows whether the document handler also receives the event.
+      </p>
       <button (click)="scope.focus()">Focus this area</button>
     </fieldset>
   </section>`,
@@ -223,32 +254,39 @@ export class Editor {
   readonly bubble = signal(false)
   readonly scope = viewChild<ElementRef<HTMLElement>>('scope')
   readonly activity = inject(Activity)
+  readonly formatForDisplay = injectFormatForDisplay()
   constructor() {
     injectHotkey(
       'Alt+[ArrowRight]',
       () => this.count.update((n) => n + 1),
       () => ({
         requireReset: !this.repeat(),
-        meta: { name: 'Counter', group: 'Editor' },
+        meta: { name: 'Advance counter', group: 'Editor' },
       }),
     )
     injectHotkey(
       'Alt+[KeyB]',
-      () => this.activity.log('Target B'),
+      () => this.activity.log('Target B handler'),
       () => ({
         target: this.scope()?.nativeElement,
         stopPropagation: !this.bubble(),
         preventDefault: !this.bubble(),
-        meta: { name: 'Target propagation', group: 'Editor' },
+        meta: { name: 'Target propagation demo', group: 'Editor' },
       }),
     )
-    injectHotkey('Alt+[KeyB]', () => this.activity.log('Document B'), {
-      meta: { name: 'Document propagation', group: 'Editor' },
-    })
-    injectHotkey('Alt+[KeyU]', () => this.activity.log('Keyup U'), {
-      eventType: 'keyup',
-      meta: { name: 'Keyup', group: 'Editor' },
-    })
+    injectHotkey(
+      'Alt+[KeyB]',
+      () => this.activity.log('Document B handler received the bubbled event'),
+      { meta: { name: 'Document propagation demo', group: 'Editor' } },
+    )
+    injectHotkey(
+      'Alt+[KeyU]',
+      () => this.activity.log('Key released: keyup handler'),
+      {
+        eventType: 'keyup',
+        meta: { name: 'Run on release', group: 'Editor' },
+      },
+    )
   }
 }
 
@@ -260,12 +298,12 @@ export class Editor {
   template: ` <section>
     <h2>Sequences</h2>
     <p>
-      Physical G then G, G then I, or Shift + R then Shift + T. Repeats do not
-      advance steps. Every step is a key that types a character, so turning off
+      Try the physical G position twice, G then I, or hold Shift and press R
+      then T. Every step is a key that types a character, so turning off
       Single-key shortcuts in the header suspends all three.
     </p>
     <label
-      >Timeout: {{ timeout() }} ms
+      >Time between steps: {{ timeout() }} ms
       <input
         #time
         type="range"
@@ -276,6 +314,13 @@ export class Editor {
         (input)="timeout.set(+time.value)"
     /></label>
     <table>
+      <thead>
+        <tr>
+          <th>Action</th>
+          <th>Sequence</th>
+          <th>Progress</th>
+        </tr>
+      </thead>
       <tbody>
         @for (reg of sequences(); track reg.id) {
           <tr>
@@ -289,6 +334,10 @@ export class Editor {
         }
       </tbody>
     </table>
+    <p>
+      Wrong keys and timeouts reset progress. Modifier-only presses and
+      automatic repeats do not advance a sequence.
+    </p>
   </section>`,
 })
 export class Sequences {
@@ -305,7 +354,7 @@ export class Sequences {
     // An array of chords registers a sequence.
     injectHotkey(
       ['[KeyG]', '[KeyG]'],
-      () => this.activity.log('Go to top'),
+      () => this.activity.log('Sequence: go to top'),
       () => ({
         timeout: this.timeout(),
         meta: { name: 'Go to top', group: 'Sequences' },
@@ -315,13 +364,13 @@ export class Sequences {
       [
         {
           hotkey: ['[KeyG]', '[KeyI]'],
-          callback: () => this.activity.log('Inbox'),
-          options: { meta: { name: 'Inbox', group: 'Sequences' } },
+          callback: () => this.activity.log('Sequence: inbox'),
+          options: { meta: { name: 'Open inbox', group: 'Sequences' } },
         },
         {
           hotkey: ['Shift+[KeyR]', 'Shift+[KeyT]'],
-          callback: () => this.activity.log('Shift chain'),
-          options: { meta: { name: 'Shift chain', group: 'Sequences' } },
+          callback: () => this.activity.log('Sequence: shifted chord chain'),
+          options: { meta: { name: 'Shifted chain', group: 'Sequences' } },
         },
       ],
       () => ({ timeout: this.timeout() }),
@@ -336,7 +385,10 @@ export class Sequences {
   providers: [provideHotkeys({ scope: 'recording' })],
   template: ` <section>
     <h2>Recording</h2>
-    <p>Bindings live in route state. Try Alt + 1 for a conflict.</p>
+    <p>
+      Recorded bindings go directly into registrations. Changes live in this
+      route's local state.
+    </p>
     <label
       >Record by
       <select
@@ -349,26 +401,40 @@ export class Sequences {
           By name, or position where needed (default)
         </option>
         <option value="code">Physical code</option>
-        <option value="key">Logical key</option>
+        <option value="key">Logical character</option>
       </select></label
     >
     <h3>Single shortcut</h3>
     <p>
-      <kbd>{{ formatForDisplay(hotkey()) }}</kbd> — <code>{{ hotkey() }}</code>
+      <kbd>{{ formatForDisplay(hotkey()) }}</kbd> — stored as
+      <code>{{ hotkey() }}</code>
     </p>
     <button
       [disabled]="recorder.isRecording() || seq.isRecording()"
-      (click)="recorder.startRecording()"
+      (click)="problem.set(''); recorder.startRecording()"
     >
-      Record shortcut</button
-    ><button (click)="recorder.stopRecording(); hotkey.set(initial)">
+      {{ recorder.isRecording() ? 'Listening…' : 'Record shortcut' }}</button
+    ><button
+      (click)="recorder.stopRecording(); hotkey.set(initial); problem.set('')"
+    >
       Reset
     </button>
     @if (recorder.isRecording()) {
       <button (click)="recorder.cancelRecording()">Cancel</button>
     }
+    <p>
+      Include a modifier. Try Alt + 1 for a navigation conflict. Escape cancels;
+      Backspace restores the initial shortcut.
+    </p>
+    <p role="status">{{ problem() }}</p>
     <h3>Sequence</h3>
-    <p>{{ label(seq.isRecording() ? seq.steps() : sequence()) }}</p>
+    <p>
+      {{
+        seq.isRecording()
+          ? label(seq.steps()) || 'Waiting for the first chord…'
+          : label(sequence())
+      }}
+    </p>
     <label
       ><input
         #idleInput
@@ -384,27 +450,29 @@ export class Sequences {
         [checked]="enter()"
         (change)="enter.set(enterInput.checked)"
       />
-      Enter commits</label
+      Enter commits the sequence</label
     >
-    <button
-      [disabled]="recorder.isRecording() || seq.isRecording()"
-      (click)="seq.startRecording()"
-    >
-      Record sequence</button
-    ><button
-      [disabled]="!seq.isRecording() || !seq.steps().length"
-      (click)="seq.commitRecording()"
-    >
-      Commit
-    </button>
-    @if (seq.isRecording()) {
-      <button (click)="seq.cancelRecording()">Cancel</button>
-    }
     <p>
-      Backspace removes a step or restores the initial binding when empty.
-      Rejected steps remain editable.
+      <button
+        [disabled]="recorder.isRecording() || seq.isRecording()"
+        (click)="sequenceProblem.set(''); seq.startRecording()"
+      >
+        Record sequence</button
+      ><button
+        [disabled]="!seq.isRecording() || !seq.steps().length"
+        (click)="seq.commitRecording()"
+      >
+        Commit
+      </button>
+      @if (seq.isRecording()) {
+        <button (click)="seq.cancelRecording()">Cancel</button>
+      }
     </p>
-    <p role="status">{{ problem() }}</p>
+    <p>
+      Record at least two chords. Backspace removes a step; when empty it
+      restores the initial sequence. Rejected steps remain editable.
+    </p>
+    <p role="status">{{ sequenceProblem() }}</p>
   </section>`,
 })
 export class Recording {
@@ -413,6 +481,7 @@ export class Recording {
   readonly sequence = signal<Hotkey>(['[KeyX]', '[KeyY]'])
   readonly mode = signal<RecorderKeyMode>('auto')
   readonly problem = signal('')
+  readonly sequenceProblem = signal('')
   readonly idle = signal(false)
   readonly enter = signal(true)
   readonly activity = inject(Activity)
@@ -430,14 +499,19 @@ export class Recording {
     },
     validate: (_, context) =>
       (context.kind === 'chord' && context.parsedChord.modifiers.length > 0) ||
-      'Include a modifier.',
+      'Include a modifier for this action.',
+    onReject: (rejection) => this.problem.set(rejectionText(rejection)),
     onRecord: (value) => {
       this.hotkey.set(value)
       this.problem.set('')
+      this.activity.log(`Recorded ${value}`)
     },
-    onClear: () => this.hotkey.set(this.initial),
-    onReject: (r) => this.problem.set(rejectionText(r)),
-    onCancel: () => this.problem.set('Cancelled'),
+    onClear: () => {
+      this.hotkey.set(this.initial)
+      this.problem.set('')
+      this.activity.log('Restored default shortcut')
+    },
+    onCancel: () => this.problem.set('Recording cancelled. Binding unchanged.'),
   }))
   // maxSteps above 1 records sequences; one step records a chord.
   readonly seq = injectHotkeyRecorder(() => ({
@@ -454,21 +528,25 @@ export class Recording {
       'Record at least two chords.',
     onRecord: (value) => {
       this.sequence.set(value)
-      this.problem.set('')
+      this.sequenceProblem.set('')
+      this.activity.log(`Recorded sequence ${this.label(value)}`)
     },
-    onClear: () => this.sequence.set(['[KeyX]', '[KeyY]']),
-    onReject: (r) => this.problem.set(rejectionText(r)),
-    onCancel: () => this.problem.set('Cancelled'),
+    onReject: (rejection) => this.sequenceProblem.set(rejectionText(rejection)),
+    onClear: () => {
+      this.sequence.set(['[KeyX]', '[KeyY]'])
+      this.sequenceProblem.set('Restored default sequence.')
+    },
+    onCancel: () => this.sequenceProblem.set('Recording cancelled.'),
   }))
   constructor() {
     injectHotkey(
       this.hotkey,
-      () => this.activity.log('Recorded shortcut fired'),
+      () => this.activity.log('Your recorded shortcut fired'),
       { meta: { name: 'Recorded action', group: 'Recording' } },
     )
     injectHotkey(
       this.sequence,
-      () => this.activity.log('Recorded sequence fired'),
+      () => this.activity.log('Your recorded sequence fired'),
       { meta: { name: 'Recorded sequence', group: 'Recording' } },
     )
   }
@@ -513,7 +591,7 @@ export class Recording {
     <table>
       <thead>
         <tr>
-          <th>Binding</th>
+          <th>Stored binding</th>
           <th>String</th>
           <th>Parts</th>
         </tr>
@@ -535,8 +613,9 @@ export class Recording {
       </tbody>
     </table>
     <p>
-      Supply layoutMap or keyLabels for layout labels. Formatting never changes
-      binding identity.
+      Physical codes use readable fallback labels. Supply a resolved
+      <code>layoutMap</code> or explicit <code>keyLabels</code> for
+      layout-specific labels.
     </p>
   </section>`,
 })
@@ -569,10 +648,10 @@ export class Formatting {
   template: ` <header>
       <h1>TanStack Hotkeys kitchen sink</h1>
       <p>
-        Hold Alt / Option for hints. Route changes mount and unmount
-        registrations.
+        Hold Alt / Option to see shortcut hints. Change routes to see
+        registrations mount and unmount.
       </p>
-      <nav>
+      <nav aria-label="Examples">
         @for (page of pages; track page.path) {
           <a
             [href]="'#' + page.path"
@@ -584,9 +663,11 @@ export class Formatting {
       </nav>
       <button
         (click)="show.set(!show())"
+        [attr.aria-expanded]="show()"
         [attr.aria-keyshortcuts]="formatForAria('Alt+Shift+[KeyK]')"
       >
         {{ show() ? 'Hide' : 'Show' }} shortcuts
+        <shortcut-hint hotkey="Alt+Shift+[KeyK]" />
       </button>
       <label>
         <input
@@ -603,36 +684,50 @@ export class Formatting {
       </small>
     </header>
     @if (show()) {
-      <section>
-        <h2>Live registry</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Group / action</th>
-              <th>Binding</th>
-              <th>Scope</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (reg of registrations(); track reg.id) {
-              <tr>
-                <td>
-                  {{ reg.options.meta?.group }} / {{ reg.options.meta?.name }}
-                </td>
-                <td>{{ bindingLabel(reg) }}</td>
-                <td>{{ reg.options.scope }}</td>
-                <td>
-                  {{
-                    reg.options.enabled === false
-                      ? 'Disabled'
-                      : reg.triggerCount + ' fired'
-                  }}
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
+      <section aria-label="Registered shortcuts">
+        <h2>Registered shortcuts</h2>
+        <p>
+          Global and current-route registrations, including disabled handlers.
+          Each page component calls <code>provideHotkeys</code> with its own
+          scope. Target shortcuts run only while focus is inside their target.
+        </p>
+        @for (group of groups(); track group) {
+          <div>
+            <h3>{{ group }}</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Action</th>
+                  <th>Binding</th>
+                  <th>Scope</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (reg of registrations(); track reg.id) {
+                  @if ((reg.options.meta?.group ?? 'Other') === group) {
+                    <tr>
+                      <td>
+                        {{ reg.options.meta?.name ?? reg.id }}<br /><small>{{
+                          reg.options.meta?.description
+                        }}</small>
+                      </td>
+                      <td>{{ bindingLabel(reg) }}</td>
+                      <td>{{ reg.options.scope }}</td>
+                      <td>
+                        {{
+                          reg.options.enabled === false
+                            ? 'Disabled'
+                            : reg.triggerCount + ' fired'
+                        }}
+                      </td>
+                    </tr>
+                  }
+                }
+              </tbody>
+            </table>
+          </div>
+        }
       </section>
     }
     <main>
@@ -688,6 +783,11 @@ export class AppComponent {
     () => Object.values(this.codes()).join(' + ') || 'None',
   )
   readonly registrations = injectHotkeyRegistrations()
+  readonly groups = computed(() => [
+    ...new Set(
+      this.registrations().map((reg) => reg.options.meta?.group ?? 'Other'),
+    ),
+  ])
   readonly formatForDisplay = injectFormatForDisplay()
   readonly formatForAria = injectFormatForAria()
   bindingLabel = (reg: ReturnType<typeof this.registrations>[number]) =>
@@ -704,7 +804,7 @@ export class AppComponent {
         callback: () => {
           location.hash = page.path
         },
-        options: { meta: { name: page.name, group: 'Navigation' } },
+        options: { meta: { name: `Open ${page.name}`, group: 'Navigation' } },
       })),
       { ignoreInputs: true },
     )

@@ -111,7 +111,10 @@ function App({ platform }: { platform: HotkeyPlatform }) @{
   useHotkey(helpHotkey, (_event, context) => fire('Open help', context.hotkey))
 
   <main>
-      <div className={lastFired ? 'info-box success' : 'info-box'}>
+      <div
+        role="status"
+        className={lastFired ? 'info-box success' : 'info-box'}
+      >
         {lastFired ?? 'Press any hotkey from the tables below.'}
       </div>
 

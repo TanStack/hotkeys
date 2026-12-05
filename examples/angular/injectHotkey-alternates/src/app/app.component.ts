@@ -72,7 +72,7 @@ export class PlatformSetting {
       </header>
 
       <main>
-        <div class="info-box" [class.success]="lastFired()">
+        <div role="status" class="info-box" [class.success]="lastFired()">
           {{ lastFired() ?? 'Press any hotkey from the tables below.' }}
         </div>
 
