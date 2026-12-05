@@ -326,7 +326,7 @@ export default class Editor extends Component {
 }
 ```
 
-Here `timeout` is a type error, because every hotkey of the object is a chord, and so is a misspelled key such as `macos`. Use `defineHotkey` for a definition that you keep in a variable or return from a function. Plain objects still work in the same array.
+Here `timeout` is a type error, because every hotkey of the object is a chord, and so is a misspelled key such as `macos`. Use `defineHotkey` for a definition that you keep in a variable or return from a function. To mix in plain objects, keep the `Array<EmberHotkeyDefinition>` annotation on the field.
 
 ### Share options
 

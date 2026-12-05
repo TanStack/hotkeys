@@ -278,10 +278,10 @@ const redo = defineHotkey({
   options: { requireReset: true },
 })
 
-function Editor() {
+function Editor() @{
   useHotkeys([redo, { hotkey: 'Mod+S', callback: () => save() }])
 
-  return <textarea />
+  <textarea />
 }
 ```
 

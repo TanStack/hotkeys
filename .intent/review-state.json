@@ -1146,13 +1146,13 @@
       "evidence": ["Changed files: docs/framework/angular/guides/hotkeys.md"]
     },
     "source:docs/framework/ember/guides/hotkeys.md": {
-      "fingerprint": "c067a7911e32ae19ee21becce796525fe75823bd7b56059d18dd0a4d3c4b185e",
+      "fingerprint": "e83bf72dfb1e0082eb8dd9c99ca8260555631eed94ff7d2139906d020d373c28",
       "snapshot": {
-        "docs/framework/ember/guides/hotkeys.md": "1b966cb2ea6f51f06237e762df23153a50180413c2dd7aa22debaf89c5542180"
+        "docs/framework/ember/guides/hotkeys.md": "15fabbf76f707e0261d9614a870e167bfdcb2eb7f173446c5196b1e119c6cb7d"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
-      "outcome": "updated",
-      "reason": "The hotkeys-core skill was updated for defineHotkey, which this file documents or types.",
+      "head": "4cdd42db2ef1d8d0764ae9e3ca425ad5e8931cf3",
+      "outcome": "no-change",
+      "reason": "The defineHotkey section was corrected. The hotkeys-core skill already describes defineHotkey and needs no change.",
       "evidence": ["Changed files: docs/framework/ember/guides/hotkeys.md"]
     },
     "source:docs/framework/lit/guides/hotkeys.md": {
@@ -1166,13 +1166,13 @@
       "evidence": ["Changed files: docs/framework/lit/guides/hotkeys.md"]
     },
     "source:docs/framework/octane/guides/hotkeys.md": {
-      "fingerprint": "5e742b9491a848227ddc3d3cd45d02c21526032f89cf523df506852a23d80d60",
+      "fingerprint": "d7034d33114ed6818bc0de06bf3ab88c66ebce9f5ba4fbf49682cf58f1381ca5",
       "snapshot": {
-        "docs/framework/octane/guides/hotkeys.md": "06855ee073c39c43182ff66e5d39aa6e468ee5783fba4098f9c812134ea84c73"
+        "docs/framework/octane/guides/hotkeys.md": "ca5b85bb5f555095be4702bee637cfa4d41d7f666ea761a8eb5c3bb8ff6e2904"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
-      "outcome": "updated",
-      "reason": "The hotkeys-core skill was updated for defineHotkey, which this file documents or types.",
+      "head": "4cdd42db2ef1d8d0764ae9e3ca425ad5e8931cf3",
+      "outcome": "no-change",
+      "reason": "The defineHotkey section was corrected. The hotkeys-core skill already describes defineHotkey and needs no change.",
       "evidence": ["Changed files: docs/framework/octane/guides/hotkeys.md"]
     },
     "source:docs/framework/preact/guides/hotkeys.md": {
@@ -27535,13 +27535,13 @@
       "evidence": ["Changed files: packages/ember-hotkeys/src/defineHotkey.ts"]
     },
     "source:packages/ember-hotkeys/tests/integration/define-hotkey.test.ts": {
-      "fingerprint": "9e4a7e96049f453c067d2dfe812da434b1d6919fecdfb2f9d390dbce31d943b8",
+      "fingerprint": "914a49a32bfa0518ab042ed83245b8b548679ed9ae28aaa8ddd0820f2124ec72",
       "snapshot": {
-        "packages/ember-hotkeys/tests/integration/define-hotkey.test.ts": "ba20c4ca1fe19d9f934ee08d331c5ee8ccbf04ae55af9ae932233a3978e64dd7"
+        "packages/ember-hotkeys/tests/integration/define-hotkey.test.ts": "1b3dc0fcc8daecb9c0ed8c20d981dc9de5f858cc82bd4015ef7498bd0594fe64"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "4cdd42db2ef1d8d0764ae9e3ca425ad5e8931cf3",
       "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, and adapter signatures. No skill describes them.",
+      "reason": "Tests. No skill describes them.",
       "evidence": [
         "Changed files: packages/ember-hotkeys/tests/integration/define-hotkey.test.ts"
       ]
@@ -27607,13 +27607,13 @@
       ]
     },
     "source:packages/vue-hotkeys/tests/defineHotkey.test.ts": {
-      "fingerprint": "36ec21b00c86e57b3b9eb760227ddfe070ddf28750f4c32fd1668c52064ee15a",
+      "fingerprint": "b55c334d5eeba8fbbd029ee18a785217bcf3482e78f7811f331457178d0b74e0",
       "snapshot": {
-        "packages/vue-hotkeys/tests/defineHotkey.test.ts": "72b0a83f713a088d940a7e738c8cc60aa65d1090f1c51fe6caa63e8eb543f1a6"
+        "packages/vue-hotkeys/tests/defineHotkey.test.ts": "6f4e71e6ccb4b09671435437c4b635077e397dbaf5f5b9ec5c13ea1e84168a5a"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "4cdd42db2ef1d8d0764ae9e3ca425ad5e8931cf3",
       "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, and adapter signatures. No skill describes them.",
+      "reason": "Tests. No skill describes them.",
       "evidence": [
         "Changed files: packages/vue-hotkeys/tests/defineHotkey.test.ts"
       ]

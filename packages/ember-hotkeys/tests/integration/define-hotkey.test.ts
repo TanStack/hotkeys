@@ -39,9 +39,21 @@ module('defineHotkey', function () {
           options: { timeout: 500 },
         }),
         defineHotkey({ hotkey: wide, callback: () => {} }),
+        defineHotkey({ hotkey: null, callback: () => {} }),
 
         // @ts-expect-error not a hotkey
         defineHotkey({ hotkey: 'Mdo+S', callback: () => {} }),
+        defineHotkey({
+          hotkey: 'Mod+S',
+          callback: () => {},
+          // @ts-expect-error a chord has no timeout
+          options: { timeout: 500 },
+        }),
+        defineHotkey({
+          // @ts-expect-error `macos` is not a platform
+          hotkey: { default: 'Mod+Y', macos: 'Mod+Shift+Z' },
+          callback: () => {},
+        }),
         defineHotkey({
           hotkey: { default: 'Mod+Y', mac: 'Mod+Shift+Z' },
           callback: () => {},
@@ -62,5 +74,12 @@ module('defineHotkey', function () {
       return definitions
     }
     assert.strictEqual(typeof check, 'function')
+  })
+
+  test('compiles in a wrapper whose hotkey is a type parameter', function (assert) {
+    function shortcut<T extends Hotkey>(hotkey: T, callback: () => void) {
+      return defineHotkey({ hotkey, callback })
+    }
+    assert.strictEqual(shortcut('Mod+S', () => {}).hotkey, 'Mod+S')
   })
 })

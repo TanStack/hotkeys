@@ -1,5 +1,6 @@
 import { defineAppHotkeys } from '@tanstack/hotkeys'
 import { describe, expect, it } from 'vitest'
+import { computed, ref } from 'vue'
 import { defineHotkey } from '../src'
 import type { Hotkey } from '@tanstack/hotkeys'
 import type { UseHotkeyDefinition } from '../src'
@@ -52,6 +53,17 @@ describe('defineHotkey', () => {
           hotkey: () => ['G', 'G'],
           callback: () => {},
           options: () => ({ timeout: 500 }),
+        }),
+        // Refs work too, as does a ref for `enabled`.
+        defineHotkey({
+          hotkey: ref('Mod+S' as const),
+          callback: () => {},
+          options: computed(() => ({ requireReset: true, enabled: ref(true) })),
+        }),
+        defineHotkey({
+          hotkey: 'Mod+S',
+          callback: () => {},
+          options: { enabled: ref(true) },
         }),
         defineHotkey({
           hotkey: () => 'Mod+S',
