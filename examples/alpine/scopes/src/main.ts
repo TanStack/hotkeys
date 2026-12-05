@@ -13,7 +13,6 @@ Alpine.plugin(hotkeysPlugin)
 // the hotkey manager while that part of the page is in use, and pass the same
 // name as `scope` to each hotkey that belongs to it. A hotkey without `scope`
 // is in `global`. `activateScope` returns a function that releases the scope.
-const manager = getHotkeyManager()
 
 class App {
   // Owns this component's hotkeys and subscriptions until `destroy()`.
@@ -49,16 +48,15 @@ class App {
 
   setShowComments(show: boolean) {
     this.showComments = show
+    this.releaseComments?.()
+    this.releaseComments = undefined
     if (show) {
       // `parent: 'document'` nests `comments` in `document`, so its Mod+S
       // wins while both are active. Without it, `comments` wins only because
       // it activated later.
-      this.releaseComments = manager.activateScope('comments', {
+      this.releaseComments = getHotkeyManager().activateScope('comments', {
         parent: 'document',
       })
-    } else {
-      this.releaseComments?.()
-      this.releaseComments = undefined
     }
   }
 
@@ -67,9 +65,12 @@ class App {
     // Only the selected folder's scope is active, so Alt+N adds to that one.
     // The other folders' hotkeys stay registered and don't fire.
     this.releaseFolder?.()
-    this.releaseFolder = manager.activateScope(folder.toLowerCase(), {
-      parent: 'mail',
-    })
+    this.releaseFolder = getHotkeyManager().activateScope(
+      folder.toLowerCase(),
+      {
+        parent: 'mail',
+      },
+    )
   }
 
   openDialog() {
@@ -79,7 +80,7 @@ class App {
     // `exclusive` without `allow` suspends every other scope, including
     // `global`. To change `allow` while the dialog is open, release and
     // activate again. The backdrop stops that here.
-    const releaseDialog = manager.activateScope('dialog', {
+    const releaseDialog = getHotkeyManager().activateScope('dialog', {
       exclusive: {
         allow: [
           ...(this.allowGlobal ? ['global'] : []),
@@ -90,7 +91,7 @@ class App {
     })
     // Without `parent: 'dialog'`, the exclusive dialog scope would suspend
     // this one too, and Alt+N in the dialog would do nothing.
-    const releaseSteps = manager.activateScope('dialog-steps', {
+    const releaseSteps = getHotkeyManager().activateScope('dialog-steps', {
       parent: 'dialog',
     })
     this.releaseDialog = () => {
@@ -112,10 +113,10 @@ class App {
 
   init() {
     this.releasePage = [
-      manager.activateScope('palette'),
-      manager.activateScope('document'),
-      manager.activateScope('mail'),
-      manager.activateScope('settings'),
+      getHotkeyManager().activateScope('palette'),
+      getHotkeyManager().activateScope('document'),
+      getHotkeyManager().activateScope('mail'),
+      getHotkeyManager().activateScope('settings'),
     ]
     this.setShowComments(true)
     this.selectFolder('Inbox')

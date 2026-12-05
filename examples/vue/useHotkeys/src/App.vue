@@ -185,8 +185,8 @@ const registrations = useHotkeyRegistrations()
     <header>
       <h1>useHotkeys</h1>
       <p>
-        Register a list of hotkeys in one hook call. The list can change length
-        between renders, which separate useHotkey calls can't.
+        Register a list of hotkeys in one useHotkeys call. The list can change
+        length later, which separate useHotkey calls can't.
       </p>
     </header>
 

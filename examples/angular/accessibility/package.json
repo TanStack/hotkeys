@@ -1,5 +1,5 @@
 {
-  "name": "accessibility",
+  "name": "@tanstack/hotkeys-example-angular-accessibility",
   "scripts": {
     "ng": "ng",
     "start": "ng serve --port=3069",

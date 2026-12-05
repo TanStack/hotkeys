@@ -1,5 +1,5 @@
 {
-  "name": "app-hotkeys",
+  "name": "@tanstack/hotkeys-example-angular-app-hotkeys",
   "scripts": {
     "ng": "ng",
     "start": "ng serve --port=3069",
