@@ -3,6 +3,7 @@ import { parseHotkey } from './parse'
 import { isPlatformHotkeys, resolvePlatformHotkey } from './platform'
 import type {
   PlatformHotkeyEntries,
+  RawHotkeyChord,
   RegisterableChordOrSequence,
 } from './hotkey.types'
 import type { HotkeyPlatform } from './platform'
@@ -29,8 +30,11 @@ export function resolveHotkeys<T>(
     ) as unknown as RegisterableChordOrSequence | null
     if (
       entry !== null &&
-      // An empty sequence or string is no hotkey.
+      // An empty sequence, string, or chord object is no hotkey.
       (entry as { length?: number }).length !== 0 &&
+      (typeof entry !== 'object' ||
+        Array.isArray(entry) ||
+        !!((entry as RawHotkeyChord).key || (entry as RawHotkeyChord).code)) &&
       !resolved.some((other) => parsedStepsEqual(parse(other), parse(entry)))
     ) {
       resolved.push(entry)

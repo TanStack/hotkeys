@@ -406,7 +406,10 @@ class App extends Component {
                 <td>
                   <kbd>{{this.formatForDisplay
                       (hash
-                        default='Mod+K' alternates=(array '/' (array 'G' 'S'))
+                        default='Mod+K'
+                        alternates=(array
+                          '/' (hash key='F' mod=true shift=true) (array 'G' 'S')
+                        )
                       )
                     }}</kbd>
                 </td>

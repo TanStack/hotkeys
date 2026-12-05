@@ -236,7 +236,11 @@ function App({ platform }: { platform: HotkeyPlatform }) {
                 <kbd>
                   {formatForDisplay({
                     default: 'Mod+K',
-                    alternates: ['/', ['G', 'S']],
+                    alternates: [
+                      '/',
+                      { key: 'F', mod: true, shift: true },
+                      ['G', 'S'],
+                    ],
                   })}
                 </kbd>
               </td>
@@ -501,12 +505,8 @@ function Root() {
         </p>
       </header>
 
-      {/* A new key registers everything again for the selected platform. */}
-      <HotkeysProvider
-        key={platform}
-        appHotkeys={appHotkeys}
-        defaultOptions={{ platform }}
-      >
+      {/* The provider registers everything again when its platform changes. */}
+      <HotkeysProvider appHotkeys={appHotkeys} defaultOptions={{ platform }}>
         <App platform={platform} />
       </HotkeysProvider>
 

@@ -131,7 +131,7 @@ export type DisplayHotkey =
  * A key reported by a `KeyboardEvent`, such as a held key from
  * `KeyStateTracker`, can be outside the key types: pass it as `{ key }`.
  *
- * @param hotkey - A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+ * @param hotkey - A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
  * @param options - Formatting options
  * @returns Display text, or individual key labels when parts is true (one array per step for sequences)
  *
@@ -473,7 +473,7 @@ function ariaCodeName(
  * Without a `platform` option, `formatForAria` uses `'linux'` on the server,
  * like `formatForDisplay`.
  *
- * @param hotkey - A hotkey string, raw object, parsed chord, or nothing
+ * @param input - A hotkey string, raw object, parsed chord, hotkey object, or nothing
  * @param options - The platform and keyboard layout
  * @returns The attribute value, or `undefined` when there is none
  *

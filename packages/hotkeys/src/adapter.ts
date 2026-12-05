@@ -11,6 +11,7 @@ import {
   loadKeyboardLayout,
   matchesHeldModifiers,
   resolveAppHotkey,
+  resolveHotkeys,
   toHotkeyRegistrationView,
 } from '@tanstack/hotkeys'
 import { definedOptions } from './_registration'
@@ -231,11 +232,11 @@ export type AdapterOptionsFor<T, TTarget> = [PlatformHotkeyEntries<T>] extends [
     : never
 
 /**
- * The constraint for a function that takes a hotkey or an app hotkey in one
- * signature. One signature puts a type error on the hotkey that caused it;
- * with an overload per kind, TypeScript reports the error on the call. The
- * app hotkey is named by its brand alone, so editors don't suggest its fields
- * inside a hotkey object.
+ * The constraint for the checked signature of a function that takes a hotkey
+ * or an app hotkey. Checking both in one signature puts a type error on the
+ * hotkey that caused it; with an overload per kind, TypeScript reports the
+ * error on the call. The app hotkey is named by its brand alone, so editors
+ * don't suggest its fields inside a hotkey object.
  */
 export type AdapterHotkeyInput =
   | RegisterableHotkey
@@ -244,9 +245,9 @@ export type AdapterHotkeyInput =
 /**
  * The hotkey that a hotkey function with getters takes in its second
  * signature, for a hotkey whose type is a type parameter: any hotkey passed
- * directly, or `TReactive`, the framework's getter or ref of a chord, a
- * sequence, or an app hotkey. A named type keeps the generated reference
- * from listing every chord.
+ * directly, or `TReactive`, the framework's getter or ref of a chord string,
+ * a sequence of chord strings, or an app hotkey. A named type keeps the
+ * generated reference from listing every chord.
  */
 export type AdapterWrapperHotkey<TReactive> = RegisterableHotkey | TReactive
 
@@ -669,9 +670,14 @@ export function isHotkeyHintVisible(
   const resolved = isAppHotkey(hotkey)
     ? resolveAppHotkey(hotkey, appHotkeysStore).hotkey
     : hotkey
+  if (!matchesHeldModifiers(resolved, heldKeys, options)) return false
+  // The hint belongs to the hotkey the label shows, so that one must be able
+  // to fire, not just an alternate of it.
+  const shown = resolveHotkeys(resolved, options.platform)[0]
+  const manager = getHotkeyManager()
   return (
-    matchesHeldModifiers(resolved, heldKeys, options) &&
-    getHotkeyManager().hasActiveRegistration(hotkey)
+    manager.hasActiveRegistration(shown) &&
+    (!isAppHotkey(hotkey) || manager.hasActiveRegistration(hotkey))
   )
 }
 

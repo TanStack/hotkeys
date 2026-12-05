@@ -113,7 +113,7 @@ manager.activateScope('dialog', { exclusive: { allow: ['global'] } })
 destroy(): void;
 ```
 
-Defined in: [hotkey-manager.ts:2415](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2415)
+Defined in: [hotkey-manager.ts:2417](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2417)
 
 Destroys the manager and removes all listeners.
 
@@ -129,7 +129,7 @@ Destroys the manager and removes all listeners.
 getRegistrationCount(): number;
 ```
 
-Defined in: [hotkey-manager.ts:2355](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2355)
+Defined in: [hotkey-manager.ts:2356](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2356)
 
 Gets the number of registered hotkeys, chords and sequences.
 
@@ -145,7 +145,7 @@ Gets the number of registered hotkeys, chords and sequences.
 hasActiveRegistration(hotkey): boolean;
 ```
 
-Defined in: [hotkey-manager.ts:2389](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2389)
+Defined in: [hotkey-manager.ts:2391](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2391)
 
 Checks whether a hotkey can fire now: at least one registration is
 enabled, in an active scope, and listening where key presses go. A
@@ -162,7 +162,7 @@ registrations by id, so custom hotkeys apply.
   \| `null`
   \| `undefined`
 
-A chord, sequence, or app hotkey. No hotkey
+A chord, sequence, hotkey object, or app hotkey. No hotkey
   (`undefined`, `null`, or `''`) returns false.
 
 #### Returns
@@ -179,7 +179,7 @@ True if a registration that can fire exists
 isRegistered(hotkey, target?): boolean;
 ```
 
-Defined in: [hotkey-manager.ts:2366](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2366)
+Defined in: [hotkey-manager.ts:2368](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2368)
 
 Checks if a specific hotkey is registered.
 
@@ -189,7 +189,8 @@ Checks if a specific hotkey is registered.
 
 [`RegisterableHotkey`](../type-aliases/RegisterableHotkey.md)
 
-The chord, sequence, or hotkey per platform to check
+The chord, sequence, or hotkey object to check. An object
+  matches by any of its hotkeys for the registration's platform.
 
 ##### target?
 
@@ -241,7 +242,7 @@ register<T>(
 ): HotkeyRegistrationHandle<HotkeyOptionsFor<T>>;
 ```
 
-Defined in: [hotkey-manager.ts:1205](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L1205)
+Defined in: [hotkey-manager.ts:1206](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L1206)
 
 Registers a hotkey handler and returns a handle for updating the registration.
 
@@ -264,7 +265,8 @@ re-registering, which is useful for avoiding stale closures in React.
 
 [`KnownHotkey`](../type-aliases/KnownHotkey.md)\<`T`\>
 
-A chord string, RawHotkeyChord object, or sequence
+A chord string, RawHotkeyChord object, sequence, or hotkey
+  object with a `default`, platforms, and `alternates`
 
 ###### callback
 
@@ -309,7 +311,7 @@ register(
 ): HotkeyRegistrationHandle<HotkeyOptions>;
 ```
 
-Defined in: [hotkey-manager.ts:1213](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L1213)
+Defined in: [hotkey-manager.ts:1214](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L1214)
 
 Registers a hotkey handler and returns a handle for updating the registration.
 
@@ -326,7 +328,8 @@ re-registering, which is useful for avoiding stale closures in React.
 
 [`RegisterableHotkey`](../type-aliases/RegisterableHotkey.md)
 
-A chord string, RawHotkeyChord object, or sequence
+A chord string, RawHotkeyChord object, sequence, or hotkey
+  object with a `default`, platforms, and `alternates`
 
 ###### callback
 
@@ -369,7 +372,7 @@ handle.unregister()
 resetSequenceProgress(): void;
 ```
 
-Defined in: [hotkey-manager.ts:2340](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2340)
+Defined in: [hotkey-manager.ts:2341](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2341)
 
 Resets the progress of every in-progress sequence.
 
@@ -421,7 +424,7 @@ resume()
 trigger(id, event?): boolean;
 ```
 
-Defined in: [hotkey-manager.ts:2328](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2328)
+Defined in: [hotkey-manager.ts:2329](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2329)
 
 Runs a registration's callback without a key press, as for a command
 palette entry or a devtools button. The callback gets the same context as

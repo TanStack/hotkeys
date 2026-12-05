@@ -68,7 +68,8 @@ export type UseAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
  * Options merge in this order: provider defaults, app hotkey declaration,
  * call-site options.
  *
- * @param hotkey - A chord string, RawHotkeyChord object, sequence, or app hotkey.
+ * @param hotkey - A chord string, RawHotkeyChord object, sequence, hotkey object
+ *   with a `default`, platforms, and `alternates`, or app hotkey.
  *   `undefined`, `null`, or `''` registers nothing, for an optional shortcut.
  * @param callback - The function to call when the hotkey is pressed
  * @param options - Options for the hotkey behavior

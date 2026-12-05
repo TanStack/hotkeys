@@ -50,7 +50,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 readonly [`DisplayHotkeyChord`](../type-aliases/DisplayHotkeyChord.md)[]
 
-A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
 #### options
 
@@ -140,7 +140,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 [`DisplayHotkeyChord`](../type-aliases/DisplayHotkeyChord.md)
 
-A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
 #### options
 
@@ -230,7 +230,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 [`PlatformHotkeys`](../type-aliases/PlatformHotkeys.md)\<[`RegisterableHotkeyChord`](../type-aliases/RegisterableHotkeyChord.md)\>
 
-A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
 #### options
 
@@ -320,7 +320,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 [`PlatformHotkeys`](../type-aliases/PlatformHotkeys.md)\<[`RegisterableHotkeySequence`](../type-aliases/RegisterableHotkeySequence.md)\>
 
-A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
 #### options
 
@@ -410,7 +410,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 [`PlatformHotkeys`](../type-aliases/PlatformHotkeys.md)
 
-A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
 #### options
 
@@ -500,7 +500,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 [`DisplayHotkey`](../type-aliases/DisplayHotkey.md)
 
-A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
 #### options?
 
@@ -590,7 +590,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 [`DisplayHotkey`](../type-aliases/DisplayHotkey.md)
 
-A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
 #### options
 

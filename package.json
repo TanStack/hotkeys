@@ -57,7 +57,7 @@
     {
       "name": "everything",
       "path": "packages/hotkeys/dist/index.js",
-      "limit": "16.3 KB"
+      "limit": "16.35 KB"
     },
     {
       "name": "HotkeyManager",
@@ -197,7 +197,7 @@
       "ignore": [
         "alpinejs"
       ],
-      "limit": "13.55 KB"
+      "limit": "13.6 KB"
     },
     {
       "name": "Alpine hotkeyDirective",

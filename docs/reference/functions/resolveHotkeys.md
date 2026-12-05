@@ -51,7 +51,7 @@ const redo = {
   default: 'Mod+Y',
   mac: 'Mod+Shift+Z',
   alternates: [{ default: 'Mod+Shift+Z', mac: null }],
-}
+} as const
 resolveHotkeys(redo, 'windows') // ['Mod+Y', 'Mod+Shift+Z']
 resolveHotkeys(redo, 'mac') // ['Mod+Shift+Z']
 resolveHotkeys({ default: null, alternates: ['F1', 'F2'] }, 'mac') // ['F1', 'F2']

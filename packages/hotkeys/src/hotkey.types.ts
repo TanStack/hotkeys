@@ -409,6 +409,23 @@ type AlternatesOf<T> = T extends { alternates?: infer TAlternates }
     : never
   : never
 
+/**
+ * The hotkeys `resolvePlatformHotkey` can return: every entry of a
+ * `PlatformHotkeys` object that isn't `null`, without its alternates, or the
+ * hotkey itself.
+ */
+export type PlatformHotkeyEntry<T> = [T] extends [
+  string | ReadonlyArray<unknown>,
+]
+  ? T
+  : T extends
+        | string
+        | ReadonlyArray<unknown>
+        | { key: unknown }
+        | { code: unknown }
+    ? T
+    : OwnPlatformEntries<T>
+
 type OwnPlatformEntries<T> = Exclude<
   T[Exclude<keyof T, 'alternates'>],
   null | undefined

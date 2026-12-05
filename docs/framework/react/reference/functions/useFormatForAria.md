@@ -65,6 +65,8 @@ like `formatForDisplay`.
 
 `DisplayHotkey` \| `null` \| `undefined`
 
+A hotkey string, raw object, parsed chord, hotkey object, or nothing
+
 #### options?
 
 `FormatAriaOptions` = `{}`

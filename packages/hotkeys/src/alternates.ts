@@ -22,7 +22,7 @@ import type { HotkeyPlatform } from './platform'
  *   default: 'Mod+Y',
  *   mac: 'Mod+Shift+Z',
  *   alternates: [{ default: 'Mod+Shift+Z', mac: null }],
- * }
+ * } as const
  * resolveHotkeys(redo, 'windows') // ['Mod+Y', 'Mod+Shift+Z']
  * resolveHotkeys(redo, 'mac') // ['Mod+Shift+Z']
  * resolveHotkeys({ default: null, alternates: ['F1', 'F2'] }, 'mac') // ['F1', 'F2']
@@ -53,7 +53,7 @@ export function resolveHotkeys<const T>(
  *   default: 'Mod+Y',
  *   mac: 'Mod+Shift+Z',
  *   alternates: [{ default: 'Mod+Shift+Z', mac: null }],
- * }
+ * } as const
  * resolveHotkeyAlternates(redo, 'windows') // ['Mod+Shift+Z']
  * resolveHotkeyAlternates(redo, 'mac') // []
  * resolveHotkeyAlternates({ default: null, alternates: ['F1', 'F2'] }, 'mac') // ['F2']

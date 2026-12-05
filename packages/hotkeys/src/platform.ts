@@ -1,5 +1,5 @@
 import { isServerRuntime } from './_server'
-import type { PlatformHotkeyEntries } from './hotkey.types'
+import type { PlatformHotkeyEntry } from './hotkey.types'
 import type { CanonicalModifier, ResolvableModifier } from './key.types'
 
 /** A platform for resolving `Mod` and formatting labels. */
@@ -104,8 +104,8 @@ export function resolveModifier(
 export function resolvePlatformHotkey<const T>(
   hotkey: T,
   platform?: HotkeyPlatform,
-): PlatformHotkeyEntries<NonNullable<T>> | null {
-  type Resolved = PlatformHotkeyEntries<NonNullable<T>> | null
+): PlatformHotkeyEntry<NonNullable<T>> | null {
+  type Resolved = PlatformHotkeyEntry<NonNullable<T>> | null
   if (!isPlatformHotkeys(hotkey)) return (hotkey ?? null) as Resolved
   const entry = hotkey[platform ?? detectPlatform()]
   return ((entry === undefined ? hotkey.default : entry) ?? null) as Resolved
@@ -116,11 +116,12 @@ export function resolvePlatformHotkey<const T>(
  * alternates, not a chord object: it names `default`, a platform, or
  * `alternates`, and neither `key` nor `code`.
  */
-export function isPlatformHotkeys(hotkey: unknown): hotkey is Partial<
-  Record<HotkeyPlatform | 'default', unknown>
-> & {
-  alternates?: ReadonlyArray<unknown>
-} {
+export function isPlatformHotkeys(hotkey: unknown): hotkey is {
+  // Required, so a chord object, which can't have one, is not narrowed away.
+  default: unknown
+} & Partial<Record<HotkeyPlatform, unknown>> & {
+    alternates?: ReadonlyArray<unknown>
+  } {
   return (
     typeof hotkey === 'object' &&
     !!hotkey &&

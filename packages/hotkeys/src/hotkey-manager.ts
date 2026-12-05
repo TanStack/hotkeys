@@ -239,11 +239,11 @@ interface RegistrationBase<TOptions extends HotkeyOptions> {
    */
   platformHotkeys?: PlatformHotkeys
   /**
-   * Whether this is a further registration of `platformHotkeys`, after the
-   * first hotkey of it that registered. The registrations of one call share
-   * the same `platformHotkeys` object.
+   * For a further registration of `platformHotkeys`, the `id` of the first
+   * hotkey of the same call that registered. The first one has none. Group a
+   * list by `alternateOf ?? id` to get the registrations of one call.
    */
-  isAlternate?: boolean
+  alternateOf?: string
 }
 
 /** A registered chord in the HotkeyManager. */
@@ -294,11 +294,11 @@ interface RegistrationViewBase {
    */
   platformHotkeys?: PlatformHotkeys
   /**
-   * Whether this is a further registration of `platformHotkeys`, after the
-   * first hotkey of it that registered. The registrations of one call share
-   * the same `platformHotkeys` object.
+   * For a further registration of `platformHotkeys`, the `id` of the first
+   * hotkey of the same call that registered. The first one has none. Group a
+   * list by `alternateOf ?? id` to get the registrations of one call.
    */
-  isAlternate?: boolean
+  alternateOf?: string
   /**
    * Runs the registration's callback, as for a command palette entry. See
    * `HotkeyManager.trigger`.
@@ -405,7 +405,7 @@ export function toHotkeyRegistrationView(
     triggerCount: reg.triggerCount,
     hasFired: reg.hasFired,
     platformHotkeys: reg.platformHotkeys,
-    isAlternate: reg.isAlternate,
+    alternateOf: reg.alternateOf,
     trigger: (event?: KeyboardEvent) =>
       manager?.trigger(reg.id, event) ?? false,
   }
@@ -1183,7 +1183,8 @@ export class HotkeyManager {
    * The returned handle allows updating the callback and options without
    * re-registering, which is useful for avoiding stale closures in React.
    *
-   * @param hotkey - A chord string, RawHotkeyChord object, or sequence
+   * @param hotkey - A chord string, RawHotkeyChord object, sequence, or hotkey
+   *   object with a `default`, platforms, and `alternates`
    * @param callback - The function to call when the hotkey is pressed
    * @param options - Options for the hotkey behavior
    * @returns A handle for managing the registration
@@ -1232,12 +1233,12 @@ export class HotkeyManager {
     const handles: Array<HotkeyRegistrationHandle> = []
     try {
       for (const hotkey of hotkeys) {
-        // The first hotkey that registers stands for the group: it is not
-        // marked as an alternate, and the handle reads its id.
+        // The first hotkey that registers stands for the group: the handle
+        // reads its id, and the others name it in `alternateOf`.
         const handle = this.#registerOne(
           hotkey,
           source,
-          handles.length > 0,
+          handles[0]?.id,
           callback,
           options,
         )
@@ -1257,7 +1258,7 @@ export class HotkeyManager {
   #registerOne(
     resolved: RegisterableChordOrSequence | null,
     source: PlatformHotkeys | undefined,
-    isAlternate: boolean,
+    alternateOf: string | undefined,
     callback: HotkeyCallback,
     options: HotkeyCommonOptions,
   ): HotkeyRegistrationHandle {
@@ -1296,7 +1297,7 @@ export class HotkeyManager {
       triggerCount: 0,
       hasFired: false,
       platformHotkeys: source,
-      ...(isAlternate && { isAlternate }),
+      ...(alternateOf && { alternateOf }),
     }
     let registration: HotkeyRegistration
     if (sequence) {
@@ -2359,7 +2360,8 @@ export class HotkeyManager {
   /**
    * Checks if a specific hotkey is registered.
    *
-   * @param hotkey - The chord, sequence, or hotkey per platform to check
+   * @param hotkey - The chord, sequence, or hotkey object to check. An object
+   *   matches by any of its hotkeys for the registration's platform.
    * @param target - Optional target element to match (if provided, both hotkey and target must match)
    * @returns True if a matching registration exists
    */
@@ -2382,7 +2384,7 @@ export class HotkeyManager {
    * only while focus is inside that element. An app hotkey matches
    * registrations by id, so custom hotkeys apply.
    *
-   * @param hotkey - A chord, sequence, or app hotkey. No hotkey
+   * @param hotkey - A chord, sequence, hotkey object, or app hotkey. No hotkey
    *   (`undefined`, `null`, or `''`) returns false.
    * @returns True if a registration that can fire exists
    */

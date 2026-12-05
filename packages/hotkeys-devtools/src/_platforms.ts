@@ -21,7 +21,8 @@ export function platformLabel(platform: HotkeyPlatform): string {
 export function differsByPlatform(hotkey: unknown): boolean {
   return (
     isPlatformHotkeys(hotkey) &&
-    (PLATFORM_ROWS.some((row) => row.id in hotkey) ||
+    // `undefined` falls back to `default`, as when resolving.
+    (PLATFORM_ROWS.some((row) => hotkey[row.id] !== undefined) ||
       !!hotkey.alternates?.some(differsByPlatform))
   )
 }
@@ -32,4 +33,15 @@ export function differsByPlatform(hotkey: unknown): boolean {
  */
 export function shownHotkey<T>(hotkey: T, platform: HotkeyPlatform) {
   return resolveHotkeys(hotkey, platform)[0] ?? null
+}
+
+/**
+ * The hotkey object to list by platform: one that names a platform or has
+ * alternates. An object with a `default` alone reads like a plain hotkey.
+ */
+export function listedByPlatform<T>(hotkey: T): T | undefined {
+  return isPlatformHotkeys(hotkey) &&
+    (differsByPlatform(hotkey) || !!hotkey.alternates?.length)
+    ? hotkey
+    : undefined
 }

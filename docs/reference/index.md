@@ -135,6 +135,7 @@ title: "@tanstack/hotkeys"
 - [PhysicalKey](type-aliases/PhysicalKey.md)
 - [PhysicalKeyCode](type-aliases/PhysicalKeyCode.md)
 - [PlatformHotkeyEntries](type-aliases/PlatformHotkeyEntries.md)
+- [PlatformHotkeyEntry](type-aliases/PlatformHotkeyEntry.md)
 - [PlatformHotkeys](type-aliases/PlatformHotkeys.md)
 - [PortugueseKeys](type-aliases/PortugueseKeys.md)
 - [RawHotkeyChord](type-aliases/RawHotkeyChord.md)

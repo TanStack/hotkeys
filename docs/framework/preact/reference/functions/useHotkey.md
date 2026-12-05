@@ -15,7 +15,7 @@ function useHotkey<T>(
 ): void;
 ```
 
-Defined in: [useHotkey.ts:94](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useHotkey.ts#L94)
+Defined in: [useHotkey.ts:95](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useHotkey.ts#L95)
 
 Preact hook for registering a hotkey: a chord such as `'Mod+S'`, a sequence
 such as `['G', 'G']`, or an app hotkey from `defineAppHotkeys`.
@@ -45,7 +45,8 @@ call-site options.
 
 `KnownHotkey`\<`T`, `T` \| `null` \| `undefined`\>
 
-A chord string, RawHotkeyChord object, sequence, or app hotkey.
+A chord string, RawHotkeyChord object, sequence, hotkey object
+  with a `default`, platforms, and `alternates`, or app hotkey.
   `undefined`, `null`, or `''` registers nothing, for an optional shortcut.
 
 #### callback
@@ -93,7 +94,7 @@ function useHotkey(
 ): void;
 ```
 
-Defined in: [useHotkey.ts:103](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useHotkey.ts#L103)
+Defined in: [useHotkey.ts:104](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useHotkey.ts#L104)
 
 Preact hook for registering a hotkey: a chord such as `'Mod+S'`, a sequence
 such as `['G', 'G']`, or an app hotkey from `defineAppHotkeys`.
@@ -120,7 +121,8 @@ call-site options.
   \| `null`
   \| `undefined`
 
-A chord string, RawHotkeyChord object, sequence, or app hotkey.
+A chord string, RawHotkeyChord object, sequence, hotkey object
+  with a `default`, platforms, and `alternates`, or app hotkey.
   `undefined`, `null`, or `''` registers nothing, for an optional shortcut.
 
 #### callback

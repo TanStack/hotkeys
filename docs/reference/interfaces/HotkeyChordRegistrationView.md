@@ -15,6 +15,26 @@ Public view of a chord registration, without its callback.
 
 ## Properties
 
+### alternateOf?
+
+```ts
+optional alternateOf?: string;
+```
+
+Defined in: [hotkey-manager.ts:301](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L301)
+
+For a further registration of `platformHotkeys`, the `id` of the first
+hotkey of the same call that registered. The first one has none. Group a
+list by `alternateOf ?? id` to get the registrations of one call.
+
+#### Inherited from
+
+```ts
+RegistrationViewBase.alternateOf
+```
+
+***
+
 ### hasFired
 
 ```ts
@@ -53,26 +73,6 @@ Defined in: [hotkey-manager.ts:285](https://github.com/TanStack/hotkeys/blob/mai
 
 ```ts
 RegistrationViewBase.id
-```
-
-***
-
-### isAlternate?
-
-```ts
-optional isAlternate?: boolean;
-```
-
-Defined in: [hotkey-manager.ts:301](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L301)
-
-Whether this is a further registration of `platformHotkeys`, after the
-first hotkey of it that registered. The registrations of one call share
-the same `platformHotkeys` object.
-
-#### Inherited from
-
-```ts
-RegistrationViewBase.isAlternate
 ```
 
 ***

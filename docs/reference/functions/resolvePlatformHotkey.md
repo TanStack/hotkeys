@@ -7,7 +7,7 @@ title: resolvePlatformHotkey
 
 ```ts
 function resolvePlatformHotkey<T>(hotkey, platform?): 
-  | PlatformHotkeyEntries<NonNullable<T>>
+  | PlatformHotkeyEntry<NonNullable<T>>
   | null;
 ```
 
@@ -43,7 +43,7 @@ The target platform. Defaults to auto-detection.
 
 ## Returns
 
-  \| [`PlatformHotkeyEntries`](../type-aliases/PlatformHotkeyEntries.md)\<`NonNullable`\<`T`\>\>
+  \| [`PlatformHotkeyEntry`](../type-aliases/PlatformHotkeyEntry.md)\<`NonNullable`\<`T`\>\>
   \| `null`
 
 ## Example

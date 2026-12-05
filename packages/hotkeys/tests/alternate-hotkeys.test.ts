@@ -7,6 +7,7 @@ import {
   formatForAria,
   formatForDisplay,
   isCustomHotkey,
+  isPlatformHotkeys,
   matchesHeldModifiers,
   resolveHotkeyAlternates,
   resolveHotkeys,
@@ -18,6 +19,7 @@ import {
   createFormatter,
   createHotkeyBindings,
   getHotkeyRegistrationViews,
+  isHotkeyHintVisible,
   prepareHotkeyDefinitions,
 } from '../src/adapter'
 import type {
@@ -162,7 +164,7 @@ describe('HotkeyManager with alternates', () => {
     // list without alternates still has a row for the action.
     expect(
       [...manager.registrations.state.values()].map(
-        (registration) => registration.isAlternate,
+        (registration) => registration.alternateOf,
       ),
     ).toEqual([undefined])
   })
@@ -179,7 +181,7 @@ describe('HotkeyManager with alternates', () => {
     expect(handle.id).toBe(first!.id)
     expect(handle.trigger()).toBe(true)
     expect(callback).toHaveBeenCalledTimes(1)
-    expect(first!.isAlternate).toBeUndefined()
+    expect(first!.alternateOf).toBeUndefined()
   })
 
   it('registers a chord and a sequence from one call', () => {
@@ -246,7 +248,28 @@ describe('HotkeyManager with alternates', () => {
       toHotkeyRegistrationView,
     )
     expect(views.map((view) => view.platformHotkeys)).toEqual([hotkey, hotkey])
-    expect(views.map((view) => view.isAlternate)).toEqual([undefined, true])
+    expect(views.map((view) => view.alternateOf)).toEqual([
+      undefined,
+      views[0]!.id,
+    ])
+  })
+
+  it('groups the registrations of one call, also when calls share an object', () => {
+    const manager = HotkeyManager.getInstance()
+    const shared = { default: 'Space', alternates: ['K'] } as const
+    manager.register(shared, () => {})
+    manager.register(shared, () => {}, { conflictBehavior: 'allow' })
+    manager.register('Mod+S', () => {})
+    const groups = new Map<string, Array<unknown>>()
+    for (const registration of manager.registrations.state.values()) {
+      const key = registration.alternateOf ?? registration.id
+      groups.set(key, [...(groups.get(key) ?? []), registration.hotkey])
+    }
+    expect([...groups.values()]).toEqual([
+      ['Space', 'K'],
+      ['Space', 'K'],
+      ['Mod+S'],
+    ])
   })
 
   it('removes the registrations made before a conflict error', () => {
@@ -352,6 +375,36 @@ describe('formatting a hotkey with alternates', () => {
         alternatesSeparator: ' / ',
       }),
     ).toBe('F1 / F2')
+  })
+
+  it('skips an empty chord object', () => {
+    const hotkey = { default: { key: '' }, alternates: ['Alt+K'] } as const
+    expect(resolveHotkeys(hotkey, 'windows')).toEqual(['Alt+K'])
+    expect(formatForDisplay(hotkey, { platform: 'windows' })).toBe('Alt+K')
+    expect(matchesHeldModifiers(hotkey, ['Alt'], { platform: 'windows' })).toBe(
+      true,
+    )
+  })
+
+  it('shows a hint only while the hotkey its label shows can fire', () => {
+    const manager = HotkeyManager.getInstance()
+    const hotkey = { default: 'Shift+K', alternates: ['Mod+K'] } as const
+    const options = { platform: 'windows' } as const
+    manager.register(hotkey, () => {}, options)
+    expect(isHotkeyHintVisible(hotkey, ['Shift'], options)).toBe(true)
+    const resume = manager.suspendCharacterKeys()
+    expect(isHotkeyHintVisible(hotkey, ['Shift'], options)).toBe(false)
+    resume()
+    // Only an alternate of it is registered.
+    HotkeyManager.resetInstance()
+    HotkeyManager.getInstance().register('/', () => {}, options)
+    expect(
+      isHotkeyHintVisible(
+        { default: 'Mod+K', alternates: ['/'] },
+        ['Control'],
+        options,
+      ),
+    ).toBe(false)
   })
 
   it('skips an empty sequence', () => {
@@ -648,6 +701,24 @@ describe('types of a hotkey with alternates', () => {
       )
     }
     expect(check).toBeTypeOf('function')
+  })
+
+  it('types the platform entry and the guard exactly', () => {
+    expectTypeOf(
+      resolvePlatformHotkey(
+        { default: 'Mod+Y', alternates: [['G', 'P']] },
+        'windows',
+      ),
+    ).toEqualTypeOf<'Mod+Y' | null>()
+    const narrow = (hotkey: RegisterableHotkey) => {
+      if (isPlatformHotkeys(hotkey)) {
+        expectTypeOf(hotkey).toExtend<PlatformHotkeys>()
+        return
+      }
+      // A chord object stays in this branch.
+      expectTypeOf<{ key: 'S' }>().toExtend<typeof hotkey>()
+    }
+    expect(narrow).toBeTypeOf('function')
   })
 
   it('reads optional alternates for the callback context', () => {

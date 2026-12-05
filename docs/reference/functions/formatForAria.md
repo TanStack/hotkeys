@@ -42,6 +42,8 @@ like `formatForDisplay`.
 
 [`DisplayHotkey`](../type-aliases/DisplayHotkey.md) \| `null` \| `undefined`
 
+A hotkey string, raw object, parsed chord, hotkey object, or nothing
+
 ### options?
 
 [`FormatAriaOptions`](../interfaces/FormatAriaOptions.md) = `{}`

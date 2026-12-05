@@ -17,7 +17,7 @@ function createFormatForDisplay(getPlatform, getLayoutMap): {
 };
 ```
 
-Defined in: [adapter.ts:759](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L759)
+Defined in: [adapter.ts:765](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L765)
 
 A `formatForDisplay` that uses a provider's platform and keyboard layout
 when the call doesn't pass them. Same as
@@ -76,7 +76,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 readonly `DisplayHotkeyChord`[]
 
-A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
 #### options
 
@@ -162,7 +162,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 `DisplayHotkeyChord`
 
-A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
 #### options
 
@@ -248,7 +248,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 `PlatformHotkeys`\<`RegisterableHotkeyChord`\>
 
-A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
 #### options
 
@@ -334,7 +334,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 `PlatformHotkeys`\<`RegisterableHotkeySequence`\>
 
-A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
 #### options
 
@@ -420,7 +420,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 `PlatformHotkeys`
 
-A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
 #### options
 
@@ -506,7 +506,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 `DisplayHotkey`
 
-A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
 #### options?
 
@@ -592,7 +592,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 `DisplayHotkey`
 
-A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
 #### options
 

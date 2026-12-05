@@ -13,14 +13,16 @@ function matchesHeldModifiers(
 ): boolean;
 ```
 
-Defined in: [hint.ts:28](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hint.ts#L28)
+Defined in: [hint.ts:30](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hint.ts#L30)
 
 Returns whether held modifiers should reveal a shortcut hint.
 By default, any nonempty subset of the binding's modifiers qualifies; an
 unrelated modifier hides the hint. `exact` requires every binding modifier.
 Nonmodifier keys are ignored. This does not check registration or focus.
-A sequence reveals its hint from its first step, and a hotkey per platform
-from its entry for the platform. Returns false for no hotkey (`undefined`,
+A sequence reveals its hint from its first step, and a hotkey object from
+the hotkey its label shows: its entry for the platform, or its first
+alternate where the platform has only alternates. Returns false for no
+hotkey (`undefined`,
 `null`, or `''`).
 
 ## Parameters

@@ -384,9 +384,9 @@ describe('shared devtools registrations', () => {
 
     let ui = mount(redo.id)
     expect(rows(ui, '[data-platform-entries]')).toEqual([
-      'macOS⇧ ⌘ Zalso G → R',
-      'WindowsCtrl+Yalso Ctrl+Shift+Z, G → R',
-      'LinuxCtrl+Yalso Ctrl+Shift+Z, G → R',
+      'macOS⇧ ⌘ Z also G → R',
+      'WindowsCtrl+Y also Ctrl+Shift+Z, G → R',
+      'LinuxCtrl+Y also Ctrl+Shift+Z, G → R',
     ])
     // Five registrations: redo and its two alternates, play and its one.
     expect(badges(ui, '.badgeAlternate')).toEqual([0, 1, 1, 0, 1])
@@ -396,12 +396,34 @@ describe('shared devtools registrations', () => {
 
     ui = mount(play.id)
     expect(rows(ui, '[data-platform-entries]')).toEqual([
-      'macOS␣also K',
-      'Windows␣also K',
-      'Linux␣also K',
+      'macOS␣ also K',
+      'Windows␣ also K',
+      'Linux␣ also K',
     ])
     // The same chord on every platform, so each platform is broken down.
     expect(rows(ui, '.keyBreakdownSplitRight')).toHaveLength(3)
+  })
+
+  it('lists nothing by platform for an object with only a default', () => {
+    const manager = HotkeyManager.getInstance()
+    const save = manager.register({ default: 'Mod+S' }, () => {}, options)
+    const ui = mount(save.id)
+    expect(ui.querySelector('[data-platform-entries]')).toBeNull()
+    expect(ui.querySelector('.badgePlatform')).toBeNull()
+    // Each platform is broken down, as for a plain hotkey.
+    expect(
+      ui.querySelectorAll('.keyBreakdownSplitRight .platformBreakdownRow'),
+    ).toHaveLength(3)
+    dispose?.()
+
+    const appHotkeys = defineAppHotkeys({
+      'palette.open': { hotkey: { default: null } },
+    })
+    const store = new AppHotkeysStore(appHotkeys, { platform: 'windows' })
+    HotkeyManager.getInstance().appHotkeys.setState(() => store)
+    const app = mount(undefined, 'palette.open')
+    expect(app.querySelector('[data-platform-entries]')).toBeNull()
+    expect(app.querySelector('.stateTitle')?.textContent).toBe('Unassigned')
   })
 
   it('shows an app hotkey with only alternates on a platform as assigned', () => {
@@ -422,7 +444,7 @@ describe('shared devtools registrations', () => {
         ui.querySelectorAll('[data-platform-entries] .platformBreakdownRow'),
         text,
       ),
-    ).toEqual(['macOS⌘ /also F1', 'WindowsF1', 'LinuxF1'])
+    ).toEqual(['macOS⌘ / also F1', 'WindowsF1', 'LinuxF1'])
   })
 
   it('shows the newly selected hotkey after switching selections', () => {

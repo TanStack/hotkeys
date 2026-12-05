@@ -6,6 +6,7 @@ import {
   useHeldKeys,
   useHotkey,
   useHotkeyScopesState,
+  useHotkeys,
   useKeyHold,
 } from '../src'
 import type { Hotkey } from '@tanstack/hotkeys'
@@ -63,6 +64,21 @@ describe('composable types', () => {
       useHotkey(() => 'Mod+NotAKey', callback)
       // @ts-expect-error not a hotkey
       useHotkey(ref('Mod+NotAKey'), callback)
+    }
+    expect(check).toBeTypeOf('function')
+  })
+
+  it('takes both kinds of options for a hotkey object in useHotkeys', () => {
+    const check = (callback: () => void) => {
+      useHotkeys([
+        {
+          hotkey: { default: 'K', alternates: [['G', 'P']] },
+          callback,
+          options: { requireReset: true, timeout: 500 },
+        },
+        // @ts-expect-error `default` is required
+        { hotkey: { alternates: ['K'] }, callback },
+      ])
     }
     expect(check).toBeTypeOf('function')
   })

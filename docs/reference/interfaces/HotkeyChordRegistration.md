@@ -27,6 +27,26 @@ The concrete key/code that activated a requireReset registration.
 
 ***
 
+### alternateOf?
+
+```ts
+optional alternateOf?: string;
+```
+
+Defined in: [hotkey-manager.ts:246](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L246)
+
+For a further registration of `platformHotkeys`, the `id` of the first
+hotkey of the same call that registered. The first one has none. Group a
+list by `alternateOf ?? id` to get the registrations of one call.
+
+#### Inherited from
+
+```ts
+RegistrationBase.alternateOf
+```
+
+***
+
 ### callback
 
 ```ts
@@ -87,26 +107,6 @@ Unique identifier for this registration
 
 ```ts
 RegistrationBase.id
-```
-
-***
-
-### isAlternate?
-
-```ts
-optional isAlternate?: boolean;
-```
-
-Defined in: [hotkey-manager.ts:246](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L246)
-
-Whether this is a further registration of `platformHotkeys`, after the
-first hotkey of it that registered. The registrations of one call share
-the same `platformHotkeys` object.
-
-#### Inherited from
-
-```ts
-RegistrationBase.isAlternate
 ```
 
 ***

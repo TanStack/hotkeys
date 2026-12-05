@@ -19,6 +19,11 @@ type CreateHotkeyDefinition =
 }
   | {
   callback: HotkeyCallback;
+  hotkey: MaybeGetter<PlatformHotkeys>;
+  options?: MaybeGetter<CreateHotkeyCommonOptions>;
+}
+  | {
+  callback: HotkeyCallback;
   hotkey: MaybeGetter<AppHotkey>;
   options?: MaybeGetter<CreateAppHotkeyOptions>;
 }
@@ -29,7 +34,7 @@ type CreateHotkeyDefinition =
 };
 ```
 
-Defined in: [packages/svelte-hotkeys/src/createHotkeys.svelte.ts:34](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkeys.svelte.ts#L34)
+Defined in: [packages/svelte-hotkeys/src/createHotkeys.svelte.ts:35](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkeys.svelte.ts#L35)
 
 One hotkey for `createHotkeys`. The hotkey and options may be getters.
 Chords accept `requireReset`; sequences accept `timeout`; hotkeys of unknown
@@ -101,6 +106,39 @@ A sequence such as `['G', 'G']`, with each step a string or an object
 
 ```ts
 optional options?: MaybeGetter<CreateHotkeySequenceOptions>;
+```
+
+***
+
+### Type Literal
+
+```ts
+{
+  callback: HotkeyCallback;
+  hotkey: MaybeGetter<PlatformHotkeys>;
+  options?: MaybeGetter<CreateHotkeyCommonOptions>;
+}
+```
+
+#### callback
+
+```ts
+callback: HotkeyCallback;
+```
+
+#### hotkey
+
+```ts
+hotkey: MaybeGetter<PlatformHotkeys>;
+```
+
+A hotkey object, whose hotkeys can mix chords and sequences. It takes
+the options of both kinds, and each applies to the hotkeys of its kind.
+
+#### options?
+
+```ts
+optional options?: MaybeGetter<CreateHotkeyCommonOptions>;
 ```
 
 ***

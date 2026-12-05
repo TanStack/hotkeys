@@ -9,7 +9,7 @@ title: announceLiveHotkeys
 function announceLiveHotkeys(format, getRegistrations): (input, options) => string | undefined;
 ```
 
-Defined in: [adapter.ts:728](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L728)
+Defined in: [adapter.ts:734](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L734)
 
 Wraps an ARIA formatter so it returns `undefined` for a hotkey that can't
 fire, so screen readers announce only working shortcuts. A hotkey counts
@@ -66,6 +66,8 @@ like `formatForDisplay`.
 #### input
 
 `DisplayHotkey` \| `null` \| `undefined`
+
+A hotkey string, raw object, parsed chord, hotkey object, or nothing
 
 #### options?
 

@@ -14,6 +14,7 @@ import { describeHotkeyIssues } from '../_issues'
 import {
   PLATFORM_ROWS,
   differsByPlatform,
+  listedByPlatform,
   platformLabel,
   shownHotkey,
 } from '../_platforms'
@@ -118,12 +119,18 @@ function PlatformEntriesSection(props: {
               )}
             >
               <span class={st().platformBreakdownLabel}>{row.label}</span>
-              <span class={st().platformBreakdownPretty}>{entry(row.id)}</span>
-              <Show when={alternates(row.id)}>
-                {(list) => (
-                  <span class={st().platformBreakdownLabel}>also {list()}</span>
-                )}
-              </Show>
+              {/* One cell: the row is a grid of two columns. */}
+              <span class={st().platformBreakdownPretty}>
+                {entry(row.id)}
+                <Show when={alternates(row.id)}>
+                  {(list) => (
+                    <span class={st().platformBreakdownLabel}>
+                      {' '}
+                      also {list()}
+                    </span>
+                  )}
+                </Show>
+              </span>
             </div>
           )}
         </For>
@@ -240,7 +247,7 @@ function HotkeyDetails(props: {
           </div>
         </div>
 
-        <Show when={reg().platformHotkeys}>
+        <Show when={listedByPlatform(reg().platformHotkeys)}>
           {(hotkeys) => (
             <PlatformEntriesSection
               title={entriesTitle(hotkeys())}
@@ -600,7 +607,7 @@ function SequenceDetails(props: {
           </For>
         </div>
 
-        <Show when={liveReg().platformHotkeys}>
+        <Show when={listedByPlatform(liveReg().platformHotkeys)}>
           {(hotkeys) => (
             <PlatformEntriesSection
               title={entriesTitle(hotkeys())}
@@ -792,7 +799,7 @@ function AppHotkeyDetails(props: {
           sequenceSeparator: ' → ',
           platform: platform(),
         })
-      : isPlatformHotkeys(hotkey)
+      : differsByPlatform(hotkey)
         ? `No hotkey on ${platformLabel(platform())}`
         : 'Unassigned'
   }
@@ -800,12 +807,14 @@ function AppHotkeyDetails(props: {
   // only one that differs by platform.
   const perPlatform = () => {
     const { hotkey, defaultHotkey } = appHotkey()
-    return isPlatformHotkeys(hotkey)
-      ? { title: entriesTitle(hotkey), hotkeys: hotkey }
-      : isPlatformHotkeys(defaultHotkey)
+    const listed = listedByPlatform(hotkey)
+    const listedDefault = listedByPlatform(defaultHotkey)
+    return isPlatformHotkeys(listed)
+      ? { title: entriesTitle(listed), hotkeys: listed }
+      : isPlatformHotkeys(listedDefault)
         ? {
-            title: `Default ${entriesTitle(defaultHotkey).toLowerCase()}`,
-            hotkeys: defaultHotkey,
+            title: `Default ${entriesTitle(listedDefault).toLowerCase()}`,
+            hotkeys: listedDefault,
           }
         : undefined
   }

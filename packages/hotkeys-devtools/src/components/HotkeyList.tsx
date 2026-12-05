@@ -1,4 +1,4 @@
-import { formatForDisplay, isPlatformHotkeys } from '@tanstack/hotkeys'
+import { formatForDisplay } from '@tanstack/hotkeys'
 import clsx from 'clsx'
 import { matchSorter } from 'match-sorter'
 import {
@@ -205,7 +205,7 @@ function RegistrationRow(props: {
         <Show when={differsByPlatform(liveReg().platformHotkeys)}>
           <PlatformBadge />
         </Show>
-        <Show when={liveReg().isAlternate}>
+        <Show when={liveReg().alternateOf}>
           <AlternateBadge />
         </Show>
         <Show when={appHotkey()?.isCustom}>
@@ -295,9 +295,7 @@ function AppHotkeyRow(props: {
   // A hotkey per platform shows its entry for the store's platform.
   const hotkey = () => shownHotkey(props.item.appHotkey.hotkey, platform())
   const noHotkey = () =>
-    isPlatformHotkeys(props.item.appHotkey.hotkey)
-      ? `No hotkey on ${platformLabel(platform())}`
-      : 'Unassigned'
+    perPlatform() ? `No hotkey on ${platformLabel(platform())}` : 'Unassigned'
   return (
     <div
       class={clsx(

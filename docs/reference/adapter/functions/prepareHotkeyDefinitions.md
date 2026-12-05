@@ -9,7 +9,7 @@ title: prepareHotkeyDefinitions
 function prepareHotkeyDefinitions<TTarget>(definitions, options?): HotkeyDefinition[];
 ```
 
-Defined in: [adapter.ts:363](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L363)
+Defined in: [adapter.ts:364](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L364)
 
 Converts adapter definitions into `createHotkeyBindings` definitions.
 Options merge in this order: defaults, app hotkey declaration, common

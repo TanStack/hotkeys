@@ -338,7 +338,11 @@ export class MyApp extends LitElement {
                     <kbd
                       >${formatForDisplay({
                         default: 'Mod+K',
-                        alternates: ['/', ['G', 'S']],
+                        alternates: [
+                          '/',
+                          { key: 'F', mod: true, shift: true },
+                          ['G', 'S'],
+                        ],
                       })}</kbd
                     >
                   </td>
