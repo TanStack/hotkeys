@@ -2655,13 +2655,13 @@
       ]
     },
     "source:docs/config.json": {
-      "fingerprint": "fae7c265b8de42f7d3f09cfa8c445c40e166acfba6a45650277c2cf2743fca51",
+      "fingerprint": "fcb422852d11b889f250ae8d0e98e01447dec6e071020391ba361897b4fe548d",
       "snapshot": {
-        "docs/config.json": "a086540a8c09a01820750b3ab0578e058ae3a2854e3440ee19faff7dcc1359ec"
+        "docs/config.json": "41ea721b72b84b2bd4f086dcd6fd48cdd12e1f8dc9dab869be281572f04f013d"
       },
-      "head": "e5c7783a61bda6aa5e9ebee4dc783ae5260f8446",
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
       "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, devtools display code, docs navigation, and the new React example. No skill describes them.",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": ["Changed files: docs/config.json"]
     },
     "source:docs/devtools.md": {
@@ -4669,13 +4669,13 @@
       ]
     },
     "source:docs/framework/solid/guides/app-hotkeys.md": {
-      "fingerprint": "1812d4dc1eea9be4a55e4aeb5ec2a41feacfbd9c0f55b044fc95fecf03c90755",
+      "fingerprint": "0a1fe37dd3f52b69ae6b956f354ed432b48e2b4955966078a8bf2b1fcb7270ab",
       "snapshot": {
-        "docs/framework/solid/guides/app-hotkeys.md": "bfa96ab92b29794f75a2d68bb2cf07ad2cc7defe54798aa6ccd066a5f27fef66"
+        "docs/framework/solid/guides/app-hotkeys.md": "dbda96f1a8aeb2ab53d7c97576c1541af441d2f71f6b1d655d7202e2b8c50f14"
       },
-      "head": "e5c7783a61bda6aa5e9ebee4dc783ae5260f8446",
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
       "outcome": "updated",
-      "reason": "The hotkeys-core and app-hotkeys skills were updated for alternates and the required default that this file documents or implements.",
+      "reason": "The hotkeys-core and app-hotkeys skills were updated for the hotkey object behavior that this file documents or implements.",
       "evidence": ["Changed files: docs/framework/solid/guides/app-hotkeys.md"]
     },
     "source:docs/framework/solid/reference/functions/createHeldKeyCodes.md": {
@@ -26642,6 +26642,684 @@
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": ["Changed files: docs/reference/functions/resolveHotkeys.md"]
+    },
+    "source:examples/alpine/createHotkey-alternates/index.html": {
+      "fingerprint": "6cd3ac93869945ace3097b0d030a5c86523fee2c3590b6ea41191f41370a1735",
+      "snapshot": {
+        "examples/alpine/createHotkey-alternates/index.html": "a608a1f47ae84c963ad2d9f39e5649b89d32017de072b07018aa728886212758"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/alpine/createHotkey-alternates/index.html"
+      ]
+    },
+    "source:examples/alpine/createHotkey-alternates/src/index.css": {
+      "fingerprint": "d9140ed594688d8dec3b64bf4c9fab40c4dcc3d58788ce34f82a358765ca1e90",
+      "snapshot": {
+        "examples/alpine/createHotkey-alternates/src/index.css": "167d1ae26c977386e94b57c60f66291d98c2f456196fdc7e55fc113791f21f29"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/alpine/createHotkey-alternates/src/index.css"
+      ]
+    },
+    "source:examples/alpine/createHotkey-alternates/src/main.ts": {
+      "fingerprint": "e0ee4bb2bf643698c7b9a5fe66e1c9af255255c553c62bc3e970c6a46f36554a",
+      "snapshot": {
+        "examples/alpine/createHotkey-alternates/src/main.ts": "ae4eccfe5e7805b4ed2e2e9a05fcb84eea6958f6f23132facd1e418418cbea4f"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/alpine/createHotkey-alternates/src/main.ts"
+      ]
+    },
+    "source:examples/alpine/createHotkey-alternates/tsconfig.json": {
+      "fingerprint": "969c019b12f3f3704b151fdd6ee7ca8a82aeb628a1e42d94b7475b3bc527083b",
+      "snapshot": {
+        "examples/alpine/createHotkey-alternates/tsconfig.json": "e20dc456ce5993b97eb690ca506d2c5a1f45ca0b6bfa972fabfd55da5641d2f6"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/alpine/createHotkey-alternates/tsconfig.json"
+      ]
+    },
+    "source:examples/angular/injectHotkey-alternates/angular.json": {
+      "fingerprint": "c674b46c4503b2b7dded31858f99c065943b1a65d5a239a5757628a2084723d9",
+      "snapshot": {
+        "examples/angular/injectHotkey-alternates/angular.json": "88a7082bf895b818d190a30ba785291ae628c158f763c318ff20a73440821d86"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/angular/injectHotkey-alternates/angular.json"
+      ]
+    },
+    "source:examples/angular/injectHotkey-alternates/src/app/app.component.ts": {
+      "fingerprint": "445652d073c002460e8c1a644bd53c6cf63d26d7da068efe0decd2cd21a08a5b",
+      "snapshot": {
+        "examples/angular/injectHotkey-alternates/src/app/app.component.ts": "506e3056d32e5523b1dfd2338e79945ee457b9fcab8f3496072faf9374986aa5"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/angular/injectHotkey-alternates/src/app/app.component.ts"
+      ]
+    },
+    "source:examples/angular/injectHotkey-alternates/src/app/app.config.ts": {
+      "fingerprint": "3a6e112dfbe4981cf5bed744ee3508c31b5b64b66fa623f08ee7bdf2b60d27e8",
+      "snapshot": {
+        "examples/angular/injectHotkey-alternates/src/app/app.config.ts": "30e6bbe05c4ca79f571ec04aa0d0b5264f07d6ac8cc21ca7c553bea2e6e4ec64"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/angular/injectHotkey-alternates/src/app/app.config.ts"
+      ]
+    },
+    "source:examples/angular/injectHotkey-alternates/src/index.html": {
+      "fingerprint": "9d20813ad1094e80493db31d7b6888f846be976966c69949c75d23836c1c82f5",
+      "snapshot": {
+        "examples/angular/injectHotkey-alternates/src/index.html": "30d4960df01519e65ecef22f404d311aa588277f33483b0d723295ea899a2535"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/angular/injectHotkey-alternates/src/index.html"
+      ]
+    },
+    "source:examples/angular/injectHotkey-alternates/src/main.ts": {
+      "fingerprint": "ae7c7e15d873eb3f96842866fadac953459e7fa0e63ac2c2ae26863e94082703",
+      "snapshot": {
+        "examples/angular/injectHotkey-alternates/src/main.ts": "fb692c0cd75f77a6fad81f02a03ba1ed284240c8900e3688bda8c85f6612cb0b"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/angular/injectHotkey-alternates/src/main.ts"
+      ]
+    },
+    "source:examples/angular/injectHotkey-alternates/src/styles.css": {
+      "fingerprint": "8ef6f474b8504edaeb44eaf69c44553eef786ea52158f8cb9cb96126054570a6",
+      "snapshot": {
+        "examples/angular/injectHotkey-alternates/src/styles.css": "167d1ae26c977386e94b57c60f66291d98c2f456196fdc7e55fc113791f21f29"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/angular/injectHotkey-alternates/src/styles.css"
+      ]
+    },
+    "source:examples/angular/injectHotkey-alternates/tsconfig.json": {
+      "fingerprint": "af6c64769a42408ac07dec90893358f4be82fae527cd29878916e6941eee31c7",
+      "snapshot": {
+        "examples/angular/injectHotkey-alternates/tsconfig.json": "d2dd90e7f06909b0acd9ed572d0b262ced8cc2d757768037e3085d08f32e06b2"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/angular/injectHotkey-alternates/tsconfig.json"
+      ]
+    },
+    "source:examples/ember/useHotkey-alternates/app/app.css": {
+      "fingerprint": "9277a1bb49ad1e4d259f5ab3f443930935f632e985544caa09487e89c8dc3463",
+      "snapshot": {
+        "examples/ember/useHotkey-alternates/app/app.css": "167d1ae26c977386e94b57c60f66291d98c2f456196fdc7e55fc113791f21f29"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/ember/useHotkey-alternates/app/app.css"
+      ]
+    },
+    "source:examples/ember/useHotkey-alternates/app/app.ts": {
+      "fingerprint": "e9c07293d5517eb9d407dd62943999dcd8862c1c4c9aa498edcdd5d243e3e3c5",
+      "snapshot": {
+        "examples/ember/useHotkey-alternates/app/app.ts": "d7cc420da1a8a88042df05ef10a061877eb6c94f70d6b9c5bed796c040ff70c3"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/ember/useHotkey-alternates/app/app.ts"
+      ]
+    },
+    "source:examples/ember/useHotkey-alternates/app/config.ts": {
+      "fingerprint": "3e10ab6fbd28de39886b852b62a4031ce5f3be8f7cec29f3a855a06327b2f771",
+      "snapshot": {
+        "examples/ember/useHotkey-alternates/app/config.ts": "350730980588cada00a9ee50aa1a252042cf5334c8ef76b6f3a2a72064e82818"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/ember/useHotkey-alternates/app/config.ts"
+      ]
+    },
+    "source:examples/ember/useHotkey-alternates/app/router.ts": {
+      "fingerprint": "ca4d02e28d7b83a4597eb2900936f49342259028109e74e4746d152483bc7d71",
+      "snapshot": {
+        "examples/ember/useHotkey-alternates/app/router.ts": "b0fc87422a226ddd4b9e868e6ab0c2605bf78bc944dc31dc5df7cff79efa6ea0"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/ember/useHotkey-alternates/app/router.ts"
+      ]
+    },
+    "source:examples/ember/useHotkey-alternates/app/templates/application.gts": {
+      "fingerprint": "beb3012a4aa7f3b493681b17c75fa03bb3dfd2e36c51298964ac3cef5c1ea779",
+      "snapshot": {
+        "examples/ember/useHotkey-alternates/app/templates/application.gts": "8750ab2d8060dd02acafce3e25624649a0621fccad5bf937a78f6b5429ffc066"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/ember/useHotkey-alternates/app/templates/application.gts"
+      ]
+    },
+    "source:examples/ember/useHotkey-alternates/babel.config.js": {
+      "fingerprint": "9801f7ac7f9cb4f7e403950f3b3ed4f05d683c8f5c006dffbea1a4bc816497cb",
+      "snapshot": {
+        "examples/ember/useHotkey-alternates/babel.config.js": "86e9c4d3e7139cccfe5cf6a65eac998449e6810d6257c7ea80d430012a1fa068"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/ember/useHotkey-alternates/babel.config.js"
+      ]
+    },
+    "source:examples/ember/useHotkey-alternates/index.html": {
+      "fingerprint": "eefa94402483449b0d98f969b3531e0ec1432d339096e4eec236b1000a87f236",
+      "snapshot": {
+        "examples/ember/useHotkey-alternates/index.html": "abdbda8a04b94b19071113599052f5df020b70638478b463799c9f6c82d44fb1"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/ember/useHotkey-alternates/index.html"
+      ]
+    },
+    "source:examples/ember/useHotkey-alternates/tsconfig.json": {
+      "fingerprint": "a8e2b661cb3287c20dce9116a36214f7e8f116ae4e71e5334b5819f24d8b95b8",
+      "snapshot": {
+        "examples/ember/useHotkey-alternates/tsconfig.json": "e6623b3bf25ca5e73f2f16fbc9ab6d85f4c0ffbca41bf5a3f57b6daa84df4c66"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/ember/useHotkey-alternates/tsconfig.json"
+      ]
+    },
+    "source:examples/ember/useHotkey-alternates/vite.config.mjs": {
+      "fingerprint": "cfed28724d2c4fd1671dc33e40bbe0b4d58a37d5994cff67233c805e1f6146f0",
+      "snapshot": {
+        "examples/ember/useHotkey-alternates/vite.config.mjs": "e73c5d42f2936c023527c65cfcff8cf051d491bc20f980554d8330d2936bd4ab"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/ember/useHotkey-alternates/vite.config.mjs"
+      ]
+    },
+    "source:examples/lit/hotkey-alternates/.gitignore": {
+      "fingerprint": "c280b910200fdcd47fde96f466ec13dc3be7244297533886b256abb91db1a9f2",
+      "snapshot": {
+        "examples/lit/hotkey-alternates/.gitignore": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": ["Changed files: examples/lit/hotkey-alternates/.gitignore"]
+    },
+    "source:examples/lit/hotkey-alternates/index.html": {
+      "fingerprint": "983d40cb66c701df4b8fd0f0f2dafdd01257f5faf26aadd4d5200b0803aebc05",
+      "snapshot": {
+        "examples/lit/hotkey-alternates/index.html": "3b05f6d7972530ac03479853c4482280cddd331262754257dbcadcfbac097636"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": ["Changed files: examples/lit/hotkey-alternates/index.html"]
+    },
+    "source:examples/lit/hotkey-alternates/src/app.ts": {
+      "fingerprint": "2e95a9dfd00a719b8d72bbd2c827516acc7d2294ebca7fb7db7531ed51a57441",
+      "snapshot": {
+        "examples/lit/hotkey-alternates/src/app.ts": "08c64cf436860e77281f36ed8bacd9252f20795c6b065681b399b3712b7fdf57"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": ["Changed files: examples/lit/hotkey-alternates/src/app.ts"]
+    },
+    "source:examples/lit/hotkey-alternates/src/index.css": {
+      "fingerprint": "18738a8b276963f4f7bb4eea0b4f2083885bdbde1f7af457b11550d3ae72e566",
+      "snapshot": {
+        "examples/lit/hotkey-alternates/src/index.css": "167d1ae26c977386e94b57c60f66291d98c2f456196fdc7e55fc113791f21f29"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/lit/hotkey-alternates/src/index.css"
+      ]
+    },
+    "source:examples/lit/hotkey-alternates/tsconfig.json": {
+      "fingerprint": "aff355d2bce62f141833594f19115ec11f3be7b0fac5c7b1b1e8d877fd01f33f",
+      "snapshot": {
+        "examples/lit/hotkey-alternates/tsconfig.json": "648667263ff61e2c46fb2c1ef3edeb416268d24f7f999d7030389ea4fd1cb2fb"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/lit/hotkey-alternates/tsconfig.json"
+      ]
+    },
+    "source:examples/octane/useHotkey-alternates/index.html": {
+      "fingerprint": "749860c5d4efa14dcef03b40d17294f335dee9dce830928bcec2a3b6e0d9b9aa",
+      "snapshot": {
+        "examples/octane/useHotkey-alternates/index.html": "a7e16be2f42bbd8ad5218454f4026691e6b0b4e2e9ba657cf3e90b887ec54f58"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/octane/useHotkey-alternates/index.html"
+      ]
+    },
+    "source:examples/octane/useHotkey-alternates/src/index.css": {
+      "fingerprint": "912a4c704b4088d56405f746a09ae16ca71cab96a184f42a21967390c18152f6",
+      "snapshot": {
+        "examples/octane/useHotkey-alternates/src/index.css": "167d1ae26c977386e94b57c60f66291d98c2f456196fdc7e55fc113791f21f29"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/octane/useHotkey-alternates/src/index.css"
+      ]
+    },
+    "source:examples/octane/useHotkey-alternates/src/main.tsrx": {
+      "fingerprint": "38aa3b4aea7c27d9a4cd80deffdb8d0fcfce912ddd0af697ee7654769eb73af3",
+      "snapshot": {
+        "examples/octane/useHotkey-alternates/src/main.tsrx": "edfab21efc99d388418d0401408f87bed6db8f3d8fbb23f6173014eb00fa55eb"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/octane/useHotkey-alternates/src/main.tsrx"
+      ]
+    },
+    "source:examples/octane/useHotkey-alternates/tsconfig.json": {
+      "fingerprint": "806490e0cdfeaa44cab64d439464fb65c7d2260878bb131d700f27d917810a32",
+      "snapshot": {
+        "examples/octane/useHotkey-alternates/tsconfig.json": "9b89260e5def93f6d0013a8f699fe41bb83ffe5aa0295442ae7f43854da42d98"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/octane/useHotkey-alternates/tsconfig.json"
+      ]
+    },
+    "source:examples/octane/useHotkey-alternates/vite.config.ts": {
+      "fingerprint": "dba485e42fa5d1bd2a7aca834b71a284cc63f0d0e2dfb01fc9d177fe0568cd62",
+      "snapshot": {
+        "examples/octane/useHotkey-alternates/vite.config.ts": "afb216ed61b7edffb952f3294fe364d4fd9377911f8ec8a285c221acdb26303b"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/octane/useHotkey-alternates/vite.config.ts"
+      ]
+    },
+    "source:examples/preact/useHotkey-alternates/index.html": {
+      "fingerprint": "8e002aaa928839d969c70309c23eade977cdea8909a875770b7543ca496c29cd",
+      "snapshot": {
+        "examples/preact/useHotkey-alternates/index.html": "57a35a0d006e36711cd4a6d940c2b4ce037122aee63e0d3c0106f8819bb60d83"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/preact/useHotkey-alternates/index.html"
+      ]
+    },
+    "source:examples/preact/useHotkey-alternates/src/index.css": {
+      "fingerprint": "f30cf0145a9fc124b1e6f2afee928f29060f3fd9c1f32b2fcdd6d16c0bb068b9",
+      "snapshot": {
+        "examples/preact/useHotkey-alternates/src/index.css": "167d1ae26c977386e94b57c60f66291d98c2f456196fdc7e55fc113791f21f29"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/preact/useHotkey-alternates/src/index.css"
+      ]
+    },
+    "source:examples/preact/useHotkey-alternates/src/index.tsx": {
+      "fingerprint": "236f33b4d95db6277a575a6fee436816611a83f2483b7165cbae7cec3541f301",
+      "snapshot": {
+        "examples/preact/useHotkey-alternates/src/index.tsx": "1166644a6cbf53432f92a8a970bf2ea5dd49241cfdb202f7908988a8837613c0"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/preact/useHotkey-alternates/src/index.tsx"
+      ]
+    },
+    "source:examples/preact/useHotkey-alternates/tsconfig.json": {
+      "fingerprint": "2dd51da1e3f1169a2310703d348410b806fa65b6eaaa6f5d8378107bcbd656bb",
+      "snapshot": {
+        "examples/preact/useHotkey-alternates/tsconfig.json": "a4ee1e06027b66a186e09d9c0c6280c8b26dc3048d90264f1fd7f401616b0206"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/preact/useHotkey-alternates/tsconfig.json"
+      ]
+    },
+    "source:examples/preact/useHotkey-alternates/vite.config.ts": {
+      "fingerprint": "d645cb65d36c73bbf2f019d945ac8b3a0f131d6d8ac92d589c686c229d15576c",
+      "snapshot": {
+        "examples/preact/useHotkey-alternates/vite.config.ts": "32531fae7b86b9f383808fd1b88af62240720090c9bf81a0528fdd57aae0b005"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/preact/useHotkey-alternates/vite.config.ts"
+      ]
+    },
+    "source:examples/solid/createHotkey-alternates/index.html": {
+      "fingerprint": "bf57b5ec991e85b19c14bd7d14836693dd5b41bf6a2cdbf46ba5d1148e13424b",
+      "snapshot": {
+        "examples/solid/createHotkey-alternates/index.html": "85011c2e5c4bb10faaccdc7d6dd8147b23bae44c90fe5fa56a547767e7344a99"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/solid/createHotkey-alternates/index.html"
+      ]
+    },
+    "source:examples/solid/createHotkey-alternates/src/index.css": {
+      "fingerprint": "e2f976cc1ecd88bca94585c22b091bbe9de7bc077c6df0b3c57a1b79248b219c",
+      "snapshot": {
+        "examples/solid/createHotkey-alternates/src/index.css": "167d1ae26c977386e94b57c60f66291d98c2f456196fdc7e55fc113791f21f29"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/solid/createHotkey-alternates/src/index.css"
+      ]
+    },
+    "source:examples/solid/createHotkey-alternates/src/index.tsx": {
+      "fingerprint": "2c7420f2615872574e676f7e145bab674613a44bdb8b9805d56b74ead9e92c0d",
+      "snapshot": {
+        "examples/solid/createHotkey-alternates/src/index.tsx": "2080b66291b42f6ad572afcfe2ee8e6c87d8e9c120216a37c85f47d9e487af7b"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/solid/createHotkey-alternates/src/index.tsx"
+      ]
+    },
+    "source:examples/solid/createHotkey-alternates/tsconfig.json": {
+      "fingerprint": "fd2e9365521fd1d1e0b0088422998bc97bc0f3615c5f861d0b06f83c0f0a2d6c",
+      "snapshot": {
+        "examples/solid/createHotkey-alternates/tsconfig.json": "9823a5038fde7f226e8c1336ece417ea7d8ba446f5dc9fc14cbbc99392f814e4"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/solid/createHotkey-alternates/tsconfig.json"
+      ]
+    },
+    "source:examples/solid/createHotkey-alternates/vite.config.ts": {
+      "fingerprint": "533a926f81765929bb0a153744cd31a773a94a156d4b29d55a4b0b11b793e342",
+      "snapshot": {
+        "examples/solid/createHotkey-alternates/vite.config.ts": "60c3b2225e24012f91c9910cb81b84fc922931477283b5357aad251dd8828298"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/solid/createHotkey-alternates/vite.config.ts"
+      ]
+    },
+    "source:examples/svelte/create-hotkey-alternates/.gitignore": {
+      "fingerprint": "24aa68c6a87573bab293fd45472b26482fa9cad580fe45d13ae578b06da50cde",
+      "snapshot": {
+        "examples/svelte/create-hotkey-alternates/.gitignore": "d1aec8becdfa546cbb4ed193ffd576dd7f353c742cb9f361be4b2697ecefe992"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/svelte/create-hotkey-alternates/.gitignore"
+      ]
+    },
+    "source:examples/svelte/create-hotkey-alternates/index.html": {
+      "fingerprint": "a7bd5631ff2f4d1a9a9ff1f3108724e4a9a9b4d2c514140976f2415cd7545aa1",
+      "snapshot": {
+        "examples/svelte/create-hotkey-alternates/index.html": "02a1a1e9c0d40b4ae3261b9bbca215c7dd2f2366aa03a17af480b9d702f5803d"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/svelte/create-hotkey-alternates/index.html"
+      ]
+    },
+    "source:examples/svelte/create-hotkey-alternates/src/App.svelte": {
+      "fingerprint": "d7abb60ae56231c3f828ac422991c0ca423eac24562eb80d88b89b0132325e67",
+      "snapshot": {
+        "examples/svelte/create-hotkey-alternates/src/App.svelte": "1883e3d0b3eb70eaec50dae9193e750dbce14ad3ce380149a385b7e4696500e0"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/svelte/create-hotkey-alternates/src/App.svelte"
+      ]
+    },
+    "source:examples/svelte/create-hotkey-alternates/src/Root.svelte": {
+      "fingerprint": "b22d1c5af087c3dff093fcfbe32263acd0d3a8dcf05bc5b0183c5b7e203a29ed",
+      "snapshot": {
+        "examples/svelte/create-hotkey-alternates/src/Root.svelte": "fe7f173b51506d1f518c9befd47fcb275a07510d725f02acc7c0c17507afe781"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/svelte/create-hotkey-alternates/src/Root.svelte"
+      ]
+    },
+    "source:examples/svelte/create-hotkey-alternates/src/index.css": {
+      "fingerprint": "2b0b7c5b80c7f9835e3c729d6932ba0adc7ecfa36513373fd2d2a72e0f6af9ba",
+      "snapshot": {
+        "examples/svelte/create-hotkey-alternates/src/index.css": "167d1ae26c977386e94b57c60f66291d98c2f456196fdc7e55fc113791f21f29"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/svelte/create-hotkey-alternates/src/index.css"
+      ]
+    },
+    "source:examples/svelte/create-hotkey-alternates/src/main.ts": {
+      "fingerprint": "66ebe9317e81b8dae90c93a4943f7ba4afcff902c8b79133c083c47a32063d43",
+      "snapshot": {
+        "examples/svelte/create-hotkey-alternates/src/main.ts": "18dded74b53ab4c24f2dba687ee998e0671dafbb223cb87b0530f6469704041f"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/svelte/create-hotkey-alternates/src/main.ts"
+      ]
+    },
+    "source:examples/svelte/create-hotkey-alternates/static/robots.txt": {
+      "fingerprint": "c54061636c0d11997042b03dfb3e24d7e9c5481cd843049cd277fef5e76c1307",
+      "snapshot": {
+        "examples/svelte/create-hotkey-alternates/static/robots.txt": "b033243267bcbdab84cb01e940811d6d77a894d78f0470faaf0eb43f8e4efcc9"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/svelte/create-hotkey-alternates/static/robots.txt"
+      ]
+    },
+    "source:examples/svelte/create-hotkey-alternates/svelte.config.js": {
+      "fingerprint": "a8178d258998d709c2ccb740b65b37506a2a2310b2c34689b7c06fb84f4c6ebf",
+      "snapshot": {
+        "examples/svelte/create-hotkey-alternates/svelte.config.js": "65312970777b42cd299ed716d6b340790dac5833d8c8dc8ba017bf618c68c129"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/svelte/create-hotkey-alternates/svelte.config.js"
+      ]
+    },
+    "source:examples/svelte/create-hotkey-alternates/tsconfig.json": {
+      "fingerprint": "6db0beef87bb82818df2a0d8ad5ebc854ab6fc361b3e826885558694d504fc87",
+      "snapshot": {
+        "examples/svelte/create-hotkey-alternates/tsconfig.json": "3bb0675a478eb366f816c40ad23f9908036db7edb9ea8caf11a34fed9eecf0e3"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/svelte/create-hotkey-alternates/tsconfig.json"
+      ]
+    },
+    "source:examples/svelte/create-hotkey-alternates/vite.config.ts": {
+      "fingerprint": "270e94558db216f4752a54b4bab2c8aa0a227b2642c8e69637c6330d0a797929",
+      "snapshot": {
+        "examples/svelte/create-hotkey-alternates/vite.config.ts": "386ef819f4d749851e90127a5bc3d65e0d22a7e773fa6ca23589e20336d43edf"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/svelte/create-hotkey-alternates/vite.config.ts"
+      ]
+    },
+    "source:examples/vue/useHotkey-alternates/index.html": {
+      "fingerprint": "c8121f9394597734ee17314f128c2befc53c92ec5b746ba1f2ab4ca0ce6b57a7",
+      "snapshot": {
+        "examples/vue/useHotkey-alternates/index.html": "ced085abb56aded7bf872517ef8776049dcb87ded324aaf8724d202d1c291ecf"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/vue/useHotkey-alternates/index.html"
+      ]
+    },
+    "source:examples/vue/useHotkey-alternates/src/App.vue": {
+      "fingerprint": "b6326151e146f14733cde84527117406a3b49cf000095ca51821c4294dc6be89",
+      "snapshot": {
+        "examples/vue/useHotkey-alternates/src/App.vue": "d623aa65a11165e7238b1190568b5383577f8a653faeb3b98209f626cb6a3de1"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/vue/useHotkey-alternates/src/App.vue"
+      ]
+    },
+    "source:examples/vue/useHotkey-alternates/src/index.css": {
+      "fingerprint": "d85a3a2202551e67b32defaeae322da0c4c9256aa28a1305a524177bafe46779",
+      "snapshot": {
+        "examples/vue/useHotkey-alternates/src/index.css": "167d1ae26c977386e94b57c60f66291d98c2f456196fdc7e55fc113791f21f29"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/vue/useHotkey-alternates/src/index.css"
+      ]
+    },
+    "source:examples/vue/useHotkey-alternates/src/index.ts": {
+      "fingerprint": "97956000718e7be496a793413fde49fcc3b7bf54f40e3f074fbb14eb8a336513",
+      "snapshot": {
+        "examples/vue/useHotkey-alternates/src/index.ts": "7e251b3d38fa1e168e0cbe730610407c84c2cb8b07cdf4d8db4d2d040da54ce9"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/vue/useHotkey-alternates/src/index.ts"
+      ]
+    },
+    "source:examples/vue/useHotkey-alternates/src/vue.d.ts": {
+      "fingerprint": "83fdb0666e20d703f87404da16f4445e41b1f02fef678ef68ae9d4a9b08b45f9",
+      "snapshot": {
+        "examples/vue/useHotkey-alternates/src/vue.d.ts": "a8bcef84fbb5c7f86868e98ab136b1e881514bc6ee3110f39070929f5e8eeae9"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/vue/useHotkey-alternates/src/vue.d.ts"
+      ]
+    },
+    "source:examples/vue/useHotkey-alternates/tsconfig.json": {
+      "fingerprint": "b72950728ba0ebb8082e15e58712172e4bb399cea47737b180ddebfce702550e",
+      "snapshot": {
+        "examples/vue/useHotkey-alternates/tsconfig.json": "ce70ec1a28cc08e3bbded1fd405356183abb7397acd4021c970aa0399c075ce9"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/vue/useHotkey-alternates/tsconfig.json"
+      ]
+    },
+    "source:examples/vue/useHotkey-alternates/vite.config.ts": {
+      "fingerprint": "9392b588c34ad9688e1ee6c6a44cae7d2becfbf583aff9f2c677fb0d014fcb70",
+      "snapshot": {
+        "examples/vue/useHotkey-alternates/vite.config.ts": "0646e0ff42ef72dab57bc185b5532332fda14aec21625357b8ce272028a2cffe"
+      },
+      "head": "1bef1548da2ab0ba1a9d10cdd61c5af84d2ff431",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: examples/vue/useHotkey-alternates/vite.config.ts"
+      ]
     }
   }
 }
