@@ -9,7 +9,7 @@ title: defineHotkey
 function defineHotkey<T>(definition): AlpineHotkeyDefinition;
 ```
 
-Defined in: defineHotkey.ts:26
+Defined in: [defineHotkey.ts:26](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/defineHotkey.ts#L26)
 
 Checks one hotkey for `createHotkeys` as `createHotkey` checks its arguments, and
 returns it unchanged. In an array, a hotkey object is checked only when it

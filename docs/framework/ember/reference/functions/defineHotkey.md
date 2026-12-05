@@ -9,7 +9,7 @@ title: defineHotkey
 function defineHotkey<T>(definition): EmberHotkeyDefinition;
 ```
 
-Defined in: packages/ember-hotkeys/src/defineHotkey.ts:25
+Defined in: [packages/ember-hotkeys/src/defineHotkey.ts:25](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/defineHotkey.ts#L25)
 
 Checks one hotkey for `useHotkeys` or `onHotkeys` by the kind of its hotkey,
 and returns it unchanged. In an array, a hotkey object is checked only when it
