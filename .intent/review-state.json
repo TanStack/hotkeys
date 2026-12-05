@@ -2677,14 +2677,16 @@
       "evidence": ["Changed files: docs/installation.md"]
     },
     "source:nx.json": {
-      "fingerprint": "06df89afcb52db823a0559b16d63bd4ce0670e26ad5da58e46625d4201121d10",
+      "fingerprint": "5dec89724b2d6a98693243be793345c0d3a8cc66587d685a646e4b95ecd49a70",
       "snapshot": {
-        "nx.json": "c198b1a1eb1f2b5352dd06422bb71baf89bc91b5ec35e4cb2b78cbf50df247a7"
+        "nx.json": "0859d296d331a17ebf165e07da826f040a02125ffa15502552ea574938a9940a"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["nx.json"]
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
+      "evidence": [
+        "Changed: nx.json at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+      ]
     },
     "source:packages/ember-hotkeys/eslint.config.js": {
       "fingerprint": "697130dbc35f4c786d3a78574bd1e08cabfc2e68cea742291b2a80b3631f3684",
@@ -6086,14 +6088,16 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:packages/hotkeys/tests/key-tables.test.ts": {
-      "fingerprint": "f962e6c6d44da554fbc725ec4d73ab29ce3a13fbe4a2beda639b1662e2c5b562",
+      "fingerprint": "412dfb129e22bce5664b1e15eeda6fe095daf763a179a159c408598c8e45bd3c",
       "snapshot": {
-        "packages/hotkeys/tests/key-tables.test.ts": "50101bf18757a0598f55512198bb3d71d529d164480d0500cd4a5bea9cdb2760"
+        "packages/hotkeys/tests/key-tables.test.ts": "cc52a7ee2dd7046ffb735618484be6dec03f568d2a858eefa3908137eaf3b1b5"
       },
-      "head": "f8a1f08596e7712addb6d514c7771fa61b78ca7e",
-      "outcome": "out-of-scope",
-      "reason": "Test code for the macOS Option and Cmd+Shift matching rules, AltGr in sequences, and the removed key Sets; it carries no guidance for library users.",
-      "evidence": ["packages/hotkeys/tests/key-tables.test.ts"]
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "outcome": "no-change",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/key-tables.test.ts at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+      ]
     },
     "source:docs/framework/alpine/guides/formatting-display.md": {
       "fingerprint": "698cd93fc800dd499434a7cc83b7ebfe60ea87942f9b7cb0173a7548cd45c00d",
@@ -6648,14 +6652,16 @@
       "evidence": ["packages/hotkeys/tests/parse.test.ts"]
     },
     "source:packages/hotkeys/tests/typed-behavior.test.ts": {
-      "fingerprint": "57213f4b24f2c77e252520ceed786890eccb3fa60ac04869f371defc39703a8a",
+      "fingerprint": "a2dafdbe860a594d91b9721b84bf1386ce5a2bb421518c8a6c45601d8714eba9",
       "snapshot": {
-        "packages/hotkeys/tests/typed-behavior.test.ts": "52d64e68db21e9684e82aa00fbf27c4aa039fd5f4fa58db72533ee0b61606ced"
+        "packages/hotkeys/tests/typed-behavior.test.ts": "4a39bf0017e00b31150ca3b78939427fa880af91816ba8cabcbcb64422e22f95"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "outcome": "no-change",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/typed-behavior.test.ts at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+      ]
     },
     "source:packages/hotkeys/tests/unified-hotkeys.test.ts": {
       "fingerprint": "5376b7825f3808e4a1c5dffa2e97f5ca8ab40da61d416fbc198f4f4253e2f93f",
@@ -11773,27 +11779,27 @@
       ]
     },
     "source:docs/reference/type-aliases/PhysicalKeyCode.md": {
-      "fingerprint": "90cccb1c270ddcb09099c1125c5d991cb033f75a5b66f872395e729ded30a62d",
+      "fingerprint": "6e02a086c06098812cf5342830fa1485a21898ed92de25d40c2f523982b10d9e",
       "snapshot": {
-        "docs/reference/type-aliases/PhysicalKeyCode.md": "1a897492090aaa5e39257cd76de469af390faa4ec4a0ec6453aa4d77a55b001b"
+        "docs/reference/type-aliases/PhysicalKeyCode.md": "7483e6ab60ac3293cc19f0b806483a9362621604ddd3f8a34a8d80e6e3692ed6"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/PhysicalKeyCode.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: docs/reference/type-aliases/PhysicalKeyCode.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
       ]
     },
     "source:packages/hotkeys/src/key.types.ts": {
-      "fingerprint": "b1b0cbdaf2c5a6707400cf7da41d54d24fabf1c39dd8d864bba3d807b39cb2a4",
+      "fingerprint": "fecce456654bd329a36875533ec3fb3d7e3a724abd13b83469b4fd2a1ef2fb0a",
       "snapshot": {
-        "packages/hotkeys/src/key.types.ts": "8306cba73c73082fd0fd7a8106c015a9a5eac33258f79cdd60418a0fd365ab53"
+        "packages/hotkeys/src/key.types.ts": "bbd3cdd5d6b301ee9ba9e18b234767203a962945826d00cf34e3750cd7259245"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
       "evidence": [
-        "Changed: packages/hotkeys/src/key.types.ts at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: packages/hotkeys/src/key.types.ts at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
       ]
     },
     "source:packages/hotkeys/src/parse.ts": {
@@ -13173,15 +13179,15 @@
       ]
     },
     "source:docs/reference/interfaces/NormalizedKeyboardEvent.md": {
-      "fingerprint": "1b28e832e0c7a5a7c22dbe86fa256e64582d9177ff11f314d06ea4d617f8707f",
+      "fingerprint": "d510d6de313069f5e6d3a01c1caa363508780269b80631053217b857f955f7f9",
       "snapshot": {
-        "docs/reference/interfaces/NormalizedKeyboardEvent.md": "8502629898143150d3d8ea9f8498008e93ac48db5ce7a8a3b6abc30f02b5a719"
+        "docs/reference/interfaces/NormalizedKeyboardEvent.md": "26540b6331dcafc32ccb030bb9cb002c68adc16b666f57e3e32130c85de29272"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
       "evidence": [
-        "Changed: docs/reference/interfaces/NormalizedKeyboardEvent.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: docs/reference/interfaces/NormalizedKeyboardEvent.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
       ]
     },
     "source:docs/reference/interfaces/ParsedModifiers.md": {
@@ -13341,27 +13347,27 @@
       ]
     },
     "source:docs/reference/type-aliases/IndividualKey.md": {
-      "fingerprint": "df99f899907ca1bbf5a61160583d2d38dfeea624f812f08d9a9a3f9fc40ffeac",
+      "fingerprint": "5096f497af5bfd0085dc7e7af75e35487975e605e835175895e79046e193a5d8",
       "snapshot": {
-        "docs/reference/type-aliases/IndividualKey.md": "342d644c64e37120360deebe7add736e570435cd4c99c3a5f9d5d65d8581da62"
+        "docs/reference/type-aliases/IndividualKey.md": "a4417bed6e5fb9eab50b414d85c582d52b87c4ed1bf27a235a694f38e6562de2"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/IndividualKey.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: docs/reference/type-aliases/IndividualKey.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
       ]
     },
     "source:docs/reference/type-aliases/Key.md": {
-      "fingerprint": "ea684e140c8c0935efa3248c62ec28b0bf6a023446bd06549e8fca5e9b2e6619",
+      "fingerprint": "fb885bdfc746397260d4ced247eb79c699dc00364af35d3043580236cfdba166",
       "snapshot": {
-        "docs/reference/type-aliases/Key.md": "4967f2c4de8497014b032c97118900f367390976173ccef77713f029f6feea0f"
+        "docs/reference/type-aliases/Key.md": "2f3343b60b788033630ca7e21d79f34b1e4cd36d609ad3ac23f309cfd3987907"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/Key.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: docs/reference/type-aliases/Key.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
       ]
     },
     "source:docs/reference/type-aliases/LetterKey.md": {
@@ -13377,15 +13383,15 @@
       ]
     },
     "source:docs/reference/type-aliases/LogicalKey.md": {
-      "fingerprint": "e984407f5a2c8f491771ad34421a2c1e97ee2b3f7321e9f83cf06cf3feba3e4c",
+      "fingerprint": "00dffb1fd4c616f26cd1318d33e163dae6bac2eed102d7c38ee356fa367c671e",
       "snapshot": {
-        "docs/reference/type-aliases/LogicalKey.md": "7f0f9c6c87ea0ab64a7612b3546892a9fc11f56607000cd5535ecb096f2e87da"
+        "docs/reference/type-aliases/LogicalKey.md": "2dc85aca73df1eb580dcfbb9e0b1aa26de4d65bf4f4807378bd76537be031748"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/LogicalKey.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: docs/reference/type-aliases/LogicalKey.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
       ]
     },
     "source:docs/reference/type-aliases/Modifier.md": {
@@ -13461,15 +13467,15 @@
       ]
     },
     "source:docs/reference/type-aliases/PhysicalKey.md": {
-      "fingerprint": "a612b211607d95f0abc505910bd66843bba662816ae8500f50353519500a7a28",
+      "fingerprint": "2b6b7882dc5ef20cf8e79af78d1546973fbd1faed312d2eb3e32c9c1ae5674a1",
       "snapshot": {
-        "docs/reference/type-aliases/PhysicalKey.md": "bf02cfa9ec15558fb140a3557488bfcf7696098165540ac60723cbdc5e571cc4"
+        "docs/reference/type-aliases/PhysicalKey.md": "3102cb116dc0170a8cf58a9a57b4395acb8e7f1dd94cfc6a68bc68979a337c64"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/PhysicalKey.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: docs/reference/type-aliases/PhysicalKey.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
       ]
     },
     "source:docs/reference/type-aliases/PunctuationKey.md": {
@@ -18973,14 +18979,16 @@
       "evidence": ["packages/hotkeys/tests/invariants/event-fuzz.test.ts"]
     },
     "source:packages/hotkeys/tests/invariants/fixtures.ts": {
-      "fingerprint": "c208b93d176cd8dda42d811bd554ca749eaa175c0343ea99b4778d1357df7862",
+      "fingerprint": "33e4fa317dc38d3eb67e76e60dac2e65e1c788dd95cf16ffaab38ee3af992523",
       "snapshot": {
-        "packages/hotkeys/tests/invariants/fixtures.ts": "cf2dc51845325b3d254107786f47c478f0e35f0cdd874284f046246a5395e385"
+        "packages/hotkeys/tests/invariants/fixtures.ts": "12372ce817e3cf2a69f98ef314f7560954a9a54ab2515dfd4b4fd4c6fa9a971e"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
-      "outcome": "out-of-scope",
-      "reason": "Test change; it describes no library behavior the guidance covers.",
-      "evidence": ["packages/hotkeys/tests/invariants/fixtures.ts"]
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "outcome": "no-change",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/invariants/fixtures.ts at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+      ]
     },
     "source:packages/hotkeys/tests/invariants/matching.test.ts": {
       "fingerprint": "3e9fb894f4d64a435b9d03bf62c968d14ce2bd200e10603d33ee73f5095bd43d",
@@ -19861,14 +19869,16 @@
       ]
     },
     "source:packages/hotkeys/tests/typed-keys.ts": {
-      "fingerprint": "59f61e65628c5bec09da06a6f2b3371e7dce9d278b7deff017f8ea02b85b2c95",
+      "fingerprint": "3c0285fc543cc212e7b09c1a01b0dc4f0c32fdf008656c0c78026d50937a7b23",
       "snapshot": {
-        "packages/hotkeys/tests/typed-keys.ts": "05beb9a58b3348d11df4f8653372b15ba48506e46a4ac1225a71178a48c2270a"
+        "packages/hotkeys/tests/typed-keys.ts": "adb25e532c6c1b19d82dbed435a228dabea15b5cb520930594a8e1e8c832b449"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "outcome": "no-change",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/typed-keys.ts at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+      ]
     },
     "source:packages/hotkeys/tests/app-hotkeys-type-performance.test.ts": {
       "fingerprint": "9c38573cbeab2346e2cef5395905c1974dfc32ea5bf2ad8d3eaaf9f7b7a32e72",
@@ -21356,15 +21366,15 @@
       ]
     },
     "source:docs/reference/interfaces/KeyIdentity.md": {
-      "fingerprint": "b2793d66f948c8e32478a94c66f841ac8a954c5c31b54c84779a887c77d9ae6f",
+      "fingerprint": "9cfc6cb38ec07256cc759793ad02b548c209d7c08076e5a4414b061ec8ae5be7",
       "snapshot": {
-        "docs/reference/interfaces/KeyIdentity.md": "24505ae62627ca51a041ec07b975906926846ce8caf904141fd2370cc896bbcc"
+        "docs/reference/interfaces/KeyIdentity.md": "818c4866795f8a328d0af82b01ed64256bba0d0a0864ba5272b7b950bb9a7a08"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
       "evidence": [
-        "Changed: docs/reference/interfaces/KeyIdentity.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: docs/reference/interfaces/KeyIdentity.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
       ]
     },
     "source:docs/reference/type-aliases/HotkeyCommonOptions.md": {
@@ -22031,15 +22041,15 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/type-aliases/LayoutKey.md": {
-      "fingerprint": "7b9c6896da47fc288651ae722a8681c6f60e6e417c7726479d1cafe8f52e1187",
+      "fingerprint": "073799adefb1cf475cb36c01a0a3a1a667ccc7d7779a56c8bd768d00bc485853",
       "snapshot": {
-        "docs/reference/type-aliases/LayoutKey.md": "3ccd15e4568835abacc575f94e78691e12b989e0096b331ca50830e062c37dd5"
+        "docs/reference/type-aliases/LayoutKey.md": "7dc2b60a0c72aed54d36e992728d8ceb4ab4378d939ff88ab2a7343033571da9"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/LayoutKey.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: docs/reference/type-aliases/LayoutKey.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
       ]
     },
     "source:docs/reference/type-aliases/LithuanianKeys.md": {
@@ -24616,14 +24626,16 @@
       "evidence": ["packages/hotkeys-devtools/tests/scopes.test.ts"]
     },
     "source:packages/hotkeys/src/_constants.ts": {
-      "fingerprint": "e93c3fbf892b223519c4b2dd925f18d2316f61325ac6e6bb1f4f16faa281d055",
+      "fingerprint": "1ea3992aa12d0bf407fa87ae493363c0345ed283db9c0b57d561eaed09c54c14",
       "snapshot": {
-        "packages/hotkeys/src/_constants.ts": "46d87732561d2fd1e223a6d32926ef685f3d203d41a3581e639c99b9e3442b06"
+        "packages/hotkeys/src/_constants.ts": "a845549e27d13c526201c5dc6ddf72a0276235f17653d80a18990b3d92607358"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "Internal change: the private constants move or the character-key classification behind suspendCharacterKeys. The core skill covers the public behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
+      "evidence": [
+        "Changed: packages/hotkeys/src/_constants.ts at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+      ]
     },
     "source:packages/hotkeys/tests/character-keys.test.ts": {
       "fingerprint": "e35b926e1ec64804b135950d1b9fe0ba190d0ccf1cea9566320a51dff50d5d7f",
@@ -26244,15 +26256,15 @@
       ]
     },
     "source:docs/reference/type-aliases/ShiftableKey.md": {
-      "fingerprint": "645c729eddadeeda0dbe5796aea91ac83b888026b3e3169d9ca277dcb6c49752",
+      "fingerprint": "219022055aaf25f2d6768dcf8e1ca78192535e5f843f3a3e1e1534660ef52165",
       "snapshot": {
-        "docs/reference/type-aliases/ShiftableKey.md": "e0c18611bdfaf29de9d3c42d97803e495d0584087a5c738e3cd828e030390c8f"
+        "docs/reference/type-aliases/ShiftableKey.md": "4b0bbdb90f1eef553801d9d13542613b640e0b4d2b513bcd272082ac08b95330"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/ShiftableKey.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: docs/reference/type-aliases/ShiftableKey.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
       ]
     },
     "source:docs/reference/type-aliases/SymbolKey.md": {
@@ -26280,104 +26292,124 @@
       ]
     },
     "source:docs/framework/react/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "45f35dbc74c4dee39c4818e147409e04b6d0c755da9304e36119761ad82071d1",
+      "fingerprint": "76f8f07f3f74602248a9e3ab52e28b7f2e3aa3c43cd1fe43048b559f6f4a8dbb",
       "snapshot": {
-        "docs/framework/react/guides/choosing-valid-hotkeys.md": "4340e697db9b060dc9c4d30e2c95e3103a33fefb8db6f81c4bfbb8a7a0aeeb2d"
+        "docs/framework/react/guides/choosing-valid-hotkeys.md": "db8875f87f8a56533bd3e0af1c48335793c3e2d6be728780b21f0c1eaa8fbf6d"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
-      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "evidence": [
+        "Changed: docs/framework/react/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+      ]
     },
     "source:docs/framework/alpine/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "56f3eb2916361031a1c6b227d197b2da18508424f2856d98b2fa08e77bea9781",
+      "fingerprint": "c7eaf5622acf02f0b0389e9c592843c42dbba440eb6231487a16b2d979a5db6e",
       "snapshot": {
-        "docs/framework/alpine/guides/choosing-valid-hotkeys.md": "90eb7b119afa0c5a7165404cf895a0b4f564967615e81f65ca1886bea35be33c"
+        "docs/framework/alpine/guides/choosing-valid-hotkeys.md": "a91a59257b0a88516f99f479943a59f614254e629180737637989b52b5962d63"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
-      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "evidence": [
+        "Changed: docs/framework/alpine/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+      ]
     },
     "source:docs/framework/angular/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "1eaf4822c607d30388b5464e1074531717df58e2807eeb17868ab58ecfff3453",
+      "fingerprint": "bf7551c46b306656b40b61193fb5d8a6dd7eb7ebec1fee842b3afc4fb86b79c1",
       "snapshot": {
-        "docs/framework/angular/guides/choosing-valid-hotkeys.md": "147164fab0d6d56391141c69c165877cc911b91b4c3a673f7353ac8f3e809da3"
+        "docs/framework/angular/guides/choosing-valid-hotkeys.md": "5b9bd06dfd2ccc65dcc519de3f6c7681172f9f7094591f312bface532384f405"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
-      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "evidence": [
+        "Changed: docs/framework/angular/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+      ]
     },
     "source:docs/framework/ember/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "4948bcc1f63896281e9cc842222a09b5d744878def314dd426571520f5e9fe18",
+      "fingerprint": "78a270e237305988837275248be279ba8532749f1b4890fbf70cb36440af1e13",
       "snapshot": {
-        "docs/framework/ember/guides/choosing-valid-hotkeys.md": "4b5fd2d434487b4f9b56e99996b1b754b090a0ad1466ca2bc6d2680089eb2967"
+        "docs/framework/ember/guides/choosing-valid-hotkeys.md": "db41629fb69665ba1ef10542ccc6ea6f23f66df0e17b030d4cb8f805b4f8b824"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
-      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "evidence": [
+        "Changed: docs/framework/ember/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+      ]
     },
     "source:docs/framework/lit/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "12acbc76b0a7a0199cd7f1656464fdad293410af87e1e18c60bac5468961574e",
+      "fingerprint": "de8e716007297bf113d78f1cd04dd865e77aea46c0c038714614aae85b3f3a13",
       "snapshot": {
-        "docs/framework/lit/guides/choosing-valid-hotkeys.md": "8d3192a472279e7fe184d0959bbb358c931a7b2ac63e445a7514d7bd78616513"
+        "docs/framework/lit/guides/choosing-valid-hotkeys.md": "4d0524c215fefdf0342e65874ab487e46a6d1601cae0463b5f4e567d7ba9f7bc"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
-      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "evidence": [
+        "Changed: docs/framework/lit/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+      ]
     },
     "source:docs/framework/octane/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "37ee41037339a714cd35deed2c449cd5759a785ea0d0f6a0f7f1f93cd9488d8b",
+      "fingerprint": "aa87c000f76eea26f11d2d3da9ab0fc087ccb9b392c8a79781f4229cfecd618a",
       "snapshot": {
-        "docs/framework/octane/guides/choosing-valid-hotkeys.md": "965718c6a315c4e322c4ccebf19066cbb6071bdf26d93614558d902f0309d115"
+        "docs/framework/octane/guides/choosing-valid-hotkeys.md": "bed4b067f4e5b1fb97af57c12c452b6ac4cd86c08597ddb6738ca5c927e5e732"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
-      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "evidence": [
+        "Changed: docs/framework/octane/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+      ]
     },
     "source:docs/framework/preact/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "905e6c2722a836a92a2b3210c79306ad2999b30e319abc63d1f1abd10d85f44a",
+      "fingerprint": "5250e9de3de8d746a5f32fe68d6a256099ea0d5d27c609c1b5278f3aa94a0132",
       "snapshot": {
-        "docs/framework/preact/guides/choosing-valid-hotkeys.md": "b67d152983d38aeb02eae06590769dfc24b3d47167cbf986a7974573bf32068e"
+        "docs/framework/preact/guides/choosing-valid-hotkeys.md": "06e82021fc984d78fd00d644a571a7a8c082d88e98fd79411e1bebc168703b80"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
-      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "evidence": [
+        "Changed: docs/framework/preact/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+      ]
     },
     "source:docs/framework/solid/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "4d7bb36348c84f30af3f21b6c2578996c05c734095565e0eb0534ce6ee9c1c8f",
+      "fingerprint": "ef78d72e5fb921ff3c9e9bd084bc16793e32d6af6cd8d9600bb2f42f1b4b665a",
       "snapshot": {
-        "docs/framework/solid/guides/choosing-valid-hotkeys.md": "3190fe2d27b182e10f8c5af08e1a1896d3241511a050352801e850fedb170991"
+        "docs/framework/solid/guides/choosing-valid-hotkeys.md": "76f58f6dbd9ef66bad57204156f74d8f4b72279a4be0f946805439acf43e58b5"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
-      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "evidence": [
+        "Changed: docs/framework/solid/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+      ]
     },
     "source:docs/framework/svelte/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "73a84b21218864675356ea73db9987acc8c768817f9edd6be00ba672a2bf2c6d",
+      "fingerprint": "6a003d7d09e55c26e28cc694148d6471377b96f4a44abc8e7d3d585c5d4cf2a2",
       "snapshot": {
-        "docs/framework/svelte/guides/choosing-valid-hotkeys.md": "d0cdb16f10eeadf66c5b0ccc264337c430dea0399db5872c82b35cf99ca02f08"
+        "docs/framework/svelte/guides/choosing-valid-hotkeys.md": "3b41fd70f60fa53c31bf3f2f7f88ba0b0369c590f42326578d0c1a9c8fde0691"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
-      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "evidence": [
+        "Changed: docs/framework/svelte/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+      ]
     },
     "source:docs/framework/vue/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "4c50839d5ed032f89b89cb96c9bb8d8b553c1276c84af213e04b729bcd106f25",
+      "fingerprint": "e2766533fa75866104b6b80fb37a90c15cdab1f384711fb14390c9de73fa4e08",
       "snapshot": {
-        "docs/framework/vue/guides/choosing-valid-hotkeys.md": "67b2cdf421c84c200a5f15d0a3cb502d4b6dd09169cb560081ff84a9a4a0f918"
+        "docs/framework/vue/guides/choosing-valid-hotkeys.md": "53b300eeed1ace1b6a823c95f988c16a6db7f7c70bc01facebd39ec3f6fec81c"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
       "outcome": "no-change",
-      "reason": "The guide recorder bullet adds that French Cmd+Shift on the ? key records Mod+?. The skill recording reference stays accurate.",
-      "evidence": ["tests/recorder-auto.test.ts French macOS Cmd+Shift+, case."]
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "evidence": [
+        "Changed: docs/framework/vue/guides/choosing-valid-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+      ]
     },
     "source:packages/hotkeys/src/key-sets/_all.ts": {
       "fingerprint": "fbb9e8e84e8babe61aa479cf67635f82ad76deceb09d50072aa755e39464bec8",
@@ -27795,6 +27827,18 @@
       "reason": "Example apps only: examples call the library directly. No library code or skill guidance changes.",
       "evidence": [
         "Changed: examples/vue/scopes/src/activity.ts at 0baa35e36a88709d4bfcb9b405c29e41eb703ae3"
+      ]
+    },
+    "source:packages/hotkeys/tests/os-key-types.test.ts": {
+      "fingerprint": "82286b83d4781fd5a77cbb496ec9c70f8d178324dc3394c8ed86f8468712dcd1",
+      "snapshot": {
+        "packages/hotkeys/tests/os-key-types.test.ts": "14570197be88437556eb1a5bf81c3c808b48ae183a4ed4ac28af7698eece3ed0"
+      },
+      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "outcome": "no-change",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/os-key-types.test.ts at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
       ]
     }
   }

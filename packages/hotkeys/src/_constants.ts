@@ -27,7 +27,13 @@ export const defaultHotkeyOptions = {
 
 // Named keys
 
-/** Names defined for both KeyboardEvent.key and KeyboardEvent.code, beyond the basic key groups. */
+/**
+ * Names defined for both KeyboardEvent.key and KeyboardEvent.code, beyond the
+ * basic key groups. Keys the operating system or the keyboard firmware handles
+ * before a page sees them are left out: PrintScreen, Fn, FnLock, Eject, Power,
+ * WakeUp, and the Hyper and Super modifiers. Hotkeys with them still match at
+ * runtime, for saved and untyped strings.
+ */
 export const SHARED_NAMED_KEYS = [
   'CapsLock',
   'ContextMenu',
@@ -37,9 +43,6 @@ export const SHARED_NAMED_KEYS = [
   'Help',
   'Insert',
   'NumLock',
-  'Fn',
-  'FnLock',
-  'PrintScreen',
   'ScrollLock',
   'Pause',
   'BrowserBack',
@@ -49,19 +52,14 @@ export const SHARED_NAMED_KEYS = [
   'BrowserRefresh',
   'BrowserSearch',
   'BrowserStop',
-  'Eject',
   'LaunchMail',
   'MediaPlayPause',
   'MediaStop',
   'MediaTrackNext',
   'MediaTrackPrevious',
-  'Power',
   'AudioVolumeDown',
   'AudioVolumeMute',
   'AudioVolumeUp',
-  'WakeUp',
-  'Hyper',
-  'Super',
   'Again',
   'Copy',
   'Cut',
@@ -75,11 +73,13 @@ export const SHARED_NAMED_KEYS = [
   'Katakana',
 ] as const
 
-/** Logical counterparts whose physical positions use different names (for example Sleep and Lang1). */
+/**
+ * Logical counterparts whose physical positions use different names (for
+ * example HangulMode and Lang1). Standby is left out, like the keys above.
+ */
 export const LOGICAL_ONLY_NAMED_KEYS = [
   'Clear',
   'Cancel',
-  'Standby',
   'LaunchApplication1',
   'LaunchApplication2',
   'LaunchMediaPlayer',

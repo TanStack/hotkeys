@@ -33,7 +33,6 @@ type PhysicalKeyCode =
   | "LaunchApp1"
   | "LaunchApp2"
   | "MediaSelect"
-  | "Sleep"
   | "Turbo"
   | "Abort"
   | "Resume"

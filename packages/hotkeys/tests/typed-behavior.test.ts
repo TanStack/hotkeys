@@ -21,6 +21,7 @@ import {
   LETTER_KEY_NAMES,
   NAVIGATION_KEY_NAMES,
   NUMBER_KEY_NAMES,
+  OS_HANDLED_KEYS,
   SYMBOL_KEY_NAMES,
   TYPED_KEYS,
 } from './typed-keys'
@@ -89,7 +90,6 @@ const PHYSICAL_CODES = [
     'LaunchApp1',
     'LaunchApp2',
     'MediaSelect',
-    'Sleep',
     'Turbo',
     'Abort',
     'Resume',
@@ -178,6 +178,8 @@ const BASE_EVENTS: Array<KeyboardEventInit> = [
   ...PUNCTUATION.map((key) => ({ key, code: PUNCTUATION_CODES[key] ?? '' })),
   ...SHARED_NAMED_KEYS.map((key) => ({ key, code: key })),
   ...LOGICAL_ONLY_NAMED_KEYS.map((key) => ({ key, code: '' })),
+  ...OS_HANDLED_KEYS.map((key) => ({ key, code: key })),
+  { key: 'Standby', code: '' },
   { key: 'Control', code: 'ControlLeft' },
   { key: 'Shift', code: 'ShiftRight' },
   { key: 'Alt', code: 'AltLeft' },
@@ -301,9 +303,9 @@ describe('typed hotkeys and real events', { timeout: 120_000 }, () => {
       }),
     }).toMatchInlineSnapshot(`
       {
-        "normalize": "2f8d3b4125c77706",
-        "parse": "3be93ce9312f6274",
-        "validate": "abb64bf0441e727b",
+        "normalize": "dda8714135c5b227",
+        "parse": "3ef4a3b5f7f9b7b3",
+        "validate": "0404a66042ccd819",
       }
     `)
   })
@@ -343,8 +345,8 @@ describe('typed hotkeys and real events', { timeout: 120_000 }, () => {
       }),
     }).toMatchInlineSnapshot(`
       {
-        "formatForDisplay": "77bc3f4c1acea1b7",
-        "formatHotkey": "057f4145f7131f5e",
+        "formatForDisplay": "17d36a1fa24afb22",
+        "formatHotkey": "e6e2b708dcf723b2",
       }
     `)
   })
@@ -410,9 +412,9 @@ describe('typed hotkeys and real events', { timeout: 120_000 }, () => {
       }),
     }).toMatchInlineSnapshot(`
       {
-        "events": "1e5d1093be4ffca6",
-        "keyCodeMatching": "1d25bffd9c172015",
-        "matching": "6459075c12d78d3a",
+        "events": "dbe4248ad1d11f8a",
+        "keyCodeMatching": "de44e23158d7f4d2",
+        "matching": "0b8d98b5ef3f7edf",
       }
     `)
   })
@@ -488,9 +490,9 @@ describe('typed hotkeys and real events', { timeout: 120_000 }, () => {
 
     expect({ recorded, recorders, fired }).toMatchInlineSnapshot(`
       {
-        "fired": "521107fc5cde7e55",
-        "recorded": "d90b0a3bed5debb7",
-        "recorders": "afe79aaca3baca6b",
+        "fired": "9284afb1776d73ac",
+        "recorded": "9b302fc8e92abe41",
+        "recorders": "8804735c0cdac601",
       }
     `)
   })
@@ -518,7 +520,7 @@ describe('typed hotkeys and real events', { timeout: 120_000 }, () => {
           for (const option of options)
             record(attempt(() => formatForDisplay({ key }, option)))
       }),
-    ).toMatchInlineSnapshot(`"ff1b40a570edb9a8"`)
+    ).toMatchInlineSnapshot(`"6906c15120c253ac"`)
     expect(formatForDisplay({ key: ' ' }, { platform: 'mac' })).toBe('␣')
     expect(formatForDisplay({ key: '\u00a0' }, { platform: 'mac' })).toBe(
       '\u00a0',

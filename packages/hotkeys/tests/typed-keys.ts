@@ -67,3 +67,20 @@ export const TYPED_KEYS: ReadonlyArray<string> = [
   ...SHARED_NAMED_KEYS,
   ...LOGICAL_ONLY_NAMED_KEYS,
 ]
+
+/**
+ * Named keys the types leave out, because the operating system or the
+ * keyboard firmware handles them before a page sees them. Hotkeys with them
+ * still match at runtime, so event tests keep them. Each is both a key name
+ * and a code name. The logical-only Standby is left out of the types too.
+ */
+export const OS_HANDLED_KEYS: ReadonlyArray<string> = [
+  'Fn',
+  'FnLock',
+  'PrintScreen',
+  'Eject',
+  'Power',
+  'WakeUp',
+  'Hyper',
+  'Super',
+]
