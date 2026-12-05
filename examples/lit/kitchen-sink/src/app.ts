@@ -20,6 +20,7 @@ import type {
   HotkeyPlatform,
   RecorderKeyMode,
   RecorderRejection,
+  RegisterableHotkey,
 } from '@tanstack/lit-hotkeys'
 import './styles.css'
 
@@ -65,9 +66,10 @@ class DemoElement extends LitElement {
   }
 }
 
+/** A separate element lets each navigation link or button subscribe to its hint. */
 @customElement('shortcut-hint')
 class Hint extends DemoElement {
-  @property() hotkey: Hotkey = 'Escape'
+  @property() hotkey: RegisterableHotkey = 'Escape'
   private hint = new HotkeyHintController(this, () => this.hotkey)
   private formatForDisplay = new FormatForDisplayController(this)
   render() {
@@ -77,6 +79,7 @@ class Hint extends DemoElement {
   }
 }
 
+/** Single shortcuts share handlers with buttons and respect enabled/input policies. */
 @customElement('ticket-demo')
 class Tickets extends DemoElement {
   @state() private count = 0
@@ -85,7 +88,7 @@ class Tickets extends DemoElement {
     this.count++
     this.log('Ticket created')
   }
-  private save = () => this.log('Ticket saved')
+  private save = () => this.log('Pending ticket saved')
   constructor() {
     super()
     this.addController(
@@ -93,51 +96,61 @@ class Tickets extends DemoElement {
         enabled: this.enabled,
         requireReset: true,
         ignoreInputs: false,
-        meta: { name: 'Create ticket', group: 'Tickets' },
+        meta: {
+          name: 'Create ticket',
+          description: 'Also works while entering a ticket note',
+          group: 'Tickets',
+        },
       })),
     )
     this.addController(
       new HotkeyController(this, 'Alt+[KeyS]', this.save, () => ({
         enabled: this.enabled,
         requireReset: true,
-        meta: { name: 'Save ticket', group: 'Tickets' },
+        meta: { name: 'Save pending ticket', group: 'Tickets' },
       })),
     )
-  }
-  private toggle = (event: Event) => {
-    this.enabled = (event.target as HTMLInputElement).checked
   }
   render() {
     return html`<section>
       <h2>Tickets</h2>
-      <p>Created: ${this.count}. Buttons and shortcuts share handlers.</p>
+      <p>
+        Created: ${this.count}. Hold Alt / Option for hints. Release and press
+        again to create another ticket.
+      </p>
       <label
         ><input
           type="checkbox"
           .checked=${this.enabled}
-          @change=${this.toggle}
+          @change=${(e: Event) => {
+            this.enabled = (e.target as HTMLInputElement).checked
+          }}
         />
         Enable ticket actions</label
       >
-      <button ?disabled=${!this.enabled} @click=${this.create}>
-        Create ticket
-        <shortcut-hint hotkey="Alt+[KeyC]"></shortcut-hint>
-      </button>
-      <button ?disabled=${!this.enabled} @click=${this.save}>
-        Save pending
-        <shortcut-hint hotkey="Alt+[KeyS]"></shortcut-hint>
-      </button>
+      <p>
+        <button ?disabled=${!this.enabled} @click=${this.create}>
+          Create ticket
+          <shortcut-hint hotkey="Alt+[KeyC]"></shortcut-hint>
+        </button>
+        <button ?disabled=${!this.enabled} @click=${this.save}>
+          Save pending
+          <shortcut-hint hotkey="Alt+[KeyS]"></shortcut-hint>
+        </button>
+      </p>
       <label
-        >Ticket note <input placeholder="Try Alt + C while typing"
+        >Ticket note
+        <input placeholder="Try Alt + the physical C key while typing"
       /></label>
       <p>
-        Create uses ignoreInputs: false; Save uses default filtering. Release
-        before firing again.
+        Create uses <code>ignoreInputs: false</code>; Save uses the default
+        input filtering. This example supplies <code>requireReset: true</code>.
       </p>
     </section>`
   }
 }
 
+/** Each editor is its own target, so the same shortcuts can be reused independently. */
 @customElement('editor-pane')
 class EditorPane extends DemoElement {
   @property() name = 'Editor'
@@ -154,12 +167,16 @@ class EditorPane extends DemoElement {
           this.saves++
           this.log(`${this.name} saved`)
         },
-        {
+        () => ({
           target: this,
           ignoreInputs: false,
           requireReset: true,
-          meta: { name: 'Save editor', group: 'Editor' },
-        },
+          meta: {
+            name: `Save ${this.name}`,
+            group: 'Editor',
+            description: 'Limited to this editor',
+          },
+        }),
       ),
     )
     this.addController(
@@ -168,12 +185,14 @@ class EditorPane extends DemoElement {
         'Alt+[Backspace]',
         () => {
           this.text = ''
+          this.log(`${this.name} cleared`)
         },
-        {
+        () => ({
           target: this,
           ignoreInputs: false,
-          meta: { name: 'Clear editor', group: 'Editor' },
-        },
+          requireReset: true,
+          meta: { name: `Clear ${this.name}`, group: 'Editor' },
+        }),
       ),
     )
   }
@@ -197,11 +216,13 @@ class EditorPane extends DemoElement {
   }
 }
 
+/** Exercises targets, repeat/reset, propagation, and keyup options. */
 @customElement('editor-demo')
 class Editor extends DemoElement {
   @state() private count = 0
   @state() private repeat = false
   @state() private bubble = false
+  private formatForDisplay = new FormatForDisplayController(this)
   constructor() {
     super()
     this.addController(
@@ -211,7 +232,7 @@ class Editor extends DemoElement {
         () => this.count++,
         () => ({
           requireReset: !this.repeat,
-          meta: { name: 'Counter', group: 'Editor' },
+          meta: { name: 'Advance counter', group: 'Editor' },
         }),
       ),
     )
@@ -220,35 +241,42 @@ class Editor extends DemoElement {
       new HotkeyController(
         this,
         'Alt+[KeyB]',
-        () => this.log('Target B'),
+        () => this.log('Target B handler'),
         () => ({
           target: this.querySelector<HTMLElement>('#scope'),
-          preventDefault: !this.bubble,
+          requireReset: true,
           stopPropagation: !this.bubble,
-          meta: { name: 'Target propagation', group: 'Editor' },
+          preventDefault: !this.bubble,
+          meta: { name: 'Target propagation demo', group: 'Editor' },
         }),
       ),
     )
   }
-  @hotkey('Alt+[KeyU]', {
-    eventType: 'keyup',
-    meta: { name: 'Keyup', group: 'Editor' },
-  })
-  released() {
-    this.log('Keyup U')
-  }
   @hotkey('Alt+[KeyB]', {
-    meta: { name: 'Document propagation', group: 'Editor' },
+    requireReset: true,
+    meta: { name: 'Document propagation demo', group: 'Editor' },
   })
   documentB() {
-    this.log('Document B')
+    this.log('Document B handler received the bubbled event')
+  }
+  @hotkey('Alt+[KeyU]', {
+    eventType: 'keyup',
+    requireReset: true,
+    meta: { name: 'Run on release', group: 'Editor' },
+  })
+  released() {
+    this.log('Key released: keyup handler')
   }
   render() {
     return html`<section>
       <h2>Editor targets</h2>
-      <p>Focus an editor to choose its Save handler.</p>
+      <p>
+        Save is registered in both editors. Focus a textarea to choose which
+        handler receives it.
+      </p>
       <editor-pane name="Draft"></editor-pane
       ><editor-pane name="Notes"></editor-pane>
+      <h3>Repeat and keyup</h3>
       <label
         ><input
           type="checkbox"
@@ -257,10 +285,13 @@ class Editor extends DemoElement {
             this.repeat = (e.target as HTMLInputElement).checked
           }}
         />
-        Allow repeat</label
+        Allow key repeat</label
       >
       <p>
-        Hold Alt + ArrowRight: ${this.count}. Release Alt + U for a keyup event.
+        Hold <kbd>${this.formatForDisplay.format('Alt+[ArrowRight]')}</kbd> to
+        advance: ${this.count}. Release
+        <kbd>${this.formatForDisplay.format('Alt+[KeyU]')}</kbd> to log a keyup
+        event.
       </p>
       <fieldset id="scope" tabindex="0">
         <legend>Propagation</legend>
@@ -274,7 +305,11 @@ class Editor extends DemoElement {
           />
           Allow bubbling and browser defaults</label
         >
-        <p>Focus here and press Alt + B; watch Activity.</p>
+        <p>
+          Focus this area and press
+          <kbd>${this.formatForDisplay.format('Alt+[KeyB]')}</kbd>. Activity
+          shows whether the document handler also receives the event.
+        </p>
         <button
           @click=${() => this.querySelector<HTMLElement>('#scope')?.focus()}
         >
@@ -285,6 +320,7 @@ class Editor extends DemoElement {
   }
 }
 
+/** Sequences register with HotkeyController and expose progress through the registry. */
 @customElement('sequence-demo')
 class Sequences extends DemoElement {
   @state() private timeout = 1000
@@ -292,20 +328,12 @@ class Sequences extends DemoElement {
   private formatForDisplay = new FormatForDisplayController(this)
   constructor() {
     super()
-    this.addController(
-      // An array of chords registers a sequence.
-      new HotkeyController(
-        this,
-        ['Shift+[KeyR]', 'Shift+[KeyT]'],
-        () => this.log('Shift chain'),
-        { meta: { name: 'Shift chain (1000ms)', group: 'Sequences' } },
-      ),
-    )
+    // An array of chords registers a sequence.
     this.addController(
       new HotkeyController(
         this,
         ['[KeyG]', '[KeyG]'],
-        () => this.log('Go to top'),
+        () => this.log('Sequence: go to top'),
         () => ({
           timeout: this.timeout,
           meta: { name: 'Go to top', group: 'Sequences' },
@@ -316,10 +344,21 @@ class Sequences extends DemoElement {
       new HotkeyController(
         this,
         ['[KeyG]', '[KeyI]'],
-        () => this.log('Inbox'),
+        () => this.log('Sequence: inbox'),
         () => ({
           timeout: this.timeout,
-          meta: { name: 'Inbox', group: 'Sequences' },
+          meta: { name: 'Open inbox', group: 'Sequences' },
+        }),
+      ),
+    )
+    this.addController(
+      new HotkeyController(
+        this,
+        ['Shift+[KeyR]', 'Shift+[KeyT]'],
+        () => this.log('Sequence: shifted chord chain'),
+        () => ({
+          timeout: this.timeout,
+          meta: { name: 'Shifted chain', group: 'Sequences' },
         }),
       ),
     )
@@ -328,12 +367,12 @@ class Sequences extends DemoElement {
     return html`<section>
       <h2>Sequences</h2>
       <p>
-        Physical G then G, G then I, or Shift + R then Shift + T. Repeats do not
-        advance steps. Every step is a key that types a character, so turning
-        off Single-key shortcuts in the header suspends all three.
+        Try the physical G position twice, G then I, or hold Shift and press R
+        then T. Every step is a key that types a character, so turning off
+        Single-key shortcuts in the header suspends all three.
       </p>
       <label
-        >G sequence timeout: ${this.timeout} ms
+        >Time between steps: ${this.timeout} ms
         <input
           type="range"
           min="300"
@@ -345,6 +384,13 @@ class Sequences extends DemoElement {
           }}
       /></label>
       <table>
+        <thead>
+          <tr>
+            <th>Action</th>
+            <th>Sequence</th>
+            <th>Progress</th>
+          </tr>
+        </thead>
         <tbody>
           ${this.registry.hotkeys.map((reg) =>
             reg.kind !== 'sequence'
@@ -364,10 +410,15 @@ class Sequences extends DemoElement {
           )}
         </tbody>
       </table>
+      <p>
+        Wrong keys and timeouts reset progress. Modifier-only presses and
+        automatic repeats do not advance a sequence.
+      </p>
     </section>`
   }
 }
 
+/** Recorder output feeds local state; reset and validation are application policy. */
 @customElement('recording-demo')
 class Recording extends DemoElement {
   private initial: Hotkey = 'Alt+[KeyR]'
@@ -375,8 +426,9 @@ class Recording extends DemoElement {
   @state() private sequence: Hotkey = ['[KeyX]', '[KeyY]']
   @state() private mode: RecorderKeyMode = 'auto'
   @state() private problem = ''
+  @state() private sequenceProblem = ''
   @state() private idle = false
-  @state() private enter = true
+  @state() private commitOnEnter = true
   private formatForDisplay = new FormatForDisplayController(this)
   private recorder = new HotkeyRecorderController(this, {
     ignoreInputs: false,
@@ -384,25 +436,29 @@ class Recording extends DemoElement {
       exclude: (reg) => reg.options.meta?.name === 'Recorded action',
     },
     validate: (_, { parsedChord }) =>
-      parsedChord.modifiers.length > 0 || 'Include a modifier.',
+      parsedChord.modifiers.length > 0 || 'Include a modifier for this action.',
+    onReject: (rejection) => {
+      this.problem = rejectionText(rejection)
+    },
     onRecord: (value) => {
       this.binding = value
       this.problem = ''
+      this.log(`Recorded ${value}`)
     },
     onClear: () => {
       this.binding = this.initial
-    },
-    onReject: (r) => {
-      this.problem = rejectionText(r)
+      this.problem = ''
+      this.log('Restored default shortcut')
     },
     onCancel: () => {
-      this.problem = 'Cancelled'
+      this.problem = 'Recording cancelled. Binding unchanged.'
     },
   })
   // maxSteps above 1 records sequences; one step records a chord.
-  private seq = new HotkeyRecorderController(this, {
+  private sequenceRecorder = new HotkeyRecorderController(this, {
     maxSteps: Infinity,
     ignoreInputs: false,
+    commitKeys: 'enter',
     detectConflicts: {
       exclude: (reg) => reg.options.meta?.name === 'Recorded sequence',
     },
@@ -411,16 +467,20 @@ class Recording extends DemoElement {
       'Record at least two chords.',
     onRecord: (value) => {
       this.sequence = value
-      this.problem = ''
+      this.sequenceProblem = ''
+      this.log(
+        `Recorded sequence ${this.formatForDisplay.format(value, { sequenceSeparator: ' → ' })}`,
+      )
+    },
+    onReject: (rejection) => {
+      this.sequenceProblem = rejectionText(rejection)
     },
     onClear: () => {
       this.sequence = ['[KeyX]', '[KeyY]']
-    },
-    onReject: (r) => {
-      this.problem = rejectionText(r)
+      this.sequenceProblem = 'Restored default sequence.'
     },
     onCancel: () => {
-      this.problem = 'Cancelled'
+      this.sequenceProblem = 'Recording cancelled.'
     },
   })
   constructor() {
@@ -430,7 +490,7 @@ class Recording extends DemoElement {
       new HotkeyController(
         this,
         () => this.binding,
-        () => this.log('Recorded shortcut fired'),
+        () => this.log('Your recorded shortcut fired'),
         {
           requireReset: true,
           meta: { name: 'Recorded action', group: 'Recording' },
@@ -441,65 +501,84 @@ class Recording extends DemoElement {
       new HotkeyController(
         this,
         () => this.sequence,
-        () => this.log('Recorded sequence fired'),
+        () => this.log('Your recorded sequence fired'),
         { meta: { name: 'Recorded sequence', group: 'Recording' } },
       ),
     )
   }
   render() {
+    const recording =
+      this.recorder.isRecording || this.sequenceRecorder.isRecording
     return html`<section>
       <h2>Recording</h2>
-      <p>Bindings live in route state. Try Alt + 1 for a conflict.</p>
+      <p>
+        Recorded bindings go directly into registrations. Changes live in this
+        route's local state.
+      </p>
       <label
         >Record by
         <select
           .value=${this.mode}
-          ?disabled=${this.recorder.isRecording || this.seq.isRecording}
+          ?disabled=${recording}
           @change=${(e: Event) => {
             this.mode = (e.target as HTMLSelectElement).value as RecorderKeyMode
             this.recorder.setOptions({ recordBy: this.mode })
-            this.seq.setOptions({ recordBy: this.mode })
+            this.sequenceRecorder.setOptions({ recordBy: this.mode })
           }}
         >
           <option value="auto">
             By name, or position where needed (default)
           </option>
           <option value="code">Physical code</option>
-          <option value="key">Logical key</option>
+          <option value="key">Logical character</option>
         </select></label
       >
       <h3>Single shortcut</h3>
       <p>
-        <kbd>${this.formatForDisplay.format(this.binding)}</kbd> —
+        <kbd>${this.formatForDisplay.format(this.binding)}</kbd> — stored as
         <code>${this.binding}</code>
       </p>
       <button
-        ?disabled=${this.recorder.isRecording || this.seq.isRecording}
-        @click=${() => this.recorder.startRecording()}
+        ?disabled=${recording}
+        @click=${() => {
+          this.problem = ''
+          this.recorder.startRecording()
+        }}
       >
-        Record shortcut</button
-      ><button
+        ${this.recorder.isRecording ? 'Listening…' : 'Record shortcut'}
+      </button>
+      <button
         @click=${() => {
           this.recorder.stopRecording()
           this.binding = this.initial
+          this.problem = ''
         }}
       >
-        Reset</button
-      >${
+        Reset
+      </button>
+      ${
         this.recorder.isRecording
           ? html`<button @click=${() => this.recorder.cancelRecording()}>
               Cancel
             </button>`
           : null
       }
+      <p>
+        Include a modifier. Try Alt + 1 for a navigation conflict. Escape
+        cancels; Backspace restores the initial shortcut.
+      </p>
+      <p role="status">${this.problem}</p>
       <h3>Sequence</h3>
       <p>
-        ${this.formatForDisplay.format(
-          this.seq.isRecording ? this.seq.steps : this.sequence,
-          {
-            sequenceSeparator: ' → ',
-          },
-        )}
+        ${
+          this.sequenceRecorder.isRecording
+            ? this.formatForDisplay.format(this.sequenceRecorder.steps, {
+                sequenceSeparator: ' → ',
+              }) || 'Waiting for the first chord…'
+            : this.formatForDisplay.format(this.sequence, {
+                sequenceSeparator: ' → ',
+              })
+        }
       </p>
       <label
         ><input
@@ -507,7 +586,9 @@ class Recording extends DemoElement {
           .checked=${this.idle}
           @change=${(e: Event) => {
             this.idle = (e.target as HTMLInputElement).checked
-            this.seq.setOptions({ idleTimeoutMs: this.idle ? 1500 : undefined })
+            this.sequenceRecorder.setOptions({
+              idleTimeoutMs: this.idle ? 1500 : undefined,
+            })
           }}
         />
         Commit after 1.5 seconds idle</label
@@ -515,50 +596,65 @@ class Recording extends DemoElement {
       <label
         ><input
           type="checkbox"
-          .checked=${this.enter}
+          .checked=${this.commitOnEnter}
           @change=${(e: Event) => {
-            this.enter = (e.target as HTMLInputElement).checked
-            this.seq.setOptions({ commitKeys: this.enter ? 'enter' : 'none' })
+            this.commitOnEnter = (e.target as HTMLInputElement).checked
+            this.sequenceRecorder.setOptions({
+              commitKeys: this.commitOnEnter ? 'enter' : 'none',
+            })
           }}
         />
-        Enter commits</label
+        Enter commits the sequence</label
       >
-      <button
-        ?disabled=${this.recorder.isRecording || this.seq.isRecording}
-        @click=${() => this.seq.startRecording()}
-      >
-        Record sequence</button
-      ><button
-        ?disabled=${!this.seq.isRecording || !this.seq.steps.length}
-        @click=${() => this.seq.commitRecording()}
-      >
-        Commit</button
-      >${
-        this.seq.isRecording
-          ? html`<button @click=${() => this.seq.cancelRecording()}>
-              Cancel
-            </button>`
-          : null
-      }
       <p>
-        Backspace removes a step or restores the initial binding when empty.
-        Rejected steps remain editable.
+        <button
+          ?disabled=${recording}
+          @click=${() => {
+            this.sequenceProblem = ''
+            this.sequenceRecorder.startRecording()
+          }}
+        >
+          Record sequence
+        </button>
+        <button
+          ?disabled=${
+            !this.sequenceRecorder.isRecording ||
+            !this.sequenceRecorder.steps.length
+          }
+          @click=${() => this.sequenceRecorder.commitRecording()}
+        >
+          Commit
+        </button>
+        ${
+          this.sequenceRecorder.isRecording
+            ? html`<button
+                @click=${() => this.sequenceRecorder.cancelRecording()}
+              >
+                Cancel
+              </button>`
+            : null
+        }
       </p>
-      <p role="status">${this.problem}</p>
+      <p>
+        Record at least two chords. Backspace removes a step; when empty it
+        restores the initial sequence. Rejected steps remain editable.
+      </p>
+      <p role="status">${this.sequenceProblem}</p>
     </section>`
   }
 }
 
+/** Formatting changes labels, not the binding being registered. */
 @customElement('format-demo')
 class Formatting extends DemoElement {
   @state() private platform: HotkeyPlatform = 'mac'
-  @state() private modifiers = false
-  @state() private keys = true
+  @state() private modifierSymbols = false
+  @state() private keySymbols = true
   private formatForDisplay = new FormatForDisplayController(this)
   render() {
     const options = {
       platform: this.platform,
-      useSymbols: { modifiers: this.modifiers, keys: this.keys },
+      useSymbols: { modifiers: this.modifierSymbols, keys: this.keySymbols },
     }
     return html`<section>
       <h2>Formatting</h2>
@@ -579,18 +675,18 @@ class Formatting extends DemoElement {
       <label
         ><input
           type="checkbox"
-          .checked=${this.modifiers}
+          .checked=${this.modifierSymbols}
           @change=${(e: Event) => {
-            this.modifiers = (e.target as HTMLInputElement).checked
+            this.modifierSymbols = (e.target as HTMLInputElement).checked
           }}
         />
         Modifier symbols</label
       ><label
         ><input
           type="checkbox"
-          .checked=${this.keys}
+          .checked=${this.keySymbols}
           @change=${(e: Event) => {
-            this.keys = (e.target as HTMLInputElement).checked
+            this.keySymbols = (e.target as HTMLInputElement).checked
           }}
         />
         Key symbols</label
@@ -598,7 +694,7 @@ class Formatting extends DemoElement {
       <table>
         <thead>
           <tr>
-            <th>Binding</th>
+            <th>Stored binding</th>
             <th>String</th>
             <th>Parts</th>
           </tr>
@@ -626,24 +722,26 @@ class Formatting extends DemoElement {
         </tbody>
       </table>
       <p>
-        Supply layoutMap or keyLabels for layout labels. Formatting never
-        changes binding identity.
+        Physical codes use readable fallback labels. Supply a resolved
+        <code>layoutMap</code> or explicit <code>keyLabels</code> for
+        layout-specific labels.
       </p>
     </section>`
   }
 }
 
+/** Global shortcuts remain registered while route elements mount and unmount. */
 @customElement('my-app')
 class App extends DemoElement {
   private pages = [
-    { path: '/', name: 'Tickets', hotkey: 'Alt+[Digit1]' },
-    { path: '/editor', name: 'Editor', hotkey: 'Alt+[Digit2]' },
-    { path: '/sequences', name: 'Sequences', hotkey: 'Alt+[Digit3]' },
-    { path: '/recording', name: 'Recording', hotkey: 'Alt+[Digit4]' },
-    { path: '/formatting', name: 'Formatting', hotkey: 'Alt+[Digit5]' },
+    { path: '/', label: 'Tickets', shortcut: 'Alt+[Digit1]' },
+    { path: '/editor', label: 'Editor', shortcut: 'Alt+[Digit2]' },
+    { path: '/sequences', label: 'Sequences', shortcut: 'Alt+[Digit3]' },
+    { path: '/recording', label: 'Recording', shortcut: 'Alt+[Digit4]' },
+    { path: '/formatting', label: 'Formatting', shortcut: 'Alt+[Digit5]' },
   ] as const
   @state() private path = location.hash.slice(1) || '/'
-  @state() private show = false
+  @state() private showShortcuts = false
   @state() private characterKeys =
     localStorage.getItem(CHARACTER_KEYS_KEY) !== 'off'
   @state() private activity: Array<string> = []
@@ -663,19 +761,18 @@ class App extends DemoElement {
   }
   constructor() {
     super()
-    setCharacterKeyShortcuts(this.characterKeys)
     for (const page of this.pages)
       this.addController(
         new HotkeyController(
           this,
-          page.hotkey,
+          page.shortcut,
           () => {
             location.hash = page.path
           },
           {
             ignoreInputs: true,
             requireReset: true,
-            meta: { name: page.name, group: 'Navigation' },
+            meta: { name: `Open ${page.label}`, group: 'Navigation' },
           },
         ),
       )
@@ -684,7 +781,7 @@ class App extends DemoElement {
         this,
         'Alt+Shift+[KeyK]',
         () => {
-          this.show = !this.show
+          this.showShortcuts = !this.showShortcuts
         },
         {
           requireReset: true,
@@ -695,12 +792,16 @@ class App extends DemoElement {
   }
   connectedCallback() {
     super.connectedCallback()
+    setCharacterKeyShortcuts(this.characterKeys)
     window.addEventListener('hashchange', this.updatePath)
   }
   disconnectedCallback() {
+    // Release the suspension, as a provider does when it unmounts.
+    setCharacterKeyShortcuts(true)
     window.removeEventListener('hashchange', this.updatePath)
     super.disconnectedCallback()
   }
+  // A changed route renders a new element, so its registrations clean up.
   private route() {
     switch (this.path) {
       case '/editor':
@@ -716,35 +817,43 @@ class App extends DemoElement {
     }
   }
   render() {
+    const registrations = this.registry.hotkeys
+    const groups = [
+      ...new Set(
+        registrations.map((reg) => reg.options.meta?.group ?? 'Other'),
+      ),
+    ]
     return html`<header>
         <h1>TanStack Hotkeys kitchen sink</h1>
         <p>
-          Hold Alt / Option for hints. Route changes mount and unmount
-          registrations.
+          Hold Alt / Option to see shortcut hints. Change routes to see
+          registrations mount and unmount.
         </p>
-        <nav>
+        <nav aria-label="Examples">
           ${this.pages.map(
             (page) =>
               html`<a
                 href=${`#${page.path}`}
                 class=${this.path === page.path ? 'active' : ''}
                 aria-keyshortcuts=${ifDefined(
-                  this.formatForAria.format(page.hotkey),
+                  this.formatForAria.format(page.shortcut),
                 )}
-                >${page.name}
-                <shortcut-hint .hotkey=${page.hotkey}></shortcut-hint
+                >${page.label}
+                <shortcut-hint .hotkey=${page.shortcut}></shortcut-hint
               ></a>`,
           )}
         </nav>
         <button
           @click=${() => {
-            this.show = !this.show
+            this.showShortcuts = !this.showShortcuts
           }}
+          aria-expanded=${this.showShortcuts ? 'true' : 'false'}
           aria-keyshortcuts=${ifDefined(
             this.formatForAria.format('Alt+Shift+[KeyK]'),
           )}
         >
-          ${this.show ? 'Hide' : 'Show'} shortcuts
+          ${this.showShortcuts ? 'Hide' : 'Show'} shortcuts
+          <shortcut-hint hotkey="Alt+Shift+[KeyK]"></shortcut-hint>
         </button>
         <label
           ><input
@@ -760,40 +869,60 @@ class App extends DemoElement {
         </small>
       </header>
       ${
-        this.show
-          ? html`<section>
-              <h2>Live registry</h2>
-              <table>
-                <thead>
-                  <tr>
-                    <th>Group / action</th>
-                    <th>Binding</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${this.registry.hotkeys.map(
-                    (reg) =>
-                      html`<tr>
-                        <td>
-                          ${reg.options.meta?.group} / ${reg.options.meta?.name}
-                        </td>
-                        <td>
-                          ${this.formatForDisplay.format(reg.hotkey, {
-                            sequenceSeparator: ' → ',
-                          })}
-                        </td>
-                        <td>
-                          ${
-                            reg.options.enabled === false
-                              ? 'Disabled'
-                              : `${reg.triggerCount} fired`
-                          }
-                        </td>
-                      </tr>`,
-                  )}
-                </tbody>
-              </table>
+        this.showShortcuts
+          ? html`<section aria-label="Registered shortcuts">
+              <h2>Registered shortcuts</h2>
+              <p>
+                Global and current-route registrations, including disabled
+                handlers. Target shortcuts run only while focus is inside their
+                target.
+              </p>
+              ${groups.map(
+                (group) =>
+                  html`<div>
+                    <h3>${group}</h3>
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Action</th>
+                          <th>Binding</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${registrations
+                          .filter(
+                            (reg) =>
+                              (reg.options.meta?.group ?? 'Other') === group,
+                          )
+                          .map(
+                            (reg) =>
+                              html`<tr>
+                                <td>
+                                  ${reg.options.meta?.name ?? reg.id}
+                                  <br />
+                                  <small
+                                    >${reg.options.meta?.description}</small
+                                  >
+                                </td>
+                                <td>
+                                  ${this.formatForDisplay.format(reg.hotkey, {
+                                    sequenceSeparator: ' → ',
+                                  })}
+                                </td>
+                                <td>
+                                  ${
+                                    reg.options.enabled === false
+                                      ? 'Disabled'
+                                      : `${reg.triggerCount} fired`
+                                  }
+                                </td>
+                              </tr>`,
+                          )}
+                      </tbody>
+                    </table>
+                  </div>`,
+              )}
             </section>`
           : null
       }

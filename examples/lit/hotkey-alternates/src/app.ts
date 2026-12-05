@@ -195,7 +195,10 @@ export class MyApp extends LitElement {
         </header>
 
         <main>
-          <div class=${this.lastFired ? 'info-box success' : 'info-box'}>
+          <div
+            role="status"
+            class=${this.lastFired ? 'info-box success' : 'info-box'}
+          >
             ${this.lastFired ?? 'Press any hotkey from the tables below.'}
           </div>
 

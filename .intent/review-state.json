@@ -689,13 +689,13 @@
       ]
     },
     "source:examples/alpine/kitchen-sink/index.html": {
-      "fingerprint": "e576c33ec891eff09138d3a05b3c29fffc60c984b7f4e88a1dca3848a899cdc5",
+      "fingerprint": "6a5899aad11558b08eada5b886aedaac705a12957d2c414e7b72b9bab7830ecc",
       "snapshot": {
-        "examples/alpine/kitchen-sink/index.html": "ec8b11668d1838500df709356835dd55222cb72d3091eca18cab829f0c9a9111"
+        "examples/alpine/kitchen-sink/index.html": "be1adef682cd2fd0d59dd23f21e9083e25a85c62b96f82d2a88046b5f24aadcc"
       },
-      "head": "2ce11095eb91395b30f5ef13a42a0326720c1d66",
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
       "outcome": "no-change",
-      "reason": "Kitchen sink example that uses the ARIA formatter and the character key setting; the framework skill already covers both.",
+      "reason": "Kitchen sink brought in line with the Preact edition: wording, Activity messages, and the Lit disconnect cleanup. It uses the same APIs, which the framework skills already cover.",
       "evidence": ["examples/alpine/kitchen-sink/index.html"]
     },
     "source:examples/alpine/kitchen-sink/src/main.ts": {
@@ -709,13 +709,13 @@
       "evidence": ["examples/alpine/kitchen-sink/src/main.ts"]
     },
     "source:examples/angular/kitchen-sink/src/app/app.component.ts": {
-      "fingerprint": "5a8204d56ad5f448284f6b3ba90848ab72708a038831367fcd470c0b6c49bc46",
+      "fingerprint": "2bd2d57b62bcf8fd3eda2d73020f4d09c42834ec23a68dfdb7e7ca3465843bc8",
       "snapshot": {
-        "examples/angular/kitchen-sink/src/app/app.component.ts": "cefb995ec490557931d06c3aecef0812e34e74a3aeac78fecf3b875d49cc87b3"
+        "examples/angular/kitchen-sink/src/app/app.component.ts": "ad4b2955df1c5f7f9b8c91f9878e5113e4951e37147975db46a9d33248968ea0"
       },
-      "head": "2ce11095eb91395b30f5ef13a42a0326720c1d66",
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
       "outcome": "no-change",
-      "reason": "Kitchen sink example that uses the ARIA formatter and the character key setting; the framework skill already covers both.",
+      "reason": "Kitchen sink brought in line with the Preact edition: wording, Activity messages, and the Lit disconnect cleanup. It uses the same APIs, which the framework skills already cover.",
       "evidence": ["examples/angular/kitchen-sink/src/app/app.component.ts"]
     },
     "source:examples/ember/kitchen-sink/app/templates/application.gts": {
@@ -731,13 +731,13 @@
       ]
     },
     "source:examples/lit/kitchen-sink/src/app.ts": {
-      "fingerprint": "bcbf4ea2af535cd1190be1338ec10f53431d637df55223509a4663ddf2de9a11",
+      "fingerprint": "c83c8d03d5737a17f259f990f1cc5d65dc4c882ae740545d5e57da0734aee1a7",
       "snapshot": {
-        "examples/lit/kitchen-sink/src/app.ts": "8dc83671ea239e62adf071d34da7898a9db1bb265085ed397d5b8326847fadef"
+        "examples/lit/kitchen-sink/src/app.ts": "cf7f5baa67eef6606f3a2a54b82895b6a9cfac01ac0c1cd2d53766ce85d585a0"
       },
-      "head": "2ce11095eb91395b30f5ef13a42a0326720c1d66",
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
       "outcome": "no-change",
-      "reason": "Kitchen sink example that uses the ARIA formatter and the character key setting; the framework skill already covers both.",
+      "reason": "Kitchen sink brought in line with the Preact edition: wording, Activity messages, and the Lit disconnect cleanup. It uses the same APIs, which the framework skills already cover.",
       "evidence": ["examples/lit/kitchen-sink/src/app.ts"]
     },
     "source:examples/octane/kitchen-sink/src/main.tsrx": {
@@ -822,17 +822,14 @@
       ]
     },
     "source:examples/svelte/kitchen-sink/src/Tickets.svelte": {
-      "fingerprint": "5a3f4fc6576049ffc967209eb0d174d1d6541999543d2c97f3c34c8c8090d1a8",
+      "fingerprint": "d96703b7fe85d68fac303780090c487004770156daab36aad2b6653ab84a1dc3",
       "snapshot": {
-        "examples/svelte/kitchen-sink/src/Tickets.svelte": "e94e2d7a0f671fa645f3c33c9aa7c50c3d8b21b846048dc7b41c7f75655c3de5"
+        "examples/svelte/kitchen-sink/src/Tickets.svelte": "ca35a5a788a169eccb734704d7222260883a458feb7a99a0a646e465cf9e297e"
       },
-      "head": "ceb3d5f93b2439d373096ae80c354df1f77b3f3a",
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
       "outcome": "no-change",
-      "reason": "Example: oxfmt import sorting and line wrapping only, lint scripts use oxlint; no behavior change.",
-      "evidence": [
-        "examples/svelte/kitchen-sink/src/Tickets.svelte",
-        "lint and build pass"
-      ]
+      "reason": "Kitchen sink brought in line with the Preact edition: wording, Activity messages, and the Lit disconnect cleanup. It uses the same APIs, which the framework skills already cover.",
+      "evidence": ["examples/svelte/kitchen-sink/src/Tickets.svelte"]
     },
     "source:examples/vue/kitchen-sink/src/Hint.vue": {
       "fingerprint": "625696b41773e27f6df37f5b6baf9525db451fd6ff6a7c4ddf9843b5faee788b",
@@ -848,17 +845,14 @@
       ]
     },
     "source:examples/vue/kitchen-sink/src/Tickets.vue": {
-      "fingerprint": "51b986272a6024b5778b13009d36e489f433aa972f2d0f609f2308297cd3e146",
+      "fingerprint": "62c8f84b487f1c5694b0ee489f006f429d5667d85f19bb3b340539e29f4e3a72",
       "snapshot": {
-        "examples/vue/kitchen-sink/src/Tickets.vue": "0f283e726e0d5c315d7322f0d745010d9acb9448749a9bbc39f1108326b7e66b"
+        "examples/vue/kitchen-sink/src/Tickets.vue": "3447b2e21a1cf44122755590b52910f082d115732ce86e54fbea241db39a5847"
       },
-      "head": "ceb3d5f93b2439d373096ae80c354df1f77b3f3a",
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
       "outcome": "no-change",
-      "reason": "Example: oxfmt import sorting and line wrapping only, lint scripts use oxlint; no behavior change.",
-      "evidence": [
-        "examples/vue/kitchen-sink/src/Tickets.vue",
-        "lint and build pass"
-      ]
+      "reason": "Kitchen sink brought in line with the Preact edition: wording, Activity messages, and the Lit disconnect cleanup. It uses the same APIs, which the framework skills already cover.",
+      "evidence": ["examples/vue/kitchen-sink/src/Tickets.vue"]
     },
     "source:packages/alpine-hotkeys/src/createHotkeyHint.ts": {
       "fingerprint": "628aa57704d23965cfcec15c2ed3f774698f689df29d67a32817565db40b88da",
@@ -8483,16 +8477,14 @@
       "evidence": ["packages/vue-hotkeys/tests/platform.test.ts"]
     },
     "source:.github/workflows/e2e.yml": {
-      "fingerprint": "558737cb9aee0bfa73db4a746686e5034b6acc3bd38fa14853cf42db66ea2a2c",
+      "fingerprint": "200a8452865ca3d356da9b79824c97e2e8bd387719b14bf1dbea26ba7a66952e",
       "snapshot": {
-        ".github/workflows/e2e.yml": "44ca5f0025fe8feaa5c1033df810545405ea206af4891e846fe6634494fb5586"
+        ".github/workflows/e2e.yml": "aa5a2e0636c67f2b0ff258f692b3c5e7db1573416161d5e52ec9cc5e2c72b352"
       },
-      "head": "a9cff055510393ba899ae595d2b45fad7a91f0e5",
-      "outcome": "no-change",
-      "reason": "CI only: the TanStack/config pin comments change from # main to # v1.0.0, the release tag for the same commit, e3cc8e6e. No pinned commit changed.",
-      "evidence": [
-        "gh api repos/TanStack/config/commits/v1.0.0 resolves to e3cc8e6ec57318842dd54ffba909c99357530f67."
-      ]
+      "head": "5b32d66f6727b4b105889a305b5dd75b04d00f54",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests and CI for the example suite; no library guidance changes.",
+      "evidence": [".github/workflows/e2e.yml"]
     },
     "source:.prettierignore": {
       "fingerprint": "6b9e10e4e967f462a752ee95fd3fcb4967db2763e3e9228683444db552a4ca05",
@@ -8505,16 +8497,14 @@
       "evidence": ["oxfmt.config.ts", "pnpm format:check passes"]
     },
     "source:e2e/README.md": {
-      "fingerprint": "d1331634a84dec20c5499465977f02ff73838166b65e1a926438cc9ba5530978",
+      "fingerprint": "998e66f55799919679969f8de639ff357fe6faef7228368704dec8cd882a24de",
       "snapshot": {
-        "e2e/README.md": "0053d9eb9e439730ffd0a4e3fe4914c89f10660343350e739cc7e381e9abfc76"
+        "e2e/README.md": "045e9dda5dc094aae0306a32e1b10a6916d5972e879a1a2e2e4af0bb1e722219"
       },
-      "head": "1158bb1a4329b65c5fdb305cd795a62d7baeffce",
-      "outcome": "no-change",
-      "reason": "Test-only: a new adapter e2e app and spec that mount Radix UI and Headless UI dialogs next to a page-level Escape hotkey, two exports in the shared spec helper, and the e2e README. They cover existing behavior and change no guidance.",
-      "evidence": [
-        "git status and diff of e2e/ on 1158bb1a. pnpm test:pr passed; 2,238 unit tests in packages/hotkeys passed; pnpm test:e2e passed 333 checks; pnpm test:e2e:adapters passed 345 checks, 6 of them the new overlays spec in Chromium, Firefox and WebKit."
-      ]
+      "head": "5b32d66f6727b4b105889a305b5dd75b04d00f54",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests and CI for the example suite; no library guidance changes.",
+      "evidence": ["e2e/README.md"]
     },
     "source:e2e/playwright.ssr.config.ts": {
       "fingerprint": "8c34f92dda39a8b81205fa9089794964e8adf061907fdd30ba8725cf30e1deca",
@@ -12183,23 +12173,23 @@
       ]
     },
     "source:examples/svelte/kitchen-sink/src/Recording.svelte": {
-      "fingerprint": "b0ce5df7ee3981d80ed98f86fec7efbb1c3b34086ed59e0a1083e91066742ad4",
+      "fingerprint": "69719cb26140d85cfdbaeccf32bbc5b955fe9e0e0a495a301466f49900331a98",
       "snapshot": {
-        "examples/svelte/kitchen-sink/src/Recording.svelte": "c5bdf795392262267ba6fb48e0e703ac10cc1153027076e15cfe3a4c951f773f"
+        "examples/svelte/kitchen-sink/src/Recording.svelte": "36b5dfdfcdcbf23fc45cd4a03acf23f58f590f2680c9e98cd3c4f52206ec7481"
       },
-      "head": "05be1291a103f39c2570697d44e8df5e039f4497",
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
       "outcome": "no-change",
-      "reason": "Covered by the app-hotkeys and hotkeys-core skill updates; generated reference, tests, e2e and guide edits need no other skill change.",
+      "reason": "Kitchen sink brought in line with the Preact edition: wording, Activity messages, and the Lit disconnect cleanup. It uses the same APIs, which the framework skills already cover.",
       "evidence": ["examples/svelte/kitchen-sink/src/Recording.svelte"]
     },
     "source:examples/vue/kitchen-sink/src/Recording.vue": {
-      "fingerprint": "9960221c247b23d76116007fbf74778f427372b193056e2bded6d778ae68f4b1",
+      "fingerprint": "5c79b54acb32c040f06beec05d1b15c1df76f29e8b2db95794d4e0072e316d30",
       "snapshot": {
-        "examples/vue/kitchen-sink/src/Recording.vue": "fa11ac5644bcbd3b4455cf06848d9def09859e18b4ab69f2aea6bc752fb5ce03"
+        "examples/vue/kitchen-sink/src/Recording.vue": "8fb9c2ca80eb42fd18faa9eefbd4c01eb4643051c57c8e31b4c6ad5a6e5e10c5"
       },
-      "head": "05be1291a103f39c2570697d44e8df5e039f4497",
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
       "outcome": "no-change",
-      "reason": "Covered by the app-hotkeys and hotkeys-core skill updates; generated reference, tests, e2e and guide edits need no other skill change.",
+      "reason": "Kitchen sink brought in line with the Preact edition: wording, Activity messages, and the Lit disconnect cleanup. It uses the same APIs, which the framework skills already cover.",
       "evidence": ["examples/vue/kitchen-sink/src/Recording.vue"]
     },
     "source:packages/hotkeys-devtools/src/_issues.ts": {
@@ -16065,52 +16055,44 @@
       ]
     },
     "source:examples/svelte/kitchen-sink/src/App.svelte": {
-      "fingerprint": "ea1c4ebd08ec2b8b645ca2d73f4cd7b6586a63f8ba2cfa9f2b97ee7c69b9a922",
+      "fingerprint": "f60e1f0fba880670f61b679cbf53eb385768bf75d0360351cb41d233daa386c3",
       "snapshot": {
-        "examples/svelte/kitchen-sink/src/App.svelte": "f536e0d1cb76f73c05d3a3381e20d4de19bc0ff68e2d0f06ad27f79b1c8026be"
+        "examples/svelte/kitchen-sink/src/App.svelte": "7e87e5f61fcc5e333d17aab8e733df4c938c96394488508be13bbeca623cda75"
       },
-      "head": "2ce11095eb91395b30f5ef13a42a0326720c1d66",
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
       "outcome": "no-change",
-      "reason": "Kitchen sink example that uses the ARIA formatter and the character key setting; the framework skill already covers both.",
+      "reason": "Kitchen sink brought in line with the Preact edition: wording, Activity messages, and the Lit disconnect cleanup. It uses the same APIs, which the framework skills already cover.",
       "evidence": ["examples/svelte/kitchen-sink/src/App.svelte"]
     },
     "source:examples/svelte/kitchen-sink/src/Editor.svelte": {
-      "fingerprint": "964196b085d6a7c951981e6a2580c1729e87d89ad069ffe7ce653900e4b511f6",
+      "fingerprint": "6b1853ad13e460ee75be894b0a60b51b19f669dd9d1eb12bd2d8f1982a4da70a",
       "snapshot": {
-        "examples/svelte/kitchen-sink/src/Editor.svelte": "15ac4ea48bc606df8187ae4d67c4c84f3d505009fc21ec3b2e548732ed3002a4"
+        "examples/svelte/kitchen-sink/src/Editor.svelte": "e95ed90d01c6666ddea606091e99f4d4b184aa1a04aef799e006fbe541683319"
       },
-      "head": "b627bb89ca8120dc83d9664c938ee06117579761",
-      "outcome": "updated",
-      "reason": "Example now formats labels with the label primitive, with its result named formatForDisplay. The framework skill shows the same pattern.",
-      "evidence": [
-        "examples/svelte/kitchen-sink/src/Editor.svelte",
-        "git diff 7d9cccc3 -- examples/svelte/kitchen-sink/src/Editor.svelte"
-      ]
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "no-change",
+      "reason": "Kitchen sink brought in line with the Preact edition: wording, Activity messages, and the Lit disconnect cleanup. It uses the same APIs, which the framework skills already cover.",
+      "evidence": ["examples/svelte/kitchen-sink/src/Editor.svelte"]
     },
     "source:examples/svelte/kitchen-sink/src/EditorPane.svelte": {
-      "fingerprint": "8cf37a30f0a254698dee8b0bf787c362854c278f595584987f9bae38be663052",
+      "fingerprint": "3631fffd313aea9c044c65bb9d1e4c7ff50319e4279512d52c488330d18ccc21",
       "snapshot": {
-        "examples/svelte/kitchen-sink/src/EditorPane.svelte": "a2bb7ab04ecd17b376bb3237f354fc20471799b94f5159f0d9a30a90c4f398d2"
+        "examples/svelte/kitchen-sink/src/EditorPane.svelte": "cd91051432632ca35a562ad4137c42fc135e29afe88b4992a3affee217e24e86"
       },
-      "head": "b627bb89ca8120dc83d9664c938ee06117579761",
-      "outcome": "updated",
-      "reason": "Example now formats labels with the label primitive, with its result named formatForDisplay. The framework skill shows the same pattern.",
-      "evidence": [
-        "examples/svelte/kitchen-sink/src/EditorPane.svelte",
-        "git diff 7d9cccc3 -- examples/svelte/kitchen-sink/src/EditorPane.svelte"
-      ]
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "no-change",
+      "reason": "Kitchen sink brought in line with the Preact edition: wording, Activity messages, and the Lit disconnect cleanup. It uses the same APIs, which the framework skills already cover.",
+      "evidence": ["examples/svelte/kitchen-sink/src/EditorPane.svelte"]
     },
     "source:examples/svelte/kitchen-sink/src/Formatting.svelte": {
-      "fingerprint": "6590793194df48ca3327ac80f660ab85710ce9e2883525a6af945d2f2ba0e405",
+      "fingerprint": "bd445de3f1a6996ea0491c21b4b71c6d54d20908c49669e95d50639ab28a6ebb",
       "snapshot": {
-        "examples/svelte/kitchen-sink/src/Formatting.svelte": "6ec38d99063777e2453b5aadf520873dbe6700d239af53358268b61d3dd3e8ed"
+        "examples/svelte/kitchen-sink/src/Formatting.svelte": "9e123cb4f063a8e6e6bac4860ff46836f43a5adc8a4041975dd1fdeba8e435bc"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
-      "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
-      ]
+      "reason": "Kitchen sink brought in line with the Preact edition: wording, Activity messages, and the Lit disconnect cleanup. It uses the same APIs, which the framework skills already cover.",
+      "evidence": ["examples/svelte/kitchen-sink/src/Formatting.svelte"]
     },
     "source:examples/svelte/kitchen-sink/src/Root.svelte": {
       "fingerprint": "770210dd43b9400815c072d69a557dd8a732d051b80bf87f0dd6bd800473eae2",
@@ -16123,13 +16105,13 @@
       "evidence": ["examples/svelte/kitchen-sink/src/Root.svelte"]
     },
     "source:examples/svelte/kitchen-sink/src/Sequences.svelte": {
-      "fingerprint": "c07b2cfb3f6cdf494b9e1ea9badb8068bdc970c43f29a4da7672f69f12bcd96c",
+      "fingerprint": "9ed4b437efac85e4480e2f33934bf1516ea3aaaa05786b595b16d963470714cc",
       "snapshot": {
-        "examples/svelte/kitchen-sink/src/Sequences.svelte": "853d245e9d35720672af75af8d9989e3c2730c7f1c8de36ff72a8878925a9bfd"
+        "examples/svelte/kitchen-sink/src/Sequences.svelte": "4bb44d4d2e5edcefe377eb9d5a4b3053fec8e58341f1183ab0c12597f5791f06"
       },
-      "head": "2ce11095eb91395b30f5ef13a42a0326720c1d66",
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
       "outcome": "no-change",
-      "reason": "Kitchen sink example that uses the ARIA formatter and the character key setting; the framework skill already covers both.",
+      "reason": "Kitchen sink brought in line with the Preact edition: wording, Activity messages, and the Lit disconnect cleanup. It uses the same APIs, which the framework skills already cover.",
       "evidence": ["examples/svelte/kitchen-sink/src/Sequences.svelte"]
     },
     "source:examples/svelte/kitchen-sink/tsconfig.json": {
@@ -16277,61 +16259,53 @@
       ]
     },
     "source:examples/vue/kitchen-sink/src/App.vue": {
-      "fingerprint": "6376d7c0a8b5cef49f3504c522bdc675a1170d4965389e8f7fbc225c7028d814",
+      "fingerprint": "abd58a66f64794fd3c83756b77ce6b2364030905caface4f79c81dde145361c4",
       "snapshot": {
-        "examples/vue/kitchen-sink/src/App.vue": "77f1f01095ae3e7a3f9f1756464f46e92017c2c0b2bb7a0e94407681abebb97d"
+        "examples/vue/kitchen-sink/src/App.vue": "53269d90d7e48fe1e8ca337cac8939c31a3d7023e135ef5e7b9ca7d673d17ee5"
       },
-      "head": "2ce11095eb91395b30f5ef13a42a0326720c1d66",
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
       "outcome": "no-change",
-      "reason": "Kitchen sink example that uses the ARIA formatter and the character key setting; the framework skill already covers both.",
+      "reason": "Kitchen sink brought in line with the Preact edition: wording, Activity messages, and the Lit disconnect cleanup. It uses the same APIs, which the framework skills already cover.",
       "evidence": ["examples/vue/kitchen-sink/src/App.vue"]
     },
     "source:examples/vue/kitchen-sink/src/Editor.vue": {
-      "fingerprint": "1016ccd531e2c82e0e40a41b43168b5094196031bcc4096811126034ce82280f",
+      "fingerprint": "6674932a442e2e85a7c0756883efa445ff86c7c0fbeeabac587b82f6b22d2a76",
       "snapshot": {
-        "examples/vue/kitchen-sink/src/Editor.vue": "86cf04ed37d5f8dc226f20f8251a924142a3952cd94110aa595ec15ebd81cb2f"
+        "examples/vue/kitchen-sink/src/Editor.vue": "2b1166d5a9653be48c763f30e0910ad3302e8d8bec564713bbcbfc9dff9d8895"
       },
-      "head": "b627bb89ca8120dc83d9664c938ee06117579761",
-      "outcome": "updated",
-      "reason": "Example now formats labels with the label primitive, with its result named formatForDisplay. The framework skill shows the same pattern.",
-      "evidence": [
-        "examples/vue/kitchen-sink/src/Editor.vue",
-        "git diff 7d9cccc3 -- examples/vue/kitchen-sink/src/Editor.vue"
-      ]
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "no-change",
+      "reason": "Kitchen sink brought in line with the Preact edition: wording, Activity messages, and the Lit disconnect cleanup. It uses the same APIs, which the framework skills already cover.",
+      "evidence": ["examples/vue/kitchen-sink/src/Editor.vue"]
     },
     "source:examples/vue/kitchen-sink/src/EditorPane.vue": {
-      "fingerprint": "e0b2ddd02bbc9188cbd31cb0e8479b7395894179a7ffc701f3f9eff6fec1cc9b",
+      "fingerprint": "4fd5c123f29027e0fad48516487143556b3b657a2843665c2814c907098f0ff1",
       "snapshot": {
-        "examples/vue/kitchen-sink/src/EditorPane.vue": "9ac2903511376e1bb0d1b716acae913713ddd84c25170a3c95108baf53b3cb95"
+        "examples/vue/kitchen-sink/src/EditorPane.vue": "46b333987eb488b4df6eed832260f43adf8e3928b8d4dcf4ec4c6e493a59ba4c"
       },
-      "head": "b627bb89ca8120dc83d9664c938ee06117579761",
-      "outcome": "updated",
-      "reason": "Example now formats labels with the label primitive, with its result named formatForDisplay. The framework skill shows the same pattern.",
-      "evidence": [
-        "examples/vue/kitchen-sink/src/EditorPane.vue",
-        "git diff 7d9cccc3 -- examples/vue/kitchen-sink/src/EditorPane.vue"
-      ]
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "no-change",
+      "reason": "Kitchen sink brought in line with the Preact edition: wording, Activity messages, and the Lit disconnect cleanup. It uses the same APIs, which the framework skills already cover.",
+      "evidence": ["examples/vue/kitchen-sink/src/EditorPane.vue"]
     },
     "source:examples/vue/kitchen-sink/src/Formatting.vue": {
-      "fingerprint": "881c847b80705b571076c76bd0e419f4cc6dcaf4c2575d31516c7fea9384acd6",
+      "fingerprint": "28dc203f63ee428519c580bda4e8d3cf8bb468244866340752156cb4fdb1f23b",
       "snapshot": {
-        "examples/vue/kitchen-sink/src/Formatting.vue": "b4bacd5be80648d23f9cdb04bb0e571635951333bcd97963b1c86b4244a44149"
+        "examples/vue/kitchen-sink/src/Formatting.vue": "5ca2d2527d7ffe9f9db3cad8f3b7dda585cd13ae428668dd277e543d460321ef"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
-      "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
-      ]
+      "reason": "Kitchen sink brought in line with the Preact edition: wording, Activity messages, and the Lit disconnect cleanup. It uses the same APIs, which the framework skills already cover.",
+      "evidence": ["examples/vue/kitchen-sink/src/Formatting.vue"]
     },
     "source:examples/vue/kitchen-sink/src/Sequences.vue": {
-      "fingerprint": "085c05fb4e09b8f67fbf3d2909c2cab1177703b56b932666849602d27612fd39",
+      "fingerprint": "f31dccf88b14c6d835426a2ae9814a311eafc6a78e7ce06007e41dfa06c54d56",
       "snapshot": {
-        "examples/vue/kitchen-sink/src/Sequences.vue": "51756762fa1d6340f83a368804a919e0039e11020555207e9963ed14cd9a6f9c"
+        "examples/vue/kitchen-sink/src/Sequences.vue": "d60fdee89334901f62800b378e3e89398522e4e2fc8cab34f661d1a376bacc16"
       },
-      "head": "2ce11095eb91395b30f5ef13a42a0326720c1d66",
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
       "outcome": "no-change",
-      "reason": "Kitchen sink example that uses the ARIA formatter and the character key setting; the framework skill already covers both.",
+      "reason": "Kitchen sink brought in line with the Preact edition: wording, Activity messages, and the Lit disconnect cleanup. It uses the same APIs, which the framework skills already cover.",
       "evidence": ["examples/vue/kitchen-sink/src/Sequences.vue"]
     },
     "source:examples/vue/kitchen-sink/src/index.ts": {
@@ -18168,16 +18142,14 @@
       ]
     },
     "source:.github/workflows/e2e-flaky.yml": {
-      "fingerprint": "709a1f00eceaad966a6eb8371dddfbb948ca6d49ba305d39e1a725fe7b74693c",
+      "fingerprint": "f40186406cff0981a01308775bfdef374dc29729fc3bcc1833cb13c23319b4d7",
       "snapshot": {
-        ".github/workflows/e2e-flaky.yml": "814a5df7bb2251f3556462cd27a818fd0a4d9b75829b306aae993d79f583970f"
+        ".github/workflows/e2e-flaky.yml": "986552c95f33cf7e2bbd5dab3143a3213017a78be0bde48307315491bcbeaf9f"
       },
-      "head": "a9cff055510393ba899ae595d2b45fad7a91f0e5",
-      "outcome": "no-change",
-      "reason": "CI only: the TanStack/config pin comments change from # main to # v1.0.0, the release tag for the same commit, e3cc8e6e. No pinned commit changed.",
-      "evidence": [
-        "gh api repos/TanStack/config/commits/v1.0.0 resolves to e3cc8e6ec57318842dd54ffba909c99357530f67."
-      ]
+      "head": "5b32d66f6727b4b105889a305b5dd75b04d00f54",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests and CI for the example suite; no library guidance changes.",
+      "evidence": [".github/workflows/e2e-flaky.yml"]
     },
     "source:.github/workflows/e2e-platforms.yml": {
       "fingerprint": "d81b72ebc51487e439e6132653eb70c3cfd912c79d5464d4a737f8936fc599f3",
@@ -26571,16 +26543,14 @@
       ]
     },
     "source:examples/react/useHotkey-alternates/src/index.tsx": {
-      "fingerprint": "e90798d790acc04f85cf8d78fa73ab1c4d91c4b0b0e614dbda0de204e1000d8d",
+      "fingerprint": "7811afe8de2197e453cf4d017126e734b3ecdf7964e836b275b3749108c717aa",
       "snapshot": {
-        "examples/react/useHotkey-alternates/src/index.tsx": "bdd06ce701157f6c00b0c4c6f398487e554d1ccaab5c14e9c16e0e798e9d9ffc"
+        "examples/react/useHotkey-alternates/src/index.tsx": "8df9d2cc35660a7320ccec8219c7e1329d5c7a986d617d1b3f0cd69ae3cca237"
       },
-      "head": "6aab27c62f9c88084ad6b365d932cf4f0ce70e51",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
-      "evidence": [
-        "Changed files: examples/react/useHotkey-alternates/src/index.tsx"
-      ]
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "no-change",
+      "reason": "Adds role=\"status\" to the last-fired box. No API usage changes.",
+      "evidence": ["examples/react/useHotkey-alternates/src/index.tsx"]
     },
     "source:examples/react/useHotkey-alternates/tsconfig.json": {
       "fingerprint": "4f452fbdd2900394b1f2afa787cec015215176e4147c86bdc74dcde2d69e95b6",
@@ -26661,16 +26631,14 @@
       "evidence": ["Changed files: docs/reference/functions/resolveHotkeys.md"]
     },
     "source:examples/alpine/createHotkey-alternates/index.html": {
-      "fingerprint": "234825b96c96c6d2a7d37ea447a8f00727d48ba6a934dd0e998e281785d95b58",
+      "fingerprint": "d8c6315de8e26677c97fa81d1bc12999a27e17845ed77bf40ecae03b5892ee6f",
       "snapshot": {
-        "examples/alpine/createHotkey-alternates/index.html": "8f9f22d7dc0d920a08e103b6c2485fe7fba8cd89efa46c208c2bedbbcdeaf4b3"
+        "examples/alpine/createHotkey-alternates/index.html": "4588302f61a323c0a2639af69373273a61eaf18d09ca01ea5f291917dec3cab2"
       },
-      "head": "6aab27c62f9c88084ad6b365d932cf4f0ce70e51",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
-      "evidence": [
-        "Changed files: examples/alpine/createHotkey-alternates/index.html"
-      ]
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "no-change",
+      "reason": "Adds role=\"status\" to the last-fired box. No API usage changes.",
+      "evidence": ["examples/alpine/createHotkey-alternates/index.html"]
     },
     "source:examples/alpine/createHotkey-alternates/src/index.css": {
       "fingerprint": "d9140ed594688d8dec3b64bf4c9fab40c4dcc3d58788ce34f82a358765ca1e90",
@@ -26721,15 +26689,15 @@
       ]
     },
     "source:examples/angular/injectHotkey-alternates/src/app/app.component.ts": {
-      "fingerprint": "c933f07ffc922585b9b44e82feeef498b5758e81e3f0d17cbc191e4d4ea1bada",
+      "fingerprint": "78867924b3105bf22daa27f112b5ffaa7dbb7260fa53d6c38818ebaa0cf885f1",
       "snapshot": {
-        "examples/angular/injectHotkey-alternates/src/app/app.component.ts": "b5aea60f107dce83eebc46b813f1de8fb63170de34f04577edc434c1c760a17b"
+        "examples/angular/injectHotkey-alternates/src/app/app.component.ts": "9595e2206c7547e4910fdbc6b0dcb11c9df8fdaff77ea679799830cfd2ae8c06"
       },
-      "head": "6aab27c62f9c88084ad6b365d932cf4f0ce70e51",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "no-change",
+      "reason": "Adds role=\"status\" to the last-fired box. No API usage changes.",
       "evidence": [
-        "Changed files: examples/angular/injectHotkey-alternates/src/app/app.component.ts"
+        "examples/angular/injectHotkey-alternates/src/app/app.component.ts"
       ]
     },
     "source:examples/angular/injectHotkey-alternates/src/app/app.config.ts": {
@@ -26841,15 +26809,15 @@
       ]
     },
     "source:examples/ember/useHotkey-alternates/app/templates/application.gts": {
-      "fingerprint": "c295074edeac93c3779cd723fbe703adf3e79f62b84046c54d92e7c108e283fe",
+      "fingerprint": "7c891ed800601e7146a22055e7687c7eaf4b2ecf1ca8e7c45c088525442f299e",
       "snapshot": {
-        "examples/ember/useHotkey-alternates/app/templates/application.gts": "94671b45c2dcbf8d8e0421e4626c9ac9cc9d6fa8e20cf9680c762dcf8f5d3399"
+        "examples/ember/useHotkey-alternates/app/templates/application.gts": "898a2c21ae1610e226eb7d92bbfc19e5e69984e443412aeb941e2a7244f40b42"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, tsconfig includes, and examples. No skill describes them.",
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "no-change",
+      "reason": "Adds role=\"status\" to the last-fired box. No API usage changes.",
       "evidence": [
-        "Changed files: examples/ember/useHotkey-alternates/app/templates/application.gts"
+        "examples/ember/useHotkey-alternates/app/templates/application.gts"
       ]
     },
     "source:examples/ember/useHotkey-alternates/babel.config.js": {
@@ -26921,14 +26889,14 @@
       "evidence": ["Changed files: examples/lit/hotkey-alternates/index.html"]
     },
     "source:examples/lit/hotkey-alternates/src/app.ts": {
-      "fingerprint": "426190e2770d1682c38b2d164b51432b7f8ff30e8757f16c3aaf57b11b338a65",
+      "fingerprint": "98d298bec24e19b89e4062a271706dbf0afd593e359ca9eba266768a049ec44c",
       "snapshot": {
-        "examples/lit/hotkey-alternates/src/app.ts": "074261ce458701d5518df142e7022a61fe9eb8dec5792837467342739443cdfe"
+        "examples/lit/hotkey-alternates/src/app.ts": "8d39b84775cbbbe1c9f4db9263fcc23d8c6d1b5586763d7a35f18c2d0da30dec"
       },
-      "head": "6aab27c62f9c88084ad6b365d932cf4f0ce70e51",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
-      "evidence": ["Changed files: examples/lit/hotkey-alternates/src/app.ts"]
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "no-change",
+      "reason": "Adds role=\"status\" to the last-fired box. No API usage changes.",
+      "evidence": ["examples/lit/hotkey-alternates/src/app.ts"]
     },
     "source:examples/lit/hotkey-alternates/src/index.css": {
       "fingerprint": "18738a8b276963f4f7bb4eea0b4f2083885bdbde1f7af457b11550d3ae72e566",
@@ -26979,16 +26947,14 @@
       ]
     },
     "source:examples/octane/useHotkey-alternates/src/main.tsrx": {
-      "fingerprint": "d01c842e2a602a923181ccff3fb801de96cf454dd55ad12506a9ffbccdb620b3",
+      "fingerprint": "0dc204ce37f5ef810b1417e69b43be2119110794cfe68d9f0bdae926c9d2e963",
       "snapshot": {
-        "examples/octane/useHotkey-alternates/src/main.tsrx": "94005557c9b91b9cbd9c0e94cd517007d7d5f0fae6c592a253e6ecc4e8853e38"
+        "examples/octane/useHotkey-alternates/src/main.tsrx": "a24954c432b50f9490e60610593f1830f48f7009b46386d44b513cca32356986"
       },
-      "head": "6aab27c62f9c88084ad6b365d932cf4f0ce70e51",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
-      "evidence": [
-        "Changed files: examples/octane/useHotkey-alternates/src/main.tsrx"
-      ]
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "no-change",
+      "reason": "Adds role=\"status\" to the last-fired box. No API usage changes.",
+      "evidence": ["examples/octane/useHotkey-alternates/src/main.tsrx"]
     },
     "source:examples/octane/useHotkey-alternates/tsconfig.json": {
       "fingerprint": "806490e0cdfeaa44cab64d439464fb65c7d2260878bb131d700f27d917810a32",
@@ -27039,16 +27005,14 @@
       ]
     },
     "source:examples/preact/useHotkey-alternates/src/index.tsx": {
-      "fingerprint": "3295e42ef8b7bbd7f1f8279cd70809530ba0a0ed3f4494725f15e0d8a2a73a8e",
+      "fingerprint": "718fc7670863b29b30ed4a9cc8e8cb40c8dc0022d52113239d05f9c7d62cc4f5",
       "snapshot": {
-        "examples/preact/useHotkey-alternates/src/index.tsx": "ff4ef509a1e264210d3e5417ae4fd382d346c75f84978f4c249070fd9493daee"
+        "examples/preact/useHotkey-alternates/src/index.tsx": "d6f5ab38c0aa7ea9233a0269376bfc8fa1f8ff543a261e499456956becea7a8e"
       },
-      "head": "6aab27c62f9c88084ad6b365d932cf4f0ce70e51",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
-      "evidence": [
-        "Changed files: examples/preact/useHotkey-alternates/src/index.tsx"
-      ]
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "no-change",
+      "reason": "Adds role=\"status\" to the last-fired box. No API usage changes.",
+      "evidence": ["examples/preact/useHotkey-alternates/src/index.tsx"]
     },
     "source:examples/preact/useHotkey-alternates/tsconfig.json": {
       "fingerprint": "2dd51da1e3f1169a2310703d348410b806fa65b6eaaa6f5d8378107bcbd656bb",
@@ -27099,16 +27063,14 @@
       ]
     },
     "source:examples/solid/createHotkey-alternates/src/index.tsx": {
-      "fingerprint": "f273bc19b4560fd91fdecb708c3a9c599ad6e9ee5b084a646ed1d8744dd491ce",
+      "fingerprint": "ad4710ee83c2bf11ca499dbe7fb667290170bc2a0dbc674ab495e8fe7018baad",
       "snapshot": {
-        "examples/solid/createHotkey-alternates/src/index.tsx": "52c7cf888cc92fdaf02a8ce6270b92233132a2912e8404c026c8bcb84c886a0e"
+        "examples/solid/createHotkey-alternates/src/index.tsx": "1dc9b1d567c5d960d77d789f64adc2d4ac650e40e40130d805eac07434f0c4c9"
       },
-      "head": "6aab27c62f9c88084ad6b365d932cf4f0ce70e51",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
-      "evidence": [
-        "Changed files: examples/solid/createHotkey-alternates/src/index.tsx"
-      ]
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "no-change",
+      "reason": "Adds role=\"status\" to the last-fired box. No API usage changes.",
+      "evidence": ["examples/solid/createHotkey-alternates/src/index.tsx"]
     },
     "source:examples/solid/createHotkey-alternates/tsconfig.json": {
       "fingerprint": "fd2e9365521fd1d1e0b0088422998bc97bc0f3615c5f861d0b06f83c0f0a2d6c",
@@ -27159,16 +27121,14 @@
       ]
     },
     "source:examples/svelte/create-hotkey-alternates/src/App.svelte": {
-      "fingerprint": "10e6672e6b3a8283f2e1299d3fa2798a17b2f5905bccc4341a0fb4a3d046bb48",
+      "fingerprint": "d6fd759f7fb2976a8aace523cd193282894c65ec8b99db04d1cd6af4b7df3764",
       "snapshot": {
-        "examples/svelte/create-hotkey-alternates/src/App.svelte": "6c06cb7e18aa69bd2bc27bcc0a153c7ae331f3817df355aef083c68ebd9b21ee"
+        "examples/svelte/create-hotkey-alternates/src/App.svelte": "932049269bffe94dc4552a73d985b96844cd10bfa18b636d31f5ca0323e1d1be"
       },
-      "head": "6aab27c62f9c88084ad6b365d932cf4f0ce70e51",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
-      "evidence": [
-        "Changed files: examples/svelte/create-hotkey-alternates/src/App.svelte"
-      ]
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "no-change",
+      "reason": "Adds role=\"status\" to the last-fired box. No API usage changes.",
+      "evidence": ["examples/svelte/create-hotkey-alternates/src/App.svelte"]
     },
     "source:examples/svelte/create-hotkey-alternates/src/Root.svelte": {
       "fingerprint": "b22d1c5af087c3dff093fcfbe32263acd0d3a8dcf05bc5b0183c5b7e203a29ed",
@@ -27267,16 +27227,14 @@
       ]
     },
     "source:examples/vue/useHotkey-alternates/src/App.vue": {
-      "fingerprint": "64f285d3fcd20a6d07b215f6969a1c1b9406fefe60f9448f0e8c3107c38893ed",
+      "fingerprint": "9f754d486c3aa74760ef320055a4c94d629993e22bc4fcae2cb401d416a11f25",
       "snapshot": {
-        "examples/vue/useHotkey-alternates/src/App.vue": "f1c9aab9f190cd1c1bad0930e6a6474c650b18501b4e75375e96ab81817dee88"
+        "examples/vue/useHotkey-alternates/src/App.vue": "9a656a824c5d27015b11c504a92b5d0c54ee99ee0324516c36d234a17b426445"
       },
-      "head": "6aab27c62f9c88084ad6b365d932cf4f0ce70e51",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
-      "evidence": [
-        "Changed files: examples/vue/useHotkey-alternates/src/App.vue"
-      ]
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "no-change",
+      "reason": "Adds role=\"status\" to the last-fired box. No API usage changes.",
+      "evidence": ["examples/vue/useHotkey-alternates/src/App.vue"]
     },
     "source:examples/vue/useHotkey-alternates/src/index.css": {
       "fingerprint": "d85a3a2202551e67b32defaeae322da0c4c9256aa28a1305a524177bafe46779",
@@ -30235,6 +30193,196 @@
       "evidence": [
         "Changed: packages/hotkeys/tests/os-key-types.test.ts at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
+    },
+    "source:e2e/examples/accessibility.spec.ts": {
+      "fingerprint": "72de082c943acee42ce733b5672afcd4f1d2192ec78042a5c7f5b4ba0eda2843",
+      "snapshot": {
+        "e2e/examples/accessibility.spec.ts": "61f62d37c61c3ff0f44015b2febab3d95f681e276d92b1ceeecd2e21a1a8ca96"
+      },
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "evidence": ["e2e/examples/accessibility.spec.ts"]
+    },
+    "source:e2e/examples/app-hotkeys.spec.ts": {
+      "fingerprint": "7d155bf8ad76202a360cb974b1799770973120899b2f7431a96c11994b8b46b3",
+      "snapshot": {
+        "e2e/examples/app-hotkeys.spec.ts": "ce088588611f0938e21d34a118f5860650fa2393663e0bb8b725149c952bfd1f"
+      },
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "evidence": ["e2e/examples/app-hotkeys.spec.ts"]
+    },
+    "source:e2e/examples/examples.ts": {
+      "fingerprint": "27a1927af2f7274f662c15a5ed3abb0fa56b57156482961dc405ce4cf1af0cba",
+      "snapshot": {
+        "e2e/examples/examples.ts": "72d269b40fd6c7612b1bc415a788efa090de3aefc60c6a20fa94fb70efa30958"
+      },
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "evidence": ["e2e/examples/examples.ts"]
+    },
+    "source:e2e/examples/fixtures.ts": {
+      "fingerprint": "2bbeb6e0f6a4e16ba2b0ef585948dcc567139635dcb5159915b4d7c8779d3578",
+      "snapshot": {
+        "e2e/examples/fixtures.ts": "a1a967719507d21b7d9cdd29e7facbb970e03e90dc5c8c4219b7a3b9477d85b2"
+      },
+      "head": "5b32d66f6727b4b105889a305b5dd75b04d00f54",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests and CI for the example suite; no library guidance changes.",
+      "evidence": ["e2e/examples/fixtures.ts"]
+    },
+    "source:e2e/examples/health.spec.ts": {
+      "fingerprint": "e9eff7337caef18209560029348376ba00f611aedbf3d959bfec6f527110013f",
+      "snapshot": {
+        "e2e/examples/health.spec.ts": "a9abde741439c8eb04065f4742199d23831d120a7c64e9fc163b137d073ce252"
+      },
+      "head": "6949336c34b17ebd28aa2cdf45c3b15dd8468425",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end test for the example suite; no library guidance changes.",
+      "evidence": ["e2e/examples/health.spec.ts"]
+    },
+    "source:e2e/examples/held-keys.spec.ts": {
+      "fingerprint": "0d13ab47e40e6c5e0f3aab51f1fbc88e74a2da6aabc0d951bbf56a047ea20d68",
+      "snapshot": {
+        "e2e/examples/held-keys.spec.ts": "8201b05e5ef643427d3b5d5a3a75071b0aac30ee670019b65e43443b1c0aabbd"
+      },
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "evidence": ["e2e/examples/held-keys.spec.ts"]
+    },
+    "source:e2e/examples/hotkey-alternates.spec.ts": {
+      "fingerprint": "3842e80f233b9d0e9d7cd022ca155340aea6f1585914a5f5efeca38ac76f9870",
+      "snapshot": {
+        "e2e/examples/hotkey-alternates.spec.ts": "ea7dd551ead94466ca831a51df1c287ea904b02d05f44deb0a7141bc5f62a101"
+      },
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "evidence": ["e2e/examples/hotkey-alternates.spec.ts"]
+    },
+    "source:e2e/examples/hotkey-recorder-sequences.spec.ts": {
+      "fingerprint": "a87bf79daa30d71dc22d8f6f6ba02e4cc2bea37f77e81a08659f39ac838255c6",
+      "snapshot": {
+        "e2e/examples/hotkey-recorder-sequences.spec.ts": "e73f857bb239052b2df5a65bdc9cf9d0e38a4fda2b762179db14be8c4ccf9d9b"
+      },
+      "head": "5b32d66f6727b4b105889a305b5dd75b04d00f54",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests and CI for the example suite; no library guidance changes.",
+      "evidence": ["e2e/examples/hotkey-recorder-sequences.spec.ts"]
+    },
+    "source:e2e/examples/hotkey-recorder.spec.ts": {
+      "fingerprint": "86e242036c0a5ba4c69bb7ea3348738282373e163aa5ba0da6518d139de1157a",
+      "snapshot": {
+        "e2e/examples/hotkey-recorder.spec.ts": "f50141cf998029dea362328ef49c9a8353a64e0c35d24bf8b55e1b7f14330f2e"
+      },
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "evidence": ["e2e/examples/hotkey-recorder.spec.ts"]
+    },
+    "source:e2e/examples/hotkey-sequences.spec.ts": {
+      "fingerprint": "5d7615c07373f36ecd4a40f7c1aea80604a703064fb8f0133df6e2b117fd87ca",
+      "snapshot": {
+        "e2e/examples/hotkey-sequences.spec.ts": "896590c576a4716849f70da7ebefdf30b8bdd393aece8ea0f082d27e1cdcd53d"
+      },
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "evidence": ["e2e/examples/hotkey-sequences.spec.ts"]
+    },
+    "source:e2e/examples/hotkey.spec.ts": {
+      "fingerprint": "eb1144e32a9e13d48cbcf8d5ea865ad6df210b94d4d1c51a15a13303119ccb99",
+      "snapshot": {
+        "e2e/examples/hotkey.spec.ts": "848f406175ccd1ffca3059fe338c0c0135716d9ddf4e6854b752fd41479330a2"
+      },
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "evidence": ["e2e/examples/hotkey.spec.ts"]
+    },
+    "source:e2e/examples/hotkeys-sequences.spec.ts": {
+      "fingerprint": "c0a873c13f17431c1a993e614a0f56119dcd247fb0890b13da3f7d4369aba372",
+      "snapshot": {
+        "e2e/examples/hotkeys-sequences.spec.ts": "b179a197fa33447677d087fa22a996030f99cefb70df913948e4824233507172"
+      },
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "evidence": ["e2e/examples/hotkeys-sequences.spec.ts"]
+    },
+    "source:e2e/examples/hotkeys.spec.ts": {
+      "fingerprint": "9ea0048f7359018f1c1a20a34453384d6eaea175a097372d88f171fa861b8219",
+      "snapshot": {
+        "e2e/examples/hotkeys.spec.ts": "ad5159c6eb41e3b96872bf8f70a1db7154d3b750aa8daac57790713dec35f48e"
+      },
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "evidence": ["e2e/examples/hotkeys.spec.ts"]
+    },
+    "source:e2e/examples/key-hold.spec.ts": {
+      "fingerprint": "1d5c32ea84d20a77ea382a45e96146e681e37f3a7bd601aa8ce19f3ba47a9a1c",
+      "snapshot": {
+        "e2e/examples/key-hold.spec.ts": "65dc659c12ce83ea32ff2c2498331aedf9aef3f8db34690c157bdcad7b4da2cf"
+      },
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "evidence": ["e2e/examples/key-hold.spec.ts"]
+    },
+    "source:e2e/examples/key-lock-state.spec.ts": {
+      "fingerprint": "01e93d5b171f58bade806cc6b2757e4a6eb80911ce3831cc8bf8ddf6fdd40057",
+      "snapshot": {
+        "e2e/examples/key-lock-state.spec.ts": "80e6d27720ba7c5321558f00afe2f6a67cf6158d3b59bec6d208a1640897ee39"
+      },
+      "head": "5b32d66f6727b4b105889a305b5dd75b04d00f54",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests and CI for the example suite; no library guidance changes.",
+      "evidence": ["e2e/examples/key-lock-state.spec.ts"]
+    },
+    "source:e2e/examples/keyboard-layouts.spec.ts": {
+      "fingerprint": "f5b786cfe185cce53b37ee4c5a1a030626dbc151e2a06c540aa36a057ad2e928",
+      "snapshot": {
+        "e2e/examples/keyboard-layouts.spec.ts": "be6c70dc8a49825bd5c265248410cac9dbc18137f9b19f73ae3b4df22dce7c24"
+      },
+      "head": "5b32d66f6727b4b105889a305b5dd75b04d00f54",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests and CI for the example suite; no library guidance changes.",
+      "evidence": ["e2e/examples/keyboard-layouts.spec.ts"]
+    },
+    "source:e2e/examples/kitchen-sink.spec.ts": {
+      "fingerprint": "a26b0b54d9cd5fee3b7f04654d76499de963332fb1323e64c0e19a7d9eef9110",
+      "snapshot": {
+        "e2e/examples/kitchen-sink.spec.ts": "04d08d3ff73b2443cc97e454532ab9cfaa6da196e2444a0db3855d1e5660fbd8"
+      },
+      "head": "5b32d66f6727b4b105889a305b5dd75b04d00f54",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests and CI for the example suite; no library guidance changes.",
+      "evidence": ["e2e/examples/kitchen-sink.spec.ts"]
+    },
+    "source:e2e/examples/scopes.spec.ts": {
+      "fingerprint": "200921f9c73ec4b07809d7de91b97e6f4829818782a50143b88d92dfb1c8eec5",
+      "snapshot": {
+        "e2e/examples/scopes.spec.ts": "5a2bc25b0ad7c4627b702a0b7b0c24f01b4dfd066d697cc41a50036ea23551a6"
+      },
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "evidence": ["e2e/examples/scopes.spec.ts"]
+    },
+    "source:e2e/playwright.examples.config.ts": {
+      "fingerprint": "293f82b5850417aadfea05da01d565823b50777b58695499607c2926f2c6ad4c",
+      "snapshot": {
+        "e2e/playwright.examples.config.ts": "77f3d0af51a6b2174e91dabe9badae66fc61145ebdc999bac60a19a2a4c5f71b"
+      },
+      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "outcome": "out-of-scope",
+      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "evidence": ["e2e/playwright.examples.config.ts"]
     }
   }
 }

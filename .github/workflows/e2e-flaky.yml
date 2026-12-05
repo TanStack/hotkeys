@@ -1,7 +1,8 @@
 name: E2E Flaky Tests
 
-# Runs each browser and keyboard layout test five times to find flaky tests.
-# Every CI run fails on a test that passes only on retry (failOnFlakyTests).
+# Runs each browser, example, and keyboard layout test five times to find
+# flaky tests. Every CI run fails on a test that passes only on retry
+# (failOnFlakyTests).
 on:
   schedule:
     # Mondays at 06:00 UTC
@@ -30,6 +31,27 @@ jobs:
         run: pnpm --filter @tanstack/hotkeys-e2e exec playwright install --with-deps chromium firefox webkit
       - name: Run Browser Tests
         run: pnpm test:e2e --repeat-each=5
+
+  examples:
+    name: Examples (repeat 5, ${{ matrix.shard }}/5)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Tools
+        uses: TanStack/config/.github/setup@e3cc8e6ec57318842dd54ffba909c99357530f67 # v1.0.0
+      - name: Install Browsers
+        run: pnpm --filter @tanstack/hotkeys-e2e exec playwright install --with-deps chromium firefox webkit
+      - name: Run Example Tests
+        run: pnpm test:e2e:examples --repeat-each=5 --shard=$SHARD/5
+        env:
+          SHARD: ${{ matrix.shard }}
 
   keyboard-layouts:
     name: Keyboard Layouts (repeat 5)

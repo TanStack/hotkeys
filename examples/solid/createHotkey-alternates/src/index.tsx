@@ -110,7 +110,7 @@ function App(props: { platform: HotkeyPlatform }) {
 
   return (
     <main>
-      <div class={lastFired() ? 'info-box success' : 'info-box'}>
+      <div role="status" class={lastFired() ? 'info-box success' : 'info-box'}>
         {lastFired() ?? 'Press any hotkey from the tables below.'}
       </div>
 

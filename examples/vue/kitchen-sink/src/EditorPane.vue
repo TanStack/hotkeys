@@ -16,12 +16,19 @@ useHotkeys(
         saves.value++
         log(`${props.name} saved`)
       },
-      options: { meta: { name: `Save ${props.name}`, group: 'Editor' } },
+      options: {
+        meta: {
+          name: `Save ${props.name}`,
+          group: 'Editor',
+          description: 'Limited to this editor',
+        },
+      },
     },
     {
       hotkey: 'Alt+[Backspace]',
       callback: () => {
         text.value = ''
+        log(`${props.name} cleared`)
       },
       options: { meta: { name: `Clear ${props.name}`, group: 'Editor' } },
     },

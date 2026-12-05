@@ -71,13 +71,18 @@ const keys = useHeldKeys(),
   codes = useHeldKeyCodes(),
   shift = useKeyHold('Shift')
 const registrations = useHotkeyRegistrations()
+const groups = computed(() => [
+  ...new Set(
+    registrations.value.map((reg) => reg.options.meta?.group ?? 'Other'),
+  ),
+])
 useHotkeys(
   pages.map((p) => ({
     hotkey: p.hotkey,
     callback: () => {
       location.hash = p.path
     },
-    options: { meta: { name: p.name, group: 'Navigation' } },
+    options: { meta: { name: `Open ${p.name}`, group: 'Navigation' } },
   })),
   { ignoreInputs: true },
 )
@@ -93,10 +98,10 @@ useHotkey(
   <header>
     <h1>TanStack Hotkeys kitchen sink</h1>
     <p>
-      Hold Alt / Option for hints. Route changes mount and unmount
-      registrations.
+      Hold Alt / Option to see shortcut hints. Change routes to see
+      registrations mount and unmount.
     </p>
-    <nav>
+    <nav aria-label="Examples">
       <a
         v-for="p in pages"
         :key="p.path"
@@ -108,9 +113,11 @@ useHotkey(
     </nav>
     <button
       @click="show = !show"
+      :aria-expanded="show"
       :aria-keyshortcuts="formatForAria('Alt+Shift+[KeyK]')"
     >
       {{ show ? 'Hide' : 'Show' }} shortcuts
+      <Hint hotkey="Alt+Shift+[KeyK]" />
     </button>
     <label>
       <input type="checkbox" v-model="characterKeys" />
@@ -121,34 +128,51 @@ useHotkey(
       such as the G G sequence (WCAG 2.1.4).
     </small>
   </header>
-  <section v-if="show">
-    <h2>Live registry</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Group / action</th>
-          <th>Binding</th>
-          <th>Scope</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="reg in registrations" :key="reg.id">
-          <td>{{ reg.options.meta?.group }} / {{ reg.options.meta?.name }}</td>
-          <td>
-            {{ formatForDisplay(reg.hotkey, { sequenceSeparator: ' → ' }) }}
-          </td>
-          <td>{{ reg.options.scope }}</td>
-          <td>
-            {{
-              reg.options.enabled === false
-                ? 'Disabled'
-                : `${reg.triggerCount} fired`
-            }}
-          </td>
-        </tr>
-      </tbody>
-    </table>
+  <section v-if="show" aria-label="Registered shortcuts">
+    <h2>Registered shortcuts</h2>
+    <p>
+      Global and current-route registrations, including disabled handlers. Each
+      page renders a <code>HotkeysProvider</code> with its own scope. Target
+      shortcuts run only while focus is inside their target.
+    </p>
+    <div v-for="group in groups" :key="group">
+      <h3>{{ group }}</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Action</th>
+            <th>Binding</th>
+            <th>Scope</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="reg in registrations.filter(
+              (reg) => (reg.options.meta?.group ?? 'Other') === group,
+            )"
+            :key="reg.id"
+          >
+            <td>
+              {{ reg.options.meta?.name ?? reg.id }}<br /><small>{{
+                reg.options.meta?.description
+              }}</small>
+            </td>
+            <td>
+              {{ formatForDisplay(reg.hotkey, { sequenceSeparator: ' → ' }) }}
+            </td>
+            <td>{{ reg.options.scope }}</td>
+            <td>
+              {{
+                reg.options.enabled === false
+                  ? 'Disabled'
+                  : `${reg.triggerCount} fired`
+              }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </section>
   <main>
     <!-- Each page gets its own hotkey scope, active while it is mounted. -->

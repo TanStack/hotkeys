@@ -8,8 +8,9 @@
   let { name }: { name: string } = $props()
   const formatForDisplay = getFormatForDisplay()
   const log = getContext<(message: string) => void>('log')
-  let text = $state('One shortcut, two independent editors.'),
-    saves = $state(0)
+  let text = $state('One shortcut, two independent editors.')
+  let saves = $state(0)
+  // Each editor attaches its own shortcuts, so the same ones work in both.
   const shortcuts = createHotkeysAttachment(
     () => [
       {
@@ -18,12 +19,19 @@
           saves++
           log(`${name} saved`)
         },
-        options: { meta: { name: `Save ${name}`, group: 'Editor' } },
+        options: {
+          meta: {
+            name: `Save ${name}`,
+            group: 'Editor',
+            description: 'Limited to this editor',
+          },
+        },
       },
       {
         hotkey: 'Alt+[Backspace]',
         callback: () => {
           text = ''
+          log(`${name} cleared`)
         },
         options: { meta: { name: `Clear ${name}`, group: 'Editor' } },
       },
@@ -33,9 +41,11 @@
 </script>
 
 <fieldset {@attach shortcuts}>
-  <legend>{name} — {saves} saves</legend><label
-    >Editor content<textarea rows="3" bind:value={text}></textarea></label
-  >
+  <legend>{name} — {saves} saves</legend>
+  <label>
+    Editor content
+    <textarea rows="3" bind:value={text}></textarea>
+  </label>
   <p>
     <kbd>{formatForDisplay('Mod+[KeyS]')}</kbd> Save;
     <kbd>{formatForDisplay('Alt+[Backspace]')}</kbd> Clear

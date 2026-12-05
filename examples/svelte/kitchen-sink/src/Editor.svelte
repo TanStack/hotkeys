@@ -9,51 +9,65 @@
 
   const formatForDisplay = getFormatForDisplay()
   const log = getContext<(message: string) => void>('log')
-  let repeat = $state(false),
-    count = $state(0),
-    bubble = $state(false),
-    scope = $state<HTMLElement | null>(null)
+  let repeat = $state(false)
+  let count = $state(0)
+  let bubble = $state(false)
+  let scope = $state<HTMLFieldSetElement | null>(null)
   createHotkey(
     'Alt+[ArrowRight]',
     () => count++,
     () => ({
       requireReset: !repeat,
-      meta: { name: 'Counter', group: 'Editor' },
+      meta: { name: 'Advance counter', group: 'Editor' },
     }),
   )
-  const scoped = createHotkeyAttachment(
+  const target = createHotkeyAttachment(
     'Alt+[KeyB]',
-    () => log('Target B'),
+    () => log('Target B handler'),
     () => ({
       stopPropagation: !bubble,
       preventDefault: !bubble,
-      meta: { name: 'Target propagation', group: 'Editor' },
+      meta: { name: 'Target propagation demo', group: 'Editor' },
     }),
   )
-  createHotkey('Alt+[KeyB]', () => log('Document B'), {
-    meta: { name: 'Document propagation', group: 'Editor' },
-  })
-  createHotkey('Alt+[KeyU]', () => log('Keyup U'), {
+  createHotkey(
+    'Alt+[KeyB]',
+    () => log('Document B handler received the bubbled event'),
+    { meta: { name: 'Document propagation demo', group: 'Editor' } },
+  )
+  createHotkey('Alt+[KeyU]', () => log('Key released: keyup handler'), {
     eventType: 'keyup',
-    meta: { name: 'Keyup', group: 'Editor' },
+    meta: { name: 'Run on release', group: 'Editor' },
   })
 </script>
 
 <section>
   <h2>Editor targets</h2>
-  <p>Focus an editor to choose its Save handler.</p>
-  <EditorPane name="Draft" /><EditorPane name="Notes" />
-  <label><input type="checkbox" bind:checked={repeat} /> Allow repeat</label>
   <p>
-    Hold <kbd>{formatForDisplay('Alt+[ArrowRight]')}</kbd>: {count}. Release Alt
-    + U for a keyup event.
+    Save is registered in both editors. Focus a textarea to choose which handler
+    receives it.
   </p>
-  <fieldset bind:this={scope} {@attach scoped} tabindex="-1">
-    <legend>Propagation</legend><label
-      ><input type="checkbox" bind:checked={bubble} /> Allow bubbling and browser
-      defaults</label
-    >
-    <p>Focus here and press Alt + B; watch Activity.</p>
+  <EditorPane name="Draft" />
+  <EditorPane name="Notes" />
+  <h3>Repeat and keyup</h3>
+  <label>
+    <input type="checkbox" bind:checked={repeat} />
+    Allow key repeat
+  </label>
+  <p>
+    Hold <kbd>{formatForDisplay('Alt+[ArrowRight]')}</kbd> to advance: {count}.
+    Release <kbd>{formatForDisplay('Alt+[KeyU]')}</kbd> to log a keyup event.
+  </p>
+  <fieldset bind:this={scope} {@attach target} tabindex="0">
+    <legend>Propagation</legend>
+    <label>
+      <input type="checkbox" bind:checked={bubble} />
+      Allow bubbling and browser defaults
+    </label>
+    <p>
+      Focus this area and press <kbd>{formatForDisplay('Alt+[KeyB]')}</kbd>.
+      Activity shows whether the document handler also receives the event.
+    </p>
     <button onclick={() => scope?.focus()}>Focus this area</button>
   </fieldset>
 </section>

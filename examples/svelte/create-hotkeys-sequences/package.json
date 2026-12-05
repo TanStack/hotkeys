@@ -3,7 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --port=3069"
+    "dev": "vite --port=3069",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint . --fix",
+    "test:types": "tsc"
   },
   "dependencies": {
     "@tanstack/svelte-devtools": "^0.1.9",

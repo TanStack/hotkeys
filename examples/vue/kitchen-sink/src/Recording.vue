@@ -5,7 +5,7 @@ import {
   useHotkey,
   useHotkeyRecorder,
 } from '@tanstack/vue-hotkeys'
-import { inject, ref } from 'vue'
+import { computed, inject, ref } from 'vue'
 import type {
   Hotkey,
   RecorderKeyMode,
@@ -31,12 +31,13 @@ const hotkey = ref<Hotkey>(initial),
   sequence = ref<Hotkey>(['[KeyX]', '[KeyY]'])
 const mode = ref<RecorderKeyMode>('auto'),
   problem = ref(''),
+  sequenceProblem = ref(''),
   idle = ref(false),
-  enter = ref(true)
-useHotkey(hotkey, () => log('Recorded shortcut fired'), {
+  commitOnEnter = ref(true)
+useHotkey(hotkey, () => log('Your recorded shortcut fired'), {
   meta: { name: 'Recorded action', group: 'Recording' },
 })
-useHotkey(sequence, () => log('Recorded sequence fired'), {
+useHotkey(sequence, () => log('Your recorded sequence fired'), {
   meta: { name: 'Recorded sequence', group: 'Recording' },
 })
 const recorder = useHotkeyRecorder(() => ({
@@ -48,28 +49,31 @@ const recorder = useHotkeyRecorder(() => ({
   // A getter gets the sequence types, so narrow to a chord first.
   validate: (_, context) =>
     (context.kind === 'chord' && context.parsedChord.modifiers.length > 0) ||
-    'Include a modifier.',
+    'Include a modifier for this action.',
+  onReject: (rejection) => {
+    problem.value = rejectionText(rejection)
+  },
   onRecord: (value) => {
     hotkey.value = value
     problem.value = ''
+    log(`Recorded ${value}`)
   },
   onClear: () => {
     hotkey.value = initial
-  },
-  onReject: (r) => {
-    problem.value = rejectionText(r)
+    problem.value = ''
+    log('Restored default shortcut')
   },
   onCancel: () => {
-    problem.value = 'Cancelled'
+    problem.value = 'Recording cancelled. Binding unchanged.'
   },
 }))
 // maxSteps above 1 records sequences; one step records a chord.
-const seq = useHotkeyRecorder(() => ({
+const sequenceRecorder = useHotkeyRecorder(() => ({
   maxSteps: Infinity,
   recordBy: mode.value,
   ignoreInputs: false,
   idleTimeoutMs: idle.value ? 1500 : undefined,
-  commitKeys: enter.value ? 'enter' : 'none',
+  commitKeys: commitOnEnter.value ? 'enter' : 'none',
   detectConflicts: {
     exclude: (reg) => reg.options.meta?.name === 'Recorded sequence',
   },
@@ -78,47 +82,65 @@ const seq = useHotkeyRecorder(() => ({
     'Record at least two chords.',
   onRecord: (value) => {
     sequence.value = value
-    problem.value = ''
+    sequenceProblem.value = ''
+    log(
+      `Recorded sequence ${formatForDisplay(value, { sequenceSeparator: ' → ' })}`,
+    )
+  },
+  onReject: (rejection) => {
+    sequenceProblem.value = rejectionText(rejection)
   },
   onClear: () => {
     sequence.value = ['[KeyX]', '[KeyY]']
-  },
-  onReject: (r) => {
-    problem.value = rejectionText(r)
+    sequenceProblem.value = 'Restored default sequence.'
   },
   onCancel: () => {
-    problem.value = 'Cancelled'
+    sequenceProblem.value = 'Recording cancelled.'
   },
 }))
+const recording = computed(
+  () => recorder.isRecording.value || sequenceRecorder.isRecording.value,
+)
+function startShortcut() {
+  problem.value = ''
+  recorder.startRecording()
+}
 function resetShortcut() {
   recorder.stopRecording()
   hotkey.value = initial
+  problem.value = ''
+}
+function startSequence() {
+  sequenceProblem.value = ''
+  sequenceRecorder.startRecording()
 }
 </script>
 <template>
   <section>
     <h2>Recording</h2>
-    <p>Bindings live in ordinary route state. Try Alt + 1 for a conflict.</p>
+    <p>
+      Recorded bindings go directly into registrations. Changes live in this
+      route's local state.
+    </p>
     <label
       >Record by
-      <select
-        v-model="mode"
-        :disabled="recorder.isRecording.value || seq.isRecording.value"
-      >
+      <select v-model="mode" :disabled="recording">
         <option value="auto">
           By name, or position where needed (default)
         </option>
         <option value="code">Physical code</option>
-        <option value="key">Logical key</option>
+        <option value="key">Logical character</option>
       </select></label
     >
     <h3>Single shortcut</h3>
-    <p><kbd>{{ formatForDisplay(hotkey) }}</kbd> — <code>{{ hotkey }}</code></p>
-    <button
-      :disabled="recorder.isRecording.value || seq.isRecording.value"
-      @click="recorder.startRecording"
-    >
-      Record shortcut</button
+    <p>
+      <kbd>{{ formatForDisplay(hotkey) }}</kbd> — stored as
+      <code>{{ hotkey }}</code>
+    </p>
+    <button :disabled="recording" @click="startShortcut">
+      {{
+        recorder.isRecording.value ? 'Listening…' : 'Record shortcut'
+      }}</button
     ><button @click="resetShortcut">Reset</button
     ><button
       v-if="recorder.isRecording.value"
@@ -126,35 +148,50 @@ function resetShortcut() {
     >
       Cancel
     </button>
+    <p>
+      Include a modifier. Try Alt + 1 for a navigation conflict. Escape cancels;
+      Backspace restores the initial shortcut.
+    </p>
+    <p role="status">{{ problem }}</p>
     <h3>Sequence</h3>
     <p>
       {{
-        formatForDisplay(seq.isRecording.value ? seq.steps.value : sequence, {
-          sequenceSeparator: ' → ',
-        })
+        sequenceRecorder.isRecording.value
+          ? formatForDisplay(sequenceRecorder.steps.value, {
+              sequenceSeparator: ' → ',
+            }) || 'Waiting for the first chord…'
+          : formatForDisplay(sequence, { sequenceSeparator: ' → ' })
       }}
     </p>
     <label
       ><input type="checkbox" v-model="idle" /> Commit after 1.5 seconds
       idle</label
-    ><label><input type="checkbox" v-model="enter" /> Enter commits</label>
-    <button
-      :disabled="recorder.isRecording.value || seq.isRecording.value"
-      @click="seq.startRecording"
+    ><label
+      ><input type="checkbox" v-model="commitOnEnter" /> Enter commits the
+      sequence</label
     >
-      Record sequence</button
-    ><button
-      :disabled="!seq.isRecording.value || !seq.steps.value.length"
-      @click="seq.commitRecording"
-    >
-      Commit</button
-    ><button v-if="seq.isRecording.value" @click="seq.cancelRecording">
-      Cancel
-    </button>
     <p>
-      Backspace removes a sequence step or restores the initial binding when
-      empty. Rejected steps remain editable.
+      <button :disabled="recording" @click="startSequence">
+        Record sequence</button
+      ><button
+        :disabled="
+          !sequenceRecorder.isRecording.value ||
+          !sequenceRecorder.steps.value.length
+        "
+        @click="sequenceRecorder.commitRecording"
+      >
+        Commit</button
+      ><button
+        v-if="sequenceRecorder.isRecording.value"
+        @click="sequenceRecorder.cancelRecording"
+      >
+        Cancel
+      </button>
     </p>
-    <p role="status">{{ problem }}</p>
+    <p>
+      Record at least two chords. Backspace removes a step; when empty it
+      restores the initial sequence. Rejected steps remain editable.
+    </p>
+    <p role="status">{{ sequenceProblem }}</p>
   </section>
 </template>

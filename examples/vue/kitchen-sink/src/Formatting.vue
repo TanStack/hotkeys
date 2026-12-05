@@ -35,7 +35,7 @@ const bindings = [
     <table>
       <thead>
         <tr>
-          <th>Binding</th>
+          <th>Stored binding</th>
           <th>String</th>
           <th>Parts</th>
         </tr>
@@ -60,8 +60,9 @@ const bindings = [
       </tbody>
     </table>
     <p>
-      Supply layoutMap or keyLabels for layout labels. Formatting never changes
-      binding identity.
+      Physical codes use readable fallback labels. Supply a resolved
+      <code>layoutMap</code> or explicit <code>keyLabels</code> for
+      layout-specific labels.
     </p>
   </section>
 </template>

@@ -272,7 +272,7 @@ class App extends Component {
       </header>
 
       <main>
-        <div class={{if this.lastFired 'info-box success' 'info-box'}}>
+        <div role="status" class={{if this.lastFired 'info-box success' 'info-box'}}>
           {{or this.lastFired 'Press any hotkey from the tables below.'}}
         </div>
 
