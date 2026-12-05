@@ -715,15 +715,15 @@
       "evidence": ["examples/angular/kitchen-sink/src/app/app.component.ts"]
     },
     "source:examples/ember/kitchen-sink/app/templates/application.gts": {
-      "fingerprint": "10e622462ea3e1f14f4d74f4494199e1ac68ef35c0524e5621778916b7cb0b5d",
+      "fingerprint": "d984f18ca7cd296f2ffb6c597793b54982d4e9a748a8682ed17f0283655947df",
       "snapshot": {
-        "examples/ember/kitchen-sink/app/templates/application.gts": "a28052543813d9c5eb83f1af0f08dfc59dba0fa6bb784bbef57283319205f2c1"
+        "examples/ember/kitchen-sink/app/templates/application.gts": "d124ada10be6eab50521a07ba330fe2e5ddc1f7fa723271a43bde1feb265220d"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, tsconfig includes, and examples. No skill describes them.",
+      "head": "d0af984d37a3ebcb31254d9513b68ef6478cc846",
+      "outcome": "no-change",
+      "reason": "Example apps only: two Ember examples keep the definition type on mapped arrays. No skill guidance changes.",
       "evidence": [
-        "Changed files: examples/ember/kitchen-sink/app/templates/application.gts"
+        "Changed: examples/ember/kitchen-sink/app/templates/application.gts at d0af984d37a3ebcb31254d9513b68ef6478cc846"
       ]
     },
     "source:examples/lit/kitchen-sink/src/app.ts": {
@@ -12102,15 +12102,15 @@
       "evidence": ["No skill references this file"]
     },
     "source:examples/ember/useHotkeys/app/templates/application.gts": {
-      "fingerprint": "b2bb40c43b1db50f579ba52d084a4808204a0e26ff6871f83d308d03fa209263",
+      "fingerprint": "fa2e62d22b96d286d240393de66f25bf2bcbcba0a28e92a05f2e7ebf0a504dfc",
       "snapshot": {
-        "examples/ember/useHotkeys/app/templates/application.gts": "832f4935c0a7a9593bd3b74d6f96dc7577167abeb1f8d53056a4bf78602536bc"
+        "examples/ember/useHotkeys/app/templates/application.gts": "7cc0bb25fa20b216062d6f32845ba3758988405c8877e93f2892b04fe4b86f4e"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, tsconfig includes, and examples. No skill describes them.",
+      "head": "d0af984d37a3ebcb31254d9513b68ef6478cc846",
+      "outcome": "no-change",
+      "reason": "Example apps only: two Ember examples keep the definition type on mapped arrays. No skill guidance changes.",
       "evidence": [
-        "Changed files: examples/ember/useHotkeys/app/templates/application.gts"
+        "Changed: examples/ember/useHotkeys/app/templates/application.gts at d0af984d37a3ebcb31254d9513b68ef6478cc846"
       ]
     },
     "source:examples/octane/useHotkeys/src/main.tsrx": {
