@@ -8,8 +8,8 @@ import {
   createHotkey,
 } from '@tanstack/solid-hotkeys'
 import { hotkeysDevtoolsPlugin } from '@tanstack/solid-hotkeys-devtools'
-import { For, createSignal } from 'solid-js'
-import type { GermanKeys, Hotkey, UsKeys } from '@tanstack/solid-hotkeys'
+import { createSignal } from 'solid-js'
+import type { GermanKeys, UsKeys } from '@tanstack/solid-hotkeys'
 import './index.css'
 
 // Hotkey strings accept the keys that US and German keyboards type. Without
@@ -21,72 +21,21 @@ declare module '@tanstack/solid-hotkeys' {
   }
 }
 
-interface Shortcut {
-  hotkey: Hotkey
-  name: string
-}
-
-// These type-check because German keys are registered above.
-const germanShortcuts: Array<Shortcut> = [
-  { hotkey: 'Mod+Ö', name: 'Toggle comment' },
-  { hotkey: 'Mod+Shift+Ä', name: 'Add annotation' },
-  { hotkey: 'ß', name: 'Toggle sidebar' },
-  { hotkey: '§', name: 'Show sections' },
-]
-
-// A to Z, 0 to 9, named keys, and physical codes type-check under every
-// registration, and fire on every layout.
-const everyLayoutShortcuts: Array<Shortcut> = [
-  { hotkey: 'Mod+K', name: 'Open command palette' },
-  { hotkey: 'Alt+[Digit1]', name: 'Go to the first tab' },
-  { hotkey: 'Escape', name: 'Clear' },
-]
-
-function ShortcutRow(props: {
-  shortcut: Shortcut
-  lastFired: Hotkey | null
-  onFire: (hotkey: Hotkey) => void
-}) {
-  const formatForDisplay = createFormatForDisplay()
-  const [count, setCount] = createSignal(0)
-
-  createHotkey(
-    () => props.shortcut.hotkey,
-    () => {
-      setCount((c) => c + 1)
-      props.onFire(props.shortcut.hotkey)
-    },
-  )
-
-  return (
-    <div
-      class={`hotkey-row ${props.lastFired === props.shortcut.hotkey ? 'fired' : ''}`}
-    >
-      <span>
-        <kbd>{formatForDisplay(props.shortcut.hotkey)}</kbd>{' '}
-        {props.shortcut.name}
-      </span>
-      <span class="count">{count()}×</span>
-    </div>
-  )
-}
-
 function App() {
-  const [lastFired, setLastFired] = createSignal<Hotkey | null>(null)
+  const formatForDisplay = createFormatForDisplay()
+  const [lastFired, setLastFired] = createSignal('')
 
-  const rows = (shortcuts: Array<Shortcut>) => (
-    <div class="hotkey-list">
-      <For each={shortcuts}>
-        {(shortcut) => (
-          <ShortcutRow
-            shortcut={shortcut}
-            lastFired={lastFired()}
-            onFire={setLastFired}
-          />
-        )}
-      </For>
-    </div>
-  )
+  // These type-check because German keys are registered above.
+  createHotkey('Mod+Ö', () => setLastFired('Toggle comment'))
+  createHotkey('Mod+Shift+Ä', () => setLastFired('Add annotation'))
+  createHotkey('ß', () => setLastFired('Toggle sidebar'))
+  createHotkey('§', () => setLastFired('Show sections'))
+
+  // A to Z, 0 to 9, named keys, and physical codes type-check under every
+  // registration, and fire on every layout.
+  createHotkey('Mod+K', () => setLastFired('Open command palette'))
+  createHotkey('Alt+[Digit1]', () => setLastFired('Go to the first tab'))
+  createHotkey('Escape', () => setLastFired(''))
 
   return (
     <div class="app">
@@ -100,17 +49,44 @@ function App() {
       </header>
 
       <main>
+        <p role="status" class="note">
+          {lastFired() ? `Last fired: ${lastFired()}` : 'Press a hotkey below.'}
+        </p>
+
         <section class="demo-section">
           <h2>German keys</h2>
           <p class="note">
             Switch your keyboard layout to German to press these.
           </p>
-          {rows(germanShortcuts)}
+          <div class="hotkey-list">
+            <div class="hotkey-row">
+              <kbd>{formatForDisplay('Mod+Ö')}</kbd> Toggle comment
+            </div>
+            <div class="hotkey-row">
+              <kbd>{formatForDisplay('Mod+Shift+Ä')}</kbd> Add annotation
+            </div>
+            <div class="hotkey-row">
+              <kbd>{formatForDisplay('ß')}</kbd> Toggle sidebar
+            </div>
+            <div class="hotkey-row">
+              <kbd>{formatForDisplay('§')}</kbd> Show sections
+            </div>
+          </div>
         </section>
 
         <section class="demo-section">
           <h2>Keys on every layout</h2>
-          {rows(everyLayoutShortcuts)}
+          <div class="hotkey-list">
+            <div class="hotkey-row">
+              <kbd>{formatForDisplay('Mod+K')}</kbd> Open command palette
+            </div>
+            <div class="hotkey-row">
+              <kbd>{formatForDisplay('Alt+[Digit1]')}</kbd> Go to the first tab
+            </div>
+            <div class="hotkey-row">
+              <kbd>{formatForDisplay('Escape')}</kbd> Clear
+            </div>
+          </div>
         </section>
 
         <section class="demo-section">

@@ -1,15 +1,28 @@
 import { TanStackDevtools } from '@tanstack/preact-devtools'
 import {
   HotkeysProvider,
+  normalizeHotkey,
   useFormatForDisplay,
   useHotkeyRegistrations,
   useHotkeys,
+  validateHotkey,
 } from '@tanstack/preact-hotkeys'
 import { hotkeysDevtoolsPlugin } from '@tanstack/preact-hotkeys-devtools'
 import { render } from 'preact'
 import React from 'preact/compat'
-import type { Hotkey, UseHotkeyDefinition } from '@tanstack/preact-hotkeys'
+import type { Hotkey, HotkeyIssue } from '@tanstack/preact-hotkeys'
 import './index.css'
+
+// validateHotkey sends reason codes, so the app writes the text
+const issueText = ({ reason, part }: HotkeyIssue) =>
+  ({
+    empty: 'Enter a hotkey.',
+    'empty-part': 'Remove the empty part between + signs.',
+    'unknown-modifier': `Unknown modifier ${part}.`,
+    'invalid-physical-key': `${part} isn't a physical key code.`,
+    'modifier-only': `Add a key after ${part}.`,
+    'unknown-key': `Unknown key ${part}. Key names are case-sensitive.`,
+  })[reason]
 
 const plugins = [hotkeysDevtoolsPlugin()]
 
@@ -214,7 +227,7 @@ function CommonOptionsDemo() {
 
 interface DynamicShortcut {
   id: number
-  hotkey: string
+  hotkey: Hotkey
   label: string
   description: string
   count: number
@@ -253,31 +266,40 @@ function DynamicHotkeysDemo() {
   const [newHotkey, setNewHotkey] = React.useState('')
   const [newLabel, setNewLabel] = React.useState('')
   const [newDescription, setNewDescription] = React.useState('')
+  const [error, setError] = React.useState('')
 
-  const definitions: Array<UseHotkeyDefinition> = shortcuts.map((s) => ({
-    hotkey: s.hotkey as Hotkey,
-    callback: () => {
-      setShortcuts((prev) =>
-        prev.map((item) =>
-          item.id === s.id ? { ...item, count: item.count + 1 } : item,
-        ),
-      )
-    },
-    options: {
-      meta: { name: s.label, description: s.description },
-    },
-  }))
-
-  useHotkeys(definitions)
+  useHotkeys(
+    shortcuts.map((s) => ({
+      hotkey: s.hotkey,
+      callback: () => {
+        setShortcuts((prev) =>
+          prev.map((item) =>
+            item.id === s.id ? { ...item, count: item.count + 1 } : item,
+          ),
+        )
+      },
+      options: {
+        meta: { name: s.label, description: s.description },
+      },
+    })),
+  )
 
   const addShortcut = () => {
     const trimmed = newHotkey.trim()
-    if (!trimmed || !newLabel.trim()) return
+    if (!newLabel.trim()) return
+    const validation = validateHotkey(trimmed)
+    if (!validation.valid || validation.warnings.length > 0) {
+      setError(
+        [...validation.errors, ...validation.warnings].map(issueText).join(' '),
+      )
+      return
+    }
+    setError('')
     setShortcuts((prev) => [
       ...prev,
       {
         id: nextId++,
-        hotkey: trimmed,
+        hotkey: normalizeHotkey(trimmed),
         label: newLabel.trim(),
         description: newDescription.trim(),
         count: 0,
@@ -300,10 +322,11 @@ function DynamicHotkeysDemo() {
         accepts a dynamic array, this is safe without breaking the rules of
         hooks.
       </p>
+      {error && <p role="alert">{error}</p>}
       <div className="dynamic-list">
         {shortcuts.map((s) => (
           <div key={s.id} className="dynamic-item">
-            <kbd>{formatForDisplay(s.hotkey as Hotkey)}</kbd>
+            <kbd>{formatForDisplay(s.hotkey)}</kbd>
             <span>{s.label}</span>
             <span className="count">{s.count}</span>
             <button onClick={() => removeShortcut(s.id)}>Remove</button>
@@ -351,9 +374,9 @@ function DynamicHotkeysDemo() {
 
 useHotkeys(
   shortcuts.map((s) => ({
-    hotkey: s.key,
+    hotkey: s.hotkey,
     callback: s.action,
-    options: { meta: { name: s.name, description: s.description } },
+    options: { meta: { name: s.label, description: s.description } },
   })),
 )`}</pre>
     </div>

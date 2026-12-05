@@ -81,8 +81,8 @@ const heldModifierLabel = computed(() =>
             >Press any key combination...</span
           >
         </div>
-        <kbd v-else-if="shortcut.hotkey">{{
-          formatForDisplay(shortcut.hotkey as Hotkey)
+        <kbd v-else-if="shortcut.hotkey !== null">{{
+          formatForDisplay(shortcut.hotkey)
         }}</kbd>
         <span v-else class="no-shortcut">No shortcut</span>
       </div>

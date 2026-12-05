@@ -9,7 +9,7 @@ title: CreateHotkeyDefinition
 type CreateHotkeyDefinition = AdapterHotkeyDefinition<CreateHotkeyTarget>;
 ```
 
-Defined in: [createHotkeys.ts:22](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkeys.ts#L22)
+Defined in: [createHotkeys.ts:26](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkeys.ts#L26)
 
 One hotkey for `createHotkeys`. Chords accept `requireReset`; sequences
 accept `timeout`; hotkeys of unknown kind accept only shared options.

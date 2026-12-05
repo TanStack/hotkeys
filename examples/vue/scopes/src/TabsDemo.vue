@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import { HotkeysProvider, useHotkey } from '@tanstack/vue-hotkeys'
+import {
+  HotkeysProvider,
+  useFormatForDisplay,
+  useHotkey,
+} from '@tanstack/vue-hotkeys'
 import { ref } from 'vue'
 import FolderPane from './FolderPane.vue'
-import Key from './Key.vue'
 import ScopeFrame from './ScopeFrame.vue'
 
+const formatForDisplay = useFormatForDisplay()
 // `enabled` turns a scope off without unmounting it.
-const folders = ['Inbox', 'Archive', 'Spam'] as const
-const current = ref<(typeof folders)[number]>('Inbox')
+const current = ref('Inbox')
 useHotkey('Alt+[Digit1]', () => (current.value = 'Inbox'))
 useHotkey('Alt+[Digit2]', () => (current.value = 'Archive'))
 useHotkey('Alt+[Digit3]', () => (current.value = 'Spam'))
@@ -17,23 +20,38 @@ useHotkey('Alt+[Digit3]', () => (current.value = 'Spam'))
   <section class="demo-section">
     <h2>Enabled scopes</h2>
     <p>
-      All three folders stay mounted and register <Key hotkey="Alt+N" />. Only
-      the selected folder's provider is <code>enabled</code>, so the key adds to
-      that one. Switch with <Key hotkey="Alt+1" />, <Key hotkey="Alt+2" />, and
-      <Key hotkey="Alt+3" />.
+      All three folders stay mounted and register
+      <kbd>{{ formatForDisplay('Alt+N') }}</kbd>. Only the selected folder's
+      provider is <code>enabled</code>, so the key adds to that one. Switch with
+      <kbd>{{ formatForDisplay('Alt+1') }}</kbd>,
+      <kbd>{{ formatForDisplay('Alt+2') }}</kbd>, and
+      <kbd>{{ formatForDisplay('Alt+3') }}</kbd>.
     </p>
     <div class="folders">
-      <HotkeysProvider
-        v-for="name in folders"
-        :key="name"
-        :scope="name.toLowerCase()"
-        :enabled="current === name"
-      >
-        <ScopeFrame :scope="name.toLowerCase()" :enabled="current === name">
+      <HotkeysProvider scope="inbox" :enabled="current === 'Inbox'">
+        <ScopeFrame scope="inbox" :enabled="current === 'Inbox'">
           <FolderPane
-            :name="name"
-            :current="current === name"
-            @select="current = name"
+            name="Inbox"
+            :current="current === 'Inbox'"
+            @select="current = 'Inbox'"
+          />
+        </ScopeFrame>
+      </HotkeysProvider>
+      <HotkeysProvider scope="archive" :enabled="current === 'Archive'">
+        <ScopeFrame scope="archive" :enabled="current === 'Archive'">
+          <FolderPane
+            name="Archive"
+            :current="current === 'Archive'"
+            @select="current = 'Archive'"
+          />
+        </ScopeFrame>
+      </HotkeysProvider>
+      <HotkeysProvider scope="spam" :enabled="current === 'Spam'">
+        <ScopeFrame scope="spam" :enabled="current === 'Spam'">
+          <FolderPane
+            name="Spam"
+            :current="current === 'Spam'"
+            @select="current = 'Spam'"
           />
         </ScopeFrame>
       </HotkeysProvider>

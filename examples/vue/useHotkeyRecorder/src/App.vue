@@ -10,7 +10,6 @@ import {
 import { HotkeysDevtoolsPanel } from '@tanstack/vue-hotkeys-devtools'
 import { ref } from 'vue'
 import ShortcutListItem from './ShortcutListItem.vue'
-import type { Hotkey } from '@tanstack/vue-hotkeys'
 import type { Shortcut } from './types'
 
 const formatForDisplay = useFormatForDisplay()
@@ -70,7 +69,7 @@ const draftDescription = ref('')
 const plugins = [{ name: 'TanStack Hotkeys', component: HotkeysDevtoolsPanel }]
 
 const recorder = useHotkeyRecorder({
-  onRecord: (hotkey: Hotkey) => {
+  onRecord: (hotkey) => {
     if (editingId.value) {
       shortcuts.value = shortcuts.value.map((s) =>
         s.id === editingId.value
@@ -89,7 +88,7 @@ const recorder = useHotkeyRecorder({
     // If this was a brand-new shortcut with no hotkey yet, remove it
     if (editingId.value) {
       const shortcut = shortcuts.value.find((s) => s.id === editingId.value)
-      if (shortcut && shortcut.hotkey === '') {
+      if (shortcut && shortcut.hotkey === null) {
         shortcuts.value = shortcuts.value.filter(
           (s) => s.id !== editingId.value,
         )
@@ -103,7 +102,7 @@ const recorder = useHotkeyRecorder({
         s.id === editingId.value
           ? {
               ...s,
-              hotkey: '',
+              hotkey: null,
               name: draftName.value,
               description: draftDescription.value,
             }
@@ -114,22 +113,17 @@ const recorder = useHotkeyRecorder({
   },
 })
 
-// Register all shortcuts with meta
+// Register all shortcuts with meta. A null hotkey registers nothing.
 useHotkeys(() =>
-  shortcuts.value
-    .filter((s) => s.hotkey !== '')
-    .map((s) => ({
-      hotkey: s.hotkey as Hotkey,
-      callback: () => {
-        console.log(`${s.name} triggered:`, s.hotkey)
-      },
-      options: {
-        meta: {
-          name: s.name,
-          description: s.description,
-        },
-      },
-    })),
+  shortcuts.value.map((s) => ({
+    hotkey: s.hotkey,
+    callback: () => {
+      console.log(`${s.name} triggered:`, s.hotkey)
+    },
+    options: {
+      meta: { name: s.name, description: s.description },
+    },
+  })),
 )
 
 const registeredHotkeys = useHotkeyRegistrations()
@@ -170,7 +164,7 @@ const handleCreateNew = () => {
     id: createId(),
     name: '',
     description: '',
-    hotkey: '',
+    hotkey: null,
   }
   shortcuts.value = [...shortcuts.value, newShortcut]
   editingId.value = newShortcut.id
@@ -186,8 +180,8 @@ const usageCode = `import {
 } from '@tanstack/vue-hotkeys'
 
 // Register shortcuts dynamically with meta
-useHotkeys(
-  shortcuts.map((s) => ({
+useHotkeys(() =>
+  shortcuts.value.map((s) => ({
     hotkey: s.hotkey,
     callback: () => handleAction(s.id),
     options: {

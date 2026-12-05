@@ -14,7 +14,11 @@ import {
 import { injectWrapCallback } from './_zone'
 import { injectHotkeysContext } from './hotkeys-provider'
 import type { MaybeGetter } from '@tanstack/hotkeys'
-import type { AdapterHotkeyDefinition } from '@tanstack/hotkeys/adapter'
+import type {
+  AdapterHotkeyDefinition,
+  AdapterHotkeyDefinitionInput,
+  AdapterHotkeyInput,
+} from '@tanstack/hotkeys/adapter'
 import type {
   InjectHotkeyCommonOptions,
   InjectHotkeyTarget,
@@ -25,6 +29,31 @@ import type {
  * accept `timeout`; hotkeys of unknown kind accept only shared options.
  */
 export type InjectHotkeyDefinition = AdapterHotkeyDefinition<InjectHotkeyTarget>
+
+/**
+ * Checks one hotkey for `injectHotkeys` as `injectHotkey` checks its arguments, and
+ * returns it unchanged. In an array, a hotkey object is checked only when it
+ * is written inline, and it takes the options of both kinds. Here the hotkey
+ * can be a variable, a key no hotkey object has is a type error, and the
+ * callback context and the options follow the kind of the hotkey. The hotkey
+ * and the options are values, as in the array, not getters.
+ *
+ * @example
+ * ```ts
+ * const play = defineHotkey({
+ *   hotkey: { default: 'Space', alternates: ['K'] },
+ *   callback: () => togglePlay(),
+ *   options: { requireReset: true },
+ * })
+ *
+ * injectHotkeys([play])
+ * ```
+ */
+export function defineHotkey<const T extends AdapterHotkeyInput>(
+  definition: AdapterHotkeyDefinitionInput<T, InjectHotkeyTarget>,
+): Readonly<InjectHotkeyDefinition> {
+  return definition as never
+}
 
 /**
  * Angular inject-based API for registering several hotkeys at once: chords,

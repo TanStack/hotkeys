@@ -260,6 +260,27 @@ this.hotkeys.createHotkeys([
 ])
 ```
 
+### Check one definition with defineHotkey
+
+An array can't check each definition as closely as `createHotkey` checks its arguments. A hotkey object in the array is checked only where it is written inline, it accepts the options of both kinds, and the callback's `context` can belong to either kind. `defineHotkey` checks one definition as `createHotkey` does and returns it unchanged:
+
+```ts
+import { defineHotkey } from '@tanstack/alpine-hotkeys'
+
+const redo = defineHotkey({
+  hotkey: { default: 'Mod+Y', mac: 'Mod+Shift+Z' },
+  callback: (event, context) => console.log(context.parsedChord.modifiers),
+  options: { requireReset: true },
+})
+
+// In the component:
+init() {
+  this.hotkeys.createHotkeys([redo, { hotkey: 'Mod+S', callback: () => save() }])
+},
+```
+
+Here `timeout` is a type error, because every hotkey of the object is a chord, and so is a misspelled key such as `macos`. Use `defineHotkey` for a definition that you keep in a variable or return from a function. Plain objects still work in the same array. As in the array, the hotkey and the options are values, not getters. For a list that changes, pass a getter for the whole list to `createHotkeys`.
+
 ### Share options
 
 Pass options for every definition as the second argument. A definition's own options override them:

@@ -3,8 +3,21 @@
     createHotkeys,
     getFormatForDisplay,
     getHotkeyRegistrations,
+    normalizeHotkey,
+    validateHotkey,
   } from '@tanstack/svelte-hotkeys'
-  import type { CreateHotkeyDefinition, Hotkey } from '@tanstack/svelte-hotkeys'
+  import type { Hotkey, HotkeyIssue } from '@tanstack/svelte-hotkeys'
+
+  // validateHotkey sends reason codes, so the app writes the text
+  const issueText = ({ reason, part }: HotkeyIssue) =>
+    ({
+      empty: 'Enter a hotkey.',
+      'empty-part': 'Remove the empty part between + signs.',
+      'unknown-modifier': `Unknown modifier ${part}.`,
+      'invalid-physical-key': `${part} isn't a physical key code.`,
+      'modifier-only': `Add a key after ${part}.`,
+      'unknown-key': `Unknown key ${part}. Key names are case-sensitive.`,
+    })[reason]
 
   const formatForDisplay = getFormatForDisplay()
 
@@ -97,7 +110,7 @@
   // Dynamic demo
   interface DynamicShortcut {
     id: number
-    hotkey: string
+    hotkey: Hotkey
     label: string
     description: string
     count: number
@@ -131,10 +144,11 @@
   let newHotkey = $state('')
   let newLabel = $state('')
   let newDescription = $state('')
+  let error = $state('')
 
   createHotkeys(() =>
-    shortcuts.map((s): CreateHotkeyDefinition => ({
-      hotkey: s.hotkey as Hotkey,
+    shortcuts.map((s) => ({
+      hotkey: s.hotkey,
       callback: () => {
         shortcuts = shortcuts.map((item) =>
           item.id === s.id ? { ...item, count: item.count + 1 } : item,
@@ -148,12 +162,20 @@
 
   function addShortcut() {
     const trimmed = newHotkey.trim()
-    if (!trimmed || !newLabel.trim()) return
+    if (!newLabel.trim()) return
+    const validation = validateHotkey(trimmed)
+    if (!validation.valid || validation.warnings.length > 0) {
+      error = [...validation.errors, ...validation.warnings]
+        .map(issueText)
+        .join(' ')
+      return
+    }
+    error = ''
     shortcuts = [
       ...shortcuts,
       {
         id: nextId++,
-        hotkey: trimmed,
+        hotkey: normalizeHotkey(trimmed),
         label: newLabel.trim(),
         description: newDescription.trim(),
         count: 0,
@@ -166,10 +188,6 @@
 
   function removeShortcut(id: number) {
     shortcuts = shortcuts.filter((s) => s.id !== id)
-  }
-
-  function fd(h: string) {
-    return formatForDisplay(h as Hotkey)
   }
 
   // Registrations viewer
@@ -194,13 +212,13 @@
     </p>
     <div class="hotkey-grid">
       <div>
-        <kbd>{fd('Shift+S')}</kbd> Save ({saveCount})
+        <kbd>{formatForDisplay('Shift+S')}</kbd> Save ({saveCount})
       </div>
       <div>
-        <kbd>{fd('Shift+U')}</kbd> Undo ({undoCount})
+        <kbd>{formatForDisplay('Shift+U')}</kbd> Undo ({undoCount})
       </div>
       <div>
-        <kbd>{fd('Shift+R')}</kbd> Redo ({redoCount})
+        <kbd>{formatForDisplay('Shift+R')}</kbd> Redo ({redoCount})
       </div>
     </div>
     {#if log.length > 0}
@@ -228,9 +246,9 @@
   <div class="demo-section">
     <h2>Common Options with Per-Hotkey Overrides</h2>
     <p>
-      <kbd>{fd('Alt+J')}</kbd> and
-      <kbd>{fd('Alt+K')}</kbd> respect the global toggle.
-      <kbd>{fd('Alt+L')}</kbd> overrides
+      <kbd>{formatForDisplay('Alt+J')}</kbd> and
+      <kbd>{formatForDisplay('Alt+K')}</kbd> respect the global toggle.
+      <kbd>{formatForDisplay('Alt+L')}</kbd> overrides
       <code>enabled: true</code> so it always works.
     </p>
     <div style="margin-bottom: 12px">
@@ -240,13 +258,13 @@
     </div>
     <div class="hotkey-grid">
       <div>
-        <kbd>{fd('Alt+J')}</kbd> Action A ({counts.a})
+        <kbd>{formatForDisplay('Alt+J')}</kbd> Action A ({counts.a})
       </div>
       <div>
-        <kbd>{fd('Alt+K')}</kbd> Action B ({counts.b})
+        <kbd>{formatForDisplay('Alt+K')}</kbd> Action B ({counts.b})
       </div>
       <div>
-        <kbd>{fd('Alt+L')}</kbd> Action C ({counts.c})
+        <kbd>{formatForDisplay('Alt+L')}</kbd> Action C ({counts.c})
         <span class="hint"> (always on)</span>
       </div>
     </div>
@@ -268,10 +286,13 @@
       Add or remove hotkeys at runtime. Because <code>createHotkeys</code>
       accepts a dynamic array, this works with Svelte's reactivity.
     </p>
+    {#if error}
+      <p role="alert">{error}</p>
+    {/if}
     <div class="dynamic-list">
       {#each shortcuts as s (s.id)}
         <div class="dynamic-item">
-          <kbd>{fd(s.hotkey)}</kbd>
+          <kbd>{formatForDisplay(s.hotkey)}</kbd>
           <span>{s.label}</span>
           <span class="count">{s.count}</span>
           <button onclick={() => removeShortcut(s.id)}>Remove</button>
@@ -314,9 +335,9 @@
 
 createHotkeys(
   () => shortcuts.map((s) => ({
-    hotkey: s.key,
+    hotkey: s.hotkey,
     callback: s.action,
-    options: { meta: { name: s.name, description: s.description } },
+    options: { meta: { name: s.label, description: s.description } },
   })),
 )`}</pre>
   </div>

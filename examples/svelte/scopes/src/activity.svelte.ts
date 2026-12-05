@@ -6,8 +6,6 @@ export interface Entry {
   message: string
 }
 
-export type ExclusiveOption = boolean | { allow: ReadonlyArray<string> }
-
 class Activity {
   entries = $state<Array<Entry>>([])
   #nextId = 0

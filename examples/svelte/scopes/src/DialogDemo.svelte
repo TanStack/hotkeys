@@ -1,18 +1,22 @@
 <script lang="ts">
-  import { HotkeysProvider, createHotkey } from '@tanstack/svelte-hotkeys'
+  import {
+    HotkeysProvider,
+    createHotkey,
+    getFormatForDisplay,
+  } from '@tanstack/svelte-hotkeys'
   import ExclusiveDialog from './ExclusiveDialog.svelte'
-  import Key from './Key.svelte'
   import { getActivity } from './activity.svelte'
-  import type { ExclusiveOption } from './activity.svelte'
+  import type { HotkeysProviderProps } from '@tanstack/svelte-hotkeys'
 
   // `exclusive` suspends every other scope, except the ones it allows.
   const allowOptions = ['global', 'palette'] as const
+  const formatForDisplay = getFormatForDisplay()
   const activity = getActivity()
   let open = $state(false)
   let allow = $state<Array<string>>(['palette'])
   createHotkey('Alt+[KeyD]', () => (open = true))
 
-  const exclusive: ExclusiveOption = $derived(
+  const exclusive: HotkeysProviderProps['exclusive'] = $derived(
     allow.length > 0 ? { allow } : true,
   )
 
@@ -39,7 +43,7 @@
     {/each}
   </fieldset>
   <button onclick={() => (open = true)}>
-    Open dialog <Key hotkey="Alt+D" />
+    Open dialog <kbd>{formatForDisplay('Alt+D')}</kbd>
   </button>
   {#if open}
     <HotkeysProvider scope="dialog" {exclusive}>

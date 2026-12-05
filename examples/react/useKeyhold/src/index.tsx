@@ -7,7 +7,6 @@ import './index.css'
 const devtoolsPlugins = [hotkeysDevtoolsPlugin()]
 
 function App() {
-  // const isModHeld = useKeyHold('')
   const isShiftHeld = useKeyHold('Shift')
   const isControlHeld = useKeyHold('Control')
   const isAltHeld = useKeyHold('Alt')

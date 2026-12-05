@@ -83,8 +83,8 @@
             <span class="recording-text">Press any key combination...</span>
           {/if}
         </div>
-      {:else if shortcut.hotkey}
-        <kbd>{formatForDisplay(shortcut.hotkey as Hotkey)}</kbd>
+      {:else if shortcut.hotkey !== null}
+        <kbd>{formatForDisplay(shortcut.hotkey)}</kbd>
       {:else}
         <span class="no-shortcut">No shortcut</span>
       {/if}

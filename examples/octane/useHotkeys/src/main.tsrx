@@ -8,11 +8,7 @@ import {
   useHotkeys,
 } from '@tanstack/octane-hotkeys'
 
-import type {
-  Hotkey,
-  HotkeyIssue,
-  UseHotkeyDefinition,
-} from '@tanstack/octane-hotkeys'
+import type { Hotkey, HotkeyIssue } from '@tanstack/octane-hotkeys'
 
 import './index.css'
 
@@ -242,20 +238,21 @@ function DynamicHotkeysDemo() @{
   const [newLabel, setNewLabel] = useState('')
   const [newDescription, setNewDescription] = useState('')
   const [error, setError] = useState('')
-  const definitions: Array<UseHotkeyDefinition> = shortcuts.map((s) => ({
-    hotkey: s.hotkey,
-    callback: () => {
-      setShortcuts((prev) =>
-        prev.map((item) =>
-          item.id === s.id ? { ...item, count: item.count + 1 } : item,
-        ),
-      )
-    },
-    options: {
-      meta: { name: s.label, description: s.description },
-    },
-  }))
-  useHotkeys(definitions)
+  useHotkeys(
+    shortcuts.map((s) => ({
+      hotkey: s.hotkey,
+      callback: () => {
+        setShortcuts((prev) =>
+          prev.map((item) =>
+            item.id === s.id ? { ...item, count: item.count + 1 } : item,
+          ),
+        )
+      },
+      options: {
+        meta: { name: s.label, description: s.description },
+      },
+    })),
+  )
   const addShortcut = () => {
     const trimmed = newHotkey.trim()
     if (!newLabel.trim()) return
@@ -318,9 +315,9 @@ function DynamicHotkeysDemo() @{
 
   useHotkeys(
     shortcuts.map((s) => ({
-      hotkey: s.key,
+      hotkey: s.hotkey,
       callback: s.action,
-      options: { meta: { name: s.name, description: s.description } },
+      options: { meta: { name: s.label, description: s.description } },
     })),
   )`}</pre>
       </div>

@@ -1,61 +1,26 @@
 <script lang="ts">
   import { TanStackDevtools } from '@tanstack/svelte-devtools'
-  import { createHotkeys, getFormatForDisplay } from '@tanstack/svelte-hotkeys'
+  import { createHotkey, getFormatForDisplay } from '@tanstack/svelte-hotkeys'
   import { hotkeysDevtoolsPlugin } from '@tanstack/svelte-hotkeys-devtools'
-  import type { Hotkey } from '@tanstack/svelte-hotkeys'
-
-  interface Shortcut {
-    hotkey: Hotkey
-    name: string
-  }
-
-  // These type-check because German keys are registered in main.ts.
-  const germanShortcuts: Array<Shortcut> = [
-    { hotkey: 'Mod+Ö', name: 'Toggle comment' },
-    { hotkey: 'Mod+Shift+Ä', name: 'Add annotation' },
-    { hotkey: 'ß', name: 'Toggle sidebar' },
-    { hotkey: '§', name: 'Show sections' },
-  ]
-
-  // A to Z, 0 to 9, named keys, and physical codes type-check under every
-  // registration, and fire on every layout.
-  const everyLayoutShortcuts: Array<Shortcut> = [
-    { hotkey: 'Mod+K', name: 'Open command palette' },
-    { hotkey: 'Alt+[Digit1]', name: 'Go to the first tab' },
-    { hotkey: 'Escape', name: 'Clear' },
-  ]
 
   const formatForDisplay = getFormatForDisplay()
 
-  let counts = $state<Record<string, number>>({})
-  let lastFired = $state<Hotkey | null>(null)
+  let lastFired = $state('')
 
-  createHotkeys(
-    [...germanShortcuts, ...everyLayoutShortcuts].map((shortcut) => ({
-      hotkey: shortcut.hotkey,
-      callback: () => {
-        counts[shortcut.name] = (counts[shortcut.name] ?? 0) + 1
-        lastFired = shortcut.hotkey
-      },
-    })),
-  )
+  // These type-check because German keys are registered in main.ts.
+  createHotkey('Mod+Ö', () => (lastFired = 'Toggle comment'))
+  createHotkey('Mod+Shift+Ä', () => (lastFired = 'Add annotation'))
+  createHotkey('ß', () => (lastFired = 'Toggle sidebar'))
+  createHotkey('§', () => (lastFired = 'Show sections'))
+
+  // A to Z, 0 to 9, named keys, and physical codes type-check under every
+  // registration, and fire on every layout.
+  createHotkey('Mod+K', () => (lastFired = 'Open command palette'))
+  createHotkey('Alt+[Digit1]', () => (lastFired = 'Go to the first tab'))
+  createHotkey('Escape', () => (lastFired = ''))
 
   const devtoolsPlugins = [hotkeysDevtoolsPlugin()]
 </script>
-
-{#snippet rows(shortcuts: Array<Shortcut>)}
-  <div class="hotkey-list">
-    {#each shortcuts as shortcut (shortcut.name)}
-      <div class="hotkey-row" class:fired={lastFired === shortcut.hotkey}>
-        <span>
-          <kbd>{formatForDisplay(shortcut.hotkey)}</kbd>
-          {shortcut.name}
-        </span>
-        <span class="count">{counts[shortcut.name] ?? 0}×</span>
-      </div>
-    {/each}
-  </div>
-{/snippet}
 
 <div class="app">
   <header>
@@ -68,15 +33,42 @@
   </header>
 
   <main>
+    <p role="status" class="note">
+      {lastFired ? `Last fired: ${lastFired}` : 'Press a hotkey below.'}
+    </p>
+
     <section class="demo-section">
       <h2>German keys</h2>
       <p class="note">Switch your keyboard layout to German to press these.</p>
-      {@render rows(germanShortcuts)}
+      <div class="hotkey-list">
+        <div class="hotkey-row">
+          <kbd>{formatForDisplay('Mod+Ö')}</kbd> Toggle comment
+        </div>
+        <div class="hotkey-row">
+          <kbd>{formatForDisplay('Mod+Shift+Ä')}</kbd> Add annotation
+        </div>
+        <div class="hotkey-row">
+          <kbd>{formatForDisplay('ß')}</kbd> Toggle sidebar
+        </div>
+        <div class="hotkey-row">
+          <kbd>{formatForDisplay('§')}</kbd> Show sections
+        </div>
+      </div>
     </section>
 
     <section class="demo-section">
       <h2>Keys on every layout</h2>
-      {@render rows(everyLayoutShortcuts)}
+      <div class="hotkey-list">
+        <div class="hotkey-row">
+          <kbd>{formatForDisplay('Mod+K')}</kbd> Open command palette
+        </div>
+        <div class="hotkey-row">
+          <kbd>{formatForDisplay('Alt+[Digit1]')}</kbd> Go to the first tab
+        </div>
+        <div class="hotkey-row">
+          <kbd>{formatForDisplay('Escape')}</kbd> Clear
+        </div>
+      </div>
     </section>
 
     <section class="demo-section">

@@ -9,11 +9,7 @@ import {
 import { LitElement, css, html, nothing, unsafeCSS } from 'lit'
 import { customElement, state } from 'lit/decorators.js'
 import appStyles from './index.css?raw'
-import type {
-  Hotkey,
-  HotkeyCallback,
-  HotkeyRegistrationHandle,
-} from '@tanstack/lit-hotkeys'
+import type { Hotkey, HotkeyRegistrationHandle } from '@tanstack/lit-hotkeys'
 
 interface Shortcut {
   id: string
@@ -95,7 +91,7 @@ export class MyApp extends LitElement {
   private recorder = new HotkeyRecorderController(this, {
     // Record up to four chords; Enter or the fourth chord commits.
     maxSteps: 4,
-    onRecord: (hotkey: Hotkey) => {
+    onRecord: (hotkey) => {
       if (this._editingId) {
         this._shortcuts = this._shortcuts.map((s) =>
           s.id === this._editingId
@@ -177,17 +173,19 @@ export class MyApp extends LitElement {
     for (const shortcut of this._shortcuts) {
       if (shortcut.hotkey === null) continue
 
-      const callback: HotkeyCallback = () => {
-        console.log(`${shortcut.name} triggered:`, shortcut.hotkey)
-      }
-
-      const reg = manager.register(shortcut.hotkey, callback, {
-        target: document,
-        meta: {
-          name: shortcut.name,
-          description: shortcut.description,
+      const reg = manager.register(
+        shortcut.hotkey,
+        () => {
+          console.log(`${shortcut.name} triggered:`, shortcut.hotkey)
         },
-      })
+        {
+          target: document,
+          meta: {
+            name: shortcut.name,
+            description: shortcut.description,
+          },
+        },
+      )
       this._registrations.push(reg)
     }
   }

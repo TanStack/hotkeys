@@ -36,9 +36,6 @@ function App() {
   const modalRef = React.useRef<HTMLDivElement>(null)
   const editorRef = React.useRef<HTMLTextAreaElement>(null)
 
-  // Type-safe refs for useHotkey (HTMLTextAreaElement extends HTMLElement)
-  const editorRefForHotkey = editorRef as React.RefObject<HTMLElement | null>
-
   // ============================================================================
   // Basic Hotkeys
   // ============================================================================
@@ -329,7 +326,7 @@ function App() {
         `Editor content saved: "${editorContent.substring(0, 50)}${editorContent.length > 50 ? '...' : ''}"`,
       )
     },
-    { target: editorRefForHotkey },
+    { target: editorRef },
   )
 
   useHotkey(
@@ -339,7 +336,7 @@ function App() {
       setEditorShortcutCount((c) => c + 1)
       setEditorContent((prev) => prev + '\n// Comment added via shortcut')
     },
-    { target: editorRefForHotkey },
+    { target: editorRef },
   )
 
   useHotkey(
@@ -349,7 +346,7 @@ function App() {
       setEditorShortcutCount((c) => c + 1)
       setEditorContent('')
     },
-    { target: editorRefForHotkey },
+    { target: editorRef },
   )
 
   useHotkey('J', () => {

@@ -106,7 +106,7 @@ class App extends Component {
   recorder = useHotkeyRecorder(this, () => ({
     // Record up to four chords; Enter or the fourth chord commits.
     maxSteps: 4,
-    onRecord: (hotkey: Hotkey) => {
+    onRecord: (hotkey) => {
       if (this.editingId) {
         this.shortcuts = this.shortcuts.map((s) =>
           s.id === this.editingId
@@ -158,23 +158,18 @@ class App extends Component {
   get isRecording() {
     return this.recorder.isRecording
   }
-  // Every assigned shortcut, chords and sequences alike, with meta
+  // Every shortcut, chords and sequences alike, with meta. A null hotkey
+  // registers nothing.
   get definitions(): Array<EmberHotkeyDefinition> {
-    return this.shortcuts.flatMap((s) =>
-      s.hotkey === null
-        ? []
-        : [
-            {
-              hotkey: s.hotkey,
-              callback: () => {
-                console.log(`${s.name} triggered:`, s.hotkey)
-              },
-              options: {
-                meta: { name: s.name, description: s.description },
-              },
-            },
-          ],
-    )
+    return this.shortcuts.map((s) => ({
+      hotkey: s.hotkey,
+      callback: () => {
+        console.log(`${s.name} triggered:`, s.hotkey)
+      },
+      options: {
+        meta: { name: s.name, description: s.description },
+      },
+    }))
   }
   handleEdit = (id: string) => {
     const shortcut = this.shortcuts.find((s) => s.id === id)

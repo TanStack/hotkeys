@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import { HotkeysProvider, useHotkey } from '@tanstack/vue-hotkeys'
+import {
+  HotkeysProvider,
+  useFormatForDisplay,
+  useHotkey,
+} from '@tanstack/vue-hotkeys'
 import { computed, ref } from 'vue'
 import ExclusiveDialog from './ExclusiveDialog.vue'
-import Key from './Key.vue'
 import { useActivity } from './activity'
-import type { ExclusiveOption } from './activity'
+
+const formatForDisplay = useFormatForDisplay()
 
 // `exclusive` suspends every other scope, except the ones it allows.
 const allowOptions = ['global', 'palette'] as const
@@ -13,7 +17,7 @@ const open = ref(false)
 const allow = ref<Array<string>>(['palette'])
 useHotkey('Alt+[KeyD]', () => (open.value = true))
 
-const exclusive = computed<ExclusiveOption>(() =>
+const exclusive = computed(() =>
   allow.value.length > 0 ? { allow: allow.value } : true,
 )
 
@@ -38,7 +42,9 @@ function save() {
         <code>{{ scope }}</code>
       </label>
     </fieldset>
-    <button @click="open = true">Open dialog <Key hotkey="Alt+D" /></button>
+    <button @click="open = true">
+      Open dialog <kbd>{{ formatForDisplay('Alt+D') }}</kbd>
+    </button>
     <HotkeysProvider v-if="open" scope="dialog" :exclusive="exclusive">
       <ExclusiveDialog
         :exclusive="exclusive"

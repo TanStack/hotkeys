@@ -80,7 +80,7 @@ function App() {
   const recorder = useHotkeyRecorder({
     // Record up to four chords; Enter or the fourth chord commits.
     maxSteps: 4,
-    onRecord: (hotkey: Hotkey) => {
+    onRecord: (hotkey) => {
       if (editingId) {
         setShortcuts((prev) =>
           prev.map((s) =>
@@ -131,23 +131,18 @@ function App() {
 
   const isRecording = recorder.isRecording
 
-  // Register every assigned shortcut, chords and sequences alike, with meta
+  // Register every shortcut, chords and sequences alike, with meta. A null
+  // hotkey registers nothing.
   useHotkeys(
-    shortcuts.flatMap((s) =>
-      s.hotkey === null
-        ? []
-        : [
-            {
-              hotkey: s.hotkey,
-              callback: () => {
-                console.log(`${s.name} triggered:`, s.hotkey)
-              },
-              options: {
-                meta: { name: s.name, description: s.description },
-              },
-            },
-          ],
-    ),
+    shortcuts.map((s) => ({
+      hotkey: s.hotkey,
+      callback: () => {
+        console.log(`${s.name} triggered:`, s.hotkey)
+      },
+      options: {
+        meta: { name: s.name, description: s.description },
+      },
+    })),
   )
 
   const handleEdit = (id: string) => {

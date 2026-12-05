@@ -4,5 +4,6 @@ export interface Shortcut {
   id: string
   name: string
   description: string
-  hotkey: Hotkey | ''
+  /** null when unassigned */
+  hotkey: Hotkey | null
 }

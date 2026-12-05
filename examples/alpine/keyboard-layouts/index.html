@@ -18,54 +18,52 @@
         </header>
 
         <main>
+          <p
+            role="status"
+            class="note"
+            x-text="lastFired ? `Last fired: ${lastFired}` : 'Press a hotkey below.'"
+          ></p>
+
           <section class="demo-section">
             <h2>German keys</h2>
             <p class="note">
               Switch your keyboard layout to German to press these.
             </p>
             <div class="hotkey-list">
-              <template
-                x-for="shortcut in germanShortcuts"
-                :key="shortcut.name"
-              >
-                <div
-                  class="hotkey-row"
-                  :class="{ fired: lastFired === shortcut.hotkey }"
-                >
-                  <span>
-                    <kbd x-text="label(shortcut.hotkey)"></kbd>
-                    <span x-text="shortcut.name"></span>
-                  </span>
-                  <span
-                    class="count"
-                    x-text="`${counts[shortcut.name]}×`"
-                  ></span>
-                </div>
-              </template>
+              <div class="hotkey-row">
+                <kbd x-text="formatForDisplay('Mod+Ö')"></kbd>
+                Toggle comment
+              </div>
+              <div class="hotkey-row">
+                <kbd x-text="formatForDisplay('Mod+Shift+Ä')"></kbd>
+                Add annotation
+              </div>
+              <div class="hotkey-row">
+                <kbd x-text="formatForDisplay('ß')"></kbd>
+                Toggle sidebar
+              </div>
+              <div class="hotkey-row">
+                <kbd x-text="formatForDisplay('§')"></kbd>
+                Show sections
+              </div>
             </div>
           </section>
 
           <section class="demo-section">
             <h2>Keys on every layout</h2>
             <div class="hotkey-list">
-              <template
-                x-for="shortcut in everyLayoutShortcuts"
-                :key="shortcut.name"
-              >
-                <div
-                  class="hotkey-row"
-                  :class="{ fired: lastFired === shortcut.hotkey }"
-                >
-                  <span>
-                    <kbd x-text="label(shortcut.hotkey)"></kbd>
-                    <span x-text="shortcut.name"></span>
-                  </span>
-                  <span
-                    class="count"
-                    x-text="`${counts[shortcut.name]}×`"
-                  ></span>
-                </div>
-              </template>
+              <div class="hotkey-row">
+                <kbd x-text="formatForDisplay('Mod+K')"></kbd>
+                Open command palette
+              </div>
+              <div class="hotkey-row">
+                <kbd x-text="formatForDisplay('Alt+[Digit1]')"></kbd>
+                Go to the first tab
+              </div>
+              <div class="hotkey-row">
+                <kbd x-text="formatForDisplay('Escape')"></kbd>
+                Clear
+              </div>
             </div>
           </section>
 

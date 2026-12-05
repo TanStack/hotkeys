@@ -1,5 +1,5 @@
 import { fn } from '@ember/helper'
-import { validateHotkey, normalizeHotkey } from '@tanstack/ember-hotkeys'
+import { defineHotkey, normalizeHotkey, validateHotkey } from '@tanstack/ember-hotkeys'
 import Component from '@glimmer/component'
 import { tracked } from '@glimmer/tracking'
 
@@ -93,14 +93,14 @@ class App extends Component {
 class BasicMultiHotkeys extends Component {
   formatForDisplay = useFormatForDisplay()
   usage0 =
-    "get definitions() {\n  return [\n    { hotkey: 'Shift+S', callback: this.save,\n      options: { meta: { name: 'Save', description: 'Save the document' } } },\n    { hotkey: 'Shift+U', callback: this.undo,\n      options: { meta: { name: 'Undo' } } },\n  ]\n}\n\n<template>{{useHotkeys this.definitions}}</template>"
+    "get definitions() {\n  return [\n    defineHotkey({ hotkey: 'Shift+S', callback: this.save,\n      options: { meta: { name: 'Save', description: 'Save the document' } } }),\n    defineHotkey({ hotkey: 'Shift+U', callback: this.undo,\n      options: { meta: { name: 'Undo' } } }),\n  ]\n}\n\n<template>{{useHotkeys this.definitions}}</template>"
   @tracked log: Array<string> = []
   @tracked saveCount: number = 0
   @tracked undoCount: number = 0
   @tracked redoCount: number = 0
-  get definitions(): Array<EmberHotkeyDefinition> {
+  get definitions() {
     return [
-      {
+      defineHotkey({
         hotkey: 'Shift+S',
         callback: (_e, { hotkey }) => {
           this.saveCount = this.saveCount + 1
@@ -109,8 +109,8 @@ class BasicMultiHotkeys extends Component {
         options: {
           meta: { name: 'Save', description: 'Save the current document' },
         },
-      },
-      {
+      }),
+      defineHotkey({
         hotkey: 'Shift+U',
         callback: (_e, { hotkey }) => {
           this.undoCount = this.undoCount + 1
@@ -119,8 +119,8 @@ class BasicMultiHotkeys extends Component {
         options: {
           meta: { name: 'Undo', description: 'Undo the last action' },
         },
-      },
-      {
+      }),
+      defineHotkey({
         hotkey: 'Shift+R',
         callback: (_e, { hotkey }) => {
           this.redoCount = this.redoCount + 1
@@ -129,7 +129,7 @@ class BasicMultiHotkeys extends Component {
         options: {
           meta: { name: 'Redo', description: 'Redo the last undone action' },
         },
-      },
+      }),
     ]
   }
 
@@ -171,13 +171,13 @@ class BasicMultiHotkeys extends Component {
 class CommonOptionsDemo extends Component {
   formatForDisplay = useFormatForDisplay()
   usage0 =
-    "get definitions() {\n  return [\n    { hotkey: 'Alt+J', callback: this.actionA },\n    { hotkey: 'Alt+L', callback: this.actionC, options: { enabled: true } },\n  ]\n}\n\n<template>{{useHotkeys this.definitions enabled=this.enabled}}</template>"
+    "get definitions() {\n  return [\n    defineHotkey({ hotkey: 'Alt+J', callback: this.actionA }),\n    defineHotkey({ hotkey: 'Alt+L', callback: this.actionC, options: { enabled: true } }),\n  ]\n}\n\n<template>{{useHotkeys this.definitions enabled=this.enabled}}</template>"
   @tracked enabled: boolean = true
   @tracked counts: { a: number; b: number; c: number } = { a: 0, b: 0, c: 0 }
   toggleEnabled = () => (this.enabled = !this.enabled)
-  get definitions(): Array<EmberHotkeyDefinition> {
+  get definitions() {
     return [
-      {
+      defineHotkey({
         hotkey: 'Alt+J',
         callback: () =>
           (this.counts = { ...this.counts, a: this.counts.a + 1 }),
@@ -187,8 +187,8 @@ class CommonOptionsDemo extends Component {
             description: 'First action (respects toggle)',
           },
         },
-      },
-      {
+      }),
+      defineHotkey({
         hotkey: 'Alt+K',
         callback: () =>
           (this.counts = { ...this.counts, b: this.counts.b + 1 }),
@@ -198,8 +198,8 @@ class CommonOptionsDemo extends Component {
             description: 'Second action (respects toggle)',
           },
         },
-      },
-      {
+      }),
+      defineHotkey({
         hotkey: 'Alt+L',
         callback: () =>
           (this.counts = { ...this.counts, c: this.counts.c + 1 }),
@@ -210,7 +210,7 @@ class CommonOptionsDemo extends Component {
             description: 'Always-on action (overrides toggle)',
           },
         },
-      },
+      }),
     ]
   }
 

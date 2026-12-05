@@ -34,7 +34,7 @@ type CreateHotkeyDefinition =
 };
 ```
 
-Defined in: [packages/svelte-hotkeys/src/createHotkeys.svelte.ts:35](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkeys.svelte.ts#L35)
+Defined in: [packages/svelte-hotkeys/src/createHotkeys.svelte.ts:43](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkeys.svelte.ts#L43)
 
 One hotkey for `createHotkeys`. The hotkey and options may be getters.
 Chords accept `requireReset`; sequences accept `timeout`; hotkeys of unknown

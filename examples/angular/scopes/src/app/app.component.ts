@@ -14,12 +14,10 @@ import {
   provideHotkeys,
 } from '@tanstack/angular-hotkeys'
 import type { OnDestroy, OnInit } from '@angular/core'
-import type { Hotkey } from '@tanstack/angular-hotkeys'
+import type { ActivateHotkeyScopeOptions } from '@tanstack/angular-hotkeys'
 
 // Every hotkey below is a plain `injectHotkey` call with no `scope` option. It
 // registers in the scope of the nearest `provideHotkeys` that sets one.
-
-type ExclusiveOption = boolean | { allow: ReadonlyArray<string> }
 
 interface Entry {
   id: number
@@ -41,17 +39,6 @@ export class Activity {
   clear() {
     this.entries.set([])
   }
-}
-
-@Component({
-  selector: 'app-key',
-  standalone: true,
-  template: `<kbd>{{ label() }}</kbd>`,
-})
-export class Key {
-  readonly hotkey = input.required<Hotkey>()
-  readonly formatForDisplay = injectFormatForDisplay()
-  readonly label = computed(() => this.formatForDisplay(this.hotkey()))
 }
 
 // ---------------------------------------------------------------------------
@@ -77,7 +64,7 @@ export class Key {
 })
 export class ScopeFrame {
   readonly scope = input<string>('global')
-  readonly exclusive = input<ExclusiveOption | undefined>(undefined)
+  readonly exclusive = input<ActivateHotkeyScopeOptions['exclusive']>()
   readonly enabled = input<boolean | undefined>(undefined)
   readonly label = computed(() => {
     const scope = this.scope()
@@ -103,14 +90,15 @@ export class ScopeFrame {
 @Component({
   selector: 'app-palette',
   standalone: true,
-  imports: [Key, ScopeFrame],
+  imports: [ScopeFrame],
   providers: [provideHotkeys({ scope: 'palette' })],
   template: `
     <app-scope-frame scope="palette">
       <section class="demo-section">
         <h2>Command palette</h2>
         <p>
-          <app-key hotkey="Mod+K" /> lives in its own <code>palette</code>
+          <kbd>{{ formatForDisplay('Mod+K') }}</kbd> lives in its own
+          <code>palette</code>
           scope, so an exclusive dialog can allow it without allowing everything
           else.
         </p>
@@ -122,6 +110,7 @@ export class ScopeFrame {
   `,
 })
 export class Palette {
+  readonly formatForDisplay = injectFormatForDisplay()
   readonly opened = signal(0)
 
   constructor() {
@@ -166,7 +155,7 @@ export class CommentBox {
 @Component({
   selector: 'app-nested-demo',
   standalone: true,
-  imports: [CommentBox, Key, ScopeFrame],
+  imports: [CommentBox, ScopeFrame],
   providers: [provideHotkeys({ scope: 'document' })],
   template: `
     <app-scope-frame scope="document">
@@ -174,8 +163,9 @@ export class CommentBox {
         <h2>Nested scopes</h2>
         <p>
           The document and its comment box both register
-          <app-key hotkey="Mod+S" />. The comment box is nested, so it wins
-          while it is mounted. Hide it and the document handles the key again.
+          <kbd>{{ formatForDisplay('Mod+S') }}</kbd
+          >. The comment box is nested, so it wins while it is mounted. Hide it
+          and the document handles the key again.
         </p>
         <label>
           <input
@@ -193,6 +183,7 @@ export class CommentBox {
   `,
 })
 export class NestedDemo {
+  readonly formatForDisplay = injectFormatForDisplay()
   readonly showComments = signal(true)
 
   constructor() {
@@ -246,7 +237,7 @@ export class FolderPane {
 @Component({
   selector: 'app-tabs-demo',
   standalone: true,
-  imports: [FolderPane, Key, ScopeFrame],
+  imports: [FolderPane, ScopeFrame],
   providers: [provideHotkeys({ scope: 'mail' })],
   template: `
     <app-scope-frame scope="mail">
@@ -254,27 +245,38 @@ export class FolderPane {
         <h2>Enabled scopes</h2>
         <p>
           All three folders stay in the page and register
-          <app-key hotkey="Alt+N" />. Only the selected folder's provider is
-          <code>enabled</code>, so the key adds to that one. Switch with
-          <app-key hotkey="Alt+1" />, <app-key hotkey="Alt+2" />, and
-          <app-key hotkey="Alt+3" />.
+          <kbd>{{ formatForDisplay('Alt+N') }}</kbd
+          >. Only the selected folder's provider is <code>enabled</code>, so the
+          key adds to that one. Switch with
+          <kbd>{{ formatForDisplay('Alt+1') }}</kbd
+          >, <kbd>{{ formatForDisplay('Alt+2') }}</kbd
+          >, and <kbd>{{ formatForDisplay('Alt+3') }}</kbd
+          >.
         </p>
         <div class="folders">
-          @for (name of folders; track name) {
-            <app-folder-pane
-              [name]="name"
-              [current]="current() === name"
-              (selected)="current.set(name)"
-            />
-          }
+          <app-folder-pane
+            name="Inbox"
+            [current]="current() === 'Inbox'"
+            (selected)="current.set('Inbox')"
+          />
+          <app-folder-pane
+            name="Archive"
+            [current]="current() === 'Archive'"
+            (selected)="current.set('Archive')"
+          />
+          <app-folder-pane
+            name="Spam"
+            [current]="current() === 'Spam'"
+            (selected)="current.set('Spam')"
+          />
         </div>
       </section>
     </app-scope-frame>
   `,
 })
 export class TabsDemo {
-  readonly folders = ['Inbox', 'Archive', 'Spam'] as const
-  readonly current = signal<(typeof this.folders)[number]>('Inbox')
+  readonly formatForDisplay = injectFormatForDisplay()
+  readonly current = signal('Inbox')
 
   constructor() {
     injectHotkey('Alt+[Digit1]', () => this.current.set('Inbox'))
@@ -291,19 +293,20 @@ export class TabsDemo {
 @Component({
   selector: 'app-steps',
   standalone: true,
-  imports: [Key, ScopeFrame],
+  imports: [ScopeFrame],
   providers: [provideHotkeys({ scope: 'dialog-steps' })],
   template: `
     <app-scope-frame scope="dialog-steps">
       <div class="panel">
-        Step {{ step() }} of 3. <app-key hotkey="Alt+N" /> moves to the next
-        step. It is in the nested <code>dialog-steps</code> scope, so it still
-        works, and it takes the key from the suspended folders.
+        Step {{ step() }} of 3. <kbd>{{ formatForDisplay('Alt+N') }}</kbd> moves
+        to the next step. It is in the nested <code>dialog-steps</code> scope,
+        so it still works, and it takes the key from the suspended folders.
       </div>
     </app-scope-frame>
   `,
 })
 export class Steps {
+  readonly formatForDisplay = injectFormatForDisplay()
   readonly step = signal(1)
 
   constructor() {
@@ -323,7 +326,7 @@ export class Steps {
 @Component({
   selector: 'app-exclusive-dialog',
   standalone: true,
-  imports: [Key, ScopeFrame, Steps],
+  imports: [ScopeFrame, Steps],
   providers: [
     provideHotkeys({
       scope: 'dialog',
@@ -342,9 +345,10 @@ export class Steps {
         <app-scope-frame scope="dialog" [exclusive]="exclusive()">
           <h2>Exclusive dialog</h2>
           <p>
-            <app-key hotkey="Mod+S" /> saves this dialog instead of the
-            document. <app-key hotkey="Escape" /> closes it. The folder hotkeys
-            are suspended, and so is anything you did not allow above.
+            <kbd>{{ formatForDisplay('Mod+S') }}</kbd> saves this dialog instead
+            of the document. <kbd>{{ formatForDisplay('Escape') }}</kbd> closes
+            it. The folder hotkeys are suspended, and so is anything you did not
+            allow above.
           </p>
           <app-steps />
           <div class="actions">
@@ -357,7 +361,8 @@ export class Steps {
   `,
 })
 export class ExclusiveDialog implements OnInit, OnDestroy {
-  readonly exclusive = input.required<ExclusiveOption>()
+  readonly formatForDisplay = injectFormatForDisplay()
+  readonly exclusive = input.required<ActivateHotkeyScopeOptions['exclusive']>()
   readonly closed = output()
   readonly saved = output()
   readonly #element = inject(ElementRef<HTMLElement>)
@@ -379,7 +384,7 @@ export class ExclusiveDialog implements OnInit, OnDestroy {
 @Component({
   selector: 'app-dialog-demo',
   standalone: true,
-  imports: [ExclusiveDialog, Key, ScopeFrame],
+  imports: [ExclusiveDialog, ScopeFrame],
   providers: [provideHotkeys({ scope: 'settings' })],
   template: `
     <app-scope-frame scope="settings">
@@ -404,7 +409,7 @@ export class ExclusiveDialog implements OnInit, OnDestroy {
           }
         </fieldset>
         <button (click)="open.set(true)">
-          Open dialog <app-key hotkey="Alt+D" />
+          Open dialog <kbd>{{ formatForDisplay('Alt+D') }}</kbd>
         </button>
         @if (open()) {
           <app-exclusive-dialog
@@ -418,10 +423,11 @@ export class ExclusiveDialog implements OnInit, OnDestroy {
   `,
 })
 export class DialogDemo {
+  readonly formatForDisplay = injectFormatForDisplay()
   readonly allowOptions = ['global', 'palette'] as const
   readonly open = signal(false)
   readonly allow = signal<Array<string>>(['palette'])
-  readonly exclusive = computed<ExclusiveOption>(() =>
+  readonly exclusive = computed(() =>
     this.allow().length > 0 ? { allow: this.allow() } : true,
   )
   readonly #activity = inject(Activity)
@@ -450,13 +456,12 @@ export class DialogDemo {
 @Component({
   selector: 'app-activity-log',
   standalone: true,
-  imports: [Key],
   template: `
     <section class="demo-section">
       <h2>Activity</h2>
       <p>
-        <app-key hotkey="Alt+L" /> clears the log. No scoped provider is above
-        it, so it is in the <code>global</code> scope.
+        <kbd>{{ formatForDisplay('Alt+L') }}</kbd> clears the log. No scoped
+        provider is above it, so it is in the <code>global</code> scope.
       </p>
       <div class="log">
         @for (entry of activity.entries(); track entry.id) {
@@ -472,6 +477,7 @@ export class DialogDemo {
   `,
 })
 export class ActivityLog {
+  readonly formatForDisplay = injectFormatForDisplay()
   readonly activity = inject(Activity)
 
   constructor() {

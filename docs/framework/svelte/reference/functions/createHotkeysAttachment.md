@@ -9,7 +9,7 @@ title: createHotkeysAttachment
 function createHotkeysAttachment(hotkeys, commonOptions?): Attachment<HTMLElement>;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/createHotkeys.svelte.ts:165](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkeys.svelte.ts#L165)
+Defined in: [packages/svelte-hotkeys/src/createHotkeys.svelte.ts:217](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkeys.svelte.ts#L217)
 
 Create an attachment for element-scoped hotkeys: chords, sequences, and app
 hotkeys listen on the attached element.

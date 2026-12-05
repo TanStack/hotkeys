@@ -37,5 +37,3 @@ export function useActivity(): Activity {
   if (!activity) throw new Error('Missing provideActivity')
   return activity
 }
-
-export type ExclusiveOption = boolean | { allow: ReadonlyArray<string> }

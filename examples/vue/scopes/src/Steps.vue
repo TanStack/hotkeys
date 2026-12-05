@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { useHotkey } from '@tanstack/vue-hotkeys'
+import { useFormatForDisplay, useHotkey } from '@tanstack/vue-hotkeys'
 import { ref } from 'vue'
-import Key from './Key.vue'
 import { useActivity } from './activity'
+
+const formatForDisplay = useFormatForDisplay()
 
 // Nested in the exclusive scope, so it stays active without being allowed.
 const { log } = useActivity()
@@ -15,8 +16,8 @@ useHotkey('Alt+[KeyN]', () => {
 
 <template>
   <div class="panel">
-    Step {{ step }} of 3. <Key hotkey="Alt+N" /> moves to the next step. It is
-    in the nested <code>dialog-steps</code> scope, so it still works, and it
-    takes the key from the suspended folders.
+    Step {{ step }} of 3. <kbd>{{ formatForDisplay('Alt+N') }}</kbd> moves to
+    the next step. It is in the nested <code>dialog-steps</code> scope, so it
+    still works, and it takes the key from the suspended folders.
   </div>
 </template>

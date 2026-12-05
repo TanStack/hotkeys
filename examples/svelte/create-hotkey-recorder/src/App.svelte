@@ -6,7 +6,6 @@
     getHotkeyRegistrations,
   } from '@tanstack/svelte-hotkeys'
   import ShortcutListItem from './ShortcutListItem.svelte'
-  import type { Hotkey } from '@tanstack/svelte-hotkeys'
   import type { Shortcut } from './types'
 
   const formatForDisplay = getFormatForDisplay()
@@ -60,7 +59,7 @@
   let draftDescription = $state('')
 
   const recorder = createHotkeyRecorder({
-    onRecord: (hotkey: Hotkey) => {
+    onRecord: (hotkey) => {
       if (editingId) {
         shortcuts = shortcuts.map((s) =>
           s.id === editingId
@@ -73,7 +72,7 @@
     onCancel: () => {
       if (editingId) {
         const shortcut = shortcuts.find((s) => s.id === editingId)
-        if (shortcut && shortcut.hotkey === '') {
+        if (shortcut && shortcut.hotkey === null) {
           shortcuts = shortcuts.filter((s) => s.id !== editingId)
         }
       }
@@ -85,7 +84,7 @@
           s.id === editingId
             ? {
                 ...s,
-                hotkey: '' as Hotkey | '',
+                hotkey: null,
                 name: draftName,
                 description: draftDescription,
               }
@@ -98,22 +97,17 @@
 
   let isRecording = $derived(recorder.isRecording)
 
-  // Register all shortcuts with meta
+  // Register all shortcuts with meta. A null hotkey registers nothing.
   createHotkeys(() =>
-    shortcuts
-      .filter((s) => s.hotkey !== '')
-      .map((s) => ({
-        hotkey: s.hotkey as Hotkey,
-        callback: () => {
-          console.log(`${s.name} triggered:`, s.hotkey)
-        },
-        options: {
-          meta: {
-            name: s.name,
-            description: s.description,
-          },
-        },
-      })),
+    shortcuts.map((s) => ({
+      hotkey: s.hotkey,
+      callback: () => {
+        console.log(`${s.name} triggered:`, s.hotkey)
+      },
+      options: {
+        meta: { name: s.name, description: s.description },
+      },
+    })),
   )
 
   function handleEdit(id: string) {
@@ -150,7 +144,7 @@
       id: createId(),
       name: '',
       description: '',
-      hotkey: '',
+      hotkey: null,
     }
     shortcuts = [...shortcuts, newShortcut]
     editingId = newShortcut.id

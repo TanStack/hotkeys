@@ -20,7 +20,8 @@ interface Shortcut {
   id: string
   name: string
   description: string
-  hotkey: Hotkey | ''
+  /** null when unassigned */
+  hotkey: Hotkey | null
 }
 
 let nextId = 0
@@ -85,7 +86,7 @@ class App {
   private hotkeysScope = createHotkeysScope()
 
   usage0 =
-    'const recorder = createHotkeyRecorder(scope, {\n  onRecord: (value) => this.updateShortcut(value),\n  onCancel: () => this.cancelEditing(),\n  onClear: () => this.clearShortcut(),\n})\nscope.createHotkeys(() => this.definitions)\nconst registrations = scope.createHotkeyRegistrations()\nrecorder.startRecording()'
+    'const recorder = createHotkeyRecorder(scope, {\n  onRecord: (value) => this.updateShortcut(value),\n  onCancel: () => this.cancelEditing(),\n  onClear: () => this.clearShortcut(),\n})\nscope.createHotkeys(() =>\n  this.shortcuts.map((s) => ({\n    hotkey: s.hotkey,\n    callback: () => this.run(s.id),\n    options: { meta: { name: s.name, description: s.description } },\n  })),\n)\nconst registrations = scope.createHotkeyRegistrations()\nrecorder.startRecording()'
   shortcuts: Array<Shortcut> = INITIAL_SHORTCUTS
   editingId: string | null = null
   draftName = ''
@@ -130,7 +131,7 @@ class App {
       id: createId(),
       name: '',
       description: '',
-      hotkey: '',
+      hotkey: null,
     }
     this.shortcuts = [...this.shortcuts, newShortcut]
     this.editingId = newShortcut.id
@@ -148,7 +149,7 @@ class App {
     this.handleDelete = this.handleDelete.bind(this)
     this.handleCreateNew = this.handleCreateNew.bind(this)
     this.recorder = createHotkeyRecorder(this.hotkeysScope, {
-      onRecord: (hotkey: Hotkey) => {
+      onRecord: (hotkey) => {
         if (this.editingId) {
           this.shortcuts = this.shortcuts.map((s) =>
             s.id === this.editingId
@@ -167,7 +168,7 @@ class App {
         if (this.editingId) {
           this.shortcuts = (() => {
             const shortcut = this.shortcuts.find((s) => s.id === this.editingId)
-            if (shortcut && shortcut.hotkey === '') {
+            if (shortcut && shortcut.hotkey === null) {
               return this.shortcuts.filter((s) => s.id !== this.editingId)
             }
             return this.shortcuts
@@ -181,7 +182,7 @@ class App {
             s.id === this.editingId
               ? {
                   ...s,
-                  hotkey: '',
+                  hotkey: null,
                   name: this.draftName,
                   description: this.draftDescription,
                 }
@@ -191,21 +192,17 @@ class App {
         }
       },
     })
+    // Register all shortcuts with meta. A null hotkey registers nothing.
     this.hotkeysScope.createHotkeys(() =>
-      this.shortcuts
-        .filter((s) => s.hotkey !== '')
-        .map((s) => ({
-          hotkey: s.hotkey as Hotkey,
-          callback: () => {
-            console.log(`${s.name} triggered:`, s.hotkey)
-          },
-          options: {
-            meta: {
-              name: s.name,
-              description: s.description,
-            },
-          },
-        })),
+      this.shortcuts.map((s) => ({
+        hotkey: s.hotkey,
+        callback: () => {
+          console.log(`${s.name} triggered:`, s.hotkey)
+        },
+        options: {
+          meta: { name: s.name, description: s.description },
+        },
+      })),
     )
   }
   destroy() {

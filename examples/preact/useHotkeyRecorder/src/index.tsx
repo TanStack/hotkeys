@@ -18,7 +18,8 @@ interface Shortcut {
   id: string
   name: string
   description: string
-  hotkey: Hotkey | ''
+  /** null when unassigned */
+  hotkey: Hotkey | null
 }
 
 let nextId = 0
@@ -77,7 +78,7 @@ function App() {
   const [draftDescription, setDraftDescription] = React.useState('')
 
   const recorder = useHotkeyRecorder({
-    onRecord: (hotkey: Hotkey) => {
+    onRecord: (hotkey) => {
       if (editingId) {
         setShortcuts((prev) =>
           prev.map((s) =>
@@ -94,7 +95,7 @@ function App() {
       if (editingId) {
         setShortcuts((prev) => {
           const shortcut = prev.find((s) => s.id === editingId)
-          if (shortcut && shortcut.hotkey === '') {
+          if (shortcut && shortcut.hotkey === null) {
             return prev.filter((s) => s.id !== editingId)
           }
           return prev
@@ -109,7 +110,7 @@ function App() {
             s.id === editingId
               ? {
                   ...s,
-                  hotkey: '',
+                  hotkey: null,
                   name: draftName,
                   description: draftDescription,
                 }
@@ -123,22 +124,17 @@ function App() {
 
   const isRecording = recorder.isRecording
 
-  // Register all shortcuts with meta
+  // Register all shortcuts with meta. A null hotkey registers nothing.
   useHotkeys(
-    shortcuts
-      .filter((s) => s.hotkey !== '')
-      .map((s) => ({
-        hotkey: s.hotkey as Hotkey,
-        callback: () => {
-          console.log(`${s.name} triggered:`, s.hotkey)
-        },
-        options: {
-          meta: {
-            name: s.name,
-            description: s.description,
-          },
-        },
-      })),
+    shortcuts.map((s) => ({
+      hotkey: s.hotkey,
+      callback: () => {
+        console.log(`${s.name} triggered:`, s.hotkey)
+      },
+      options: {
+        meta: { name: s.name, description: s.description },
+      },
+    })),
   )
 
   const handleEdit = (id: string) => {
@@ -179,7 +175,7 @@ function App() {
       id: createId(),
       name: '',
       description: '',
-      hotkey: '',
+      hotkey: null,
     }
     setShortcuts((prev) => [...prev, newShortcut])
     setEditingId(newShortcut.id)

@@ -62,119 +62,96 @@ export class MyApp extends LitElement {
     super()
 
     // Scoped hotkeys read their target from a ref. A null target skips
-    // registration until the element renders.
-    const sidebar = () => ({ target: this.sidebarRef.value })
-    const editor = () => ({ target: this.editorRef.value })
-    const modal = () => ({
-      target: this.modalOpen ? this.modalRef.value : null,
+    // registration until the element renders. Each controller adds itself to
+    // this element.
+    new HotkeyController(
+      this,
+      'Mod+B',
+      () => {
+        this.lastHotkey = 'Mod+B'
+        this.sidebarShortcutCount++
+        alert(
+          'Sidebar shortcut triggered! This only works when the sidebar area is focused.',
+        )
+      },
+      () => ({ target: this.sidebarRef.value }),
+    )
+    new HotkeyController(
+      this,
+      'Mod+N',
+      () => {
+        this.lastHotkey = 'Mod+N'
+        this.sidebarShortcutCount++
+      },
+      () => ({ target: this.sidebarRef.value }),
+    )
+
+    new HotkeyController(
+      this,
+      'Mod+S',
+      () => {
+        this.lastHotkey = 'Mod+S'
+        this.editorShortcutCount++
+        alert(
+          `Editor content saved: "${this.editorContent.substring(0, 50)}${this.editorContent.length > 50 ? '...' : ''}"`,
+        )
+      },
+      () => ({ target: this.editorRef.value }),
+    )
+    new HotkeyController(
+      this,
+      'Mod+/',
+      () => {
+        this.lastHotkey = 'Mod+/'
+        this.editorShortcutCount++
+        this.editorContent += '\n// Comment added via shortcut'
+      },
+      () => ({ target: this.editorRef.value }),
+    )
+    new HotkeyController(
+      this,
+      'Mod+K',
+      () => {
+        this.lastHotkey = 'Mod+K'
+        this.editorShortcutCount++
+        this.editorContent = ''
+      },
+      () => ({ target: this.editorRef.value }),
+    )
+    new HotkeyController(this, 'J', () => {
+      this.lastHotkey = 'J'
+      this.editorShortcutCount++
     })
 
-    this.addController(
-      new HotkeyController(
-        this,
-        'Mod+B',
-        () => {
-          this.lastHotkey = 'Mod+B'
-          this.sidebarShortcutCount++
-          alert(
-            'Sidebar shortcut triggered! This only works when the sidebar area is focused.',
-          )
-        },
-        sidebar,
-      ),
+    new HotkeyController(
+      this,
+      'Escape',
+      () => {
+        this.lastHotkey = 'Escape'
+        this.modalShortcutCount++
+        this.modalOpen = false
+      },
+      () => ({ target: this.modalOpen ? this.modalRef.value : null }),
     )
-    this.addController(
-      new HotkeyController(
-        this,
-        'Mod+N',
-        () => {
-          this.lastHotkey = 'Mod+N'
-          this.sidebarShortcutCount++
-        },
-        sidebar,
-      ),
+    new HotkeyController(
+      this,
+      'Mod+Enter',
+      () => {
+        this.lastHotkey = 'Mod+Enter'
+        this.modalShortcutCount++
+        alert('Modal submit shortcut!')
+      },
+      () => ({ target: this.modalOpen ? this.modalRef.value : null }),
     )
 
-    this.addController(
-      new HotkeyController(
-        this,
-        'Mod+S',
-        () => {
-          this.lastHotkey = 'Mod+S'
-          this.editorShortcutCount++
-          alert(
-            `Editor content saved: "${this.editorContent.substring(0, 50)}${this.editorContent.length > 50 ? '...' : ''}"`,
-          )
-        },
-        editor,
-      ),
-    )
-    this.addController(
-      new HotkeyController(
-        this,
-        'Mod+/',
-        () => {
-          this.lastHotkey = 'Mod+/'
-          this.editorShortcutCount++
-          this.editorContent += '\n// Comment added via shortcut'
-        },
-        editor,
-      ),
-    )
-    this.addController(
-      new HotkeyController(
-        this,
-        'Mod+K',
-        () => {
-          this.lastHotkey = 'Mod+K'
-          this.editorShortcutCount++
-          this.editorContent = ''
-        },
-        editor,
-      ),
-    )
-    this.addController(
-      new HotkeyController(this, 'J', () => {
-        this.lastHotkey = 'J'
-        this.editorShortcutCount++
-      }),
-    )
-
-    this.addController(
-      new HotkeyController(
-        this,
-        'Escape',
-        () => {
-          this.lastHotkey = 'Escape'
-          this.modalShortcutCount++
-          this.modalOpen = false
-        },
-        modal,
-      ),
-    )
-    this.addController(
-      new HotkeyController(
-        this,
-        'Mod+Enter',
-        () => {
-          this.lastHotkey = 'Mod+Enter'
-          this.modalShortcutCount++
-          alert('Modal submit shortcut!')
-        },
-        modal,
-      ),
-    )
-
-    this.addController(
-      new HotkeyController(
-        this,
-        'Mod+E',
-        (_event, { hotkey }) => {
-          this.lastHotkey = hotkey
-          alert('This hotkey can be toggled!')
-        },
-        () => ({ enabled: this.enabled }),
-      ),
+    new HotkeyController(
+      this,
+      'Mod+E',
+      (_event, { hotkey }) => {
+        this.lastHotkey = hotkey
+        alert('This hotkey can be toggled!')
+      },
+      () => ({ enabled: this.enabled }),
     )
   }
 
@@ -248,12 +225,7 @@ private conditional = new HotkeyController(
   'Mod+E',
   () => alert('This hotkey can be toggled!'),
   () => ({ enabled: this.enabled }),
-)
-
-constructor() {
-  super()
-  this.addController(this.conditional)
-}`}</pre>
+)`}</pre>
         </section>
 
         <section class="demo-section">
@@ -529,33 +501,28 @@ ${`@hotkey('Mod+Enter', () => submitForm())
 
           <pre class="code-block">
 ${`// Scoped to a ref. A null target waits until the element renders.
-this.addController(
-  new HotkeyController(
-    this,
-    'Mod+B',
-    () => console.log('Sidebar shortcut!'),
-    () => ({ target: this.sidebarRef.value }),
-  ),
+// The controller adds itself to the element.
+new HotkeyController(
+  this,
+  'Mod+B',
+  () => console.log('Sidebar shortcut!'),
+  () => ({ target: this.sidebarRef.value }),
 )
 
 // Scoped to a modal: registered only while it is open
-this.addController(
-  new HotkeyController(
-    this,
-    'Escape',
-    () => (this.modalOpen = false),
-    () => ({ target: this.modalOpen ? this.modalRef.value : null }),
-  ),
+new HotkeyController(
+  this,
+  'Escape',
+  () => (this.modalOpen = false),
+  () => ({ target: this.modalOpen ? this.modalRef.value : null }),
 )
 
 // Scoped to an editor
-this.addController(
-  new HotkeyController(
-    this,
-    'Mod+S',
-    () => saveEditorContent(),
-    () => ({ target: this.editorRef.value }),
-  ),
+new HotkeyController(
+  this,
+  'Mod+S',
+  () => saveEditorContent(),
+  () => ({ target: this.editorRef.value }),
 )`}</pre>
         </section>
       </main>

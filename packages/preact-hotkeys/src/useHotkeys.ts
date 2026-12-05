@@ -6,7 +6,11 @@ import {
 import { useLayoutEffect, useRef } from 'preact/hooks'
 import { useHotkeysContext } from './HotkeysProvider'
 import { useAppHotkeysStoreState } from './_appHotkeysStore'
-import type { AdapterHotkeyDefinition } from '@tanstack/hotkeys/adapter'
+import type {
+  AdapterHotkeyDefinition,
+  AdapterHotkeyDefinitionInput,
+  AdapterHotkeyInput,
+} from '@tanstack/hotkeys/adapter'
 import type { UseHotkeyCommonOptions, UseHotkeyTarget } from './useHotkey'
 
 /**
@@ -14,6 +18,30 @@ import type { UseHotkeyCommonOptions, UseHotkeyTarget } from './useHotkey'
  * `timeout`; hotkeys of unknown kind accept only shared options.
  */
 export type UseHotkeyDefinition = AdapterHotkeyDefinition<UseHotkeyTarget>
+
+/**
+ * Checks one hotkey for `useHotkeys` as `useHotkey` checks its arguments, and
+ * returns it unchanged. In an array, a hotkey object is checked only when it
+ * is written inline, and it takes the options of both kinds. Here the hotkey
+ * can be a variable, a key no hotkey object has is a type error, and the
+ * callback context and the options follow the kind of the hotkey.
+ *
+ * @example
+ * ```tsx
+ * const play = defineHotkey({
+ *   hotkey: { default: 'Space', alternates: ['K'] },
+ *   callback: () => togglePlay(),
+ *   options: { requireReset: true },
+ * })
+ *
+ * useHotkeys([play])
+ * ```
+ */
+export function defineHotkey<const T extends AdapterHotkeyInput>(
+  definition: AdapterHotkeyDefinitionInput<T, UseHotkeyTarget>,
+): Readonly<UseHotkeyDefinition> {
+  return definition as never
+}
 
 /**
  * Preact hook for registering several hotkeys at once: chords, sequences, and

@@ -6,7 +6,6 @@ import {
 } from '@tanstack/alpine-hotkeys'
 import Alpine from 'alpinejs'
 import type {
-  AlpineHotkeyDefinition,
   Hotkey,
   HotkeyIssue,
   HotkeyRegistrationsResult,
@@ -173,25 +172,12 @@ class DynamicHotkeysDemo {
 
   formatForDisplay = this.hotkeysScope.createFormatForDisplay()
   usage0 =
-    'scope.createHotkeys(() => this.shortcuts.map((shortcut) => ({\n  hotkey: shortcut.hotkey,\n  callback: () => this.runShortcut(shortcut.id),\n  options: { meta: { name: shortcut.label, description: shortcut.description } },\n})))'
+    'scope.createHotkeys(() =>\n  this.shortcuts.map((s) => ({\n    hotkey: s.hotkey,\n    callback: s.action,\n    options: { meta: { name: s.label, description: s.description } },\n  })),\n)'
   shortcuts: Array<DynamicShortcut> = DEFAULT_SHORTCUTS
   newHotkey = ''
   newLabel = ''
   newDescription = ''
   error = ''
-  get definitions(): Array<AlpineHotkeyDefinition> {
-    return this.shortcuts.map((s) => ({
-      hotkey: s.hotkey,
-      callback: () => {
-        this.shortcuts = this.shortcuts.map((item) =>
-          item.id === s.id ? { ...item, count: item.count + 1 } : item,
-        )
-      },
-      options: {
-        meta: { name: s.label, description: s.description },
-      },
-    }))
-  }
   addShortcut() {
     const trimmed = this.newHotkey.trim()
     if (!this.newLabel.trim()) return
@@ -224,7 +210,19 @@ class DynamicHotkeysDemo {
   init() {
     this.addShortcut = this.addShortcut.bind(this)
     this.removeShortcut = this.removeShortcut.bind(this)
-    this.hotkeysScope.createHotkeys(() => this.definitions)
+    this.hotkeysScope.createHotkeys(() =>
+      this.shortcuts.map((s) => ({
+        hotkey: s.hotkey,
+        callback: () => {
+          this.shortcuts = this.shortcuts.map((item) =>
+            item.id === s.id ? { ...item, count: item.count + 1 } : item,
+          )
+        },
+        options: {
+          meta: { name: s.label, description: s.description },
+        },
+      })),
+    )
   }
   destroy() {
     this.hotkeysScope.destroy()

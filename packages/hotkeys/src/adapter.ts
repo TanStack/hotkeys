@@ -50,6 +50,8 @@ import type {
   HotkeyChord,
   HotkeyMeta,
   HotkeySequence,
+  IfTypeParameter,
+  KnownHotkey,
   PlatformHotkeyEntries,
   PlatformHotkeys,
   RegisterableHotkey,
@@ -279,6 +281,37 @@ export type AdapterAppHotkeyOptions<T extends AppHotkey, TTarget> = [
   : [T['defaultHotkey']] extends [HotkeyChord | PlatformHotkeys<HotkeyChord>]
     ? AdapterChordOptions<TTarget>
     : AdapterCommonOptions<TTarget>
+
+/**
+ * What an adapter's `defineHotkey` takes: one hotkey for an API such as
+ * `useHotkeys`, checked as the adapter's hotkey function checks its
+ * arguments. The callback context and the options follow the kind of the
+ * hotkey. Where `T` is a wrapper's type parameter, the hotkey is not checked
+ * and the options are the ones every kind shares.
+ */
+export interface AdapterHotkeyDefinitionInput<
+  T extends AdapterHotkeyInput,
+  TTarget,
+> {
+  /** A chord, a sequence, a hotkey object, or an app hotkey */
+  hotkey: IfTypeParameter<
+    T,
+    AdapterWrapperHotkey,
+    KnownHotkey<T, T | null | undefined>
+  >
+  /** The function to call when the hotkey is pressed */
+  callback: HotkeyCallback<
+    IfTypeParameter<T, HotkeyCallbackContext, AdapterCallbackContextFor<T>>
+  >
+  /** Per-hotkey options (merged on top of common options) */
+  options?: IfTypeParameter<
+    T,
+    AdapterHotkeyOptions<TTarget>,
+    [T] extends [AppHotkey]
+      ? AdapterAppHotkeyOptions<Extract<T, AppHotkey>, TTarget>
+      : AdapterOptionsFor<T, TTarget>
+  >
+}
 
 /**
  * One hotkey and its callback for adapter APIs such as `useHotkeys`. Chords

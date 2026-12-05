@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { ExclusiveOption } from './activity'
+import type { ActivateHotkeyScopeOptions } from '@tanstack/vue-hotkeys'
 
 /** The box alone, for content rendered apart from its provider, such as a dialog. */
 const props = withDefaults(
   defineProps<{
     scope?: string
-    exclusive?: ExclusiveOption
+    exclusive?: ActivateHotkeyScopeOptions['exclusive']
     enabled?: boolean
   }>(),
   // Undefined, not false, so the label only shows props that were passed.

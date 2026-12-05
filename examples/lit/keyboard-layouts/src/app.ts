@@ -1,11 +1,8 @@
-import {
-  FormatForDisplayController,
-  HotkeyController,
-} from '@tanstack/lit-hotkeys'
+import { FormatForDisplayController, hotkey } from '@tanstack/lit-hotkeys'
 import { LitElement, css, html, unsafeCSS } from 'lit'
 import { customElement, state } from 'lit/decorators.js'
 import appStyles from './index.css?raw'
-import type { GermanKeys, Hotkey, UsKeys } from '@tanstack/lit-hotkeys'
+import type { GermanKeys, UsKeys } from '@tanstack/lit-hotkeys'
 
 // Hotkey strings accept the keys that US and German keyboards type. Without
 // this, only US keys type-check, and `Mod+Ö` is an error. This changes types
@@ -15,27 +12,6 @@ declare module '@tanstack/lit-hotkeys' {
     keys: UsKeys | GermanKeys
   }
 }
-
-interface Shortcut {
-  hotkey: Hotkey
-  name: string
-}
-
-// These type-check because German keys are registered above.
-const germanShortcuts: Array<Shortcut> = [
-  { hotkey: 'Mod+Ö', name: 'Toggle comment' },
-  { hotkey: 'Mod+Shift+Ä', name: 'Add annotation' },
-  { hotkey: 'ß', name: 'Toggle sidebar' },
-  { hotkey: '§', name: 'Show sections' },
-]
-
-// A to Z, 0 to 9, named keys, and physical codes type-check under every
-// registration, and fire on every layout.
-const everyLayoutShortcuts: Array<Shortcut> = [
-  { hotkey: 'Mod+K', name: 'Open command palette' },
-  { hotkey: 'Alt+[Digit1]', name: 'Go to the first tab' },
-  { hotkey: 'Escape', name: 'Clear' },
-]
 
 const usage = `import { hotkey } from '@tanstack/lit-hotkeys'
 import type { GermanKeys, UsKeys } from '@tanstack/lit-hotkeys'
@@ -78,49 +54,51 @@ export class MyApp extends LitElement {
     unsafeCSS(appStyles),
   ]
 
-  @state() private counts: Record<string, number> = {}
-  @state() private lastFired: Hotkey | null = null
+  @state() private lastFired = ''
 
   private formatForDisplay = new FormatForDisplayController(this)
 
-  constructor() {
-    super()
-
-    for (const { hotkey, name } of [
-      ...germanShortcuts,
-      ...everyLayoutShortcuts,
-    ]) {
-      // The controller adds itself to this element.
-      new HotkeyController(this, hotkey, () => {
-        this.counts = { ...this.counts, [name]: (this.counts[name] ?? 0) + 1 }
-        this.lastFired = hotkey
-      })
-    }
+  // These type-check because German keys are registered above.
+  @hotkey('Mod+Ö')
+  toggleComment() {
+    this.lastFired = 'Toggle comment'
   }
 
-  private rows(shortcuts: Array<Shortcut>) {
-    return html`
-      <div class="hotkey-list">
-        ${shortcuts.map(
-          (shortcut) => html`
-            <div
-              class="hotkey-row ${
-                this.lastFired === shortcut.hotkey ? 'fired' : ''
-              }"
-            >
-              <span>
-                <kbd>${this.formatForDisplay.format(shortcut.hotkey)}</kbd>
-                ${shortcut.name}
-              </span>
-              <span class="count">${this.counts[shortcut.name] ?? 0}×</span>
-            </div>
-          `,
-        )}
-      </div>
-    `
+  @hotkey('Mod+Shift+Ä')
+  addAnnotation() {
+    this.lastFired = 'Add annotation'
+  }
+
+  @hotkey('ß')
+  toggleSidebar() {
+    this.lastFired = 'Toggle sidebar'
+  }
+
+  @hotkey('§')
+  showSections() {
+    this.lastFired = 'Show sections'
+  }
+
+  // A to Z, 0 to 9, named keys, and physical codes type-check under every
+  // registration, and fire on every layout.
+  @hotkey('Mod+K')
+  openCommandPalette() {
+    this.lastFired = 'Open command palette'
+  }
+
+  @hotkey('Alt+[Digit1]')
+  goToFirstTab() {
+    this.lastFired = 'Go to the first tab'
+  }
+
+  @hotkey('Escape')
+  clear() {
+    this.lastFired = ''
   }
 
   render() {
+    const formatForDisplay = this.formatForDisplay.format
+
     return html`
       <div class="app">
         <header>
@@ -133,17 +111,49 @@ export class MyApp extends LitElement {
         </header>
 
         <main>
+          <p role="status" class="note">
+            ${
+              this.lastFired
+                ? `Last fired: ${this.lastFired}`
+                : 'Press a hotkey below.'
+            }
+          </p>
+
           <section class="demo-section">
             <h2>German keys</h2>
             <p class="note">
               Switch your keyboard layout to German to press these.
             </p>
-            ${this.rows(germanShortcuts)}
+            <div class="hotkey-list">
+              <div class="hotkey-row">
+                <kbd>${formatForDisplay('Mod+Ö')}</kbd> Toggle comment
+              </div>
+              <div class="hotkey-row">
+                <kbd>${formatForDisplay('Mod+Shift+Ä')}</kbd> Add annotation
+              </div>
+              <div class="hotkey-row">
+                <kbd>${formatForDisplay('ß')}</kbd> Toggle sidebar
+              </div>
+              <div class="hotkey-row">
+                <kbd>${formatForDisplay('§')}</kbd> Show sections
+              </div>
+            </div>
           </section>
 
           <section class="demo-section">
             <h2>Keys on every layout</h2>
-            ${this.rows(everyLayoutShortcuts)}
+            <div class="hotkey-list">
+              <div class="hotkey-row">
+                <kbd>${formatForDisplay('Mod+K')}</kbd> Open command palette
+              </div>
+              <div class="hotkey-row">
+                <kbd>${formatForDisplay('Alt+[Digit1]')}</kbd> Go to the first
+                tab
+              </div>
+              <div class="hotkey-row">
+                <kbd>${formatForDisplay('Escape')}</kbd> Clear
+              </div>
+            </div>
           </section>
 
           <section class="demo-section">

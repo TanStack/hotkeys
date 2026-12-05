@@ -4,7 +4,7 @@ import {
   injectHotkeyRegistrations,
   injectHotkeys,
 } from '@tanstack/angular-hotkeys'
-import type { Hotkey, InjectHotkeyDefinition } from '@tanstack/angular-hotkeys'
+import type { Hotkey } from '@tanstack/angular-hotkeys'
 
 interface DynamicShortcut {
   id: number
@@ -23,7 +23,7 @@ export class AppComponent {
   readonly formatForDisplay = injectFormatForDisplay()
 
   // Basic demo
-  log = signal<string[]>([])
+  log = signal<Array<string>>([])
   saveCount = signal(0)
   undoCount = signal(0)
   redoCount = signal(0)
@@ -34,7 +34,7 @@ export class AppComponent {
 
   // Dynamic demo
   nextId = 0
-  shortcuts = signal<DynamicShortcut[]>([
+  shortcuts = signal<Array<DynamicShortcut>>([
     {
       id: this.nextId++,
       hotkey: 'Shift+A',
@@ -139,7 +139,7 @@ export class AppComponent {
 
     // Dynamic hotkeys with meta
     injectHotkeys(() =>
-      this.shortcuts().map((s): InjectHotkeyDefinition => ({
+      this.shortcuts().map((s) => ({
         hotkey: s.hotkey,
         callback: () => {
           this.shortcuts.update((prev) =>

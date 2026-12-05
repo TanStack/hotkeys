@@ -5,7 +5,6 @@ import { render } from 'preact'
 import './index.css'
 
 function App() {
-  // const isModHeld = useKeyHold('')
   const isShiftHeld = useKeyHold('Shift')
   const isControlHeld = useKeyHold('Control')
   const isAltHeld = useKeyHold('Alt')

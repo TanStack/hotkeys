@@ -4,14 +4,14 @@ import { tracked } from '@glimmer/tracking'
 import { on } from '@ember/modifier'
 
 import {
+  defineHotkey,
   useFormatForDisplay,
-  useHotkeys,
   useHotkey,
   useHotkeyRegistrations,
+  useHotkeys,
 } from '@tanstack/ember-hotkeys'
 import type {
   Hotkey,
-  EmberHotkeyDefinition,
   HotkeyRegistrationView,
   HotkeyCallback,
 } from '@tanstack/ember-hotkeys'
@@ -28,7 +28,7 @@ const progress = (reg: HotkeyRegistrationView) =>
 
 class App extends Component {
   usage0 =
-    "get definitions() {\n  return [\n    { hotkey: ['G', 'G'], callback: this.scrollToTop,\n      options: { meta: { name: 'Go to top' } } },\n    { hotkey: ['C', 'I', 'W'], callback: this.changeInnerWord,\n      options: { meta: { name: 'Change inner word' } } },\n  ]\n}\nregistrations = useHotkeyRegistrations(this)\n\n<template>{{useHotkeys this.definitions}}</template>"
+    "get definitions() {\n  return [\n    defineHotkey({ hotkey: ['G', 'G'], callback: this.scrollToTop,\n      options: { meta: { name: 'Go to top' } } }),\n    defineHotkey({ hotkey: ['C', 'I', 'W'], callback: this.changeInnerWord,\n      options: { meta: { name: 'Change inner word' } } }),\n  ]\n}\nregistrations = useHotkeyRegistrations(this)\n\n<template>{{useHotkeys this.definitions}}</template>"
   @tracked lastSequence: string | null = null
   @tracked history: Array<string> = []
   @tracked helloSequenceEnabled: boolean = true
@@ -38,9 +38,9 @@ class App extends Component {
     this.lastSequence = action
     this.history = [...this.history.slice(-9), action]
   }
-  get sequenceDefinitions(): Array<EmberHotkeyDefinition> {
+  get sequenceDefinitions() {
     return [
-      {
+      defineHotkey({
         hotkey: ['G', 'G'],
         callback: () => this.addToHistory('gg → Go to top'),
         options: {
@@ -49,8 +49,8 @@ class App extends Component {
             description: 'Scroll to the beginning of the document',
           },
         },
-      },
-      {
+      }),
+      defineHotkey({
         hotkey: ['Shift+G'],
         callback: () => this.addToHistory('G → Go to bottom'),
         options: {
@@ -59,15 +59,15 @@ class App extends Component {
             description: 'Scroll to the end of the document',
           },
         },
-      },
-      {
+      }),
+      defineHotkey({
         hotkey: ['D', 'D'],
         callback: () => this.addToHistory('dd → Delete line'),
         options: {
           meta: { name: 'Delete line', description: 'Delete the current line' },
         },
-      },
-      {
+      }),
+      defineHotkey({
         hotkey: ['Y', 'Y'],
         callback: () => this.addToHistory('yy → Yank (copy) line'),
         options: {
@@ -76,8 +76,8 @@ class App extends Component {
             description: 'Copy the current line to clipboard',
           },
         },
-      },
-      {
+      }),
+      defineHotkey({
         hotkey: ['D', 'W'],
         callback: () => this.addToHistory('dw → Delete word'),
         options: {
@@ -86,8 +86,8 @@ class App extends Component {
             description: 'Delete from cursor to end of word',
           },
         },
-      },
-      {
+      }),
+      defineHotkey({
         hotkey: ['C', 'I', 'W'],
         callback: () => this.addToHistory('ciw → Change inner word'),
         options: {
@@ -96,8 +96,8 @@ class App extends Component {
             description: 'Delete word under cursor and enter insert mode',
           },
         },
-      },
-      {
+      }),
+      defineHotkey({
         hotkey: ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'],
         callback: () => this.addToHistory('↑↑↓↓ → Konami code (partial)'),
         options: {
@@ -107,8 +107,8 @@ class App extends Component {
             description: 'Partial Konami code using arrow keys',
           },
         },
-      },
-      {
+      }),
+      defineHotkey({
         hotkey: ['ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight'],
         callback: () => this.addToHistory('←→←→ → Side to side!'),
         options: {
@@ -118,16 +118,16 @@ class App extends Component {
             description: 'Left-right-left-right arrow pattern',
           },
         },
-      },
-      {
+      }),
+      defineHotkey({
         hotkey: ['H', 'E', 'L', 'L', 'O'],
         callback: () => this.addToHistory('hello → Hello World!'),
         options: {
           enabled: this.helloSequenceEnabled,
           meta: { name: 'Hello', description: 'Spell out hello to trigger' },
         },
-      },
-      {
+      }),
+      defineHotkey({
         hotkey: ['Shift+R', 'Shift+T'],
         callback: () =>
           this.addToHistory('⇧R ⇧T → Chained Shift+letter (2 steps)'),
@@ -137,7 +137,7 @@ class App extends Component {
             description: 'Two consecutive Shift+letter chords',
           },
         },
-      },
+      }),
     ]
   }
   onEscape: HotkeyCallback = () => {

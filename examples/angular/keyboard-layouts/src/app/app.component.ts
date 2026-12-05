@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core'
 import { injectFormatForDisplay, injectHotkey } from '@tanstack/angular-hotkeys'
-import type { GermanKeys, Hotkey, UsKeys } from '@tanstack/angular-hotkeys'
+import type { GermanKeys, UsKeys } from '@tanstack/angular-hotkeys'
 
 // Hotkey strings accept the keys that US and German keyboards type. Without
 // this, only US keys type-check, and `Mod+Ö` is an error. This changes types
@@ -10,27 +10,6 @@ declare module '@tanstack/angular-hotkeys' {
     keys: UsKeys | GermanKeys
   }
 }
-
-interface Shortcut {
-  hotkey: Hotkey
-  name: string
-}
-
-// These type-check because German keys are registered above.
-const germanShortcuts: Array<Shortcut> = [
-  { hotkey: 'Mod+Ö', name: 'Toggle comment' },
-  { hotkey: 'Mod+Shift+Ä', name: 'Add annotation' },
-  { hotkey: 'ß', name: 'Toggle sidebar' },
-  { hotkey: '§', name: 'Show sections' },
-]
-
-// A to Z, 0 to 9, named keys, and physical codes type-check under every
-// registration, and fire on every layout.
-const everyLayoutShortcuts: Array<Shortcut> = [
-  { hotkey: 'Mod+K', name: 'Open command palette' },
-  { hotkey: 'Alt+[Digit1]', name: 'Go to the first tab' },
-  { hotkey: 'Escape', name: 'Clear' },
-]
 
 const usage = `import type { GermanKeys, UsKeys } from '@tanstack/angular-hotkeys'
 
@@ -59,28 +38,48 @@ injectHotkey('Mod+Ñ', () => this.search()) // Type error: Spanish isn't registe
       </header>
 
       <main>
-        @for (section of sections; track section.title) {
-          <section class="demo-section">
-            <h2>{{ section.title }}</h2>
-            @if (section.note) {
-              <p class="note">{{ section.note }}</p>
-            }
-            <div class="hotkey-list">
-              @for (shortcut of section.shortcuts; track shortcut.name) {
-                <div
-                  class="hotkey-row"
-                  [class.fired]="lastFired() === shortcut.hotkey"
-                >
-                  <span>
-                    <kbd>{{ formatForDisplay(shortcut.hotkey) }}</kbd>
-                    {{ shortcut.name }}
-                  </span>
-                  <span class="count">{{ counts()[shortcut.name] ?? 0 }}×</span>
-                </div>
-              }
+        <p role="status" class="note">
+          {{
+            lastFired() ? 'Last fired: ' + lastFired() : 'Press a hotkey below.'
+          }}
+        </p>
+
+        <section class="demo-section">
+          <h2>German keys</h2>
+          <p class="note">
+            Switch your keyboard layout to German to press these.
+          </p>
+          <div class="hotkey-list">
+            <div class="hotkey-row">
+              <kbd>{{ formatForDisplay('Mod+Ö') }}</kbd> Toggle comment
             </div>
-          </section>
-        }
+            <div class="hotkey-row">
+              <kbd>{{ formatForDisplay('Mod+Shift+Ä') }}</kbd> Add annotation
+            </div>
+            <div class="hotkey-row">
+              <kbd>{{ formatForDisplay('ß') }}</kbd> Toggle sidebar
+            </div>
+            <div class="hotkey-row">
+              <kbd>{{ formatForDisplay('§') }}</kbd> Show sections
+            </div>
+          </div>
+        </section>
+
+        <section class="demo-section">
+          <h2>Keys on every layout</h2>
+          <div class="hotkey-list">
+            <div class="hotkey-row">
+              <kbd>{{ formatForDisplay('Mod+K') }}</kbd> Open command palette
+            </div>
+            <div class="hotkey-row">
+              <kbd>{{ formatForDisplay('Alt+[Digit1]') }}</kbd> Go to the first
+              tab
+            </div>
+            <div class="hotkey-row">
+              <kbd>{{ formatForDisplay('Escape') }}</kbd> Clear
+            </div>
+          </div>
+        </section>
 
         <section class="demo-section">
           <h2>Usage</h2>
@@ -91,35 +90,23 @@ injectHotkey('Mod+Ñ', () => this.search()) // Type error: Spanish isn't registe
   `,
 })
 export class AppComponent {
-  protected readonly sections = [
-    {
-      title: 'German keys',
-      note: 'Switch your keyboard layout to German to press these.',
-      shortcuts: germanShortcuts,
-    },
-    {
-      title: 'Keys on every layout',
-      note: null,
-      shortcuts: everyLayoutShortcuts,
-    },
-  ]
   protected readonly usage = usage
   protected readonly formatForDisplay = injectFormatForDisplay()
-  protected readonly lastFired = signal<Hotkey | null>(null)
-  protected readonly counts = signal<Record<string, number>>({})
+  protected readonly lastFired = signal('')
 
   constructor() {
-    for (const { hotkey, name } of [
-      ...germanShortcuts,
-      ...everyLayoutShortcuts,
-    ]) {
-      injectHotkey(hotkey, () => {
-        this.counts.update((counts) => ({
-          ...counts,
-          [name]: (counts[name] ?? 0) + 1,
-        }))
-        this.lastFired.set(hotkey)
-      })
-    }
+    // These type-check because German keys are registered above.
+    injectHotkey('Mod+Ö', () => this.lastFired.set('Toggle comment'))
+    injectHotkey('Mod+Shift+Ä', () => this.lastFired.set('Add annotation'))
+    injectHotkey('ß', () => this.lastFired.set('Toggle sidebar'))
+    injectHotkey('§', () => this.lastFired.set('Show sections'))
+
+    // A to Z, 0 to 9, named keys, and physical codes type-check under every
+    // registration, and fire on every layout.
+    injectHotkey('Mod+K', () => this.lastFired.set('Open command palette'))
+    injectHotkey('Alt+[Digit1]', () =>
+      this.lastFired.set('Go to the first tab'),
+    )
+    injectHotkey('Escape', () => this.lastFired.set(''))
   }
 }

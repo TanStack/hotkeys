@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { createHotkey } from '@tanstack/svelte-hotkeys'
-  import Key from './Key.svelte'
+  import { createHotkey, getFormatForDisplay } from '@tanstack/svelte-hotkeys'
   import { getActivity } from './activity.svelte'
 
   // Registered under the root provider, so it is in the `global` scope.
+  const formatForDisplay = getFormatForDisplay()
   const activity = getActivity()
   createHotkey('Alt+[KeyL]', () => activity.clear())
 </script>
@@ -11,8 +11,8 @@
 <section class="demo-section">
   <h2>Activity</h2>
   <p>
-    <Key hotkey="Alt+L" /> clears the log. It is registered under the root provider,
-    so it is in the <code>global</code> scope.
+    <kbd>{formatForDisplay('Alt+L')}</kbd> clears the log. It is registered
+    under the root provider, so it is in the <code>global</code> scope.
   </p>
   <div class="log">
     {#each activity.entries as entry (entry.id)}

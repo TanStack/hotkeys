@@ -32,6 +32,7 @@ title: "@tanstack/react-hotkeys"
 ## Functions
 
 - [AppHotkeysProvider](functions/AppHotkeysProvider.md)
+- [defineHotkey](functions/defineHotkey.md)
 - [HotkeysProvider](functions/HotkeysProvider.md)
 - [useAppHotkeyList](functions/useAppHotkeyList.md)
 - [useAppHotkeys](functions/useAppHotkeys.md)
