@@ -13,7 +13,7 @@ function useHotkey<T>(
 ): void;
 ```
 
-Defined in: [useHotkey.ts:98](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/useHotkey.ts#L98)
+Defined in: [useHotkey.ts:99](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/useHotkey.ts#L99)
 
 React hook for registering a hotkey: a chord such as `'Mod+S'`, a sequence
 such as `['G', 'G']`, or an app hotkey from `defineAppHotkeys`.
@@ -41,11 +41,7 @@ call-site options.
 
 ### hotkey
 
-`IfTypeParameter`\<`T`, 
-  \| `RegisterableHotkey`
-  \| `AppHotkey`\<`string`, `AppHotkeyBinding`\>
-  \| `null`
-  \| `undefined`, `KnownHotkey`\<`T`, `T` \| `null` \| `undefined`\>\>
+`IfTypeParameter`\<`T`, `AdapterWrapperHotkey`, `KnownHotkey`\<`T`, `T` \| `null` \| `undefined`\>\>
 
 A chord string, RawHotkeyChord object, sequence, hotkey object
   with a `default`, platforms, and `alternates`, or app hotkey.

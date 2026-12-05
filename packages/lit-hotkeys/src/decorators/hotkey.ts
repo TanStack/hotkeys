@@ -5,11 +5,11 @@ import type {
   HotkeyCallbackContext,
   IfTypeParameter,
   KnownHotkey,
-  RegisterableHotkey,
 } from '@tanstack/hotkeys'
 import type {
   AdapterCallbackContextFor,
   AdapterHotkeyInput,
+  AdapterWrapperHotkey,
 } from '@tanstack/hotkeys/adapter'
 import type { ReactiveElement } from 'lit'
 import type {
@@ -73,7 +73,7 @@ export type HotkeyDecorator<
  * ```
  */
 export function hotkey<const T extends AdapterHotkeyInput>(
-  hotkey: IfTypeParameter<T, RegisterableHotkey | AppHotkey, KnownHotkey<T>>,
+  hotkey: IfTypeParameter<T, AdapterWrapperHotkey, KnownHotkey<T>>,
   options?: IfTypeParameter<
     T,
     HotkeyControllerOptions,
@@ -85,7 +85,7 @@ export function hotkey<const T extends AdapterHotkeyInput>(
   IfTypeParameter<T, HotkeyCallbackContext, AdapterCallbackContextFor<T>>
 >
 export function hotkey(
-  hotkey: RegisterableHotkey | AppHotkey,
+  hotkey: AdapterWrapperHotkey,
   options?: HotkeyControllerCommonOptions,
 ): HotkeyDecorator {
   return (

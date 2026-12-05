@@ -12,7 +12,10 @@ import type {
   KnownHotkey,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
-import type { AdapterHotkeyInput } from '@tanstack/hotkeys/adapter'
+import type {
+  AdapterHotkeyInput,
+  AdapterWrapperHotkey,
+} from '@tanstack/hotkeys/adapter'
 
 /**
  * Reports whether held modifiers reveal a shortcut hint. The hint shows only
@@ -25,7 +28,7 @@ import type { AdapterHotkeyInput } from '@tanstack/hotkeys/adapter'
 export function useHotkeyHint<const T extends AdapterHotkeyInput>(
   hotkey: IfTypeParameter<
     T,
-    RegisterableHotkey | AppHotkey | null | undefined,
+    AdapterWrapperHotkey,
     KnownHotkey<T, T | null | undefined>
   >,
   options?: HeldModifierOptions,

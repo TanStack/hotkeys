@@ -9,6 +9,6 @@ title: UseHotkeyOptions
 type UseHotkeyOptions = AdapterHotkeyOptions<UseHotkeyTarget>;
 ```
 
-Defined in: [useHotkey.ts:31](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkey.ts#L31)
+Defined in: [useHotkey.ts:32](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkey.ts#L32)
 
 Options shared by chords and sequences.

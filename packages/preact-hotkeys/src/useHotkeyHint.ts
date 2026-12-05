@@ -15,7 +15,10 @@ import type {
   KnownHotkey,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
-import type { AdapterHotkeyInput } from '@tanstack/hotkeys/adapter'
+import type {
+  AdapterHotkeyInput,
+  AdapterWrapperHotkey,
+} from '@tanstack/hotkeys/adapter'
 
 /**
  * Returns a boolean indicating whether held modifiers reveal this shortcut.
@@ -30,7 +33,7 @@ import type { AdapterHotkeyInput } from '@tanstack/hotkeys/adapter'
 export function useHotkeyHint<const T extends AdapterHotkeyInput>(
   hotkey: IfTypeParameter<
     T,
-    RegisterableHotkey | AppHotkey | null | undefined,
+    AdapterWrapperHotkey,
     KnownHotkey<T, T | null | undefined>
   >,
   options?: HeldModifierOptions,

@@ -30,7 +30,7 @@ method; an override without `@hotkey` keeps them.
 
 ### hotkey
 
-`IfTypeParameter`\<`T`, `RegisterableHotkey` \| `AppHotkey`\<`string`, `AppHotkeyBinding`\>, `KnownHotkey`\<`T`\>\>
+`IfTypeParameter`\<`T`, `AdapterWrapperHotkey`, `KnownHotkey`\<`T`\>\>
 
 The chord, sequence, or app hotkey to listen for.
 

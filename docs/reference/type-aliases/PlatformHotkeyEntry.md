@@ -17,7 +17,7 @@ type PlatformHotkeyEntry<T> = [T] extends [string | ReadonlyArray<unknown>] ? T 
 } ? T : OwnPlatformEntries<T>;
 ```
 
-Defined in: [hotkey.types.ts:512](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L512)
+Defined in: [hotkey.types.ts:529](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L529)
 
 The hotkeys `resolvePlatformHotkey` can return: every entry of a
 `PlatformHotkeys` object that isn't `null`, without its alternates, or the

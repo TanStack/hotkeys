@@ -117,7 +117,7 @@
       "evidence": ["Changed files: packages/hotkeys/src/hotkey-manager.ts"]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
-      "fingerprint": "10541f6236e5a783386434f56454ef4408baa4737bbd7fc6c45ea6bb06ec4b73",
+      "fingerprint": "3a0aa0a615723f7d115c9bd16f0fa78e23097fe87c6a6a2a170f4febe9ee9bc6",
       "snapshot": {
         "docs/framework/lit/guides/app-hotkeys.md": "294f419db38b594d4e7909eb01c2601d8c8aaf97bf5eccb6a3cb9063ebfe919f",
         "docs/framework/lit/quick-start.md": "23152e6740cda01b503a85357b6cca35d948ae23d9dc4703c7fddc3b53c354f3",
@@ -126,17 +126,17 @@
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "b597a0682f4b4168794cef6a0f3f512649b01cd1796d059e220d73bee58968a4",
         "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "3ae6eb222ff71822af4d9c32a8b02797f227ce884320f4e528bcd35edb3d37c5",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "c61f0f728f1499ff2be3071d0a1a693de5d475031d76bc674d8ab6eb39a4ed8e",
-        "packages/lit-hotkeys/src/decorators/hotkey.ts": "103f1a6ad5128a3cc97688f4a25044196a5e1e10ac3e99e8351785e80db4918d"
+        "packages/lit-hotkeys/src/decorators/hotkey.ts": "42dc8f8ba25660a07819fc7754589246f73d2fa05f4a4deadcde78b5541c13f5"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "no-change",
       "reason": "Its guides or adapter signature changed for hotkey objects. The adapter skill names no hotkey object shape; the hotkeys-core skill covers them for every adapter.",
       "evidence": [
-        "Changed files: packages/lit-hotkeys/src/controllers/hotkey.ts, packages/lit-hotkeys/src/decorators/hotkey.ts"
+        "Changed files: packages/lit-hotkeys/src/decorators/hotkey.ts"
       ]
     },
     "skill:packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": {
-      "fingerprint": "5e143500fb847870c9b1b63ab83d3e8b526adb4685a57df79dcb5bdc57cef84e",
+      "fingerprint": "4e16be26b4f0c7fba3112781e18088dfe1d0125c2692feda110af3c2086adedc",
       "snapshot": {
         "docs/framework/octane/guides/hotkeys-provider-and-scopes.md": "9cbd09514a6d869bb2a9da0b57b743a2fe5b233bc13f330a369316fc4c820f4b",
         "docs/framework/octane/quick-start.md": "239e2bc768ad1a9ebb0c6c972756d23ff6d78752d9355da6bb566eb4cd1591d1",
@@ -144,16 +144,16 @@
         "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "34b1019106db25bccb228a58c353354b4fcdb7b2b70b9ff31dbad964d5f1b290",
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "000f3421ab5f99e66516a73283c83814a1fb5d72f517fefccc1eacf0dd891ce5",
         "packages/octane-hotkeys/src/useAppHotkeys.ts": "e8b50b1c87560fd3d0169596405121326bd64b3f99108f83cf87c4d18802eed8",
-        "packages/octane-hotkeys/src/useHotkey.ts": "fcbe9142e65a068690285701287c066aeb4b25daa5acbc7f004b3aff9b3f113d",
+        "packages/octane-hotkeys/src/useHotkey.ts": "485fe20b738f5bc4ae336d3c62d3c957a8d05ed626978b0f502cac858314a608",
         "packages/octane-hotkeys/src/useHotkeys.ts": "a6ce6be008bc44382444ed9c11e1e8fcee6901b49e58d40d3ce6c88e64e4f084"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "no-change",
       "reason": "Its guides or adapter signature changed for hotkey objects. The adapter skill names no hotkey object shape; the hotkeys-core skill covers them for every adapter.",
       "evidence": ["Changed files: packages/octane-hotkeys/src/useHotkey.ts"]
     },
     "skill:packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": {
-      "fingerprint": "5142ccdc3b1af6a23b14fe935d7ebdb59e00102976b6e44f7a80ff121cbe2e75",
+      "fingerprint": "836406c822e69e09b0bb2079371491f44632637e012766e68afde183524b050b",
       "snapshot": {
         "docs/framework/preact/guides/hotkeys-provider-and-scopes.md": "1bc452334df3ef96debf4377310266eca28dbc6330f38a403521c50e45fd076b",
         "docs/framework/preact/quick-start.md": "247a2beda75d6c50bc0345aa8a9ef0a247e588fe8f4cfe7ea7733c6c8c9f15db",
@@ -161,16 +161,16 @@
         "packages/preact-hotkeys/skills/preact-hotkeys/references/app-hotkeys.md": "5a085c1f20970900d432fa488a03562dd61f011304306aa6d4836b9ddff705d5",
         "packages/preact-hotkeys/src/HotkeysProvider.tsx": "0163a1bed2fa773280547ee5ae2a41172fe2ae8a0cac0e54d51833cde0e34531",
         "packages/preact-hotkeys/src/useAppHotkeys.ts": "fbb458f908868598903c1bdaccfe07371a8059939d5e327699097ce92aec15a4",
-        "packages/preact-hotkeys/src/useHotkey.ts": "f878154ded1376d200daaf10f341731ee6b0ac8bda83a5f646d8ac27586e270d",
+        "packages/preact-hotkeys/src/useHotkey.ts": "c4ae3ccd3dae62c8efba3b20e64670acf637f45a699c34f8657c4c812713cf03",
         "packages/preact-hotkeys/src/useHotkeys.ts": "94635ce9d32395201b7b140ca1bfd7bc5d8cf22a72709fc4e4f9383b30e359cb"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "no-change",
       "reason": "Its guides or adapter signature changed for hotkey objects. The adapter skill names no hotkey object shape; the hotkeys-core skill covers them for every adapter.",
       "evidence": ["Changed files: packages/preact-hotkeys/src/useHotkey.ts"]
     },
     "skill:packages/react-hotkeys/skills/react-hotkeys/SKILL.md": {
-      "fingerprint": "fcf5cd3beec81207b15c8a59890c7044e786e053e02fd3e0e42eee9d2ab8f853",
+      "fingerprint": "8f31bfae205871fa9e62eefb9e9ff0845ce31ff6ae032ec0352d39a07bdb158b",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
         "docs/framework/react/quick-start.md": "f6024d88aae3520c0457cf3d8590a5cad61e9c5a9ff9278528cfebaedc523c49",
@@ -179,7 +179,7 @@
         "packages/react-hotkeys/src/AppHotkeysProvider.tsx": "b75dd646421fc7f5f5fa868607aa342aeb0b55c109c1adc666d78d968b1fad1a",
         "packages/react-hotkeys/src/HotkeysProvider.tsx": "fdd85693fa9b1d84341a0152601c606ca2be92d33e66019472d78029661dca78",
         "packages/react-hotkeys/src/useAppHotkeys.ts": "8d7efa7cc540e31fc1a36dc82cc87c710a71a0424bd49f09b9c09727f2dee307",
-        "packages/react-hotkeys/src/useHotkey.ts": "4d3db6f6165d05fa256ac8ca867373a203ab8a4d09ab75b39b18e8e3e967932e",
+        "packages/react-hotkeys/src/useHotkey.ts": "ab5ca8ac9a5381b98618ac513100029d79d146829955bb8530d5bb4bbd5caa0d",
         "packages/react-hotkeys/src/useHotkeys.ts": "2be13529121c560ffaedf7a74c3b62452d4110cbef7496cc085e62d9f2c5f949",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "73411ec7c25652244ed31ad4120880dfc08d6e10af959bef04d2df5360769fde",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx": "613a833bb6412b600925deb4009d16cfbfe7afa9a5dc0b82d1a39b8da8c0230b",
@@ -199,7 +199,7 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "no-change",
       "reason": "Its guides or adapter signature changed for hotkey objects. The adapter skill names no hotkey object shape; the hotkeys-core skill covers them for every adapter.",
       "evidence": ["Changed files: packages/react-hotkeys/src/useHotkey.ts"]
@@ -262,7 +262,7 @@
       "evidence": ["Changed files: packages/vue-hotkeys/src/useHotkey.ts"]
     },
     "planning:_artifacts": {
-      "fingerprint": "ec6eb0747a13fd0268dc327dac72ff13fe3882bd00ecec47c6e84c666f054091",
+      "fingerprint": "833d6a9ca1518f3aa3e99ef834b75ae363da2446e82e0daba90a62e8c01b10bc",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a2a642e6d4870485210bda93518dd74564757b387afb9526fefaf43b5127fce8",
         "_artifacts/skill_spec.md": "fa4d4072fea3ba4de7aad126caae39ec88c659092ea1435da9c6bc279bfa628d",
@@ -333,25 +333,25 @@
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "b597a0682f4b4168794cef6a0f3f512649b01cd1796d059e220d73bee58968a4",
         "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "3ae6eb222ff71822af4d9c32a8b02797f227ce884320f4e528bcd35edb3d37c5",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "c61f0f728f1499ff2be3071d0a1a693de5d475031d76bc674d8ab6eb39a4ed8e",
-        "packages/lit-hotkeys/src/decorators/hotkey.ts": "103f1a6ad5128a3cc97688f4a25044196a5e1e10ac3e99e8351785e80db4918d",
+        "packages/lit-hotkeys/src/decorators/hotkey.ts": "42dc8f8ba25660a07819fc7754589246f73d2fa05f4a4deadcde78b5541c13f5",
         "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "06ea4ccbb6e9d980cda4d7e13a4c316e62a018a3c6e00c7d53f1c213a33a72b1",
         "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "34b1019106db25bccb228a58c353354b4fcdb7b2b70b9ff31dbad964d5f1b290",
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "000f3421ab5f99e66516a73283c83814a1fb5d72f517fefccc1eacf0dd891ce5",
         "packages/octane-hotkeys/src/useAppHotkeys.ts": "e8b50b1c87560fd3d0169596405121326bd64b3f99108f83cf87c4d18802eed8",
-        "packages/octane-hotkeys/src/useHotkey.ts": "fcbe9142e65a068690285701287c066aeb4b25daa5acbc7f004b3aff9b3f113d",
+        "packages/octane-hotkeys/src/useHotkey.ts": "485fe20b738f5bc4ae336d3c62d3c957a8d05ed626978b0f502cac858314a608",
         "packages/octane-hotkeys/src/useHotkeys.ts": "a6ce6be008bc44382444ed9c11e1e8fcee6901b49e58d40d3ce6c88e64e4f084",
         "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "8381abcdc9fbc74d58c1d40a6edc77e04ab78bc6e635cfabd5167c318ea8c9a0",
         "packages/preact-hotkeys/skills/preact-hotkeys/references/app-hotkeys.md": "5a085c1f20970900d432fa488a03562dd61f011304306aa6d4836b9ddff705d5",
         "packages/preact-hotkeys/src/HotkeysProvider.tsx": "0163a1bed2fa773280547ee5ae2a41172fe2ae8a0cac0e54d51833cde0e34531",
         "packages/preact-hotkeys/src/useAppHotkeys.ts": "fbb458f908868598903c1bdaccfe07371a8059939d5e327699097ce92aec15a4",
-        "packages/preact-hotkeys/src/useHotkey.ts": "f878154ded1376d200daaf10f341731ee6b0ac8bda83a5f646d8ac27586e270d",
+        "packages/preact-hotkeys/src/useHotkey.ts": "c4ae3ccd3dae62c8efba3b20e64670acf637f45a699c34f8657c4c812713cf03",
         "packages/preact-hotkeys/src/useHotkeys.ts": "94635ce9d32395201b7b140ca1bfd7bc5d8cf22a72709fc4e4f9383b30e359cb",
         "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "4ead31b71e6b4421acd117a6dc88f9f99be166b1e97a27317871fd949df9994b",
         "packages/react-hotkeys/skills/react-hotkeys/references/app-hotkeys.md": "4e446e9bfbdcf748bd4b221358506794c6479f9f7ee9ec240c9eae6e7e5a7601",
         "packages/react-hotkeys/src/AppHotkeysProvider.tsx": "b75dd646421fc7f5f5fa868607aa342aeb0b55c109c1adc666d78d968b1fad1a",
         "packages/react-hotkeys/src/HotkeysProvider.tsx": "fdd85693fa9b1d84341a0152601c606ca2be92d33e66019472d78029661dca78",
         "packages/react-hotkeys/src/useAppHotkeys.ts": "8d7efa7cc540e31fc1a36dc82cc87c710a71a0424bd49f09b9c09727f2dee307",
-        "packages/react-hotkeys/src/useHotkey.ts": "4d3db6f6165d05fa256ac8ca867373a203ab8a4d09ab75b39b18e8e3e967932e",
+        "packages/react-hotkeys/src/useHotkey.ts": "ab5ca8ac9a5381b98618ac513100029d79d146829955bb8530d5bb4bbd5caa0d",
         "packages/react-hotkeys/src/useHotkeys.ts": "2be13529121c560ffaedf7a74c3b62452d4110cbef7496cc085e62d9f2c5f949",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "73411ec7c25652244ed31ad4120880dfc08d6e10af959bef04d2df5360769fde",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx": "613a833bb6412b600925deb4009d16cfbfe7afa9a5dc0b82d1a39b8da8c0230b",
@@ -393,10 +393,12 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "b9bafdb2d1f36b0547d67b6136290b84e8348b5407fe2c6c76e249361044bfbf"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "no-change",
       "reason": "Hotkey objects add no skill and remove none. The two core skills that cover them were updated in place.",
-      "evidence": ["Changed files: packages/hotkeys/src/app-hotkeys.ts"]
+      "evidence": [
+        "Changed files: packages/lit-hotkeys/src/decorators/hotkey.ts, packages/octane-hotkeys/src/useHotkey.ts, packages/preact-hotkeys/src/useHotkey.ts, packages/react-hotkeys/src/useHotkey.ts"
+      ]
     },
     "source:.changeset/intent-skills.md": {
       "fingerprint": "a3f3a7466ee28fed505a518e9cd18cfda96a2282d207d73317b00d60b4430f62",
@@ -515,11 +517,11 @@
       ]
     },
     "source:docs/framework/octane/reference/functions/useHotkeyHint.md": {
-      "fingerprint": "ea9af598e21d50b9f3de32d560483acbb90445f90812f26c16c6dc8d01bf79a9",
+      "fingerprint": "32d2442ef26d85bd0b374aed2766250d1b110e3349f2d8b6e461cb766a73afdf",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useHotkeyHint.md": "22a3bed57330ce586f42853b67551a267f50ea2ad9a8000cef0b428ee3b747d7"
+        "docs/framework/octane/reference/functions/useHotkeyHint.md": "046f9f50ea0e8aa0a0de56deb556c7f248cb45487a0543e76d5af82484d173f1"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -539,11 +541,11 @@
       ]
     },
     "source:docs/framework/preact/reference/functions/useHotkeyHint.md": {
-      "fingerprint": "eab990b382714f7a10e4784e95be3994ad4494e7c56c903726638855e16e8efd",
+      "fingerprint": "38399fe1b797a2a60225c19538ae1a4a43ebcdb16908148dc8a865c3995637a8",
       "snapshot": {
-        "docs/framework/preact/reference/functions/useHotkeyHint.md": "f303bac02e7063a064ecc87748351bb95c782d62fa31ffb29c0ee2103be4a0f6"
+        "docs/framework/preact/reference/functions/useHotkeyHint.md": "14c53e2a5a933bccdc7b0ffd93364b71960fbe9511a5d59b5d0ac110c8a61669"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -563,11 +565,11 @@
       ]
     },
     "source:docs/framework/react/reference/functions/useHotkeyHint.md": {
-      "fingerprint": "4e857792e564729425536160946e6701513313776817daebbdf2f13a0d46bb33",
+      "fingerprint": "68d562edada6354dcbfddc27f72c6899311d5015f72f9c745bfd5b1c4a38fea8",
       "snapshot": {
-        "docs/framework/react/reference/functions/useHotkeyHint.md": "4265defa6197e03dde03f292fdf0582ae4e3ceea49c36a533746a62068c1c09f"
+        "docs/framework/react/reference/functions/useHotkeyHint.md": "cea05eebfa0ba7297163b0a75b43fc493ecb25e03f42decbadeb181f1e779821"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -953,11 +955,11 @@
       ]
     },
     "source:packages/octane-hotkeys/src/useHotkeyHint.ts": {
-      "fingerprint": "fdbf72ad5a8fc6514cffde9763b83947d94439256edf10c9267d82b3bbe43ef0",
+      "fingerprint": "f59457f5c399e1030795531073ae78d79c8831e6e69fe37d2fdafd47cd5f4123",
       "snapshot": {
-        "packages/octane-hotkeys/src/useHotkeyHint.ts": "ee8b87faf95cf76a6450d306d272064d5e884ca26c5a81ac758baa20a3ef2f04"
+        "packages/octane-hotkeys/src/useHotkeyHint.ts": "99c404987329c7f2def6581c67d69aea765da2946d8179e69b51568179f543e4"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -977,11 +979,11 @@
       ]
     },
     "source:packages/preact-hotkeys/src/useHotkeyHint.ts": {
-      "fingerprint": "cec5baada7cfe2bb0cfe6391a019173ecd85118588e8ea70e47a6e3817a96de6",
+      "fingerprint": "99bb133f3bf7b0054062763ccf8769b47db49c752a7dd2acfe3c277bfcce50f1",
       "snapshot": {
-        "packages/preact-hotkeys/src/useHotkeyHint.ts": "b372e4c10d06511d25cee443c59e9f2028ad9c5cf52765281d6b58e3c334ae32"
+        "packages/preact-hotkeys/src/useHotkeyHint.ts": "a00996622958060ec1259d06ea3504517036d442535977718fe7ed3057f4dfc8"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -1014,11 +1016,11 @@
       ]
     },
     "source:packages/react-hotkeys/src/useHotkeyHint.ts": {
-      "fingerprint": "47264cf8536e4550767c225044eb407debc5d5624bb18a61e14b700a9407aafb",
+      "fingerprint": "31f68ecd64552aaf534edd1ba56cea3eec7f4da4124d7720a0f7baa7c01748dd",
       "snapshot": {
-        "packages/react-hotkeys/src/useHotkeyHint.ts": "6b35e55b153d1c71d59814c1fa7f2bde4a96872719e5c89b145a5aa3a22aedb6"
+        "packages/react-hotkeys/src/useHotkeyHint.ts": "573ac966993ee93d114f266c557b2f7f3218b5923d08ce8810b4f11a1351621f"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": ["Changed files: packages/react-hotkeys/src/useHotkeyHint.ts"]
@@ -2661,11 +2663,11 @@
       "evidence": ["Changed files: docs/devtools.md"]
     },
     "source:docs/installation.md": {
-      "fingerprint": "fff80973e54e9d85fe8dcfe807bd17a847ba75bb5f14d0b4514e195ab122d083",
+      "fingerprint": "5946d4e58cea129688d82f8960c3cb4dc5a5dd494d39e48e8d549b21ce550232",
       "snapshot": {
-        "docs/installation.md": "7d2a8f01bbd55a8a240cc3b9d06dc750a0add1c9d8d425386d89661d2fb5b1ed"
+        "docs/installation.md": "0250fc653eb7b5893b97ac56336d08301d3ea928d7bc5e68a1e6bb3c48cd3db0"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": ["Changed files: docs/installation.md"]
@@ -2905,11 +2907,11 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/framework/react/reference/functions/useHotkey.md": {
-      "fingerprint": "198463886a29f0b91806c9fa70f0dc1963ead8bcc0a8dd83f94231740c30763f",
+      "fingerprint": "87b46a13c41e3d74057b84d5b6ab7dea823720c583d9a72ed8baa4c59ddf6d13",
       "snapshot": {
-        "docs/framework/react/reference/functions/useHotkey.md": "4ce26a9d1177534ab47c4add2f588e37dc7d1eaede23663ab1c2cd159f405b21"
+        "docs/framework/react/reference/functions/useHotkey.md": "a2ba7633934603717dc824a416f045d3e7a498a35c612d6f956a0b1f83fb2a89"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -3013,11 +3015,11 @@
       ]
     },
     "source:docs/framework/react/reference/type-aliases/UseAppHotkeyOptions.md": {
-      "fingerprint": "58ef40e060b74a94bbed7573bf5d6682e07d97c62a92f48ea6d51620483f8640",
+      "fingerprint": "f5a3c5be3517a1166edb7725b47b3e2abb21341a5c8f6cf2e7bf80dae39c9229",
       "snapshot": {
-        "docs/framework/react/reference/type-aliases/UseAppHotkeyOptions.md": "88ad6cda57488ba51b614ef3f7e3b791cadd38b0d58ca21317d662791486d3aa"
+        "docs/framework/react/reference/type-aliases/UseAppHotkeyOptions.md": "c06490c89b09a82697e674a7bde4787ac5684b6ad7adaa9e362123aa3f8d263e"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -3025,11 +3027,11 @@
       ]
     },
     "source:docs/framework/react/reference/type-aliases/UseHotkeyChordOptions.md": {
-      "fingerprint": "fd10ea44ab0896df627582653c98c65ef5980aa1f3850263f00f6995b5e3b956",
+      "fingerprint": "482808c4271d2569b0e882b42f8e4d8a4ec9e54d3a4b6dd5f927051c6dc5c31b",
       "snapshot": {
-        "docs/framework/react/reference/type-aliases/UseHotkeyChordOptions.md": "208c9e7caf779054700e0a12c4c085bb95ec0559214e0b36c07923b865b93104"
+        "docs/framework/react/reference/type-aliases/UseHotkeyChordOptions.md": "fab76b68061b01c0fd4c2764fcc2371792066bba6ac104d71dd6204ef9c52df6"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -3037,11 +3039,11 @@
       ]
     },
     "source:docs/framework/react/reference/type-aliases/UseHotkeyCommonOptions.md": {
-      "fingerprint": "06aaf58ee36e89c6a10e999e7b8bce47e72394686d4b4095ac2dc741b5bff62d",
+      "fingerprint": "dbf432e974bfbdf21dd4dbbd692f90da06f736a877e64fa0cebc12427e13c6d1",
       "snapshot": {
-        "docs/framework/react/reference/type-aliases/UseHotkeyCommonOptions.md": "69bcd507f1678a416a5414ef3156ac436183332664b88c437bb8fbe609784f7f"
+        "docs/framework/react/reference/type-aliases/UseHotkeyCommonOptions.md": "188e6e834c4e7aa893366c11bdf8aa3fa1c407b375a0a97826f42579ddfd14ac"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -3059,11 +3061,11 @@
       "evidence": ["Core, adapter and e2e suites; battery 159/159"]
     },
     "source:docs/framework/react/reference/type-aliases/UseHotkeyOptions.md": {
-      "fingerprint": "6621c4c5ce34864f853f0c275b77a9a049d6282e3ad4bbc79c628c093609dba0",
+      "fingerprint": "bf55a37c57a6df79bec41ac8d69cb7a7a68da211b0f5ff7eb464f8e81ffd1f8e",
       "snapshot": {
-        "docs/framework/react/reference/type-aliases/UseHotkeyOptions.md": "448fca792d32f2cf539a7a73f640d66a649df8be57548365e8ed34f8f6fda204"
+        "docs/framework/react/reference/type-aliases/UseHotkeyOptions.md": "49206129a8233fa4661568b427ca75c77f8d4018fceaad0b158b9845df755a67"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -3071,11 +3073,11 @@
       ]
     },
     "source:docs/framework/react/reference/type-aliases/UseHotkeyOptionsFor.md": {
-      "fingerprint": "4880197e23d1ffab7fd28f2d2a378126774de518b552ea3fdaf9854c29d2c50d",
+      "fingerprint": "a69a5ae1ffb2e04d9996c6cf7b2c207f570bff5bd7d64edee70da61b9cfe0f60",
       "snapshot": {
-        "docs/framework/react/reference/type-aliases/UseHotkeyOptionsFor.md": "70ac6030ef56d1284451381612f5d44ddcf363c589430b4992596b13d8839b46"
+        "docs/framework/react/reference/type-aliases/UseHotkeyOptionsFor.md": "e1d431be9d1c29dc3c33b8b761913e4efe9ea8c438fd7053ee1909c9146f0d06"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -3083,11 +3085,11 @@
       ]
     },
     "source:docs/framework/react/reference/type-aliases/UseHotkeySequenceOptions.md": {
-      "fingerprint": "92e46dbacb34aa98ebb294fa91f5679bf9ea9a03b0b84bd32482387b38e7bd0a",
+      "fingerprint": "94c0b6c911ff9dc3214e09fc887b7b604ee291b116799b756d791645186c5979",
       "snapshot": {
-        "docs/framework/react/reference/type-aliases/UseHotkeySequenceOptions.md": "7468854c40a266025803424c3bb85376d67db51dbd645160c0ac512ba075ae5b"
+        "docs/framework/react/reference/type-aliases/UseHotkeySequenceOptions.md": "12ea63b3d31deba51c2d52f3971e21a5c4e43cf01bfcda173fdb0fbf1a69d8c7"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -3095,11 +3097,11 @@
       ]
     },
     "source:docs/framework/react/reference/type-aliases/UseHotkeyTarget.md": {
-      "fingerprint": "9541fdb59d68980a5c77c8ac19a94545f8b56144823d83b8294a975b94e2dd2e",
+      "fingerprint": "d2a94dfd8a4dc9a398ba4634c561bed5ba0aa97e5a3f7d24cc95b5656f6aba23",
       "snapshot": {
-        "docs/framework/react/reference/type-aliases/UseHotkeyTarget.md": "cf3ad812e374c7164bf48670fd1d111f3125c00738e3468ec3d30924b70ce77d"
+        "docs/framework/react/reference/type-aliases/UseHotkeyTarget.md": "9ddb638f7ab7a817fb343fed2e503812b556740e945e3d9c89d2ed3f5876766d"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -4869,11 +4871,11 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/reference/adapter/functions/activateHotkeysProviderScope.md": {
-      "fingerprint": "84195a90ff0c28a24c11fbdb4b85f7cf510d8cd9912fbf7671cfbd9a4d0d42a2",
+      "fingerprint": "7352a7fa548227b719d0f44f131ed1e0ecd63a5aa6290caa9a7598dd3e1bfe0b",
       "snapshot": {
-        "docs/reference/adapter/functions/activateHotkeysProviderScope.md": "d2edc732a1f2395241a517a547bead3021abe42d3b615e5dd2d8c1e51fc277b0"
+        "docs/reference/adapter/functions/activateHotkeysProviderScope.md": "b0ef256dcbdf026865fc4da4eed24181bbc252e524150e96f5feaf628736cbef"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -4915,11 +4917,11 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/reference/adapter/functions/getHotkeysProviderScopeKey.md": {
-      "fingerprint": "5d10fdfa45f6d3383281e434835295ddd6b8e3b57e59b471f94ddd5c51b1e370",
+      "fingerprint": "866def1dfadd4ac09e87167c4899ba67314a1f807ebcdc7c3a656c65cd56a644",
       "snapshot": {
-        "docs/reference/adapter/functions/getHotkeysProviderScopeKey.md": "3d7867100e787905f9203f51e2259e7d5a536378e9e5e7f8372a2f19a851adec"
+        "docs/reference/adapter/functions/getHotkeysProviderScopeKey.md": "0613bd51ff18568dd153e388ee2fbe0915dc0c95f9ce70a10b3cee30d6be66ef"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -4927,11 +4929,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/mergeHotkeysProviderDefaults.md": {
-      "fingerprint": "25ee353829fd0ccba3773007ba4f42828e9f0f0c6b86f31ece139c19f9c4d43f",
+      "fingerprint": "d74dae15f8635077262e15998ca75be945f535f5bc17e9714e552db98cd5c6b1",
       "snapshot": {
-        "docs/reference/adapter/functions/mergeHotkeysProviderDefaults.md": "9c7064f057ae3e2fc3857552774da717f6ccbeac2693782ab4d2128f36b7e2e4"
+        "docs/reference/adapter/functions/mergeHotkeysProviderDefaults.md": "b2830e3ba273ca3e1c57bbc917e72843796ca1e73ed146503485bab275d35d8d"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -4939,11 +4941,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/prepareHotkeyDefinitions.md": {
-      "fingerprint": "65a5c04f88dede0b30b88228b352c601a8968078eba85f42952b4463c6711ab1",
+      "fingerprint": "6f37d1df5ce0307a30dac6ac121c61dc9366e45921f9d9be1b204d8b8f3efc2a",
       "snapshot": {
-        "docs/reference/adapter/functions/prepareHotkeyDefinitions.md": "de07a8ef895771732ac9052a4b855fbe12c3c8103fb1b4fd242deb1491ddd817"
+        "docs/reference/adapter/functions/prepareHotkeyDefinitions.md": "e9abdd206605f8293aa1b94f4b49256a6a887728028fdb41ae5b16bedb0fa528"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -4951,11 +4953,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/subscribePublishedAppHotkeys.md": {
-      "fingerprint": "e96bd1f2e8451b4455350fabf9baf14d09530c6e6571fd0b51cca24d327d678f",
+      "fingerprint": "971a109725bb9f09a70ef77feb65080b3f79e64f9002bf8815799e4f0d975702",
       "snapshot": {
-        "docs/reference/adapter/functions/subscribePublishedAppHotkeys.md": "219b19872248c48ee50287ee6d76e44d41a70393c1c135517808fc677e356f22"
+        "docs/reference/adapter/functions/subscribePublishedAppHotkeys.md": "c2d9f4003dcd88753ec1257387e63e96ca56ab72d0939bfd222d341c8819abf3"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -4963,21 +4965,21 @@
       ]
     },
     "source:docs/reference/adapter/index.md": {
-      "fingerprint": "d56f2cfd4963562501c07d74fc51ea1aa236363d9912e58948762f5a1038b6f4",
+      "fingerprint": "190ea626dc6e152813aaa797842f0e2475d6c630a58d7a3b5bc27285297e2ce7",
       "snapshot": {
-        "docs/reference/adapter/index.md": "c4c9801fede6c183455fab2486af5ef67549e78607c36b39b88da818eddef3d7"
+        "docs/reference/adapter/index.md": "80259c32d3593536ca0eb67be855179beb8d44f5d6da8554c6aacd6e61c22372"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": ["Changed files: docs/reference/adapter/index.md"]
     },
     "source:docs/reference/adapter/interfaces/HotkeysProviderScopeProps.md": {
-      "fingerprint": "013b27b45a89155cb5538322192ad6219b88ae7f2dd74ce2f9dee4fba9e97d2b",
+      "fingerprint": "325fe6bee1e43eca4900437ca652c3f56d64b0e3b83ef49680370f8d01fa0e81",
       "snapshot": {
-        "docs/reference/adapter/interfaces/HotkeysProviderScopeProps.md": "c46f20987d88cbe051c9850f12d73f6a22cd6a9696cc12acacfbd04e669ddeff"
+        "docs/reference/adapter/interfaces/HotkeysProviderScopeProps.md": "00213e4f1806116fd35b69c878667b56554b99cde22c9364c9a07277ef700e60"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -4985,11 +4987,11 @@
       ]
     },
     "source:docs/reference/adapter/interfaces/PrepareHotkeyDefinitionsOptions.md": {
-      "fingerprint": "f236592b2e4750814263f282ae3fd2c9540a251330cc4b8de2e0590d7471b91f",
+      "fingerprint": "03958adc0c4c5f16a4e828d26fe3e47c6e7a8e0ca0b95b9eae0cc197bfc0e960",
       "snapshot": {
-        "docs/reference/adapter/interfaces/PrepareHotkeyDefinitionsOptions.md": "a0bac0713e6f536e8c77819687769dd368cadc42dc6a87e0b62bf233a24c1441"
+        "docs/reference/adapter/interfaces/PrepareHotkeyDefinitionsOptions.md": "4202e1ee2720b07a497ac4f7b65f24f8f9674c8b1308d8af8237a586cccf4a40"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -4997,11 +4999,11 @@
       ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterAppHotkeyOptions.md": {
-      "fingerprint": "0685be6067481f873c982f45742038be9867774af5bf4fc6a0b09dacc9ab76d7",
+      "fingerprint": "36dd3d2cdca64e91854962b6325ad6f3d616c75e64bf7f67aa54bcc07e1c725d",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterAppHotkeyOptions.md": "2abe843c4525be32acc38b78baba592a4f0f218381598d417cdfed74e6b8f890"
+        "docs/reference/adapter/type-aliases/AdapterAppHotkeyOptions.md": "012530068865197d2e95f6ebb189a433a4127ba6ca4a1af8496e21fd1864fae7"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -5033,11 +5035,11 @@
       ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterHotkeyDefinition.md": {
-      "fingerprint": "168a6899e8a30580f654dc55f4a53e23bb0322e10cc141e38c0426b23ee20217",
+      "fingerprint": "8400fa49199ac8dbf756f1dbc0a61d48babfc0dfde5e1fb973269f11ea1ba227",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterHotkeyDefinition.md": "f1aee90a6e223b9fd80fe7b55beba3769065da849fe4675d49149a0aec1bb2f3"
+        "docs/reference/adapter/type-aliases/AdapterHotkeyDefinition.md": "e54511c23128ddca477761f1ff24a1214249750034be594ef17f294dd0825a44"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -5436,11 +5438,11 @@
       ]
     },
     "source:packages/hotkeys/src/adapter.ts": {
-      "fingerprint": "b61d18dac685c63d27e504ec487712c31bdb57f702f4923bc8c4cd5332eb1fcf",
+      "fingerprint": "14ed6d3d125bb33c59a796abd2cc942ed5647f9a233beb62661f100e776b2677",
       "snapshot": {
-        "packages/hotkeys/src/adapter.ts": "313073eaa6a9ee3a72d92a365d69ce9a32478302536f557ebebd9e9dbaf256c0"
+        "packages/hotkeys/src/adapter.ts": "d2f08ccf001a0a20b18e258166e9175f5c0e5248ba8f3c39770e005f290e472c"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "updated",
       "reason": "The hotkeys-core and app-hotkeys skills were updated for the hotkey object behavior that this file documents or implements.",
       "evidence": ["Changed files: packages/hotkeys/src/adapter.ts"]
@@ -6799,11 +6801,11 @@
       ]
     },
     "source:docs/framework/octane/reference/functions/useHotkey.md": {
-      "fingerprint": "47d4b5abe6d27359fd3855cc8719ae60b894a3d51c343dc64605e8548237da15",
+      "fingerprint": "83e3aef84654ef28970315cf9c8d710d213deb04d4f63dffea28d83c03652cfe",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useHotkey.md": "a3d64207642fa52bacf6fcadd7437e4dc870bef4101f8fed7228ec2506905a9d"
+        "docs/framework/octane/reference/functions/useHotkey.md": "adde48ae6f688c983c532314e293876ce280a0c5d6e2ccb7679eb9993d209b1c"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -6823,11 +6825,11 @@
       ]
     },
     "source:docs/framework/preact/reference/functions/useHotkey.md": {
-      "fingerprint": "016a8e38b39800a2edd18b372fad58d63bf48bdc6a3fda23b6e37df06a068f26",
+      "fingerprint": "72198a3424a141ada75cb822eb067fd512f3ae223c20f56f262f90bfd83eab22",
       "snapshot": {
-        "docs/framework/preact/reference/functions/useHotkey.md": "fa9b10633427272a6ad2d4d48a6b289a43a2acac68cd7029982c67b9c6e8c2c7"
+        "docs/framework/preact/reference/functions/useHotkey.md": "c86b1e542dccf9bf5827e3e0642a573cc4f053346696f6a85cf7341f405bfbf2"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -7608,11 +7610,11 @@
       ]
     },
     "source:docs/framework/lit/reference/functions/hotkey.md": {
-      "fingerprint": "5929e94168b368801135d79f0d0284f5b40b1b6bbca3f7c01596e3cb896f5a11",
+      "fingerprint": "c5ce10b5373c175cf15c2e2450f56f2ad0c9f9b1ce1c7f578d84c029b59432f3",
       "snapshot": {
-        "docs/framework/lit/reference/functions/hotkey.md": "071074e1bbc309693ef6f8354820436545c453f7ddff24884666b3f74b4ba0ed"
+        "docs/framework/lit/reference/functions/hotkey.md": "426f41dcef6147cb9818319eec94d2fe006cddb8b062a406233acbbdf1c96560"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -8068,11 +8070,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/getServerPlatformSnapshot.md": {
-      "fingerprint": "1f56db78fae127f4313ae501b206a9901f32d5709f8e66a5c471e9319bb4001b",
+      "fingerprint": "1d0b7cce29bd09ac60af98e2de79204524147a013cc2fc656166fcff2002bc00",
       "snapshot": {
-        "docs/reference/adapter/functions/getServerPlatformSnapshot.md": "fb29c9243637e98ac3dd0efa462f58bb2a1de87f4f1cc9a3f335be3f7763255d"
+        "docs/reference/adapter/functions/getServerPlatformSnapshot.md": "ba24dce1e24b83b204c6c5b5f8935a35e8d2e0cfb4bf9ee1263213590d607d83"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -12447,11 +12449,11 @@
       ]
     },
     "source:docs/framework/octane/reference/type-aliases/UseAppHotkeyOptions.md": {
-      "fingerprint": "f7c4f1736f42450d0d4c0550d8d449aee784dc5e308da812ee4f0a5dfc051b19",
+      "fingerprint": "d46e776345074f355fc408357969d9ba354e82356f69666d017545af0e2466ce",
       "snapshot": {
-        "docs/framework/octane/reference/type-aliases/UseAppHotkeyOptions.md": "bfbe48f3ec3605ca18bb555e1a2626c87802b1aa1efa6f932c22a58c5c1cf353"
+        "docs/framework/octane/reference/type-aliases/UseAppHotkeyOptions.md": "0683f46669997bc55be0601c821ce7f99024f21dbad69e075c153e2968a3ca49"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -12459,11 +12461,11 @@
       ]
     },
     "source:docs/framework/octane/reference/type-aliases/UseHotkeyChordOptions.md": {
-      "fingerprint": "200b3b33c05f152ec519282f7c5f86ce574cdd2dd743558f57420bdc1574a076",
+      "fingerprint": "87ef9f095acaca853a441f4ed0858b2ed9e43d656ed7a220e6c7894bdc423eb1",
       "snapshot": {
-        "docs/framework/octane/reference/type-aliases/UseHotkeyChordOptions.md": "ad54bcb7795d8ad9657f08145c0a9090b596b3a45660ac51c44522bdad0f2255"
+        "docs/framework/octane/reference/type-aliases/UseHotkeyChordOptions.md": "d6c07561545a277df26c50aded6f1fc5e9a5c4f30b2a16d08ed4244a65da3c87"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -12471,11 +12473,11 @@
       ]
     },
     "source:docs/framework/octane/reference/type-aliases/UseHotkeyCommonOptions.md": {
-      "fingerprint": "6938062face1a4da051ef8ac2b4d70476421f3311c482cef10c777762dc49c0f",
+      "fingerprint": "dcbb4837c15e7d3550f4573cba9c5c6cb391c5ced980f7297a756b0a8f176f16",
       "snapshot": {
-        "docs/framework/octane/reference/type-aliases/UseHotkeyCommonOptions.md": "666eb3214a5db53d207d5189957fef8f611eb99d3a3f8620b6ec446893f653b8"
+        "docs/framework/octane/reference/type-aliases/UseHotkeyCommonOptions.md": "4042ae29157a0134ceac83c87c386fbbab7f754d2d6216c043c52127b93f748c"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -12495,11 +12497,11 @@
       ]
     },
     "source:docs/framework/octane/reference/type-aliases/UseHotkeyOptions.md": {
-      "fingerprint": "300f0cd405f0145b3802aa5a988ffb13cd60c41dc3c30355231311dbe1a6f47d",
+      "fingerprint": "be2780e15cd42a5df292e6503a02597dd4a1461215a98a4f46a54364f62fd0db",
       "snapshot": {
-        "docs/framework/octane/reference/type-aliases/UseHotkeyOptions.md": "061e441f39257adc41212544d3e1763abd04f7740ef17e6caa09c1af892408c0"
+        "docs/framework/octane/reference/type-aliases/UseHotkeyOptions.md": "d31730f153444063d68f8d438f8cbad6f5e71e7aa68f5e41f395a7bf6298b44b"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -12507,11 +12509,11 @@
       ]
     },
     "source:docs/framework/octane/reference/type-aliases/UseHotkeyOptionsFor.md": {
-      "fingerprint": "370cb0c3ba8a698a49c3e04f360a5bb2cc25c497a50778f7df68d9590e90fdcd",
+      "fingerprint": "46e8532d1740ee9f977e5f95b1de035c5c89b072ea082300f0eb0bb6ed164506",
       "snapshot": {
-        "docs/framework/octane/reference/type-aliases/UseHotkeyOptionsFor.md": "2856387bbcd732af1ce2b66c27ded885cdafafe9cd85fe9b90299efc32ef0ea0"
+        "docs/framework/octane/reference/type-aliases/UseHotkeyOptionsFor.md": "5c7b81e0d2e4c613e6c343c28741b165380dae1b0378052e4881817a1f6c7bf2"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -12519,11 +12521,11 @@
       ]
     },
     "source:docs/framework/octane/reference/type-aliases/UseHotkeySequenceOptions.md": {
-      "fingerprint": "b4572a6db2d0259de6ea7821a5cb1e4096943c57fcbf5a66a1b77b7833b44ee6",
+      "fingerprint": "804b8cdbad0f688df5167077d7a512e224c87362aeb4ab65d48ec1217e8a8300",
       "snapshot": {
-        "docs/framework/octane/reference/type-aliases/UseHotkeySequenceOptions.md": "8f4498f60a8492862b3529a9db3638347464a3993b86d8ae486e752736bf8fb7"
+        "docs/framework/octane/reference/type-aliases/UseHotkeySequenceOptions.md": "9a3b8b76dcf299e1f348ac74fdadd0d663212c5897412918b3be9937927fa972"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -12531,11 +12533,11 @@
       ]
     },
     "source:docs/framework/octane/reference/type-aliases/UseHotkeyTarget.md": {
-      "fingerprint": "99364c186566d1a9252c840bb71fcc34ca673e4f39a425d2174410d9adc97385",
+      "fingerprint": "0ec286e92b2507a3e7b99af27c0f2769d0e0feed256544903cdcc34d7cc2baa0",
       "snapshot": {
-        "docs/framework/octane/reference/type-aliases/UseHotkeyTarget.md": "536211fb96443e4b16f273d9febb529fdb1760b9a4addaf1973a0fe780782d0f"
+        "docs/framework/octane/reference/type-aliases/UseHotkeyTarget.md": "09da85fe66982ecc891f0cd8415aacc7136c737351a394f3fb3077e4d42e3d86"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -12623,11 +12625,11 @@
       ]
     },
     "source:docs/framework/preact/reference/type-aliases/UseAppHotkeyOptions.md": {
-      "fingerprint": "89696c55ac18edaa6369c50fea0da5ab2adc53efef32f6fe9530eefe62d02e22",
+      "fingerprint": "0863180552529322bc9d786a42e0ad94e7d84f0890a28279574b464cb1118e70",
       "snapshot": {
-        "docs/framework/preact/reference/type-aliases/UseAppHotkeyOptions.md": "0becbc725071ae860ccd6d2002dac88eee12cc303a8048fd605efdd388cd80e2"
+        "docs/framework/preact/reference/type-aliases/UseAppHotkeyOptions.md": "8d09edac091b985a64daad4fa9d73a3811f5653d74337bfed2a991e146980638"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -12635,11 +12637,11 @@
       ]
     },
     "source:docs/framework/preact/reference/type-aliases/UseHotkeyChordOptions.md": {
-      "fingerprint": "84e1e01b7b560f3202121be7ce2b88207da4dd22bc181969e4e4ff083ed85791",
+      "fingerprint": "97960cbac66a8fcfb9d0615e927198fe448463c84c8d78dd28490de6c155377d",
       "snapshot": {
-        "docs/framework/preact/reference/type-aliases/UseHotkeyChordOptions.md": "fb2ab3bdef1cebdfdcea433306816de24c8bd443ab35d701bb531f5999fa631b"
+        "docs/framework/preact/reference/type-aliases/UseHotkeyChordOptions.md": "bfc345f0d1edea7ed3bb3f7474f5d6236f8689c516d272d754d5e54ac21f54ee"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -12647,11 +12649,11 @@
       ]
     },
     "source:docs/framework/preact/reference/type-aliases/UseHotkeyCommonOptions.md": {
-      "fingerprint": "1d2d06845c094a251c164c0d3382591d85f849fb408a8d9e16efb79781b51f0c",
+      "fingerprint": "10aca92c7834724f0d8435b6ac9f28295488d16db2fd60c274b95cca44d5178b",
       "snapshot": {
-        "docs/framework/preact/reference/type-aliases/UseHotkeyCommonOptions.md": "31e8f92c9e89171b84b687bff5ecd79e2f8e3a60bf2163276c7d134f02a6a56c"
+        "docs/framework/preact/reference/type-aliases/UseHotkeyCommonOptions.md": "4027faceb9eff5ea0f7eb31b7365cc8081d934a1531c3d0d70a6c86da4ab3233"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -12669,11 +12671,11 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/framework/preact/reference/type-aliases/UseHotkeyOptions.md": {
-      "fingerprint": "fd35d1cb609109c8398f5488539c4057530d1225af725b0fe07c77e286f681a5",
+      "fingerprint": "0ef0ce3ab54d5bfd45a428e361f6153fe290c0d8d5be1539f06e12814ef7bfdf",
       "snapshot": {
-        "docs/framework/preact/reference/type-aliases/UseHotkeyOptions.md": "b7a173062d51fadacb217c4bdff4bbb737f2efb431ebf172af5f664a9eb03152"
+        "docs/framework/preact/reference/type-aliases/UseHotkeyOptions.md": "102c4c6d448dcd3ebff137367340a739d1a58bf8c5f06cd9e65e6c1dc483f753"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -12681,11 +12683,11 @@
       ]
     },
     "source:docs/framework/preact/reference/type-aliases/UseHotkeyOptionsFor.md": {
-      "fingerprint": "45446fc4b05a661b8421cbf1a907b0bdad66f4389b7e8e812d867fd8b85b15f6",
+      "fingerprint": "a50f4ffabf69592244dd95abe164b1dbec458d86870703acb349abe89f2237dd",
       "snapshot": {
-        "docs/framework/preact/reference/type-aliases/UseHotkeyOptionsFor.md": "50fadd1c8889b7fd2bdbcc815866a47099868e5f92b852a9a9370a52f67c6724"
+        "docs/framework/preact/reference/type-aliases/UseHotkeyOptionsFor.md": "d5243df3c1196e96fe02844fc1134fd4c823c10e7576272e9694c9d1f1075fb0"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -12693,11 +12695,11 @@
       ]
     },
     "source:docs/framework/preact/reference/type-aliases/UseHotkeySequenceOptions.md": {
-      "fingerprint": "e9e27d8e5b197573d7fc4779f2f542d231458af4ece610fdd66de0fee13aa702",
+      "fingerprint": "877c1266a42f5b898d51881eba17a0175908fe0ae760f47faaca87a2696bba0a",
       "snapshot": {
-        "docs/framework/preact/reference/type-aliases/UseHotkeySequenceOptions.md": "55777fdd5dadccf1b2f804c9df9b74028c771cc3127f527f1645744a2f88c75e"
+        "docs/framework/preact/reference/type-aliases/UseHotkeySequenceOptions.md": "c5c0c3120dab31d008e49faaab4d4ebcfbc3f59388e0f027a418e6e7a7418bf6"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -12705,11 +12707,11 @@
       ]
     },
     "source:docs/framework/preact/reference/type-aliases/UseHotkeyTarget.md": {
-      "fingerprint": "c80ab80eb943748d5c79c284c624193806fd7b26ceff67d3c71f9af616e54b06",
+      "fingerprint": "dbde0a51b546869fe5962c698501962eb4867ed2f8570bbc280b96ebc9c7bcaf",
       "snapshot": {
-        "docs/framework/preact/reference/type-aliases/UseHotkeyTarget.md": "58d6ab1e7cb6f613cbfa372a3f7ee077c187c84d7cd9864d6ca381f6e8fbb5fb"
+        "docs/framework/preact/reference/type-aliases/UseHotkeyTarget.md": "030ba001ed740405242ac0e963ac71661a34cdc78c0dd630fe8f1e239838010d"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -13101,11 +13103,11 @@
       ]
     },
     "source:docs/reference/interfaces/HotkeyChordCallbackContext.md": {
-      "fingerprint": "332abaf6fab997a39aa6124759a740fc6222070d55c2e94b6223e419682583dd",
+      "fingerprint": "b5ee1dc2d2a035f71b358b817c3490131d0cf7af1410cf606bedef515ff2e902",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyChordCallbackContext.md": "0f110311d3cff0d9a04d981afa75590e40572217e335f035177bd09d83ca65a1"
+        "docs/reference/interfaces/HotkeyChordCallbackContext.md": "de742af47889a0fc459393fa991e19cbad5e20e6d13c20312d1094c7944c9e0b"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -13125,21 +13127,21 @@
       ]
     },
     "source:docs/reference/interfaces/HotkeyMeta.md": {
-      "fingerprint": "3dbfbdb7dddd7decc542908632a264ebad6da4f69cb823265a34f2403095823e",
+      "fingerprint": "e2f4b61479838d97a47a4afee9bc02f236bca0654a6ecfb7a33cc34e91881307",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyMeta.md": "1714730924589b037a928e5d17a44251cfbf4caac258ba9374129b9ac2cfc9d4"
+        "docs/reference/interfaces/HotkeyMeta.md": "cf372cfb9cdb836f0307be440d5167a64b0d1c70e67effaf7ded13d325683b58"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": ["Changed files: docs/reference/interfaces/HotkeyMeta.md"]
     },
     "source:docs/reference/interfaces/HotkeySequenceCallbackContext.md": {
-      "fingerprint": "12e08f947d9ea136af0a58b207217447361cd22a38c4fac92dca42d9649fa447",
+      "fingerprint": "ac798377d40587377a872d3dd1575c15b441b0c0eda901585fa1c52b0b5e7ce6",
       "snapshot": {
-        "docs/reference/interfaces/HotkeySequenceCallbackContext.md": "f8d024ece50f979fc64435f4cc1b085136873aa511eba63c28e76aadaf059d75"
+        "docs/reference/interfaces/HotkeySequenceCallbackContext.md": "4e7c7d283b72f654ee280e98d0f3e81622ed0b8a25d6589fc651dc7e3d542d78"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -13195,11 +13197,11 @@
       ]
     },
     "source:docs/reference/type-aliases/ConflictBehavior.md": {
-      "fingerprint": "2fd10f87a5c4a90e0a322f8ef97860e8b0273f44cec7fa4ecd81acf97cc68b77",
+      "fingerprint": "666bcb0ab1f39112a90e46d026918107ae85d4725b35e9bbadc4594f7e44461e",
       "snapshot": {
-        "docs/reference/type-aliases/ConflictBehavior.md": "cd87516a3ae02ab65b9f23f81b722b93349eb3447c5127161cc6553500cbd807"
+        "docs/reference/type-aliases/ConflictBehavior.md": "d4e773311b2ba886783105d2d9a98bbf7e12d6d0169f0cbee84cfeb6f92af5a9"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -13255,11 +13257,11 @@
       ]
     },
     "source:docs/reference/type-aliases/HotkeyCallback.md": {
-      "fingerprint": "bd6a29803f669eb82e50da159d97475fa6320fd3df743e9c8948cc39962ae068",
+      "fingerprint": "9e75878fdb92010a90519261dfc85af2d57407a664a242c6569a74063d5b9d56",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyCallback.md": "2406cb9beada8e7aa231fb0b8f722c9f2c0a5a964424bf95b24141ae9bddedda"
+        "docs/reference/type-aliases/HotkeyCallback.md": "d363ece6aa364db9e2b3f4077af0a49994f26fb5d09df081beae12f549eb4dc3"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -13267,11 +13269,11 @@
       ]
     },
     "source:docs/reference/type-aliases/HotkeyCallbackContext.md": {
-      "fingerprint": "647c1f73832b1d3b515e2d63fa07906c5423862e55b9fb333da21d07a235c795",
+      "fingerprint": "4c92a9626635dfe497cbd49c32eae393cb51c5f309dd90507879474f60479ca9",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyCallbackContext.md": "87aca18d870b81e820c01edd590d9c7949a2716965ce0bb9019ca1da42e34c8b"
+        "docs/reference/type-aliases/HotkeyCallbackContext.md": "c423dc9ae70563474bda18026f70f773cb08e676847926482822f22d5a3a0226"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -13279,11 +13281,11 @@
       ]
     },
     "source:docs/reference/type-aliases/HotkeyCallbackContextFor.md": {
-      "fingerprint": "c92dae0f38dc09a7ca1a97b7929de2f5b18ca4bbaec027c3221f6969c108541d",
+      "fingerprint": "2e2841e65d0f0e6b26a1e6742a97501d7cc6e6b8adfda34de26f33d2b9c1d611",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyCallbackContextFor.md": "5a234a5a2dc0fd2614b2fbbb1182acde588336ed5a16c0f4d8ae79877340fde3"
+        "docs/reference/type-aliases/HotkeyCallbackContextFor.md": "da55a9563e1d7fe67eaae07d221215ff63481208b9434d69ccc292c58bdb73f7"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -17128,11 +17130,11 @@
       ]
     },
     "source:packages/hotkeys/src/hotkey.types.ts": {
-      "fingerprint": "8ea788328eb9708f3a627da165709a703b84e190c795b25774d03592cafdff7c",
+      "fingerprint": "dec8a57f60ca55fdd0518549fa5c8685dcd9dd8a691f5d6998f588520ab7c473",
       "snapshot": {
-        "packages/hotkeys/src/hotkey.types.ts": "74a492723189f0db04c8d1cf152f6ee33158552906b9a30eef267d34c45bd0ab"
+        "packages/hotkeys/src/hotkey.types.ts": "32c0e02a591b4af07727047e02f14b9e7b4cd8daa878263b7099f8165409c904"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "updated",
       "reason": "The hotkeys-core and app-hotkeys skills were updated for the hotkey object behavior that this file documents or implements.",
       "evidence": ["Changed files: packages/hotkeys/src/hotkey.types.ts"]
@@ -20079,11 +20081,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/namesPhysicalKey.md": {
-      "fingerprint": "1a7943203f85662f4aef5e740fe1fba69598fe24e3be7e1b6b76f52157e24cc9",
+      "fingerprint": "905c1812f8811ad2077df86bebef02027112f2b907502ee968005ec4f459f1f0",
       "snapshot": {
-        "docs/reference/adapter/functions/namesPhysicalKey.md": "a78f5768d2ec6b40fc482b872caee4d98d1b80bdbd62fd175422b3c26c67a70e"
+        "docs/reference/adapter/functions/namesPhysicalKey.md": "3d3dfed4b2181e8f592c72b5de5e88ab5f38b6026cda5c0c160de24d8e46a1dc"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -21124,11 +21126,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/bindCustomHotkeyActions.md": {
-      "fingerprint": "24053c0d2f6ee382e6ace49f3c2af643af4500cd2e2a2782c18a25ee1d5187ed",
+      "fingerprint": "f57c1e679039846c2dfd62646aaea98cc0521ae5f10a2f4b9a3b3602df742184",
       "snapshot": {
-        "docs/reference/adapter/functions/bindCustomHotkeyActions.md": "8331d1ac4bdefe52c8c10e26b8b328b6fa8c501a2ffadca1b657b32c04d58b61"
+        "docs/reference/adapter/functions/bindCustomHotkeyActions.md": "a73b418aa6bd2353cd5990ff85ab56ae3dfdf6e68e692f0abfca83728bceee44"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -21136,11 +21138,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/createFormatForDisplay.md": {
-      "fingerprint": "431b9700ca5be3114e71ba31f34f2df3a37e27e93bda3708f2e3c9a5fd82ffc3",
+      "fingerprint": "80ee7dc7f45a1d955665706dd81ccae2dcbb0276ffd44afb805fa165835e129c",
       "snapshot": {
-        "docs/reference/adapter/functions/createFormatForDisplay.md": "e99f43b1017b27384300c940ff1ebb29900388b8a7daee6d69f6d153be8f7d5b"
+        "docs/reference/adapter/functions/createFormatForDisplay.md": "b828935e247fb4034c0871f9c4294b2c2cd66e3f0d4f91eb68d298b7d5463cae"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -21148,11 +21150,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/followKeyboardLayout.md": {
-      "fingerprint": "2eaca32164e0917fc71b8db40cf757dd38b36a80dc45f608016c62e46873b947",
+      "fingerprint": "a560360770f1146d5e52d38adb91bc1a97b346c389353b312fa28dfc476fca05",
       "snapshot": {
-        "docs/reference/adapter/functions/followKeyboardLayout.md": "088edb000c2d0d1f31c82a5f973964996067a0e2000b2650c43fb3b067dfab88"
+        "docs/reference/adapter/functions/followKeyboardLayout.md": "a30c7fd25137de26e74f8954cbf23d99db94a4cfe96284addb0cbd6d5e3b2e37"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -21160,11 +21162,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/getHotkeyRegistrationViews.md": {
-      "fingerprint": "1211344fa92366b69e88a60c13ae6ad63cfcd19b5a5c5b78d0d062aa0f31fa52",
+      "fingerprint": "92caecc2b0d59d3367426cb46891f3cd2fb267a6a0fca31c47b0e1a02384eaa7",
       "snapshot": {
-        "docs/reference/adapter/functions/getHotkeyRegistrationViews.md": "5b8bb441ac3f45fd8871b33011f8b48a84c6d26dc5bd9c8d4c7b0b39fc2ef4dc"
+        "docs/reference/adapter/functions/getHotkeyRegistrationViews.md": "3d9fbd198ac9168c8c8250d55d9be5fb73c9f84dc0abc95a1e8e6a77aba00e3e"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -21172,11 +21174,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/getPublishedAppHotkeysStore.md": {
-      "fingerprint": "6f84478c67410d509605811d1882c92125b6294e36c6cf4a6cd5e5a6c0fba616",
+      "fingerprint": "18646539d2f3f329f3385aae15fc17165a75b681cefd168ff587bb54dfd1f3f1",
       "snapshot": {
-        "docs/reference/adapter/functions/getPublishedAppHotkeysStore.md": "fedae6fafefd80374312870bcbc17de5c0cddf7019060daabd8ee78ba5768ddf"
+        "docs/reference/adapter/functions/getPublishedAppHotkeysStore.md": "d6a80ec1787b6b40d9c354aa5d33cecdfb9d1d2f360c9018041ae7e31830a539"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -21184,11 +21186,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/isHotkeyHintVisible.md": {
-      "fingerprint": "3b605aedd48d14ecbe8b664e5195e7c8ce01404dee839e9ef77a27e9f9edbe85",
+      "fingerprint": "e0447c345bee9a1a9d63aad5f21237550dda9b1e44ee4fe4348f15997771c848",
       "snapshot": {
-        "docs/reference/adapter/functions/isHotkeyHintVisible.md": "d396626a217df6b2120931ee95945c9b8abfa5d16e85de376a564d709d6c0e37"
+        "docs/reference/adapter/functions/isHotkeyHintVisible.md": "20360338608fc2aa956874dd117e832d388b2d82620958e9decbcdd4aef34c43"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -21196,11 +21198,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/requireAppHotkeysStore.md": {
-      "fingerprint": "1c995fe5b302cfe58102f8e7674f5957dd435301bcf479254b0caf9d2dcb383f",
+      "fingerprint": "162ef55b6ab5a8e5b56aa409b4ddc7b9e40800c5e2e73f5e512e29dc28b80bb6",
       "snapshot": {
-        "docs/reference/adapter/functions/requireAppHotkeysStore.md": "dea5812f8778b40ece50000e77b3313d3b5e5babf72fc4c2431e508a1027ac52"
+        "docs/reference/adapter/functions/requireAppHotkeysStore.md": "3484644a27e2cac47e8408bbcb970fea31727db326c92313cc7edf6ce0230bb2"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -21220,11 +21222,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/resolveRefTarget.md": {
-      "fingerprint": "a742d1edf599f37394f8f5e5b0b9af819476b731d88c1a7a00d7b96eb26baee2",
+      "fingerprint": "c74f842988cd08d7a591f525a6e3f6cce92b5a151bd06d51f5eafc872b88432d",
       "snapshot": {
-        "docs/reference/adapter/functions/resolveRefTarget.md": "312005c73ee7829de45c69875c6f1dfdb3a2cdffde48f20b60aa558fba00bd47"
+        "docs/reference/adapter/functions/resolveRefTarget.md": "65583c21dd17a838a0791def31cd26fee8fd006019e054910bf33e87277d728e"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -21232,11 +21234,11 @@
       ]
     },
     "source:docs/reference/adapter/interfaces/HotkeysContextValue.md": {
-      "fingerprint": "625da8068aaae0751f9316be458b495c6dde4caf5a6d70404dda8c6868624d8f",
+      "fingerprint": "c049a5078565fcd25a1c4cd0e4548abce0bc1958e16926667ead7193738db318",
       "snapshot": {
-        "docs/reference/adapter/interfaces/HotkeysContextValue.md": "8e145d7e60d43116d86bed8c77acc786f04e99ddc818cda78658f8e409f3cdfd"
+        "docs/reference/adapter/interfaces/HotkeysContextValue.md": "910b11e2c5aad0e8b2618b08a0e69c20bfc1b9fb576da988a4aedd45348097fe"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -21244,11 +21246,11 @@
       ]
     },
     "source:docs/reference/adapter/interfaces/HotkeysDefaultOptions.md": {
-      "fingerprint": "d20a81c1cb6dbd1a3ca2587bd320e72744c4f66bc39b613229a5ee3003ebd198",
+      "fingerprint": "931ea47269ca900046766fac1f5408d3369f63099735dc533510362e1d00f01b",
       "snapshot": {
-        "docs/reference/adapter/interfaces/HotkeysDefaultOptions.md": "a8109abb910f4e4332d35a7fb942ff5af098b6253ccc2202654a7e42b7a7af15"
+        "docs/reference/adapter/interfaces/HotkeysDefaultOptions.md": "4b9106b62a31cea57592bacdb1036542fda13b38f616b98e502a16f504da5a6f"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -21256,11 +21258,11 @@
       ]
     },
     "source:docs/reference/adapter/type-aliases/HotkeyRecorderDefaults.md": {
-      "fingerprint": "86758d77a8c022b7b10554d3875327320ccf6f84634320a2515d264fd57e75ca",
+      "fingerprint": "bf8f7aeda92b7adb1ce6da326a930f11bd2135e0044c3e9c97c87bd70f083c61",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/HotkeyRecorderDefaults.md": "df110a112fef3f6c0e12f91e9d960d87c676bdc6deffa21746b831e9e09f1c2b"
+        "docs/reference/adapter/type-aliases/HotkeyRecorderDefaults.md": "abf7787ed2a388f1d74fb8b3c448d9097dfc7f893e0df6b96c9b0c6864c8bfe5"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -21268,11 +21270,11 @@
       ]
     },
     "source:docs/reference/adapter/type-aliases/RefTarget.md": {
-      "fingerprint": "0df2853647faec5af5d1c00242635028fcb6a2cc0a356188cfa34ebe9b1dadb7",
+      "fingerprint": "130601fa6671415c2685be293a86d542304c770c09e64048aef31def9ec0f327",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/RefTarget.md": "b94bf963589543871cd97bae0f5ad647eecf808a3893efb7ff25c0f8d34282ac"
+        "docs/reference/adapter/type-aliases/RefTarget.md": "65fa41966ded30ad176b446cc1909b98141f8213ca6d7b3e35182f31d8c42834"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -21350,11 +21352,11 @@
       ]
     },
     "source:docs/reference/type-aliases/MaybeGetter.md": {
-      "fingerprint": "7599a1f28bb32c87aed912022623c45e866f09256cd4d290817c06d272a9c87d",
+      "fingerprint": "23921ff73a4d551d26015915952874db6c9725d928a164897f1e24039bf23319",
       "snapshot": {
-        "docs/reference/type-aliases/MaybeGetter.md": "3596fc4de5070ab4db4a1174ed1c332017dd27b42b9ecdc40bc461e8069ba000"
+        "docs/reference/type-aliases/MaybeGetter.md": "12bba985a9224bf07247e9bea1fc7eba40d93785d1a8b2b270281dede6665462"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": ["Changed files: docs/reference/type-aliases/MaybeGetter.md"]
@@ -23878,11 +23880,11 @@
       "evidence": ["Internal file, not exported"]
     },
     "source:docs/reference/adapter/functions/syncRecorderOptions.md": {
-      "fingerprint": "43bc5d929a56f12a0cc27deb8f80301104e108028070840036fdafc2cbc90b0d",
+      "fingerprint": "20a4d217bc75282b91a8eee1d4ff65229fcbfd68842ce866b43ddfae353a7f6b",
       "snapshot": {
-        "docs/reference/adapter/functions/syncRecorderOptions.md": "e5b231e8c6ad96186da49dd9ab83787386e9f372737929fdc90dfca474d9f9fd"
+        "docs/reference/adapter/functions/syncRecorderOptions.md": "1aa563b76b490216bd33d4516076cb9b8c8d43ba5f6309cd472570f3edadba45"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -24416,11 +24418,11 @@
       "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
     },
     "source:docs/reference/adapter/functions/createFormatter.md": {
-      "fingerprint": "0a1e71fb8bdc458f7f3b6f799827113976bf62aad32cc803f4888f4c484cbb5a",
+      "fingerprint": "e6054e34bf00dff8f3f94cae41ebd6d6df6daf70b464b31b509908b5aff9d7af",
       "snapshot": {
-        "docs/reference/adapter/functions/createFormatter.md": "9e65f8487356438b6473c82392cddf9131c4bb2acb9d148b3dd47755ac238dab"
+        "docs/reference/adapter/functions/createFormatter.md": "87eb6b851baca8ae5c2a5371923f843da250e4931f752102c2e426088fbc6f53"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -24722,11 +24724,11 @@
       "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
     },
     "source:docs/reference/adapter/functions/announceLiveHotkeys.md": {
-      "fingerprint": "42cf81e613d74547f088843f6127f2a77d8d260aa1446d4a355d5cde3c9fe08a",
+      "fingerprint": "a7f0ff73f3db7f3cae5fb6ff5d6a04bb37a4334e8f6025c14e207fdc0012b29c",
       "snapshot": {
-        "docs/reference/adapter/functions/announceLiveHotkeys.md": "3550fef68aedc86451385b1b37d273d88adb6ab3db70133067f7f6fc25f20eab"
+        "docs/reference/adapter/functions/announceLiveHotkeys.md": "b2642fac3557fc7f3807fc04706a56e137a36c7e94b160f07d68416d89d40582"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -26470,11 +26472,11 @@
       "evidence": ["Changed files: packages/hotkeys-devtools/src/_platforms.ts"]
     },
     "source:docs/reference/adapter/type-aliases/AdapterCallbackContextFor.md": {
-      "fingerprint": "280707722c954a57a53ff9ae58c4f45420ece89e277834d8cf26c779d696a5e8",
+      "fingerprint": "2e08d1541de215b7d0ccbaac660f0a3676f74ddb1bd8840d53cdf872960a3864",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterCallbackContextFor.md": "b468f3d89b1fe0e4291336be689677629a37291ce5b1df53ee82281b1235aad5"
+        "docs/reference/adapter/type-aliases/AdapterCallbackContextFor.md": "a6e2185f0e57428fdbd04f398141e9d0e00c9f236faa4cfc87c1257c867225f6"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -26610,11 +26612,11 @@
       ]
     },
     "source:packages/react-hotkeys/tests/alternateHotkeys.test.tsx": {
-      "fingerprint": "3ee258f5e2df517fa97621695951f50e199941379dbbcebc606dc32238573fc6",
+      "fingerprint": "7015f8e1d8b25cd01d90b880c15304fb984b9c3509190451c2d61ba5e31d98ca",
       "snapshot": {
-        "packages/react-hotkeys/tests/alternateHotkeys.test.tsx": "d5a2db0cce9778b1f75880f077ac5eaef11fe610e74d0099792f8b8c093ac2eb"
+        "packages/react-hotkeys/tests/alternateHotkeys.test.tsx": "c57f7d88f2c33e80374c9d7ed9c1d60e1ba79a224e73f1192988890cd6d1b1d6"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -27310,11 +27312,11 @@
       ]
     },
     "source:docs/reference/adapter/type-aliases/AdapterWrapperHotkey.md": {
-      "fingerprint": "34e860c9168f9b221f3ab2660f7b7dcf6c8973bf7252e3c69cc709d8c00c4c76",
+      "fingerprint": "479b14217f0792cadff3fab2735b83ad16815054a92c9f724b019696c1a14d6c",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/AdapterWrapperHotkey.md": "2be1566a6573503452086874375e1f0dbb30c87b4e9650c8da1aeacfd00d607e"
+        "docs/reference/adapter/type-aliases/AdapterWrapperHotkey.md": "30fe5cde65ad357cb59e4082207441f04b828b23688f0b046b0cfc2e3104ea06"
       },
-      "head": "6aab27c62f9c88084ad6b365d932cf4f0ce70e51",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -27322,11 +27324,11 @@
       ]
     },
     "source:docs/reference/type-aliases/PlatformHotkeyEntry.md": {
-      "fingerprint": "b59daf0a01c04c492186ab1acd96efd2af81550310a02cd6c40cf6850e5c33fb",
+      "fingerprint": "90007467a338eadf178e7d5a83cb919fa7d93dd3418ff558a8f16b4d0579c798",
       "snapshot": {
-        "docs/reference/type-aliases/PlatformHotkeyEntry.md": "1c5396aa450d9315ce166f9b8e57c1d73cfcf690bdaafa86705d16ad08baf954"
+        "docs/reference/type-aliases/PlatformHotkeyEntry.md": "3fbf3c6e373ece00d6a00e79ffe651c114fc26c4a726882b345f8e64dc29a179"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -27334,11 +27336,11 @@
       ]
     },
     "source:docs/reference/type-aliases/IfTypeParameter.md": {
-      "fingerprint": "a0649fe726b8e6da1a855ad1974b6df8c134ab5e45b996b68a46ac42f46f0a43",
+      "fingerprint": "a5e157defe0d13ad487b3e5a4b0473365789e8fc3f9d827b7483be1be6717e35",
       "snapshot": {
-        "docs/reference/type-aliases/IfTypeParameter.md": "469a2593ff3bc2e98d1fcd7f562c711fb9d23e59c407d7fa251797ab7009befe"
+        "docs/reference/type-aliases/IfTypeParameter.md": "c4ebb04022e0f25abc2edee33a0278860241e7d013b4a42346ae4859fd99506b"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -27346,15 +27348,27 @@
       ]
     },
     "source:docs/reference/adapter/functions/canHintedHotkeyFire.md": {
-      "fingerprint": "5497302ed4565ad612a7cad45727f37dc1f055e9589e7ff227491f5ec0c48245",
+      "fingerprint": "18980ea4974f09e1763cce671545f607ec6a1b287e0915042c8b21f9fde3305f",
       "snapshot": {
-        "docs/reference/adapter/functions/canHintedHotkeyFire.md": "8bffafe828e2557b2ba0d46e763aecedec43cb5857b1b93c1b6d2dde34448ca1"
+        "docs/reference/adapter/functions/canHintedHotkeyFire.md": "31cfd79c942277d3ed5626b9b8436b6bde8cdc695058e3fda09a1c132b8ecf0d"
       },
-      "head": "307e175832130999000a71dc41a720042d1b9ccf",
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
         "Changed files: docs/reference/adapter/functions/canHintedHotkeyFire.md"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/hotkey-type-performance.test.tsx": {
+      "fingerprint": "61d030607823d489dcdf8acac3f2b18196a7a7d16231200afe7681c8504506db",
+      "snapshot": {
+        "packages/react-hotkeys/tests/hotkey-type-performance.test.tsx": "95245cde5ee9f71b62031297b9a20db3650c1cae089e89e474ca8d024668f114"
+      },
+      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": [
+        "Changed files: packages/react-hotkeys/tests/hotkey-type-performance.test.tsx"
       ]
     }
   }

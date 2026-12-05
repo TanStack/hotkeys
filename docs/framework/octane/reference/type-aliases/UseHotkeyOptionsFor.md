@@ -9,7 +9,7 @@ title: UseHotkeyOptionsFor
 type UseHotkeyOptionsFor<T> = AdapterOptionsFor<T, UseHotkeyTarget>;
 ```
 
-Defined in: [useHotkey.ts:43](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkey.ts#L43)
+Defined in: [useHotkey.ts:44](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkey.ts#L44)
 
 The options type for a hotkey: chord options for chords, sequence options for sequences.
 

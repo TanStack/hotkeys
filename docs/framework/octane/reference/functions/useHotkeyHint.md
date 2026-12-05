@@ -9,7 +9,7 @@ title: useHotkeyHint
 function useHotkeyHint<T>(hotkey, options?): boolean;
 ```
 
-Defined in: [useHotkeyHint.ts:25](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkeyHint.ts#L25)
+Defined in: [useHotkeyHint.ts:28](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkeyHint.ts#L28)
 
 Reports whether held modifiers reveal a shortcut hint. The hint shows only
 while the hotkey can fire: some registration of it is enabled and in an
@@ -28,11 +28,7 @@ hotkey on an element counts only while focus is inside it.
 
 ### hotkey
 
-`IfTypeParameter`\<`T`, 
-  \| `RegisterableHotkey`
-  \| `AppHotkey`\<`string`, `AppHotkeyBinding`\>
-  \| `null`
-  \| `undefined`, `KnownHotkey`\<`T`, `T` \| `null` \| `undefined`\>\>
+`IfTypeParameter`\<`T`, `AdapterWrapperHotkey`, `KnownHotkey`\<`T`, `T` \| `null` \| `undefined`\>\>
 
 ### options?
 

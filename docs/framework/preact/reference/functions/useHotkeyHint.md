@@ -9,7 +9,7 @@ title: useHotkeyHint
 function useHotkeyHint<T>(hotkey, options?): boolean;
 ```
 
-Defined in: [useHotkeyHint.ts:30](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useHotkeyHint.ts#L30)
+Defined in: [useHotkeyHint.ts:33](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useHotkeyHint.ts#L33)
 
 Returns a boolean indicating whether held modifiers reveal this shortcut.
 The hint shows only while the hotkey can fire: some registration of it is
@@ -30,11 +30,7 @@ Only visibility changes cause a rerender. This helper does not register a shortc
 
 ### hotkey
 
-`IfTypeParameter`\<`T`, 
-  \| `RegisterableHotkey`
-  \| `AppHotkey`\<`string`, `AppHotkeyBinding`\>
-  \| `null`
-  \| `undefined`, `KnownHotkey`\<`T`, `T` \| `null` \| `undefined`\>\>
+`IfTypeParameter`\<`T`, `AdapterWrapperHotkey`, `KnownHotkey`\<`T`, `T` \| `null` \| `undefined`\>\>
 
 ### options?
 

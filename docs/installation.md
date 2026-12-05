@@ -26,7 +26,7 @@ Every framework adapter re-exports the core `@tanstack/hotkeys` package, so you 
 > [!NOTE]
 > Not using a framework? Install `@tanstack/hotkeys` directly for vanilla JavaScript or TypeScript.
 
-The types need TypeScript 5.4 or later. `defineAppHotkeys` needs TypeScript 6.0 or later for a declaration with more than a `hotkey`: an earlier version reports that the declaration "is not assignable to type 'defineAppHotkeys needs TypeScript 6.0 or later'".
+The types need TypeScript 5.4 or later. `defineAppHotkeys` needs TypeScript 6.0 or later for a declaration with more than a `hotkey`: an earlier version reports that the declaration "is not assignable to type 'defineAppHotkeys needs TypeScript 6.0 or later'". An earlier version also can't tell a chord from a sequence in `alternates` written inline in a declaration, so it rejects `timeout` for that app hotkey.
 
 <!-- ::start:framework -->
 

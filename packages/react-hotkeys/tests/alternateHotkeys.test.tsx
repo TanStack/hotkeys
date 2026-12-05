@@ -258,6 +258,29 @@ describe('a hotkey with alternates', () => {
         return wide
       })
     }
+    // A hotkey that is generic without being a bare type parameter.
+    const shortcuts = {
+      save: 'Mod+S',
+      open: 'Mod+O',
+      top: ['G', 'G'],
+    } as const
+    function useShortcut<TName extends keyof typeof shortcuts>(name: TName) {
+      useHotkey(shortcuts[name], () => {})
+      return useHotkeyHint(shortcuts[name])
+    }
+    function useAppShortcut<TId extends keyof typeof appHotkeys>(id: TId) {
+      useHotkey(appHotkeys[id], () => {})
+    }
+    function useModKey<TKey extends 'S' | 'Z'>(key: TKey) {
+      useHotkey(`Mod+${key}`, () => {})
+    }
+    function useFromProps<T extends Hotkey>(props: Readonly<{ hotkey: T }>) {
+      useHotkey(props.hotkey, () => {})
+    }
+    expect(useShortcut).toBeTypeOf('function')
+    expect(useAppShortcut).toBeTypeOf('function')
+    expect(useModKey).toBeTypeOf('function')
+    expect(useFromProps).toBeTypeOf('function')
     expect(useWrapped).toBeTypeOf('function')
     expect(useUserHotkey).toBeTypeOf('function')
     expect(useWithEntry).toBeTypeOf('function')

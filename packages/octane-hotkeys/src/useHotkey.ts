@@ -17,6 +17,7 @@ import type {
   AdapterHotkeyOptions,
   AdapterOptionsFor,
   AdapterSequenceOptions,
+  AdapterWrapperHotkey,
   RefTarget,
 } from '@tanstack/hotkeys/adapter'
 import type { UseHotkeyDefinition } from './useHotkeys'
@@ -55,7 +56,7 @@ export type UseAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
 export function useHotkey<const T extends AdapterHotkeyInput>(
   hotkey: IfTypeParameter<
     T,
-    RegisterableHotkey | AppHotkey | null | undefined,
+    AdapterWrapperHotkey,
     KnownHotkey<T, T | null | undefined>
   >,
   callback: HotkeyCallback<

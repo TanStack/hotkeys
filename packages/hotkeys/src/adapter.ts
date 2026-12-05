@@ -245,6 +245,18 @@ export type AdapterHotkeyInput =
   | RegisterableHotkey
   | { readonly '~appHotkey': true }
 
+/**
+ * What a hotkey function takes in a wrapper whose hotkey is a type parameter:
+ * any hotkey, or none. Keep it a named type. Written inline in a signature,
+ * TypeScript infers into the union member by member, which costs over a
+ * second of type checking for each call with a hotkey typed `Hotkey`.
+ */
+export type AdapterWrapperHotkey =
+  | RegisterableHotkey
+  | AppHotkey
+  | null
+  | undefined
+
 /** The callback context for an `AdapterHotkeyInput`. An app hotkey's kind can change, so it takes either. */
 export type AdapterCallbackContextFor<T> = [T] extends [AppHotkey]
   ? HotkeyCallbackContext

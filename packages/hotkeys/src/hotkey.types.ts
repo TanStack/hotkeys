@@ -461,7 +461,8 @@ type TypeParameterProbe = { [K in PropertyKey]: never }
 
 /**
  * `TThen` while the hotkey type `T`, one of its entries, alternates, or
- * sequence steps is still a type parameter, as in a wrapper around a hotkey
+ * sequence steps is still generic: a type parameter, or a type built from
+ * one, such as `Shortcuts[K]`, as in a wrapper around a hotkey
  * function, and `TElse` once `T` is a hotkey type.
  *
  * A function that checks its hotkey with a conditional type, such as
@@ -488,7 +489,23 @@ export type IfTypeParameter<T, TThen, TElse> = [TypeParameterProbe] extends [
   HotkeyPartsOf<T> | StepsOf<HotkeyPartsOf<T>>,
 ]
   ? TThen
+  : IfGenericHotkey<T, TThen, TElse>
+
+// The probe above matches a bare type parameter. A hotkey can be generic in
+// other forms, such as `Shortcuts[K]` or `` `Mod+${K}` ``. These two
+// conditional types stay unresolved while it is, and TypeScript relates them.
+// Once the hotkey is a hotkey type, they resolve to `1` and `2`.
+type IfGenericHotkey<T, TThen, TElse> = [
+  [HotkeyPartsOf<T> | StepsOf<HotkeyPartsOf<T>>] extends [NotANumber] ? 1 : 2,
+] extends [
+  [HotkeyPartsOf<T> | StepsOf<HotkeyPartsOf<T>> | 0] extends [NotANumber]
+    ? 1
+    : 2,
+]
+  ? TThen
   : TElse
+
+type NotANumber = string | object | null | undefined
 
 // A hotkey, its entries, its alternates, and the entries of its alternates.
 type HotkeyPartsOf<T> =
