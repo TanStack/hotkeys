@@ -19,4 +19,4 @@ Breaking: hotkey string types no longer accept keys that the operating system or
 - `Super`, `Hyper`, `[Super]`, and `[Hyper]`. These are modifier keys, and browsers report the Super key as `Meta`.
 - `Power`, `WakeUp`, `Eject`, and their codes, and `Standby` with its code, `[Sleep]`. The operating system handles them.
 
-Only the types changed, and the bundle is unchanged. A saved or untyped string such as `'PrintScreen'` still matches at runtime as before. The [Choosing Valid Hotkeys guide](https://tanstack.com/hotkeys/latest/docs/framework/react/guides/choosing-valid-hotkeys) lists the keys.
+Only the types changed, and the bundle is unchanged. A saved or untyped string such as `'PrintScreen'` still matches at runtime as before.

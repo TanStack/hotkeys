@@ -26292,123 +26292,123 @@
       ]
     },
     "source:docs/framework/react/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "595cd423ee7d5b3f418afd521026725b255f310e6e1a9cc2de8f02ab1aaed0c7",
+      "fingerprint": "45f35dbc74c4dee39c4818e147409e04b6d0c755da9304e36119761ad82071d1",
       "snapshot": {
-        "docs/framework/react/guides/choosing-valid-hotkeys.md": "ad86f41d5be6f4dd10fce20e9b6036b30693e413aa0dbbd47e0d9f1c509531bc"
+        "docs/framework/react/guides/choosing-valid-hotkeys.md": "4340e697db9b060dc9c4d30e2c95e3103a33fefb8db6f81c4bfbb8a7a0aeeb2d"
       },
-      "head": "b88f10203252388781253563ffbc47f336998e1c",
+      "head": "6b968b5ee968fadfc007082acbff64b4c3515a5f",
       "outcome": "no-change",
-      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
+      "reason": "Reverts the guide edits; the change is limited to the hotkey types, tests, generated reference docs, and the changeset. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/react/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
+        "Changed: docs/framework/react/guides/choosing-valid-hotkeys.md at 6b968b5ee968fadfc007082acbff64b4c3515a5f"
       ]
     },
     "source:docs/framework/alpine/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "5043ba3630b35621143e987330bdc6544222108b9b804bb3e8bc99d4808f7852",
+      "fingerprint": "56f3eb2916361031a1c6b227d197b2da18508424f2856d98b2fa08e77bea9781",
       "snapshot": {
-        "docs/framework/alpine/guides/choosing-valid-hotkeys.md": "42659ed70bdecdefb639fa52fcd444b73953d2122ab5e5d628b2f7f3eb2a0080"
+        "docs/framework/alpine/guides/choosing-valid-hotkeys.md": "90eb7b119afa0c5a7165404cf895a0b4f564967615e81f65ca1886bea35be33c"
       },
-      "head": "b88f10203252388781253563ffbc47f336998e1c",
+      "head": "6b968b5ee968fadfc007082acbff64b4c3515a5f",
       "outcome": "no-change",
-      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
+      "reason": "Reverts the guide edits; the change is limited to the hotkey types, tests, generated reference docs, and the changeset. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
+        "Changed: docs/framework/alpine/guides/choosing-valid-hotkeys.md at 6b968b5ee968fadfc007082acbff64b4c3515a5f"
       ]
     },
     "source:docs/framework/angular/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "60b27122f99dddcbc494bfb5fa657d8c1141f8b6f2c2eaffde1cac4f38b668e3",
+      "fingerprint": "1eaf4822c607d30388b5464e1074531717df58e2807eeb17868ab58ecfff3453",
       "snapshot": {
-        "docs/framework/angular/guides/choosing-valid-hotkeys.md": "a1ef5723d8a8ec2e2bc43f6357de6ba1b88e1d87af981216fc6de72f3478b76d"
+        "docs/framework/angular/guides/choosing-valid-hotkeys.md": "147164fab0d6d56391141c69c165877cc911b91b4c3a673f7353ac8f3e809da3"
       },
-      "head": "b88f10203252388781253563ffbc47f336998e1c",
+      "head": "6b968b5ee968fadfc007082acbff64b4c3515a5f",
       "outcome": "no-change",
-      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
+      "reason": "Reverts the guide edits; the change is limited to the hotkey types, tests, generated reference docs, and the changeset. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
+        "Changed: docs/framework/angular/guides/choosing-valid-hotkeys.md at 6b968b5ee968fadfc007082acbff64b4c3515a5f"
       ]
     },
     "source:docs/framework/ember/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "defa8f810bee09933bfe0497394a720ddece50faf282c77d272c7f328cefad53",
+      "fingerprint": "4948bcc1f63896281e9cc842222a09b5d744878def314dd426571520f5e9fe18",
       "snapshot": {
-        "docs/framework/ember/guides/choosing-valid-hotkeys.md": "d353bf0d40c8ca210a7873a2f271e82f181a58b930dc04663dfd236a3f2dcf09"
+        "docs/framework/ember/guides/choosing-valid-hotkeys.md": "4b5fd2d434487b4f9b56e99996b1b754b090a0ad1466ca2bc6d2680089eb2967"
       },
-      "head": "b88f10203252388781253563ffbc47f336998e1c",
+      "head": "6b968b5ee968fadfc007082acbff64b4c3515a5f",
       "outcome": "no-change",
-      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
+      "reason": "Reverts the guide edits; the change is limited to the hotkey types, tests, generated reference docs, and the changeset. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
+        "Changed: docs/framework/ember/guides/choosing-valid-hotkeys.md at 6b968b5ee968fadfc007082acbff64b4c3515a5f"
       ]
     },
     "source:docs/framework/lit/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "032a062ab6faf6eda799cf398466d83a4a0723089721e93694c1a9b24aade0e3",
+      "fingerprint": "12acbc76b0a7a0199cd7f1656464fdad293410af87e1e18c60bac5468961574e",
       "snapshot": {
-        "docs/framework/lit/guides/choosing-valid-hotkeys.md": "39273b90d090c67a81d3723b710078c6df0b394101912cc10ef2b813191d0b61"
+        "docs/framework/lit/guides/choosing-valid-hotkeys.md": "8d3192a472279e7fe184d0959bbb358c931a7b2ac63e445a7514d7bd78616513"
       },
-      "head": "b88f10203252388781253563ffbc47f336998e1c",
+      "head": "6b968b5ee968fadfc007082acbff64b4c3515a5f",
       "outcome": "no-change",
-      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
+      "reason": "Reverts the guide edits; the change is limited to the hotkey types, tests, generated reference docs, and the changeset. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
+        "Changed: docs/framework/lit/guides/choosing-valid-hotkeys.md at 6b968b5ee968fadfc007082acbff64b4c3515a5f"
       ]
     },
     "source:docs/framework/octane/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "92cd4b20d4bed4341ef54127215b2b301df753c0915a8bb3936d561c0e7d0bde",
+      "fingerprint": "37ee41037339a714cd35deed2c449cd5759a785ea0d0f6a0f7f1f93cd9488d8b",
       "snapshot": {
-        "docs/framework/octane/guides/choosing-valid-hotkeys.md": "fc90b6e3aec03a4c4eeed080d2efb6a931b568872947415b814ef4f7420ed641"
+        "docs/framework/octane/guides/choosing-valid-hotkeys.md": "965718c6a315c4e322c4ccebf19066cbb6071bdf26d93614558d902f0309d115"
       },
-      "head": "b88f10203252388781253563ffbc47f336998e1c",
+      "head": "6b968b5ee968fadfc007082acbff64b4c3515a5f",
       "outcome": "no-change",
-      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
+      "reason": "Reverts the guide edits; the change is limited to the hotkey types, tests, generated reference docs, and the changeset. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
+        "Changed: docs/framework/octane/guides/choosing-valid-hotkeys.md at 6b968b5ee968fadfc007082acbff64b4c3515a5f"
       ]
     },
     "source:docs/framework/preact/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "f324bdcfe88ccffe5bb3189e14fd7e26b59c5653848ffc2e83cba781f2a385d1",
+      "fingerprint": "905e6c2722a836a92a2b3210c79306ad2999b30e319abc63d1f1abd10d85f44a",
       "snapshot": {
-        "docs/framework/preact/guides/choosing-valid-hotkeys.md": "c863a2ba5c8c837590eeb75fe58eeea6de7f5bf4794119de1c9338c83e1ae499"
+        "docs/framework/preact/guides/choosing-valid-hotkeys.md": "b67d152983d38aeb02eae06590769dfc24b3d47167cbf986a7974573bf32068e"
       },
-      "head": "b88f10203252388781253563ffbc47f336998e1c",
+      "head": "6b968b5ee968fadfc007082acbff64b4c3515a5f",
       "outcome": "no-change",
-      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
+      "reason": "Reverts the guide edits; the change is limited to the hotkey types, tests, generated reference docs, and the changeset. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
+        "Changed: docs/framework/preact/guides/choosing-valid-hotkeys.md at 6b968b5ee968fadfc007082acbff64b4c3515a5f"
       ]
     },
     "source:docs/framework/solid/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "d653bdea5a9a2dfe9fd8d759e75e19b67011013b3b5f52ed176a162129508d06",
+      "fingerprint": "4d7bb36348c84f30af3f21b6c2578996c05c734095565e0eb0534ce6ee9c1c8f",
       "snapshot": {
-        "docs/framework/solid/guides/choosing-valid-hotkeys.md": "9c90e6489d3de1e7f7f6d6e08f9dd312457436c051c4d25a8b81aaee0ad8f6d0"
+        "docs/framework/solid/guides/choosing-valid-hotkeys.md": "3190fe2d27b182e10f8c5af08e1a1896d3241511a050352801e850fedb170991"
       },
-      "head": "b88f10203252388781253563ffbc47f336998e1c",
+      "head": "6b968b5ee968fadfc007082acbff64b4c3515a5f",
       "outcome": "no-change",
-      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
+      "reason": "Reverts the guide edits; the change is limited to the hotkey types, tests, generated reference docs, and the changeset. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
+        "Changed: docs/framework/solid/guides/choosing-valid-hotkeys.md at 6b968b5ee968fadfc007082acbff64b4c3515a5f"
       ]
     },
     "source:docs/framework/svelte/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "010603734e6b745be43442030d7a7df3bbb9eeb7deb303ce514e9ffb84f93611",
+      "fingerprint": "73a84b21218864675356ea73db9987acc8c768817f9edd6be00ba672a2bf2c6d",
       "snapshot": {
-        "docs/framework/svelte/guides/choosing-valid-hotkeys.md": "d04c33db5663c2bdb5c248580a4014e85d677a53489f2709cfa22305c32f293a"
+        "docs/framework/svelte/guides/choosing-valid-hotkeys.md": "d0cdb16f10eeadf66c5b0ccc264337c430dea0399db5872c82b35cf99ca02f08"
       },
-      "head": "b88f10203252388781253563ffbc47f336998e1c",
+      "head": "6b968b5ee968fadfc007082acbff64b4c3515a5f",
       "outcome": "no-change",
-      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
+      "reason": "Reverts the guide edits; the change is limited to the hotkey types, tests, generated reference docs, and the changeset. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
+        "Changed: docs/framework/svelte/guides/choosing-valid-hotkeys.md at 6b968b5ee968fadfc007082acbff64b4c3515a5f"
       ]
     },
     "source:docs/framework/vue/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "c5326644b367c312ccf75ebbd45a4ae9b92cfecd3e8b5741792cba2403ce56c9",
+      "fingerprint": "4c50839d5ed032f89b89cb96c9bb8d8b553c1276c84af213e04b729bcd106f25",
       "snapshot": {
-        "docs/framework/vue/guides/choosing-valid-hotkeys.md": "e81daf08b4a3d7996b7d1b06d5a186c01f754427254bef7b621452c0affe7f93"
+        "docs/framework/vue/guides/choosing-valid-hotkeys.md": "67b2cdf421c84c200a5f15d0a3cb502d4b6dd09169cb560081ff84a9a4a0f918"
       },
-      "head": "b88f10203252388781253563ffbc47f336998e1c",
+      "head": "6b968b5ee968fadfc007082acbff64b4c3515a5f",
       "outcome": "no-change",
-      "reason": "Clarifies the guide note on keys left out of the hotkey types: saved strings match when the key is one of them, and Super and Hyper were never modifiers. No skill names these keys.",
+      "reason": "Reverts the guide edits; the change is limited to the hotkey types, tests, generated reference docs, and the changeset. No skill names these keys.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/choosing-valid-hotkeys.md at b88f10203252388781253563ffbc47f336998e1c"
+        "Changed: docs/framework/vue/guides/choosing-valid-hotkeys.md at 6b968b5ee968fadfc007082acbff64b4c3515a5f"
       ]
     },
     "source:packages/hotkeys/src/key-sets/_all.ts": {

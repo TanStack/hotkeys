@@ -183,17 +183,6 @@ Each operating system keeps a few chords for itself. A chord is lost only on the
 
 Users can change many of these, so no list is complete. Prefer `Mod`, `Shift`, and `Alt` chords over `Meta` chords, which Windows mostly keeps.
 
-### Keys the types leave out
-
-The operating system or the keyboard firmware handles a few keys before a page does, so the hotkey types don't accept them:
-
-- `PrintScreen`. Desktops take it for screenshots, and Windows reports only its release.
-- `Fn` and `FnLock`. The keyboard firmware handles them.
-- `Super` and `Hyper`. These are modifiers, and browsers report the Super key as `Meta`.
-- `Power`, `WakeUp`, `Standby`, `Eject`, and `[Sleep]`. The operating system handles them.
-
-Their physical codes, such as `[PrintScreen]`, are left out too. A string from storage that uses one of these keys as its key, such as `'PrintScreen'` or `'[Fn]'`, still matches at runtime as before. `Super` and `Hyper` were never modifiers in a hotkey string, so `Super+S` matches nothing. Write the Super key as `Meta`.
-
 ### Chords that can't fire on some layouts
 
 A few chords type a character the hotkey doesn't name, so they never fire on some layouts:
