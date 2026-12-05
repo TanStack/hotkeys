@@ -2020,14 +2020,16 @@
       "evidence": ["Changed files: docs/framework/vue/reference/index.md"]
     },
     "source:docs/reference/index.md": {
-      "fingerprint": "db27080d5b22cacfab9c6e0bb5e838919b1eb7981ef28d6c8c87853a516846ab",
+      "fingerprint": "daa6b34bf85ad964863c4df78ba104d1cb1efa5bd91e03b1b2c145e6c8edae81",
       "snapshot": {
-        "docs/reference/index.md": "7e4c8d34b3792b28188fcec536cdc587e0de8b16603423987968ed22377d0974"
+        "docs/reference/index.md": "f222f3378006214324448c1020e0e01f5b79bd6a758e27e6a53346290bb436d0"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
-      "evidence": ["Changed files: docs/reference/index.md"]
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
+      "outcome": "no-change",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
+      "evidence": [
+        "Changed: docs/reference/index.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
+      ]
     },
     "source:docs/reference/type-aliases/HotkeyRegistrationStatus.md": {
       "fingerprint": "7d9c38af4202d02aa3914a1aba3cf39e6272c466d21d69feb2e20a8bdd869101",
@@ -6632,14 +6634,16 @@
       ]
     },
     "source:packages/hotkeys/tests/key-coverage.test.ts": {
-      "fingerprint": "d7d20f11eab2618f750ce752f7a1cdce5e9d655d0802111d5563abf8566f1079",
+      "fingerprint": "e74dc1f76bd5965225ce2904dc36d3cfdea3e5060642a4db63c8621b7a21352d",
       "snapshot": {
-        "packages/hotkeys/tests/key-coverage.test.ts": "0c28ab8d800fd4b4c47a82b4391c48a7d73cb7713626e8ad186c65d22bd916c1"
+        "packages/hotkeys/tests/key-coverage.test.ts": "8f1fc7edc491cee6a0a5ab8a05c90cda070ea4625337cbed7520947fae0be23d"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
-      "outcome": "out-of-scope",
-      "reason": "Test change; it describes no library behavior the guidance covers.",
-      "evidence": ["packages/hotkeys/tests/key-coverage.test.ts"]
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
+      "outcome": "no-change",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/key-coverage.test.ts at 464b1bad328ae444488511fc8211b1d0afc20fd7"
+      ]
     },
     "source:packages/hotkeys/tests/parse.test.ts": {
       "fingerprint": "e985728896fb8eda177277fe131aa051010f987aef744fdcf07a4ac08892a628",
@@ -6652,15 +6656,15 @@
       "evidence": ["packages/hotkeys/tests/parse.test.ts"]
     },
     "source:packages/hotkeys/tests/typed-behavior.test.ts": {
-      "fingerprint": "a2dafdbe860a594d91b9721b84bf1386ce5a2bb421518c8a6c45601d8714eba9",
+      "fingerprint": "673a6f5599c8ee88e68edb0b8e8b77a9e3b69564a77d9a9ab7d101f40527e4d9",
       "snapshot": {
-        "packages/hotkeys/tests/typed-behavior.test.ts": "4a39bf0017e00b31150ca3b78939427fa880af91816ba8cabcbcb64422e22f95"
+        "packages/hotkeys/tests/typed-behavior.test.ts": "fad0ad9ce98e5c4542ddc2fe6d1815aba988568b071943d7a9f5b4a491bd3c4d"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "Changed: packages/hotkeys/tests/typed-behavior.test.ts at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: packages/hotkeys/tests/typed-behavior.test.ts at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:packages/hotkeys/tests/unified-hotkeys.test.ts": {
@@ -11779,27 +11783,27 @@
       ]
     },
     "source:docs/reference/type-aliases/PhysicalKeyCode.md": {
-      "fingerprint": "6e02a086c06098812cf5342830fa1485a21898ed92de25d40c2f523982b10d9e",
+      "fingerprint": "c89cd40630fb76e4ea6d8bd761e455810efd9e146b78211ac2e726ad2213ccfe",
       "snapshot": {
-        "docs/reference/type-aliases/PhysicalKeyCode.md": "7483e6ab60ac3293cc19f0b806483a9362621604ddd3f8a34a8d80e6e3692ed6"
+        "docs/reference/type-aliases/PhysicalKeyCode.md": "8ed1891f5e3f899f765e349f32df4dd7eced5ebb9e54a62c883f714253cbd749"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/PhysicalKeyCode.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/reference/type-aliases/PhysicalKeyCode.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:packages/hotkeys/src/key.types.ts": {
-      "fingerprint": "fecce456654bd329a36875533ec3fb3d7e3a724abd13b83469b4fd2a1ef2fb0a",
+      "fingerprint": "24f795d6b0e4bc48d244352f8833fd6fc27fe98603b7832ec730538ac5751fd7",
       "snapshot": {
-        "packages/hotkeys/src/key.types.ts": "bbd3cdd5d6b301ee9ba9e18b234767203a962945826d00cf34e3750cd7259245"
+        "packages/hotkeys/src/key.types.ts": "19e05661815b56051981fc1000e2253bcc22f99c9f4d8c7e1b2e6c9607a7edc7"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "Changed: packages/hotkeys/src/key.types.ts at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: packages/hotkeys/src/key.types.ts at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:packages/hotkeys/src/parse.ts": {
@@ -13179,15 +13183,15 @@
       ]
     },
     "source:docs/reference/interfaces/NormalizedKeyboardEvent.md": {
-      "fingerprint": "d510d6de313069f5e6d3a01c1caa363508780269b80631053217b857f955f7f9",
+      "fingerprint": "d638b19ec8095045428bab87020b0d13f9e38244ea2652866c29724cbda4f74d",
       "snapshot": {
-        "docs/reference/interfaces/NormalizedKeyboardEvent.md": "26540b6331dcafc32ccb030bb9cb002c68adc16b666f57e3e32130c85de29272"
+        "docs/reference/interfaces/NormalizedKeyboardEvent.md": "920b6046fac116b268fcc9158ddd4aeb5b60d7dd1b94c5584fe5385949e0dcaf"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "Changed: docs/reference/interfaces/NormalizedKeyboardEvent.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/reference/interfaces/NormalizedKeyboardEvent.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:docs/reference/interfaces/ParsedModifiers.md": {
@@ -13215,15 +13219,15 @@
       ]
     },
     "source:docs/reference/type-aliases/CanonicalModifier.md": {
-      "fingerprint": "88aef4a00efdf11afa62c5d9f54e42bef87b44dec78e2d48e82dc2f0034d01f7",
+      "fingerprint": "bba4572e1f9798676b922901e004146d5fd89194676d2a60583017a730949a43",
       "snapshot": {
-        "docs/reference/type-aliases/CanonicalModifier.md": "613879bc9bdc00da8a095a081c1510d680b7ae4ff3644b525ed37f9ec6ceeb4f"
+        "docs/reference/type-aliases/CanonicalModifier.md": "4733f93d6e20858249b5969c649f29855db17aa186d3267235bbb02c5b9e4da1"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/CanonicalModifier.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:docs/reference/type-aliases/ConflictBehavior.md": {
@@ -13239,15 +13243,15 @@
       ]
     },
     "source:docs/reference/type-aliases/EditingKey.md": {
-      "fingerprint": "921017e628641f44027203767f3750871a654eeb9f831863d7ad6da23aaec62a",
+      "fingerprint": "344778a50d81b54ddbc8f15201b0bb3cfc39fd818ba465eed3333a815f69c046",
       "snapshot": {
-        "docs/reference/type-aliases/EditingKey.md": "201290fffa620d076af15a690db69a25525c6ab4b1a07640f476822340ed95ca"
+        "docs/reference/type-aliases/EditingKey.md": "2c46eb07147736d6c639c34c802a625a105aa9fabdf8963ee113e43d28308939"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/EditingKey.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:docs/reference/type-aliases/FourModifierHotkeyChord.md": {
@@ -13263,15 +13267,15 @@
       ]
     },
     "source:docs/reference/type-aliases/FunctionKey.md": {
-      "fingerprint": "13db0c6160eaebcf7c30fd65283a9292b1ceb0077278023bdb5c4506a7407305",
+      "fingerprint": "593b649ec4a657b8242bbf471d6fcea4da65b43c919bde3f277a66e31ef581fd",
       "snapshot": {
-        "docs/reference/type-aliases/FunctionKey.md": "55fa8c427219af4b575795bad9508400f0ca513300bf7f955899096adab562d8"
+        "docs/reference/type-aliases/FunctionKey.md": "1de185ea63eb901c45d9c75370039abcf78ac70e06b375e289c9541e7d14ddbe"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/FunctionKey.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:docs/reference/type-aliases/Hotkey.md": {
@@ -13347,87 +13351,87 @@
       ]
     },
     "source:docs/reference/type-aliases/IndividualKey.md": {
-      "fingerprint": "5096f497af5bfd0085dc7e7af75e35487975e605e835175895e79046e193a5d8",
+      "fingerprint": "b37017bfa1669e0b4d032e93de49276b26612d861251048cd758c64440c06226",
       "snapshot": {
-        "docs/reference/type-aliases/IndividualKey.md": "a4417bed6e5fb9eab50b414d85c582d52b87c4ed1bf27a235a694f38e6562de2"
+        "docs/reference/type-aliases/IndividualKey.md": "898d64c96014b5fa6a86dbf67f18c808766705636042a75b17768489ade9ce31"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/IndividualKey.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/reference/type-aliases/IndividualKey.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:docs/reference/type-aliases/Key.md": {
-      "fingerprint": "fb885bdfc746397260d4ced247eb79c699dc00364af35d3043580236cfdba166",
+      "fingerprint": "a24adff39b3bb239cbc9d659bd1c2af566da6ba117ba71f3555a0becded391c7",
       "snapshot": {
-        "docs/reference/type-aliases/Key.md": "2f3343b60b788033630ca7e21d79f34b1e4cd36d609ad3ac23f309cfd3987907"
+        "docs/reference/type-aliases/Key.md": "35610714c12e2ca31ec34b07b32a08cd6d3ff5fa6ceaee96f3ccbdcfe1e52295"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/Key.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/reference/type-aliases/Key.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:docs/reference/type-aliases/LetterKey.md": {
-      "fingerprint": "d882d2f62052f23b150755b37311862ea25a160413ad09d662a666f08e54e30b",
+      "fingerprint": "2879e49816fd9fc127e779312d25f9371ac64a3b4c2805ee4cd21b70fd8dfd1d",
       "snapshot": {
-        "docs/reference/type-aliases/LetterKey.md": "3a5afb44356f00e7311367c6c27bce7946ba3bf2691c51ce7b45d5bffcc4c79f"
+        "docs/reference/type-aliases/LetterKey.md": "65bd2f1dd5dfa315298d2ef9720fa2ab445e88cd0b88d0656a116f863eb86bf5"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/LetterKey.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:docs/reference/type-aliases/LogicalKey.md": {
-      "fingerprint": "00dffb1fd4c616f26cd1318d33e163dae6bac2eed102d7c38ee356fa367c671e",
+      "fingerprint": "1d41d1aedff06a387bbdc4e6eea684174f30566f2db35be7edc97af51ae2b31d",
       "snapshot": {
-        "docs/reference/type-aliases/LogicalKey.md": "2dc85aca73df1eb580dcfbb9e0b1aa26de4d65bf4f4807378bd76537be031748"
+        "docs/reference/type-aliases/LogicalKey.md": "444a6e4ea8f9abe2726b0dcb4c4bcb28bc13d6c5df62ae859c3b40e875adc2d0"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/LogicalKey.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/reference/type-aliases/LogicalKey.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:docs/reference/type-aliases/Modifier.md": {
-      "fingerprint": "0e994ab8552e5c51046e8419ebbceeaadc5e062d99e35015b39f88079fb69059",
+      "fingerprint": "9a3bfa50b5a654c96463396a6ab7d12e45d9542e9f4bc157a83dcce0c9023d94",
       "snapshot": {
-        "docs/reference/type-aliases/Modifier.md": "e2a9ca36ac391112e06c0bab92c4dc1361f41bb2e51894c2dffa65dd3b50e421"
+        "docs/reference/type-aliases/Modifier.md": "facdabba0cdc261778126d5de931fd621b50ef305c56fae96ce571a4a65c9d0f"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/Modifier.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:docs/reference/type-aliases/NamedKey.md": {
-      "fingerprint": "7a58bf9b38b69024f0822b0dd67222545c6ae65c6a9a15d87e01f08845dcaea3",
+      "fingerprint": "69906ea92d057c53d445cf59e9372139b9d8ffb0ffce0ac1a906b0571568d119",
       "snapshot": {
-        "docs/reference/type-aliases/NamedKey.md": "2f6d4be51adf9a01c4af27f2c60df78e262193607913e9712d21cb42e737ca55"
+        "docs/reference/type-aliases/NamedKey.md": "0ccedd6a5b02fefe7bacc454d1c1d463ad2468226abed2ac8f6c74c893cb0b8e"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/NamedKey.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:docs/reference/type-aliases/NavigationKey.md": {
-      "fingerprint": "760daa0e9908872dd026ae68206748643a2c91618067caa18ee9d2589daa5d25",
+      "fingerprint": "bf8b9a101eafc56326b22d500350c5dbcd3b2783749c36c8a384d4f6133cf289",
       "snapshot": {
-        "docs/reference/type-aliases/NavigationKey.md": "78bf2cc7751ba0d994c19292413e4d7743e3a883a3c336caf8c009c9b233be36"
+        "docs/reference/type-aliases/NavigationKey.md": "e18d7c160da425173201c205a5ccbf378dda02a73b802d89aa86a6fd52283f82"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/NavigationKey.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:docs/reference/type-aliases/NonPunctuationKey.md": {
@@ -13443,15 +13447,15 @@
       ]
     },
     "source:docs/reference/type-aliases/NumberKey.md": {
-      "fingerprint": "b371a48e358cb8399ca7615c7d18dabffcf378493d2effb7f41e50f8b7ecc4af",
+      "fingerprint": "33233b1322e26abd1a71b333fe4bd5996454f906f66aa9d1e13016582ee675aa",
       "snapshot": {
-        "docs/reference/type-aliases/NumberKey.md": "073ebdbf1a58d53f688a2932e1d47cb4f2a926497cc5edc707442fd6ced2fdda"
+        "docs/reference/type-aliases/NumberKey.md": "1978c35577253998de5e5dd87927ef68411e7fd87d4719ebf0cbea60abfdc2a5"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/NumberKey.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:docs/reference/type-aliases/ParsedHotkeyChord.md": {
@@ -13467,15 +13471,15 @@
       ]
     },
     "source:docs/reference/type-aliases/PhysicalKey.md": {
-      "fingerprint": "2b6b7882dc5ef20cf8e79af78d1546973fbd1faed312d2eb3e32c9c1ae5674a1",
+      "fingerprint": "bd7d7682033de4b19ce7e85c286acb28a9d8f02606ec19fa84b50b10623baecb",
       "snapshot": {
-        "docs/reference/type-aliases/PhysicalKey.md": "3102cb116dc0170a8cf58a9a57b4395acb8e7f1dd94cfc6a68bc68979a337c64"
+        "docs/reference/type-aliases/PhysicalKey.md": "16ebb13e2be13233353ad01dcf106f3b1c57f314ea84f33abd1849b0d7c7d7d6"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/PhysicalKey.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/reference/type-aliases/PhysicalKey.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:docs/reference/type-aliases/PunctuationKey.md": {
@@ -18979,15 +18983,15 @@
       "evidence": ["packages/hotkeys/tests/invariants/event-fuzz.test.ts"]
     },
     "source:packages/hotkeys/tests/invariants/fixtures.ts": {
-      "fingerprint": "33e4fa317dc38d3eb67e76e60dac2e65e1c788dd95cf16ffaab38ee3af992523",
+      "fingerprint": "d16869f2d8a8f062539cad1235e717de2925bdd1b47c77f2eeeead2e2a4865f6",
       "snapshot": {
-        "packages/hotkeys/tests/invariants/fixtures.ts": "12372ce817e3cf2a69f98ef314f7560954a9a54ab2515dfd4b4fd4c6fa9a971e"
+        "packages/hotkeys/tests/invariants/fixtures.ts": "5e696f93500ff6af9a0cc6864ff4bf9f7cb1bc7ab6c8d4e60a3e4c91a681feb8"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "Changed: packages/hotkeys/tests/invariants/fixtures.ts at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: packages/hotkeys/tests/invariants/fixtures.ts at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:packages/hotkeys/tests/invariants/matching.test.ts": {
@@ -19869,15 +19873,15 @@
       ]
     },
     "source:packages/hotkeys/tests/typed-keys.ts": {
-      "fingerprint": "3c0285fc543cc212e7b09c1a01b0dc4f0c32fdf008656c0c78026d50937a7b23",
+      "fingerprint": "0804b17f9e20eb04d6e2a0854d7fc7d3eea76b340521046c845ea135c2152c13",
       "snapshot": {
-        "packages/hotkeys/tests/typed-keys.ts": "adb25e532c6c1b19d82dbed435a228dabea15b5cb520930594a8e1e8c832b449"
+        "packages/hotkeys/tests/typed-keys.ts": "24f99877af64ea6dfd1627be07fd6f4435c22352b5a3340bae8784f99e419b97"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "Changed: packages/hotkeys/tests/typed-keys.ts at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: packages/hotkeys/tests/typed-keys.ts at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:packages/hotkeys/tests/app-hotkeys-type-performance.test.ts": {
@@ -21366,15 +21370,15 @@
       ]
     },
     "source:docs/reference/interfaces/KeyIdentity.md": {
-      "fingerprint": "9cfc6cb38ec07256cc759793ad02b548c209d7c08076e5a4414b061ec8ae5be7",
+      "fingerprint": "323e91ca0a6555957d3b08f99a5ee699bed6c97526a143c4713b47a14dfef6c0",
       "snapshot": {
-        "docs/reference/interfaces/KeyIdentity.md": "818c4866795f8a328d0af82b01ed64256bba0d0a0864ba5272b7b950bb9a7a08"
+        "docs/reference/interfaces/KeyIdentity.md": "60ec74e05b717a27b2c82fe533cf5f37406cdf1d3a68f94670e802bd067d2193"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "Changed: docs/reference/interfaces/KeyIdentity.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/reference/interfaces/KeyIdentity.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:docs/reference/type-aliases/HotkeyCommonOptions.md": {
@@ -21424,15 +21428,15 @@
       ]
     },
     "source:docs/reference/type-aliases/ResolvableModifier.md": {
-      "fingerprint": "08429fa072a8e582d5e0730b42d034a4dd771e14bcc1094a28a503d355255c06",
+      "fingerprint": "fcb4596a0b2b6fea6a50fc233100d68908142fd1c1c40254655601e6cce29489",
       "snapshot": {
-        "docs/reference/type-aliases/ResolvableModifier.md": "86dfdb7d7e869ca716b8c3922ce58f3fd235981a171a6f695517a2ae6479e5dd"
+        "docs/reference/type-aliases/ResolvableModifier.md": "75ae6b3d2a8ba25acdbac599bc50fab958a81be070385de5a75c7a6351f0cb7f"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/ResolvableModifier.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:examples/svelte/create-hotkey-recorder-sequences/src/types.ts": {
@@ -22041,15 +22045,15 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/type-aliases/LayoutKey.md": {
-      "fingerprint": "073799adefb1cf475cb36c01a0a3a1a667ccc7d7779a56c8bd768d00bc485853",
+      "fingerprint": "0eea7eebadaf327290316a31e4997ba94fc827c070d27a388c1e7eb8a31f9a72",
       "snapshot": {
-        "docs/reference/type-aliases/LayoutKey.md": "7dc2b60a0c72aed54d36e992728d8ceb4ab4378d939ff88ab2a7343033571da9"
+        "docs/reference/type-aliases/LayoutKey.md": "01580a2d6f072dc44ac80cadc17324379bc331bd32326028d1e87e6a87e51a5d"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/LayoutKey.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/reference/type-aliases/LayoutKey.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:docs/reference/type-aliases/LithuanianKeys.md": {
@@ -24626,15 +24630,15 @@
       "evidence": ["packages/hotkeys-devtools/tests/scopes.test.ts"]
     },
     "source:packages/hotkeys/src/_constants.ts": {
-      "fingerprint": "1ea3992aa12d0bf407fa87ae493363c0345ed283db9c0b57d561eaed09c54c14",
+      "fingerprint": "7a4c899dbcf7bb7b6f1fd8143e6c2f5ce48b6ba6bd17a5525d96a355068355e9",
       "snapshot": {
-        "packages/hotkeys/src/_constants.ts": "a845549e27d13c526201c5dc6ddf72a0276235f17653d80a18990b3d92607358"
+        "packages/hotkeys/src/_constants.ts": "3528d063d056ca8d826040db307208b5d1c67ae7e7f3d3bd4a852d1600059156"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "Changed: packages/hotkeys/src/_constants.ts at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: packages/hotkeys/src/_constants.ts at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:packages/hotkeys/tests/character-keys.test.ts": {
@@ -26244,39 +26248,39 @@
       ]
     },
     "source:docs/reference/type-aliases/NonSymbolKey.md": {
-      "fingerprint": "f15fc7d8bc93a5ebc7a1afb016c9ec56616f54da876bfe4c2ea69958175573a7",
+      "fingerprint": "eca44155ab6766085a5e6e8a3ab77e89e9deea1960e047b999bc65a1de990a45",
       "snapshot": {
-        "docs/reference/type-aliases/NonSymbolKey.md": "ceb82729277c1e350ecf5a7e89897ff7675ff2169f6c307075512842f7dffc23"
+        "docs/reference/type-aliases/NonSymbolKey.md": "03d342e529945fca071a4377ebc4cf258700828fe2b1c43cf1719dd9b0a0d7bd"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/NonSymbolKey.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:docs/reference/type-aliases/ShiftableKey.md": {
-      "fingerprint": "219022055aaf25f2d6768dcf8e1ca78192535e5f843f3a3e1e1534660ef52165",
+      "fingerprint": "7a29ea2a7844eab9198a653bbb18fe5e35ad7c565f765f7bbf2b7df9052f7c21",
       "snapshot": {
-        "docs/reference/type-aliases/ShiftableKey.md": "4b0bbdb90f1eef553801d9d13542613b640e0b4d2b513bcd272082ac08b95330"
+        "docs/reference/type-aliases/ShiftableKey.md": "a6056d34c9fc38ba3457442cc6023046ef1eb61f95f24299925bc959b2e43d02"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types. No skill names these keys or relies on them being typed. nx.json changed with the Nx Cloud setup and holds no guidance.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/ShiftableKey.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/reference/type-aliases/ShiftableKey.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:docs/reference/type-aliases/SymbolKey.md": {
-      "fingerprint": "6eb0c65d5287bc7de62a7f046f188eefb1d8eca9669aaacb9296f1f7d9564f08",
+      "fingerprint": "bb5220bdab3b9715cc6d7ffcf48e5d458fda7e5f45872e444603ce46e68d1d3a",
       "snapshot": {
-        "docs/reference/type-aliases/SymbolKey.md": "1366a8081dddeaea7462a2144071920b6debf7e2a6d6d9b34ecc4da04b1b348e"
+        "docs/reference/type-aliases/SymbolKey.md": "965e989f1f97aa03cafa6fcf1b9a11f23ffe1fad9213c76f22cec4a858c69c71"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/SymbolKey.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     },
     "source:packages/hotkeys/tests/shift-chord-types.test.ts": {
@@ -27839,6 +27843,30 @@
       "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types and keeps them in runtime test fixtures. No skill names these keys or relies on them being typed.",
       "evidence": [
         "Changed: packages/hotkeys/tests/os-key-types.test.ts at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+      ]
+    },
+    "source:docs/reference/type-aliases/LogicalOnlyNamedKey.md": {
+      "fingerprint": "bdfc7211c0676b137a41d77cb12987be0a8b8bfb6f04713c333628509727e3fb",
+      "snapshot": {
+        "docs/reference/type-aliases/LogicalOnlyNamedKey.md": "09ccc10a58fe88687f15190bf626c93ca0fd4716295a1c4b698f10bc69822c6d"
+      },
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
+      "outcome": "no-change",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
+      "evidence": [
+        "Changed: docs/reference/type-aliases/LogicalOnlyNamedKey.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
+      ]
+    },
+    "source:docs/reference/type-aliases/SharedNamedKey.md": {
+      "fingerprint": "fc05cf98ad2bd31248eb6e3c02329201f115327b1864b1fa91b9b2474b0a693d",
+      "snapshot": {
+        "docs/reference/type-aliases/SharedNamedKey.md": "03b0a6c46b16704a1146ecb9060302cbf62b2af49f11f8258db308d9d3523f2d"
+      },
+      "head": "464b1bad328ae444488511fc8211b1d0afc20fd7",
+      "outcome": "no-change",
+      "reason": "Writes the named-key types as plain unions instead of deriving them from internal arrays, and moves the key lists the tests need into tests/typed-keys.ts. No skill names these internals.",
+      "evidence": [
+        "Changed: docs/reference/type-aliases/SharedNamedKey.md at 464b1bad328ae444488511fc8211b1d0afc20fd7"
       ]
     }
   }

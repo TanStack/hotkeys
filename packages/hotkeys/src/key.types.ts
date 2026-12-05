@@ -1,4 +1,3 @@
-import type { LOGICAL_ONLY_NAMED_KEYS, SHARED_NAMED_KEYS } from './_constants'
 import type { BuiltInLayoutKey } from './key-sets/_all'
 import type { UsKeys } from './key-sets/us'
 import type { Register } from './register'
@@ -168,10 +167,66 @@ export type SymbolKey =
   | '>'
   | '~'
 
+/**
+ * Named keys whose `KeyboardEvent.key` and `KeyboardEvent.code` are the same
+ * name, beyond the basic key groups.
+ */
+export type SharedNamedKey =
+  | 'CapsLock'
+  | 'ContextMenu'
+  | 'Convert'
+  | 'KanaMode'
+  | 'NonConvert'
+  | 'Help'
+  | 'Insert'
+  | 'NumLock'
+  | 'ScrollLock'
+  | 'Pause'
+  | 'BrowserBack'
+  | 'BrowserFavorites'
+  | 'BrowserForward'
+  | 'BrowserHome'
+  | 'BrowserRefresh'
+  | 'BrowserSearch'
+  | 'BrowserStop'
+  | 'LaunchMail'
+  | 'MediaPlayPause'
+  | 'MediaStop'
+  | 'MediaTrackNext'
+  | 'MediaTrackPrevious'
+  | 'AudioVolumeDown'
+  | 'AudioVolumeMute'
+  | 'AudioVolumeUp'
+  | 'Again'
+  | 'Copy'
+  | 'Cut'
+  | 'Find'
+  | 'Open'
+  | 'Paste'
+  | 'Props'
+  | 'Select'
+  | 'Undo'
+  | 'Hiragana'
+  | 'Katakana'
+
+/**
+ * Named logical keys whose physical key has another code name, such as
+ * `HangulMode` on `Lang1`.
+ */
+export type LogicalOnlyNamedKey =
+  | 'Clear'
+  | 'Cancel'
+  | 'LaunchApplication1'
+  | 'LaunchApplication2'
+  | 'LaunchMediaPlayer'
+  | 'HangulMode'
+  | 'HanjaMode'
+  | 'Zenkaku'
+  | 'Hankaku'
+  | 'ZenkakuHankaku'
+
 /** Additional named logical keys, including media, browser, lock, and input-mode keys. */
-export type NamedKey =
-  | (typeof SHARED_NAMED_KEYS)[number]
-  | (typeof LOGICAL_ONLY_NAMED_KEYS)[number]
+export type NamedKey = SharedNamedKey | LogicalOnlyNamedKey
 
 /**
  * The keys every layout accepts: A-Z, digits, and named keys such as `Tab`.
@@ -201,7 +256,7 @@ export type PhysicalKeyCode =
   | EditingKey
   | NavigationKey
   | FunctionKey
-  | (typeof SHARED_NAMED_KEYS)[number]
+  | SharedNamedKey
   | 'Backquote'
   | 'Backslash'
   | 'BracketLeft'

@@ -12,16 +12,17 @@ import {
   parseHotkey,
   validateHotkey,
 } from '../src'
-import { LOGICAL_ONLY_NAMED_KEYS, SHARED_NAMED_KEYS } from '../src/_constants'
 import { normalizeKeyboardEvent } from '../src/_keyboard-event'
 import { hotkeyChordFromKeydown } from '../src/_recorder-chord'
 import {
   EDITING_KEY_NAMES,
   FUNCTION_KEY_NAMES,
   LETTER_KEY_NAMES,
+  LOGICAL_ONLY_NAMED_KEY_NAMES,
   NAVIGATION_KEY_NAMES,
   NUMBER_KEY_NAMES,
   OS_HANDLED_KEYS,
+  SHARED_NAMED_KEY_NAMES,
   SYMBOL_KEY_NAMES,
   TYPED_KEYS,
 } from './typed-keys'
@@ -46,7 +47,7 @@ const PHYSICAL_CODES = [
   ...EDITING,
   ...NAVIGATION,
   ...FUNCTION_KEYS,
-  ...SHARED_NAMED_KEYS,
+  ...SHARED_NAMED_KEY_NAMES,
   ...[
     'Backquote',
     'Backslash',
@@ -176,8 +177,8 @@ const BASE_EVENTS: Array<KeyboardEventInit> = [
   { key: '/', code: 'NumpadDivide' },
   { key: '.', code: 'NumpadDecimal' },
   ...PUNCTUATION.map((key) => ({ key, code: PUNCTUATION_CODES[key] ?? '' })),
-  ...SHARED_NAMED_KEYS.map((key) => ({ key, code: key })),
-  ...LOGICAL_ONLY_NAMED_KEYS.map((key) => ({ key, code: '' })),
+  ...SHARED_NAMED_KEY_NAMES.map((key) => ({ key, code: key })),
+  ...LOGICAL_ONLY_NAMED_KEY_NAMES.map((key) => ({ key, code: '' })),
   ...OS_HANDLED_KEYS.map((key) => ({ key, code: key })),
   { key: 'Standby', code: '' },
   { key: 'Control', code: 'ControlLeft' },

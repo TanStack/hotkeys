@@ -7,21 +7,25 @@ import {
   parseHotkey,
   validateHotkey,
 } from '../src'
-import { LOGICAL_ONLY_NAMED_KEYS, SHARED_NAMED_KEYS } from '../src/_constants'
 import { hotkeyChordFromKeydown } from '../src/_recorder-chord'
-import { FUNCTION_KEY_NAMES } from './typed-keys'
+import {
+  FUNCTION_KEY_NAMES,
+  LOGICAL_ONLY_NAMED_KEY_NAMES,
+  SHARED_NAMED_KEY_NAMES,
+} from './typed-keys'
 import type {
   FunctionKey,
   HotkeyChord,
   NamedKey,
   PhysicalKeyCode,
+  SharedNamedKey,
 } from '../src'
 
 it('types corresponding logical and physical names without conflating their spellings', () => {
   expectTypeOf<`Mod+${FunctionKey}`>().toExtend<HotkeyChord>()
   expectTypeOf<`Mod+[${FunctionKey}]`>().toExtend<HotkeyChord>()
   expectTypeOf<`Mod+${NamedKey}`>().toExtend<HotkeyChord>()
-  expectTypeOf<(typeof SHARED_NAMED_KEYS)[number]>().toExtend<PhysicalKeyCode>()
+  expectTypeOf<SharedNamedKey>().toExtend<PhysicalKeyCode>()
   expectTypeOf<
     Extract<
       'F25' | 'Mod+NumpadEnter' | 'Mod+LaunchApp1' | 'Mod+[LaunchApplication1]',
@@ -30,7 +34,7 @@ it('types corresponding logical and physical names without conflating their spel
   >().toBeNever()
 })
 
-it.each([...FUNCTION_KEY_NAMES, ...SHARED_NAMED_KEYS])(
+it.each([...FUNCTION_KEY_NAMES, ...SHARED_NAMED_KEY_NAMES])(
   'validates, records, and matches both identities for %s',
   (key) => {
     const logical: HotkeyChord = `Alt+${key}`
@@ -70,7 +74,7 @@ it.each([...FUNCTION_KEY_NAMES, ...SHARED_NAMED_KEYS])(
   },
 )
 
-it.each(LOGICAL_ONLY_NAMED_KEYS)(
+it.each(LOGICAL_ONLY_NAMED_KEY_NAMES)(
   'recognizes the distinct logical name %s',
   (key) => {
     expect(validateHotkey(key)).toEqual({

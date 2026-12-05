@@ -1,7 +1,10 @@
 import { keyEvent } from '@tanstack/hotkeys-test-utils'
-import { SHARED_NAMED_KEYS } from '../../src/_constants'
 import { findLayout, layoutPress, layoutsFor } from '../fixtures/layout-events'
-import { OS_HANDLED_KEYS, TYPED_KEYS } from '../typed-keys'
+import {
+  OS_HANDLED_KEYS,
+  SHARED_NAMED_KEY_NAMES,
+  TYPED_KEYS,
+} from '../typed-keys'
 import type { HotkeyPlatform } from '../../src'
 import type { LayoutModifiers } from '../fixtures/layout-events'
 
@@ -98,7 +101,7 @@ export const PHYSICAL_CODES: Array<string> = [
   'NumpadDivide',
   'NumpadDecimal',
   'NumpadEnter',
-  ...SHARED_NAMED_KEYS,
+  ...SHARED_NAMED_KEY_NAMES,
   ...OS_HANDLED_KEYS,
   'Sleep',
 ]

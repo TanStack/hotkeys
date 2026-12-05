@@ -12,7 +12,7 @@ type ShiftableKey =
   | PhysicalKey;
 ```
 
-Defined in: [key.types.ts:346](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L346)
+Defined in: [key.types.ts:401](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L401)
 
 The keys a hotkey string can combine with `Shift`: letters, digits, named
 keys such as `Tab`, and physical keys. From `LayoutKey`, the symbols of the
