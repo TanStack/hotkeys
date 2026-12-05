@@ -61,6 +61,9 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
 
 On a right-to-left page, the browser can display a label in reverse order.
 Set `dir="ltr"` on the label's element, or pass `isolate` where the label
@@ -110,6 +113,12 @@ formatForDisplay({ key: heldKey })
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
 
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
+
 formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 // Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
@@ -138,6 +147,9 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
 
 On a right-to-left page, the browser can display a label in reverse order.
 Set `dir="ltr"` on the label's element, or pass `isolate` where the label
@@ -187,6 +199,12 @@ formatForDisplay({ key: heldKey })
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
 
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
+
 formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 // Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
@@ -215,6 +233,9 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
 
 On a right-to-left page, the browser can display a label in reverse order.
 Set `dir="ltr"` on the label's element, or pass `isolate` where the label
@@ -264,6 +285,12 @@ formatForDisplay({ key: heldKey })
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
 
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
+
 formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 // Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
@@ -292,6 +319,9 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
 
 On a right-to-left page, the browser can display a label in reverse order.
 Set `dir="ltr"` on the label's element, or pass `isolate` where the label
@@ -341,6 +371,12 @@ formatForDisplay({ key: heldKey })
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
 
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
+
 formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 // Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
@@ -369,6 +405,9 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
 
 On a right-to-left page, the browser can display a label in reverse order.
 Set `dir="ltr"` on the label's element, or pass `isolate` where the label
@@ -418,6 +457,12 @@ formatForDisplay({ key: heldKey })
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
 
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
+
 formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 // Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
@@ -446,6 +491,9 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
 
 On a right-to-left page, the browser can display a label in reverse order.
 Set `dir="ltr"` on the label's element, or pass `isolate` where the label
@@ -495,6 +543,12 @@ formatForDisplay({ key: heldKey })
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
 
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
+
 formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 // Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
@@ -523,6 +577,9 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
 
 On a right-to-left page, the browser can display a label in reverse order.
 Set `dir="ltr"` on the label's element, or pass `isolate` where the label
@@ -571,6 +628,12 @@ formatForDisplay({ key: heldKey })
 
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
+
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
 
 formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 // Returns: 'Ctrl+[' between U+2066 and U+2069

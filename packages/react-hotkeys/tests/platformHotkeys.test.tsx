@@ -189,8 +189,9 @@ describe('a hotkey per platform', () => {
       useHotkey({ default: 'Mod+Y', mac: 'Mod+J', key: 'S' }, () => {})
       // @ts-expect-error macos is not a platform
       useHotkey({ default: 'Mod+Y', macos: 'Mod+J' }, () => {})
+      // A conditional hotkey reports on the call.
+      // @ts-expect-error macos is not a platform
       useHotkey(
-        // @ts-expect-error macos is not a platform
         Math.random() ? { default: 'Mod+Y', macos: 'Mod+J' } : 'Mod+S',
         () => {},
       )

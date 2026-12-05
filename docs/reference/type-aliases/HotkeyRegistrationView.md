@@ -11,7 +11,7 @@ type HotkeyRegistrationView =
   | HotkeySequenceRegistrationView;
 ```
 
-Defined in: [hotkey-manager.ts:325](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L325)
+Defined in: [hotkey-manager.ts:333](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L333)
 
 Public view of a hotkey registration for display and introspection.
 Narrow with `kind` to read chord- or sequence-specific fields.

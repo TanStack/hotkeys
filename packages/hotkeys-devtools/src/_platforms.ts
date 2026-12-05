@@ -1,8 +1,4 @@
-import {
-  isPlatformHotkeys,
-  resolveHotkeyAlternates,
-  resolvePlatformHotkey,
-} from '@tanstack/hotkeys'
+import { isPlatformHotkeys, resolveHotkeys } from '@tanstack/hotkeys'
 import type { HotkeyPlatform } from '@tanstack/hotkeys'
 
 export const PLATFORM_ROWS: ReadonlyArray<{
@@ -35,9 +31,5 @@ export function differsByPlatform(hotkey: unknown): boolean {
  * where the platform has only alternates.
  */
 export function shownHotkey<T>(hotkey: T, platform: HotkeyPlatform) {
-  return (
-    resolvePlatformHotkey(hotkey, platform) ??
-    resolveHotkeyAlternates(hotkey, platform)[0] ??
-    null
-  )
+  return resolveHotkeys(hotkey, platform)[0] ?? null
 }

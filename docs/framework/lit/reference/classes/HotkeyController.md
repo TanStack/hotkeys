@@ -35,28 +35,28 @@ class MyElement extends LitElement {
 
 ```ts
 new HotkeyController(
-   host, 
-   hotkey, 
+   _host, 
+   _hotkey, 
    callback, 
-   options?
+   _options?
 ): HotkeyController;
 ```
 
-Defined in: [controllers/hotkey.ts:87](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey.ts#L87)
+Defined in: [controllers/hotkey.ts:90](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey.ts#L90)
 
 #### Parameters
 
-##### host
+##### \_host
 
 `ReactiveControllerHost`
 
-The Lit component that owns this controller. The controller adds itself to it.
+##### \_hotkey
 
-##### hotkey
-
-`MaybeGetter`\<`AppHotkey`\<`string`, `AppHotkeyBinding`\> \| `null` \| `undefined`\>
-
-The chord, sequence, or app hotkey to register, or a getter. A getter is read on connection and after host updates. `undefined`, `null`, or `''` registers nothing, for an optional shortcut.
+`MaybeGetter`\<
+  \| `RegisterableHotkey`
+  \| `AppHotkey`\<`string`, `AppHotkeyBinding`\>
+  \| `null`
+  \| `undefined`\>
 
 ##### callback
 
@@ -64,46 +64,9 @@ The chord, sequence, or app hotkey to register, or a getter. A getter is read on
 
 Called with the host as `this`.
 
-##### options?
+##### \_options?
 
-`MaybeGetter`\<`AdapterCommonOptions`\<[`HotkeyControllerTarget`](../type-aliases/HotkeyControllerTarget.md)\>\>
-
-Options or a getter. Property getters are read on connection and after host updates.
-
-#### Returns
-
-`HotkeyController`
-
-### Constructor
-
-```ts
-new HotkeyController(
-   host, 
-   hotkey, 
-   callback, 
-   options?
-): HotkeyController;
-```
-
-Defined in: [controllers/hotkey.ts:93](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey.ts#L93)
-
-#### Parameters
-
-##### host
-
-`ReactiveControllerHost`
-
-##### hotkey
-
-`MaybeGetter`\<`RegisterableHotkey` \| `null` \| `undefined`\>
-
-##### callback
-
-`HotkeyCallback`
-
-##### options?
-
-`MaybeGetter`\<[`HotkeyControllerCommonOptions`](../type-aliases/HotkeyControllerCommonOptions.md)\>
+`MaybeGetter`\<[`HotkeyControllerCommonOptions`](../type-aliases/HotkeyControllerCommonOptions.md)\> = `{}`
 
 #### Returns
 
@@ -117,7 +80,7 @@ Defined in: [controllers/hotkey.ts:93](https://github.com/TanStack/hotkeys/blob/
 dispose(): void;
 ```
 
-Defined in: [controllers/hotkey.ts:158](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey.ts#L158)
+Defined in: [controllers/hotkey.ts:149](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey.ts#L149)
 
 Releases the controller now and removes it from its host. Use it to
 remove a controller early: Lit's `removeController` alone leaves it active.
@@ -134,7 +97,7 @@ remove a controller early: Lit's `removeController` alone leaves it active.
 hostConnected(): void;
 ```
 
-Defined in: [controllers/hotkey.ts:112](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey.ts#L112)
+Defined in: [controllers/hotkey.ts:103](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey.ts#L103)
 
 Registers when connected and a target is available.
 
@@ -156,7 +119,7 @@ ReactiveController.hostConnected
 hostDisconnected(): void;
 ```
 
-Defined in: [controllers/hotkey.ts:147](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey.ts#L147)
+Defined in: [controllers/hotkey.ts:138](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey.ts#L138)
 
 Releases registrations when the host disconnects.
 
@@ -178,7 +141,7 @@ ReactiveController.hostDisconnected
 hostUpdated(): void;
 ```
 
-Defined in: [controllers/hotkey.ts:122](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey.ts#L122)
+Defined in: [controllers/hotkey.ts:113](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey.ts#L113)
 
 Refreshes options after rendering, when scoped targets are available.
 

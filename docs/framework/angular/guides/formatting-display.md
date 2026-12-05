@@ -83,6 +83,20 @@ formatForDisplay(['Mod+[KeyK]', 'C'], { platform: 'mac', parts: true })
 
 With `parts: true`, a sequence returns one array per step, so you can render each step as a group of keycaps. To show the steps a user has pressed so far, see [Show sequences in your UI](./sequences#show-sequences-in-your-ui).
 
+## Format a hotkey with alternates
+
+A [hotkey object](./hotkeys#add-more-hotkeys-for-one-action) formats as its first hotkey for the platform. Pass `alternatesSeparator` to list every hotkey:
+
+```ts
+const search = { default: 'Mod+K', alternates: ['/', ['G', 'S']] } as const
+
+formatForDisplay(search, { platform: 'windows' }) // 'Ctrl+K'
+formatForDisplay(search, { platform: 'windows', alternatesSeparator: ' or ' })
+// 'Ctrl+K or / or G S'
+```
+
+Where a platform has only alternates, the label is the first alternate. With `parts: true`, the result is the keycaps of the first hotkey. For keycaps of each alternate, format the hotkeys that `resolveHotkeyAlternates(hotkey, platform)` returns. It leaves out the hotkey that the label shows.
+
 ## Choose symbols and separators
 
 `useSymbols` accepts a boolean or separate `modifiers` and `keys` settings. Omitted fields default to true. Modifier symbols apply on macOS. Windows and Linux keep modifier names.
@@ -229,7 +243,7 @@ The output uses the key names from the ARIA specification:
 - **Keys.** Keys use `KeyboardEvent.key` values (`K`, `/`, `Escape`, `ArrowUp`), with `Space` for the space bar and `Plus` for the plus key. A physical binding names the key at that position from the user's keyboard layout where the browser reports it, so `[KeyQ]` formats as `Q`, or `A` on a French AZERTY keyboard. A logical hotkey's punctuation stays as written, so `'?'` formats as `?` rather than the `Shift+/` you press on a US keyboard. The key that types `?` depends on the layout. For punctuation that takes `Shift` to type, pass your own `aria-keyshortcuts` value for the layout, or use a physical binding such as `Shift+[Slash]`, which also changes which key the hotkey matches.
 - **No value.** Returns `undefined` for a multi-step sequence, a standalone modifier, an empty or `null` hotkey, or a physical code with no key name such as `[NumpadMemoryAdd]`, so `[attr.aria-keyshortcuts]` omits the attribute. ARIA has no syntax for multi-step sequences. The adapter's formatter also returns `undefined` while the hotkey can't fire, such as when it is disabled, its scope is suspended, character keys are suspended, or nothing has registered it, so a screen reader doesn't announce a shortcut that no registration can fire. The plain `formatForAria` function only formats.
 
-For a control with two shortcuts, join both formatted values with a space, such as `Control+K /`.
+For a control with two shortcuts, join both formatted values with a space, such as `Control+K /`. A hotkey object with [alternates](./hotkeys#add-more-hotkeys-for-one-action) formats as that list on its own: every chord for the platform, without its sequences.
 
 ## Server-side rendering
 

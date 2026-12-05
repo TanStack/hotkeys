@@ -23,6 +23,7 @@ import type {
   HotkeyChord,
   HotkeyMeta,
   HotkeySequence,
+  KnownHotkey,
   PlatformHotkeyEntries,
   PlatformHotkeys,
 } from './hotkey.types'
@@ -277,19 +278,21 @@ type IsValidPlatformHotkeys<THotkey> = [
 ] extends [HotkeyPlatform | 'default' | 'alternates']
   ? [IsValidPlatformEntries<THotkey>] extends [true]
     ? [THotkey] extends [{ alternates: infer TAlternates }]
-      ? [TAlternates] extends [ReadonlyArray<infer TAlternate>]
-        ? [
-            TAlternate extends string | ReadonlyArray<unknown>
-              ? IsValidEntry<TAlternate>
-              : TAlternate extends object
-                ? keyof TAlternate extends HotkeyPlatform | 'default'
-                  ? IsValidPlatformEntries<TAlternate>
-                  : false
-                : false,
-          ] extends [true]
-          ? true
+      ? [NonNullable<TAlternates>] extends [never]
+        ? true
+        : [NonNullable<TAlternates>] extends [ReadonlyArray<infer TAlternate>]
+          ? [
+              TAlternate extends string | ReadonlyArray<unknown>
+                ? IsValidEntry<TAlternate>
+                : TAlternate extends object
+                  ? keyof TAlternate extends HotkeyPlatform | 'default'
+                    ? IsValidPlatformEntries<TAlternate>
+                    : false
+                  : false,
+            ] extends [true]
+            ? true
+            : false
           : false
-        : false
       : true
     : false
   : false
@@ -364,7 +367,8 @@ type ValidatedAppHotkeyInputs<T> = {
 /**
  * What an invalid hotkey is checked against, so the error names the hotkey.
  * An object from a variable keeps extra keys, so each key that
- * `PlatformHotkeys` doesn't know becomes `never`, for every member of a union.
+ * `PlatformHotkeys` doesn't know becomes `never`, for every member of a union
+ * and for each object in `alternates`.
  */
 type InvalidHotkeyFallback<THotkey> = (THotkey extends
   | string
@@ -374,7 +378,9 @@ type InvalidHotkeyFallback<THotkey> = (THotkey extends
   : PlatformHotkeys<Hotkey>) &
   ([UnknownPlatformKeys<THotkey>] extends [never]
     ? unknown
-    : { [P in UnknownPlatformKeys<THotkey>]: never })
+    : { [P in UnknownPlatformKeys<THotkey>]: never }) &
+  // The same for the objects in `alternates`.
+  KnownHotkey<Exclude<THotkey, null>, unknown>
 
 type UnknownPlatformKeys<THotkey> = THotkey extends
   | string
@@ -504,7 +510,10 @@ function simplifyBinding(hotkey: AppHotkeyBinding): AppHotkeyBinding {
     Object.entries(hotkey).map(([key, entry]) => [
       key,
       key === 'alternates'
-        ? (entry as ReadonlyArray<AppHotkeyBinding>).map(simplifyBinding)
+        ? // Optional, so it can be set to `undefined`.
+          (entry as ReadonlyArray<AppHotkeyBinding> | undefined)?.map(
+            simplifyBinding,
+          )
         : simplifyBinding(entry as Hotkey | null),
     ]),
   ) as unknown as PlatformHotkeys<Hotkey>

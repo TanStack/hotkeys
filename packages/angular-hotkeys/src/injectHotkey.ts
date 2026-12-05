@@ -3,6 +3,7 @@ import { injectHotkeys } from './injectHotkeys'
 import type { ElementRef, Signal } from '@angular/core'
 import type {
   AppHotkey,
+  Hotkey,
   HotkeyCallback,
   KnownHotkey,
   MaybeGetter,
@@ -84,6 +85,17 @@ export function injectHotkey<const T extends AdapterHotkeyInput>(
       ? InjectAppHotkeyOptions<Extract<T, AppHotkey>>
       : InjectHotkeyOptionsFor<T>
   >,
+): void
+// For a hotkey whose type is a type parameter, as in a wrapper. The signature
+// above can't check one. This one takes the options every kind shares. A
+// getter can't return a hotkey object here, because an object a getter returns
+// is not checked for unknown keys.
+export function injectHotkey(
+  hotkey:
+    | RegisterableHotkey
+    | MaybeGetter<Hotkey | AppHotkey | null | undefined>,
+  callback: HotkeyCallback,
+  options?: MaybeGetter<InjectHotkeyOptions>,
 ): void
 export function injectHotkey(
   hotkey: MaybeGetter<RegisterableHotkey | AppHotkey | null | undefined>,

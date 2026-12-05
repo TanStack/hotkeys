@@ -49,7 +49,10 @@ omitted. This applies to empty or `null` hotkeys, multi-step sequences,
 standalone modifiers, and physical codes with no key value such as
 `[NumpadMemoryAdd]`. A one-step sequence formats like its chord.
 
-For a control with two shortcuts, join both formatted values with a space.
+A hotkey object with `alternates` lists every chord for the platform,
+separated by spaces, which is how the attribute names more than one
+shortcut. Its sequences are left out. For two unrelated shortcuts on one
+control, join both formatted values with a space.
 In a server-rendered app, use your adapter's formatter or pass `platform`.
 Without a `platform` option, `formatForAria` uses `'linux'` on the server,
 like `formatForDisplay`.
@@ -79,6 +82,8 @@ formatForAria('Mod+K', { platform: 'mac' }) // 'Meta+K'
 formatForAria('Mod+Shift+P', { platform: 'windows' }) // 'Control+Shift+P'
 formatForAria('Shift+Space') // 'Shift+Space'
 formatForAria(['G', 'H']) // undefined
+formatForAria({ default: 'Mod+Y', alternates: ['Mod+Shift+Z'] }, { platform: 'windows' })
+// 'Control+Y Control+Shift+Z'
 ```
 
 ## Example

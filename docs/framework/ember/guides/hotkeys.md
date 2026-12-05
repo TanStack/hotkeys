@@ -177,7 +177,7 @@ Every chord and sequence step registers as a string, so `context.hotkey` shows `
 ```
 
 - Give a `default` and name only the platforms that differ: `mac`, `windows`, or `linux`. In TypeScript, an object without a `default` is a type error, and so is any other key, such as `macos`. In a template, `(hash …)` reports only the unknown key.
-- `null` leaves a platform without a hotkey, so nothing registers there.
+- `null` leaves a platform without that hotkey. Nothing registers there, unless the object lists [alternates](#add-more-hotkeys-for-one-action) for the platform.
 - Each entry is a chord or a sequence, so an array inside the object is still a sequence.
 
 The entry is chosen by the same platform that resolves `Mod`. `context.hotkey` reports the entry that registered. The [devtools](../../../devtools) list the entry of each platform. The [display formatters](./formatting-display) accept the same object and format the entry for their platform. To read the entry yourself, call `resolvePlatformHotkey(hotkey, platform)`.
@@ -206,13 +206,13 @@ To fire one callback from more than one hotkey, list the others in `alternates`:
 }}
 ```
 
-- Every alternate is active together with the first hotkey. Options such as `enabled` and `target` apply to all of them.
+- Every alternate that has a hotkey on the platform is active together with the first hotkey. Options such as `enabled` and `target` apply to all of them.
 - An alternate is a chord, a sequence, or an object with a `default` and platforms. The object resolves the same way as the first hotkey. An alternate can't have `alternates` of its own.
 - An array in the list is a sequence. `alternates=(array 'G' 'P')` is two alternates, G or P. `alternates=(array (array 'G' 'P'))` is one alternate, G then P.
 - When the hotkeys mix chords and sequences, the callback's `context` can be either kind, so check `context.kind`. Both `requireReset` and `timeout` are then accepted, and each applies to the hotkeys of its kind.
 - An alternate equal to the first hotkey on a platform registers once.
 
-`context.hotkey` reports the hotkey that fired. Labels show the first hotkey, because the [display formatters](./formatting-display) ignore `alternates`. To list the alternates, such as in a cheat sheet, call `resolveHotkeyAlternates(hotkey, platform)`. Each alternate is its own registration, so the [devtools](../../../devtools) show one row for each hotkey and mark the alternates.
+`context.hotkey` reports the hotkey that fired. The [display formatters](./formatting-display) show the first hotkey, or every hotkey when you pass `alternatesSeparator`, such as `' or '`. The `aria-keyshortcuts` formatter lists every chord. To read the hotkeys yourself, call `resolveHotkeys(hotkey, platform)`, which returns every hotkey for the platform with the one labels show first. `resolveHotkeyAlternates(hotkey, platform)` returns the ones after it, such as for keycaps next to a label. Each hotkey that registers is its own registration, so the [devtools](../../../devtools) show one row for each and mark the rows after the first as alternates.
 
 ## Hotkey options
 

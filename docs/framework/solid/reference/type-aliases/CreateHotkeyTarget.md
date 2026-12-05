@@ -9,7 +9,7 @@ title: CreateHotkeyTarget
 type CreateHotkeyTarget = Target | null;
 ```
 
-Defined in: [createHotkey.ts:27](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L27)
+Defined in: [createHotkey.ts:28](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L28)
 
 The element to listen on. A `null` or `undefined` target skips
 registration, so pass an accessor such as `() => ({ target: element() })`

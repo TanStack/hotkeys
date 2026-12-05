@@ -9,6 +9,6 @@ title: CreateHotkeyOptions
 type CreateHotkeyOptions = AdapterHotkeyOptions<CreateHotkeyTarget>;
 ```
 
-Defined in: [createHotkey.ts:30](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L30)
+Defined in: [createHotkey.ts:31](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L31)
 
 Options shared by chords and sequences.

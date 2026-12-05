@@ -422,7 +422,7 @@ describe('shared devtools registrations', () => {
         ui.querySelectorAll('[data-platform-entries] .platformBreakdownRow'),
         text,
       ),
-    ).toEqual(['macOS⌘ /also F1', 'WindowsNonealso F1', 'LinuxNonealso F1'])
+    ).toEqual(['macOS⌘ /also F1', 'WindowsF1', 'LinuxF1'])
   })
 
   it('shows the newly selected hotkey after switching selections', () => {

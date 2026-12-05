@@ -9,6 +9,6 @@ title: CreateHotkeyCommonOptions
 type CreateHotkeyCommonOptions = AdapterCommonOptions<CreateHotkeyTarget>;
 ```
 
-Defined in: [createHotkey.ts:40](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L40)
+Defined in: [createHotkey.ts:41](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L41)
 
 Options applied to every hotkey, such as provider defaults. Each applies to the kinds that support it.

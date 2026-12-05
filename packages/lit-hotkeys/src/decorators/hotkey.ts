@@ -14,6 +14,7 @@ import type { ReactiveElement } from 'lit'
 import type {
   AppHotkeyControllerOptions,
   HotkeyControllerCommonOptions,
+  HotkeyControllerOptions,
   HotkeyControllerOptionsFor,
 } from '../controllers/hotkey'
 
@@ -76,6 +77,12 @@ export function hotkey<const T extends AdapterHotkeyInput>(
     ? AppHotkeyControllerOptions<Extract<T, AppHotkey>>
     : HotkeyControllerOptionsFor<T>,
 ): HotkeyDecorator<AdapterCallbackContextFor<T>>
+// For a hotkey whose type is a type parameter, as in a wrapper. The signature
+// above can't check one. This one takes the options every kind shares.
+export function hotkey(
+  hotkey: RegisterableHotkey | AppHotkey,
+  options?: HotkeyControllerOptions,
+): HotkeyDecorator
 export function hotkey(
   hotkey: RegisterableHotkey | AppHotkey,
   options?: HotkeyControllerCommonOptions,
@@ -96,7 +103,7 @@ export function hotkey(
     const init = (host: ReactiveElement) => {
       const controller = new HotkeyController(
         host,
-        hotkey as RegisterableHotkey,
+        hotkey,
         // Look the method up on each call so subclass overrides run.
         // `access.get` also reaches `#private` methods.
         function (this: any, event, callbackContext) {

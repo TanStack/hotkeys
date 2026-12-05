@@ -1,6 +1,7 @@
 import { useHotkeys } from './useHotkeys'
 import type {
   AppHotkey,
+  Hotkey,
   HotkeyCallback,
   KnownHotkey,
   RegisterableHotkey,
@@ -96,6 +97,17 @@ export function useHotkey<const T extends AdapterHotkeyInput>(
       ? UseAppHotkeyOptions<Extract<T, AppHotkey>>
       : UseHotkeyOptionsFor<T>
   >,
+): void
+// For a hotkey whose type is a type parameter, as in a wrapper. The signature
+// above can't check one. This one takes the options every kind shares. A
+// getter can't return a hotkey object here, because an object a getter returns
+// is not checked for unknown keys.
+export function useHotkey(
+  hotkey:
+    | RegisterableHotkey
+    | MaybeRefOrGetter<Hotkey | AppHotkey | null | undefined>,
+  callback: HotkeyCallback,
+  options?: MaybeRefOrGetter<UseHotkeyOptions>,
 ): void
 export function useHotkey(
   hotkey: MaybeRefOrGetter<RegisterableHotkey | AppHotkey | null | undefined>,

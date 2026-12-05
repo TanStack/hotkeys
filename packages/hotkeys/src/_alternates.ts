@@ -1,4 +1,5 @@
-import { areHotkeysEqual } from './match'
+import { hotkeySteps, parsedStepsEqual } from './_chord'
+import { parseHotkey } from './parse'
 import { isPlatformHotkeys, resolvePlatformHotkey } from './platform'
 import type {
   PlatformHotkeyEntries,
@@ -14,6 +15,10 @@ export function resolveHotkeys<T>(
   hotkey: T,
   platform?: HotkeyPlatform,
 ): Array<PlatformHotkeyEntries<NonNullable<T>>> {
+  // Equal as `areHotkeysEqual` has it. Importing that would put the matcher
+  // in the bundle of a label.
+  const parse = (entry: RegisterableChordOrSequence) =>
+    hotkeySteps(entry).map((step) => parseHotkey(step, platform))
   const resolved: Array<RegisterableChordOrSequence> = []
   const alternates = isPlatformHotkeys(hotkey) ? (hotkey.alternates ?? []) : []
   for (const candidate of [hotkey, ...alternates]) {
@@ -24,7 +29,9 @@ export function resolveHotkeys<T>(
     ) as unknown as RegisterableChordOrSequence | null
     if (
       entry !== null &&
-      !resolved.some((other) => areHotkeysEqual(other, entry, platform))
+      // An empty sequence or string is no hotkey.
+      (entry as { length?: number }).length !== 0 &&
+      !resolved.some((other) => parsedStepsEqual(parse(other), parse(entry)))
     ) {
       resolved.push(entry)
     }

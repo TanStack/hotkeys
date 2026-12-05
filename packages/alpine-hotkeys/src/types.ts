@@ -32,6 +32,7 @@ import type {
   AdapterCommonOptions,
   AdapterHotkeyDefinition,
   AdapterHotkeyInput,
+  AdapterHotkeyOptions,
   AdapterOptionsFor,
   HotkeyRecorderDefaults,
 } from '@tanstack/hotkeys/adapter'
@@ -80,6 +81,17 @@ export interface AlpineCreateHotkey {
         ? AlpineAppHotkeyOptions<Extract<T, AppHotkey>>
         : AlpineHotkeyOptionsFor<T>
     >,
+  ): void
+  // For a hotkey whose type is a type parameter, as in a wrapper. The
+  // signature above can't check one. This one takes the options every kind
+  // shares. A getter can't return a hotkey object here, because an object a
+  // getter returns is not checked for unknown keys.
+  (
+    hotkey:
+      | RegisterableHotkey
+      | MaybeGetter<Hotkey | AppHotkey | null | undefined>,
+    callback: HotkeyCallback,
+    options?: MaybeGetter<AdapterHotkeyOptions<AlpineHotkeyTarget>>,
   ): void
 }
 

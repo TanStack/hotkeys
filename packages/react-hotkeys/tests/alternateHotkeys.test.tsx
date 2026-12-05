@@ -10,10 +10,13 @@ import { useFormatForDisplay } from '../src/useFormatForDisplay'
 import { useHotkey } from '../src/useHotkey'
 import { useHotkeys } from '../src/useHotkeys'
 import type {
+  Hotkey,
+  HotkeyCallback,
   HotkeyCallbackContext,
   HotkeyChordCallbackContext,
   HotkeyPlatform,
   HotkeySequenceCallbackContext,
+  RegisterableHotkey,
 } from '@tanstack/hotkeys'
 import type { ReactNode } from 'react'
 
@@ -194,6 +197,25 @@ describe('a hotkey with alternates', () => {
     })
   })
 
+  it('compiles in a wrapper whose hotkey is a type parameter', () => {
+    function useWrapped<const T extends RegisterableHotkey>(
+      hotkey: T,
+      callback: HotkeyCallback,
+    ) {
+      useHotkey(hotkey, callback, { enabled: true })
+    }
+    function useUserHotkey<T extends Hotkey>(
+      hotkey: T | undefined,
+      callback: HotkeyCallback,
+    ) {
+      useHotkey(hotkey, callback)
+      // @ts-expect-error a wrapper takes only the options every kind shares
+      useHotkey(hotkey, callback, { timeout: 500 })
+    }
+    expect(useWrapped).toBeTypeOf('function')
+    expect(useUserHotkey).toBeTypeOf('function')
+  })
+
   it('rejects an invalid hotkey object', () => {
     const check = () => {
       // @ts-expect-error `default` is required
@@ -232,6 +254,8 @@ describe('a hotkey with alternates', () => {
         {
           hotkey: { default: 'Space', alternates: ['K', ['G', 'P']] },
           callback: () => {},
+          // Mixed chords and sequences take both kinds' options.
+          options: { timeout: 500, requireReset: true },
         },
       ])
     }

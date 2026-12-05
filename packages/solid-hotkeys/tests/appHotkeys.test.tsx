@@ -145,6 +145,10 @@ describe('app hotkeys', () => {
       )
       // @ts-expect-error `default` is required
       createHotkey({ alternates: ['Mod+L'] }, () => {})
+      // A wrapper whose hotkey is a type parameter compiles.
+      const wrap = <T extends Hotkey>(hotkey: () => T | undefined) =>
+        createHotkey(hotkey, () => {}, { enabled: true })
+      void wrap
       createHotkey(
         // @ts-expect-error macos is not a platform
         () => ({ default: 'Mod+Y', macos: 'Mod+J' }),

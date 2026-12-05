@@ -266,8 +266,8 @@ export type AdapterAppHotkeyOptions<T extends AppHotkey, TTarget> = [
 
 /**
  * One hotkey and its callback for adapter APIs such as `useHotkeys`. Chords
- * accept `requireReset`; sequences accept `timeout`; hotkeys of unknown kind
- * accept only shared options.
+ * accept `requireReset`; sequences accept `timeout`; a hotkey object accepts
+ * both; hotkeys of unknown kind accept only shared options.
  */
 export type AdapterHotkeyDefinition<TTarget> =
   | {
@@ -295,6 +295,16 @@ export type AdapterHotkeyDefinition<TTarget> =
       hotkey: PlatformHotkeys<RegisterableHotkeySequence>
       callback: HotkeyCallback
       options?: AdapterSequenceOptions<TTarget>
+    }
+  | {
+      /**
+       * A hotkey object whose hotkeys can mix chords and sequences, such as
+       * `{ default: 'Mod+K', alternates: [['G', 'S']] }`. It takes the
+       * options of both kinds, and each applies to the hotkeys of its kind.
+       */
+      hotkey: PlatformHotkeys
+      callback: HotkeyCallback
+      options?: AdapterCommonOptions<TTarget>
     }
   | {
       /**
@@ -712,19 +722,23 @@ export function announceLiveHotkeys(
 ): typeof formatForAria {
   return (hotkey, options) => {
     const value = format(hotkey, options)
-    // A registration matches when it announces the same keys on its own
-    // platform, so `Mod+S` registered for Windows doesn't match `Meta+S`.
-    return value !== undefined &&
-      getRegistrations().some(
+    if (value === undefined) return undefined
+    const registrations = getRegistrations()
+    // A hotkey with alternates formats as a list, so each shortcut is checked
+    // on its own. A registration matches when it announces the same keys on
+    // its own platform, so `Mod+S` registered for Windows doesn't match
+    // `Meta+S`.
+    const live = value.split(' ').filter((shortcut) =>
+      registrations.some(
         (registration) =>
           registration.status === 'active' &&
           format(registration.hotkey, {
             ...options,
             platform: registration.options.platform,
-          }) === value,
-      )
-      ? value
-      : undefined
+          }) === shortcut,
+      ),
+    )
+    return live.length > 0 ? live.join(' ') : undefined
   }
 }
 

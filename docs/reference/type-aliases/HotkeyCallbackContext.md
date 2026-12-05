@@ -11,7 +11,7 @@ type HotkeyCallbackContext =
   | HotkeySequenceCallbackContext;
 ```
 
-Defined in: [hotkey.types.ts:417](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L417)
+Defined in: [hotkey.types.ts:439](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L439)
 
 Context passed to hotkey callbacks along with the keyboard event.
 Narrow with `kind` to read `parsedChord` or `parsedSequence`.

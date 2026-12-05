@@ -9,6 +9,6 @@ title: CreateHotkeyChordOptions
 type CreateHotkeyChordOptions = AdapterChordOptions<CreateHotkeyTarget>;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:31](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L31)
+Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:32](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L32)
 
 Options for a chord such as `'Mod+S'`.

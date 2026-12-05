@@ -13,7 +13,7 @@ type InjectHotkeyTarget =
   | null;
 ```
 
-Defined in: [injectHotkey.ts:29](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkey.ts#L29)
+Defined in: [injectHotkey.ts:30](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkey.ts#L30)
 
 The element to listen on: an element, an `ElementRef`, or a signal of
 either, such as `viewChild<ElementRef>('panel')`. A `null` or `undefined`

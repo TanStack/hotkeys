@@ -1,6 +1,6 @@
+import { resolveHotkeys } from './_alternates'
 import { MODIFIER_KEYS, normalizeKeyName } from './constants'
 import { isHotkeySequence, parseHotkey } from './parse'
-import { resolvePlatformHotkey } from './platform'
 import type { RegisterableHotkey } from './hotkey.types'
 import type { CanonicalModifier } from './key.types'
 import type { HotkeyPlatform } from './platform'
@@ -30,7 +30,9 @@ export function matchesHeldModifiers(
   heldKeys: ReadonlyArray<string>,
   options: HeldModifierOptions = {},
 ): boolean {
-  const resolved = resolvePlatformHotkey(hotkey, options.platform)
+  // The hotkey a label shows: the first one for the platform, or the first
+  // alternate where the platform has only alternates.
+  const resolved = resolveHotkeys(hotkey, options.platform)[0]
   // No hotkey, such as an unset optional prop, has no hint.
   if (!resolved) return false
   // AltGraph (AltGr) types alternate characters such as @ or € on many layouts.

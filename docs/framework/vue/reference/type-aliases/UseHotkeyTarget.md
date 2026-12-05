@@ -9,7 +9,7 @@ title: UseHotkeyTarget
 type UseHotkeyTarget = MaybeRefOrGetter<Target | ComponentPublicInstance | null | undefined>;
 ```
 
-Defined in: [useHotkey.ts:28](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L28)
+Defined in: [useHotkey.ts:29](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L29)
 
 The element to listen on: a ref, getter, element, or component instance,
 such as a template ref on a component, which listens on its root element.

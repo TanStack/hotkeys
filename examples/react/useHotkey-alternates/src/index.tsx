@@ -195,8 +195,10 @@ function App({ platform }: { platform: HotkeyPlatform }) {
         <p>
           <code>alternates</code> lists more hotkeys for the same action. Each
           one is a chord string, a chord object, or a sequence.{' '}
-          <code>formatForDisplay</code> shows the first hotkey, and{' '}
-          <code>resolveHotkeyAlternates</code> lists the rest.
+          <code>formatForDisplay</code> shows the first hotkey, or every hotkey
+          when you pass <code>alternatesSeparator</code>.{' '}
+          <code>resolveHotkeyAlternates</code> returns the alternates, to format
+          each one yourself.
         </p>
         <table className="shortcut-table">
           <thead>
@@ -347,7 +349,8 @@ function App({ platform }: { platform: HotkeyPlatform }) {
         <h2>With useHotkeys</h2>
         <p>
           Each item's <code>hotkey</code> accepts the same objects. The
-          alternates here name the numpad keys by position.
+          alternates here name the numpad keys by position, and the labels use{' '}
+          <code>alternatesSeparator</code> to list every hotkey.
         </p>
         <table className="shortcut-table">
           <thead>
@@ -361,16 +364,24 @@ function App({ platform }: { platform: HotkeyPlatform }) {
             <tr>
               <td>Zoom in</td>
               <td>
-                <kbd>{formatForDisplay('Mod+=')}</kbd> or{' '}
-                <kbd>{formatForDisplay('Mod+[NumpadAdd]')}</kbd>
+                <kbd>
+                  {formatForDisplay(
+                    { default: 'Mod+=', alternates: ['Mod+[NumpadAdd]'] },
+                    { alternatesSeparator: ' or ' },
+                  )}
+                </kbd>
               </td>
               <td className="source">{`{ default: 'Mod+=', alternates: ['Mod+[NumpadAdd]'] }`}</td>
             </tr>
             <tr>
               <td>Zoom out</td>
               <td>
-                <kbd>{formatForDisplay('Mod+-')}</kbd> or{' '}
-                <kbd>{formatForDisplay('Mod+[NumpadSubtract]')}</kbd>
+                <kbd>
+                  {formatForDisplay(
+                    { default: 'Mod+-', alternates: ['Mod+[NumpadSubtract]'] },
+                    { alternatesSeparator: ' or ' },
+                  )}
+                </kbd>
               </td>
               <td className="source">{`{ default: 'Mod+-', alternates: ['Mod+[NumpadSubtract]'] }`}</td>
             </tr>

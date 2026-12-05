@@ -84,18 +84,9 @@ export class HotkeyController implements ReactiveController {
    * @param callback - Called with the host as `this`.
    * @param options - Options or a getter. Property getters are read on connection and after host updates.
    */
-  constructor(
-    host: ReactiveControllerHost,
-    hotkey: MaybeGetter<AppHotkey | null | undefined>,
-    callback: HotkeyCallback,
-    options?: MaybeGetter<AppHotkeyControllerOptions>,
-  )
-  constructor(
-    host: ReactiveControllerHost,
-    hotkey: MaybeGetter<RegisterableHotkey | null | undefined>,
-    callback: HotkeyCallback,
-    options?: MaybeGetter<HotkeyControllerCommonOptions>,
-  )
+  // One signature, so a type error is reported on the hotkey, not on the
+  // call. A constructor can't infer the hotkey's kind, so it takes the
+  // options of both kinds.
   constructor(
     private _host: ReactiveControllerHost,
     private _hotkey: MaybeGetter<

@@ -9,16 +9,15 @@ title: resolveHotkeyAlternates
 function resolveHotkeyAlternates<T>(hotkey, platform?): PlatformHotkeyEntries<NonNullable<T>>[];
 ```
 
-Defined in: [alternates.ts:30](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/alternates.ts#L30)
+Defined in: [alternates.ts:62](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/alternates.ts#L62)
 
-Resolves the alternates of a hotkey object for one platform: the hotkeys
-that fire the same callback besides the one `resolvePlatformHotkey`
-returns. An alternate without a hotkey on the platform is left out, and so
-is one equal to that hotkey or to an earlier alternate. A hotkey without
-alternates returns an empty array.
+Resolves the hotkeys of a hotkey object for one platform that come after
+the one labels show: `resolveHotkeys` without its first hotkey. A hotkey
+without alternates returns an empty array.
 
-Registration resolves alternates itself. Call this to list them, such as
-in a cheat sheet.
+Call this to list the alternates next to a label, such as in a cheat
+sheet. Where the platform has only alternates, the first of them is the
+label, so it is not in this list.
 
 ## Type Parameters
 
@@ -54,4 +53,5 @@ const redo = {
 }
 resolveHotkeyAlternates(redo, 'windows') // ['Mod+Shift+Z']
 resolveHotkeyAlternates(redo, 'mac') // []
+resolveHotkeyAlternates({ default: null, alternates: ['F1', 'F2'] }, 'mac') // ['F2']
 ```

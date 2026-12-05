@@ -9,7 +9,7 @@ title: HotkeyCallbackContextFor
 type HotkeyCallbackContextFor<T> = [PlatformHotkeyEntries<T>] extends [never] ? HotkeyCallbackContext : PlatformHotkeyEntries<T> extends infer TEntry ? TEntry extends readonly [RegisterableHotkeyChord] ? HotkeyChordCallbackContext : TEntry extends RegisterableHotkeySequence ? HotkeySequenceCallbackContext : HotkeyChordCallbackContext : never;
 ```
 
-Defined in: [hotkey.types.ts:427](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L427)
+Defined in: [hotkey.types.ts:449](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L449)
 
 The callback context for a hotkey: chord context for chords (including
 one-step tuples), sequence context for sequences, and either when the kind

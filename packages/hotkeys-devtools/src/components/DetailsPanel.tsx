@@ -6,7 +6,6 @@ import {
   normalizeHotkey,
   parseHotkey,
   resolveHotkeyAlternates,
-  resolvePlatformHotkey,
 } from '@tanstack/hotkeys'
 import clsx from 'clsx'
 import { For, Show, createMemo } from 'solid-js'
@@ -99,7 +98,7 @@ function PlatformEntriesSection(props: {
   const format = (hotkey: Hotkey, platform: HotkeyPlatform) =>
     formatForDisplay(hotkey, { platform, sequenceSeparator: ' → ' })
   const entry = (platform: HotkeyPlatform) => {
-    const hotkey = resolvePlatformHotkey(props.hotkeys, platform)
+    const hotkey = shownHotkey(props.hotkeys, platform)
     return hotkey ? format(hotkey as Hotkey, platform) : 'None'
   }
   const alternates = (platform: HotkeyPlatform) =>

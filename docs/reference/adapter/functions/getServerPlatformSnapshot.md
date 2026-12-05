@@ -9,7 +9,7 @@ title: getServerPlatformSnapshot
 function getServerPlatformSnapshot(): HotkeyPlatform;
 ```
 
-Defined in: [adapter.ts:530](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L530)
+Defined in: [adapter.ts:540](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L540)
 
 The platform to render with during server rendering and hydration when no
 provider sets one, for a `useSyncExternalStore` server snapshot. Warns once

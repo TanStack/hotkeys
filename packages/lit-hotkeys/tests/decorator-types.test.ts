@@ -1,5 +1,6 @@
 import { LitElement } from 'lit'
 import { expect, it } from 'vitest'
+import { HotkeyController } from '../src/controllers/hotkey'
 import { hotkey } from '../src/decorators/hotkey'
 import type {
   HotkeyCallbackContext,
@@ -55,6 +56,38 @@ function typeOnly() {
   // @ts-expect-error a sequence's context has no parsedChord
   hotkey(['G', 'H'])(chord, context(chord))
 }
+
+// Only type-checked.
+function controllerTypes(host: Host) {
+  new HotkeyController(
+    host,
+    { default: 'Mod+Y', mac: 'Mod+Shift+Z', alternates: [['G', 'R']] },
+    () => {},
+    { timeout: 500, requireReset: true },
+  )
+  new HotkeyController(
+    host,
+    () => 'Mod+S',
+    () => {},
+  )
+  // The error is on the hotkey, not on the call.
+  new HotkeyController(
+    host,
+    // @ts-expect-error macos is not a platform
+    { default: 'Mod+Y', macos: 'Mod+J' },
+    () => {},
+  )
+  new HotkeyController(
+    host,
+    // @ts-expect-error not a hotkey
+    'Control+Ed',
+    () => {},
+  )
+}
+
+it('reports a controller hotkey error on the hotkey', () => {
+  expect(controllerTypes).toBeTypeOf('function')
+})
 
 it('types the decorated method context by hotkey kind', () => {
   expect(typeOnly).toBeTypeOf('function')

@@ -9,7 +9,7 @@ title: InjectAppHotkeyOptions
 type InjectAppHotkeyOptions<T> = AdapterAppHotkeyOptions<T, InjectHotkeyTarget>;
 ```
 
-Defined in: [injectHotkey.ts:52](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkey.ts#L52)
+Defined in: [injectHotkey.ts:53](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkey.ts#L53)
 
 Call-site options for an app hotkey, typed by its declared default kind.
 

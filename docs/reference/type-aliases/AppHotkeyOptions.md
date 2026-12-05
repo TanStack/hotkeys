@@ -9,6 +9,6 @@ title: AppHotkeyOptions
 type AppHotkeyOptions = AppHotkeyChordOptions & AppHotkeySequenceOptions;
 ```
 
-Defined in: [app-hotkeys.ts:53](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L53)
+Defined in: [app-hotkeys.ts:54](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L54)
 
 Every declared option. Kind-specific options apply only while the effective hotkey has that kind.

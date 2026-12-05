@@ -307,7 +307,8 @@ export type RegisterableHotkey = RegisterableChordOrSequence | PlatformHotkeys
  * The parameter type for a function that infers its hotkey's type `T`. It is
  * `TParam`, unless the hotkey is an object with a key that no hotkey object
  * has, such as a misspelled platform (`macos`) or modifier (`shfit`). That
- * key is then an error. A type parameter alone accepts extra keys.
+ * key is then an error, at the top level, in the chord object of a platform
+ * entry, and in an alternate. A type parameter alone accepts extra keys.
  *
  * @example
  * ```ts
@@ -317,29 +318,43 @@ export type RegisterableHotkey = RegisterableChordOrSequence | PlatformHotkeys
  * ```
  */
 export type KnownHotkey<T, TParam = T> = [
-  UnknownHotkeyKeys<T> | UnknownAlternateKeys<T>,
+  UnknownHotkeyKeys<T> | UnknownEntryKeys<T> | UnknownAlternateKeys<T>,
 ] extends [never]
   ? TParam
   : // `infer` keeps `T` from being inferred from this branch.
     [T] extends [infer THotkey]
     ? THotkey & { [K in UnknownHotkeyKeys<THotkey>]: never } & ([
-          UnknownAlternateKeys<THotkey>,
+          UnknownEntryKeys<THotkey>,
         ] extends [never]
+          ? unknown
+          : KnownEntries<THotkey>) &
+        ([UnknownAlternateKeys<THotkey>] extends [never]
           ? unknown
           : { alternates: KnownAlternates<THotkey> })
     : never
 
+// The unknown keys of the chord objects in `default` and the platforms.
+type UnknownEntryKeys<T> = [T] extends [string | ReadonlyArray<unknown>]
+  ? never
+  : T extends string | ReadonlyArray<unknown> | { '~appHotkey': true }
+    ? never
+    : UnknownHotkeyKeys<T[Extract<keyof T, HotkeyPlatform | 'default'>]>
+
+type KnownEntries<T> = {
+  [K in Extract<keyof T, HotkeyPlatform | 'default'>]: T[K] & {
+    [U in UnknownHotkeyKeys<T[K]>]: never
+  }
+}
+
 // The unknown keys of the objects in `alternates`.
 type UnknownAlternateKeys<T> = [T] extends [string | ReadonlyArray<unknown>]
   ? never
-  : T extends { alternates: ReadonlyArray<infer TAlternate> }
-    ? UnknownHotkeyKeys<TAlternate>
-    : never
+  : UnknownHotkeyKeys<AlternatesOf<T>>
 
-type KnownAlternates<T> = T extends { alternates: infer TAlternates }
+type KnownAlternates<T> = T extends { alternates?: infer TAlternates }
   ? {
-      [I in keyof TAlternates]: TAlternates[I] & {
-        [K in UnknownHotkeyKeys<TAlternates[I]>]: never
+      [I in keyof NonNullable<TAlternates>]: NonNullable<TAlternates>[I] & {
+        [K in UnknownHotkeyKeys<NonNullable<TAlternates>[I]>]: never
       }
     }
   : never
@@ -377,7 +392,7 @@ export type PlatformHotkeyEntries<T> =
       ? T
       :
           | OwnPlatformEntries<T>
-          | (T extends { alternates: ReadonlyArray<infer TAlternate> }
+          | (AlternatesOf<T> extends infer TAlternate
               ? TAlternate extends
                   | string
                   | ReadonlyArray<unknown>
@@ -386,6 +401,13 @@ export type PlatformHotkeyEntries<T> =
                 ? TAlternate
                 : OwnPlatformEntries<TAlternate>
               : never)
+
+// The members of `alternates`, whether the property is required or optional.
+type AlternatesOf<T> = T extends { alternates?: infer TAlternates }
+  ? NonNullable<TAlternates> extends ReadonlyArray<infer TAlternate>
+    ? TAlternate
+    : never
+  : never
 
 type OwnPlatformEntries<T> = Exclude<
   T[Exclude<keyof T, 'alternates'>],

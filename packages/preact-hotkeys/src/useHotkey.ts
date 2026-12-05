@@ -98,6 +98,13 @@ export function useHotkey<const T extends AdapterHotkeyInput>(
     ? UseAppHotkeyOptions<Extract<T, AppHotkey>>
     : UseHotkeyOptionsFor<T>,
 ): void
+// For a hotkey whose type is a type parameter, as in a wrapper. The signature
+// above can't check one. This one takes the options every kind shares.
+export function useHotkey(
+  hotkey: RegisterableHotkey | AppHotkey | null | undefined,
+  callback: HotkeyCallback,
+  options?: UseHotkeyOptions,
+): void
 export function useHotkey(
   hotkey: RegisterableHotkey | AppHotkey | null | undefined,
   callback: HotkeyCallback,

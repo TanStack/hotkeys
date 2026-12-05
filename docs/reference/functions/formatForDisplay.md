@@ -11,7 +11,7 @@ title: formatForDisplay
 function formatForDisplay(hotkey, options): string[][];
 ```
 
-Defined in: [format.ts:162](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L162)
+Defined in: [format.ts:168](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L168)
 
 Formats a hotkey for display in a user interface.
 
@@ -33,6 +33,9 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
 
 On a right-to-left page, the browser can display a label in reverse order.
 Set `dir="ltr"` on the label's element, or pass `isolate` where the label
@@ -82,6 +85,12 @@ formatForDisplay({ key: heldKey })
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
 
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
+
 formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 // Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
@@ -92,7 +101,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options): string[];
 ```
 
-Defined in: [format.ts:166](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L166)
+Defined in: [format.ts:172](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L172)
 
 Formats a hotkey for display in a user interface.
 
@@ -114,6 +123,9 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
 
 On a right-to-left page, the browser can display a label in reverse order.
 Set `dir="ltr"` on the label's element, or pass `isolate` where the label
@@ -163,6 +175,12 @@ formatForDisplay({ key: heldKey })
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
 
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
+
 formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 // Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
@@ -173,7 +191,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options): string[];
 ```
 
-Defined in: [format.ts:170](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L170)
+Defined in: [format.ts:176](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L176)
 
 Formats a hotkey for display in a user interface.
 
@@ -195,6 +213,9 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
 
 On a right-to-left page, the browser can display a label in reverse order.
 Set `dir="ltr"` on the label's element, or pass `isolate` where the label
@@ -244,6 +265,12 @@ formatForDisplay({ key: heldKey })
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
 
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
+
 formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 // Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
@@ -254,7 +281,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options): string[][];
 ```
 
-Defined in: [format.ts:174](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L174)
+Defined in: [format.ts:180](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L180)
 
 Formats a hotkey for display in a user interface.
 
@@ -276,6 +303,9 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
 
 On a right-to-left page, the browser can display a label in reverse order.
 Set `dir="ltr"` on the label's element, or pass `isolate` where the label
@@ -325,6 +355,12 @@ formatForDisplay({ key: heldKey })
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
 
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
+
 formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 // Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
@@ -335,7 +371,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options): string[] | string[][];
 ```
 
-Defined in: [format.ts:178](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L178)
+Defined in: [format.ts:184](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L184)
 
 Formats a hotkey for display in a user interface.
 
@@ -357,6 +393,9 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
 
 On a right-to-left page, the browser can display a label in reverse order.
 Set `dir="ltr"` on the label's element, or pass `isolate` where the label
@@ -406,6 +445,12 @@ formatForDisplay({ key: heldKey })
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
 
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
+
 formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 // Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
@@ -416,7 +461,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options?): string;
 ```
 
-Defined in: [format.ts:182](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L182)
+Defined in: [format.ts:188](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L188)
 
 Formats a hotkey for display in a user interface.
 
@@ -438,6 +483,9 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
 
 On a right-to-left page, the browser can display a label in reverse order.
 Set `dir="ltr"` on the label's element, or pass `isolate` where the label
@@ -487,6 +535,12 @@ formatForDisplay({ key: heldKey })
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
 
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
+
 formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 // Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
@@ -497,7 +551,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options): string | string[] | string[][];
 ```
 
-Defined in: [format.ts:186](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L186)
+Defined in: [format.ts:192](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L192)
 
 Formats a hotkey for display in a user interface.
 
@@ -519,6 +573,9 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
 
 On a right-to-left page, the browser can display a label in reverse order.
 Set `dir="ltr"` on the label's element, or pass `isolate` where the label
@@ -567,6 +624,12 @@ formatForDisplay({ key: heldKey })
 
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
+
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
 
 formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 // Returns: 'Ctrl+[' between U+2066 and U+2069

@@ -9,6 +9,6 @@ title: UseHotkeyChordOptions
 type UseHotkeyChordOptions = WithReactiveEnabled<AdapterChordOptions<UseHotkeyTarget>>;
 ```
 
-Defined in: [useHotkey.ts:50](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L50)
+Defined in: [useHotkey.ts:51](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L51)
 
 Options for a chord such as `'Mod+S'`.

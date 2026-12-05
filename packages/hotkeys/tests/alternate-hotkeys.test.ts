@@ -4,19 +4,29 @@ import {
   AppHotkeysStore,
   HotkeyManager,
   defineAppHotkeys,
+  formatForAria,
   formatForDisplay,
   isCustomHotkey,
+  matchesHeldModifiers,
   resolveHotkeyAlternates,
+  resolveHotkeys,
   resolvePlatformHotkey,
   toHotkeyRegistrationView,
 } from '../src'
-import { createHotkeyBindings, prepareHotkeyDefinitions } from '../src/adapter'
+import {
+  announceLiveHotkeys,
+  createFormatter,
+  createHotkeyBindings,
+  getHotkeyRegistrationViews,
+  prepareHotkeyDefinitions,
+} from '../src/adapter'
 import type {
   Hotkey,
   HotkeyCallbackContext,
   HotkeyChordCallbackContext,
   HotkeyPlatform,
   HotkeySequenceCallbackContext,
+  PlatformHotkeys,
   RegisterableHotkey,
 } from '../src'
 
@@ -78,6 +88,22 @@ describe('resolveHotkeyAlternates', () => {
     expect(resolvePlatformHotkey(redo, 'windows')).toBe('Mod+Y')
     expect(resolvePlatformHotkey(redo, 'mac')).toBe('Mod+Shift+Z')
   })
+
+  it('pairs with a label where the platform has only alternates', () => {
+    const help = { default: null, alternates: ['F1', 'F2'] } as const
+    // The label is the first alternate, so the list starts after it.
+    expect(formatForDisplay(help, { platform: 'mac' })).toBe('F1')
+    expect(resolveHotkeyAlternates(help, 'mac')).toEqual(['F2'])
+    expect(resolveHotkeys(help, 'mac')).toEqual(['F1', 'F2'])
+  })
+
+  it('resolves every hotkey for the platform with resolveHotkeys', () => {
+    expect(resolveHotkeys(redo, 'windows')).toEqual(['Mod+Y', 'Mod+Shift+Z'])
+    expect(resolveHotkeys(redo, 'mac')).toEqual(['Mod+Shift+Z'])
+    expect(resolveHotkeys('Mod+S', 'mac')).toEqual(['Mod+S'])
+    expect(resolveHotkeys(null, 'mac')).toEqual([])
+    expect(resolveHotkeys({ default: null, mac: 'Mod+,' }, 'linux')).toEqual([])
+  })
 })
 
 describe('HotkeyManager with alternates', () => {
@@ -132,6 +158,28 @@ describe('HotkeyManager with alternates', () => {
       { platform: 'windows' },
     )
     expect(registered(manager)).toEqual(['F12'])
+    // The first hotkey that registers is not marked as an alternate, so a
+    // list without alternates still has a row for the action.
+    expect(
+      [...manager.registrations.state.values()].map(
+        (registration) => registration.isAlternate,
+      ),
+    ).toEqual([undefined])
+  })
+
+  it('represents the group by a hotkey that registered', () => {
+    const manager = HotkeyManager.getInstance()
+    const callback = vi.fn()
+    const handle = manager.register(
+      { default: [], alternates: ['K', 'J'] },
+      callback,
+    )
+    const [first] = [...manager.registrations.state.values()]
+    expect(handle.isActive).toBe(true)
+    expect(handle.id).toBe(first!.id)
+    expect(handle.trigger()).toBe(true)
+    expect(callback).toHaveBeenCalledTimes(1)
+    expect(first!.isAlternate).toBeUndefined()
   })
 
   it('registers a chord and a sequence from one call', () => {
@@ -238,14 +286,148 @@ describe('HotkeyManager with alternates', () => {
 })
 
 describe('formatting a hotkey with alternates', () => {
-  it('formats the primary', () => {
+  const search = { default: 'Mod+K', alternates: ['/', ['G', 'S']] } as const
+
+  it('formats the first hotkey by default', () => {
+    expect(formatForDisplay(search, { platform: 'windows' })).toBe('Ctrl+K')
+    expect(formatForDisplay(redo, { platform: 'windows' })).toBe('Ctrl+Y')
+  })
+
+  it('formats every hotkey with an alternates separator', () => {
+    expect(
+      formatForDisplay(search, {
+        platform: 'windows',
+        alternatesSeparator: ' or ',
+        sequenceSeparator: ' then ',
+      }),
+    ).toBe('Ctrl+K or / or G then S')
+    expect(
+      formatForDisplay(redo, {
+        platform: 'windows',
+        alternatesSeparator: ', ',
+      }),
+    ).toBe('Ctrl+Y, Ctrl+Shift+Z')
+    // The alternate has no hotkey on macOS.
+    expect(
+      formatForDisplay(redo, { platform: 'mac', alternatesSeparator: ', ' }),
+    ).toBe('⇧ ⌘ Z')
+  })
+
+  it('ignores the separator for a hotkey without alternates', () => {
+    const options = {
+      platform: 'windows',
+      alternatesSeparator: ' or ',
+    } as const
+    expect(formatForDisplay('Mod+K', options)).toBe('Ctrl+K')
+    expect(formatForDisplay(['G', 'S'], options)).toBe('G S')
+    expect(formatForDisplay({ default: 'Mod+K' }, options)).toBe('Ctrl+K')
+    expect(formatForDisplay({ default: null, mac: 'Mod+,' }, options)).toBe('')
+  })
+
+  it('formats the first alternate where the platform has no first hotkey', () => {
+    const help = {
+      default: null,
+      mac: 'Mod+/',
+      alternates: ['F1', 'F2'],
+    } as const
+    expect(formatForDisplay(help, { platform: 'mac' })).toBe('⌘ /')
+    expect(formatForDisplay(help, { platform: 'windows' })).toBe('F1')
+    expect(
+      formatForDisplay(help, {
+        platform: 'windows',
+        alternatesSeparator: ' / ',
+      }),
+    ).toBe('F1 / F2')
+  })
+
+  it('skips an empty sequence', () => {
+    const options = {
+      platform: 'windows',
+      alternatesSeparator: ' or ',
+    } as const
+    expect(
+      formatForDisplay({ default: [], alternates: ['Mod+K'] }, options),
+    ).toBe('Ctrl+K')
+    expect(
+      formatForDisplay({ default: 'Mod+K', alternates: [[]] }, options),
+    ).toBe('Ctrl+K')
+    expect(
+      resolveHotkeyAlternates({ default: 'Mod+K', alternates: [[]] }, 'mac'),
+    ).toEqual([])
+  })
+
+  it('reveals a hint for the hotkey its label shows', () => {
+    const help = { default: null, mac: 'Mod+/', alternates: ['Alt+H'] } as const
+    expect(matchesHeldModifiers(help, ['Meta'], { platform: 'mac' })).toBe(true)
+    expect(matchesHeldModifiers(help, ['Alt'], { platform: 'windows' })).toBe(
+      true,
+    )
+    expect(matchesHeldModifiers(help, ['Meta'], { platform: 'windows' })).toBe(
+      false,
+    )
+  })
+
+  it('returns the parts of the first hotkey', () => {
     expect(
       formatForDisplay(
         { default: 'Mod+K', alternates: ['/'] },
+        { platform: 'windows', parts: true, alternatesSeparator: ' or ' },
+      ),
+    ).toEqual(['Ctrl', 'K'])
+  })
+
+  it('isolates each hotkey and each separator', () => {
+    expect(
+      formatForDisplay(
+        { default: 'Mod+K', alternates: ['/'] },
+        { platform: 'windows', alternatesSeparator: ' or ', isolate: true },
+      ),
+    ).toBe('\u2066\u2066Ctrl+K\u2069\u2066 or \u2069\u2066/\u2069\u2069')
+  })
+
+  it('lists every chord for aria-keyshortcuts', () => {
+    expect(formatForAria(redo, { platform: 'windows' })).toBe(
+      'Control+Y Control+Shift+Z',
+    )
+    expect(formatForAria(redo, { platform: 'mac' })).toBe('Shift+Meta+Z')
+    // A sequence has no ARIA form, so it is left out.
+    expect(formatForAria(search, { platform: 'windows' })).toBe('Control+K /')
+    expect(
+      formatForAria(
+        { default: ['G', 'S'], alternates: ['Mod+K'] },
         { platform: 'windows' },
       ),
-    ).toBe('Ctrl+K')
-    expect(formatForDisplay(redo, { platform: 'windows' })).toBe('Ctrl+Y')
+    ).toBe('Control+K')
+    expect(
+      formatForAria({ default: ['G', 'S'], alternates: [['G', 'P']] }),
+    ).toBeUndefined()
+    expect(formatForAria('Mod+K', { platform: 'windows' })).toBe('Control+K')
+    expect(formatForAria(null)).toBeUndefined()
+  })
+})
+
+describe('the live aria-keyshortcuts formatter with alternates', () => {
+  it('announces each hotkey that can fire', () => {
+    const manager = HotkeyManager.getInstance()
+    const format = announceLiveHotkeys(
+      createFormatter(
+        formatForAria,
+        () => 'windows',
+        () => null,
+      ),
+      () => getHotkeyRegistrationViews(manager.registrations.state),
+    )
+    expect(format(redo)).toBeUndefined()
+
+    const handle = manager.register(redo, () => {}, { platform: 'windows' })
+    expect(format(redo)).toBe('Control+Y Control+Shift+Z')
+    handle.setOptions({ enabled: false })
+    expect(format(redo)).toBeUndefined()
+    handle.unregister()
+
+    // Only one of its hotkeys is registered.
+    manager.register('Mod+Shift+Z', () => {}, { platform: 'windows' })
+    expect(format(redo)).toBe('Control+Shift+Z')
   })
 })
 
@@ -301,6 +483,14 @@ describe('app hotkeys with alternates', () => {
     ).toEqual(['edit.redo', 'edit.redo'])
     bindings.destroy()
     expect(HotkeyManager.getInstance().registrations.state.size).toBe(0)
+  })
+
+  it('accepts alternates set to undefined', () => {
+    const declared = defineAppHotkeys({
+      a: { hotkey: { default: 'K', alternates: undefined } },
+    })
+    expect(resolvePlatformHotkey(declared.a.hotkey, 'mac')).toBe('K')
+    expect(resolveHotkeyAlternates(declared.a.hotkey, 'mac')).toEqual([])
   })
 
   it('is bound while the platform has a primary or an alternate', () => {
@@ -446,6 +636,51 @@ describe('types of a hotkey with alternates', () => {
     expect(check).toBeTypeOf('function')
   })
 
+  it('reads optional alternates for the callback context', () => {
+    const check = () => {
+      const binding: {
+        default: 'K'
+        alternates?: readonly [readonly ['G', 'P']]
+      } = { default: 'K', alternates: [['G', 'P']] }
+      HotkeyManager.getInstance().register(binding, (_event, context) => {
+        expectTypeOf(context).toEqualTypeOf<HotkeyCallbackContext>()
+      })
+      const typed: PlatformHotkeys = { default: 'K' }
+      HotkeyManager.getInstance().register(typed, (_event, context) => {
+        expectTypeOf(context).toEqualTypeOf<HotkeyCallbackContext>()
+      })
+    }
+    expect(check).toBeTypeOf('function')
+  })
+
+  it('registers from a wrapper whose hotkey is a type parameter', () => {
+    function wrap<const T extends RegisterableHotkey>(hotkey: T) {
+      return HotkeyManager.getInstance().register(hotkey, () => {}, {
+        enabled: true,
+      })
+    }
+    function wrapHotkey<T extends Hotkey>(hotkey: T) {
+      return HotkeyManager.getInstance().register(hotkey, () => {})
+    }
+    expect(wrap).toBeTypeOf('function')
+    expect(wrapHotkey).toBeTypeOf('function')
+  })
+
+  it('rejects an unknown key in an alternate held in a variable', () => {
+    const check = () => {
+      const alternate = { default: 'K', macos: 'J' } as const
+      defineAppHotkeys({
+        // @ts-expect-error macos is not a platform
+        action: { hotkey: { default: 'X', alternates: [alternate] } },
+      })
+      const shared = { default: 'K', mac: 'J' } as const
+      defineAppHotkeys({
+        action: { hotkey: { default: 'X', alternates: [shared] } },
+      })
+    }
+    expect(check).toBeTypeOf('function')
+  })
+
   it('rejects an invalid hotkey object', () => {
     const check = () => {
       const manager = HotkeyManager.getInstance()
@@ -472,6 +707,28 @@ describe('types of a hotkey with alternates', () => {
       )
       // @ts-expect-error a chord object has no alternates
       manager.register({ key: 'S', alternates: ['K'] }, () => {})
+      manager.register(
+        // @ts-expect-error shfit is not a modifier
+        { default: { key: 'S', shfit: true } },
+        () => {},
+      )
+      manager.register(
+        {
+          default: 'Mod+S',
+          // @ts-expect-error shfit is not a modifier
+          mac: { key: 'Z', shfit: true },
+        },
+        () => {},
+      )
+      manager.register(
+        {
+          default: { key: 'S', shift: true },
+          mac: { code: 'KeyZ', mod: true },
+        },
+        (_event, context) => {
+          expectTypeOf(context).toEqualTypeOf<HotkeyChordCallbackContext>()
+        },
+      )
       defineAppHotkeys({
         // @ts-expect-error not a hotkey
         a: { hotkey: { default: 'X', alternates: ['Mdo+K'] } },

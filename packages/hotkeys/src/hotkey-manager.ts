@@ -238,7 +238,11 @@ interface RegistrationBase<TOptions extends HotkeyOptions> {
    * entry for this platform, or one of its alternates.
    */
   platformHotkeys?: PlatformHotkeys
-  /** Whether `hotkey` is one of the alternates of `platformHotkeys`. */
+  /**
+   * Whether this is a further registration of `platformHotkeys`, after the
+   * first hotkey of it that registered. Leave these out of a list to show one
+   * entry for the action.
+   */
   isAlternate?: boolean
 }
 
@@ -289,7 +293,11 @@ interface RegistrationViewBase {
    * entry for this platform, or one of its alternates.
    */
   platformHotkeys?: PlatformHotkeys
-  /** Whether `hotkey` is one of the alternates of `platformHotkeys`. */
+  /**
+   * Whether this is a further registration of `platformHotkeys`, after the
+   * first hotkey of it that registered. Leave these out of a list to show one
+   * entry for the action.
+   */
   isAlternate?: boolean
   /**
    * Runs the registration's callback, as for a command palette entry. See
@@ -456,6 +464,8 @@ export interface HotkeyRegistrationHandle<
   /**
    * Update options (merged with existing options).
    * Useful for updating `enabled`, `preventDefault`, etc. without re-registering.
+   * A hotkey object keeps the hotkeys it resolved to when it registered, so
+   * to move one to another `platform`, unregister it and register again.
    * Changing `capture` moves the listener phase without clearing `requireReset`
    * state or sequence progress. A registration already processed for an event
    * cannot process it again in another phase.
@@ -1196,6 +1206,14 @@ export class HotkeyManager {
     callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
     options?: HotkeyOptionsFor<T>,
   ): HotkeyRegistrationHandle<HotkeyOptionsFor<T>>
+  // For a hotkey whose type is a type parameter, as in a wrapper. The
+  // signature above can't check one. This one takes the options every kind
+  // shares.
+  register(
+    hotkey: RegisterableHotkey,
+    callback: HotkeyCallback,
+    options?: HotkeyOptions,
+  ): HotkeyRegistrationHandle<HotkeyOptions>
   register(
     input: RegisterableHotkey,
     callback: HotkeyCallback,
@@ -1205,35 +1223,33 @@ export class HotkeyManager {
     const source = isPlatformHotkeys(input)
       ? (input as PlatformHotkeys)
       : undefined
-    // A hotkey per platform registers its entry for this platform.
-    const primary = resolvePlatformHotkey(input, platform)
-    // Each alternate is a registration of its own, behind one handle.
+    // A hotkey per platform registers its entry for this platform. Each
+    // alternate is a registration of its own, behind one handle.
     const hotkeys = source?.alternates
       ? resolveHotkeys(input, platform)
-      : [primary]
+      : [resolvePlatformHotkey(input, platform)]
     const handles: Array<HotkeyRegistrationHandle> = []
     try {
       for (const hotkey of hotkeys) {
-        handles.push(
-          this.#registerOne(
-            hotkey,
-            source,
-            hotkey !== primary,
-            callback,
-            options,
-          ),
+        // The first hotkey that registers stands for the group: it is not
+        // marked as an alternate, and the handle reads its id.
+        const handle = this.#registerOne(
+          hotkey,
+          source,
+          handles.length > 0,
+          callback,
+          options,
         )
+        if (handle.isActive) handles.push(handle)
       }
     } catch (error) {
       // `conflictBehavior: 'error'` threw part way through.
       for (const handle of handles) handle.unregister()
       throw error
     }
-    return handles.length === 1
-      ? handles[0]!
-      : handles.length > 1
-        ? joinHandles(handles)
-        : inactiveHandle(callback)
+    return handles.length > 1
+      ? joinHandles(handles)
+      : (handles[0] ?? inactiveHandle(callback))
   }
 
   /** Registers one chord or sequence. */

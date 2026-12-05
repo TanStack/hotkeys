@@ -12,7 +12,7 @@ type HotkeyDecorator<TContext> = {
 };
 ```
 
-Defined in: [decorators/hotkey.ts:32](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/decorators/hotkey.ts#L32)
+Defined in: [decorators/hotkey.ts:33](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/decorators/hotkey.ts#L33)
 
 A method decorator for legacy (`experimentalDecorators`) and standard
 decorators. The method's context parameter can be typed as the context for

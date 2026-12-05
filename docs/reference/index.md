@@ -220,6 +220,7 @@ title: "@tanstack/hotkeys"
 - [publishAppHotkeysStore](functions/publishAppHotkeysStore.md)
 - [resolveAppHotkey](functions/resolveAppHotkey.md)
 - [resolveHotkeyAlternates](functions/resolveHotkeyAlternates.md)
+- [resolveHotkeys](functions/resolveHotkeys.md)
 - [resolveModifier](functions/resolveModifier.md)
 - [resolvePlatformHotkey](functions/resolvePlatformHotkey.md)
 - [simplifyHotkey](functions/simplifyHotkey.md)

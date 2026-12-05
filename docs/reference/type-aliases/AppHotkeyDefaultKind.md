@@ -9,7 +9,7 @@ title: AppHotkeyDefaultKind
 type AppHotkeyDefaultKind<THotkey> = THotkey extends string | ReadonlyArray<unknown> | null | UncheckedHotkey ? AppHotkeyEntryKind<THotkey> : PlatformHotkeys<[PlatformHotkeyEntries<THotkey>] extends [never] ? Hotkey : AppHotkeyEntryKind<PlatformHotkeyEntries<THotkey>>>;
 ```
 
-Defined in: [app-hotkeys.ts:390](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L390)
+Defined in: [app-hotkeys.ts:396](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L396)
 
 The kind of a declared default hotkey; a one-step sequence is a chord. A
 hotkey per platform is `PlatformHotkeys` of the kinds of its entries.
