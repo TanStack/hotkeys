@@ -1,5 +1,12 @@
 # @tanstack/vue-hotkeys-devtools
 
+## 0.13.31
+
+### Patch Changes
+
+- Updated dependencies [[`2df4f17`](https://github.com/TanStack/hotkeys/commit/2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc)]:
+  - @tanstack/hotkeys-devtools@1.14.0
+
 ## 0.13.30
 
 ### Patch Changes
