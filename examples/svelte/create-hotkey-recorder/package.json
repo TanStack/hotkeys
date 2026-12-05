@@ -7,8 +7,8 @@
   },
   "dependencies": {
     "@tanstack/svelte-devtools": "^0.1.9",
-    "@tanstack/svelte-hotkeys": "0.29.0",
-    "@tanstack/svelte-hotkeys-devtools": "^0.5.31",
+    "@tanstack/svelte-hotkeys": "0.30.0",
+    "@tanstack/svelte-hotkeys-devtools": "^0.5.32",
     "svelte": "^5.57.3"
   },
   "devDependencies": {

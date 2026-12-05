@@ -1,5 +1,16 @@
 # @tanstack/octane-hotkeys
 
+## 0.20.0
+
+### Minor Changes
+
+- [#345](https://github.com/TanStack/hotkeys/pull/345) [`d7cad53`](https://github.com/TanStack/hotkeys/commit/d7cad53aa5433a637d6266890d63c827bb0b6238) - Check one hotkey for `useHotkeys` and the other plural APIs with the new `defineHotkey`, such as `defineHotkey({ hotkey: { default: 'Mod+Y', mac: 'Mod+Shift+Z' }, callback: redo, options: { requireReset: true } })`. It checks the definition as the adapter's single hotkey function checks its arguments, or in Ember by the kind of its hotkey, and returns it unchanged, so it goes in the same array as plain objects. A hotkey object held in a variable is checked, a key that no hotkey object has is a type error, and the callback context and the options follow the kind of the hotkey. Every adapter with a plural API exports it. `AdapterHotkeyDefinitionInput` in `@tanstack/hotkeys/adapter` is the type an adapter gives its parameter.
+
+### Patch Changes
+
+- Updated dependencies [[`d7cad53`](https://github.com/TanStack/hotkeys/commit/d7cad53aa5433a637d6266890d63c827bb0b6238)]:
+  - @tanstack/hotkeys@0.44.0
+
 ## 0.19.0
 
 ### Minor Changes
