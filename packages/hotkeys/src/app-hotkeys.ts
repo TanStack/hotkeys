@@ -1,3 +1,4 @@
+import { resolveHotkeys } from './_alternates'
 import { setAppHotkeysStoreFactory } from './_app-hotkeys-factory'
 import { hotkeySteps } from './_chord'
 import { GLOBAL_SCOPE } from './_constants'
@@ -8,7 +9,7 @@ import { createStore } from './_store'
 import { getHotkeyManager } from './hotkey-manager'
 import { areHotkeysEqual } from './match'
 import { simplifyHotkey } from './parse'
-import { detectPlatform } from './platform'
+import { detectPlatform, isPlatformHotkeys } from './platform'
 import { validateHotkey } from './validate'
 import type { Store } from './_store'
 import type {
@@ -22,6 +23,9 @@ import type {
   HotkeyChord,
   HotkeyMeta,
   HotkeySequence,
+  KnownHotkey,
+  PlatformHotkeyEntries,
+  PlatformHotkeys,
 } from './hotkey.types'
 import type { HotkeyPlatform } from './platform'
 import type { Register } from './register'
@@ -49,10 +53,20 @@ export type AppHotkeySequenceOptions = Pick<
 /** Every declared option. Kind-specific options apply only while the effective hotkey has that kind. */
 export type AppHotkeyOptions = AppHotkeyChordOptions & AppHotkeySequenceOptions
 
+/**
+ * The hotkey of an app hotkey: a chord, a sequence, one of those per
+ * platform, or `null` for none. Read every hotkey of one for a platform with
+ * `resolveHotkeys`, or its entry alone with `resolvePlatformHotkey`.
+ */
+export type AppHotkeyBinding = Hotkey | PlatformHotkeys<Hotkey> | null
+
 /** One declaration passed to `defineAppHotkeys`. */
 export interface AppHotkeyInput {
-  /** Default hotkey: a chord, a sequence, or `null` for an action without a default. */
-  hotkey: Hotkey | null
+  /**
+   * Default hotkey: a chord, a sequence, one of those per platform, or `null`
+   * for an action without a default.
+   */
+  hotkey: AppHotkeyBinding
   /** Display metadata for cheat sheets and settings screens. */
   meta?: HotkeyMeta
   /**
@@ -74,21 +88,22 @@ export interface AppHotkeyInput {
  * `useHotkey(appHotkey, callback)` or the equivalent adapter API.
  *
  * `TDefault` is the kind of the declared default (`HotkeyChord`,
- * `HotkeySequence`, or `null`). Adapters use it to type kind-specific options.
+ * `HotkeySequence`, `PlatformHotkeys` of either, or `null`). Adapters use it
+ * to type kind-specific options.
  */
 export interface AppHotkey<
   TId extends string = string,
-  TDefault extends HotkeyChord | HotkeySequence | null =
-    | HotkeyChord
-    | HotkeySequence
-    | null,
+  TDefault extends AppHotkeyBinding = AppHotkeyBinding,
 > {
   /** Brand that distinguishes app hotkeys from raw hotkey objects. */
   readonly '~appHotkey': true
   /** Stable id. Saved custom hotkeys are keyed by this value. */
   readonly id: TId
-  /** Effective hotkey: the user's custom hotkey, or the default. `null` means unbound. */
-  readonly hotkey: Hotkey | null
+  /**
+   * Effective hotkey: the user's custom hotkey, or the default. `null` means
+   * unbound. A default declared per platform stays an object here.
+   */
+  readonly hotkey: AppHotkeyBinding
   /** Hotkey declared in `defineAppHotkeys`. */
   readonly defaultHotkey: TDefault
   readonly meta?: HotkeyMeta
@@ -101,12 +116,26 @@ export type AppHotkeys = Readonly<Record<string, AppHotkey>>
 
 // An array is a sequence even when TypeScript widens it to `string[]`, as
 // for an array literal in a conditional expression.
+// Arrays, `null` and strings are answered first: reading the entries of
+// every declared hotkey tripled the type work of a large declaration.
 type AllowedOptions<THotkey> =
   THotkey extends ReadonlyArray<unknown>
     ? AppHotkeySequenceOptions
     : THotkey extends null
       ? AppHotkeyOptions
-      : AppHotkeyChordOptions
+      : THotkey extends string | UncheckedHotkey
+        ? AppHotkeyChordOptions
+        : AllowedEntryOptions<PlatformHotkeyEntries<THotkey>>
+
+// Every entry of a hotkey object must take the option, its alternates too,
+// so mixed kinds and an object of only `null` take both kinds' options.
+type AllowedEntryOptions<TEntry> = [TEntry] extends [never]
+  ? AppHotkeyOptions
+  : [TEntry] extends [ReadonlyArray<unknown>]
+    ? AppHotkeySequenceOptions
+    : [Extract<TEntry, ReadonlyArray<unknown>>] extends [never]
+      ? AppHotkeyChordOptions
+      : AppHotkeyOptions
 
 type StrictOptions<TOptions, TAllowed> = TOptions extends object
   ? { [P in Exclude<keyof TOptions, keyof TAllowed>]: never } & TAllowed
@@ -123,6 +152,21 @@ interface UncheckedHotkey {
   readonly [uncheckedHotkey]: true
 }
 
+/** The entries of a hotkey object before `defineAppHotkeys` checks them. */
+type UncheckedPlatformEntries = {
+  readonly [K in HotkeyPlatform | 'default']?:
+    | string
+    | ReadonlyArray<string>
+    | null
+}
+
+/** A hotkey object before `defineAppHotkeys` checks its entries. */
+type UncheckedPlatformHotkeys = UncheckedPlatformEntries & {
+  readonly alternates?: ReadonlyArray<
+    string | ReadonlyArray<string> | UncheckedPlatformEntries
+  >
+}
+
 /**
  * The shape of a declaration before `defineAppHotkeys` checks its hotkey and
  * options. `DefinedAppHotkeys` takes a map of these.
@@ -135,8 +179,16 @@ interface UncheckedHotkey {
  * hotkey once the declarations are inferred.
  */
 export interface AppHotkeyDeclaration {
-  /** Default hotkey: a chord, a sequence, or `null` for an action without a default. */
-  hotkey: string | ReadonlyArray<string> | UncheckedHotkey | null
+  /**
+   * Default hotkey: a chord, a sequence, one of those per platform, or `null`
+   * for an action without a default.
+   */
+  hotkey:
+    | string
+    | ReadonlyArray<string>
+    | UncheckedHotkey
+    | null
+    | UncheckedPlatformHotkeys
   /** Display metadata for cheat sheets and settings screens. */
   meta?: HotkeyMeta
   /**
@@ -158,7 +210,10 @@ export interface AppHotkeyDeclaration {
  * `unknown`, so intersecting it leaves the declaration's types unchanged.
  */
 interface AppHotkeyDeclarationDocs {
-  /** Default hotkey: a chord, a sequence, or `null` for an action without a default. */
+  /**
+   * Default hotkey: a chord, a sequence, one of those per platform, or `null`
+   * for an action without a default.
+   */
   hotkey?: unknown
   /** Display metadata for cheat sheets and settings screens. */
   meta?: unknown
@@ -184,28 +239,92 @@ interface AppHotkeyDeclarationDocs {
  * of the hotkey unions.
  */
 type IsValidHotkey<THotkey> = [UncheckedHotkey] extends [THotkey]
-  ? true
-  : [THotkey] extends [null]
-    ? true
-    : [THotkey] extends [string]
-      ? [THotkey] extends [HotkeyChord]
+  ? // `{}` includes the marker too, and nothing else here takes a number.
+    [0] extends [THotkey]
+    ? false
+    : true
+  : [THotkey] extends [string | ReadonlyArray<unknown> | null]
+    ? IsValidEntry<THotkey>
+    : [THotkey] extends [object]
+      ? IsValidPlatformHotkeys<THotkey>
+      : [THotkey] extends [AppHotkeyBinding]
         ? true
         : false
-      : [THotkey] extends [ReadonlyArray<infer TStep>]
-        ? [TStep] extends [HotkeyChord]
+
+/** Whether a chord, a sequence, or `null` is valid. */
+type IsValidEntry<THotkey> = [THotkey] extends [null]
+  ? true
+  : [THotkey] extends [string]
+    ? [THotkey] extends [HotkeyChord]
+      ? true
+      : false
+    : [THotkey] extends [ReadonlyArray<infer TStep>]
+      ? [TStep] extends [HotkeyChord]
+        ? true
+        : false
+      : [THotkey] extends [Hotkey | null]
+        ? true
+        : false
+
+/**
+ * Whether a hotkey object is valid: it names only platforms, `default`, and
+ * `alternates`, it has a `default`, every entry is a valid chord, sequence,
+ * or `null`, and every alternate is a valid chord, sequence, or object of
+ * entries.
+ */
+type IsValidPlatformHotkeys<THotkey> = [
+  // Each member of a union is checked on its own: its keys, its entries, and
+  // its alternates.
+  THotkey extends unknown ? IsValidPlatformObject<THotkey> : never,
+] extends [true]
+  ? true
+  : false
+
+type IsValidPlatformObject<THotkey> = [keyof THotkey] extends [
+  HotkeyPlatform | 'default' | 'alternates',
+]
+  ? [IsValidPlatformEntries<THotkey>] extends [true]
+    ? // An optional property too. `unknown` means the object has none.
+      [THotkey] extends [{ alternates?: infer TAlternates }]
+      ? [unknown] extends [TAlternates]
+        ? true
+        : [NonNullable<TAlternates>] extends [never]
           ? true
-          : false
-        : [THotkey] extends [Hotkey | null]
-          ? true
-          : false
+          : [NonNullable<TAlternates>] extends [ReadonlyArray<infer TAlternate>]
+            ? [
+                TAlternate extends string | ReadonlyArray<unknown>
+                  ? IsValidEntry<TAlternate>
+                  : TAlternate extends object
+                    ? keyof TAlternate extends HotkeyPlatform | 'default'
+                      ? IsValidPlatformEntries<TAlternate>
+                      : false
+                    : false,
+              ] extends [true]
+              ? true
+              : false
+            : false
+      : true
+    : false
+  : false
+
+/** Whether an object has a `default` and only valid entries. */
+type IsValidPlatformEntries<THotkey> = [THotkey] extends [{ default: unknown }]
+  ? [
+      {
+        [K in Exclude<keyof THotkey, 'alternates'>]: IsValidEntry<THotkey[K]>
+      }[Exclude<keyof THotkey, 'alternates'>],
+    ] extends [true]
+    ? true
+    : false
+  : false
 
 /**
  * The kind of a spread-in app hotkey's `hotkey`: its declared kind while it
- * is the unchanged `Hotkey | null`, or the kind of a replacement.
+ * is the unchanged `AppHotkeyBinding`, or the kind of a replacement.
  */
 type SpreadInKind<THotkey, TDefault> = [THotkey] extends [null]
   ? null
-  : [Hotkey | null] extends [THotkey]
+  : [AppHotkeyBinding] extends [THotkey]
     ? TDefault
     : AppHotkeyDefaultKind<THotkey>
 
@@ -249,14 +368,57 @@ type ValidatedAppHotkeyInputs<T> = {
     ? IsValidHotkey<THotkey> extends true
       ? T[K] & AppHotkeyDeclarationDocs & ValidatedOptions<T[K], THotkey>
       : Omit<T[K], 'hotkey'> & {
-          hotkey: Hotkey | null
+          hotkey: InvalidHotkeyFallback<THotkey>
         } & AppHotkeyDeclarationDocs &
           ValidatedOptions<T[K], THotkey>
-    : never
+    : // Reached only on TypeScript before 6.0, which can't infer a declaration
+      // with more than a `hotkey` through this type. The message names the
+      // cause, where `never` gave "not assignable to type 'never'".
+      'defineAppHotkeys needs TypeScript 6.0 or later'
 }
 
-/** The kind of a declared default hotkey; a one-step sequence is a chord. */
-export type AppHotkeyDefaultKind<THotkey> = THotkey extends null
+/**
+ * What an invalid hotkey is checked against, so the error names the hotkey.
+ * An object from a variable keeps extra keys, so each key that
+ * `PlatformHotkeys` doesn't know becomes `never`, for every member of a union
+ * and for each object in `alternates`.
+ */
+type InvalidHotkeyFallback<THotkey> = (THotkey extends
+  | string
+  | ReadonlyArray<unknown>
+  | null
+  ? Hotkey | null
+  : PlatformHotkeys<Hotkey>) &
+  ([UnknownPlatformKeys<THotkey>] extends [never]
+    ? unknown
+    : { [P in UnknownPlatformKeys<THotkey>]: never }) &
+  // The same for the objects in `alternates`.
+  KnownHotkey<Exclude<THotkey, null>, unknown>
+
+type UnknownPlatformKeys<THotkey> = THotkey extends
+  | string
+  | ReadonlyArray<unknown>
+  | null
+  ? never
+  : Exclude<keyof THotkey, keyof PlatformHotkeys>
+
+/**
+ * The kind of a declared default hotkey; a one-step sequence is a chord. A
+ * hotkey per platform is `PlatformHotkeys` of the kinds of its entries.
+ */
+export type AppHotkeyDefaultKind<THotkey> = THotkey extends
+  | string
+  | ReadonlyArray<unknown>
+  | null
+  | UncheckedHotkey
+  ? AppHotkeyEntryKind<THotkey>
+  : PlatformHotkeys<
+      [PlatformHotkeyEntries<THotkey>] extends [never]
+        ? Hotkey
+        : AppHotkeyEntryKind<PlatformHotkeyEntries<THotkey>>
+    >
+
+type AppHotkeyEntryKind<THotkey> = THotkey extends null
   ? null
   : THotkey extends readonly [unknown]
     ? HotkeyChord
@@ -338,7 +500,9 @@ export function defineAppHotkeys<
   for (const [id, input] of Object.entries(
     definitions as Record<string, AppHotkeyInput>,
   )) {
-    const hotkey = input.hotkey === null ? null : simplifyHotkey(input.hotkey)
+    const declared = input.hotkey
+    // Kept as an object: the platform is not known at module scope.
+    const hotkey = simplifyBinding(declared)
     result[id] = {
       '~appHotkey': true,
       id,
@@ -350,6 +514,22 @@ export function defineAppHotkeys<
     }
   }
   return result as DefinedAppHotkeys<T>
+}
+
+/** Collapses the one-step sequences of a hotkey, an entry, or an alternate. */
+function simplifyBinding(hotkey: AppHotkeyBinding): AppHotkeyBinding {
+  if (!isPlatformHotkeys(hotkey)) return hotkey && simplifyHotkey(hotkey)
+  return Object.fromEntries(
+    Object.entries(hotkey).map(([key, entry]) => [
+      key,
+      key === 'alternates'
+        ? // Optional, so it can be set to `undefined`.
+          (entry as ReadonlyArray<AppHotkeyBinding> | undefined)?.map(
+            simplifyBinding,
+          )
+        : simplifyBinding(entry as Hotkey | null),
+    ]),
+  ) as unknown as PlatformHotkeys<Hotkey>
 }
 
 /**
@@ -373,12 +553,17 @@ export function isAppHotkey(value: unknown): value is AppHotkey {
 }
 
 function hotkeysEqual(
-  left: Hotkey | null,
-  right: Hotkey | null,
+  left: AppHotkeyBinding,
+  right: AppHotkeyBinding,
   platform: HotkeyPlatform,
 ): boolean {
-  if (left === null || right === null) return left === right
-  return areHotkeysEqual(left, right, platform)
+  // With alternates, each hotkey in order.
+  const a = resolveHotkeys(left, platform)
+  const b = resolveHotkeys(right, platform)
+  return (
+    a.length === b.length &&
+    a.every((hotkey, index) => areHotkeysEqual(hotkey, b[index]!, platform))
+  )
 }
 
 /** Whether an app hotkey's effective hotkey differs from its default. */
@@ -523,7 +708,7 @@ function hotkeysOverlap(
  *   inactive, or it is a character key shortcut while character keys are suspended
  * - `'disabled'`: registered, but every registration is disabled
  * - `'inactive'`: has a hotkey, but nothing has registered it
- * - `'unbound'`: no hotkey assigned
+ * - `'unbound'`: no hotkey assigned, or none for the store's platform
  */
 export type AppHotkeyStatus = HotkeyRegistrationStatus | 'inactive' | 'unbound'
 
@@ -630,7 +815,8 @@ export class AppHotkeysStore<T extends AppHotkeys = AppHotkeys> {
     })
   }
 
-  get #platform(): HotkeyPlatform {
+  /** The platform this store compares hotkeys on: the `platform` option, or detection. */
+  get platform(): HotkeyPlatform {
     return this.#options.platform ?? detectPlatform()
   }
 
@@ -739,13 +925,17 @@ export class AppHotkeysStore<T extends AppHotkeys = AppHotkeys> {
     const candidate = simplifyHotkey(hotkey)
     const events =
       recordedWith?.events ?? (recordedWith?.event && [recordedWith.event])
-    return Object.values(this.store.state.appHotkeys).filter(
-      (other) =>
+    const platform = this.platform
+    return Object.values(this.store.state.appHotkeys).filter((other) => {
+      return (
         other.id !== id &&
-        other.hotkey !== null &&
         scopesOverlap(self, other) &&
-        hotkeysOverlap(candidate, other.hotkey, this.#platform, events),
-    )
+        // Its hotkey for the platform, or any of its alternates.
+        resolveHotkeys(other.hotkey, platform).some((theirs) =>
+          hotkeysOverlap(candidate, theirs, platform, events),
+        )
+      )
+    })
   }
 
   /**
@@ -783,7 +973,7 @@ export class AppHotkeysStore<T extends AppHotkeys = AppHotkeys> {
     const { [id]: _previous, ...rest } = this.store.state
       .customHotkeys as Record<string, Hotkey | null>
     this.#commit(
-      (hotkeysEqual(next, appHotkey.defaultHotkey, this.#platform)
+      (hotkeysEqual(next, appHotkey.defaultHotkey, this.platform)
         ? rest
         : { ...rest, [id]: next }) as CustomHotkeys<T>,
     )
@@ -833,7 +1023,7 @@ export class AppHotkeysStore<T extends AppHotkeys = AppHotkeys> {
       return {
         appHotkey: appHotkey as T[keyof T],
         status:
-          appHotkey.hotkey === null
+          resolveHotkeys(appHotkey.hotkey, this.platform).length === 0
             ? 'unbound'
             : registered.length === 0
               ? 'inactive'
@@ -842,7 +1032,7 @@ export class AppHotkeysStore<T extends AppHotkeys = AppHotkeys> {
                 : has('suspended')
                   ? 'suspended'
                   : 'disabled',
-        isCustom: isCustomHotkey(appHotkey, this.#platform),
+        isCustom: isCustomHotkey(appHotkey, this.platform),
         registrations: registered,
       }
     })

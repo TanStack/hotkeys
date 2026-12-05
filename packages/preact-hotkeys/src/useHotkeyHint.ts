@@ -5,13 +5,20 @@ import {
   matchesHeldModifiers,
   resolveAppHotkey,
 } from '@tanstack/hotkeys'
+import { canHintedHotkeyFire } from '@tanstack/hotkeys/adapter'
 import { useAppHotkeysStoreState } from './_appHotkeysStore'
 import { useSelector } from './_useSelector'
 import type {
   AppHotkey,
   HeldModifierOptions,
+  IfTypeParameter,
+  KnownHotkey,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
+import type {
+  AdapterHotkeyInput,
+  AdapterWrapperHotkey,
+} from '@tanstack/hotkeys/adapter'
 
 /**
  * Returns a boolean indicating whether held modifiers reveal this shortcut.
@@ -23,6 +30,14 @@ import type {
  * requires every modifier. A sequence reveals its hint from its first step.
  * Only visibility changes cause a rerender. This helper does not register a shortcut. A hotkey on an element counts only while focus is inside it.
  */
+export function useHotkeyHint<const T extends AdapterHotkeyInput>(
+  hotkey: IfTypeParameter<
+    T,
+    AdapterWrapperHotkey,
+    KnownHotkey<T, T | null | undefined>
+  >,
+  options?: HeldModifierOptions,
+): boolean
 export function useHotkeyHint(
   hotkey: RegisterableHotkey | AppHotkey | null | undefined,
   options: HeldModifierOptions = {},
@@ -32,9 +47,9 @@ export function useHotkeyHint(
     ? resolveAppHotkey(hotkey, store).hotkey
     : hotkey
   const manager = getHotkeyManager()
-  const active = useSelector(
-    manager.registrations,
-    () => resolved !== null && manager.hasActiveRegistration(hotkey),
+  // The hotkey the label shows must be able to fire, not just an alternate.
+  const active = useSelector(manager.registrations, () =>
+    canHintedHotkeyFire(hotkey, options, store),
   )
   const held = useSelector(
     getKeyStateTracker().store,

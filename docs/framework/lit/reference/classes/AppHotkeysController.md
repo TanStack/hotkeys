@@ -132,7 +132,7 @@ findConflicts(
    id, 
    hotkey, 
    recordedWith?
-): AppHotkey<string, HotkeyChord | HotkeySequence | null>[];
+): AppHotkey<string, AppHotkeyBinding>[];
 ```
 
 Defined in: [controllers/app-hotkeys.ts:100](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/app-hotkeys.ts#L100)
@@ -157,7 +157,7 @@ also finds a hotkey written differently that the same press fires.
 
 #### Returns
 
-`AppHotkey`\<`string`, `HotkeyChord` \| `HotkeySequence` \| `null`\>[]
+`AppHotkey`\<`string`, `AppHotkeyBinding`\>[]
 
 #### Implementation of
 
@@ -273,7 +273,7 @@ setCustomHotkey(
    id, 
    hotkey, 
    recordedWith?
-): AppHotkey<string, HotkeyChord | HotkeySequence | null>[];
+): AppHotkey<string, AppHotkeyBinding>[];
 ```
 
 Defined in: [controllers/app-hotkeys.ts:77](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/app-hotkeys.ts#L77)
@@ -298,7 +298,7 @@ the recorder's `context` for a recorded hotkey, as for `findConflicts`.
 
 #### Returns
 
-`AppHotkey`\<`string`, `HotkeyChord` \| `HotkeySequence` \| `null`\>[]
+`AppHotkey`\<`string`, `AppHotkeyBinding`\>[]
 
 #### Implementation of
 

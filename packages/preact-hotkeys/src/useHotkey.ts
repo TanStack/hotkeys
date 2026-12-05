@@ -2,16 +2,21 @@ import { useHotkeys } from './useHotkeys'
 import type {
   AppHotkey,
   HotkeyCallback,
-  HotkeyCallbackContextFor,
+  HotkeyCallbackContext,
+  IfTypeParameter,
+  KnownHotkey,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
 import type {
   AdapterAppHotkeyOptions,
+  AdapterCallbackContextFor,
   AdapterChordOptions,
   AdapterCommonOptions,
+  AdapterHotkeyInput,
   AdapterHotkeyOptions,
   AdapterOptionsFor,
   AdapterSequenceOptions,
+  AdapterWrapperHotkey,
   RefTarget,
 } from '@tanstack/hotkeys/adapter'
 import type { RefObject } from 'preact'
@@ -37,8 +42,7 @@ export type UseHotkeySequenceOptions = AdapterSequenceOptions<UseHotkeyTarget>
 export type UseHotkeyCommonOptions = AdapterCommonOptions<UseHotkeyTarget>
 
 /** The options type for a hotkey: chord options for chords, sequence options for sequences. */
-export type UseHotkeyOptionsFor<T extends RegisterableHotkey> =
-  AdapterOptionsFor<T, UseHotkeyTarget>
+export type UseHotkeyOptionsFor<T> = AdapterOptionsFor<T, UseHotkeyTarget>
 
 /**
  * Options for an app hotkey at the call site. `meta` comes from the declaration.
@@ -66,7 +70,8 @@ export type UseAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
  * Options merge in this order: provider defaults, app hotkey declaration,
  * call-site options.
  *
- * @param hotkey - A chord string, RawHotkeyChord object, sequence, or app hotkey.
+ * @param hotkey - A chord string, RawHotkeyChord object, sequence, hotkey object
+ *   with a `default`, platforms, and `alternates`, or app hotkey.
  *   `undefined`, `null`, or `''` registers nothing, for an optional shortcut.
  * @param callback - The function to call when the hotkey is pressed
  * @param options - Options for the hotkey behavior
@@ -90,15 +95,22 @@ export type UseAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
  * }
  * ```
  */
-export function useHotkey<T extends AppHotkey>(
-  hotkey: T | null | undefined,
-  callback: HotkeyCallback,
-  options?: UseAppHotkeyOptions<T>,
-): void
-export function useHotkey<const T extends RegisterableHotkey>(
-  hotkey: T | null | undefined,
-  callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
-  options?: UseHotkeyOptionsFor<T>,
+export function useHotkey<const T extends AdapterHotkeyInput>(
+  hotkey: IfTypeParameter<
+    T,
+    AdapterWrapperHotkey,
+    KnownHotkey<T, T | null | undefined>
+  >,
+  callback: HotkeyCallback<
+    IfTypeParameter<T, HotkeyCallbackContext, AdapterCallbackContextFor<T>>
+  >,
+  options?: IfTypeParameter<
+    T,
+    UseHotkeyOptions,
+    [T] extends [AppHotkey]
+      ? UseAppHotkeyOptions<Extract<T, AppHotkey>>
+      : UseHotkeyOptionsFor<T>
+  >,
 ): void
 export function useHotkey(
   hotkey: RegisterableHotkey | AppHotkey | null | undefined,

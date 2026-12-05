@@ -3,13 +3,19 @@ import type {
   AppHotkey,
   HotkeyCallback,
   HotkeyCallbackContext,
-  HotkeyCallbackContextFor,
-  RegisterableHotkey,
+  IfTypeParameter,
+  KnownHotkey,
 } from '@tanstack/hotkeys'
+import type {
+  AdapterCallbackContextFor,
+  AdapterHotkeyInput,
+  AdapterWrapperHotkey,
+} from '@tanstack/hotkeys/adapter'
 import type { ReactiveElement } from 'lit'
 import type {
   AppHotkeyControllerOptions,
   HotkeyControllerCommonOptions,
+  HotkeyControllerOptions,
   HotkeyControllerOptionsFor,
 } from '../controllers/hotkey'
 
@@ -66,16 +72,20 @@ export type HotkeyDecorator<
  * }
  * ```
  */
-export function hotkey<T extends AppHotkey>(
-  hotkey: T,
-  options?: AppHotkeyControllerOptions<T>,
-): HotkeyDecorator
-export function hotkey<const T extends RegisterableHotkey>(
-  hotkey: T,
-  options?: HotkeyControllerOptionsFor<T>,
-): HotkeyDecorator<HotkeyCallbackContextFor<T>>
+export function hotkey<const T extends AdapterHotkeyInput>(
+  hotkey: IfTypeParameter<T, AdapterWrapperHotkey, KnownHotkey<T>>,
+  options?: IfTypeParameter<
+    T,
+    HotkeyControllerOptions,
+    [T] extends [AppHotkey]
+      ? AppHotkeyControllerOptions<Extract<T, AppHotkey>>
+      : HotkeyControllerOptionsFor<T>
+  >,
+): HotkeyDecorator<
+  IfTypeParameter<T, HotkeyCallbackContext, AdapterCallbackContextFor<T>>
+>
 export function hotkey(
-  hotkey: RegisterableHotkey | AppHotkey,
+  hotkey: AdapterWrapperHotkey,
   options?: HotkeyControllerCommonOptions,
 ): HotkeyDecorator {
   return (
@@ -94,7 +104,7 @@ export function hotkey(
     const init = (host: ReactiveElement) => {
       const controller = new HotkeyController(
         host,
-        hotkey as RegisterableHotkey,
+        hotkey,
         // Look the method up on each call so subclass overrides run.
         // `access.get` also reaches `#private` methods.
         function (this: any, event, callbackContext) {

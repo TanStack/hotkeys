@@ -96,7 +96,7 @@ Filtering by name leaves out hotkeys you didn't mean to list, such as a dialog's
 
 `status` is `'active'` when the hotkey is enabled and nothing suspends it, `'suspended'` when its [scope](./hotkey-manager#activate-a-scope) is inactive or suspended by an exclusive scope or it is a document-level character key shortcut while [character keys are suspended](./accessibility#turn-them-off), and `'disabled'` when `enabled` is `false`, or its getter returned `false` when the list last updated. `createHotkeyRegistrations` updates when scopes change, so the list stays current.
 
-Each registration view has an `id`, the `hotkey`, a `status`, its `options` (including `meta`, `enabled`, and `scope`), its `target`, a `triggerCount`, and [`trigger()`](#run-hotkeys-from-a-command-palette). Narrow with `kind`: chord views add `parsedChord`, and sequence views add `parsedSequence` and `matchedStepCount`, the number of steps the user has pressed so far. [Show sequences in your UI](./sequences#show-sequences-in-your-ui) uses it to show which keys the user has pressed.
+Each registration view has an `id`, the `hotkey`, a `status`, its `options` (including `meta`, `enabled`, and `scope`), its `target`, a `triggerCount`, and [`trigger()`](#run-hotkeys-from-a-command-palette). Narrow with `kind`: chord views add `parsedChord`, and sequence views add `parsedSequence` and `matchedStepCount`, the number of steps the user has pressed so far. [Show sequences in your UI](./sequences#show-sequences-in-your-ui) uses it to show which keys the user has pressed. A view registered with a [hotkey per platform](./hotkeys#give-each-platform-its-own-hotkey) has `platformHotkeys`, the object it came from, and `hotkey` is the entry for the platform. A hotkey with [alternates](./hotkeys#add-more-hotkeys-for-one-action) gives one entry for each hotkey that registers on the platform. Every entry after the first has `alternateOf`, the `id` of the first. To show one row for the action, group the entries by `alternateOf ?? id` and keep the first entry of each group, after any filter of your own such as by `status`. That way an alternate that can still fire stands in for a first hotkey that is suspended.
 
 A hotkey that several components register, such as one per list row, appears once for each registration.
 
@@ -138,7 +138,7 @@ Alpine.data('cheatSheet', () => {
   <template x-for="item in items" :key="item.appHotkey.id">
     <li :data-status="item.status">
       <span x-text="item.appHotkey.meta?.name"></span>:
-      <span x-text="item.appHotkey.hotkey ? formatForDisplay(item.appHotkey.hotkey) : 'Unassigned'"></span>
+      <span x-text="(item.appHotkey.hotkey && formatForDisplay(item.appHotkey.hotkey)) || 'Unassigned'"></span>
       <span x-show="item.isCustom">(custom)</span>
     </li>
   </template>
@@ -151,7 +151,7 @@ Alpine.data('cheatSheet', () => {
 | `'suspended'` | Has an enabled registration, but none can fire: its scope is inactive, or character keys are suspended |
 | `'disabled'` | Registered, but every registration has `enabled: false` |
 | `'inactive'` | Has a hotkey, but nothing has registered it |
-| `'unbound'` | No hotkey assigned |
+| `'unbound'` | No hotkey assigned, or none for the platform |
 
 `createAppHotkeyList` needs app hotkeys published with `provideAppHotkeys`. An app hotkey that many components register appears once, and its `registrations` array holds each live registration.
 

@@ -9,6 +9,6 @@ title: AlpineHotkeyDefinition
 type AlpineHotkeyDefinition = AdapterHotkeyDefinition<AlpineHotkeyTarget>;
 ```
 
-Defined in: [types.ts:49](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L49)
+Defined in: [types.ts:53](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L53)
 
 One hotkey for `createHotkeys`: a chord, a sequence, or an app hotkey.

@@ -88,7 +88,7 @@ Filtering by `meta?.name` omits unnamed helper shortcuts, such as a dialog's `Es
 - `'suspended'` means it is enabled, but its [scope](./hotkeys-provider-and-scopes) is inactive or suspended by an exclusive scope, or it is a document-level character key shortcut while [character keys are suspended](./accessibility#turn-them-off)
 - `'disabled'` means `enabled` is `false`, or its getter returned `false` when the list last updated
 
-Each entry also includes `id`, `hotkey`, `options`, `target`, `triggerCount`, and [`trigger()`](#run-hotkeys-from-a-command-palette). Chord entries (`kind === 'chord'`) add `parsedChord`, and sequence entries (`kind === 'sequence'`) add `parsedSequence` and `matchedStepCount` (used in [Show sequences in your UI](./sequences#show-sequences-in-your-ui)). If several components register the same shortcut, such as rows in a list, each registration appears as its own entry.
+Each entry also includes `id`, `hotkey`, `options`, `target`, `triggerCount`, and [`trigger()`](#run-hotkeys-from-a-command-palette). Chord entries (`kind === 'chord'`) add `parsedChord`, and sequence entries (`kind === 'sequence'`) add `parsedSequence` and `matchedStepCount` (used in [Show sequences in your UI](./sequences#show-sequences-in-your-ui)). If several components register the same shortcut, such as rows in a list, each registration appears as its own entry. An entry registered with a [hotkey per platform](./hotkeys#give-each-platform-its-own-hotkey) has `platformHotkeys`, the object it came from, and `hotkey` is the entry for the platform. A hotkey with [alternates](./hotkeys#add-more-hotkeys-for-one-action) gives one entry for each hotkey that registers on the platform. Every entry after the first has `alternateOf`, the `id` of the first. To show one row for the action, group the entries by `alternateOf ?? id` and keep the first entry of each group, after any filter of your own such as by `status`. That way an alternate that can still fire stands in for a first hotkey that is suspended.
 
 
 ## Run hotkeys from a command palette
@@ -115,7 +115,7 @@ Filter the palette's list with `status !== 'disabled'`, not `status === 'active'
   {#each items.current as { appHotkey, status, isCustom } (appHotkey.id)}
     <li data-status={status}>
       {appHotkey.meta?.name}:
-      {appHotkey.hotkey ? formatForDisplay(appHotkey.hotkey) : 'Unassigned'}
+      {(appHotkey.hotkey && formatForDisplay(appHotkey.hotkey)) || 'Unassigned'}
       {#if isCustom}(custom){/if}
     </li>
   {/each}
@@ -128,7 +128,7 @@ Filter the palette's list with `status !== 'disabled'`, not `status === 'active'
 | `'suspended'` | Enabled registrations exist, but none can fire: their scope is inactive, or character keys are suspended |
 | `'disabled'` | Registered, but every registration has `enabled: false` |
 | `'inactive'` | Has a hotkey assigned, but no component has registered it yet |
-| `'unbound'` | No hotkey assigned (`null`) |
+| `'unbound'` | No hotkey assigned (`null`), or none for the platform |
 
 `getAppHotkeyList` reads declarations from `HotkeysProvider`, so mount a provider with `appHotkeys` above it. If you mix declared app hotkeys with local component hotkeys, combine both lists by filtering out registrations that already have `options.appHotkeyId`:
 

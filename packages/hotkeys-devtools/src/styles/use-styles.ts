@@ -464,6 +464,14 @@ const stylesFactory = (theme: HotkeysDevtoolsTheme) => {
       color: ${t(colors.blue[700], colors.blue[400])};
       background: ${t(colors.blue[100], colors.blue[900] + alpha[30])};
     `,
+    badgePlatform: css`
+      color: ${t(colors.gray[700], colors.gray[300])};
+      background: ${t(colors.gray[200], colors.darkGray[500])};
+    `,
+    badgeAlternate: css`
+      color: ${t(colors.gray[700], colors.gray[300])};
+      background: ${t(colors.gray[200], colors.darkGray[500])};
+    `,
     badgeDisabled: css`
       color: ${t(colors.red[700], colors.red[400])};
       background: ${t(colors.red[100], colors.red[900] + alpha[30])};
@@ -625,7 +633,7 @@ const stylesFactory = (theme: HotkeysDevtoolsTheme) => {
     `,
     keyBreakdownSubHeader: css`
       font-size: ${fontSize.xs};
-      font-weight: ${font.weight.semibold};
+      font-weight: ${font.weight.bold};
       color: ${t(colors.gray[500], colors.gray[400])};
       margin-top: ${size[3]};
       margin-bottom: ${size[1]};
@@ -666,6 +674,9 @@ const stylesFactory = (theme: HotkeysDevtoolsTheme) => {
       gap: ${size[2]};
       align-items: center;
       font-size: ${fontSize.xs};
+    `,
+    platformBreakdownRowCurrent: css`
+      font-weight: ${font.weight.bold};
     `,
     platformBreakdownLabel: css`
       color: ${t(colors.gray[500], colors.gray[400])};

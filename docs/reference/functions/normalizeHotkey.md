@@ -11,7 +11,7 @@ title: normalizeHotkey
 function normalizeHotkey(hotkey, platform?): HotkeyChord;
 ```
 
-Defined in: [parse.ts:240](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L240)
+Defined in: [parse.ts:243](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L243)
 
 Normalizes a hotkey to its canonical string form. Accepts a chord string, a
 chord object, a parsed chord, or a sequence of any of these. Each sequence
@@ -58,7 +58,7 @@ normalizeHotkey(parseKeyboardEvent(event)) // The chord the event pressed
 function normalizeHotkey(hotkey, platform?): Hotkey;
 ```
 
-Defined in: [parse.ts:244](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L244)
+Defined in: [parse.ts:247](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L247)
 
 Normalizes a hotkey to its canonical string form. Accepts a chord string, a
 chord object, a parsed chord, or a sequence of any of these. Each sequence

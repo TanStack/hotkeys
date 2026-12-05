@@ -14,7 +14,7 @@ type ThreeModifierHotkeyChord =
   | `Mod+Alt+Shift+${ShiftableKey}`;
 ```
 
-Defined in: [hotkey.types.ts:64](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L64)
+Defined in: [hotkey.types.ts:65](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L65)
 
 Three modifier + key combinations.
 

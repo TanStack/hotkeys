@@ -7,8 +7,11 @@ import type {
   AppHotkey,
   AppHotkeysStore,
   HeldModifierOptions,
+  IfTypeParameter,
+  KnownHotkey,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
+import type { AdapterHotkeyInput } from '@tanstack/hotkeys/adapter'
 import type { MaybeGetter } from './internal.svelte.js'
 
 export interface SvelteHotkeyHint {
@@ -24,6 +27,14 @@ export interface SvelteHotkeyHint {
  * uses its effective hotkey (false while unbound). No hotkey (`undefined`,
  * `null`, or `''`) returns false. This helper does not register a shortcut. A hotkey on an element counts only while focus is inside it.
  */
+export function getHotkeyHint<const T extends AdapterHotkeyInput>(
+  hotkey: IfTypeParameter<
+    T,
+    MaybeGetter<T | null | undefined>,
+    KnownHotkey<T, MaybeGetter<T | null | undefined>>
+  >,
+  options?: MaybeGetter<HeldModifierOptions>,
+): SvelteHotkeyHint
 export function getHotkeyHint(
   hotkey: MaybeGetter<RegisterableHotkey | AppHotkey | null | undefined>,
   options: MaybeGetter<HeldModifierOptions> = {},

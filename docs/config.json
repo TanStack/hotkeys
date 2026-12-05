@@ -2856,6 +2856,10 @@
               "to": "framework/react/examples/useHotkey-sequences"
             },
             {
+              "label": "useHotkey (platforms and alternates)",
+              "to": "framework/react/examples/useHotkey-alternates"
+            },
+            {
               "label": "useHotkeys",
               "to": "framework/react/examples/useHotkeys"
             },
@@ -2924,6 +2928,11 @@
               "label": "useHotkey (sequences)",
               "to": "framework/preact/examples/useHotkey-sequences"
             },
+
+            {
+              "label": "useHotkey (platforms and alternates)",
+              "to": "framework/preact/examples/useHotkey-alternates"
+            },
             {
               "label": "useHotkeys",
               "to": "framework/preact/examples/useHotkeys"
@@ -2984,6 +2993,11 @@
             {
               "label": "createHotkey (sequences)",
               "to": "framework/solid/examples/createHotkey-sequences"
+            },
+
+            {
+              "label": "createHotkey (platforms and alternates)",
+              "to": "framework/solid/examples/createHotkey-alternates"
             },
             {
               "label": "createHotkeys",
@@ -3050,6 +3064,11 @@
               "label": "injectHotkey (sequences)",
               "to": "framework/angular/examples/injectHotkey-sequences"
             },
+
+            {
+              "label": "injectHotkey (platforms and alternates)",
+              "to": "framework/angular/examples/injectHotkey-alternates"
+            },
             {
               "label": "injectHotkeys",
               "to": "framework/angular/examples/injectHotkeys"
@@ -3110,6 +3129,11 @@
             {
               "label": "useHotkey (sequences)",
               "to": "framework/vue/examples/useHotkey-sequences"
+            },
+
+            {
+              "label": "useHotkey (platforms and alternates)",
+              "to": "framework/vue/examples/useHotkey-alternates"
             },
             {
               "label": "useHotkeys",
@@ -3176,6 +3200,11 @@
               "label": "hotkey (sequences)",
               "to": "framework/lit/examples/hotkey-sequences"
             },
+
+            {
+              "label": "hotkey (platforms and alternates)",
+              "to": "framework/lit/examples/hotkey-alternates"
+            },
             {
               "label": "hotkey-recorder",
               "to": "framework/lit/examples/hotkey-recorder"
@@ -3220,6 +3249,11 @@
             {
               "label": "create-hotkey (sequences)",
               "to": "framework/svelte/examples/create-hotkey-sequences"
+            },
+
+            {
+              "label": "create-hotkey (platforms and alternates)",
+              "to": "framework/svelte/examples/create-hotkey-alternates"
             },
             {
               "label": "create-hotkeys",
@@ -3278,6 +3312,11 @@
               "label": "createHotkey (sequences)",
               "to": "framework/alpine/examples/createHotkey-sequences"
             },
+
+            {
+              "label": "createHotkey (platforms and alternates)",
+              "to": "framework/alpine/examples/createHotkey-alternates"
+            },
             {
               "label": "createHotkeys",
               "to": "framework/alpine/examples/createHotkeys"
@@ -3326,6 +3365,11 @@
             {
               "label": "useHotkey (sequences)",
               "to": "framework/ember/examples/useHotkey-sequences"
+            },
+
+            {
+              "label": "useHotkey (platforms and alternates)",
+              "to": "framework/ember/examples/useHotkey-alternates"
             },
             {
               "label": "useHotkeys",
@@ -3379,6 +3423,11 @@
             {
               "label": "useHotkey (sequences)",
               "to": "framework/octane/examples/useHotkey-sequences"
+            },
+
+            {
+              "label": "useHotkey (platforms and alternates)",
+              "to": "framework/octane/examples/useHotkey-alternates"
             },
             {
               "label": "useHotkeys",

@@ -9,7 +9,7 @@ title: HotkeyCommonOptions
 type HotkeyCommonOptions = HotkeyChordOptions & HotkeySequenceOptions;
 ```
 
-Defined in: [hotkey-manager.ts:195](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L195)
+Defined in: [hotkey-manager.ts:205](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L205)
 
 Chord and sequence options together, for options applied to hotkeys of
 either kind. Each option applies only to the kinds that support it.

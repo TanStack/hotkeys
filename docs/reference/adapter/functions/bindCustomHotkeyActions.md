@@ -9,7 +9,7 @@ title: bindCustomHotkeyActions
 function bindCustomHotkeyActions(getStore): CustomHotkeyActions;
 ```
 
-Defined in: [adapter.ts:571](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L571)
+Defined in: [adapter.ts:644](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L644)
 
 Custom hotkey actions that call the store from `getStore` each time, so they
 follow a store that changes.
@@ -18,7 +18,7 @@ follow a store that changes.
 
 ### getStore
 
-() => `AppHotkeysStore`\<`Readonly`\<`Record`\<`string`, `AppHotkey`\<`string`, `HotkeyChord` \| `HotkeySequence` \| `null`\>\>\>\>
+() => `AppHotkeysStore`\<`Readonly`\<`Record`\<`string`, `AppHotkey`\<`string`, `AppHotkeyBinding`\>\>\>\>
 
 ## Returns
 

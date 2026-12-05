@@ -9,7 +9,7 @@ title: InjectHotkeyOptionsFor
 type InjectHotkeyOptionsFor<T> = AdapterOptionsFor<T, InjectHotkeyTarget>;
 ```
 
-Defined in: [injectHotkey.ts:47](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkey.ts#L47)
+Defined in: [injectHotkey.ts:51](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkey.ts#L51)
 
 The options type for a hotkey: chord options for chords, sequence options for sequences.
 
@@ -17,4 +17,4 @@ The options type for a hotkey: chord options for chords, sequence options for se
 
 ### T
 
-`T` *extends* `RegisterableHotkey`
+`T`

@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { isCharacterKeyShortcut } from '../src/_registration'
 import { HotkeyManager, toHotkeyRegistrationView } from '../src/hotkey-manager'
 import { parseHotkey } from '../src/parse'
-import type { RegisterableHotkey } from '../src/hotkey.types'
+import type { RegisterableChordOrSequence } from '../src/hotkey.types'
 
 const options = { platform: 'windows' as const }
 
@@ -13,7 +13,7 @@ function press(key: string, code: string, init: KeyboardEventInit = {}) {
 }
 
 function isCharacter(hotkey: string | Array<string>) {
-  const steps = parseHotkey(hotkey as RegisterableHotkey, 'windows')
+  const steps = parseHotkey(hotkey as RegisterableChordOrSequence, 'windows')
   return isCharacterKeyShortcut(Array.isArray(steps) ? steps : [steps])
 }
 

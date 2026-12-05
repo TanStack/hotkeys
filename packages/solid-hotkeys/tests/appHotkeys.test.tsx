@@ -14,7 +14,14 @@ import { createHotkey } from '../src/createHotkey'
 import { createHotkeyRecorder } from '../src/createHotkeyRecorder'
 import { createHotkeys } from '../src/createHotkeys'
 import type { JSX } from '@solidjs/web'
-import type { AppHotkeys, CustomHotkeys, Hotkey } from '@tanstack/hotkeys'
+import type {
+  AppHotkeys,
+  CustomHotkeys,
+  Hotkey,
+  PlatformHotkeys,
+  RegisterableHotkey,
+  RegisterableHotkeyChord,
+} from '@tanstack/hotkeys'
 
 const appHotkeys = defineAppHotkeys({
   'doc.save': { hotkey: 'Mod+S', meta: { name: 'Save' } },
@@ -122,6 +129,72 @@ describe('app hotkeys', () => {
       createHotkey('Mod+S', () => {}, { requireReset: true })
       createHotkey(['G', 'G'], () => {}, { timeout: 500 })
       createHotkey(appHotkeys['nav.home'], () => {}, { timeout: 300 })
+      createHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, () => {})
+      createHotkey(
+        () => ({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }),
+        () => {},
+        {
+          requireReset: true,
+        },
+      )
+      // @ts-expect-error macos is not a platform
+      createHotkey({ default: 'Mod+Y', macos: 'Mod+J' }, () => {})
+      createHotkey(
+        () => ({ default: 'Mod+B', alternates: ['Mod+I', ['G', 'P']] }),
+        () => {},
+        { timeout: 500, requireReset: true },
+      )
+      createHotkey(
+        { default: 'Mod+U', alternates: ['Mod+E'] },
+        () => {},
+        // @ts-expect-error timeout applies only to sequences
+        { timeout: 500 },
+      )
+      // @ts-expect-error `default` is required
+      createHotkey({ alternates: ['Mod+L'] }, () => {})
+      // A wrapper whose hotkey is a type parameter compiles.
+      const wrap = <T extends Hotkey>(hotkey: () => T | undefined) =>
+        createHotkey(hotkey, () => {}, { enabled: true })
+      // Also over a chord object, a hotkey object, and any hotkey.
+      const wrapChord = <T extends RegisterableHotkeyChord>(hotkey: () => T) =>
+        createHotkey(hotkey, () => {})
+      const wrapObject = <T extends PlatformHotkeys>(hotkey: () => T) =>
+        createHotkey(
+          hotkey,
+          () => {},
+          () => ({ enabled: true }),
+        )
+      const wrapAny = <T extends RegisterableHotkey>(hotkey: () => T) =>
+        createHotkey(hotkey, () => {})
+      const wrapKind = <T extends Hotkey>(hotkey: () => T) =>
+        // @ts-expect-error a wrapper takes only the options every kind shares
+        createHotkey(hotkey, () => {}, { timeout: 1 })
+      void wrap
+      void wrapChord
+      void wrapObject
+      void wrapAny
+      void wrapKind
+      // A variable is checked, also through a getter.
+      const bad = { default: 'Mod+Y', macos: 'Mod+J' } as const
+      // @ts-expect-error macos is not a platform
+      createHotkey(bad, () => {})
+      createHotkey(
+        // @ts-expect-error macos is not a platform
+        () => bad,
+        () => {},
+      )
+      // A wrong option with a getter of an object reports on the option.
+      createHotkey(
+        () => ({ default: 'Mod+U', mac: 'Mod+E' }),
+        () => {},
+        // @ts-expect-error timeout applies only to sequences
+        { timeout: 1 },
+      )
+      createHotkey(
+        // @ts-expect-error macos is not a platform
+        () => ({ default: 'Mod+Y', macos: 'Mod+J' }),
+        () => {},
+      )
       // @ts-expect-error timeout applies only to sequences
       createHotkey('Mod+S', () => {}, { timeout: 500 })
       // @ts-expect-error requireReset applies only to chords

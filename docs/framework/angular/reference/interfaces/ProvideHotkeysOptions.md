@@ -14,7 +14,7 @@ Options for `provideHotkeys`.
 ### appHotkeys?
 
 ```ts
-optional appHotkeys?: Readonly<Record<string, AppHotkey<string, HotkeyChord | HotkeySequence | null>>>;
+optional appHotkeys?: Readonly<Record<string, AppHotkey<string, AppHotkeyBinding>>>;
 ```
 
 Defined in: [hotkeys-provider.ts:85](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/hotkeys-provider.ts#L85)
@@ -28,7 +28,7 @@ Every app hotkey, from `defineAppHotkeys`. Listed by
 
 ```ts
 optional customHotkeys?: MaybeGetter<
-  | CustomHotkeys<Readonly<Record<string, AppHotkey<string, HotkeyChord | HotkeySequence | null>>>>
+  | CustomHotkeys<Readonly<Record<string, AppHotkey<string, AppHotkeyBinding>>>>
   | null
 | undefined>;
 ```

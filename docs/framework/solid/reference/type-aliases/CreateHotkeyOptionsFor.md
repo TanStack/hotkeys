@@ -9,7 +9,7 @@ title: CreateHotkeyOptionsFor
 type CreateHotkeyOptionsFor<T> = AdapterOptionsFor<T, CreateHotkeyTarget>;
 ```
 
-Defined in: [createHotkey.ts:41](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L41)
+Defined in: [createHotkey.ts:45](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L45)
 
 The options type for a hotkey: chord options for chords, sequence options for sequences.
 
@@ -17,4 +17,4 @@ The options type for a hotkey: chord options for chords, sequence options for se
 
 ### T
 
-`T` *extends* `RegisterableHotkey`
+`T`

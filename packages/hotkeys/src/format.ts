@@ -1,3 +1,4 @@
+import { resolveHotkeys } from './_alternates'
 import {
   assertLogicalKey,
   chordHasKey,
@@ -23,8 +24,13 @@ import {
   WINDOWS_MODIFIER_LABELS,
 } from './display-labels'
 import { normalizeHotkey, parseHotkey } from './parse'
-import { detectPlatform } from './platform'
-import type { ParsedHotkeyChord, RegisterableHotkeyChord } from './hotkey.types'
+import { detectPlatform, isPlatformHotkeys } from './platform'
+import type {
+  ParsedHotkeyChord,
+  PlatformHotkeys,
+  RegisterableHotkeyChord,
+  RegisterableHotkeySequence,
+} from './hotkey.types'
 import type { CanonicalModifier, ResolvableModifier } from './key.types'
 import type { HotkeyPlatform } from './platform'
 
@@ -84,10 +90,14 @@ export type DisplayHotkeyChord =
   | ParsedHotkeyChord
   | ResolvableModifier
 
-/** A hotkey to display: a chord or a sequence of chords. */
+/**
+ * A hotkey to display: a chord, a sequence of chords, or a hotkey per
+ * platform, which displays its entry for the platform.
+ */
 export type DisplayHotkey =
   | DisplayHotkeyChord
   | ReadonlyArray<DisplayHotkeyChord>
+  | PlatformHotkeys
 
 /**
  * Formats a hotkey for display in a user interface.
@@ -110,6 +120,9 @@ export type DisplayHotkey =
  * overrides both layout entries and fallback labels.
  * Sequence steps are formatted individually and joined with `sequenceSeparator`
  * (a space by default).
+ * A hotkey object formats as its first hotkey for the platform, or as its
+ * first alternate where the platform has only alternates. With
+ * `alternatesSeparator`, it formats every hotkey for the platform.
  *
  * On a right-to-left page, the browser can display a label in reverse order.
  * Set `dir="ltr"` on the label's element, or pass `isolate` where the label
@@ -118,7 +131,7 @@ export type DisplayHotkey =
  * A key reported by a `KeyboardEvent`, such as a held key from
  * `KeyStateTracker`, can be outside the key types: pass it as `{ key }`.
  *
- * @param hotkey - A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+ * @param hotkey - A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
  * @param options - Formatting options
  * @returns Display text, or individual key labels when parts is true (one array per step for sequences)
  *
@@ -142,6 +155,12 @@ export type DisplayHotkey =
  * formatForDisplay(['G', 'H'])
  * // Returns: 'G H'
  *
+ * formatForDisplay(
+ *   { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+ *   { platform: 'windows', alternatesSeparator: ' or ' },
+ * )
+ * // Returns: 'Ctrl+Y or Ctrl+Shift+Z'
+ *
  * formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
  * // Returns: 'Ctrl+[' between U+2066 and U+2069
  * ```
@@ -155,6 +174,18 @@ export function formatForDisplay(
   options: FormatDisplayOptions & { parts: true },
 ): Array<string>
 export function formatForDisplay(
+  hotkey: PlatformHotkeys<RegisterableHotkeyChord>,
+  options: FormatDisplayOptions & { parts: true },
+): Array<string>
+export function formatForDisplay(
+  hotkey: PlatformHotkeys<RegisterableHotkeySequence>,
+  options: FormatDisplayOptions & { parts: true },
+): Array<Array<string>>
+export function formatForDisplay(
+  hotkey: PlatformHotkeys,
+  options: FormatDisplayOptions & { parts: true },
+): Array<string> | Array<Array<string>>
+export function formatForDisplay(
   hotkey: DisplayHotkey,
   options?: FormatDisplayOptions & { parts?: false },
 ): string
@@ -166,6 +197,30 @@ export function formatForDisplay(
   hotkey: DisplayHotkey,
   options: FormatDisplayOptions = {},
 ): string | Array<string> | Array<Array<string>> {
+  if (isPlatformHotkeys(hotkey)) {
+    const hotkeys = resolveHotkeys(
+      hotkey,
+      options.platform ?? detectDisplayPlatform(),
+    ) as Array<Exclude<DisplayHotkey, PlatformHotkeys>>
+    const separator = options.alternatesSeparator
+    if (options.parts || separator === undefined || hotkeys.length < 2) {
+      // The first hotkey, or the first alternate where the platform has
+      // only alternates. A platform without a hotkey has no label.
+      return hotkeys[0]
+        ? formatForDisplay(hotkeys[0], options)
+        : options.parts
+          ? []
+          : ''
+    }
+    // Each label is isolated by its own call, and the separator as for a
+    // sequence.
+    return isolateLabel(
+      hotkeys
+        .map((entry) => formatForDisplay(entry, options))
+        .join(isolateLabel(separator, options)),
+      options,
+    )
+  }
   if (Array.isArray(hotkey)) {
     const steps = (hotkey as ReadonlyArray<DisplayHotkeyChord>).map((step) =>
       formatChordParts(step, options),
@@ -333,6 +388,13 @@ export interface FormatDisplayOptions {
   /** Separator between sequence steps. Default: a space. */
   sequenceSeparator?: string
   /**
+   * Separator between the hotkeys of a hotkey object with `alternates`, such
+   * as `' or '`. With it, the label lists every hotkey for the platform.
+   * Without it, the label shows the first one. Has no effect with
+   * `parts: true`.
+   */
+  alternatesSeparator?: string
+  /**
    * Wrap the label in the invisible Unicode characters U+2066 and U+2069,
    * which keep its keys in left-to-right order inside right-to-left text.
    * Each step of a sequence and each separator between steps is wrapped
@@ -403,12 +465,15 @@ function ariaCodeName(
  * standalone modifiers, and physical codes with no key value such as
  * `[NumpadMemoryAdd]`. A one-step sequence formats like its chord.
  *
- * For a control with two shortcuts, join both formatted values with a space.
+ * A hotkey object with `alternates` lists every chord for the platform,
+ * separated by spaces, which is how the attribute names more than one
+ * shortcut. Its sequences are left out. For two unrelated shortcuts on one
+ * control, join both formatted values with a space.
  * In a server-rendered app, use your adapter's formatter or pass `platform`.
  * Without a `platform` option, `formatForAria` uses `'linux'` on the server,
  * like `formatForDisplay`.
  *
- * @param hotkey - A hotkey string, raw object, parsed chord, or nothing
+ * @param input - A hotkey string, raw object, parsed chord, hotkey object, or nothing
  * @param options - The platform and keyboard layout
  * @returns The attribute value, or `undefined` when there is none
  *
@@ -418,30 +483,47 @@ function ariaCodeName(
  * formatForAria('Mod+Shift+P', { platform: 'windows' }) // 'Control+Shift+P'
  * formatForAria('Shift+Space') // 'Shift+Space'
  * formatForAria(['G', 'H']) // undefined
+ * formatForAria({ default: 'Mod+Y', alternates: ['Mod+Shift+Z'] }, { platform: 'windows' })
+ * // 'Control+Y Control+Shift+Z'
  * ```
  */
 export function formatForAria(
-  hotkey: DisplayHotkey | null | undefined,
+  input: DisplayHotkey | null | undefined,
   options: FormatAriaOptions = {},
 ): string | undefined {
-  if (!hotkey) return undefined
-  let chord: DisplayHotkeyChord
-  if (Array.isArray(hotkey)) {
-    // A sequence has no ARIA form: a shortcut is keys pressed together.
-    if (hotkey.length !== 1) return undefined
-    chord = (hotkey as ReadonlyArray<DisplayHotkeyChord>)[0]!
-  } else {
-    chord = hotkey as DisplayHotkeyChord
+  if (!input) return undefined
+  const platform = options.platform ?? detectDisplayPlatform()
+  // The attribute takes a list of shortcuts, so alternates are listed too.
+  const hotkeys = isPlatformHotkeys(input)
+    ? (resolveHotkeys(input, platform) as Array<
+        Exclude<DisplayHotkey, PlatformHotkeys>
+      >)
+    : [input]
+  const shortcuts = new Set<string>()
+  for (const hotkey of hotkeys) {
+    let chord: DisplayHotkeyChord
+    if (Array.isArray(hotkey)) {
+      // A sequence has no ARIA form: a shortcut is keys pressed together.
+      if (hotkey.length !== 1) continue
+      chord = (hotkey as ReadonlyArray<DisplayHotkeyChord>)[0]!
+    } else {
+      chord = hotkey as DisplayHotkeyChord
+    }
+    const parsed = parseHotkey(chord, platform)
+    if (!chordHasKey(parsed)) continue
+    const key =
+      parsed.code !== undefined
+        ? ariaCodeName(parsed.code, options.layoutMap)
+        : ariaKeyName(parsed.key)
+    if (key === undefined) continue
+    shortcuts.add(
+      [
+        ...MODIFIER_ORDER.filter((modifier) =>
+          parsed.modifiers.includes(modifier),
+        ),
+        key,
+      ].join('+'),
+    )
   }
-  const parsed = parseHotkey(chord, options.platform ?? detectDisplayPlatform())
-  if (!chordHasKey(parsed)) return undefined
-  const key =
-    parsed.code !== undefined
-      ? ariaCodeName(parsed.code, options.layoutMap)
-      : ariaKeyName(parsed.key)
-  if (key === undefined) return undefined
-  return [
-    ...MODIFIER_ORDER.filter((modifier) => parsed.modifiers.includes(modifier)),
-    key,
-  ].join('+')
+  return shortcuts.size > 0 ? [...shortcuts].join(' ') : undefined
 }

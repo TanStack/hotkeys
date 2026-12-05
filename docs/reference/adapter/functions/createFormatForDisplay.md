@@ -9,12 +9,15 @@ title: createFormatForDisplay
 function createFormatForDisplay(getPlatform, getLayoutMap): {
   (hotkey, options): string[][];
   (hotkey, options): string[];
+  (hotkey, options): string[];
+  (hotkey, options): string[][];
+  (hotkey, options): string[] | string[][];
   (hotkey, options?): string;
   (hotkey, options): string | string[] | string[][];
 };
 ```
 
-Defined in: [adapter.ts:690](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L690)
+Defined in: [adapter.ts:799](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L799)
 
 A `formatForDisplay` that uses a provider's platform and keyboard layout
 when the call doesn't pass them. Same as
@@ -56,6 +59,9 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
 
 On a right-to-left page, the browser can display a label in reverse order.
 Set `dir="ltr"` on the label's element, or pass `isolate` where the label
@@ -70,7 +76,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 readonly `DisplayHotkeyChord`[]
 
-A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
 #### options
 
@@ -105,6 +111,12 @@ formatForDisplay({ key: heldKey })
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
 
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
+
 formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 // Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
@@ -133,6 +145,9 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
 
 On a right-to-left page, the browser can display a label in reverse order.
 Set `dir="ltr"` on the label's element, or pass `isolate` where the label
@@ -147,7 +162,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 `DisplayHotkeyChord`
 
-A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
 #### options
 
@@ -182,6 +197,270 @@ formatForDisplay({ key: heldKey })
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
 
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
+
+formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
+// Returns: 'Ctrl+[' between U+2066 and U+2069
+```
+
+```ts
+(hotkey, options): string[];
+```
+
+Formats a hotkey for display in a user interface.
+
+In a server-rendered app, format labels with your adapter's formatter,
+such as `useFormatForDisplay`, or pass `platform`. Called directly,
+`formatForDisplay` never reads a provider's `platform`. Without a
+`platform` option, it renders Linux labels on the server, so Mac users get
+a different label after hydration.
+
+On macOS, uses symbols (⇧⌘S) in Control, Option, Shift, Command order.
+Display ordering does not change the normalized hotkey used for registration.
+On Windows/Linux, uses text (Ctrl+Shift+S) with `+` separators.
+The separator can be customized with `separatorToken`.
+Physical codes use conventional display labels: `[KeyS]` becomes `S` and
+`[Digit2]` becomes `2`. Keys with no US key use their keycap legends:
+`[IntlBackslash]` and `[IntlRo]` become `\` and `[IntlYen]` becomes `¥`.
+These labels do not infer the active keyboard layout or change matching.
+Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
+overrides both layout entries and fallback labels.
+Sequence steps are formatted individually and joined with `sequenceSeparator`
+(a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
+
+On a right-to-left page, the browser can display a label in reverse order.
+Set `dir="ltr"` on the label's element, or pass `isolate` where the label
+is part of a longer string.
+
+A key reported by a `KeyboardEvent`, such as a held key from
+`KeyStateTracker`, can be outside the key types: pass it as `{ key }`.
+
+### Parameters
+
+#### hotkey
+
+`PlatformHotkeys`\<`RegisterableHotkeyChord`\>
+
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
+
+#### options
+
+`FormatDisplayOptions` & `object`
+
+Formatting options
+
+### Returns
+
+`string`[]
+
+Display text, or individual key labels when parts is true (one array per step for sequences)
+
+### Example
+
+```ts
+formatForDisplay('Mod+Shift+S', { platform: 'mac' })
+// Returns: '⇧ ⌘ S' (symbols separated by spaces on macOS)
+
+formatForDisplay('Mod+Shift+S', { platform: 'windows' })
+// Returns: 'Ctrl+Shift+S'
+
+formatForDisplay('Escape')
+// Returns: 'Esc' (on all platforms)
+
+formatForDisplay('Shift', { platform: 'mac' })
+// Returns: '⇧'
+
+formatForDisplay({ key: heldKey })
+// A key from a KeyboardEvent, such as a held key
+
+formatForDisplay(['G', 'H'])
+// Returns: 'G H'
+
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
+
+formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
+// Returns: 'Ctrl+[' between U+2066 and U+2069
+```
+
+```ts
+(hotkey, options): string[][];
+```
+
+Formats a hotkey for display in a user interface.
+
+In a server-rendered app, format labels with your adapter's formatter,
+such as `useFormatForDisplay`, or pass `platform`. Called directly,
+`formatForDisplay` never reads a provider's `platform`. Without a
+`platform` option, it renders Linux labels on the server, so Mac users get
+a different label after hydration.
+
+On macOS, uses symbols (⇧⌘S) in Control, Option, Shift, Command order.
+Display ordering does not change the normalized hotkey used for registration.
+On Windows/Linux, uses text (Ctrl+Shift+S) with `+` separators.
+The separator can be customized with `separatorToken`.
+Physical codes use conventional display labels: `[KeyS]` becomes `S` and
+`[Digit2]` becomes `2`. Keys with no US key use their keycap legends:
+`[IntlBackslash]` and `[IntlRo]` become `\` and `[IntlYen]` becomes `¥`.
+These labels do not infer the active keyboard layout or change matching.
+Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
+overrides both layout entries and fallback labels.
+Sequence steps are formatted individually and joined with `sequenceSeparator`
+(a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
+
+On a right-to-left page, the browser can display a label in reverse order.
+Set `dir="ltr"` on the label's element, or pass `isolate` where the label
+is part of a longer string.
+
+A key reported by a `KeyboardEvent`, such as a held key from
+`KeyStateTracker`, can be outside the key types: pass it as `{ key }`.
+
+### Parameters
+
+#### hotkey
+
+`PlatformHotkeys`\<`RegisterableHotkeySequence`\>
+
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
+
+#### options
+
+`FormatDisplayOptions` & `object`
+
+Formatting options
+
+### Returns
+
+`string`[][]
+
+Display text, or individual key labels when parts is true (one array per step for sequences)
+
+### Example
+
+```ts
+formatForDisplay('Mod+Shift+S', { platform: 'mac' })
+// Returns: '⇧ ⌘ S' (symbols separated by spaces on macOS)
+
+formatForDisplay('Mod+Shift+S', { platform: 'windows' })
+// Returns: 'Ctrl+Shift+S'
+
+formatForDisplay('Escape')
+// Returns: 'Esc' (on all platforms)
+
+formatForDisplay('Shift', { platform: 'mac' })
+// Returns: '⇧'
+
+formatForDisplay({ key: heldKey })
+// A key from a KeyboardEvent, such as a held key
+
+formatForDisplay(['G', 'H'])
+// Returns: 'G H'
+
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
+
+formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
+// Returns: 'Ctrl+[' between U+2066 and U+2069
+```
+
+```ts
+(hotkey, options): string[] | string[][];
+```
+
+Formats a hotkey for display in a user interface.
+
+In a server-rendered app, format labels with your adapter's formatter,
+such as `useFormatForDisplay`, or pass `platform`. Called directly,
+`formatForDisplay` never reads a provider's `platform`. Without a
+`platform` option, it renders Linux labels on the server, so Mac users get
+a different label after hydration.
+
+On macOS, uses symbols (⇧⌘S) in Control, Option, Shift, Command order.
+Display ordering does not change the normalized hotkey used for registration.
+On Windows/Linux, uses text (Ctrl+Shift+S) with `+` separators.
+The separator can be customized with `separatorToken`.
+Physical codes use conventional display labels: `[KeyS]` becomes `S` and
+`[Digit2]` becomes `2`. Keys with no US key use their keycap legends:
+`[IntlBackslash]` and `[IntlRo]` become `\` and `[IntlYen]` becomes `¥`.
+These labels do not infer the active keyboard layout or change matching.
+Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
+overrides both layout entries and fallback labels.
+Sequence steps are formatted individually and joined with `sequenceSeparator`
+(a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
+
+On a right-to-left page, the browser can display a label in reverse order.
+Set `dir="ltr"` on the label's element, or pass `isolate` where the label
+is part of a longer string.
+
+A key reported by a `KeyboardEvent`, such as a held key from
+`KeyStateTracker`, can be outside the key types: pass it as `{ key }`.
+
+### Parameters
+
+#### hotkey
+
+`PlatformHotkeys`
+
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
+
+#### options
+
+`FormatDisplayOptions` & `object`
+
+Formatting options
+
+### Returns
+
+`string`[] \| `string`[][]
+
+Display text, or individual key labels when parts is true (one array per step for sequences)
+
+### Example
+
+```ts
+formatForDisplay('Mod+Shift+S', { platform: 'mac' })
+// Returns: '⇧ ⌘ S' (symbols separated by spaces on macOS)
+
+formatForDisplay('Mod+Shift+S', { platform: 'windows' })
+// Returns: 'Ctrl+Shift+S'
+
+formatForDisplay('Escape')
+// Returns: 'Esc' (on all platforms)
+
+formatForDisplay('Shift', { platform: 'mac' })
+// Returns: '⇧'
+
+formatForDisplay({ key: heldKey })
+// A key from a KeyboardEvent, such as a held key
+
+formatForDisplay(['G', 'H'])
+// Returns: 'G H'
+
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
+
 formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 // Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
@@ -210,6 +489,9 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
 
 On a right-to-left page, the browser can display a label in reverse order.
 Set `dir="ltr"` on the label's element, or pass `isolate` where the label
@@ -224,7 +506,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 `DisplayHotkey`
 
-A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
 #### options?
 
@@ -259,6 +541,12 @@ formatForDisplay({ key: heldKey })
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
 
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
+
 formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 // Returns: 'Ctrl+[' between U+2066 and U+2069
 ```
@@ -287,6 +575,9 @@ Supply a resolved `layoutMap` for layout-aware labels; `keyLabels`
 overrides both layout entries and fallback labels.
 Sequence steps are formatted individually and joined with `sequenceSeparator`
 (a space by default).
+A hotkey object formats as its first hotkey for the platform, or as its
+first alternate where the platform has only alternates. With
+`alternatesSeparator`, it formats every hotkey for the platform.
 
 On a right-to-left page, the browser can display a label in reverse order.
 Set `dir="ltr"` on the label's element, or pass `isolate` where the label
@@ -301,7 +592,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 `DisplayHotkey`
 
-A logical or physical hotkey string, raw object, ParsedHotkeyChord, or sequence
+A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
 #### options
 
@@ -335,6 +626,12 @@ formatForDisplay({ key: heldKey })
 
 formatForDisplay(['G', 'H'])
 // Returns: 'G H'
+
+formatForDisplay(
+  { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+  { platform: 'windows', alternatesSeparator: ' or ' },
+)
+// Returns: 'Ctrl+Y or Ctrl+Shift+Z'
 
 formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 // Returns: 'Ctrl+[' between U+2066 and U+2069

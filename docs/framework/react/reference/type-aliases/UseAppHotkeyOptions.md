@@ -9,7 +9,7 @@ title: UseAppHotkeyOptions
 type UseAppHotkeyOptions<T> = AdapterAppHotkeyOptions<T, UseHotkeyTarget>;
 ```
 
-Defined in: [useHotkey.ts:50](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/useHotkey.ts#L50)
+Defined in: [useHotkey.ts:54](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/useHotkey.ts#L54)
 
 Options for an app hotkey at the call site. `meta` comes from the declaration.
 Kind-specific options follow the declared default: `requireReset` for a chord,

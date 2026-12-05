@@ -10,6 +10,7 @@ import {
 import type {
   AppHotkey,
   HotkeyCallback,
+  PlatformHotkeys,
   RegisterableHotkey,
   RegisterableHotkeyChord,
   RegisterableHotkeySequence,
@@ -45,6 +46,15 @@ export type CreateHotkeyDefinition =
       hotkey: MaybeGetter<RegisterableHotkeySequence>
       callback: HotkeyCallback
       options?: MaybeGetter<CreateHotkeySequenceOptions>
+    }
+  | {
+      /**
+       * A hotkey object, whose hotkeys can mix chords and sequences. It takes
+       * the options of both kinds, and each applies to the hotkeys of its kind.
+       */
+      hotkey: MaybeGetter<PlatformHotkeys>
+      callback: HotkeyCallback
+      options?: MaybeGetter<CreateHotkeyCommonOptions>
     }
   | {
       /** An app hotkey from `defineAppHotkeys` */

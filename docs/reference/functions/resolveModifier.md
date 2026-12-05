@@ -9,7 +9,7 @@ title: resolveModifier
 function resolveModifier(modifier, platform?): CanonicalModifier;
 ```
 
-Defined in: [platform.ts:74](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/platform.ts#L74)
+Defined in: [platform.ts:75](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/platform.ts#L75)
 
 Resolves the platform-adaptive 'Mod' modifier to the appropriate canonical modifier.
 

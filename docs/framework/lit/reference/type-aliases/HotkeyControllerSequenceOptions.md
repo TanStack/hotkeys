@@ -9,6 +9,6 @@ title: HotkeyControllerSequenceOptions
 type HotkeyControllerSequenceOptions = AdapterSequenceOptions<HotkeyControllerTarget>;
 ```
 
-Defined in: [controllers/hotkey.ts:40](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey.ts#L40)
+Defined in: [controllers/hotkey.ts:45](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey.ts#L45)
 
 Options for a sequence such as `['G', 'G']`.

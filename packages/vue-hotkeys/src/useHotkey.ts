@@ -2,14 +2,18 @@ import { useHotkeys } from './useHotkeys'
 import type {
   AppHotkey,
   HotkeyCallback,
-  HotkeyCallbackContextFor,
+  HotkeyCallbackContext,
+  IfTypeParameter,
+  KnownHotkey,
   RegisterableHotkey,
   Target,
 } from '@tanstack/hotkeys'
 import type {
   AdapterAppHotkeyOptions,
+  AdapterCallbackContextFor,
   AdapterChordOptions,
   AdapterCommonOptions,
+  AdapterHotkeyInput,
   AdapterHotkeyOptions,
   AdapterOptionsFor,
   AdapterSequenceOptions,
@@ -27,11 +31,17 @@ export type UseHotkeyTarget = MaybeRefOrGetter<
   Target | ComponentPublicInstance | null | undefined
 >
 
-/** Lets `enabled` be a ref or getter. */
-type WithReactiveEnabled<TOptions> = Omit<TOptions, 'enabled'> & {
-  /** Whether the hotkey is active. Can be a ref, getter, or boolean. Defaults to true. */
-  enabled?: MaybeRefOrGetter<boolean>
-}
+/**
+ * Lets `enabled` be a ref or getter. Applied to each member of a union, so a
+ * hotkey per platform that mixes chords and sequences keeps both kinds'
+ * options.
+ */
+type WithReactiveEnabled<TOptions> = TOptions extends unknown
+  ? Omit<TOptions, 'enabled'> & {
+      /** Whether the hotkey is active. Can be a ref, getter, or boolean. Defaults to true. */
+      enabled?: MaybeRefOrGetter<boolean>
+    }
+  : never
 
 /** Options shared by chords and sequences. */
 export type UseHotkeyOptions = WithReactiveEnabled<
@@ -54,8 +64,9 @@ export type UseHotkeyCommonOptions = WithReactiveEnabled<
 >
 
 /** The options type for a hotkey: chord options for chords, sequence options for sequences. */
-export type UseHotkeyOptionsFor<T extends RegisterableHotkey> =
-  WithReactiveEnabled<AdapterOptionsFor<T, UseHotkeyTarget>>
+export type UseHotkeyOptionsFor<T> = WithReactiveEnabled<
+  AdapterOptionsFor<T, UseHotkeyTarget>
+>
 
 /** Call-site options for an app hotkey, typed by its declared default kind. */
 export type UseAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
@@ -79,18 +90,24 @@ export type UseAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
  * useHotkey('Escape', () => close(), { enabled: isOpen })
  * ```
  */
-// The plain-hotkey overload comes first. While TypeScript tries an overload it
-// fixes the return type of a getter such as `() => 'Mod+S'`, and the app-hotkey
-// overload would fix it to `string`, which no later overload accepts.
-export function useHotkey<const T extends RegisterableHotkey>(
-  hotkey: MaybeRefOrGetter<T | null | undefined>,
-  callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
-  options?: MaybeRefOrGetter<UseHotkeyOptionsFor<T>>,
-): void
-export function useHotkey<T extends AppHotkey>(
-  hotkey: MaybeRefOrGetter<T | null | undefined>,
-  callback: HotkeyCallback,
-  options?: MaybeRefOrGetter<UseAppHotkeyOptions<T>>,
+export function useHotkey<const T extends AdapterHotkeyInput>(
+  hotkey: IfTypeParameter<
+    T,
+    MaybeRefOrGetter<T | null | undefined>,
+    KnownHotkey<T, MaybeRefOrGetter<T | null | undefined>>
+  >,
+  callback: HotkeyCallback<
+    IfTypeParameter<T, HotkeyCallbackContext, AdapterCallbackContextFor<T>>
+  >,
+  options?: IfTypeParameter<
+    T,
+    MaybeRefOrGetter<UseHotkeyOptions>,
+    MaybeRefOrGetter<
+      [T] extends [AppHotkey]
+        ? UseAppHotkeyOptions<Extract<T, AppHotkey>>
+        : UseHotkeyOptionsFor<T>
+    >
+  >,
 ): void
 export function useHotkey(
   hotkey: MaybeRefOrGetter<RegisterableHotkey | AppHotkey | null | undefined>,

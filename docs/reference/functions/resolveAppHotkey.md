@@ -9,7 +9,7 @@ title: resolveAppHotkey
 function resolveAppHotkey(appHotkey, store): AppHotkey;
 ```
 
-Defined in: [app-hotkeys.ts:857](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L857)
+Defined in: [app-hotkeys.ts:1047](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L1047)
 
 Returns the provider's version of an app hotkey, so custom hotkeys apply
 even when a component imports the declaration directly. Falls back to the
@@ -23,10 +23,7 @@ given app hotkey when no store declares it.
 
 ### store
 
-  \| [`AppHotkeysStore`](../classes/AppHotkeysStore.md)\<`Readonly`\<`Record`\<`string`, [`AppHotkey`](../interfaces/AppHotkey.md)\<`string`, 
-  \| [`HotkeyChord`](../type-aliases/HotkeyChord.md)
-  \| [`HotkeySequence`](../type-aliases/HotkeySequence.md)
-  \| `null`\>\>\>\>
+  \| [`AppHotkeysStore`](../classes/AppHotkeysStore.md)\<`Readonly`\<`Record`\<`string`, [`AppHotkey`](../interfaces/AppHotkey.md)\<`string`, [`AppHotkeyBinding`](../type-aliases/AppHotkeyBinding.md)\>\>\>\>
   \| `null`
   \| `undefined`
 

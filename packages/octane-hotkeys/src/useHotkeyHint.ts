@@ -1,12 +1,21 @@
 import { getHotkeyManager, getKeyStateTracker } from '@tanstack/hotkeys'
-import { isHotkeyHintVisible } from '@tanstack/hotkeys/adapter'
+import {
+  canHintedHotkeyFire,
+  isHotkeyHintVisible,
+} from '@tanstack/hotkeys/adapter'
 import { useHotkeysContext } from './HotkeysProvider'
 import { select, splitSlot, subSlot, useAppHotkeysStore } from './internal'
 import type {
   AppHotkey,
   HeldModifierOptions,
+  IfTypeParameter,
+  KnownHotkey,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
+import type {
+  AdapterHotkeyInput,
+  AdapterWrapperHotkey,
+} from '@tanstack/hotkeys/adapter'
 
 /**
  * Reports whether held modifiers reveal a shortcut hint. The hint shows only
@@ -16,8 +25,12 @@ import type {
  * while unbound). No hotkey (`undefined`, `null`, or `''`) returns false. A
  * hotkey on an element counts only while focus is inside it.
  */
-export function useHotkeyHint(
-  hotkey: RegisterableHotkey | AppHotkey | null | undefined,
+export function useHotkeyHint<const T extends AdapterHotkeyInput>(
+  hotkey: IfTypeParameter<
+    T,
+    AdapterWrapperHotkey,
+    KnownHotkey<T, T | null | undefined>
+  >,
   options?: HeldModifierOptions,
 ): boolean
 export function useHotkeyHint(
@@ -34,7 +47,13 @@ export function useHotkeyHint(
   // re-renders only when the hint flips.
   const active = select(
     manager.registrations,
-    () => manager.hasActiveRegistration(hotkey),
+    // The hotkey the label shows, not just an alternate of it.
+    () =>
+      canHintedHotkeyFire(
+        hotkey,
+        args[0] as HeldModifierOptions | undefined,
+        store,
+      ),
     subSlot(slot, 'hint-active'),
   )
   const visible = select(

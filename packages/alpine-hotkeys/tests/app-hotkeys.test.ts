@@ -114,5 +114,30 @@ describe('app hotkeys', () => {
     // @ts-expect-error requireReset applies only to chords
     hotkeys.createHotkey(['D', 'D'], () => {}, { requireReset: true })
     expect(registrations()).toHaveLength(4)
+    // Checked by the compiler only.
+    void (() => {
+      hotkeys.createHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, () => {}, {
+        requireReset: true,
+      })
+      const declared = defineAppHotkeys({ home: { hotkey: ['G', 'H'] } })
+      hotkeys.createHotkey(declared.home, () => {}, { timeout: 500 })
+      // @ts-expect-error timeout applies only to sequences
+      hotkeys.createHotkey({ default: 'Mod+Y' }, () => {}, { timeout: 500 })
+      // @ts-expect-error macos is not a platform
+      hotkeys.createHotkey({ default: 'Mod+Y', macos: 'Mod+J' }, () => {})
+      hotkeys.createHotkey(
+        { default: 'Space', alternates: ['K', ['G', 'P']] },
+        () => {},
+        { timeout: 500, requireReset: true },
+      )
+      hotkeys.createHotkey(
+        { default: 'Space', alternates: ['K'] },
+        () => {},
+        // @ts-expect-error timeout applies only to sequences
+        { timeout: 500 },
+      )
+      // @ts-expect-error `default` is required
+      hotkeys.createHotkey({ alternates: ['K'] }, () => {})
+    })
   })
 })

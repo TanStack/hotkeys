@@ -15,7 +15,7 @@ Options for `provideHotkeysContext`.
 
 ```ts
 optional appHotkeys?: MaybeRefOrGetter<
-  | Readonly<Record<string, AppHotkey<string, HotkeyChord | HotkeySequence | null>>>
+  | Readonly<Record<string, AppHotkey<string, AppHotkeyBinding>>>
 | undefined>;
 ```
 
@@ -31,7 +31,7 @@ declarations.
 
 ```ts
 optional customHotkeys?: MaybeRefOrGetter<
-  | CustomHotkeys<Readonly<Record<string, AppHotkey<string, HotkeyChord | HotkeySequence | null>>>>
+  | CustomHotkeys<Readonly<Record<string, AppHotkey<string, AppHotkeyBinding>>>>
   | null
 | undefined>;
 ```

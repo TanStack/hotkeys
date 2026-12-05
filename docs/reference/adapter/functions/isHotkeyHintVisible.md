@@ -14,7 +14,7 @@ function isHotkeyHintVisible(
 ): boolean;
 ```
 
-Defined in: [adapter.ts:597](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L597)
+Defined in: [adapter.ts:670](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L670)
 
 Whether a hotkey's hint shows: its modifiers are held and a registration
 that can fire exists. App hotkeys resolve through `appHotkeysStore`.
@@ -25,7 +25,7 @@ Adapters read the held keys and registrations reactively, then call this.
 ### hotkey
 
   \| `RegisterableHotkey`
-  \| `AppHotkey`\<`string`, HotkeyChord \| HotkeySequence \| null\>
+  \| `AppHotkey`\<`string`, `AppHotkeyBinding`\>
   \| `null`
   \| `undefined`
 
@@ -39,7 +39,7 @@ readonly `string`[]
 
 ### appHotkeysStore?
 
-  \| `AppHotkeysStore`\<`Readonly`\<`Record`\<`string`, `AppHotkey`\<`string`, `HotkeyChord` \| `HotkeySequence` \| `null`\>\>\>\>
+  \| `AppHotkeysStore`\<`Readonly`\<`Record`\<`string`, `AppHotkey`\<`string`, `AppHotkeyBinding`\>\>\>\>
   \| `null`
 
 ## Returns

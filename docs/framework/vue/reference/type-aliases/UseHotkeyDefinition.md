@@ -19,6 +19,11 @@ type UseHotkeyDefinition =
 }
   | {
   callback: HotkeyCallback;
+  hotkey: MaybeRefOrGetter<PlatformHotkeys>;
+  options?: MaybeRefOrGetter<UseHotkeyCommonOptions>;
+}
+  | {
+  callback: HotkeyCallback;
   hotkey: MaybeRefOrGetter<AppHotkey>;
   options?: MaybeRefOrGetter<UseAppHotkeyOptions>;
 }
@@ -29,7 +34,7 @@ type UseHotkeyDefinition =
 };
 ```
 
-Defined in: [useHotkeys.ts:37](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkeys.ts#L37)
+Defined in: [useHotkeys.ts:38](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkeys.ts#L38)
 
 One hotkey for `useHotkeys`. The hotkey and options may be refs or getters.
 Chords accept `requireReset`; sequences accept `timeout`; hotkeys of unknown
@@ -101,6 +106,39 @@ A sequence such as `['G', 'G']`, with each step a string or an object
 
 ```ts
 optional options?: MaybeRefOrGetter<UseHotkeySequenceOptions>;
+```
+
+***
+
+### Type Literal
+
+```ts
+{
+  callback: HotkeyCallback;
+  hotkey: MaybeRefOrGetter<PlatformHotkeys>;
+  options?: MaybeRefOrGetter<UseHotkeyCommonOptions>;
+}
+```
+
+#### callback
+
+```ts
+callback: HotkeyCallback;
+```
+
+#### hotkey
+
+```ts
+hotkey: MaybeRefOrGetter<PlatformHotkeys>;
+```
+
+A hotkey object, whose hotkeys can mix chords and sequences. It takes
+the options of both kinds, and each applies to the hotkeys of its kind.
+
+#### options?
+
+```ts
+optional options?: MaybeRefOrGetter<UseHotkeyCommonOptions>;
 ```
 
 ***

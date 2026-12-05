@@ -6,8 +6,11 @@ import { useStoreSelector } from './useStoreSelector'
 import type {
   AppHotkey,
   HeldModifierOptions,
+  IfTypeParameter,
+  KnownHotkey,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
+import type { AdapterHotkeyInput } from '@tanstack/hotkeys/adapter'
 import type { ComputedRef, MaybeRefOrGetter } from 'vue'
 
 /**
@@ -19,6 +22,14 @@ import type { ComputedRef, MaybeRefOrGetter } from 'vue'
  * (false while unbound). No hotkey (`undefined`, `null`, or `''`) returns
  * false. This helper does not register a shortcut. A hotkey on an element counts only while focus is inside it.
  */
+export function useHotkeyHint<const T extends AdapterHotkeyInput>(
+  hotkey: IfTypeParameter<
+    T,
+    MaybeRefOrGetter<T | null | undefined>,
+    KnownHotkey<T, MaybeRefOrGetter<T | null | undefined>>
+  >,
+  options?: MaybeRefOrGetter<HeldModifierOptions>,
+): ComputedRef<boolean>
 export function useHotkeyHint(
   hotkey: MaybeRefOrGetter<RegisterableHotkey | AppHotkey | null | undefined>,
   options: MaybeRefOrGetter<HeldModifierOptions> = {},

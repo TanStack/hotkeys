@@ -3,13 +3,17 @@
 // a second HotkeyManager and app hotkeys factory.
 import {
   formatForDisplay,
+  formatHotkey,
   getAppHotkeyRegistrationOptions,
   getHotkeyManager,
   getKeyboardLayoutStore,
   isAppHotkey,
+  isPlatformHotkeys,
   loadKeyboardLayout,
   matchesHeldModifiers,
+  parseHotkey,
   resolveAppHotkey,
+  resolveHotkeys,
   toHotkeyRegistrationView,
 } from '@tanstack/hotkeys'
 import { definedOptions } from './_registration'
@@ -41,9 +45,13 @@ import type {
 } from './hotkey-recorder'
 import type {
   HotkeyCallback,
+  HotkeyCallbackContext,
+  HotkeyCallbackContextFor,
   HotkeyChord,
   HotkeyMeta,
   HotkeySequence,
+  PlatformHotkeyEntries,
+  PlatformHotkeys,
   RegisterableHotkey,
   RegisterableHotkeyChord,
   RegisterableHotkeySequence,
@@ -75,6 +83,12 @@ export type HotkeyDefinition =
       hotkey: RegisterableHotkeySequence
       callback: HotkeyCallback
       options?: HotkeySequenceOptions
+    }
+  | {
+      /** A hotkey per platform. Options apply to the kind it resolves to. */
+      hotkey: PlatformHotkeys
+      callback: HotkeyCallback
+      options?: HotkeyCommonOptions
     }
   | {
       /** No hotkey. Registers nothing. */
@@ -207,15 +221,46 @@ export type AdapterCommonOptions<TTarget> = AdapterChordOptions<TTarget> &
   AdapterSequenceOptions<TTarget>
 
 /** Chord options for chords, sequence options for sequences. */
-export type AdapterOptionsFor<T extends RegisterableHotkey, TTarget> = [
-  T,
-] extends [never]
+export type AdapterOptionsFor<T, TTarget> = [PlatformHotkeyEntries<T>] extends [
+  never,
+]
   ? AdapterCommonOptions<TTarget>
-  : T extends readonly [unknown]
-    ? AdapterChordOptions<TTarget>
-    : T extends ReadonlyArray<unknown>
-      ? AdapterSequenceOptions<TTarget>
-      : AdapterChordOptions<TTarget>
+  : PlatformHotkeyEntries<T> extends infer TEntry
+    ? TEntry extends readonly [unknown]
+      ? AdapterChordOptions<TTarget>
+      : TEntry extends ReadonlyArray<unknown>
+        ? AdapterSequenceOptions<TTarget>
+        : AdapterChordOptions<TTarget>
+    : never
+
+/**
+ * The constraint for a function that takes a hotkey or an app hotkey in one
+ * signature. One signature puts a type error on the hotkey that caused it;
+ * with an overload per kind, TypeScript reports the error on the call. The
+ * app hotkey is named by its brand alone, so editors don't suggest its fields
+ * inside a hotkey object. Pair it with `IfTypeParameter`, so a wrapper whose
+ * hotkey is a type parameter still compiles.
+ */
+export type AdapterHotkeyInput =
+  | RegisterableHotkey
+  | { readonly '~appHotkey': true }
+
+/**
+ * What a hotkey function takes in a wrapper whose hotkey is a type parameter:
+ * any hotkey, or none. Keep it a named type. Written inline in a signature,
+ * TypeScript infers into the union member by member, which costs over a
+ * second of type checking for each call with a hotkey typed `Hotkey`.
+ */
+export type AdapterWrapperHotkey =
+  | RegisterableHotkey
+  | AppHotkey
+  | null
+  | undefined
+
+/** The callback context for an `AdapterHotkeyInput`. An app hotkey's kind can change, so it takes either. */
+export type AdapterCallbackContextFor<T> = [T] extends [AppHotkey]
+  ? HotkeyCallbackContext
+  : HotkeyCallbackContextFor<T>
 
 /**
  * Call-site options for an app hotkey. `meta` merges over the declared meta
@@ -229,16 +274,16 @@ export type AdapterOptionsFor<T extends RegisterableHotkey, TTarget> = [
  */
 export type AdapterAppHotkeyOptions<T extends AppHotkey, TTarget> = [
   T['defaultHotkey'],
-] extends [HotkeySequence]
+] extends [HotkeySequence | PlatformHotkeys<HotkeySequence>]
   ? AdapterSequenceOptions<TTarget>
-  : [T['defaultHotkey']] extends [HotkeyChord]
+  : [T['defaultHotkey']] extends [HotkeyChord | PlatformHotkeys<HotkeyChord>]
     ? AdapterChordOptions<TTarget>
     : AdapterCommonOptions<TTarget>
 
 /**
  * One hotkey and its callback for adapter APIs such as `useHotkeys`. Chords
- * accept `requireReset`; sequences accept `timeout`; hotkeys of unknown kind
- * accept only shared options.
+ * accept `requireReset`; sequences accept `timeout`; a hotkey object accepts
+ * both; hotkeys of unknown kind accept only shared options.
  */
 export type AdapterHotkeyDefinition<TTarget> =
   | {
@@ -254,6 +299,28 @@ export type AdapterHotkeyDefinition<TTarget> =
       hotkey: RegisterableHotkeySequence
       callback: HotkeyCallback
       options?: AdapterSequenceOptions<TTarget>
+    }
+  | {
+      /** A chord per platform, such as `{ default: 'Mod+Y', mac: 'Mod+Shift+Z' }` */
+      hotkey: PlatformHotkeys<RegisterableHotkeyChord>
+      callback: HotkeyCallback
+      options?: AdapterChordOptions<TTarget>
+    }
+  | {
+      /** A sequence per platform */
+      hotkey: PlatformHotkeys<RegisterableHotkeySequence>
+      callback: HotkeyCallback
+      options?: AdapterSequenceOptions<TTarget>
+    }
+  | {
+      /**
+       * A hotkey object whose hotkeys can mix chords and sequences, such as
+       * `{ default: 'Mod+K', alternates: [['G', 'S']] }`. It takes the
+       * options of both kinds, and each applies to the hotkeys of its kind.
+       */
+      hotkey: PlatformHotkeys
+      callback: HotkeyCallback
+      options?: AdapterCommonOptions<TTarget>
     }
   | {
       /**
@@ -539,6 +606,12 @@ export function namesPhysicalKey(hotkey: DisplayHotkey): boolean {
   // `Mod+[` names the character, not a position.
   if (typeof hotkey === 'string') return /\[\w+\]/.test(hotkey)
   if (Array.isArray(hotkey)) return hotkey.some(namesPhysicalKey)
+  // Any platform's entry, so the label follows the layout on that platform.
+  if (isPlatformHotkeys(hotkey)) {
+    return Object.values(hotkey).some(
+      (entry) => !!entry && namesPhysicalKey(entry as DisplayHotkey),
+    )
+  }
   return (hotkey as { code?: unknown }).code !== undefined
 }
 
@@ -604,9 +677,41 @@ export function isHotkeyHintVisible(
     ? resolveAppHotkey(hotkey, appHotkeysStore).hotkey
     : hotkey
   return (
-    resolved !== null &&
     matchesHeldModifiers(resolved, heldKeys, options) &&
-    getHotkeyManager().hasActiveRegistration(hotkey)
+    canHintedHotkeyFire(hotkey, options, appHotkeysStore)
+  )
+}
+
+/**
+ * Whether the hotkey that a hint belongs to can fire: the hotkey its label
+ * shows, not just an alternate of it. For an app hotkey, one of its own
+ * registrations must have it. Adapters that read registrations and held keys
+ * apart select on this, so a hint follows its hotkey when an alternate stays
+ * registered.
+ */
+export function canHintedHotkeyFire(
+  hotkey: RegisterableHotkey | AppHotkey | null | undefined,
+  options: Pick<HeldModifierOptions, 'platform'> = {},
+  appHotkeysStore?: AppHotkeysStore | null,
+): boolean {
+  const resolved = isAppHotkey(hotkey)
+    ? resolveAppHotkey(hotkey, appHotkeysStore).hotkey
+    : hotkey
+  const shown = resolveHotkeys(resolved, options.platform)[0]
+  if (shown === undefined) return false
+  let explicit: RegisterableHotkey
+  try {
+    // With `Mod` spelled out for the hint's platform. A registration made
+    // for another platform would read `Mod` as its own modifier.
+    explicit = formatHotkey(
+      parseHotkey(shown, options.platform),
+    ) as RegisterableHotkey
+  } catch {
+    return false
+  }
+  return getHotkeyManager().hasActiveRegistration(
+    explicit,
+    isAppHotkey(hotkey) ? hotkey : undefined,
   )
 }
 
@@ -666,19 +771,23 @@ export function announceLiveHotkeys(
 ): typeof formatForAria {
   return (hotkey, options) => {
     const value = format(hotkey, options)
-    // A registration matches when it announces the same keys on its own
-    // platform, so `Mod+S` registered for Windows doesn't match `Meta+S`.
-    return value !== undefined &&
-      getRegistrations().some(
+    if (value === undefined) return undefined
+    const registrations = getRegistrations()
+    // A hotkey with alternates formats as a list, so each shortcut is checked
+    // on its own. A registration matches when it announces the same keys on
+    // its own platform, so `Mod+S` registered for Windows doesn't match
+    // `Meta+S`.
+    const live = value.split(' ').filter((shortcut) =>
+      registrations.some(
         (registration) =>
           registration.status === 'active' &&
           format(registration.hotkey, {
             ...options,
             platform: registration.options.platform,
-          }) === value,
-      )
-      ? value
-      : undefined
+          }) === shortcut,
+      ),
+    )
+    return live.length > 0 ? live.join(' ') : undefined
   }
 }
 

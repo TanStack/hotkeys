@@ -9,6 +9,6 @@ title: HotkeyControllerChordOptions
 type HotkeyControllerChordOptions = AdapterChordOptions<HotkeyControllerTarget>;
 ```
 
-Defined in: [controllers/hotkey.ts:36](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey.ts#L36)
+Defined in: [controllers/hotkey.ts:41](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey.ts#L41)
 
 Options for a chord such as `'Mod+S'`.

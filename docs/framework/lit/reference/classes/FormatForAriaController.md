@@ -75,7 +75,7 @@ Options or a getter. `platform` is read for each value. `keyboardLayout` is read
 ### format
 
 ```ts
-format: (hotkey, options) => string | undefined;
+format: (input, options) => string | undefined;
 ```
 
 Defined in: [controllers/format-for-aria.ts:70](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/format-for-aria.ts#L70)
@@ -101,18 +101,21 @@ omitted. This applies to empty or `null` hotkeys, multi-step sequences,
 standalone modifiers, and physical codes with no key value such as
 `[NumpadMemoryAdd]`. A one-step sequence formats like its chord.
 
-For a control with two shortcuts, join both formatted values with a space.
+A hotkey object with `alternates` lists every chord for the platform,
+separated by spaces, which is how the attribute names more than one
+shortcut. Its sequences are left out. For two unrelated shortcuts on one
+control, join both formatted values with a space.
 In a server-rendered app, use your adapter's formatter or pass `platform`.
 Without a `platform` option, `formatForAria` uses `'linux'` on the server,
 like `formatForDisplay`.
 
 #### Parameters
 
-##### hotkey
+##### input
 
 `DisplayHotkey` \| `null` \| `undefined`
 
-A hotkey string, raw object, parsed chord, or nothing
+A hotkey string, raw object, parsed chord, hotkey object, or nothing
 
 ##### options?
 
@@ -133,6 +136,8 @@ formatForAria('Mod+K', { platform: 'mac' }) // 'Meta+K'
 formatForAria('Mod+Shift+P', { platform: 'windows' }) // 'Control+Shift+P'
 formatForAria('Shift+Space') // 'Shift+Space'
 formatForAria(['G', 'H']) // undefined
+formatForAria({ default: 'Mod+Y', alternates: ['Mod+Shift+Z'] }, { platform: 'windows' })
+// 'Control+Y Control+Shift+Z'
 ```
 
 ## Methods
