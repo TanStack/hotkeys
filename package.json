@@ -36,6 +36,7 @@
     "test:docs": "node scripts/verify-links.ts",
     "test:e2e": "pnpm --filter @tanstack/hotkeys-e2e test:e2e",
     "test:e2e:adapters": "nx run-many --skip-nx-cache --targets=build --projects='@tanstack/hotkeys-e2e-app-*' && pnpm --filter @tanstack/hotkeys-e2e test:e2e:adapters",
+    "test:e2e:examples": "nx run-many --targets=build --projects='examples/**' --exclude='examples/*/*FormatForDisplay*' && pnpm --filter @tanstack/hotkeys-e2e test:e2e:examples",
     "test:e2e:layouts": "pnpm --filter @tanstack/hotkeys-e2e test:e2e:layouts",
     "test:e2e:layouts:docker": "pnpm --filter @tanstack/hotkeys-e2e test:e2e:layouts:docker",
     "test:e2e:ember-compat": "nx run @tanstack/ember-hotkeys:build && pnpm --filter @tanstack/hotkeys-e2e test:e2e:ember-compat",

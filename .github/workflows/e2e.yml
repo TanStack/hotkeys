@@ -43,6 +43,27 @@ jobs:
       - name: Run Adapter Tests
         run: pnpm test:e2e:adapters
 
+  examples:
+    name: Examples
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Tools
+        uses: TanStack/config/.github/setup@e3cc8e6ec57318842dd54ffba909c99357530f67 # v1.0.0
+      # Pull requests run Chromium (Control as Mod) and WebKit (a Mac user
+      # agent, so Meta as Mod and macOS labels). Merges to main add Firefox.
+      - name: Install Browsers
+        run: pnpm --filter @tanstack/hotkeys-e2e exec playwright install --with-deps $BROWSERS
+        env:
+          BROWSERS: ${{ github.event_name == 'pull_request' && 'chromium webkit' || 'chromium firefox webkit' }}
+      - name: Run Example Tests
+        run: pnpm test:e2e:examples $PROJECTS
+        env:
+          PROJECTS: ${{ github.event_name == 'pull_request' && '--project=chromium --project=webkit' || '' }}
+
   keyboard-layouts:
     name: Keyboard Layouts
     runs-on: ubuntu-latest

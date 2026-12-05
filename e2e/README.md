@@ -6,6 +6,7 @@ Browser tests for `@tanstack/hotkeys`, run with Playwright against the library s
 | ------------------------------------- | -------------------------------------- | ------------------------------- | ----------------------------------------------- |
 | Browser behavior (`browser/`)         | `pnpm test:e2e`                        | Chromium, Firefox, WebKit       | Playwright's simulated keyboard                 |
 | Adapters (`adapters/`)                | `pnpm test:e2e:adapters`               | Chromium, Firefox, WebKit       | Playwright's simulated keyboard                 |
+| Examples (`examples/`)                | `pnpm test:e2e:examples`               | Chromium, Firefox, WebKit       | Playwright's simulated keyboard                 |
 | Keyboard layouts (`layouts/`)         | `pnpm test:e2e:layouts:docker`         | Chromium, Firefox               | Real key presses through Linux keyboard layouts |
 | Server rendering (`ssr/`)             | `pnpm test:e2e:ssr`                    | Chromium                        | Playwright's simulated keyboard                 |
 | Ember compatibility (`ember-compat/`) | `pnpm test:e2e:ember-compat <version>` | Chrome                          | Synthetic events in Ember's test runner         |
@@ -46,6 +47,24 @@ A second spec, `adapters/overlays.spec.ts`, runs against `adapters/apps/react-ov
 The apps use the adapters' built `dist` output, as an app would. Run `pnpm test:e2e:adapters` from the repository root: it builds the packages and the apps, then runs the tests. Run `pnpm --filter @tanstack/hotkeys-e2e test:e2e:adapters` to skip the build. Playwright serves each app's `dist` folder from `http://adapters.test/<adapter>/`, so no server starts.
 
 To add an adapter, add an app that follows the contract in `adapters/shared/fixture.ts`, and add it to `adapterApps` in `adapters/apps.ts`. A test that fails because of a suspected adapter bug goes in that app's `knownBugs` with its GitHub issue number, which skips it under that number.
+
+## Examples
+
+These tests run every client-rendered example in `examples/` from its production build. They skip the server-rendered `*FormatForDisplay-*` examples, which `ssr/` tests from the list in `ssr/examples.ts`.
+
+Examples with the same name, such as `react/useHotkey` and `vue/useHotkey`, render the same headings, controls, and status text, so one spec runs against all of them. `examples/examples.ts` finds the examples from their folders and gives each one a kind, such as `hotkey` for `useHotkey`, `createHotkey`, `injectHotkey`, and `hotkey`. Each kind has a spec, `examples/<kind>.spec.ts`, with one test per section of the example. The tests press the keys the page tells the reader to press and read the page's status text, so the examples need no test IDs.
+
+Every example also gets a load test in `examples/health.spec.ts`, and every test fails if the page logs an error or a warning or throws.
+
+Run `pnpm test:e2e:examples` from the repository root: it builds the examples, then runs the tests. Run `pnpm --filter @tanstack/hotkeys-e2e test:e2e:examples` to skip the build. Each test is tagged with its framework, so `--grep @vue` runs one framework's examples. Playwright serves each example's build from its own made-up origin, such as `https://react-hotkey.examples.test/`, so no server starts.
+
+Pull requests run Chromium and WebKit. Chromium uses Control as `Mod`. Playwright's WebKit reports a Mac user agent on Linux, so it uses Meta and the examples render macOS labels such as `⌘ S`. Merges to `main` add Firefox. On a macOS host, every engine reports a Mac platform. Set `E2E_PLATFORM=linux` there to make the pages detect Linux and run the Control path.
+
+Playwright's simulated Caps Lock and Num Lock change `getModifierState()` only in Firefox, and Scroll Lock in no engine, so the lock key test runs in Firefox only.
+
+When an example logs a console message because of a known bug, add the message to `knownProblems` in `examples/examples.ts` with a description of the bug, and remove it with the fix.
+
+To add an example, add the folder. If it has a new name, add its kind to `kinds` in `examples/examples.ts` and write `examples/<kind>.spec.ts`. The check in `health.spec.ts` fails until both exist.
 
 ## Server rendering
 
@@ -95,7 +114,7 @@ To add a layout case, add an entry to a `describeLayouts` call: the physical key
 
 ## Flaky tests
 
-In CI, each suite retries a failed test once and then fails the run if the retry passed, so a flaky test is reported instead of hidden. Every Monday, a scheduled workflow (`e2e-flaky.yml`) runs the browser and keyboard layout suites five times each. Run it on demand from the Actions tab.
+In CI, each suite retries a failed test once and then fails the run if the retry passed, so a flaky test is reported instead of hidden. Every Monday, a scheduled workflow (`e2e-flaky.yml`) runs the browser, example, and keyboard layout suites five times each. Run it on demand from the Actions tab.
 
 ## Real input (nightly)
 
