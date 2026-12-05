@@ -6,7 +6,7 @@ import {
   injectHotkeyRegistrations,
   injectHotkeys,
 } from '@tanstack/angular-hotkeys'
-import type { Hotkey, InjectHotkeyDefinition } from '@tanstack/angular-hotkeys'
+import type { Hotkey } from '@tanstack/angular-hotkeys'
 
 interface Shortcut {
   id: string
@@ -78,7 +78,7 @@ export class AppComponent {
   private readonly recorder = injectHotkeyRecorder({
     // Record up to four chords; Enter or the fourth chord commits.
     maxSteps: 4,
-    onRecord: (hotkey: Hotkey) => {
+    onRecord: (hotkey) => {
       const id = this.editingId()
       if (id) {
         this.shortcuts.update((prev) =>
@@ -135,23 +135,18 @@ export class AppComponent {
   readonly registrations = injectHotkeyRegistrations()
 
   constructor() {
-    // Register every assigned shortcut, chords and sequences alike, with meta
+    // Register every shortcut, chords and sequences alike, with meta. A null
+    // hotkey registers nothing.
     injectHotkeys(() =>
-      this.shortcuts().flatMap((s): Array<InjectHotkeyDefinition> =>
-        s.hotkey === null
-          ? []
-          : [
-              {
-                hotkey: s.hotkey,
-                callback: () => {
-                  console.log(`${s.name} triggered:`, s.hotkey)
-                },
-                options: {
-                  meta: { name: s.name, description: s.description },
-                },
-              },
-            ],
-      ),
+      this.shortcuts().map((s) => ({
+        hotkey: s.hotkey,
+        callback: () => {
+          console.log(`${s.name} triggered:`, s.hotkey)
+        },
+        options: {
+          meta: { name: s.name, description: s.description },
+        },
+      })),
     )
   }
 

@@ -20,7 +20,8 @@ interface Shortcut {
   id: string
   name: string
   description: string
-  hotkey: Hotkey | ''
+  /** null when unassigned */
+  hotkey: Hotkey | null
 }
 
 let nextId = 0
@@ -89,7 +90,7 @@ class App extends Component {
   @tracked draftName: string = ''
   @tracked draftDescription: string = ''
   recorder = useHotkeyRecorder(this, () => ({
-    onRecord: (hotkey: Hotkey) => {
+    onRecord: (hotkey) => {
       if (this.editingId) {
         this.shortcuts = this.shortcuts.map((s) =>
           s.id === this.editingId
@@ -108,7 +109,7 @@ class App extends Component {
       if (this.editingId) {
         this.shortcuts = (() => {
           const shortcut = this.shortcuts.find((s) => s.id === this.editingId)
-          if (shortcut && shortcut.hotkey === '') {
+          if (shortcut && shortcut.hotkey === null) {
             return this.shortcuts.filter((s) => s.id !== this.editingId)
           }
           return this.shortcuts
@@ -122,7 +123,7 @@ class App extends Component {
           s.id === this.editingId
             ? {
                 ...s,
-                hotkey: '',
+                hotkey: null,
                 name: this.draftName,
                 description: this.draftDescription,
               }
@@ -141,21 +142,17 @@ class App extends Component {
   get isRecording() {
     return this.recorder.isRecording
   }
-  get hotkeyDefinitions(): Array<EmberHotkeyDefinition> {
-    return this.shortcuts
-      .filter((s) => s.hotkey !== '')
-      .map((s) => ({
-        hotkey: s.hotkey as Hotkey,
-        callback: () => {
-          console.log(`${s.name} triggered:`, s.hotkey)
-        },
-        options: {
-          meta: {
-            name: s.name,
-            description: s.description,
-          },
-        },
-      }))
+  // Every shortcut with meta. A null hotkey registers nothing.
+  get definitions(): Array<EmberHotkeyDefinition> {
+    return this.shortcuts.map((s) => ({
+      hotkey: s.hotkey,
+      callback: () => {
+        console.log(`${s.name} triggered:`, s.hotkey)
+      },
+      options: {
+        meta: { name: s.name, description: s.description },
+      },
+    }))
   }
   handleEdit = (id: string) => {
     const shortcut = this.shortcuts.find((s) => s.id === id)
@@ -187,7 +184,7 @@ class App extends Component {
       id: createId(),
       name: '',
       description: '',
-      hotkey: '',
+      hotkey: null,
     }
     this.shortcuts = [...this.shortcuts, newShortcut]
     this.editingId = newShortcut.id
@@ -197,7 +194,7 @@ class App extends Component {
   }
 
   <template>
-    {{useHotkeys this.hotkeyDefinitions}}
+    {{useHotkeys this.definitions}}
     <div class='app'>
       <header>
         <h1>Keyboard Shortcuts Settings</h1>

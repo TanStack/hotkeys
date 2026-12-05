@@ -3,16 +3,16 @@
 import { render } from '@solidjs/web'
 import { TanStackDevtools } from '@tanstack/solid-devtools'
 import {
+  HotkeysProvider,
   createFormatForDisplay,
   createHeldKeys,
+  createHotkeyRecorder,
   createHotkeyRegistrations,
   createHotkeys,
-  createHotkeyRecorder,
-  HotkeysProvider,
   isModifierKey,
 } from '@tanstack/solid-hotkeys'
 import { hotkeysDevtoolsPlugin } from '@tanstack/solid-hotkeys-devtools'
-import { createSignal, Show, For } from 'solid-js'
+import { For, Show, createSignal } from 'solid-js'
 import type { Hotkey, HotkeySequence } from '@tanstack/solid-hotkeys'
 import './index.css'
 
@@ -81,7 +81,7 @@ function App() {
   const recorder = createHotkeyRecorder({
     // Record up to four chords; Enter or the fourth chord commits.
     maxSteps: 4,
-    onRecord: (hotkey: Hotkey) => {
+    onRecord: (hotkey) => {
       const id = editingId()
       if (id) {
         setShortcuts((prev) =>
@@ -132,23 +132,18 @@ function App() {
     },
   })
 
-  // Register every assigned shortcut, chords and sequences alike, with meta
+  // Register every shortcut, chords and sequences alike, with meta. A null
+  // hotkey registers nothing.
   createHotkeys(() =>
-    shortcuts().flatMap((s) =>
-      s.hotkey === null
-        ? []
-        : [
-            {
-              hotkey: s.hotkey,
-              callback: () => {
-                console.log(`${s.name} triggered:`, s.hotkey)
-              },
-              options: {
-                meta: { name: s.name, description: s.description },
-              },
-            },
-          ],
-    ),
+    shortcuts().map((s) => ({
+      hotkey: s.hotkey,
+      callback: () => {
+        console.log(`${s.name} triggered:`, s.hotkey)
+      },
+      options: {
+        meta: { name: s.name, description: s.description },
+      },
+    })),
   )
 
   const handleEdit = (id: string) => {

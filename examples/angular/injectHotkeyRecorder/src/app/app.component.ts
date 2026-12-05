@@ -6,13 +6,14 @@ import {
   injectHotkeyRegistrations,
   injectHotkeys,
 } from '@tanstack/angular-hotkeys'
-import type { Hotkey, InjectHotkeyDefinition } from '@tanstack/angular-hotkeys'
+import type { Hotkey } from '@tanstack/angular-hotkeys'
 
 interface Shortcut {
   id: string
   name: string
   description: string
-  hotkey: Hotkey | ''
+  /** null when unassigned */
+  hotkey: Hotkey | null
 }
 
 let nextId = 0
@@ -75,7 +76,7 @@ export class AppComponent {
   heldKeys = injectHeldKeys()
 
   private readonly recorder = injectHotkeyRecorder({
-    onRecord: (hotkey: Hotkey) => {
+    onRecord: (hotkey) => {
       const id = this.editingId()
       if (id) {
         this.shortcuts.update((prev) =>
@@ -98,7 +99,7 @@ export class AppComponent {
       if (id) {
         this.shortcuts.update((prev) => {
           const shortcut = prev.find((s) => s.id === id)
-          if (shortcut && shortcut.hotkey === '') {
+          if (shortcut && shortcut.hotkey === null) {
             return prev.filter((s) => s.id !== id)
           }
           return prev
@@ -114,7 +115,7 @@ export class AppComponent {
             s.id === id
               ? {
                   ...s,
-                  hotkey: '' as Hotkey | '',
+                  hotkey: null,
                   name: this.draftName(),
                   description: this.draftDescription(),
                 }
@@ -131,22 +132,17 @@ export class AppComponent {
   readonly registrations = injectHotkeyRegistrations()
 
   constructor() {
-    // Register all shortcuts dynamically with meta
+    // Register all shortcuts with meta. A null hotkey registers nothing.
     injectHotkeys(() =>
-      this.shortcuts()
-        .filter((s) => s.hotkey !== '')
-        .map((s): InjectHotkeyDefinition => ({
-          hotkey: s.hotkey as Hotkey,
-          callback: () => {
-            console.log(`${s.name} triggered:`, s.hotkey)
-          },
-          options: {
-            meta: {
-              name: s.name,
-              description: s.description,
-            },
-          },
-        })),
+      this.shortcuts().map((s) => ({
+        hotkey: s.hotkey,
+        callback: () => {
+          console.log(`${s.name} triggered:`, s.hotkey)
+        },
+        options: {
+          meta: { name: s.name, description: s.description },
+        },
+      })),
     )
   }
 
@@ -191,7 +187,7 @@ export class AppComponent {
       id: createId(),
       name: '',
       description: '',
-      hotkey: '',
+      hotkey: null,
     }
     this.shortcuts.update((prev) => [...prev, newShortcut])
     this.editingId.set(newShortcut.id)

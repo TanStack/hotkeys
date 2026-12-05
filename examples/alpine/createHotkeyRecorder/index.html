@@ -80,12 +80,12 @@
                         </template>
                         <template x-if="!props().isEditing">
                           <span>
-                            <template x-if="props().shortcut.hotkey">
+                            <template x-if="props().shortcut.hotkey !== null">
                               <kbd
                                 x-text="formatForDisplay(props().shortcut.hotkey)"
                               ></kbd>
                             </template>
-                            <template x-if="!props().shortcut.hotkey">
+                            <template x-if="props().shortcut.hotkey === null">
                               <span class="no-shortcut">No shortcut</span>
                             </template>
                           </span>

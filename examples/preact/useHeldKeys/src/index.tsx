@@ -33,8 +33,6 @@ function App() {
     }
   }, [heldKeys, formatForDisplay])
 
-  console.log('heldKeys', heldKeys)
-
   return (
     <div className="app">
       <header>

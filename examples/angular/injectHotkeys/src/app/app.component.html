@@ -145,11 +145,11 @@ shortcuts = signal([...])
 
 injectHotkeys(
   () => this.shortcuts().map((s) => ({{ '{' }}
-    hotkey: s.key,
+    hotkey: s.hotkey,
     callback: s.action,
     options: {{ '{' }} meta: {{
         '{'
-      }} name: s.name, description: s.description {{ '}' }} {{ '}' }},
+      }} name: s.label, description: s.description {{ '}' }} {{ '}' }},
   {{ '}' }})),
 )</pre>
   </div>

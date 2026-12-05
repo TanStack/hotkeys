@@ -6,7 +6,6 @@
     getHotkeyRegistrations,
   } from '@tanstack/svelte-hotkeys'
   import ShortcutListItem from './ShortcutListItem.svelte'
-  import type { Hotkey } from '@tanstack/svelte-hotkeys'
   import type { Shortcut } from './types'
 
   const formatForDisplay = getFormatForDisplay()
@@ -62,7 +61,7 @@
   const recorder = createHotkeyRecorder({
     // Record up to four chords; Enter or the fourth chord commits.
     maxSteps: 4,
-    onRecord: (hotkey: Hotkey) => {
+    onRecord: (hotkey) => {
       if (editingId) {
         shortcuts = shortcuts.map((s) =>
           s.id === editingId
@@ -105,23 +104,18 @@
 
   let isRecording = $derived(recorder.isRecording)
 
-  // Register every assigned shortcut, chords and sequences alike, with meta
+  // Register every shortcut, chords and sequences alike, with meta. A null
+  // hotkey registers nothing.
   createHotkeys(() =>
-    shortcuts.flatMap((s) =>
-      s.hotkey === null
-        ? []
-        : [
-            {
-              hotkey: s.hotkey,
-              callback: () => {
-                console.log(`${s.name} triggered:`, s.hotkey)
-              },
-              options: {
-                meta: { name: s.name, description: s.description },
-              },
-            },
-          ],
-    ),
+    shortcuts.map((s) => ({
+      hotkey: s.hotkey,
+      callback: () => {
+        console.log(`${s.name} triggered:`, s.hotkey)
+      },
+      options: {
+        meta: { name: s.name, description: s.description },
+      },
+    })),
   )
 
   function handleEdit(id: string) {

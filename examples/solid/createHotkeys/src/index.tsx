@@ -8,7 +8,7 @@ import {
 } from '@tanstack/solid-hotkeys'
 import { hotkeysDevtoolsPlugin } from '@tanstack/solid-hotkeys-devtools'
 import { For, Show, createSignal } from 'solid-js'
-import type { CreateHotkeyDefinition, Hotkey } from '@tanstack/solid-hotkeys'
+import type { Hotkey } from '@tanstack/solid-hotkeys'
 import './index.css'
 
 const plugins = [hotkeysDevtoolsPlugin()]
@@ -219,7 +219,7 @@ function DynamicHotkeysDemo() {
   const [newDescription, setNewDescription] = createSignal('')
 
   createHotkeys(() =>
-    shortcuts().map((s): CreateHotkeyDefinition => ({
+    shortcuts().map((s) => ({
       hotkey: s.hotkey,
       callback: () => {
         setShortcuts((prev) =>
@@ -317,7 +317,7 @@ createHotkeys(
   () => shortcuts().map((s) => ({
     hotkey: s.hotkey,
     callback: s.action,
-    options: { meta: { name: s.name, description: s.description } },
+    options: { meta: { name: s.label, description: s.description } },
   })),
 )`}</pre>
     </div>

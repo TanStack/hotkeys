@@ -1,53 +1,23 @@
 <script setup lang="ts">
 import { TanStackDevtools } from '@tanstack/vue-devtools'
-import { useFormatForDisplay, useHotkeys } from '@tanstack/vue-hotkeys'
+import { useFormatForDisplay, useHotkey } from '@tanstack/vue-hotkeys'
 import { HotkeysDevtoolsPanel } from '@tanstack/vue-hotkeys-devtools'
 import { ref } from 'vue'
-import type { Hotkey } from '@tanstack/vue-hotkeys'
 
-interface Shortcut {
-  hotkey: Hotkey
-  name: string
-}
+const formatForDisplay = useFormatForDisplay()
+const lastFired = ref('')
 
 // These type-check because German keys are registered in index.ts.
-const germanShortcuts: Array<Shortcut> = [
-  { hotkey: 'Mod+Ö', name: 'Toggle comment' },
-  { hotkey: 'Mod+Shift+Ä', name: 'Add annotation' },
-  { hotkey: 'ß', name: 'Toggle sidebar' },
-  { hotkey: '§', name: 'Show sections' },
-]
+useHotkey('Mod+Ö', () => (lastFired.value = 'Toggle comment'))
+useHotkey('Mod+Shift+Ä', () => (lastFired.value = 'Add annotation'))
+useHotkey('ß', () => (lastFired.value = 'Toggle sidebar'))
+useHotkey('§', () => (lastFired.value = 'Show sections'))
 
 // A to Z, 0 to 9, named keys, and physical codes type-check under every
 // registration, and fire on every layout.
-const everyLayoutShortcuts: Array<Shortcut> = [
-  { hotkey: 'Mod+K', name: 'Open command palette' },
-  { hotkey: 'Alt+[Digit1]', name: 'Go to the first tab' },
-  { hotkey: 'Escape', name: 'Clear' },
-]
-
-const sections = [
-  {
-    title: 'German keys',
-    note: 'Switch your keyboard layout to German to press these.',
-    shortcuts: germanShortcuts,
-  },
-  { title: 'Keys on every layout', shortcuts: everyLayoutShortcuts },
-]
-
-const formatForDisplay = useFormatForDisplay()
-const counts = ref<Record<string, number>>({})
-const lastFired = ref<Hotkey | null>(null)
-
-useHotkeys(
-  [...germanShortcuts, ...everyLayoutShortcuts].map((shortcut) => ({
-    hotkey: shortcut.hotkey,
-    callback: () => {
-      counts.value[shortcut.name] = (counts.value[shortcut.name] ?? 0) + 1
-      lastFired.value = shortcut.hotkey
-    },
-  })),
-)
+useHotkey('Mod+K', () => (lastFired.value = 'Open command palette'))
+useHotkey('Alt+[Digit1]', () => (lastFired.value = 'Go to the first tab'))
+useHotkey('Escape', () => (lastFired.value = ''))
 
 const plugins = [{ name: 'TanStack Hotkeys', component: HotkeysDevtoolsPanel }]
 
@@ -76,25 +46,43 @@ useHotkey('Mod+Ñ', x) // Type error: Spanish isn't registered`
     </header>
 
     <main>
-      <section
-        v-for="section in sections"
-        :key="section.title"
-        class="demo-section"
-      >
-        <h2>{{ section.title }}</h2>
-        <p v-if="section.note" class="note">{{ section.note }}</p>
+      <p role="status" class="note">
+        {{ lastFired ? `Last fired: ${lastFired}` : 'Press a hotkey below.' }}
+      </p>
+
+      <section class="demo-section">
+        <h2>German keys</h2>
+        <p class="note">
+          Switch your keyboard layout to German to press these.
+        </p>
         <div class="hotkey-list">
-          <div
-            v-for="shortcut in section.shortcuts"
-            :key="shortcut.name"
-            class="hotkey-row"
-            :class="{ fired: lastFired === shortcut.hotkey }"
-          >
-            <span>
-              <kbd>{{ formatForDisplay(shortcut.hotkey) }}</kbd>
-              {{ shortcut.name }}
-            </span>
-            <span class="count">{{ counts[shortcut.name] ?? 0 }}×</span>
+          <div class="hotkey-row">
+            <kbd>{{ formatForDisplay('Mod+Ö') }}</kbd> Toggle comment
+          </div>
+          <div class="hotkey-row">
+            <kbd>{{ formatForDisplay('Mod+Shift+Ä') }}</kbd> Add annotation
+          </div>
+          <div class="hotkey-row">
+            <kbd>{{ formatForDisplay('ß') }}</kbd> Toggle sidebar
+          </div>
+          <div class="hotkey-row">
+            <kbd>{{ formatForDisplay('§') }}</kbd> Show sections
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <h2>Keys on every layout</h2>
+        <div class="hotkey-list">
+          <div class="hotkey-row">
+            <kbd>{{ formatForDisplay('Mod+K') }}</kbd> Open command palette
+          </div>
+          <div class="hotkey-row">
+            <kbd>{{ formatForDisplay('Alt+[Digit1]') }}</kbd> Go to the first
+            tab
+          </div>
+          <div class="hotkey-row">
+            <kbd>{{ formatForDisplay('Escape') }}</kbd> Clear
           </div>
         </div>
       </section>

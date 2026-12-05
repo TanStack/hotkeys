@@ -15,7 +15,8 @@ interface Shortcut {
   id: string
   name: string
   description: string
-  hotkey: Hotkey | ''
+  /** null when unassigned */
+  hotkey: Hotkey | null
 }
 
 let nextId = 0
@@ -88,7 +89,7 @@ export class MyApp extends LitElement {
   private formatForDisplay = new FormatForDisplayController(this)
 
   private recorder = new HotkeyRecorderController(this, {
-    onRecord: (hotkey: Hotkey) => {
+    onRecord: (hotkey) => {
       if (this._editingId) {
         this._shortcuts = this._shortcuts.map((s) =>
           s.id === this._editingId
@@ -108,7 +109,7 @@ export class MyApp extends LitElement {
       // If this was a brand-new shortcut with no hotkey yet, remove it
       if (this._editingId) {
         const shortcut = this._shortcuts.find((s) => s.id === this._editingId)
-        if (shortcut && shortcut.hotkey === '') {
+        if (shortcut && shortcut.hotkey === null) {
           this._shortcuts = this._shortcuts.filter(
             (s) => s.id !== this._editingId,
           )
@@ -123,7 +124,7 @@ export class MyApp extends LitElement {
           s.id === this._editingId
             ? {
                 ...s,
-                hotkey: '',
+                hotkey: null,
                 name: this._draftName,
                 description: this._draftDescription,
               }
@@ -167,7 +168,7 @@ export class MyApp extends LitElement {
     const manager = getHotkeyManager()
 
     for (const shortcut of this._shortcuts) {
-      if (shortcut.hotkey === '') continue
+      if (shortcut.hotkey === null) continue
 
       const reg = manager.register(
         shortcut.hotkey,
@@ -223,7 +224,7 @@ export class MyApp extends LitElement {
       id: createId(),
       name: '',
       description: '',
-      hotkey: '',
+      hotkey: null,
     }
     this._shortcuts = [...this._shortcuts, newShortcut]
     this._editingId = newShortcut.id

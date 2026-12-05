@@ -66,7 +66,7 @@
                       >
                     }
                   </div>
-                } @else if (shortcut.hotkey) {
+                } @else if (shortcut.hotkey !== null) {
                   <kbd>{{ formatForDisplay(shortcut.hotkey) }}</kbd>
                 } @else {
                   <span class="no-shortcut">No shortcut</span>
@@ -182,17 +182,15 @@ import {{
           '}'
         }} from '&#64;tanstack/angular-hotkeys'
 
-// Register shortcuts dynamically with meta
+// Register shortcuts with meta. A null hotkey registers nothing.
 injectHotkeys(() =>
-  this.shortcuts()
-    .filter((s) => s.hotkey !== '')
-    .map((s) => ({{ '{' }}
-      hotkey: s.hotkey,
-      callback: () => handleAction(s.id),
-      options: {{ '{' }}
-        meta: {{ '{' }} name: s.name, description: s.description {{ '}' }},
-      {{ '}' }},
-    {{ '}' }})),
+  this.shortcuts().map((s) => ({{ '{' }}
+    hotkey: s.hotkey,
+    callback: () => handleAction(s.id),
+    options: {{ '{' }}
+      meta: {{ '{' }} name: s.name, description: s.description {{ '}' }},
+    {{ '}' }},
+  {{ '}' }})),
 )
 
 // Read all registrations reactively

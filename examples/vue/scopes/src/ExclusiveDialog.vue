@@ -1,11 +1,15 @@
 <script setup lang="ts">
-import { HotkeysProvider, useHotkey } from '@tanstack/vue-hotkeys'
-import Key from './Key.vue'
+import {
+  HotkeysProvider,
+  useFormatForDisplay,
+  useHotkey,
+} from '@tanstack/vue-hotkeys'
 import ScopeFrame from './ScopeFrame.vue'
 import Steps from './Steps.vue'
-import type { ExclusiveOption } from './activity'
+import type { ActivateHotkeyScopeOptions } from '@tanstack/vue-hotkeys'
 
-defineProps<{ exclusive: ExclusiveOption }>()
+const formatForDisplay = useFormatForDisplay()
+defineProps<{ exclusive: ActivateHotkeyScopeOptions['exclusive'] }>()
 const emit = defineEmits<{ close: []; save: [] }>()
 useHotkey('Escape', () => emit('close'))
 useHotkey('Mod+S', () => emit('save'))
@@ -28,9 +32,10 @@ useHotkey('Mod+S', () => emit('save'))
         <ScopeFrame scope="dialog" :exclusive="exclusive">
           <h2>Exclusive dialog</h2>
           <p>
-            <Key hotkey="Mod+S" /> saves this dialog instead of the document.
-            <Key hotkey="Escape" /> closes it. The folder hotkeys are suspended,
-            and so is anything you did not allow above.
+            <kbd>{{ formatForDisplay('Mod+S') }}</kbd> saves this dialog instead
+            of the document. <kbd>{{ formatForDisplay('Escape') }}</kbd> closes
+            it. The folder hotkeys are suspended, and so is anything you did not
+            allow above.
           </p>
           <HotkeysProvider scope="dialog-steps">
             <ScopeFrame scope="dialog-steps">

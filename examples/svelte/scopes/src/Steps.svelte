@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { createHotkey } from '@tanstack/svelte-hotkeys'
-  import Key from './Key.svelte'
+  import { createHotkey, getFormatForDisplay } from '@tanstack/svelte-hotkeys'
   import { getActivity } from './activity.svelte'
 
   // Nested in the exclusive scope, so it stays active without being allowed.
+  const formatForDisplay = getFormatForDisplay()
   const activity = getActivity()
   let step = $state(1)
   createHotkey('Alt+[KeyN]', () => {
@@ -13,7 +13,8 @@
 </script>
 
 <div class="panel">
-  Step {step} of 3. <Key hotkey="Alt+N" /> moves to the next step. It is in the nested
+  Step {step} of 3. <kbd>{formatForDisplay('Alt+N')}</kbd> moves to the next
+  step. It is in the nested
   <code>dialog-steps</code> scope, so it still works, and it takes the key from the
   suspended folders.
 </div>

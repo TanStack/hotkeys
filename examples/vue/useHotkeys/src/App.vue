@@ -2,13 +2,15 @@
 import { TanStackDevtools } from '@tanstack/vue-devtools'
 import {
   HotkeysProvider,
+  normalizeHotkey,
   useFormatForDisplay,
   useHotkeyRegistrations,
   useHotkeys,
+  validateHotkey,
 } from '@tanstack/vue-hotkeys'
 import { HotkeysDevtoolsPanel } from '@tanstack/vue-hotkeys-devtools'
-import { computed, ref } from 'vue'
-import type { Hotkey, UseHotkeyDefinition } from '@tanstack/vue-hotkeys'
+import { ref } from 'vue'
+import type { Hotkey, HotkeyIssue } from '@tanstack/vue-hotkeys'
 
 const formatForDisplay = useFormatForDisplay()
 
@@ -101,9 +103,21 @@ useHotkeys(
 )
 
 // Dynamic demo
+
+// validateHotkey sends reason codes, so the app writes the text
+const issueText = ({ reason, part }: HotkeyIssue) =>
+  ({
+    empty: 'Enter a hotkey.',
+    'empty-part': 'Remove the empty part between + signs.',
+    'unknown-modifier': `Unknown modifier ${part}.`,
+    'invalid-physical-key': `${part} isn't a physical key code.`,
+    'modifier-only': `Add a key after ${part}.`,
+    'unknown-key': `Unknown key ${part}. Key names are case-sensitive.`,
+  })[reason]
+
 interface DynamicShortcut {
   id: number
-  hotkey: string
+  hotkey: Hotkey
   label: string
   description: string
   count: number
@@ -138,10 +152,11 @@ const shortcuts = ref<Array<DynamicShortcut>>([
 const newHotkey = ref('')
 const newLabel = ref('')
 const newDescription = ref('')
+const error = ref('')
 
-const dynamicDefinitions = computed<Array<UseHotkeyDefinition>>(() =>
+useHotkeys(() =>
   shortcuts.value.map((s) => ({
-    hotkey: s.hotkey as Hotkey,
+    hotkey: s.hotkey,
     callback: () => {
       shortcuts.value = shortcuts.value.map((item) =>
         item.id === s.id ? { ...item, count: item.count + 1 } : item,
@@ -153,16 +168,22 @@ const dynamicDefinitions = computed<Array<UseHotkeyDefinition>>(() =>
   })),
 )
 
-useHotkeys(dynamicDefinitions)
-
 function addShortcut() {
   const trimmed = newHotkey.value.trim()
-  if (!trimmed || !newLabel.value.trim()) return
+  if (!newLabel.value.trim()) return
+  const validation = validateHotkey(trimmed)
+  if (!validation.valid || validation.warnings.length > 0) {
+    error.value = [...validation.errors, ...validation.warnings]
+      .map(issueText)
+      .join(' ')
+    return
+  }
+  error.value = ''
   shortcuts.value = [
     ...shortcuts.value,
     {
       id: nextId++,
-      hotkey: trimmed,
+      hotkey: normalizeHotkey(trimmed),
       label: newLabel.value.trim(),
       description: newDescription.value.trim(),
       count: 0,
@@ -175,10 +196,6 @@ function addShortcut() {
 
 function removeShortcut(id: number) {
   shortcuts.value = shortcuts.value.filter((s) => s.id !== id)
-}
-
-function fd(h: string) {
-  return formatForDisplay(h)
 }
 
 // Registrations viewer
@@ -205,9 +222,15 @@ const registrations = useHotkeyRegistrations()
           description.
         </p>
         <div class="hotkey-grid">
-          <div><kbd>{{ fd('Shift+S') }}</kbd> Save ({{ saveCount }})</div>
-          <div><kbd>{{ fd('Shift+U') }}</kbd> Undo ({{ undoCount }})</div>
-          <div><kbd>{{ fd('Shift+R') }}</kbd> Redo ({{ redoCount }})</div>
+          <div>
+            <kbd>{{ formatForDisplay('Shift+S') }}</kbd> Save ({{ saveCount }})
+          </div>
+          <div>
+            <kbd>{{ formatForDisplay('Shift+U') }}</kbd> Undo ({{ undoCount }})
+          </div>
+          <div>
+            <kbd>{{ formatForDisplay('Shift+R') }}</kbd> Redo ({{ redoCount }})
+          </div>
         </div>
         <div v-if="log.length > 0" class="log">
           <div v-for="(entry, i) in log" :key="i" class="log-entry">
@@ -233,8 +256,9 @@ useHotkeys([
       <div class="demo-section">
         <h2>Common Options with Per-Hotkey Overrides</h2>
         <p>
-          <kbd>{{ fd('Alt+J') }}</kbd> and <kbd>{{ fd('Alt+K') }}</kbd> respect
-          the global toggle. <kbd>{{ fd('Alt+L') }}</kbd> overrides
+          <kbd>{{ formatForDisplay('Alt+J') }}</kbd> and
+          <kbd>{{ formatForDisplay('Alt+K') }}</kbd> respect the global toggle.
+          <kbd>{{ formatForDisplay('Alt+L') }}</kbd> overrides
           <code>enabled: true</code> so it always works.
         </p>
         <div style="margin-bottom: 12px">
@@ -243,10 +267,14 @@ useHotkeys([
           </button>
         </div>
         <div class="hotkey-grid">
-          <div><kbd>{{ fd('Alt+J') }}</kbd> Action A ({{ counts.a }})</div>
-          <div><kbd>{{ fd('Alt+K') }}</kbd> Action B ({{ counts.b }})</div>
           <div>
-            <kbd>{{ fd('Alt+L') }}</kbd> Action C ({{ counts.c }})
+            <kbd>{{ formatForDisplay('Alt+J') }}</kbd> Action A ({{ counts.a }})
+          </div>
+          <div>
+            <kbd>{{ formatForDisplay('Alt+K') }}</kbd> Action B ({{ counts.b }})
+          </div>
+          <div>
+            <kbd>{{ formatForDisplay('Alt+L') }}</kbd> Action C ({{ counts.c }})
             <span class="hint"> (always on)</span>
           </div>
         </div>
@@ -269,9 +297,10 @@ useHotkeys(
           Add or remove hotkeys at runtime. Because <code>useHotkeys</code>
           accepts a dynamic array, this works without any special handling.
         </p>
+        <p v-if="error" role="alert">{{ error }}</p>
         <div class="dynamic-list">
           <div v-for="s in shortcuts" :key="s.id" class="dynamic-item">
-            <kbd>{{ fd(s.hotkey) }}</kbd>
+            <kbd>{{ formatForDisplay(s.hotkey) }}</kbd>
             <span>{{ s.label }}</span>
             <span class="count">{{ s.count }}</span>
             <button @click="removeShortcut(s.id)">Remove</button>
@@ -306,11 +335,11 @@ useHotkeys(
         <pre class="code-block">
 const shortcuts = useShortcutsConfig() // dynamic data
 
-useHotkeys(
-  shortcuts.map((s) => ({
-    hotkey: s.key,
+useHotkeys(() =>
+  shortcuts.value.map((s) => ({
+    hotkey: s.hotkey,
     callback: s.action,
-    options: { meta: { name: s.name, description: s.description } },
+    options: { meta: { name: s.label, description: s.description } },
   })),
 )</pre>
       </div>

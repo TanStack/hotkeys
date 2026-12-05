@@ -89,7 +89,7 @@ class App {
 
   formatForDisplay = this.hotkeysScope.createFormatForDisplay()
   usage0 =
-    'const recorder = createHotkeyRecorder(scope, {\n  maxSteps: 4,\n  onRecord: (value) => this.updateShortcut(value),\n  onCancel: () => this.cancelEditing(),\n  onClear: () => this.clearShortcut(),\n})\nscope.createHotkeys(() => this.definitions)\nconst registrations = scope.createHotkeyRegistrations()\nrecorder.startRecording()'
+    'const recorder = createHotkeyRecorder(scope, {\n  maxSteps: 4,\n  onRecord: (value) => this.updateShortcut(value),\n  onCancel: () => this.cancelEditing(),\n  onClear: () => this.clearShortcut(),\n})\nscope.createHotkeys(() =>\n  this.shortcuts.map((s) => ({\n    hotkey: s.hotkey,\n    callback: () => this.run(s.id),\n    options: { meta: { name: s.name, description: s.description } },\n  })),\n)\nconst registrations = scope.createHotkeyRegistrations()\nrecorder.startRecording()'
   shortcuts: Array<Shortcut> = INITIAL_SHORTCUTS
   editingId: string | null = null
   draftName = ''
@@ -154,7 +154,7 @@ class App {
     this.recorder = createHotkeyRecorder(this.hotkeysScope, {
       // Record up to four chords; Enter or the fourth chord commits.
       maxSteps: 4,
-      onRecord: (hotkey: Hotkey) => {
+      onRecord: (hotkey) => {
         if (this.editingId) {
           this.shortcuts = this.shortcuts.map((s) =>
             s.id === this.editingId
@@ -197,23 +197,18 @@ class App {
         }
       },
     })
-    // Register every assigned shortcut, chords and sequences alike, with meta
+    // Register every shortcut, chords and sequences alike, with meta. A null
+    // hotkey registers nothing.
     this.hotkeysScope.createHotkeys(() =>
-      this.shortcuts.flatMap((s) =>
-        s.hotkey === null
-          ? []
-          : [
-              {
-                hotkey: s.hotkey,
-                callback: () => {
-                  console.log(`${s.name} triggered:`, s.hotkey)
-                },
-                options: {
-                  meta: { name: s.name, description: s.description },
-                },
-              },
-            ],
-      ),
+      this.shortcuts.map((s) => ({
+        hotkey: s.hotkey,
+        callback: () => {
+          console.log(`${s.name} triggered:`, s.hotkey)
+        },
+        options: {
+          meta: { name: s.name, description: s.description },
+        },
+      })),
     )
   }
   destroy() {

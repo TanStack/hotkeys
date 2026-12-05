@@ -3,16 +3,16 @@
 import { render } from '@solidjs/web'
 import { TanStackDevtools } from '@tanstack/solid-devtools'
 import {
+  HotkeysProvider,
   createFormatForDisplay,
   createHeldKeys,
   createHotkeyRecorder,
-  createHotkeys,
   createHotkeyRegistrations,
-  HotkeysProvider,
+  createHotkeys,
   isModifierKey,
 } from '@tanstack/solid-hotkeys'
 import { hotkeysDevtoolsPlugin } from '@tanstack/solid-hotkeys-devtools'
-import { createSignal, Show, For } from 'solid-js'
+import { For, Show, createSignal } from 'solid-js'
 import type { Hotkey } from '@tanstack/solid-hotkeys'
 import './index.css'
 
@@ -20,7 +20,8 @@ interface Shortcut {
   id: string
   name: string
   description: string
-  hotkey: Hotkey | ''
+  /** null when unassigned */
+  hotkey: Hotkey | null
 }
 
 let nextId = 0
@@ -78,7 +79,7 @@ function App() {
   const [draftDescription, setDraftDescription] = createSignal('')
 
   const recorder = createHotkeyRecorder({
-    onRecord: (hotkey: Hotkey) => {
+    onRecord: (hotkey) => {
       const id = editingId()
       if (id) {
         setShortcuts((prev) =>
@@ -101,7 +102,7 @@ function App() {
       if (id) {
         setShortcuts((prev) => {
           const shortcut = prev.find((s) => s.id === id)
-          if (shortcut && shortcut.hotkey === '') {
+          if (shortcut && shortcut.hotkey === null) {
             return prev.filter((s) => s.id !== id)
           }
           return prev
@@ -117,7 +118,7 @@ function App() {
             s.id === id
               ? {
                   ...s,
-                  hotkey: '' as Hotkey | '',
+                  hotkey: null,
                   name: draftName(),
                   description: draftDescription(),
                 }
@@ -129,22 +130,17 @@ function App() {
     },
   })
 
-  // Register all shortcuts with meta
+  // Register all shortcuts with meta. A null hotkey registers nothing.
   createHotkeys(() =>
-    shortcuts()
-      .filter((s) => s.hotkey !== '')
-      .map((s) => ({
-        hotkey: s.hotkey as Hotkey,
-        callback: () => {
-          console.log(`${s.name} triggered:`, s.hotkey)
-        },
-        options: {
-          meta: {
-            name: s.name,
-            description: s.description,
-          },
-        },
-      })),
+    shortcuts().map((s) => ({
+      hotkey: s.hotkey,
+      callback: () => {
+        console.log(`${s.name} triggered:`, s.hotkey)
+      },
+      options: {
+        meta: { name: s.name, description: s.description },
+      },
+    })),
   )
 
   const handleEdit = (id: string) => {
@@ -185,7 +181,7 @@ function App() {
       id: createId(),
       name: '',
       description: '',
-      hotkey: '',
+      hotkey: null,
     }
     setShortcuts((prev) => [...prev, newShortcut])
     setEditingId(newShortcut.id)
@@ -411,7 +407,7 @@ function ShortcutListItem(props: {
               )}
             </div>
           ) : props.shortcut.hotkey ? (
-            <kbd>{formatForDisplay(props.shortcut.hotkey as Hotkey)}</kbd>
+            <kbd>{formatForDisplay(props.shortcut.hotkey)}</kbd>
           ) : (
             <span class="no-shortcut">No shortcut</span>
           )}

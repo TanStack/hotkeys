@@ -10,7 +10,6 @@ import {
 import { HotkeysDevtoolsPanel } from '@tanstack/vue-hotkeys-devtools'
 import { computed, ref } from 'vue'
 import ShortcutListItem from './ShortcutListItem.vue'
-import type { Hotkey } from '@tanstack/vue-hotkeys'
 import type { Shortcut } from './types'
 
 const formatForDisplay = useFormatForDisplay()
@@ -71,7 +70,7 @@ const plugins = [{ name: 'TanStack Hotkeys', component: HotkeysDevtoolsPanel }]
 const recorder = useHotkeyRecorder({
   // Record up to four chords; Enter or the fourth chord commits.
   maxSteps: 4,
-  onRecord: (hotkey: Hotkey) => {
+  onRecord: (hotkey) => {
     if (editingId.value) {
       shortcuts.value = shortcuts.value.map((s) =>
         s.id === editingId.value
@@ -115,23 +114,18 @@ const recorder = useHotkeyRecorder({
   },
 })
 
-// Register every assigned shortcut, chords and sequences alike, with meta
+// Register every shortcut, chords and sequences alike, with meta. A null
+// hotkey registers nothing.
 useHotkeys(() =>
-  shortcuts.value.flatMap((s) =>
-    s.hotkey === null
-      ? []
-      : [
-          {
-            hotkey: s.hotkey,
-            callback: () => {
-              console.log(`${s.name} triggered:`, s.hotkey)
-            },
-            options: {
-              meta: { name: s.name, description: s.description },
-            },
-          },
-        ],
-  ),
+  shortcuts.value.map((s) => ({
+    hotkey: s.hotkey,
+    callback: () => {
+      console.log(`${s.name} triggered:`, s.hotkey)
+    },
+    options: {
+      meta: { name: s.name, description: s.description },
+    },
+  })),
 )
 
 const registrations = useHotkeyRegistrations()

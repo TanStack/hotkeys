@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { useHotkey } from '@tanstack/vue-hotkeys'
-import Key from './Key.vue'
+import { useFormatForDisplay, useHotkey } from '@tanstack/vue-hotkeys'
 import { useActivity } from './activity'
+
+const formatForDisplay = useFormatForDisplay()
 
 // Registered under the root provider, so it is in the `global` scope.
 const { entries, clear } = useActivity()
@@ -12,8 +13,9 @@ useHotkey('Alt+[KeyL]', clear)
   <section class="demo-section">
     <h2>Activity</h2>
     <p>
-      <Key hotkey="Alt+L" /> clears the log. It is registered under the root
-      provider, so it is in the <code>global</code> scope.
+      <kbd>{{ formatForDisplay('Alt+L') }}</kbd> clears the log. It is
+      registered under the root provider, so it is in the
+      <code>global</code> scope.
     </p>
     <div class="log">
       <div v-if="entries.length === 0" class="hint">Press a hotkey above.</div>

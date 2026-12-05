@@ -6,14 +6,12 @@ import {
   useHotkey,
 } from '@tanstack/octane-hotkeys'
 
-import type { Hotkey } from '@tanstack/octane-hotkeys'
+import type { HotkeysProviderProps } from '@tanstack/octane-hotkeys'
 
 import './index.css'
 
 // Every hotkey below is a plain `useHotkey` call with no `scope` option. It
 // registers in the scope of the nearest `HotkeysProvider` that sets one.
-
-type ExclusiveOption = boolean | { allow: ReadonlyArray<string> }
 
 interface Entry {
   id: number
@@ -85,10 +83,7 @@ function ScopeFrame({
   exclusive,
   enabled,
   children,
-}: {
-  scope?: string
-  exclusive?: ExclusiveOption
-  enabled?: boolean
+}: Pick<HotkeysProviderProps, 'scope' | 'exclusive' | 'enabled'> & {
   children?: unknown
 }) @{
   const attributes = [
@@ -114,6 +109,7 @@ function ScopeFrame({
 // ---------------------------------------------------------------------------
 
 function Palette() @{
+  const formatForDisplay = useFormatForDisplay()
   const { log } = useContext(ActivityContext)
   const [opened, setOpened] = useState(0)
   useHotkey('Mod+K', () => {
@@ -123,7 +119,7 @@ function Palette() @{
   <section className="demo-section">
     <h2>Command palette</h2>
     <p>
-      <Key hotkey="Mod+K" /> lives in its own <code>palette</code> scope, so an
+      <kbd>{formatForDisplay('Mod+K')}</kbd> lives in its own <code>palette</code> scope, so an
       exclusive dialog can allow it without allowing everything else.
     </p>
     <div className="counter">
@@ -137,13 +133,14 @@ function Palette() @{
 // ---------------------------------------------------------------------------
 
 function NestedDemo() @{
+  const formatForDisplay = useFormatForDisplay()
   const { log } = useContext(ActivityContext)
   const [showComments, setShowComments] = useState(true)
   useHotkey('Mod+S', () => log('document', 'Document saved'))
   <section className="demo-section">
     <h2>Nested scopes</h2>
     <p>
-      The document and its comment box both register <Key hotkey="Mod+S" />.
+      The document and its comment box both register <kbd>{formatForDisplay('Mod+S')}</kbd>.
       The comment box is nested, so it wins while it is mounted. Hide it and
       the document handles the key again.
     </p>
@@ -180,34 +177,48 @@ function CommentBox() @{
 // enabled turns a scope off without unmounting it
 // ---------------------------------------------------------------------------
 
-const folders = ['Inbox', 'Archive', 'Spam'] as const
-type Folder = (typeof folders)[number]
-
 function TabsDemo() @{
-  const [current, setCurrent] = useState<Folder>('Inbox')
+  const formatForDisplay = useFormatForDisplay()
+  const [current, setCurrent] = useState('Inbox')
   useHotkey('Alt+[Digit1]', () => setCurrent('Inbox'))
   useHotkey('Alt+[Digit2]', () => setCurrent('Archive'))
   useHotkey('Alt+[Digit3]', () => setCurrent('Spam'))
   <section className="demo-section">
     <h2>Enabled scopes</h2>
     <p>
-      All three folders stay mounted and register <Key hotkey="Alt+N" />. Only
+      All three folders stay mounted and register <kbd>{formatForDisplay('Alt+N')}</kbd>. Only
       the selected folder's provider is <code>enabled</code>, so the key adds
-      to that one. Switch with <Key hotkey="Alt+1" />, <Key hotkey="Alt+2" />,
-      and <Key hotkey="Alt+3" />.
+      to that one. Switch with <kbd>{formatForDisplay('Alt+1')}</kbd>, <kbd>{formatForDisplay('Alt+2')}</kbd>,
+      and <kbd>{formatForDisplay('Alt+3')}</kbd>.
     </p>
     <div className="folders">
-      @for (const name of folders; key name) {
-        <HotkeysProvider scope={name.toLowerCase()} enabled={current === name}>
-          <ScopeFrame scope={name.toLowerCase()} enabled={current === name}>
-            <FolderPane
-              name={name}
-              current={current === name}
-              onSelect={() => setCurrent(name)}
-            />
-          </ScopeFrame>
-        </HotkeysProvider>
-      }
+      <HotkeysProvider scope="inbox" enabled={current === 'Inbox'}>
+        <ScopeFrame scope="inbox" enabled={current === 'Inbox'}>
+          <FolderPane
+            name="Inbox"
+            current={current === 'Inbox'}
+            onSelect={() => setCurrent('Inbox')}
+          />
+        </ScopeFrame>
+      </HotkeysProvider>
+      <HotkeysProvider scope="archive" enabled={current === 'Archive'}>
+        <ScopeFrame scope="archive" enabled={current === 'Archive'}>
+          <FolderPane
+            name="Archive"
+            current={current === 'Archive'}
+            onSelect={() => setCurrent('Archive')}
+          />
+        </ScopeFrame>
+      </HotkeysProvider>
+      <HotkeysProvider scope="spam" enabled={current === 'Spam'}>
+        <ScopeFrame scope="spam" enabled={current === 'Spam'}>
+          <FolderPane
+            name="Spam"
+            current={current === 'Spam'}
+            onSelect={() => setCurrent('Spam')}
+          />
+        </ScopeFrame>
+      </HotkeysProvider>
     </div>
   </section>
 }
@@ -217,7 +228,7 @@ function FolderPane({
   current,
   onSelect,
 }: {
-  name: Folder
+  name: string
   current: boolean
   onSelect: () => void
 }) @{
@@ -240,11 +251,12 @@ function FolderPane({
 const allowOptions = ['global', 'palette'] as const
 
 function DialogDemo() @{
+  const formatForDisplay = useFormatForDisplay()
   const { log } = useContext(ActivityContext)
   const [open, setOpen] = useState(false)
   const [allow, setAllow] = useState<Array<string>>(['palette'])
   useHotkey('Alt+[KeyD]', () => setOpen(true))
-  const exclusive: ExclusiveOption = allow.length > 0 ? { allow } : true
+  const exclusive = allow.length > 0 ? { allow } : true
   <section className="demo-section">
     <h2>Exclusive scopes</h2>
     <p>
@@ -271,7 +283,7 @@ function DialogDemo() @{
       }
     </fieldset>
     <button onClick={() => setOpen(true)}>
-      Open dialog <Key hotkey="Alt+D" />
+      Open dialog <kbd>{formatForDisplay('Alt+D')}</kbd>
     </button>
     @if (open) {
       <HotkeysProvider scope="dialog" exclusive={exclusive}>
@@ -293,10 +305,11 @@ function Dialog({
   onClose,
   onSave,
 }: {
-  exclusive: ExclusiveOption
+  exclusive: HotkeysProviderProps['exclusive']
   onClose: () => void
   onSave: () => void
 }) @{
+  const formatForDisplay = useFormatForDisplay()
   useHotkey('Escape', onClose)
   useHotkey('Mod+S', onSave)
   <div className="backdrop" onClick={onClose}>
@@ -310,8 +323,8 @@ function Dialog({
       <ScopeFrame scope="dialog" exclusive={exclusive}>
         <h2>Exclusive dialog</h2>
         <p>
-          <Key hotkey="Mod+S" /> saves this dialog instead of the document.{' '}
-          <Key hotkey="Escape" /> closes it. The folder hotkeys are suspended,
+          <kbd>{formatForDisplay('Mod+S')}</kbd> saves this dialog instead of the document.{' '}
+          <kbd>{formatForDisplay('Escape')}</kbd> closes it. The folder hotkeys are suspended,
           and so is anything you did not allow above.
         </p>
         <HotkeysProvider scope="dialog-steps">
@@ -328,6 +341,7 @@ function Dialog({
 
 /** Nested in the exclusive scope, so it stays active without being allowed. */
 function Steps() @{
+  const formatForDisplay = useFormatForDisplay()
   const { log } = useContext(ActivityContext)
   const [step, setStep] = useState(1)
   useHotkey('Alt+[KeyN]', () => {
@@ -335,7 +349,7 @@ function Steps() @{
     log('dialog-steps', 'Next step')
   })
   <div className="panel">
-    Step {step} of 3. <Key hotkey="Alt+N" /> moves to the next step. It is in
+    Step {step} of 3. <kbd>{formatForDisplay('Alt+N')}</kbd> moves to the next step. It is in
     the nested <code>dialog-steps</code> scope, so it still works, and it takes
     the key from the suspended folders.
   </div>
@@ -347,12 +361,13 @@ function Steps() @{
 
 /** Registered under the root provider, so it is in the `global` scope. */
 function ActivityLog() @{
+  const formatForDisplay = useFormatForDisplay()
   const { entries, clear } = useContext(ActivityContext)
   useHotkey('Alt+[KeyL]', clear)
   <section className="demo-section">
     <h2>Activity</h2>
     <p>
-      <Key hotkey="Alt+L" /> clears the log. It is registered under the root
+      <kbd>{formatForDisplay('Alt+L')}</kbd> clears the log. It is registered under the root
       provider, so it is in the <code>global</code> scope.
     </p>
     <div className="log">
@@ -365,12 +380,6 @@ function ActivityLog() @{
       }
     </div>
   </section>
-}
-
-function Key({ hotkey }: { hotkey: Hotkey }) @{
-  const formatForDisplay = useFormatForDisplay()
-
-  <kbd>{formatForDisplay(hotkey)}</kbd>
 }
 
 const root = createRoot(document.getElementById('root')!)

@@ -1,20 +1,24 @@
 <script lang="ts">
-  import { HotkeysProvider, createHotkey } from '@tanstack/svelte-hotkeys'
-  import Key from './Key.svelte'
+  import {
+    HotkeysProvider,
+    createHotkey,
+    getFormatForDisplay,
+  } from '@tanstack/svelte-hotkeys'
   import ScopeFrame from './ScopeFrame.svelte'
   import Steps from './Steps.svelte'
+  import type { HotkeysProviderProps } from '@tanstack/svelte-hotkeys'
   import type { Attachment } from 'svelte/attachments'
-  import type { ExclusiveOption } from './activity.svelte'
 
   let {
     exclusive,
     onClose,
     onSave,
   }: {
-    exclusive: ExclusiveOption
+    exclusive: HotkeysProviderProps['exclusive']
     onClose: () => void
     onSave: () => void
   } = $props()
+  const formatForDisplay = getFormatForDisplay()
   createHotkey('Escape', () => onClose())
   createHotkey('Mod+S', () => onSave())
 
@@ -39,9 +43,10 @@
     <ScopeFrame scope="dialog" {exclusive}>
       <h2>Exclusive dialog</h2>
       <p>
-        <Key hotkey="Mod+S" /> saves this dialog instead of the document.
-        <Key hotkey="Escape" /> closes it. The folder hotkeys are suspended, and so
-        is anything you did not allow above.
+        <kbd>{formatForDisplay('Mod+S')}</kbd> saves this dialog instead of the
+        document.
+        <kbd>{formatForDisplay('Escape')}</kbd> closes it. The folder hotkeys are
+        suspended, and so is anything you did not allow above.
       </p>
       <HotkeysProvider scope="dialog-steps">
         <ScopeFrame scope="dialog-steps">
