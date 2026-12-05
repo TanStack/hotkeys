@@ -119,3 +119,5 @@ On a page with `dir="rtl"`, the browser displays many visible labels in reverse 
 ## Leave assistive technology its keys
 
 Screen readers use single keys in browse mode and handle them before the page sees them. NVDA, for example, moves by heading with `H` and by link with `K`. Use `Mod` chords for app-wide actions, and reserve single-key shortcuts for focused widgets or an opt-in setting. Avoid binding browser or system shortcuts such as `Mod+L` or `Mod+W`.
+
+See the [Accessibility example](../examples/accessibility) for each of these techniques on one page.
