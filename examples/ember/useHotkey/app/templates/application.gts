@@ -1,671 +1,453 @@
 import Component from '@glimmer/component'
 import { tracked } from '@glimmer/tracking'
-
+import { hash } from '@ember/helper'
 import { on } from '@ember/modifier'
-
-import { useFormatForDisplay, useHotkey, onHotkey } from '@tanstack/ember-hotkeys'
-import type {
-  Hotkey,
-  RegisterableHotkey,
-  HotkeyCallback,
-} from '@tanstack/ember-hotkeys'
 import { modifier } from 'ember-modifier'
+import {
+  onHotkey,
+  useFormatForDisplay,
+  useHotkey,
+} from '@tanstack/ember-hotkeys'
+import type { HotkeyCallback } from '@tanstack/ember-hotkeys'
 
-const autofocus = modifier((element: HTMLElement) => element.focus())
-
-class App extends Component {
+// Ember has no provider component. To set defaults for every hotkey, create
+// a scope with `createHotkeysScope({ hotkey: { ... } })` and use the helpers
+// it returns. Options passed to a helper override the scope's defaults.
+export default class App extends Component {
   formatForDisplay = useFormatForDisplay()
-  usage0 =
-    'onSave: HotkeyCallback = (_event, context) => {\n  if (context.kind === \'chord\') {\n    console.log(context.hotkey, context.parsedChord)\n  }\n}\n\n<template>\n  {{useHotkey "Mod+[KeyS]" this.onSave}}\n</template>'
-  usage1 = '{{useHotkey "Mod+K" this.increment requireReset=true}}'
-  usage2 =
-    '@tracked enabled = true\n\n<template>\n  {{useHotkey "Mod+E" this.runAction enabled=this.enabled}}\n</template>'
-  usage3 =
-    '{{useHotkey "Mod+1" this.openFirstTab}}\n{{useHotkey "Mod+[Digit2]" this.openSecondTab}}'
-  usage4 =
-    '{{useHotkey "Shift+ArrowUp" this.selectUp}}\n{{useHotkey "Alt+ArrowLeft" this.navigateBack}}\n{{useHotkey "Mod+Home" this.goToStart}}\n{{useHotkey "Control+PageUp" this.previousPage}}'
-  usage5 =
-    '{{useHotkey "Alt+F4" this.closeWindow}}\n{{useHotkey "Control+F5" this.hardRefresh}}\n{{useHotkey "Mod+F1" this.showHelp}}\n{{useHotkey "F12" this.openDevTools}}'
-  usage6 =
-    '{{useHotkey "Mod+Shift+S" this.saveAs}}\n{{useHotkey "Control+Alt+Shift+X" this.runAdvancedAction}}'
-  usage7 =
-    '{{useHotkey "Mod+Enter" this.submitForm}}\n{{useHotkey "Mod+Backspace" this.deleteWord}}\n{{useHotkey "Mod+Space" this.openPalette}}'
-  usage8 =
-    '<div {{onHotkey "Mod+B" this.sidebarAction}} tabindex="0">...</div>\n{{#if this.modalOpen}}\n  <div {{onHotkey "Escape" this.closeModal}} tabindex="0">...</div>\n{{/if}}\n<textarea {{onHotkey "Mod+S" this.saveEditor}}></textarea>'
-  @tracked lastHotkey: Hotkey | null = null
-  @tracked saveCount: number = 0
-  @tracked incrementCount: number = 0
-  @tracked enabled: boolean = true
-  @tracked activeTab: number = 1
-  @tracked navigationCount: number = 0
-  @tracked functionKeyCount: number = 0
-  @tracked multiModifierCount: number = 0
-  @tracked editingKeyCount: number = 0
-  @tracked modalOpen: boolean = false
-  @tracked editorContent: string = ''
-  @tracked sidebarShortcutCount: number = 0
-  @tracked modalShortcutCount: number = 0
-  @tracked editorShortcutCount: number = 0
-  toggleEnabled = () => (this.enabled = !this.enabled)
-  openModal = () => (this.modalOpen = true)
-  closeModal = () => (this.modalOpen = false)
-  stopClickPropagation = (e: Event) => e.stopPropagation()
-  updateEditor = (e: Event) =>
-    (this.editorContent = (e.currentTarget as HTMLInputElement).value)
-  onModKeyS: HotkeyCallback = (_event, context) => {
-    this.lastHotkey = context.hotkey
-    this.saveCount = this.saveCount + 1
-    console.log('Hotkey triggered:', context.hotkey)
+
+  // Chords as strings and objects
+  @tracked lastBasic = 'none'
+
+  // `hotkey` is the chord as registered, with `Mod` kept. `parsedChord` has
+  // `Mod` resolved for this platform: Meta on macOS, Control elsewhere.
+  // A helper can't tell its callback which kind of hotkey it has, so check
+  // `context.kind` before reading `parsedChord`.
+  showChord: HotkeyCallback = (_event, context) => {
     if (context.kind === 'chord') {
-      console.log('Parsed hotkey:', context.parsedChord)
+      this.lastBasic = `${context.hotkey} (modifiers: ${context.parsedChord.modifiers.join('+') || 'none'})`
     }
   }
-  onModK: HotkeyCallback = (_event, { hotkey }) => {
-    this.lastHotkey = hotkey
-    this.incrementCount = this.incrementCount + 1
+
+  // Fire once while held
+  @tracked resetCount = 0
+  countReset = () => this.resetCount++
+
+  // Fire on key release
+  @tracked previewShown = false
+  showPreview = () => (this.previewShown = true)
+  hidePreview = () => (this.previewShown = false)
+
+  // Turn hotkeys on and off
+  @tracked stateEnabled = true
+  @tracked eCount = 0
+  @tracked gCount = 0
+  toggleStateEnabled = (event: Event) =>
+    (this.stateEnabled = (event.target as HTMLInputElement).checked)
+  countE = () => this.eCount++
+  countG = () => this.gCount++
+
+  // Keeps the Mod+G checkbox element, so `enabled` can read it.
+  getterCheckbox: HTMLInputElement | undefined
+  storeGetterCheckbox = modifier((element: HTMLInputElement) => {
+    this.getterCheckbox = element
+  })
+
+  // A function is read on each key press, for state that Ember doesn't
+  // track. This one reads an uncontrolled checkbox, so toggling it doesn't
+  // re-render. Keep the function cheap: it runs on every key press.
+  isGEnabled = () => this.getterCheckbox?.checked ?? false
+
+  // Listen on one element
+  @tracked drawerOpen = false
+  @tracked panelCount = 0
+  @tracked drawerCount = 0
+  toggleDrawer = () => (this.drawerOpen = !this.drawerOpen)
+  countPanel = () => this.panelCount++
+  countDrawer = () => this.drawerCount++
+
+  // Typing in text fields
+  @tracked lastInputs = 'none'
+  // `context.hotkey` is typed as a chord or a sequence until `context.kind`
+  // narrows it.
+  showInputs: HotkeyCallback = (_event, context) => {
+    if (context.kind === 'chord') this.lastInputs = context.hotkey
   }
-  onModE: HotkeyCallback = (_event, { hotkey }) => {
-    this.lastHotkey = hotkey
-    alert('This hotkey can be toggled!')
+
+  // The browser's default action
+  @tracked lastPrevent = 'none'
+  showPrevent: HotkeyCallback = (_event, context) => {
+    if (context.kind === 'chord') this.lastPrevent = context.hotkey
   }
-  onMod1: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+1'
-    this.activeTab = 1
+
+  // Stop outer hotkeys
+  @tracked stopPanel = true
+  @tracked stopPanelCount = 0
+  @tracked stopPageCount = 0
+  toggleStopPanel = (event: Event) =>
+    (this.stopPanel = (event.target as HTMLInputElement).checked)
+  countStopPanel = () => this.stopPanelCount++
+  countStopPage = () => this.stopPageCount++
+
+  // Run before a widget's own handler
+  @tracked bubbleCount = 0
+  @tracked captureCount = 0
+  countBubble = () => this.bubbleCount++
+  countCapture = () => this.captureCount++
+  // Stands in for a component that handles keys itself.
+  stopEveryKey = (event: KeyboardEvent) => event.stopPropagation()
+
+  // Keys another listener already handled
+  @tracked bCount = 0
+  @tracked iCount = 0
+  countB = () => this.bCount++
+  countI = () => this.iCount++
+  // Stands in for a rich text editor that handles its own chords.
+  preventChords = (event: KeyboardEvent) => {
+    if (event.ctrlKey || event.metaKey) event.preventDefault()
   }
-  onModDigit2: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+[Digit2]'
-    this.activeTab = 2
-  }
-  onMod3: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+3'
-    this.activeTab = 3
-  }
-  onMod4: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+4'
-    this.activeTab = 4
-  }
-  onMod5: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+5'
-    this.activeTab = 5
-  }
-  onShiftArrowUp: HotkeyCallback = () => {
-    this.lastHotkey = 'Shift+ArrowUp'
-    this.navigationCount = this.navigationCount + 1
-  }
-  onShiftArrowDown: HotkeyCallback = () => {
-    this.lastHotkey = 'Shift+ArrowDown'
-    this.navigationCount = this.navigationCount + 1
-  }
-  onAltArrowLeft: HotkeyCallback = () => {
-    this.lastHotkey = 'Alt+ArrowLeft'
-    this.navigationCount = this.navigationCount + 1
-  }
-  onAltArrowRight: HotkeyCallback = () => {
-    this.lastHotkey = 'Alt+ArrowRight'
-    this.navigationCount = this.navigationCount + 1
-  }
-  onModHome: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+Home'
-    this.navigationCount = this.navigationCount + 1
-  }
-  onModEnd: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+End'
-    this.navigationCount = this.navigationCount + 1
-  }
-  onControlPageUp: HotkeyCallback = () => {
-    this.lastHotkey = 'Control+PageUp'
-    this.navigationCount = this.navigationCount + 1
-  }
-  onControlPageDown: HotkeyCallback = () => {
-    this.lastHotkey = 'Control+PageDown'
-    this.navigationCount = this.navigationCount + 1
-  }
-  onAltF4: HotkeyCallback = () => {
-    this.lastHotkey = 'Alt+F4'
-    this.functionKeyCount = this.functionKeyCount + 1
-    alert('Alt+F4 pressed (normally closes window)')
-  }
-  onControlF5: HotkeyCallback = () => {
-    this.lastHotkey = 'Control+F5'
-    this.functionKeyCount = this.functionKeyCount + 1
-  }
-  onModF1: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+F1'
-    this.functionKeyCount = this.functionKeyCount + 1
-  }
-  onShiftF10: HotkeyCallback = () => {
-    this.lastHotkey = 'Shift+F10'
-    this.functionKeyCount = this.functionKeyCount + 1
-  }
-  onModShiftS: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+Shift+S'
-    this.multiModifierCount = this.multiModifierCount + 1
-  }
-  onModShiftZ: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+Shift+Z'
-    this.multiModifierCount = this.multiModifierCount + 1
-  }
-  get rawSelectAll(): RegisterableHotkey {
-    return { key: 'A', ctrl: true, alt: true }
-  }
-  selectAll: HotkeyCallback = () => {
-    this.lastHotkey = 'Control+Alt+A'
-    this.multiModifierCount = this.multiModifierCount + 1
-  }
-  onControlShiftN: HotkeyCallback = () => {
-    this.lastHotkey = 'Control+Shift+N'
-    this.multiModifierCount = this.multiModifierCount + 1
-  }
-  onModAltT: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+Alt+T'
-    this.multiModifierCount = this.multiModifierCount + 1
-  }
-  onControlAltShiftX: HotkeyCallback = () => {
-    this.lastHotkey = 'Control+Alt+Shift+X'
-    this.multiModifierCount = this.multiModifierCount + 1
-  }
-  onModEnter: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+Enter'
-    this.editingKeyCount = this.editingKeyCount + 1
-  }
-  onShiftEnter: HotkeyCallback = () => {
-    this.lastHotkey = 'Shift+Enter'
-    this.editingKeyCount = this.editingKeyCount + 1
-  }
-  onModBackspace: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+Backspace'
-    this.editingKeyCount = this.editingKeyCount + 1
-  }
-  onModDelete: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+Delete'
-    this.editingKeyCount = this.editingKeyCount + 1
-  }
-  onControlTab: HotkeyCallback = () => {
-    this.lastHotkey = 'Control+Tab'
-    this.editingKeyCount = this.editingKeyCount + 1
-  }
-  onShiftTab: HotkeyCallback = () => {
-    this.lastHotkey = 'Shift+Tab'
-    this.editingKeyCount = this.editingKeyCount + 1
-  }
-  onModSpace: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+Space'
-    this.editingKeyCount = this.editingKeyCount + 1
-  }
-  get escape(): RegisterableHotkey {
-    return { key: 'Escape' }
-  }
-  resetCounters: HotkeyCallback = () => {
-    this.lastHotkey = null
-    this.saveCount = 0
-    this.incrementCount = 0
-    this.navigationCount = 0
-    this.functionKeyCount = 0
-    this.multiModifierCount = 0
-    this.editingKeyCount = 0
-    this.activeTab = 1
-  }
-  onF12: HotkeyCallback = () => {
-    this.lastHotkey = 'F12'
-    this.functionKeyCount = this.functionKeyCount + 1
-  }
-  onModBSidebar: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+B'
-    this.sidebarShortcutCount = this.sidebarShortcutCount + 1
-    alert(
-      'Sidebar shortcut triggered! This only works when the sidebar area is focused.',
-    )
-  }
-  onModNSidebar: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+N'
-    this.sidebarShortcutCount = this.sidebarShortcutCount + 1
-  }
-  onEscapeModal: HotkeyCallback = () => {
-    this.lastHotkey = 'Escape'
-    this.modalShortcutCount = this.modalShortcutCount + 1
-    this.modalOpen = false
-  }
-  onModEnterModal: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+Enter'
-    this.modalShortcutCount = this.modalShortcutCount + 1
-    alert('Modal submit shortcut!')
-  }
-  onModSEditor: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+S'
-    this.editorShortcutCount = this.editorShortcutCount + 1
-    alert(
-      `Editor content saved: "${this.editorContent.substring(0, 50)}${this.editorContent.length > 50 ? '...' : ''}"`,
-    )
-  }
-  onModEditor: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+/'
-    this.editorShortcutCount = this.editorShortcutCount + 1
-    this.editorContent = this.editorContent + '\n// Comment added via shortcut'
-  }
-  onModKEditor: HotkeyCallback = () => {
-    this.lastHotkey = 'Mod+K'
-    this.editorShortcutCount = this.editorShortcutCount + 1
-    this.editorContent = ''
-  }
-  onJ: HotkeyCallback = () => {
-    this.lastHotkey = 'J'
-    this.editorShortcutCount = this.editorShortcutCount + 1
-  }
+
+  // Duplicate hotkeys
+  @tracked yCount = 0
+  @tracked uCount = 0
+  countY = () => this.yCount++
+  countU = () => this.uCount++
 
   <template>
-    {{useHotkey 'Mod+[KeyS]' this.onModKeyS}}
-    {{useHotkey 'Mod+K' this.onModK requireReset=true}}
-    {{useHotkey 'Mod+E' this.onModE enabled=this.enabled}}
-    {{useHotkey 'Mod+1' this.onMod1}}
-    {{useHotkey 'Mod+[Digit2]' this.onModDigit2}}
-    {{useHotkey 'Mod+3' this.onMod3}}
-    {{useHotkey 'Mod+4' this.onMod4}}
-    {{useHotkey 'Mod+5' this.onMod5}}
-    {{useHotkey 'Shift+ArrowUp' this.onShiftArrowUp}}
-    {{useHotkey 'Shift+ArrowDown' this.onShiftArrowDown}}
-    {{useHotkey 'Alt+ArrowLeft' this.onAltArrowLeft}}
-    {{useHotkey 'Alt+ArrowRight' this.onAltArrowRight}}
-    {{useHotkey 'Mod+Home' this.onModHome}}
-    {{useHotkey 'Mod+End' this.onModEnd}}
-    {{useHotkey 'Control+PageUp' this.onControlPageUp}}
-    {{useHotkey 'Control+PageDown' this.onControlPageDown}}
-    {{useHotkey 'Alt+F4' this.onAltF4}}
-    {{useHotkey 'Control+F5' this.onControlF5}}
-    {{useHotkey 'Mod+F1' this.onModF1}}
-    {{useHotkey 'Shift+F10' this.onShiftF10}}
-    {{useHotkey 'Mod+Shift+S' this.onModShiftS}}
-    {{useHotkey 'Mod+Shift+Z' this.onModShiftZ}}
-    {{useHotkey this.rawSelectAll this.selectAll}}
-    {{useHotkey 'Control+Shift+N' this.onControlShiftN}}
-    {{useHotkey 'Mod+Alt+T' this.onModAltT}}
-    {{useHotkey 'Control+Alt+Shift+X' this.onControlAltShiftX}}
-    {{useHotkey 'Mod+Enter' this.onModEnter}}
-    {{useHotkey 'Shift+Enter' this.onShiftEnter}}
-    {{useHotkey 'Mod+Backspace' this.onModBackspace}}
-    {{useHotkey 'Mod+Delete' this.onModDelete}}
-    {{useHotkey 'Control+Tab' this.onControlTab}}
-    {{useHotkey 'Shift+Tab' this.onShiftTab}}
-    {{useHotkey 'Mod+Space' this.onModSpace}}
-    {{useHotkey this.escape this.resetCounters}}
-    {{useHotkey 'F12' this.onF12}}
-
-    {{useHotkey 'J' this.onJ}}
     <div class='app'>
       <header>
         <h1>useHotkey</h1>
         <p>
-          Register keyboard shortcuts with callback context containing the hotkey
-          and parsed hotkey information.
+          useHotkey registers one hotkey while the helper is rendered. Each
+          section below shows one way to write a hotkey or one of its options.
         </p>
       </header>
 
       <main>
         <section class='demo-section'>
-          <h2>Basic Hotkey</h2>
+          <h2>Chords as strings and objects</h2>
+          {{! Mod+S would open the browser's Save dialog. A matched hotkey
+              calls preventDefault by default, so the dialog stays closed.
+              `meta` doesn't change matching. The devtools and cheat sheets
+              read it. }}
+          {{useHotkey
+            'Mod+S'
+            this.showChord
+            meta=(hash name='Save' description='Save the document')
+          }}
+          {{! Function keys, arrow keys, and named keys use their event.key
+              names. To match a key by position instead, write its code:
+              'Mod+[KeyS]'. }}
+          {{useHotkey 'F2' this.showChord}}
+          {{useHotkey 'Alt+ArrowUp' this.showChord}}
+          {{useHotkey 'Escape' this.showChord}}
+          {{! The same chord as an object, for chords built from data such as
+              modifier checkboxes. `hotkey` reports it as the string
+              'Mod+Shift+S'. }}
+          {{useHotkey (hash key='S' mod=true shift=true) this.showChord}}
           <p>
             Press
-            <kbd>{{this.formatForDisplay 'Mod+[KeyS]'}}</kbd>
-            to trigger the physical S position
+            <kbd>{{this.formatForDisplay 'Mod+S'}}</kbd>,
+            <kbd>{{this.formatForDisplay 'F2'}}</kbd>,
+            <kbd>{{this.formatForDisplay 'Alt+ArrowUp'}}</kbd>,
+            <kbd>{{this.formatForDisplay 'Escape'}}</kbd>, or
+            <kbd>{{this.formatForDisplay 'Mod+Shift+S'}}</kbd>. The last one is
+            written as an object.
           </p>
-          <div class='counter'>Save triggered: {{this.saveCount}}x</div>
-          <pre class='code-block'>{{this.usage0}}</pre>
+          <p role='status' class='info-box'>Last fired: {{this.lastBasic}}</p>
+          <p class='hint'>
+            For a hotkey per platform or more than one hotkey per action, see
+            the useHotkey-alternates example. For sequences such as G then H,
+            see useHotkey-sequences.
+          </p>
         </section>
 
         <section class='demo-section'>
-          <h2>With requireReset</h2>
+          <h2>Fire once while held</h2>
+          {{! Chords only. Without requireReset, holding Mod+K fires again on
+              every key repeat. With it, Mod+K fires once until you release a
+              key. }}
+          {{useHotkey 'Mod+K' this.countReset requireReset=true}}
           <p>
             Hold
-            <kbd>{{this.formatForDisplay 'Mod+K'}}</kbd>
-            — only increments once until you release all keys
+            <kbd>{{this.formatForDisplay 'Mod+K'}}</kbd>. The count goes up
+            once per press, not on every key repeat.
           </p>
-          <div class='counter'>Increment: {{this.incrementCount}}</div>
-          <p class='hint'>
-            This prevents repeated triggering while holding the keys down. Release
-            all keys to allow re-triggering.
-          </p>
-          <pre class='code-block'>{{this.usage1}}</pre>
+          <p role='status' class='info-box'>Mod+K: {{this.resetCount}}</p>
         </section>
 
         <section class='demo-section'>
-          <h2>Conditional Hotkey</h2>
+          <h2>Fire on key release</h2>
+          {{! Hold Mod+P to show the preview. The keydown hotkey shows it, and
+              the keyup hotkey hides it when you release P or Mod. The two
+              don't conflict because their eventType differs. A keyup hotkey
+              still calls preventDefault on the keydown, so the print dialog
+              doesn't open. }}
+          {{useHotkey 'Mod+P' this.showPreview}}
+          {{useHotkey 'Mod+P' this.hidePreview eventType='keyup'}}
+          <p>
+            Hold
+            <kbd>{{this.formatForDisplay 'Mod+P'}}</kbd>
+            to show the preview. Release it to hide the preview.
+          </p>
+          <p role='status' class='info-box'>{{if
+              this.previewShown
+              'Preview shown'
+              'Preview hidden'
+            }}</p>
+        </section>
+
+        <section class='demo-section'>
+          <h2>Turn hotkeys on and off</h2>
+          {{! A disabled hotkey stays registered and visible in the devtools.
+              It doesn't call preventDefault, so the browser handles Mod+E. }}
+          {{useHotkey 'Mod+E' this.countE enabled=this.stateEnabled}}
+          {{! isGEnabled is a function, read on each key press. }}
+          {{useHotkey 'Mod+G' this.countG enabled=this.isGEnabled}}
           <p>
             <kbd>{{this.formatForDisplay 'Mod+E'}}</kbd>
-            is currently
-            <strong>{{if this.enabled 'enabled' 'disabled'}}</strong>
+            reads
+            <code>enabled</code>
+            from a tracked property.
+            <kbd>{{this.formatForDisplay 'Mod+G'}}</kbd>
+            reads it from a function on each key press.
           </p>
-          <button {{on 'click' this.toggleEnabled}}>
-            {{if this.enabled 'Disable' 'Enable'}}
-            Hotkey
-          </button>
-          <pre class='code-block'>{{this.usage2}}</pre>
+          <label class='control'>
+            <input
+              type='checkbox'
+              checked={{this.stateEnabled}}
+              {{on 'change' this.toggleStateEnabled}}
+            />
+            Enable Mod+E
+          </label>
+          <label class='control'>
+            <input type='checkbox' checked {{this.storeGetterCheckbox}} />
+            Enable Mod+G
+          </label>
+          <p role='status' class='info-box'>Mod+E: {{this.eCount}}, Mod+G: {{this.gCount}}</p>
         </section>
 
         <section class='demo-section'>
-          <h2>Number Key Combinations</h2>
+          <h2>Listen on one element</h2>
           <p>
-            Tab 2 uses the physical number-row position (
-            <code>Mod+[Digit2]</code>), even when that key produces a different
-            character. The other tabs follow logical digits.
+            Click the panel or the drawer, then press
+            <kbd>{{this.formatForDisplay 'Enter'}}</kbd>. Each has its own
+            hotkey.
           </p>
-          <div class='hotkey-grid'>
-            <div>
-              <kbd>{{this.formatForDisplay 'Mod+1'}}</kbd>
-              → Tab 1
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Mod+[Digit2]'}}</kbd>
-              → Tab 2
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Mod+3'}}</kbd>
-              → Tab 3
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Mod+4'}}</kbd>
-              → Tab 4
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Mod+5'}}</kbd>
-              → Tab 5
-            </div>
-          </div>
-          <div class='counter'>Active Tab: {{this.activeTab}}</div>
-          <pre class='code-block'>{{this.usage3}}</pre>
-        </section>
-
-        <section class='demo-section'>
-          <h2>Navigation Key Combinations</h2>
-          <p>Selection and navigation shortcuts:</p>
-          <div class='hotkey-grid'>
-            <div>
-              <kbd>{{this.formatForDisplay 'Shift+ArrowUp'}}</kbd>
-              — Select up
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Shift+ArrowDown'}}</kbd>
-              — Select down
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Alt+ArrowLeft'}}</kbd>
-              — Navigate back
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Alt+ArrowRight'}}</kbd>
-              — Navigate forward
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Mod+Home'}}</kbd>
-              — Go to start
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Mod+End'}}</kbd>
-              — Go to end
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Control+PageUp'}}</kbd>
-              — Previous page
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Control+PageDown'}}</kbd>
-              — Next page
-            </div>
-          </div>
-          <div class='counter'>
-            Navigation triggered:
-            {{this.navigationCount}}x
-          </div>
-          <pre class='code-block'>{{this.usage4}}</pre>
-        </section>
-
-        <section class='demo-section'>
-          <h2>Function Key Combinations</h2>
-          <p>System and application shortcuts:</p>
-          <div class='hotkey-grid'>
-            <div>
-              <kbd>{{this.formatForDisplay 'Alt+F4'}}</kbd>
-              — Close window
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Control+F5'}}</kbd>
-              — Hard refresh
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Mod+F1'}}</kbd>
-              — Help
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Shift+F10'}}</kbd>
-              — Context menu
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'F12'}}</kbd>
-              — DevTools
-            </div>
-          </div>
-          <div class='counter'>
-            Function keys triggered:
-            {{this.functionKeyCount}}x
-          </div>
-          <pre class='code-block'>{{this.usage5}}</pre>
-        </section>
-
-        <section class='demo-section'>
-          <h2>Multi-Modifier Combinations</h2>
-          <p>Complex shortcuts with multiple modifiers:</p>
-          <div class='hotkey-grid'>
-            <div>
-              <kbd>{{this.formatForDisplay 'Mod+Shift+S'}}</kbd>
-              — Save As
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Mod+Shift+Z'}}</kbd>
-              — Redo
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Control+Alt+A'}}</kbd>
-              — Special action
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Control+Shift+N'}}</kbd>
-              — New incognito
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Mod+Alt+T'}}</kbd>
-              — Toggle theme
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Control+Alt+Shift+X'}}</kbd>
-              — Triple modifier
-            </div>
-          </div>
-          <div class='counter'>
-            Multi-modifier triggered:
-            {{this.multiModifierCount}}x
-          </div>
-          <pre class='code-block'>{{this.usage6}}</pre>
-        </section>
-
-        <section class='demo-section'>
-          <h2>Editing Key Combinations</h2>
-          <p>Text editing and form shortcuts:</p>
-          <div class='hotkey-grid'>
-            <div>
-              <kbd>{{this.formatForDisplay 'Mod+Enter'}}</kbd>
-              — Submit form
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Shift+Enter'}}</kbd>
-              — New line
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Mod+Backspace'}}</kbd>
-              — Delete word
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Mod+Delete'}}</kbd>
-              — Delete forward
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Control+Tab'}}</kbd>
-              — Next tab
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Shift+Tab'}}</kbd>
-              — Previous field
-            </div>
-            <div>
-              <kbd>{{this.formatForDisplay 'Mod+Space'}}</kbd>
-              — Toggle
-            </div>
-          </div>
-          <div class='counter'>
-            Editing keys triggered:
-            {{this.editingKeyCount}}x
-          </div>
-          <pre class='code-block'>{{this.usage7}}</pre>
-        </section>
-
-        {{#if this.lastHotkey}}<div class='info-box'>
-            <strong>Last triggered:</strong>
-            {{this.formatForDisplay this.lastHotkey}}
-          </div>{{/if}}
-
-        <p class='hint'>
-          Press
-          <kbd>Escape</kbd>
-          to reset all counters
-        </p>
-
-        <section class='demo-section scoped-section'>
-          <h2>Scoped Keyboard Shortcuts</h2>
-          <p>
-            Attach shortcuts to a DOM element with the
-            <code>onHotkey</code>
-            modifier. This allows different shortcuts to work in different parts of
-            your application.
-          </p>
-
-          <div class='scoped-grid'>
-
+          <div class='target-grid'>
+            {{! The onHotkey modifier listens on its element. An element only
+                gets key events while it or something inside it has focus, so
+                the panel has tabindex 0. Enter does nothing elsewhere. }}
             <div
-              class='scoped-area'
-              {{onHotkey 'Mod+B' this.onModBSidebar}}
-              {{onHotkey 'Mod+N' this.onModNSidebar}}
-              tabindex={{0}}
+              tabindex='0'
+              class='target-area'
+              {{onHotkey 'Enter' this.countPanel}}
             >
-              <h3>Sidebar (Scoped Area)</h3>
-              <p>Click here to focus, then try:</p>
-              <div class='hotkey-list'>
-                <div>
-                  <kbd>{{this.formatForDisplay 'Mod+B'}}</kbd>
-                  — Trigger sidebar action
-                </div>
-                <div>
-                  <kbd>{{this.formatForDisplay 'Mod+N'}}</kbd>
-                  — New item
-                </div>
-              </div>
-              <div class='counter'>
-                Sidebar shortcuts:
-                {{this.sidebarShortcutCount}}x
-              </div>
-              <p class='hint'>
-                These shortcuts only work when this sidebar area is focused or
-                contains focus.
-              </p>
+              Panel
             </div>
-
-            <div class='scoped-area'>
-              <h3>Modal Dialog</h3>
-              <button {{on 'click' this.openModal}}>Open Modal</button>
-              {{#if this.modalOpen}}<div
-                  class='modal-overlay'
-                  {{on 'click' this.closeModal}}
+            <div>
+              <button
+                type='button'
+                aria-expanded={{if this.drawerOpen 'true' 'false'}}
+                {{on 'click' this.toggleDrawer}}
+              >
+                Toggle drawer
+              </button>
+              {{! The modifier registers the drawer's Enter when the element
+                  renders and unregisters it when the element is removed. Each
+                  element gets its own Enter, so the two don't conflict. }}
+              {{#if this.drawerOpen}}
+                <div
+                  tabindex='0'
+                  class='target-area'
+                  {{onHotkey 'Enter' this.countDrawer}}
                 >
-                  <div
-                    class='modal-content'
-                    {{onHotkey 'Escape' this.onEscapeModal}}
-                    {{onHotkey 'Mod+Enter' this.onModEnterModal}}
-                    {{autofocus}}
-                    tabindex={{0}}
-                    {{on 'click' this.stopClickPropagation}}
-                  >
-                    <h3>Modal Dialog (Scoped)</h3>
-                    <p>Try these shortcuts while modal is open:</p>
-                    <div class='hotkey-list'>
-                      <div>
-                        <kbd>{{this.formatForDisplay 'Escape'}}</kbd>
-                        — Close modal
-                      </div>
-                      <div>
-                        <kbd>{{this.formatForDisplay 'Mod+Enter'}}</kbd>
-                        — Submit
-                      </div>
-                    </div>
-                    <div class='counter'>
-                      Modal shortcuts:
-                      {{this.modalShortcutCount}}x
-                    </div>
-                    <p class='hint'>
-                      These shortcuts only work when the modal is open and focused.
-                      The Escape key here won't conflict with the global Escape
-                      handler.
-                    </p>
-                    <button {{on 'click' this.closeModal}}>Close</button>
-                  </div>
-                </div>{{/if}}
-            </div>
-
-            <div class='scoped-area'>
-              <h3>Text Editor (Scoped)</h3>
-              <p>Focus the editor below and try:</p>
-              <div class='hotkey-list'>
-                <div>
-                  <kbd>{{this.formatForDisplay 'Mod+S'}}</kbd>
-                  — Save editor content
+                  Drawer
                 </div>
-                <div>
-                  <kbd>{{this.formatForDisplay 'Mod+/'}}</kbd>
-                  — Add comment
-                </div>
-                <div>
-                  <kbd>{{this.formatForDisplay 'Mod+K'}}</kbd>
-                  — Clear editor
-                </div>
-                <div>
-                  <kbd>J</kbd>
-                  — Single key (test ignoreInputs)
-                </div>
-              </div>
-              <textarea
-                {{onHotkey 'Mod+S' this.onModSEditor}}
-                {{onHotkey 'Mod+/' this.onModEditor}}
-                {{onHotkey 'Mod+K' this.onModKEditor}}
-                class='scoped-editor'
-                value={{this.editorContent}}
-                {{on 'input' this.updateEditor}}
-                placeholder='Focus here and try the shortcuts above...'
-                rows={{8}}
-              ></textarea>
-              <div class='counter'>
-                Editor shortcuts:
-                {{this.editorShortcutCount}}x
-              </div>
-              <p class='hint'>
-                These shortcuts only work when the editor is focused. Notice that
-                <kbd>{{this.formatForDisplay 'Mod+S'}}</kbd>
-                here doesn't conflict with the global
-                <kbd>{{this.formatForDisplay 'Mod+S'}}</kbd>
-                shortcut.
-              </p>
+              {{/if}}
             </div>
           </div>
+          <p role='status' class='info-box'>Panel: {{this.panelCount}}, drawer: {{this.drawerCount}}</p>
+        </section>
 
-          <pre class='code-block'>{{this.usage8}}</pre>
+        <section class='demo-section'>
+          <h2>Typing in text fields</h2>
+          {{! The default ignoreInputs: 'auto' decides from the hotkey. A key
+              that types or edits text, such as N, Shift+N, Alt+N, or an arrow
+              key, is skipped while a text field has focus, so N types into
+              the field. }}
+          {{useHotkey 'N' this.showInputs}}
+          {{! With 'auto', Control and Meta chords, Escape, and function keys
+              fire in text fields too, because they type nothing. }}
+          {{useHotkey 'Mod+Enter' this.showInputs}}
+          {{! true skips text fields for every hotkey. Mod+A then selects the
+              field's text, and selects nothing on the rest of the page. }}
+          {{useHotkey 'Mod+A' this.showInputs ignoreInputs=true}}
+          {{! false fires in text fields too. 'auto' would skip Shift+Enter
+              there. }}
+          {{useHotkey 'Shift+Enter' this.showInputs ignoreInputs=false}}
+          <p>
+            Press
+            <kbd>{{this.formatForDisplay 'N'}}</kbd>,
+            <kbd>{{this.formatForDisplay 'Mod+Enter'}}</kbd>,
+            <kbd>{{this.formatForDisplay 'Mod+A'}}</kbd>, and
+            <kbd>{{this.formatForDisplay 'Shift+Enter'}}</kbd>
+            on the page, then in the text field. In the field, N types and
+            Mod+A selects the text.
+          </p>
+          <label class='control'>
+            Text field
+            <input type='text' />
+          </label>
+          <p role='status' class='info-box'>Last fired: {{this.lastInputs}}</p>
+        </section>
+
+        <section class='demo-section'>
+          <h2>The browser's default action</h2>
+          <p>
+            Type 1, 2, and 3 in the field. Only 2 types, because the hotkeys
+            for 1 and 3 call
+            <code>preventDefault</code>. The hotkey for 3 is disabled, so it
+            doesn't fire.
+          </p>
+          <label class='control'>
+            Digits
+            {{! These hotkeys listen on the text field. A hotkey on a field
+                always gets its keys, whatever ignoreInputs says. By default a
+                matched hotkey calls preventDefault, so 1 doesn't type.
+                preventDefault=false lets the browser act too, so 2 fires the
+                hotkey and types. A disabled hotkey normally leaves the key to
+                the browser. 'always' keeps calling preventDefault while the
+                hotkey is disabled, so 3 doesn't type and the callback doesn't
+                run. }}
+            <input
+              type='text'
+              {{onHotkey '1' this.showPrevent}}
+              {{onHotkey '2' this.showPrevent preventDefault=false}}
+              {{onHotkey
+                '3'
+                this.showPrevent
+                enabled=false
+                preventDefault='always'
+              }}
+            />
+          </label>
+          <p role='status' class='info-box'>Last fired: {{this.lastPrevent}}</p>
+        </section>
+
+        <section class='demo-section'>
+          <h2>Stop outer hotkeys</h2>
+          {{useHotkey 'Mod+D' this.countStopPage}}
+          <p>
+            The panel and the page each have a
+            <kbd>{{this.formatForDisplay 'Mod+D'}}</kbd>
+            hotkey. Click the panel and press it, then turn off stopping and
+            press it again.
+          </p>
+          <label class='control'>
+            <input
+              type='checkbox'
+              checked={{this.stopPanel}}
+              {{on 'change' this.toggleStopPanel}}
+            />
+            Stop propagation in the panel
+          </label>
+          {{! With focus inside the panel, its hotkey runs before the page's
+              hotkey for the same key. stopPropagation=true, the default,
+              stops the event there, so the page's Mod+D doesn't fire. With
+              false, both fire. }}
+          <div
+            tabindex='0'
+            class='target-area'
+            {{onHotkey
+              'Mod+D'
+              this.countStopPanel
+              stopPropagation=this.stopPanel
+            }}
+          >
+            Panel
+          </div>
+          <p role='status' class='info-box'>Panel: {{this.stopPanelCount}}, page: {{this.stopPageCount}}</p>
+        </section>
+
+        <section class='demo-section'>
+          <h2>Run before a widget's own handler</h2>
+          {{! Hotkeys listen in the bubble phase, after the focused element's
+              own handlers. The widget below calls stopPropagation on every
+              key, so Mod+ArrowUp never reaches the page while the widget has
+              focus. }}
+          {{useHotkey 'Mod+ArrowUp' this.countBubble}}
+          {{! capture=true runs the hotkey on the way down, before the
+              widget's handler. With the default stopPropagation=true, the
+              widget then doesn't see Mod+ArrowDown at all. }}
+          {{useHotkey 'Mod+ArrowDown' this.countCapture capture=true}}
+          <p>
+            Click the widget, which stops every key from reaching the page.
+            Then press
+            <kbd>{{this.formatForDisplay 'Mod+ArrowUp'}}</kbd>
+            and
+            <kbd>{{this.formatForDisplay 'Mod+ArrowDown'}}</kbd>. Only the
+            capture hotkey fires.
+          </p>
+          <div tabindex='0' class='target-area' {{on 'keydown' this.stopEveryKey}}>
+            Widget
+          </div>
+          <p role='status' class='info-box'>Bubble: {{this.bubbleCount}}, capture: {{this.captureCount}}</p>
+        </section>
+
+        <section class='demo-section'>
+          <h2>Keys another listener already handled</h2>
+          {{! The editor below calls preventDefault on its Control and Meta
+              chords, as rich text editors do for Mod+B. With
+              ignoreDefaultPrevented=true, the hotkey skips a key press that
+              another listener already prevented. }}
+          {{useHotkey 'Mod+B' this.countB ignoreDefaultPrevented=true}}
+          {{! By default a hotkey fires even when the key was already
+              prevented. }}
+          {{useHotkey 'Mod+I' this.countI}}
+          <p>
+            Click the editor and press
+            <kbd>{{this.formatForDisplay 'Mod+B'}}</kbd>
+            and
+            <kbd>{{this.formatForDisplay 'Mod+I'}}</kbd>. The editor prevents
+            both, so only Mod+I fires. Outside the editor, both fire.
+          </p>
+          <div
+            tabindex='0'
+            class='target-area'
+            {{on 'keydown' this.preventChords}}
+          >
+            Editor
+          </div>
+          <p role='status' class='info-box'>Mod+B: {{this.bCount}}, Mod+I: {{this.iCount}}</p>
+        </section>
+
+        <section class='demo-section'>
+          <h2>Duplicate hotkeys</h2>
+          {{! Two registrations of the same hotkey on the same target both
+              run. conflictBehavior is checked when the second one registers,
+              so set it on each registration that may register second. 'allow'
+              registers both silently. }}
+          {{useHotkey 'Mod+Y' this.countY conflictBehavior='allow'}}
+          {{useHotkey 'Mod+Y' this.countY conflictBehavior='allow'}}
+          {{! The default, 'warn', also registers both, and logs
+              "[hotkeys] 'Mod+U' is already registered" in development. This
+              example triggers that warning on purpose. 'error' throws when
+              the second one registers instead. }}
+          {{useHotkey 'Mod+U' this.countU}}
+          {{useHotkey 'Mod+U' this.countU}}
+          <p>
+            <kbd>{{this.formatForDisplay 'Mod+Y'}}</kbd>
+            and
+            <kbd>{{this.formatForDisplay 'Mod+U'}}</kbd>
+            are each registered twice, so one press runs two callbacks. Mod+U
+            uses the default
+            <code>conflictBehavior</code>, so the console shows a warning for
+            it in development.
+          </p>
+          <p role='status' class='info-box'>Mod+Y: {{this.yCount}}, Mod+U: {{this.uCount}}</p>
         </section>
       </main>
-
     </div>
   </template>
 }
-export default App

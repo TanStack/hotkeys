@@ -1,16 +1,9 @@
 <script lang="ts">
   import { createHotkey } from '@tanstack/svelte-hotkeys'
-  import { getActivity } from './activity.svelte'
 
-  const activity = getActivity()
-  let comments = $state(0)
-  createHotkey('Mod+S', () => {
-    comments++
-    activity.log('comments', 'Comment posted')
-  })
+  let { onPost }: { onPost: () => void } = $props()
+  // Only this one runs while both are active, because `comments` is nested.
+  createHotkey('Mod+S', () => onPost())
 </script>
 
-<div class="panel">
-  <strong>Comments</strong>
-  <p>{comments} posted</p>
-</div>
+<div class="panel">Comment box</div>

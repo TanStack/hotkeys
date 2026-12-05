@@ -5,418 +5,195 @@ import { TanStackDevtools } from '@tanstack/solid-devtools'
 import {
   HotkeysProvider,
   createFormatForDisplay,
-  createHotkey,
   createHotkeyRegistrations,
   createHotkeys,
+  defineHotkey,
 } from '@tanstack/solid-hotkeys'
 import { hotkeysDevtoolsPlugin } from '@tanstack/solid-hotkeys-devtools'
-import { For, Show, createSignal } from 'solid-js'
+import { For, createSignal } from 'solid-js'
 import './index.css'
 
-function App() {
-  const [lastSequence, setLastSequence] = createSignal<string | null>(null)
-  const [history, setHistory] = createSignal<Array<string>>([])
-  const [helloSequenceEnabled, setHelloSequenceEnabled] = createSignal(true)
-  const addToHistory = (action: string) => {
-    setLastSequence(action)
-    setHistory((h) => [...h.slice(-9), action])
-  }
+const devtoolsPlugins = [hotkeysDevtoolsPlugin()]
 
+function App() {
+  const formatForDisplay = createFormatForDisplay()
+  const [lastCommand, setLastCommand] = createSignal('none')
+  const [vimEnabled, setVimEnabled] = createSignal(true)
+  const [arrows, setArrows] = createSignal({ konami: 0, side: 0, steps: 0 })
+
+  // Arrays are sequences, and chords can share the list. The second argument
+  // holds options for every item: `timeout` reaches only the sequences, so
+  // the Shift+G chord ignores it. A sequence of letters counts as a
+  // character-key shortcut, so the checkbox gives users a way to turn the
+  // list off. The shared options are an accessor so they follow the signal.
+  createHotkeys(
+    [
+      {
+        hotkey: ['G', 'G'],
+        callback: () => setLastCommand('Go to top'),
+        options: { meta: { name: 'Go to top' } },
+      },
+      {
+        hotkey: 'Shift+G',
+        callback: () => setLastCommand('Go to bottom'),
+        options: { meta: { name: 'Go to bottom' } },
+      },
+      {
+        hotkey: ['D', 'D'],
+        callback: () => setLastCommand('Delete line'),
+        options: { meta: { name: 'Delete line' } },
+      },
+      {
+        hotkey: ['D', 'W'],
+        callback: () => setLastCommand('Delete word'),
+        options: { meta: { name: 'Delete word' } },
+      },
+      {
+        hotkey: ['C', 'I', 'W'],
+        callback: () => setLastCommand('Change inner word'),
+        options: { meta: { name: 'Change inner word' } },
+      },
+    ],
+    () => ({ timeout: 1500, enabled: vimEnabled() }),
+  )
+
+  // createHotkeys gives every array item one type that fits any hotkey, so
+  // an item's callback `context` can be a chord or a sequence. defineHotkey
+  // types one definition by its hotkey and returns it unchanged. This hotkey
+  // is a sequence, so `context.parsedSequence` needs no kind check, and
+  // `requireReset` would be a type error because it applies only to chords.
+  const konami = defineHotkey({
+    hotkey: ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'],
+    callback: (_event, context) =>
+      setArrows((a) => ({
+        ...a,
+        konami: a.konami + 1,
+        steps: context.parsedSequence.length,
+      })),
+    // Allow 2 seconds between steps instead of the default 1 second.
+    options: { timeout: 2000, meta: { name: 'Konami code' } },
+  })
+
+  // A defined hotkey and an inline item can share one array.
   createHotkeys([
-    {
-      hotkey: ['G', 'G'],
-      callback: () => addToHistory('gg \u2192 Go to top'),
-      options: {
-        meta: {
-          name: 'Go to top',
-          description: 'Scroll to the beginning of the document',
-        },
-      },
-    },
-    {
-      hotkey: ['Shift+G'],
-      callback: () => addToHistory('G \u2192 Go to bottom'),
-      options: {
-        meta: {
-          name: 'Go to bottom',
-          description: 'Scroll to the end of the document',
-        },
-      },
-    },
-    {
-      hotkey: ['D', 'D'],
-      callback: () => addToHistory('dd \u2192 Delete line'),
-      options: {
-        meta: {
-          name: 'Delete line',
-          description: 'Delete the current line',
-        },
-      },
-    },
-    {
-      hotkey: ['Y', 'Y'],
-      callback: () => addToHistory('yy \u2192 Yank (copy) line'),
-      options: {
-        meta: {
-          name: 'Yank line',
-          description: 'Copy the current line to clipboard',
-        },
-      },
-    },
-    {
-      hotkey: ['D', 'W'],
-      callback: () => addToHistory('dw \u2192 Delete word'),
-      options: {
-        meta: {
-          name: 'Delete word',
-          description: 'Delete from cursor to end of word',
-        },
-      },
-    },
-    {
-      hotkey: ['C', 'I', 'W'],
-      callback: () => addToHistory('ciw \u2192 Change inner word'),
-      options: {
-        meta: {
-          name: 'Change inner word',
-          description: 'Delete word under cursor and enter insert mode',
-        },
-      },
-    },
-    {
-      hotkey: ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'],
-      callback: () =>
-        addToHistory('\u2191\u2191\u2193\u2193 \u2192 Konami code (partial)'),
-      options: {
-        timeout: 1500,
-        meta: {
-          name: 'Konami code',
-          description: 'Partial Konami code using arrow keys',
-        },
-      },
-    },
+    konami,
     {
       hotkey: ['ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight'],
-      callback: () =>
-        addToHistory('\u2190\u2192\u2190\u2192 \u2192 Side to side!'),
-      options: {
-        timeout: 1500,
-        meta: {
-          name: 'Side to side',
-          description: 'Left-right-left-right arrow pattern',
-        },
-      },
-    },
-    {
-      hotkey: ['H', 'E', 'L', 'L', 'O'],
-      callback: () => addToHistory('hello \u2192 Hello World!'),
-      options: {
-        get enabled() {
-          return helloSequenceEnabled()
-        },
-        meta: {
-          name: 'Hello',
-          description: 'Spell out hello to trigger',
-        },
-      },
-    },
-    {
-      hotkey: ['Shift+R', 'Shift+T'],
-      callback: () =>
-        addToHistory('\u21E7R \u21E7T \u2192 Chained Shift+letter (2 steps)'),
-      options: {
-        meta: {
-          name: 'Chained Shift',
-          description: 'Two consecutive Shift+letter chords',
-        },
-      },
+      callback: () => setArrows((a) => ({ ...a, side: a.side + 1 })),
+      options: { meta: { name: 'Side to side' } },
     },
   ])
 
-  // Clear history with Escape
-  createHotkey('Escape', () => {
-    setLastSequence(null)
-    setHistory([])
-  })
+  // Every registration on the page. Sequence views also carry
+  // matchedStepCount, the steps pressed so far in the current attempt.
+  const registrations = createHotkeyRegistrations()
 
   return (
     <div class="app">
       <header>
         <h1>Sequences with createHotkeys</h1>
         <p>
-          Register many multi-key sequences in one primitive (like Vim
-          commands). Keys must be pressed within the timeout window (default:
-          1000ms).
+          Register several sequences, such as Vim commands, in one createHotkeys
+          call. Each key must follow the previous one within the timeout.
         </p>
       </header>
 
       <main>
         <section class="demo-section">
-          <h2>Vim-Style Commands</h2>
-          <table class="sequence-table">
+          <h2>Vim-style commands</h2>
+          <label>
+            <input
+              type="checkbox"
+              checked={vimEnabled()}
+              onChange={(e) => setVimEnabled(e.currentTarget.checked)}
+            />{' '}
+            Enable Vim commands
+          </label>
+          <p>
+            Press <kbd>{formatForDisplay(['G', 'G'])}</kbd>,{' '}
+            <kbd>{formatForDisplay('Shift+G')}</kbd>,{' '}
+            <kbd>{formatForDisplay(['D', 'D'])}</kbd>,{' '}
+            <kbd>{formatForDisplay(['D', 'W'])}</kbd>, or{' '}
+            <kbd>{formatForDisplay(['C', 'I', 'W'])}</kbd>, with up to 1.5
+            seconds between keys.
+          </p>
+          <p role="status">Last command: {lastCommand()}</p>
+        </section>
+
+        <section class="demo-section">
+          <h2>Check one definition with defineHotkey</h2>
+          <p>
+            Press{' '}
+            <kbd>
+              {formatForDisplay([
+                'ArrowUp',
+                'ArrowUp',
+                'ArrowDown',
+                'ArrowDown',
+              ])}
+            </kbd>{' '}
+            or{' '}
+            <kbd>
+              {formatForDisplay([
+                'ArrowLeft',
+                'ArrowRight',
+                'ArrowLeft',
+                'ArrowRight',
+              ])}
+            </kbd>
+            .
+          </p>
+          <p role="status">
+            Konami code: {arrows().konami}
+            {arrows().steps > 0 && ` (${arrows().steps} steps)`}, Side to side:{' '}
+            {arrows().side}
+          </p>
+        </section>
+
+        <section class="demo-section">
+          <h2>List the registrations</h2>
+          <p role="status">{registrations().length} hotkeys registered</p>
+          <table class="registrations-table">
             <thead>
               <tr>
-                <th>Sequence</th>
-                <th>Action</th>
+                <th>Hotkey</th>
+                <th>Name</th>
+                <th>Progress</th>
+                <th>Fired</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>
-                  <kbd>g</kbd> <kbd>g</kbd>
-                </td>
-                <td>Go to top</td>
-              </tr>
-              <tr>
-                <td>
-                  <kbd>G</kbd> (Shift+G)
-                </td>
-                <td>Go to bottom</td>
-              </tr>
-              <tr>
-                <td>
-                  <kbd>d</kbd> <kbd>d</kbd>
-                </td>
-                <td>Delete line</td>
-              </tr>
-              <tr>
-                <td>
-                  <kbd>y</kbd> <kbd>y</kbd>
-                </td>
-                <td>Yank (copy) line</td>
-              </tr>
-              <tr>
-                <td>
-                  <kbd>d</kbd> <kbd>w</kbd>
-                </td>
-                <td>Delete word</td>
-              </tr>
-              <tr>
-                <td>
-                  <kbd>c</kbd> <kbd>i</kbd> <kbd>w</kbd>
-                </td>
-                <td>Change inner word</td>
-              </tr>
+              <For each={registrations()}>
+                {(reg) => (
+                  <tr>
+                    <td>
+                      <kbd>{formatForDisplay(reg.hotkey)}</kbd>
+                    </td>
+                    <td>{reg.options.meta?.name}</td>
+                    <td>
+                      {reg.kind === 'sequence'
+                        ? `${reg.matchedStepCount} of ${reg.hotkey.length}`
+                        : 'chord'}
+                    </td>
+                    <td>{reg.triggerCount}</td>
+                  </tr>
+                )}
+              </For>
             </tbody>
           </table>
         </section>
-
-        <section class="demo-section">
-          <h2>Fun Sequences</h2>
-          <div class="fun-sequences">
-            <div class="sequence-card">
-              <h3>Konami Code (Partial)</h3>
-              <p>
-                <kbd>{'\u2191'}</kbd> <kbd>{'\u2191'}</kbd>{' '}
-                <kbd>{'\u2193'}</kbd> <kbd>{'\u2193'}</kbd>
-              </p>
-              <span class="hint">Use arrow keys within 1.5 seconds</span>
-            </div>
-            <div class="sequence-card">
-              <h3>Side to Side</h3>
-              <p>
-                <kbd>{'\u2190'}</kbd> <kbd>{'\u2192'}</kbd>{' '}
-                <kbd>{'\u2190'}</kbd> <kbd>{'\u2192'}</kbd>
-              </p>
-              <span class="hint">Arrow keys within 1.5 seconds</span>
-            </div>
-            <div class="sequence-card">
-              <h3>Spell It Out</h3>
-              <p>
-                <kbd>h</kbd> <kbd>e</kbd> <kbd>l</kbd> <kbd>l</kbd> <kbd>o</kbd>
-              </p>
-              <span class="hint">Type "hello" quickly</span>
-              <p class="sequence-toggle-status">
-                This sequence is{' '}
-                <strong>
-                  {helloSequenceEnabled() ? 'enabled' : 'disabled'}
-                </strong>
-                .
-              </p>
-              <button
-                type="button"
-                onClick={() => setHelloSequenceEnabled(!helloSequenceEnabled())}
-              >
-                {helloSequenceEnabled() ? 'Disable' : 'Enable'} sequence
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <Show when={lastSequence()}>
-          <div class="info-box success">
-            <strong>Triggered:</strong> {lastSequence()}
-          </div>
-        </Show>
-
-        <section class="demo-section">
-          <h2>Input handling</h2>
-          <p>
-            Sequences are not detected when typing in text inputs, textareas,
-            selects, or contenteditable elements. Button-type inputs (
-            <code>type="button"</code>, <code>submit</code>, <code>reset</code>)
-            still receive sequences. Focus the input below and try <kbd>g</kbd>{' '}
-            <kbd>g</kbd> or <kbd>h</kbd>
-            <kbd>e</kbd>
-            <kbd>l</kbd>
-            <kbd>l</kbd>
-            <kbd>o</kbd> — nothing will trigger. Click outside to try again.
-          </p>
-          <input
-            type="text"
-            class="demo-input"
-            placeholder="Focus here \u2013 sequences won't trigger while typing..."
-          />
-        </section>
-
-        <section class="demo-section">
-          <h2>Chained Shift+letter sequences</h2>
-          <p>
-            Each step is a chord: hold <kbd>Shift</kbd> and press a letter. You
-            can press <kbd>Shift</kbd> alone between steps—those modifier-only
-            presses do not reset progress, so the next chord still counts.
-          </p>
-          <table class="sequence-table">
-            <thead>
-              <tr>
-                <th>Sequence</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <kbd>Shift</kbd>+<kbd>r</kbd> then <kbd>Shift</kbd>+
-                  <kbd>t</kbd>
-                </td>
-                <td>Chained Shift+letter (2 steps)</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-
-        <RegistrationsViewer />
-
-        <section class="demo-section">
-          <h2>Usage</h2>
-          <pre class="code-block">{`import { createHotkeys, createHotkeyRegistrations } from '@tanstack/solid-hotkeys'
-
-function VimEditor() {
-  createHotkeys([
-    {
-      hotkey: ['G', 'G'],
-      callback: () => scrollToTop(),
-      options: { meta: { name: 'Go to top', description: 'Scroll to top' } },
-    },
-    {
-      hotkey: ['C', 'I', 'W'],
-      callback: () => changeInnerWord(),
-      options: { meta: { name: 'Change inner word' } },
-    },
-  ])
-
-  // Introspect all registrations
-  const registrations = createHotkeyRegistrations()
-  // registrations()[0].options.meta?.name → 'Go to top'
-  // registrations()[0].triggerCount → 3
-}`}</pre>
-        </section>
-
-        <Show when={history().length > 0}>
-          <section class="demo-section">
-            <h2>History</h2>
-            <ul class="history-list">
-              <For each={history()}>{(item) => <li>{item}</li>}</For>
-            </ul>
-            <button onClick={() => setHistory([])}>Clear History</button>
-          </section>
-        </Show>
-
-        <p class="hint">
-          Press <kbd>Escape</kbd> to clear history
-        </p>
       </main>
 
-      <TanStackDevtools plugins={[hotkeysDevtoolsPlugin()]} />
+      <TanStackDevtools plugins={devtoolsPlugins} />
     </div>
   )
 }
 
-// ---------------------------------------------------------------------------
-// Live registrations viewer using createHotkeyRegistrations
-// ---------------------------------------------------------------------------
-
-function RegistrationsViewer() {
-  const formatForDisplay = createFormatForDisplay()
-  const registrations = createHotkeyRegistrations()
-
-  return (
-    <section class="demo-section">
-      <h2>Live Registrations (createHotkeyRegistrations)</h2>
-      <p>
-        This table is rendered from <code>createHotkeyRegistrations()</code> — a
-        reactive view of every registered hotkey, chords and sequences. Progress
-        and trigger counts update in real-time.
-      </p>
-      <table class="registrations-table">
-        <thead>
-          <tr>
-            <th>Hotkey</th>
-            <th>Name</th>
-            <th>Description</th>
-            <th>Progress</th>
-            <th>Enabled</th>
-            <th>Triggers</th>
-          </tr>
-        </thead>
-        <tbody>
-          <For each={registrations()}>
-            {(reg) => (
-              <tr>
-                <td>
-                  <kbd>{formatForDisplay(reg.hotkey)}</kbd>
-                </td>
-                <td>{reg.options.meta?.name ?? '\u2014'}</td>
-                <td class="description-cell">
-                  {reg.options.meta?.description ?? '\u2014'}
-                </td>
-                <td>
-                  {reg.kind === 'sequence'
-                    ? `${reg.matchedStepCount}/${reg.hotkey.length}`
-                    : '\u2014'}
-                </td>
-                <td>
-                  <span
-                    class={
-                      reg.options.enabled !== false ? 'status-on' : 'status-off'
-                    }
-                  >
-                    {reg.options.enabled !== false ? 'yes' : 'no'}
-                  </span>
-                </td>
-                <td class="trigger-count">{reg.triggerCount}</td>
-              </tr>
-            )}
-          </For>
-          <Show when={registrations().length === 0}>
-            <tr>
-              <td colspan={6} class="hint">
-                No hotkeys registered
-              </td>
-            </tr>
-          </Show>
-        </tbody>
-      </table>
-    </section>
-  )
-}
-
-const root = document.getElementById('root')!
 render(
   () => (
     <HotkeysProvider>
       <App />
     </HotkeysProvider>
   ),
-  root,
+  document.getElementById('root')!,
 )

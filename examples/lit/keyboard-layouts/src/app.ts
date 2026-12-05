@@ -1,4 +1,8 @@
-import { FormatForDisplayController, hotkey } from '@tanstack/lit-hotkeys'
+import {
+  FormatForDisplayController,
+  KeyboardLayoutController,
+  hotkey,
+} from '@tanstack/lit-hotkeys'
 import { LitElement, css, html, unsafeCSS } from 'lit'
 import { customElement, state } from 'lit/decorators.js'
 import appStyles from './index.css?raw'
@@ -12,26 +16,6 @@ declare module '@tanstack/lit-hotkeys' {
     keys: UsKeys | GermanKeys
   }
 }
-
-const usage = `import { hotkey } from '@tanstack/lit-hotkeys'
-import type { GermanKeys, UsKeys } from '@tanstack/lit-hotkeys'
-
-declare module '@tanstack/lit-hotkeys' {
-  interface Register {
-    keys: UsKeys | GermanKeys
-  }
-}
-
-class MyEditor extends LitElement {
-  @hotkey('Mod+Ö') // OK
-  toggleComment() {}
-
-  @hotkey('Mod+[') // OK, because UsKeys is listed
-  outdent() {}
-
-  @hotkey('Mod+Ñ') // Type error: Spanish isn't registered
-  search() {}
-}`
 
 @customElement('my-app')
 export class MyApp extends LitElement {
@@ -54,71 +38,127 @@ export class MyApp extends LitElement {
     unsafeCSS(appStyles),
   ]
 
-  @state() private lastFired = ''
+  @state() private germanFired = 'none'
+  @state() private everyLayoutFired = 'none'
+  @state() private physicalFired = 'none'
+  @state() private layout = 'us'
 
+  // Labels physical keys such as `[KeyW]` with the character the user's
+  // keyboard layout types there, once the browser reports the layout.
   private formatForDisplay = new FormatForDisplayController(this)
+  // `keyboardLayout: false` stops this formatter from asking the browser for
+  // the layout. Lit has no provider, so the last section uses this second
+  // controller. Without it, a label with no `layoutMap` shows the browser's
+  // layout, as in the sections above.
+  private formatWithOwnLayout = new FormatForDisplayController(this, {
+    keyboardLayout: false,
+  })
+  // The browser's layout as a map from physical code to character, such as
+  // KeyQ to 'a' on French AZERTY. `null` until it loads, and always `null`
+  // in Firefox and Safari, which don't report a layout.
+  private keyboardLayout = new KeyboardLayoutController(this)
 
   // These type-check because German keys are registered above.
   @hotkey('Mod+Ö')
   toggleComment() {
-    this.lastFired = 'Toggle comment'
+    this.germanFired = 'Toggle comment'
   }
 
   @hotkey('Mod+Shift+Ä')
   addAnnotation() {
-    this.lastFired = 'Add annotation'
+    this.germanFired = 'Add annotation'
   }
 
   @hotkey('ß')
   toggleSidebar() {
-    this.lastFired = 'Toggle sidebar'
+    this.germanFired = 'Toggle sidebar'
   }
 
   @hotkey('§')
   showSections() {
-    this.lastFired = 'Show sections'
+    this.germanFired = 'Show sections'
   }
 
   // A to Z, 0 to 9, named keys, and physical codes type-check under every
-  // registration, and fire on every layout.
+  // registration. Letters match by the character typed, so Mod+K fires on
+  // the key labeled K on any Latin layout.
   @hotkey('Mod+K')
   openCommandPalette() {
-    this.lastFired = 'Open command palette'
+    this.everyLayoutFired = 'Open command palette'
   }
 
-  @hotkey('Alt+[Digit1]')
-  goToFirstTab() {
-    this.lastFired = 'Go to the first tab'
+  @hotkey('Mod+Enter')
+  send() {
+    this.everyLayoutFired = 'Send'
   }
 
   @hotkey('Escape')
-  clear() {
-    this.lastFired = ''
+  dismiss() {
+    this.everyLayoutFired = 'Dismiss'
+  }
+
+  // A physical code in brackets matches a key position, not a character.
+  // `[KeyW]` is the key at the US W position, which types Z on French
+  // AZERTY, so WASD movement stays in the same place on every keyboard.
+  @hotkey('[KeyW]')
+  moveUp() {
+    this.physicalFired = 'Move up'
+  }
+
+  @hotkey('[KeyA]')
+  moveLeft() {
+    this.physicalFired = 'Move left'
+  }
+
+  @hotkey('[KeyS]')
+  moveDown() {
+    this.physicalFired = 'Move down'
+  }
+
+  @hotkey('[KeyD]')
+  moveRight() {
+    this.physicalFired = 'Move right'
+  }
+
+  // Mod+Z would undo in a focused text field. The US Z position types Y on
+  // German QWERTZ, so the label reads Ctrl+Y there.
+  @hotkey('Mod+[KeyZ]')
+  undo() {
+    this.physicalFired = 'Undo'
   }
 
   render() {
     const formatForDisplay = this.formatForDisplay.format
+    const formatWithOwnLayout = this.formatWithOwnLayout.format
+    const layoutMap = this.keyboardLayout.value
+    // Any `{ get(code) }` object works as a layout map. Codes it leaves out
+    // keep their US label.
+    const ownLayoutMap =
+      this.layout === 'fr'
+        ? new Map([
+            ['KeyQ', 'a'],
+            ['KeyA', 'q'],
+            ['KeyW', 'z'],
+            ['KeyZ', 'w'],
+          ])
+        : this.layout === 'de'
+          ? new Map([
+              ['KeyY', 'z'],
+              ['KeyZ', 'y'],
+            ])
+          : undefined
 
     return html`
       <div class="app">
         <header>
           <h1>Keyboard Layouts</h1>
           <p>
-            Registering a layout lets hotkey strings accept the keys it types,
-            such as Ö and ß. It changes types only: these hotkeys match the same
-            way without it.
+            Type hotkeys with keys from other layouts, match keys by position,
+            and label them with the characters on the user's keyboard.
           </p>
         </header>
 
         <main>
-          <p role="status" class="note">
-            ${
-              this.lastFired
-                ? `Last fired: ${this.lastFired}`
-                : 'Press a hotkey below.'
-            }
-          </p>
-
           <section class="demo-section">
             <h2>German keys</h2>
             <p class="note">
@@ -138,6 +178,7 @@ export class MyApp extends LitElement {
                 <kbd>${formatForDisplay('§')}</kbd> Show sections
               </div>
             </div>
+            <p role="status">Last fired: ${this.germanFired}</p>
           </section>
 
           <section class="demo-section">
@@ -147,18 +188,102 @@ export class MyApp extends LitElement {
                 <kbd>${formatForDisplay('Mod+K')}</kbd> Open command palette
               </div>
               <div class="hotkey-row">
-                <kbd>${formatForDisplay('Alt+[Digit1]')}</kbd> Go to the first
-                tab
+                <kbd>${formatForDisplay('Mod+Enter')}</kbd> Send
               </div>
               <div class="hotkey-row">
-                <kbd>${formatForDisplay('Escape')}</kbd> Clear
+                <kbd>${formatForDisplay('Escape')}</kbd> Dismiss
               </div>
             </div>
+            <p role="status">Last fired: ${this.everyLayoutFired}</p>
           </section>
 
           <section class="demo-section">
-            <h2>Usage</h2>
-            <pre class="code-block">${usage}</pre>
+            <h2>Physical keys</h2>
+            <p class="note">
+              These labels show the characters on your keyboard. On French
+              AZERTY, the movement keys read Z Q S D.
+            </p>
+            <div class="hotkey-list">
+              <div class="hotkey-row">
+                <kbd>${formatForDisplay('[KeyW]')}</kbd> Move up
+              </div>
+              <div class="hotkey-row">
+                <kbd>${formatForDisplay('[KeyA]')}</kbd> Move left
+              </div>
+              <div class="hotkey-row">
+                <kbd>${formatForDisplay('[KeyS]')}</kbd> Move down
+              </div>
+              <div class="hotkey-row">
+                <kbd>${formatForDisplay('[KeyD]')}</kbd> Move right
+              </div>
+              <div class="hotkey-row">
+                <kbd>${formatForDisplay('Mod+[KeyZ]')}</kbd> Undo
+              </div>
+            </div>
+            <p role="status">Last fired: ${this.physicalFired}</p>
+          </section>
+
+          <section class="demo-section">
+            <h2>On-screen keyboard</h2>
+            <p class="note">
+              ${
+                layoutMap
+                  ? 'The top letter row of your keyboard layout.'
+                  : 'No layout from the browser, so this is the US top row.'
+              }
+            </p>
+            <p role="status">
+              Top row:
+              ${[
+                'KeyQ',
+                'KeyW',
+                'KeyE',
+                'KeyR',
+                'KeyT',
+                'KeyY',
+                'KeyU',
+                'KeyI',
+                'KeyO',
+                'KeyP',
+              ].map(
+                // Falls back to the US letter, the code without `Key`.
+                (code) =>
+                  html`<kbd
+                    >${(layoutMap?.get(code) ?? code.slice(3)).toUpperCase()}</kbd
+                  > `,
+              )}
+            </p>
+          </section>
+
+          <section class="demo-section">
+            <h2>Supply your own layout</h2>
+            <p class="note">
+              When your app stores the user's layout, pass it as
+              <code>layoutMap</code>. These are the physical keys from above.
+              This section's formatter sets <code>keyboardLayout: false</code>,
+              so US QWERTY shows US keys whatever your keyboard is.
+            </p>
+            <label>
+              Keyboard layout
+              <select
+                .value=${this.layout}
+                @change=${(e: Event) =>
+                  (this.layout = (e.target as HTMLSelectElement).value)}
+              >
+                <option value="us">US QWERTY</option>
+                <option value="fr">French AZERTY</option>
+                <option value="de">German QWERTZ</option>
+              </select>
+            </label>
+            <p role="status">
+              Move:
+              ${formatWithOwnLayout('[KeyW]', { layoutMap: ownLayoutMap })}
+              ${formatWithOwnLayout('[KeyA]', { layoutMap: ownLayoutMap })}
+              ${formatWithOwnLayout('[KeyS]', { layoutMap: ownLayoutMap })}
+              ${formatWithOwnLayout('[KeyD]', { layoutMap: ownLayoutMap })}.
+              Undo:
+              ${formatWithOwnLayout('Mod+[KeyZ]', { layoutMap: ownLayoutMap })}
+            </p>
           </section>
         </main>
       </div>

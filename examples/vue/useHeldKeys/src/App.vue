@@ -1,118 +1,177 @@
 <script setup lang="ts">
 import { TanStackDevtools } from '@tanstack/vue-devtools'
 import {
-  HotkeysProvider,
   useFormatForDisplay,
   useHeldKeyCodes,
   useHeldKeys,
+  useHotkey,
+  useHotkeyHint,
 } from '@tanstack/vue-hotkeys'
 import { HotkeysDevtoolsPanel } from '@tanstack/vue-hotkeys-devtools'
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 
-const formatForDisplay = useFormatForDisplay()
-
-const heldKeys = useHeldKeys()
-const heldCodes = useHeldKeyCodes()
-const history = ref<Array<string>>([])
 const plugins = [{ name: 'TanStack Hotkeys', component: HotkeysDevtoolsPanel }]
 
+const formatForDisplay = useFormatForDisplay()
+// Held keys in press order, such as ['Shift', 'A']. Updates on every keydown
+// and keyup, and empties when the window loses focus.
+const heldKeys = useHeldKeys()
+// Each held key's physical `event.code`, such as { Shift: 'ShiftLeft' }.
+const heldCodes = useHeldKeyCodes()
+
+const history = ref<Array<string>>([])
+const lastAction = ref('none')
+const boldEnabled = ref(true)
+
+// Once every key is released, records the most keys held at once, such as
+// 'Shift + Control + A', and keeps the last 10.
+let mostHeld: Array<string> = []
 watch(heldKeys, (keys) => {
-  if (keys.length > 0) {
-    const combo = keys
-      .map((key) => formatForDisplay({ key }, { useSymbols: true }))
-      .join(' + ')
-    history.value =
-      history.value[history.value.length - 1] !== combo
-        ? [...history.value.slice(-9), combo]
-        : history.value
-  }
+  if (keys.length > mostHeld.length) mostHeld = keys
+  if (keys.length > 0 || mostHeld.length === 0) return
+  const combination = mostHeld.join(' + ')
+  mostHeld = []
+  history.value = [...history.value.slice(-9), combination]
 })
 
-const usageCode = `import { useHeldKeys } from '@tanstack/vue-hotkeys'
+// Mod+S would open the browser's Save dialog. A matched hotkey calls
+// `preventDefault` by default, so the page handles it instead.
+useHotkey('Mod+S', () => (lastAction.value = 'Save'))
+// While `enabled` is false, Mod+B doesn't fire, and its hint stays hidden.
+useHotkey('Mod+B', () => (lastAction.value = 'Bold'), { enabled: boldEnabled })
+useHotkey('Mod+Shift+E', () => (lastAction.value = 'Export'))
+useHotkey('Mod+Shift+A', () => (lastAction.value = 'Archive'))
 
-function KeyDisplay() {
-  const heldKeys = useHeldKeys()
+// True while the user holds Mod, and the Mod+S above can fire. The hint
+// registers nothing: it reads the held keys and the registrations.
+const showSaveHint = useHotkeyHint('Mod+S')
+// False while Bold is disabled, even with Mod held, because no enabled
+// registration of Mod+B can fire.
+const showBoldHint = useHotkeyHint('Mod+B')
+// True while the user holds Mod, Shift, or both. Holding a modifier the
+// hotkey doesn't use, such as Alt, hides it.
+const showExportHint = useHotkeyHint('Mod+Shift+E')
+// With `exact: true`, only Mod and Shift held together show the hint.
+// Without it, Mod or Shift alone would show it, as for Export.
+const showArchiveHint = useHotkeyHint('Mod+Shift+A', { exact: true })
 
-  return (
-    <div>
-      Currently pressed: {heldKeys.join(' + ') || 'None'}
-    </div>
-  )
-}`
+const shownHints = computed(() =>
+  [
+    showSaveHint.value && 'Save',
+    showBoldHint.value && 'Bold',
+    showExportHint.value && 'Export',
+    showArchiveHint.value && 'Archive',
+  ].filter(Boolean),
+)
 </script>
 
 <template>
-  <HotkeysProvider>
-    <div class="app">
-      <header>
-        <h1>useHeldKeys</h1>
+  <div class="app">
+    <header>
+      <h1>useHeldKeys</h1>
+      <p>
+        Track which keys the user is holding, and show a hotkey's label only
+        while its modifiers are held.
+      </p>
+    </header>
+
+    <main>
+      <section class="demo-section">
+        <h2>Held keys</h2>
         <p>
-          Returns an array of all currently pressed keys. Useful for displaying
-          key combinations or building custom shortcut recording.
+          Hold <kbd>Shift</kbd> + <kbd>Control</kbd> + <kbd>A</kbd>, or press
+          several letters at once, then release them one by one.
         </p>
-      </header>
+        <div class="key-display" aria-hidden="true">
+          <!-- `{ key }` formats a raw `event.key` value, such as 'Control' as
+               ⌃ on macOS. -->
+          <kbd v-for="key in heldKeys" :key="key" class="large">
+            {{ formatForDisplay({ key }) }}
+          </kbd>
+        </div>
+        <p role="status">
+          {{
+            heldKeys.length > 0
+              ? `Held: ${heldKeys.join(' + ')}`
+              : 'No keys held'
+          }}
+        </p>
+      </section>
 
-      <main>
-        <section class="demo-section">
-          <h2>Currently Held Keys</h2>
-          <div class="key-display">
-            <template v-if="heldKeys.length > 0">
-              <template v-for="(key, index) in heldKeys" :key="key">
-                <span v-if="index > 0" class="plus">+</span>
-                <kbd class="large">
-                  {{ formatForDisplay({ key }, { useSymbols: true }) }}
-                  <small
-                    v-if="heldCodes[key] && heldCodes[key] !== key"
-                    class="code-label"
-                  >
-                    {{ heldCodes[key] }}
-                  </small>
-                </kbd>
-              </template>
-            </template>
-            <span v-else class="placeholder">Press any keys...</span>
-          </div>
-          <div class="stats">
-            Keys held: <strong>{{ heldKeys.length }}</strong>
-          </div>
-        </section>
+      <section class="demo-section">
+        <h2>Held key codes</h2>
+        <p>
+          The physical key behind each held key. Left and right
+          <kbd>Shift</kbd> both hold <code>Shift</code>, with different codes.
+        </p>
+        <p role="status">
+          {{
+            heldKeys.length > 0
+              ? heldKeys.map((key) => `${key}: ${heldCodes[key]}`).join(', ')
+              : 'No keys held'
+          }}
+        </p>
+      </section>
 
-        <section class="demo-section">
-          <h2>Usage</h2>
-          <pre class="code-block">{{ usageCode }}</pre>
-        </section>
+      <section class="demo-section">
+        <h2>Hotkey hints</h2>
+        <p>
+          Hold <kbd>{{ formatForDisplay('Mod') }}</kbd>, <kbd>Shift</kbd>, or
+          both to see which shortcuts they lead to.
+        </p>
+        <div class="toolbar">
+          <button @click="lastAction = 'Save'">
+            Save <kbd v-if="showSaveHint">{{ formatForDisplay('Mod+S') }}</kbd>
+          </button>
+          <button @click="lastAction = 'Bold'">
+            Bold <kbd v-if="showBoldHint">{{ formatForDisplay('Mod+B') }}</kbd>
+          </button>
+          <button @click="lastAction = 'Export'">
+            Export
+            <kbd v-if="showExportHint">{{
+              formatForDisplay('Mod+Shift+E')
+            }}</kbd>
+          </button>
+          <button @click="lastAction = 'Archive'">
+            Archive
+            <kbd v-if="showArchiveHint">{{
+              formatForDisplay('Mod+Shift+A')
+            }}</kbd>
+          </button>
+        </div>
+        <label>
+          <input v-model="boldEnabled" type="checkbox" />
+          Enable Bold
+        </label>
+        <p>Last action: {{ lastAction }}</p>
+        <p role="status">
+          {{
+            shownHints.length > 0
+              ? `Hints shown: ${shownHints.join(', ')}`
+              : 'Hints shown: none'
+          }}
+        </p>
+      </section>
 
-        <section class="demo-section">
-          <h2>Try These Combinations</h2>
-          <ul>
-            <li>Hold <kbd>Shift</kbd> + <kbd>Control</kbd> + <kbd>A</kbd></li>
-            <li>Press multiple letter keys at once</li>
-            <li>Hold modifiers and watch them appear</li>
-            <li>Release keys one by one</li>
-          </ul>
-        </section>
+      <section class="demo-section">
+        <h2>Recent combinations</h2>
+        <p>
+          Each entry is the most keys you held at once, added when you release
+          them all.
+        </p>
+        <p role="status">
+          Recorded {{ history.length }}
+          {{ history.length === 1 ? 'combination' : 'combinations' }}
+        </p>
+        <ol class="history-list">
+          <li v-for="(combination, i) in history" :key="i">
+            {{ combination }}
+          </li>
+        </ol>
+        <button @click="history = []">Clear history</button>
+      </section>
+    </main>
 
-        <section class="demo-section">
-          <h2>Recent Combinations</h2>
-          <ul v-if="history.length > 0" class="history-list">
-            <li v-for="(combo, index) in history" :key="index">{{ combo }}</li>
-          </ul>
-          <p v-else class="placeholder">Press some key combinations...</p>
-          <button @click="history = []">Clear History</button>
-        </section>
-
-        <section class="demo-section">
-          <h2>Use Cases</h2>
-          <ul>
-            <li>Building a keyboard shortcut recorder</li>
-            <li>Displaying currently held keys to users</li>
-            <li>Debugging keyboard input</li>
-            <li>Creating key combination tutorials</li>
-          </ul>
-        </section>
-      </main>
-
-      <TanStackDevtools :plugins="plugins" />
-    </div>
-  </HotkeysProvider>
+    <TanStackDevtools :plugins="plugins" />
+  </div>
 </template>

@@ -2,218 +2,133 @@
   <header>
     <h1>injectHotkeys</h1>
     <p>
-      Register multiple hotkeys in a single call. Supports dynamic arrays for
-      variable-length shortcut lists.
+      Register a list of hotkeys in one injectHotkeys call. The list can change
+      length while the component exists, which separate injectHotkey calls
+      can't.
     </p>
   </header>
 
-  <!-- Basic Multi-Hotkey -->
-  <div class="demo-section">
-    <h2>Basic Multi-Hotkey Registration</h2>
-    <p>
-      All three hotkeys are registered in a single
-      <code>injectHotkeys()</code> call with <code>meta</code> for name and
-      description.
-    </p>
-    <div class="hotkey-grid">
-      <div>
-        <kbd>{{ formatForDisplay('Shift+S') }}</kbd> Save ({{ saveCount() }})
-      </div>
-      <div>
-        <kbd>{{ formatForDisplay('Shift+U') }}</kbd> Undo ({{ undoCount() }})
-      </div>
-      <div>
-        <kbd>{{ formatForDisplay('Shift+R') }}</kbd> Redo ({{ redoCount() }})
-      </div>
-    </div>
-    @if (log().length > 0) {
-      <div class="log">
-        @for (entry of log(); track $index) {
-          <div class="log-entry">{{ entry }}</div>
-        }
-      </div>
-    }
-    <pre class="code-block">
-injectHotkeys([
-  {{ '{' }}
-    hotkey: 'Shift+S',
-    callback: () => save(),
-    options: {{ '{' }} meta: {{
-        '{'
-      }} name: 'Save', description: 'Save the document' {{ '}' }} {{ '}' }},
-  {{ '}' }},
-  {{ '{' }}
-    hotkey: 'Shift+U',
-    callback: () => undo(),
-    options: {{ '{' }} meta: {{
-        '{'
-      }} name: 'Undo', description: 'Undo the last action' {{ '}' }} {{ '}' }},
-  {{ '}' }},
-])</pre>
-  </div>
-
-  <!-- Common Options -->
-  <div class="demo-section">
-    <h2>Common Options with Per-Hotkey Overrides</h2>
-    <p>
-      <kbd>{{ formatForDisplay('Alt+J') }}</kbd> and
-      <kbd>{{ formatForDisplay('Alt+K') }}</kbd> respect the global toggle.
-      <kbd>{{ formatForDisplay('Alt+L') }}</kbd> overrides
-      <code>enabled: true</code> so it always works.
-    </p>
-    <div style="margin-bottom: 12px">
-      <button (click)="toggleCommon()">
-        {{ commonEnabled() ? 'Disable' : 'Enable' }} common hotkeys
-      </button>
-    </div>
-    <div class="hotkey-grid">
-      <div>
-        <kbd>{{ formatForDisplay('Alt+J') }}</kbd> Action A ({{ counts().a }})
-      </div>
-      <div>
-        <kbd>{{ formatForDisplay('Alt+K') }}</kbd> Action B ({{ counts().b }})
-      </div>
-      <div>
-        <kbd>{{ formatForDisplay('Alt+L') }}</kbd> Action C ({{ counts().c }})
-        <span class="hint"> (always on)</span>
-      </div>
-    </div>
-    <pre class="code-block">
-injectHotkeys(
-  [
-    {{ '{' }} hotkey: 'Alt+J', callback: () => actionA(),
-      options: {{ '{' }} meta: {{ '{' }} name: 'Action A' {{ '}' }} {{ '}' }} {{
-        '}'
-      }},
-    {{ '{' }} hotkey: 'Alt+L', callback: () => actionC(),
-      options: {{ '{' }} enabled: true, meta: {{ '{' }} name: 'Action C' {{
-        '}'
-      }} {{ '}' }} {{ '}' }},
-  ],
-  () => ({{ '{' }} enabled: this.commonEnabled() {{ '}' }}),
-)</pre>
-  </div>
-
-  <!-- Dynamic -->
-  <div class="demo-section">
-    <h2>Dynamic Hotkey List</h2>
-    <p>
-      Add or remove hotkeys at runtime. Because <code>injectHotkeys</code>
-      accepts a dynamic array, this works with Angular signals.
-    </p>
-    <div class="dynamic-list">
-      @for (s of shortcuts(); track s.id) {
-        <div class="dynamic-item">
-          <kbd>{{ formatForDisplay(s.hotkey) }}</kbd>
-          <span>{{ s.label }}</span>
-          <span class="count">{{ s.count }}</span>
-          <button (click)="removeShortcut(s.id)">Remove</button>
+  <main>
+    <section class="demo-section">
+      <h2>Register multiple hotkeys</h2>
+      <div class="hotkey-grid">
+        <div>
+          <kbd>{{ formatForDisplay('Shift+S') }}</kbd> Save
         </div>
-      }
-      @if (shortcuts().length === 0) {
-        <p class="hint">No shortcuts registered. Add one below.</p>
-      }
-    </div>
-    <div class="add-form">
-      <input
-        type="text"
-        placeholder="Hotkey (e.g. Shift+D)"
-        [value]="newHotkey()"
-        (input)="onNewHotkeyInput($event)"
-        (keydown)="onInputKeydown($event)"
-      />
-      <input
-        type="text"
-        placeholder="Name (e.g. Action D)"
-        [value]="newLabel()"
-        (input)="onNewLabelInput($event)"
-        (keydown)="onInputKeydown($event)"
-      />
-      <input
-        type="text"
-        placeholder="Description (optional)"
-        [value]="newDescription()"
-        (input)="onNewDescriptionInput($event)"
-        (keydown)="onInputKeydown($event)"
-      />
-      <button (click)="addShortcut()" [disabled]="!newHotkey() || !newLabel()">
-        Add
-      </button>
-    </div>
-    <pre class="code-block">
-shortcuts = signal([...])
+        <div>
+          <kbd>{{ formatForDisplay('Shift+U') }}</kbd> Undo
+        </div>
+        <div>
+          <kbd>{{ formatForDisplay('Shift+R') }}</kbd> Redo
+        </div>
+      </div>
+      <p role="status">
+        Save: {{ counts().save }}, Undo: {{ counts().undo }}, Redo:
+        {{ counts().redo }}
+      </p>
+    </section>
 
-injectHotkeys(
-  () => this.shortcuts().map((s) => ({{ '{' }}
-    hotkey: s.hotkey,
-    callback: s.action,
-    options: {{ '{' }} meta: {{
-        '{'
-      }} name: s.label, description: s.description {{ '}' }} {{ '}' }},
-  {{ '}' }})),
-)</pre>
-  </div>
+    <section class="demo-section">
+      <h2>Check one definition with defineHotkey</h2>
+      <p>
+        Hold <kbd>{{ formatForDisplay('Shift+P') }}</kbd> to pin once. Press
+        <kbd>{{ formatForDisplay('Shift+O') }}</kbd> to clear.
+      </p>
+      <p role="status">
+        Pins: {{ pins().count
+        }}{{ pins().modifiers ? ', modifiers: ' + pins().modifiers : '' }}
+      </p>
+    </section>
 
-  <!-- Registrations Viewer -->
-  <div class="demo-section">
-    <h2>Live Registrations (injectHotkeyRegistrations)</h2>
-    <p>
-      This table is rendered from
-      <code>injectHotkeyRegistrations()</code> — a reactive view of all
-      registered hotkeys, chords and sequences. It updates automatically as
-      hotkeys are added, removed, enabled/disabled, or triggered.
-    </p>
-    <table class="registrations-table">
-      <thead>
-        <tr>
-          <th>Hotkey</th>
-          <th>Name</th>
-          <th>Description</th>
-          <th>Progress</th>
-          <th>Enabled</th>
-          <th>Triggers</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (reg of registrations(); track reg.id) {
-          <tr>
-            <td>
-              <kbd>{{ formatForDisplay(reg.hotkey) }}</kbd>
-            </td>
-            <td>{{ reg.options.meta?.name ?? '—' }}</td>
-            <td class="description-cell">
-              {{ reg.options.meta?.description ?? '—' }}
-            </td>
-            <td>
-              @if (reg.kind === 'sequence') {
-                {{ reg.matchedStepCount }}/{{ reg.hotkey.length }}
-              } @else {
-                —
-              }
-            </td>
-            <td>
-              <span
-                [class.status-on]="reg.options.enabled !== false"
-                [class.status-off]="reg.options.enabled === false"
-              >
-                {{ reg.options.enabled !== false ? 'yes' : 'no' }}
-              </span>
-            </td>
-            <td class="trigger-count">{{ reg.triggerCount }}</td>
-          </tr>
+    <section class="demo-section">
+      <h2>Share options</h2>
+      <label>
+        <input
+          #sharedCheckbox
+          type="checkbox"
+          [checked]="sharedEnabled()"
+          (change)="sharedEnabled.set(sharedCheckbox.checked)"
+        />
+        Enable shared hotkeys
+      </label>
+      <div class="hotkey-grid">
+        <div>
+          <kbd>{{ formatForDisplay('Alt+[KeyJ]') }}</kbd> Action A
+        </div>
+        <div>
+          <kbd>{{ formatForDisplay('Alt+[KeyK]') }}</kbd> Action B
+        </div>
+        <div>
+          <kbd>{{ formatForDisplay('Alt+[KeyL]') }}</kbd> Action C (always on)
+        </div>
+      </div>
+      <p role="status">
+        Action A: {{ sharedCounts().a }}, Action B: {{ sharedCounts().b }},
+        Action C: {{ sharedCounts().c }}
+      </p>
+    </section>
+
+    <section class="demo-section">
+      <h2>Build the list from data</h2>
+      <ul class="dynamic-list">
+        @for (s of shortcuts(); track s.id) {
+          <li class="dynamic-item">
+            <kbd>{{ formatForDisplay(s.hotkey) }}</kbd>
+            <span>{{ s.name }}</span>
+            <span class="count">Fired {{ s.count }}</span>
+            <button type="button" (click)="removeShortcut(s.id)">Remove</button>
+          </li>
         }
-        @if (registrations().length === 0) {
-          <tr>
-            <td colspan="6" class="hint">No hotkeys registered</td>
-          </tr>
-        }
-      </tbody>
-    </table>
-    <pre class="code-block">
-const registrations = injectHotkeyRegistrations()
+      </ul>
+      <form class="add-form" (submit)="addShortcut($event)">
+        <label>
+          Hotkey
+          <input
+            #hotkeyInput
+            placeholder="Shift+D"
+            [value]="newHotkey()"
+            (input)="newHotkey.set(hotkeyInput.value)"
+          />
+        </label>
+        <label>
+          Name
+          <input
+            #nameInput
+            placeholder="Action 4"
+            [value]="newName()"
+            (input)="newName.set(nameInput.value)"
+          />
+        </label>
+        <button type="submit">Add</button>
+      </form>
+      <p role="status">{{ message() }}</p>
+    </section>
 
-// Render a live table of all registrations
-registrations().map((reg) => ...)
-// reg.hotkey, reg.options.meta?.name, reg.triggerCount</pre>
-  </div>
+    <section class="demo-section">
+      <h2>List the registrations</h2>
+      <p role="status">{{ registrations().length }} hotkeys registered</p>
+      <table class="registrations-table">
+        <thead>
+          <tr>
+            <th>Hotkey</th>
+            <th>Name</th>
+            <th>Status</th>
+            <th>Fired</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (reg of registrations(); track reg.id) {
+            <tr>
+              <td>
+                <kbd>{{ formatForDisplay(reg.hotkey) }}</kbd>
+              </td>
+              <td>{{ reg.options.meta?.name }}</td>
+              <td>{{ reg.status }}</td>
+              <td>{{ reg.triggerCount }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  </main>
 </div>

@@ -1,310 +1,306 @@
 import { Component, ElementRef, signal, viewChild } from '@angular/core'
-import {
-  injectFormatForDisplay,
-  injectHotkey,
-  type Hotkey,
-} from '@tanstack/angular-hotkeys'
+import { injectFormatForDisplay, injectHotkey } from '@tanstack/angular-hotkeys'
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [],
   templateUrl: './app.component.html',
 })
 export class AppComponent {
-  protected readonly lastHotkey = signal<Hotkey | null>(null)
-  protected readonly saveCount = signal(0)
-  protected readonly incrementCount = signal(0)
-  protected readonly enabled = signal(true)
-  protected readonly activeTab = signal(1)
-  protected readonly navigationCount = signal(0)
-  protected readonly functionKeyCount = signal(0)
-  protected readonly multiModifierCount = signal(0)
-  protected readonly editingKeyCount = signal(0)
-
-  protected readonly modalOpen = signal(false)
-  protected readonly editorContent = signal('')
-  protected readonly sidebarShortcutCount = signal(0)
-  protected readonly modalShortcutCount = signal(0)
-  protected readonly editorShortcutCount = signal(0)
-
-  private readonly sidebarRef =
-    viewChild<ElementRef<HTMLDivElement>>('sidebarRef')
-  private readonly modalRef = viewChild<ElementRef<HTMLDivElement>>('modalRef')
-  private readonly editorRef =
-    viewChild<ElementRef<HTMLTextAreaElement>>('editorRef')
-
-  constructor() {
-    injectHotkey('Mod+S', (_event, { hotkey }) => {
-      this.lastHotkey.set(hotkey)
-      this.saveCount.update((c) => c + 1)
-    })
-
-    injectHotkey(
-      'Mod+K',
-      (_event, { hotkey }) => {
-        this.lastHotkey.set(hotkey)
-        this.incrementCount.update((c) => c + 1)
-      },
-      { requireReset: true },
-    )
-
-    injectHotkey(
-      'Mod+E',
-      (_event, { hotkey }) => {
-        this.lastHotkey.set(hotkey)
-        alert('This hotkey can be toggled!')
-      },
-      () => ({ enabled: this.enabled() }),
-    )
-
-    injectHotkey('Mod+1', () => {
-      this.lastHotkey.set('Mod+1')
-      this.activeTab.set(1)
-    })
-    injectHotkey('Mod+[Digit2]', () => {
-      this.lastHotkey.set('Mod+[Digit2]')
-      this.activeTab.set(2)
-    })
-    injectHotkey('Mod+3', () => {
-      this.lastHotkey.set('Mod+3')
-      this.activeTab.set(3)
-    })
-    injectHotkey('Mod+4', () => {
-      this.lastHotkey.set('Mod+4')
-      this.activeTab.set(4)
-    })
-    injectHotkey('Mod+5', () => {
-      this.lastHotkey.set('Mod+5')
-      this.activeTab.set(5)
-    })
-
-    injectHotkey('Shift+ArrowUp', () => {
-      this.lastHotkey.set('Shift+ArrowUp')
-      this.navigationCount.update((c) => c + 1)
-    })
-    injectHotkey('Shift+ArrowDown', () => {
-      this.lastHotkey.set('Shift+ArrowDown')
-      this.navigationCount.update((c) => c + 1)
-    })
-    injectHotkey('Alt+ArrowLeft', () => {
-      this.lastHotkey.set('Alt+ArrowLeft')
-      this.navigationCount.update((c) => c + 1)
-    })
-    injectHotkey('Alt+ArrowRight', () => {
-      this.lastHotkey.set('Alt+ArrowRight')
-      this.navigationCount.update((c) => c + 1)
-    })
-    injectHotkey('Mod+Home', () => {
-      this.lastHotkey.set('Mod+Home')
-      this.navigationCount.update((c) => c + 1)
-    })
-    injectHotkey('Mod+End', () => {
-      this.lastHotkey.set('Mod+End')
-      this.navigationCount.update((c) => c + 1)
-    })
-    injectHotkey('Control+PageUp', () => {
-      this.lastHotkey.set('Control+PageUp')
-      this.navigationCount.update((c) => c + 1)
-    })
-    injectHotkey('Control+PageDown', () => {
-      this.lastHotkey.set('Control+PageDown')
-      this.navigationCount.update((c) => c + 1)
-    })
-
-    injectHotkey('Meta+F4', () => {
-      this.lastHotkey.set('Alt+F4')
-      this.functionKeyCount.update((c) => c + 1)
-      alert('Alt+F4 pressed (normally closes window)')
-    })
-    injectHotkey('Control+F5', () => {
-      this.lastHotkey.set('Control+F5')
-      this.functionKeyCount.update((c) => c + 1)
-    })
-    injectHotkey('Mod+F1', () => {
-      this.lastHotkey.set('Mod+F1')
-      this.functionKeyCount.update((c) => c + 1)
-    })
-    injectHotkey('Shift+F10', () => {
-      this.lastHotkey.set('Shift+F10')
-      this.functionKeyCount.update((c) => c + 1)
-    })
-
-    injectHotkey('Mod+Shift+S', () => {
-      this.lastHotkey.set('Mod+Shift+S')
-      this.multiModifierCount.update((c) => c + 1)
-    })
-    injectHotkey('Mod+Shift+Z', () => {
-      this.lastHotkey.set('Mod+Shift+Z')
-      this.multiModifierCount.update((c) => c + 1)
-    })
-    injectHotkey({ key: 'A', ctrl: true, alt: true }, () => {
-      this.lastHotkey.set('Control+Alt+A')
-      this.multiModifierCount.update((c) => c + 1)
-    })
-    injectHotkey('Control+Shift+N', () => {
-      this.lastHotkey.set('Control+Shift+N')
-      this.multiModifierCount.update((c) => c + 1)
-    })
-    injectHotkey('Mod+Alt+T', () => {
-      this.lastHotkey.set('Mod+Alt+T')
-      this.multiModifierCount.update((c) => c + 1)
-    })
-    injectHotkey('Control+Alt+Shift+X', () => {
-      this.lastHotkey.set('Control+Alt+Shift+X')
-      this.multiModifierCount.update((c) => c + 1)
-    })
-
-    injectHotkey('Mod+Enter', () => {
-      this.lastHotkey.set('Mod+Enter')
-      this.editingKeyCount.update((c) => c + 1)
-    })
-    injectHotkey('Shift+Enter', () => {
-      this.lastHotkey.set('Shift+Enter')
-      this.editingKeyCount.update((c) => c + 1)
-    })
-    injectHotkey('Mod+Backspace', () => {
-      this.lastHotkey.set('Mod+Backspace')
-      this.editingKeyCount.update((c) => c + 1)
-    })
-    injectHotkey('Mod+Delete', () => {
-      this.lastHotkey.set('Mod+Delete')
-      this.editingKeyCount.update((c) => c + 1)
-    })
-    injectHotkey('Control+Tab', () => {
-      this.lastHotkey.set('Control+Tab')
-      this.editingKeyCount.update((c) => c + 1)
-    })
-    injectHotkey('Shift+Tab', () => {
-      this.lastHotkey.set('Shift+Tab')
-      this.editingKeyCount.update((c) => c + 1)
-    })
-    injectHotkey('Mod+Space', () => {
-      this.lastHotkey.set('Mod+Space')
-      this.editingKeyCount.update((c) => c + 1)
-    })
-
-    injectHotkey({ key: 'Escape' }, () => {
-      this.lastHotkey.set(null)
-      this.saveCount.set(0)
-      this.incrementCount.set(0)
-      this.navigationCount.set(0)
-      this.functionKeyCount.set(0)
-      this.multiModifierCount.set(0)
-      this.editingKeyCount.set(0)
-      this.activeTab.set(1)
-    })
-    injectHotkey('F12', () => {
-      this.lastHotkey.set('F12')
-      this.functionKeyCount.update((c) => c + 1)
-    })
-
-    // Scoped: sidebar (Solid-style getter)
-    injectHotkey(
-      'Mod+B',
-      () => {
-        this.lastHotkey.set('Mod+B')
-        this.sidebarShortcutCount.update((c) => c + 1)
-        alert(
-          'Sidebar shortcut triggered! This only works when the sidebar area is focused.',
-        )
-      },
-      () => ({ target: this.sidebarRef()?.nativeElement }),
-    )
-    injectHotkey(
-      'Mod+N',
-      () => {
-        this.lastHotkey.set('Mod+N')
-        this.sidebarShortcutCount.update((c) => c + 1)
-      },
-      () => ({ target: this.sidebarRef()?.nativeElement }),
-    )
-
-    // Scoped: modal (Solid-style getter)
-    injectHotkey(
-      'Escape',
-      () => {
-        this.lastHotkey.set('Escape')
-        this.modalShortcutCount.update((c) => c + 1)
-        this.modalOpen.set(false)
-      },
-      () => ({
-        target: this.modalRef()?.nativeElement,
-        enabled: this.modalOpen(),
-      }),
-    )
-    injectHotkey(
-      'Mod+Enter',
-      () => {
-        this.lastHotkey.set('Mod+Enter')
-        this.modalShortcutCount.update((c) => c + 1)
-        alert('Modal submit shortcut!')
-      },
-      () => ({
-        target: this.modalRef()?.nativeElement,
-        enabled: this.modalOpen(),
-      }),
-    )
-
-    // Scoped: editor (Solid-style getter)
-    injectHotkey(
-      'Mod+S',
-      () => {
-        this.lastHotkey.set('Mod+S')
-        this.editorShortcutCount.update((c) => c + 1)
-        const content = this.editorContent()
-        alert(
-          `Editor content saved: "${content.substring(0, 50)}${content.length > 50 ? '...' : ''}"`,
-        )
-      },
-      () => ({ target: this.editorRef()?.nativeElement }),
-    )
-    injectHotkey(
-      'Mod+/',
-      () => {
-        this.lastHotkey.set('Mod+/')
-        this.editorShortcutCount.update((c) => c + 1)
-        this.editorContent.update(
-          (prev) => prev + '\n// Comment added via shortcut',
-        )
-      },
-      () => ({ target: this.editorRef()?.nativeElement }),
-    )
-    injectHotkey(
-      'Mod+K',
-      () => {
-        this.lastHotkey.set('Mod+K')
-        this.editorShortcutCount.update((c) => c + 1)
-        this.editorContent.set('')
-      },
-      () => ({ target: this.editorRef()?.nativeElement }),
-    )
-    injectHotkey('J', () => {
-      this.lastHotkey.set('J')
-      this.editorShortcutCount.update((c) => c + 1)
-    })
-  }
-
   protected readonly formatForDisplay = injectFormatForDisplay()
 
-  protected openModal(): void {
-    this.modalOpen.set(true)
+  // Chords as strings and objects
+  protected readonly lastBasic = signal('none')
+
+  // Fire once while held
+  protected readonly resetCount = signal(0)
+
+  // Fire on key release
+  protected readonly previewShown = signal(false)
+
+  // Turn hotkeys on and off
+  protected readonly stateEnabled = signal(true)
+  protected readonly enabledCounts = signal({ e: 0, g: 0 })
+  private readonly getterCheckbox =
+    viewChild<ElementRef<HTMLInputElement>>('getterCheckbox')
+
+  // Listen on one element
+  protected readonly targetCounts = signal({ panel: 0, drawer: 0 })
+  protected readonly drawerOpen = signal(false)
+  private readonly panel = viewChild<ElementRef<HTMLDivElement>>('panel')
+  // The drawer renders only while it's open. A `viewChild` signal updates
+  // when the element appears or goes away, and the hotkey follows it.
+  private readonly drawer = viewChild<ElementRef<HTMLDivElement>>('drawer')
+
+  // Typing in text fields
+  protected readonly lastInputs = signal('none')
+
+  // The browser's default action
+  protected readonly lastPrevent = signal('none')
+  private readonly preventInput =
+    viewChild<ElementRef<HTMLInputElement>>('preventInput')
+
+  // Stop outer hotkeys
+  protected readonly stopPanel = signal(true)
+  protected readonly stopCounts = signal({ panel: 0, page: 0 })
+  private readonly stopPanelEl =
+    viewChild<ElementRef<HTMLDivElement>>('stopPanelEl')
+
+  // Run before a widget's own handler
+  protected readonly captureCounts = signal({ bubble: 0, capture: 0 })
+
+  // Keys another listener already handled
+  protected readonly handledCounts = signal({ b: 0, i: 0 })
+
+  // Duplicate hotkeys
+  protected readonly duplicateCounts = signal({ y: 0, u: 0 })
+
+  constructor() {
+    // `hotkey` is the chord as registered, with `Mod` kept. `parsedChord` has
+    // `Mod` resolved for this platform: Meta on macOS, Control elsewhere.
+    // Mod+S would open the browser's Save dialog. A matched hotkey calls
+    // `preventDefault` by default, so the dialog stays closed.
+    // `meta` doesn't change matching. The devtools and cheat sheets read it.
+    injectHotkey(
+      'Mod+S',
+      (_event, { hotkey, parsedChord }) =>
+        this.lastBasic.set(
+          `${hotkey} (modifiers: ${parsedChord.modifiers.join('+') || 'none'})`,
+        ),
+      { meta: { name: 'Save', description: 'Save the document' } },
+    )
+
+    // Function keys, arrow keys, and named keys use their `event.key` names.
+    // To match a key by position instead, write its code: 'Mod+[KeyS]'.
+    injectHotkey('F2', (_event, { hotkey, parsedChord }) =>
+      this.lastBasic.set(
+        `${hotkey} (modifiers: ${parsedChord.modifiers.join('+') || 'none'})`,
+      ),
+    )
+    injectHotkey('Alt+ArrowUp', (_event, { hotkey, parsedChord }) =>
+      this.lastBasic.set(
+        `${hotkey} (modifiers: ${parsedChord.modifiers.join('+') || 'none'})`,
+      ),
+    )
+    injectHotkey('Escape', (_event, { hotkey, parsedChord }) =>
+      this.lastBasic.set(
+        `${hotkey} (modifiers: ${parsedChord.modifiers.join('+') || 'none'})`,
+      ),
+    )
+
+    // The same chord as an object, for chords built from data such as
+    // modifier checkboxes. `hotkey` reports it as the string 'Mod+Shift+S'.
+    injectHotkey(
+      { key: 'S', mod: true, shift: true },
+      (_event, { hotkey, parsedChord }) =>
+        this.lastBasic.set(
+          `${hotkey} (modifiers: ${parsedChord.modifiers.join('+') || 'none'})`,
+        ),
+    )
+
+    // Chords only. Without `requireReset`, holding Mod+K fires again on every
+    // key repeat. With it, Mod+K fires once until you release a key.
+    injectHotkey('Mod+K', () => this.resetCount.update((count) => count + 1), {
+      requireReset: true,
+    })
+
+    // Hold Mod+P to show the preview. The keydown hotkey shows it, and the
+    // keyup hotkey hides it when you release P or Mod. The two don't conflict
+    // because their `eventType` differs. A keyup hotkey still calls
+    // `preventDefault` on the keydown, so the print dialog doesn't open.
+    injectHotkey('Mod+P', () => this.previewShown.set(true))
+    injectHotkey('Mod+P', () => this.previewShown.set(false), {
+      eventType: 'keyup',
+    })
+
+    // Options passed as a function are reactive: the hotkey updates when a
+    // signal read inside it changes. A disabled hotkey stays registered and
+    // visible in the devtools. It doesn't call `preventDefault`, so the
+    // browser handles Mod+E.
+    injectHotkey(
+      'Mod+E',
+      () =>
+        this.enabledCounts.update((counts) => ({ ...counts, e: counts.e + 1 })),
+      () => ({ enabled: this.stateEnabled() }),
+    )
+
+    // A function passed as `enabled` is read on each key press, for state
+    // that no signal tracks. This one reads the checkbox element itself, so
+    // toggling it changes no signal. Keep the function cheap: it runs on
+    // every key press.
+    injectHotkey(
+      'Mod+G',
+      () =>
+        this.enabledCounts.update((counts) => ({ ...counts, g: counts.g + 1 })),
+      {
+        enabled: () => this.getterCheckbox()?.nativeElement.checked ?? false,
+      },
+    )
+
+    // An element only gets key events while it or something inside it has
+    // focus, so the panel has `tabindex="0"`. Enter does nothing elsewhere.
+    injectHotkey(
+      'Enter',
+      () =>
+        this.targetCounts.update((counts) => ({
+          ...counts,
+          panel: counts.panel + 1,
+        })),
+      { target: this.panel },
+    )
+
+    // While the drawer is closed, its `viewChild` is undefined and nothing is
+    // registered. Each target gets its own Enter, so these two don't conflict.
+    injectHotkey(
+      'Enter',
+      () =>
+        this.targetCounts.update((counts) => ({
+          ...counts,
+          drawer: counts.drawer + 1,
+        })),
+      { target: this.drawer },
+    )
+
+    // The default `ignoreInputs: 'auto'` decides from the hotkey. A key that
+    // types or edits text, such as N, Shift+N, Alt+N, or an arrow key, is
+    // skipped while a text field has focus, so N types into the field.
+    injectHotkey('N', (_event, { hotkey }) => this.lastInputs.set(hotkey))
+
+    // With 'auto', Control and Meta chords, Escape, and function keys fire in
+    // text fields too, because they type nothing.
+    injectHotkey('Mod+Enter', (_event, { hotkey }) =>
+      this.lastInputs.set(hotkey),
+    )
+
+    // `true` skips text fields for every hotkey. Mod+A then selects the field's
+    // text, and selects nothing on the rest of the page.
+    injectHotkey('Mod+A', (_event, { hotkey }) => this.lastInputs.set(hotkey), {
+      ignoreInputs: true,
+    })
+
+    // `false` fires in text fields too. 'auto' would skip Shift+Enter there.
+    injectHotkey(
+      'Shift+Enter',
+      (_event, { hotkey }) => this.lastInputs.set(hotkey),
+      { ignoreInputs: false },
+    )
+
+    // These hotkeys listen on the text field. A hotkey targeted at a field
+    // always gets its keys, whatever `ignoreInputs` says. By default a matched
+    // hotkey calls `preventDefault`, so 1 doesn't type.
+    injectHotkey('1', (_event, { hotkey }) => this.lastPrevent.set(hotkey), {
+      target: this.preventInput,
+    })
+
+    // `false` lets the browser act too, so 2 fires the hotkey and types.
+    injectHotkey('2', (_event, { hotkey }) => this.lastPrevent.set(hotkey), {
+      target: this.preventInput,
+      preventDefault: false,
+    })
+
+    // A disabled hotkey normally leaves the key to the browser. `'always'`
+    // keeps calling `preventDefault` while the hotkey is disabled, so 3 doesn't
+    // type and the callback doesn't run.
+    injectHotkey('3', (_event, { hotkey }) => this.lastPrevent.set(hotkey), {
+      target: this.preventInput,
+      enabled: false,
+      preventDefault: 'always',
+    })
+
+    // With focus inside the panel, its hotkey runs before the page's hotkey
+    // for the same key. `stopPropagation: true`, the default, stops the event
+    // there, so the page's Mod+D doesn't fire. With `false`, both fire.
+    injectHotkey(
+      'Mod+D',
+      () =>
+        this.stopCounts.update((counts) => ({
+          ...counts,
+          panel: counts.panel + 1,
+        })),
+      () => ({ target: this.stopPanelEl, stopPropagation: this.stopPanel() }),
+    )
+    injectHotkey('Mod+D', () =>
+      this.stopCounts.update((counts) => ({
+        ...counts,
+        page: counts.page + 1,
+      })),
+    )
+
+    // Hotkeys listen in the bubble phase, after the focused element's own
+    // handlers. The widget below calls `stopPropagation` on every key, so
+    // Mod+ArrowUp never reaches the page while the widget has focus.
+    injectHotkey('Mod+ArrowUp', () =>
+      this.captureCounts.update((counts) => ({
+        ...counts,
+        bubble: counts.bubble + 1,
+      })),
+    )
+
+    // `capture: true` runs the hotkey on the way down, before the widget's
+    // handler. With the default `stopPropagation: true`, the widget then
+    // doesn't see Mod+ArrowDown at all.
+    injectHotkey(
+      'Mod+ArrowDown',
+      () =>
+        this.captureCounts.update((counts) => ({
+          ...counts,
+          capture: counts.capture + 1,
+        })),
+      { capture: true },
+    )
+
+    // The editor below calls `preventDefault` on its Control and Meta chords,
+    // as rich text editors do for Mod+B. With `ignoreDefaultPrevented: true`,
+    // the hotkey skips a key press that another listener already prevented.
+    injectHotkey(
+      'Mod+B',
+      () =>
+        this.handledCounts.update((counts) => ({ ...counts, b: counts.b + 1 })),
+      { ignoreDefaultPrevented: true },
+    )
+
+    // By default a hotkey fires even when the key was already prevented.
+    injectHotkey('Mod+I', () =>
+      this.handledCounts.update((counts) => ({ ...counts, i: counts.i + 1 })),
+    )
+
+    // Two registrations of the same hotkey on the same target both run.
+    // `conflictBehavior` is checked when the second one registers, so set it
+    // on each registration that may register second. 'allow' registers both
+    // silently.
+    injectHotkey(
+      'Mod+Y',
+      () =>
+        this.duplicateCounts.update((counts) => ({
+          ...counts,
+          y: counts.y + 1,
+        })),
+      { conflictBehavior: 'allow' },
+    )
+    injectHotkey(
+      'Mod+Y',
+      () =>
+        this.duplicateCounts.update((counts) => ({
+          ...counts,
+          y: counts.y + 1,
+        })),
+      { conflictBehavior: 'allow' },
+    )
+
+    // The default, 'warn', also registers both, and logs
+    // "[hotkeys] 'Mod+U' is already registered" in development. This example
+    // triggers that warning on purpose. 'error' throws when the second one
+    // registers instead.
+    injectHotkey('Mod+U', () =>
+      this.duplicateCounts.update((counts) => ({ ...counts, u: counts.u + 1 })),
+    )
+    injectHotkey('Mod+U', () =>
+      this.duplicateCounts.update((counts) => ({ ...counts, u: counts.u + 1 })),
+    )
   }
 
-  protected closeModal(): void {
-    this.modalOpen.set(false)
-  }
-
-  protected closeModalOverlay(): void {
-    this.modalOpen.set(false)
-  }
-
-  protected onModalContentClick(event: Event): void {
-    event.stopPropagation()
-  }
-
-  protected onEditorInput(event: Event): void {
-    const el = event.target as HTMLTextAreaElement
-    this.editorContent.set(el.value)
+  // Stands in for a rich text editor that handles its own chords.
+  protected preventModChords(event: KeyboardEvent) {
+    if (event.ctrlKey || event.metaKey) event.preventDefault()
   }
 }

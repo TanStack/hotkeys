@@ -2,260 +2,221 @@ import {
   createHotkeyRecorder,
   createHotkeysScope,
   hotkeysPlugin,
-  isModifierKey,
 } from '@tanstack/alpine-hotkeys'
 import Alpine from 'alpinejs'
-import type {
-  AlpineHotkeyRecorder,
-  AlpineHotkeyState,
-  Hotkey,
-  HotkeyRegistrationsResult,
-  HotkeySequence,
-} from '@tanstack/alpine-hotkeys'
+import type { AlpineHotkeyRecorder, Hotkey } from '@tanstack/alpine-hotkeys'
 import './index.css'
 
 // Gives every hotkeys scope the app's Alpine instance.
 Alpine.plugin(hotkeysPlugin)
 
-interface Shortcut {
-  id: string
-  name: string
-  description: string
-  /** A chord or a sequence; null when unassigned */
-  hotkey: Hotkey | null
-}
-
-let nextId = 0
-
-function createId(): string {
-  return `shortcut_${++nextId}`
-}
-
-const INITIAL_SHORTCUTS: Array<Shortcut> = [
-  {
-    id: createId(),
-    name: 'Save',
-    description: 'Save the current document',
-    hotkey: 'Mod+S',
-  },
-  {
-    id: createId(),
-    name: 'Open (gg)',
-    description: 'Open the file browser',
-    hotkey: ['G', 'G'],
-  },
-  {
-    id: createId(),
-    name: 'New (dd)',
-    description: 'Create a new document',
-    hotkey: ['D', 'D'],
-  },
-  {
-    id: createId(),
-    name: 'Close',
-    description: 'Close the current tab',
-    hotkey: 'Mod+Shift+K',
-  },
-  {
-    id: createId(),
-    name: 'Undo (yy)',
-    description: 'Undo the last action',
-    hotkey: ['Y', 'Y'],
-  },
-  {
-    id: createId(),
-    name: 'Redo',
-    description: 'Redo the last undone action',
-    hotkey: 'Mod+Shift+G',
-  },
-]
-
-interface ShortcutListItemProps {
-  shortcut: Shortcut
-  isEditing: boolean
-  draftName: string
-  draftDescription: string
-  onDraftNameChange: (value: string) => void
-  onDraftDescriptionChange: (value: string) => void
-  liveSteps: HotkeySequence
-  onEdit: () => void
-  onSave: () => void
-  onCancel: () => void
-  onDelete: () => void
+// A recorded hotkey as text: `Mod+S` for a chord, `G H` for a sequence. A
+// sequence is an array of chords, such as `['G', 'H']`.
+function hotkeyText(hotkey: Hotkey) {
+  return Array.isArray(hotkey) ? hotkey.join(' ') : hotkey
 }
 
 class App {
+  // Owns this component's hotkeys and recorders until `destroy()`.
   private hotkeysScope = createHotkeysScope()
 
   formatForDisplay = this.hotkeysScope.createFormatForDisplay()
-  usage0 =
-    'const recorder = createHotkeyRecorder(scope, {\n  maxSteps: 4,\n  onRecord: (value) => this.updateShortcut(value),\n  onCancel: () => this.cancelEditing(),\n  onClear: () => this.clearShortcut(),\n})\nscope.createHotkeys(() =>\n  this.shortcuts.map((s) => ({\n    hotkey: s.hotkey,\n    callback: () => this.run(s.id),\n    options: { meta: { name: s.name, description: s.description } },\n  })),\n)\nconst registrations = scope.createHotkeyRegistrations()\nrecorder.startRecording()'
-  shortcuts: Array<Shortcut> = INITIAL_SHORTCUTS
-  editingId: string | null = null
-  draftName = ''
-  draftDescription = ''
-  recorder!: AlpineHotkeyRecorder
-  setDraftName(value: string) {
-    this.draftName = value
+
+  // Recorders are created in `init()`, where their callbacks can change
+  // Alpine state through `this`.
+  list!: AlpineHotkeyRecorder
+  twoSteps!: AlpineHotkeyRecorder
+  enterSaves!: AlpineHotkeyRecorder
+  enterRecords!: AlpineHotkeyRecorder
+  idleTimeout!: AlpineHotkeyRecorder
+  validation!: AlpineHotkeyRecorder
+  conflicts!: AlpineHotkeyRecorder
+
+  listStatus = 'Not recording'
+  editing: string | null = null
+  shortcuts: Array<{ name: string; hotkey: Hotkey | null }> = [
+    { name: 'Save', hotkey: 'Mod+S' },
+    { name: 'Go to inbox', hotkey: ['G', 'I'] },
+    { name: 'Go to settings', hotkey: ['G', 'S'] },
+  ]
+  maxStepsStatus = 'Not recording'
+  commitKeysStatus = 'Not recording'
+  idleTimeoutStatus = 'Not recording'
+  validationStatus = 'Not recording'
+  conflictsStatus = 'Not recording'
+
+  isEditing(name: string) {
+    return this.editing === name && this.list.isRecording
   }
-  setDraftDescription(value: string) {
-    this.draftDescription = value
-  }
-  get isRecording() {
-    return this.recorder.isRecording
-  }
-  handleEdit(id: string) {
-    const shortcut = this.shortcuts.find((s) => s.id === id)
-    if (!shortcut) return
-    this.editingId = id
-    this.draftName = shortcut.name
-    this.draftDescription = shortcut.description
-    this.recorder.startRecording()
-  }
-  handleSaveEditing() {
-    if (this.editingId) {
-      this.shortcuts = this.shortcuts.map((s) =>
-        s.id === this.editingId
-          ? { ...s, name: this.draftName, description: this.draftDescription }
-          : s,
-      )
-      this.recorder.stopRecording()
-      this.editingId = null
-    }
-  }
-  handleCancel() {
-    this.recorder.cancelRecording()
-  }
-  handleDelete(id: string) {
-    this.shortcuts = this.shortcuts.filter((s) => s.id !== id)
-  }
-  handleCreateNew() {
-    const newShortcut: Shortcut = {
-      id: createId(),
-      name: '',
-      description: '',
-      hotkey: null,
-    }
-    this.shortcuts = [...this.shortcuts, newShortcut]
-    this.editingId = newShortcut.id
-    this.draftName = ''
-    this.draftDescription = ''
-    this.recorder.startRecording()
+
+  edit(name: string) {
+    // Starting while already recording does nothing, so a click on another
+    // row moves the recording to that row.
+    this.list.startRecording()
+    this.editing = name
+    this.listStatus = `Recording ${name}`
   }
 
   init() {
-    this.setDraftName = this.setDraftName.bind(this)
-    this.setDraftDescription = this.setDraftDescription.bind(this)
-    this.handleEdit = this.handleEdit.bind(this)
-    this.handleSaveEditing = this.handleSaveEditing.bind(this)
-    this.handleCancel = this.handleCancel.bind(this)
-    this.handleDelete = this.handleDelete.bind(this)
-    this.handleCreateNew = this.handleCreateNew.bind(this)
-    this.recorder = createHotkeyRecorder(this.hotkeysScope, {
-      // Record up to four chords; Enter or the fourth chord commits.
-      maxSteps: 4,
+    // Shortcut list
+
+    // With `maxSteps: Infinity`, each chord adds a step and Enter saves. One
+    // step saves as a chord string such as 'Mod+S'; two or more save as a
+    // sequence such as ['G', 'H']. Backspace removes the last step, and on an
+    // empty recording calls `onClear`. Escape cancels.
+    this.list = createHotkeyRecorder(this.hotkeysScope, {
+      maxSteps: Infinity,
       onRecord: (hotkey) => {
-        if (this.editingId) {
-          this.shortcuts = this.shortcuts.map((s) =>
-            s.id === this.editingId
-              ? {
-                  ...s,
-                  hotkey,
-                  name: this.draftName,
-                  description: this.draftDescription,
-                }
-              : s,
-          )
-          this.editingId = null
-        }
+        this.shortcuts = this.shortcuts.map((s) =>
+          s.name === this.editing ? { ...s, hotkey } : s,
+        )
+        this.listStatus = `${this.editing} is now ${hotkeyText(hotkey)}`
+        this.editing = null
       },
       onCancel: () => {
-        if (this.editingId) {
-          this.shortcuts = (() => {
-            const shortcut = this.shortcuts.find((s) => s.id === this.editingId)
-            if (shortcut && shortcut.hotkey === null) {
-              return this.shortcuts.filter((s) => s.id !== this.editingId)
-            }
-            return this.shortcuts
-          })()
-        }
-        this.editingId = null
+        this.listStatus = `${this.editing} unchanged`
+        this.editing = null
       },
+      // The recorder only reports the clear; this app decides that clearing
+      // unbinds the shortcut.
       onClear: () => {
-        if (this.editingId) {
-          this.shortcuts = this.shortcuts.map((s) =>
-            s.id === this.editingId
-              ? {
-                  ...s,
-                  hotkey: null,
-                  name: this.draftName,
-                  description: this.draftDescription,
-                }
-              : s,
-          )
-          this.editingId = null
-        }
+        this.shortcuts = this.shortcuts.map((s) =>
+          s.name === this.editing ? { ...s, hotkey: null } : s,
+        )
+        this.listStatus = `${this.editing} cleared`
+        this.editing = null
       },
     })
-    // Register every shortcut, chords and sequences alike, with meta. A null
-    // hotkey registers nothing.
+
+    // The shortcuts are user data held in state, so mapping them into one
+    // `createHotkeys` call is the point here. The getter makes the call
+    // follow the list. Chords and sequences register the same way, and a
+    // null hotkey registers nothing. Mod+S would open the browser's Save
+    // dialog; a matched hotkey calls `preventDefault` by default. While any
+    // recorder is recording, these hotkeys pause.
     this.hotkeysScope.createHotkeys(() =>
       this.shortcuts.map((s) => ({
         hotkey: s.hotkey,
         callback: () => {
-          console.log(`${s.name} triggered:`, s.hotkey)
+          this.listStatus = `Ran ${s.name}`
         },
-        options: {
-          meta: { name: s.name, description: s.description },
-        },
+        options: { meta: { name: s.name } },
       })),
     )
+
+    // Max steps
+
+    // Recording saves by itself when it reaches `maxSteps`, here the second
+    // chord. Enter still saves a single chord before that.
+    this.twoSteps = createHotkeyRecorder(this.hotkeysScope, {
+      maxSteps: 2,
+      onRecord: (hotkey) => {
+        this.maxStepsStatus = `Recorded ${hotkeyText(hotkey)}`
+      },
+      onCancel: () => {
+        this.maxStepsStatus = 'Cancelled'
+      },
+    })
+
+    // Commit keys
+
+    // The default, `commitKeys: 'enter'`: plain Enter saves the steps.
+    this.enterSaves = createHotkeyRecorder(this.hotkeysScope, {
+      maxSteps: Infinity,
+      commitKeys: 'enter',
+      onRecord: (hotkey) => {
+        this.commitKeysStatus = `Recorded ${hotkeyText(hotkey)}`
+      },
+      onCancel: () => {
+        this.commitKeysStatus = 'Cancelled'
+      },
+    })
+
+    // With `commitKeys: 'none'`, Enter is recorded as a step, so a sequence
+    // can end in Enter. Save with `commitRecording()`, `idleTimeoutMs`, or
+    // `maxSteps` instead.
+    this.enterRecords = createHotkeyRecorder(this.hotkeysScope, {
+      maxSteps: Infinity,
+      commitKeys: 'none',
+      onRecord: (hotkey) => {
+        this.commitKeysStatus = `Recorded ${hotkeyText(hotkey)}`
+      },
+      onCancel: () => {
+        this.commitKeysStatus = 'Cancelled'
+      },
+    })
+
+    // Idle timeout
+
+    // Saves one second after the last chord, so the user doesn't need Enter.
+    // Each new chord restarts the wait. Without it, a recording waits for
+    // Enter or `maxSteps`.
+    this.idleTimeout = createHotkeyRecorder(this.hotkeysScope, {
+      maxSteps: Infinity,
+      idleTimeoutMs: 1000,
+      onRecord: (hotkey) => {
+        this.idleTimeoutStatus = `Recorded ${hotkeyText(hotkey)}`
+      },
+      onCancel: () => {
+        this.idleTimeoutStatus = 'Cancelled'
+      },
+    })
+
+    // Validation
+
+    // `validate` runs when the recording saves. Check `context.kind` before
+    // reading `parsedChord` (one step) or `parsedSequence` (two or more). A
+    // rejected recording keeps its steps, so the user can add a chord or
+    // press Backspace instead of starting over.
+    this.validation = createHotkeyRecorder(this.hotkeysScope, {
+      maxSteps: Infinity,
+      validate: (_hotkey, context) =>
+        context.kind === 'sequence' ||
+        context.parsedChord.modifiers.length > 0 ||
+        'A single chord needs a modifier.',
+      onReject: ({ reason, message }) => {
+        this.validationStatus = message
+          ? `Rejected: ${message}`
+          : `Rejected (${reason})`
+      },
+      onRecord: (hotkey) => {
+        this.validationStatus = `Recorded ${hotkeyText(hotkey)}`
+      },
+      onCancel: () => {
+        this.validationStatus = 'Cancelled'
+      },
+    })
+
+    // Conflicts
+
+    // `detectConflicts` rejects a recording that a registered hotkey already
+    // uses, including prefixes: a chord conflicts with a sequence that starts
+    // with it, so `G` conflicts with G I. A sequence conflicts with a chord
+    // equal to its first step. G H and G I don't conflict.
+    this.conflicts = createHotkeyRecorder(this.hotkeysScope, {
+      maxSteps: Infinity,
+      detectConflicts: true,
+      onReject: ({ reason, hotkey, conflicts }) => {
+        this.conflictsStatus =
+          reason === 'conflict' && hotkey
+            ? `Rejected: ${hotkeyText(hotkey)} is used by ${conflicts
+                ?.map((c) => c.registration.options.meta?.name)
+                .join(', ')}`
+            : `Rejected (${reason})`
+      },
+      onRecord: (hotkey) => {
+        this.conflictsStatus = `Recorded ${hotkeyText(hotkey)}`
+      },
+      onCancel: () => {
+        this.conflictsStatus = 'Cancelled'
+      },
+    })
   }
+
   destroy() {
     this.hotkeysScope.destroy()
   }
 }
 
-class RegistrationsViewer {
-  private hotkeysScope = createHotkeysScope()
-
-  formatForDisplay = this.hotkeysScope.createFormatForDisplay()
-  registrationState0!: HotkeyRegistrationsResult
-  get hotkeys() {
-    return this.registrationState0.hotkeys
-  }
-
-  init() {
-    this.registrationState0 = this.hotkeysScope.createHotkeyRegistrations()
-  }
-  destroy() {
-    this.hotkeysScope.destroy()
-  }
-}
-
-class ShortcutListItem {
-  private hotkeysScope = createHotkeysScope()
-
-  formatForDisplay = this.hotkeysScope.createFormatForDisplay()
-  heldKeys!: AlpineHotkeyState<Array<string>>
-  constructor(public props: () => ShortcutListItemProps) {}
-  init() {
-    this.heldKeys = this.hotkeysScope.createHeldKeys()
-  }
-  // Held modifiers in chord order, labeled for the platform
-  get heldModifierLabel() {
-    return this.formatForDisplay(
-      this.heldKeys.value.filter(isModifierKey).join('+') as Hotkey,
-    )
-  }
-  destroy() {
-    this.hotkeysScope.destroy()
-  }
-}
 Alpine.data('app', () => new App())
-Alpine.data('registrationsViewer', () => new RegistrationsViewer())
-Alpine.data(
-  'shortcutListItem',
-  (props: () => ShortcutListItemProps) => new ShortcutListItem(props),
-)
 Alpine.start()

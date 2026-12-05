@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TanStack Hotkeys | Alpine Accessibility</title>
+  </head>
+  <body>
+    <div x-data="app" class="app">
+      <header>
+        <h1>Accessibility</h1>
+        <p>
+          Announce shortcuts to screen readers, let users turn off single-key
+          shortcuts, and leave Escape to an open dialog.
+        </p>
+      </header>
+
+      <main>
+        <section class="demo-section">
+          <h2>Announce shortcuts to screen readers</h2>
+          <p>
+            A screen reader reads a button's shortcut from its
+            <code>aria-keyshortcuts</code> attribute, not from the visible
+            label. ARIA has no syntax for sequences, so a sequence gets no
+            attribute.
+          </p>
+          <div class="hotkey-list">
+            <div class="hotkey-row">
+              <!-- Render the visible label from the same hotkey. -->
+              <button
+                @click="lastAction = 'Save'"
+                :aria-keyshortcuts="formatForAria('Mod+S')"
+              >
+                Save <kbd x-text="formatForDisplay('Mod+S')"></kbd>
+              </button>
+              <code
+                x-text="`aria-keyshortcuts: ${formatForAria('Mod+S') ?? 'none'}`"
+              ></code>
+            </div>
+            <div class="hotkey-row">
+              <!-- formatForAria returns undefined for a sequence, so Alpine
+                   leaves the attribute off. List sequences in visible text
+                   instead. -->
+              <button
+                @click="lastAction = 'Go to inbox'"
+                :aria-keyshortcuts="formatForAria(['G', 'I'])"
+              >
+                Go to inbox <kbd x-text="formatForDisplay(['G', 'I'])"></kbd>
+              </button>
+              <code
+                x-text="`aria-keyshortcuts: ${formatForAria(['G', 'I']) ?? 'none'}`"
+              ></code>
+            </div>
+          </div>
+          <p role="status" x-text="`Last action: ${lastAction}`"></p>
+        </section>
+
+        <section class="demo-section">
+          <h2>Turn off character key shortcuts</h2>
+          <p>
+            Speech input and accidental key presses can fire single-key
+            shortcuts. WCAG 2.1.4 asks for a way to turn them off. Clear the
+            checkbox, then press both shortcuts.
+          </p>
+          <label>
+            <input
+              type="checkbox"
+              :checked="singleKeyShortcuts"
+              @change="setSingleKeyShortcuts($event.target.checked)"
+            />
+            Single-key shortcuts
+          </label>
+          <div class="hotkey-list">
+            <div class="hotkey-row">
+              <!-- The ARIA formatter returns undefined while L can't fire, so
+                   the attribute goes away while character keys are
+                   suspended. -->
+              <button @click="likes++" :aria-keyshortcuts="formatForAria('L')">
+                Like <kbd x-text="formatForDisplay('L')"></kbd>
+              </button>
+              <code
+                x-text="`aria-keyshortcuts: ${formatForAria('L') ?? 'none'}`"
+              ></code>
+            </div>
+            <div class="hotkey-row">
+              <button
+                @click="bookmarks++"
+                :aria-keyshortcuts="formatForAria('Alt+[KeyB]')"
+              >
+                Bookmark <kbd x-text="formatForDisplay('Alt+[KeyB]')"></kbd>
+              </button>
+              <code
+                x-text="`aria-keyshortcuts: ${formatForAria('Alt+[KeyB]') ?? 'none'}`"
+              ></code>
+            </div>
+          </div>
+          <p
+            role="status"
+            x-text="`Character keys ${scopes.value.characterKeysSuspended ? 'off' : 'on'}. Likes: ${likes}. Bookmarks: ${bookmarks}`"
+          ></p>
+        </section>
+
+        <section class="demo-section">
+          <h2>Scope character keys to an element</h2>
+          <p>
+            Focus the list, then press
+            <kbd x-text="formatForDisplay('J')"></kbd> and
+            <kbd x-text="formatForDisplay('K')"></kbd> to move the selection.
+          </p>
+          <!-- An element only receives key events while it or a descendant
+               has focus, so the list needs tabindex. -->
+          <ul x-ref="list" tabindex="0" aria-label="Messages" class="list">
+            <li :class="{ selected: selected === 1 }">Message 1</li>
+            <li :class="{ selected: selected === 2 }">Message 2</li>
+            <li :class="{ selected: selected === 3 }">Message 3</li>
+          </ul>
+          <p role="status" x-text="`Selected: Message ${selected}`"></p>
+        </section>
+
+        <section class="demo-section">
+          <h2>Show hints while a modifier is held</h2>
+          <p>
+            Hold <kbd x-text="formatForDisplay('Alt')"></kbd> to show the
+            shortcut on the button. The <code>aria-keyshortcuts</code> attribute
+            stays set either way.
+          </p>
+          <button
+            @click="archived++"
+            :aria-keyshortcuts="formatForAria('Alt+[KeyA]')"
+          >
+            Archive
+            <template x-if="archiveHint.value">
+              <kbd x-text="formatForDisplay('Alt+[KeyA]')"></kbd>
+            </template>
+          </button>
+          <p role="status" x-text="`Archived: ${archived}`"></p>
+        </section>
+
+        <section class="demo-section">
+          <h2>Keep labels in order on right-to-left pages</h2>
+          <p>
+            Each row shows "Previous page" in Hebrew with the shortcut
+            <kbd x-text="formatForDisplay('Alt+[BracketLeft]')"></kbd>. Without
+            a fix, the browser reverses the label and mirrors the bracket.
+          </p>
+          <div class="hotkey-list">
+            <div class="hotkey-row">
+              <span class="caption">kbd without dir</span>
+              <span dir="rtl" lang="he"
+                >הדף הקודם
+                <kbd x-text="formatForDisplay('Alt+[BracketLeft]')"></kbd
+              ></span>
+            </div>
+            <div class="hotkey-row">
+              <!-- dir="ltr" keeps the label in order where it has its own
+                   element. -->
+              <span class="caption">kbd with dir="ltr"</span>
+              <span dir="rtl" lang="he"
+                >הדף הקודם
+                <kbd
+                  dir="ltr"
+                  x-text="formatForDisplay('Alt+[BracketLeft]')"
+                ></kbd
+              ></span>
+            </div>
+            <div class="hotkey-row">
+              <span class="caption">String without isolate</span>
+              <span
+                dir="rtl"
+                lang="he"
+                x-text="`הדף הקודם ${formatForDisplay('Alt+[BracketLeft]')}`"
+              ></span>
+            </div>
+            <div class="hotkey-row">
+              <!-- A string, such as a placeholder or a translated message,
+                   can't hold a dir attribute. `isolate: true` wraps the label
+                   in the invisible characters U+2066 and U+2069, so the text
+                   around it can't reorder it. -->
+              <span class="caption">String with isolate</span>
+              <span
+                dir="rtl"
+                lang="he"
+                x-text="`הדף הקודם ${formatForDisplay('Alt+[BracketLeft]', { isolate: true })}`"
+              ></span>
+            </div>
+          </div>
+          <p role="status" x-text="`Previous page: ${previousPage}`"></p>
+        </section>
+
+        <section class="demo-section">
+          <h2>Let an open dialog handle Escape</h2>
+          <p>
+            Press Escape on the page, then open the dialog and press Escape
+            again. The dialog closes and the page hotkey stays quiet.
+          </p>
+          <button
+            @click="
+              $refs.dialog.showModal()
+              dialogOpen = true
+            "
+          >
+            Open dialog
+          </button>
+          <!-- The browser closes a modal dialog on Escape and fires `close`. -->
+          <dialog
+            x-ref="dialog"
+            aria-labelledby="dialog-title"
+            @close="dialogOpen = false"
+          >
+            <h3 id="dialog-title">Dialog</h3>
+            <p>Press Escape to close this dialog.</p>
+            <button @click="$refs.dialog.close()">Close</button>
+          </dialog>
+          <p
+            role="status"
+            x-text="`Dialog ${dialogOpen ? 'open' : 'closed'}. Page Escape: ${escapes}`"
+          ></p>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

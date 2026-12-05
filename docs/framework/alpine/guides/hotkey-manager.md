@@ -134,6 +134,8 @@ Alpine.data('keyboardOwner', () => {
 </p>
 ```
 
+See the [Scopes example](../examples/scopes) for nested, exclusive, and allowed scopes activated this way.
+
 ## Suspend character key shortcuts
 
 Call `manager.suspendCharacterKeys()` to pause document-level hotkeys made only of keys that type a character, such as `K`, `?`, or `['G', 'H']`. Hotkeys with `Control`, `Alt`, or `Meta`, non-character keys such as `Escape`, and hotkeys targeted at an element keep working. Suspensions are counted like scope activations, so character key shortcuts stay suspended until every returned resume function runs:

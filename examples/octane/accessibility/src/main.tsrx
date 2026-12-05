@@ -1,0 +1,314 @@
+import { createRoot, useRef, useState } from 'octane'
+
+import {
+  HotkeysProvider,
+  useFormatForAria,
+  useFormatForDisplay,
+  useHotkey,
+  useHotkeyHint,
+  useHotkeyScopesState,
+} from '@tanstack/octane-hotkeys'
+
+import './index.css'
+
+function App() @{
+  // The user's setting. A real app would save it with the user's preferences.
+  const [singleKeyShortcuts, setSingleKeyShortcuts] = useState(true)
+
+  // While `suspendCharacterKeys` is true, document-level shortcuts made only
+  // of keys that type a character, such as `L` or `['G', 'I']`, stop firing
+  // across the whole app. Shortcuts with Control, Alt, or Meta, keys that
+  // type nothing, such as Escape, and hotkeys with an element `target` keep
+  // working.
+  <HotkeysProvider suspendCharacterKeys={!singleKeyShortcuts}>
+    <div className="app">
+      <header>
+        <h1>Accessibility</h1>
+        <p>
+          Announce shortcuts to screen readers, let users turn off single-key
+          shortcuts, and leave Escape to an open dialog.
+        </p>
+      </header>
+
+      <main>
+        <AnnounceSection />
+        <CharacterKeysSection
+          singleKeyShortcuts={singleKeyShortcuts}
+          onSingleKeyShortcutsChange={setSingleKeyShortcuts}
+        />
+        <TargetSection />
+        <HintSection />
+        <RightToLeftSection />
+        <DialogSection />
+      </main>
+    </div>
+  </HotkeysProvider>
+}
+
+function AnnounceSection() @{
+  const formatForAria = useFormatForAria()
+  const formatForDisplay = useFormatForDisplay()
+  const [lastAction, setLastAction] = useState('none')
+
+  // Mod+S would open the browser's Save dialog. A matched hotkey calls
+  // `preventDefault` by default.
+  useHotkey('Mod+S', () => setLastAction('Save'))
+  useHotkey(['G', 'I'], () => setLastAction('Go to inbox'))
+
+  <section className="demo-section">
+    <h2>Announce shortcuts to screen readers</h2>
+    <p>
+      A screen reader reads a button's shortcut from its{' '}
+      <code>aria-keyshortcuts</code> attribute, not from the visible label.
+      ARIA has no syntax for sequences, so a sequence gets no attribute.
+    </p>
+    <div className="hotkey-list">
+      <div className="hotkey-row">
+        {/* formatForAria gives `Meta+S` on macOS and `Control+S` elsewhere.
+            Render the visible label from the same hotkey. */}
+        <button
+          onClick={() => setLastAction('Save')}
+          aria-keyshortcuts={formatForAria('Mod+S')}
+        >
+          Save <kbd>{formatForDisplay('Mod+S')}</kbd>
+        </button>
+        <code>aria-keyshortcuts: {formatForAria('Mod+S') ?? 'none'}</code>
+      </div>
+      <div className="hotkey-row">
+        {/* formatForAria returns undefined for a sequence, so Octane leaves
+            the attribute off. List sequences in visible text instead. */}
+        <button
+          onClick={() => setLastAction('Go to inbox')}
+          aria-keyshortcuts={formatForAria(['G', 'I'])}
+        >
+          Go to inbox <kbd>{formatForDisplay(['G', 'I'])}</kbd>
+        </button>
+        <code>aria-keyshortcuts: {formatForAria(['G', 'I']) ?? 'none'}</code>
+      </div>
+    </div>
+    <p role="status">Last action: {lastAction}</p>
+  </section>
+}
+
+function CharacterKeysSection({
+  singleKeyShortcuts,
+  onSingleKeyShortcutsChange,
+}: {
+  singleKeyShortcuts: boolean
+  onSingleKeyShortcutsChange: (enabled: boolean) => void
+}) @{
+  const formatForAria = useFormatForAria()
+  const formatForDisplay = useFormatForDisplay()
+  // True while any provider suspends character keys. Use it to show whether
+  // single-key shortcuts work right now, and bind the checkbox to the setting.
+  const { characterKeysSuspended } = useHotkeyScopesState()
+  const [likes, setLikes] = useState(0)
+  const [bookmarks, setBookmarks] = useState(0)
+
+  // L types a character, so it stops while character keys are suspended.
+  useHotkey('L', () => setLikes((n) => n + 1))
+  // Alt keeps this one working. The physical code `[KeyB]` matches the key,
+  // because Alt+B types a character such as ∫ on macOS.
+  useHotkey('Alt+[KeyB]', () => setBookmarks((n) => n + 1))
+
+  <section className="demo-section">
+    <h2>Turn off character key shortcuts</h2>
+    <p>
+      Speech input and accidental key presses can fire single-key shortcuts.
+      WCAG 2.1.4 asks for a way to turn them off. Clear the checkbox, then
+      press both shortcuts.
+    </p>
+    <label>
+      <input
+        type="checkbox"
+        checked={singleKeyShortcuts}
+        onChange={(e) => onSingleKeyShortcutsChange(e.currentTarget.checked)}
+      />{' '}
+      Single-key shortcuts
+    </label>
+    <div className="hotkey-list">
+      <div className="hotkey-row">
+        {/* The ARIA formatter returns undefined while L can't fire, so the
+            attribute goes away while character keys are suspended. */}
+        <button
+          onClick={() => setLikes((n) => n + 1)}
+          aria-keyshortcuts={formatForAria('L')}
+        >
+          Like <kbd>{formatForDisplay('L')}</kbd>
+        </button>
+        <code>aria-keyshortcuts: {formatForAria('L') ?? 'none'}</code>
+      </div>
+      <div className="hotkey-row">
+        <button
+          onClick={() => setBookmarks((n) => n + 1)}
+          aria-keyshortcuts={formatForAria('Alt+[KeyB]')}
+        >
+          Bookmark <kbd>{formatForDisplay('Alt+[KeyB]')}</kbd>
+        </button>
+        <code>aria-keyshortcuts: {formatForAria('Alt+[KeyB]') ?? 'none'}</code>
+      </div>
+    </div>
+    <p role="status">
+      Character keys {characterKeysSuspended ? 'off' : 'on'}. Likes: {likes}.
+      Bookmarks: {bookmarks}
+    </p>
+  </section>
+}
+
+function TargetSection() @{
+  const formatForDisplay = useFormatForDisplay()
+  const listRef = useRef<HTMLUListElement>(null)
+  const [selected, setSelected] = useState(1)
+
+  // With an element `target`, J and K fire only while focus is inside the
+  // list, which WCAG 2.1.4 allows for single-key shortcuts. They keep working
+  // while single-key shortcuts are off. Without `target`, they would fire
+  // anywhere on the page.
+  useHotkey('J', () => setSelected((n) => Math.min(n + 1, 3)), {
+    target: listRef,
+  })
+  useHotkey('K', () => setSelected((n) => Math.max(n - 1, 1)), {
+    target: listRef,
+  })
+
+  <section className="demo-section">
+    <h2>Scope character keys to an element</h2>
+    <p>
+      Focus the list, then press <kbd>{formatForDisplay('J')}</kbd> and{' '}
+      <kbd>{formatForDisplay('K')}</kbd> to move the selection.
+    </p>
+    {/* An element only receives key events while it or a descendant has
+        focus, so the list needs tabIndex. */}
+    <ul ref={listRef} tabIndex={0} aria-label="Messages" className="list">
+      <li className={selected === 1 ? 'selected' : undefined}>Message 1</li>
+      <li className={selected === 2 ? 'selected' : undefined}>Message 2</li>
+      <li className={selected === 3 ? 'selected' : undefined}>Message 3</li>
+    </ul>
+    <p role="status">Selected: Message {selected}</p>
+  </section>
+}
+
+function HintSection() @{
+  const formatForAria = useFormatForAria()
+  const formatForDisplay = useFormatForDisplay()
+  const [archived, setArchived] = useState(0)
+
+  // The physical code `[KeyA]` matches the key, because Alt+A types å on
+  // macOS.
+  useHotkey('Alt+[KeyA]', () => setArchived((n) => n + 1))
+  // True while the user holds Alt, the modifier of an active Alt+A hotkey.
+  // It only reports state and registers nothing.
+  const showHint = useHotkeyHint('Alt+[KeyA]')
+
+  <section className="demo-section">
+    <h2>Show hints while a modifier is held</h2>
+    <p>
+      Hold <kbd>{formatForDisplay('Alt')}</kbd> to show the shortcut on the
+      button. The <code>aria-keyshortcuts</code> attribute stays set either
+      way.
+    </p>
+    <button
+      onClick={() => setArchived((n) => n + 1)}
+      aria-keyshortcuts={formatForAria('Alt+[KeyA]')}
+    >
+      Archive @if (showHint) { <kbd>{formatForDisplay('Alt+[KeyA]')}</kbd> }
+    </button>
+    <p role="status">Archived: {archived}</p>
+  </section>
+}
+
+function RightToLeftSection() @{
+  const formatForDisplay = useFormatForDisplay()
+  const [previousPage, setPreviousPage] = useState(0)
+
+  // A bracket shows the mirroring. The physical code `[BracketLeft]` matches
+  // the key, because Alt+[ types a quote mark on macOS.
+  useHotkey('Alt+[BracketLeft]', () => setPreviousPage((n) => n + 1))
+
+  <section className="demo-section">
+    <h2>Keep labels in order on right-to-left pages</h2>
+    <p>
+      Each row shows "Previous page" in Hebrew with the shortcut{' '}
+      <kbd>{formatForDisplay('Alt+[BracketLeft]')}</kbd>. Without a fix, the
+      browser reverses the label and mirrors the bracket.
+    </p>
+    <div className="hotkey-list">
+      <div className="hotkey-row">
+        <span className="caption">kbd without dir</span>
+        <span dir="rtl" lang="he">
+          הדף הקודם <kbd>{formatForDisplay('Alt+[BracketLeft]')}</kbd>
+        </span>
+      </div>
+      <div className="hotkey-row">
+        {/* dir="ltr" keeps the label in order where it has its own element. */}
+        <span className="caption">kbd with dir="ltr"</span>
+        <span dir="rtl" lang="he">
+          הדף הקודם{' '}
+          <kbd dir="ltr">{formatForDisplay('Alt+[BracketLeft]')}</kbd>
+        </span>
+      </div>
+      <div className="hotkey-row">
+        <span className="caption">String without isolate</span>
+        <span dir="rtl" lang="he">
+          {`הדף הקודם ${formatForDisplay('Alt+[BracketLeft]')}`}
+        </span>
+      </div>
+      <div className="hotkey-row">
+        {/* A string, such as a placeholder or a translated message, can't
+            hold a dir attribute. `isolate: true` wraps the label in the
+            invisible characters U+2066 and U+2069, so the text around it
+            can't reorder it. */}
+        <span className="caption">String with isolate</span>
+        <span dir="rtl" lang="he">
+          {`הדף הקודם ${formatForDisplay('Alt+[BracketLeft]', { isolate: true })}`}
+        </span>
+      </div>
+    </div>
+    <p role="status">Previous page: {previousPage}</p>
+  </section>
+}
+
+function DialogSection() @{
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const [dialogOpen, setDialogOpen] = useState(false)
+  const [escapes, setEscapes] = useState(0)
+
+  // A page-level Escape hotkey. While focus is inside an open modal
+  // `<dialog>`, the library skips it, so Escape closes the dialog and this
+  // callback doesn't run. Escape types no character, so it keeps working
+  // while single-key shortcuts are off.
+  useHotkey('Escape', () => setEscapes((n) => n + 1))
+
+  <section className="demo-section">
+    <h2>Let an open dialog handle Escape</h2>
+    <p>
+      Press Escape on the page, then open the dialog and press Escape again.
+      The dialog closes and the page hotkey stays quiet.
+    </p>
+    <button
+      onClick={() => {
+        dialogRef.current?.showModal()
+        setDialogOpen(true)
+      }}
+    >
+      Open dialog
+    </button>
+    {/* The browser closes a modal dialog on Escape and fires `close`. */}
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="dialog-title"
+      onClose={() => setDialogOpen(false)}
+    >
+      <h3 id="dialog-title">Dialog</h3>
+      <p>Press Escape to close this dialog.</p>
+      <button onClick={() => dialogRef.current?.close()}>Close</button>
+    </dialog>
+    <p role="status">
+      Dialog {dialogOpen ? 'open' : 'closed'}. Page Escape: {escapes}
+    </p>
+  </section>
+}
+
+const root = createRoot(document.getElementById('root')!)
+root.render(App)
+import.meta.hot?.dispose(() => root.unmount())

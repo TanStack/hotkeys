@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core'
 import {
+  defineHotkey,
   injectFormatForDisplay,
-  injectHotkey,
   injectHotkeyRegistrations,
   injectHotkeys,
 } from '@tanstack/angular-hotkeys'
@@ -10,140 +10,79 @@ import {
   selector: 'app-root',
   standalone: true,
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css',
 })
 export class AppComponent {
-  lastSequence = signal<string | null>(null)
-  history = signal<Array<string>>([])
-  readonly helloSequenceEnabled = signal(true)
+  protected readonly formatForDisplay = injectFormatForDisplay()
+  protected readonly lastCommand = signal('none')
+  protected readonly vimEnabled = signal(true)
+  protected readonly arrows = signal({ konami: 0, side: 0, steps: 0 })
 
-  readonly formatForDisplay = injectFormatForDisplay()
-  readonly registrations = injectHotkeyRegistrations()
+  // injectHotkeys gives every array item one type that fits any hotkey, so an
+  // item's callback `context` can be a chord or a sequence. defineHotkey types
+  // one definition by its hotkey and returns it unchanged. This hotkey is a
+  // sequence, so `context.parsedSequence` needs no kind check, and
+  // `requireReset` would be a type error because it applies only to chords.
+  private readonly konami = defineHotkey({
+    hotkey: ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'],
+    callback: (_event, context) =>
+      this.arrows.update((a) => ({
+        ...a,
+        konami: a.konami + 1,
+        steps: context.parsedSequence.length,
+      })),
+    // Allow 2 seconds between steps instead of the default 1 second.
+    options: { timeout: 2000, meta: { name: 'Konami code' } },
+  })
+
+  // Every registration on the page. Sequence views also carry
+  // matchedStepCount, the steps pressed so far in the current attempt.
+  protected readonly registrations = injectHotkeyRegistrations()
 
   constructor() {
-    const addToHistory = (action: string) => {
-      this.lastSequence.set(action)
-      this.history.update((h) => [...h.slice(-9), action])
-    }
+    // Arrays are sequences, and chords can share the list. The second argument
+    // holds options for every item: `timeout` reaches only the sequences, so
+    // the Shift+G chord ignores it. Passed as a function, it follows the
+    // `vimEnabled` signal. A sequence of letters counts as a character-key
+    // shortcut, so the checkbox gives users a way to turn the list off.
+    injectHotkeys(
+      [
+        {
+          hotkey: ['G', 'G'],
+          callback: () => this.lastCommand.set('Go to top'),
+          options: { meta: { name: 'Go to top' } },
+        },
+        {
+          hotkey: 'Shift+G',
+          callback: () => this.lastCommand.set('Go to bottom'),
+          options: { meta: { name: 'Go to bottom' } },
+        },
+        {
+          hotkey: ['D', 'D'],
+          callback: () => this.lastCommand.set('Delete line'),
+          options: { meta: { name: 'Delete line' } },
+        },
+        {
+          hotkey: ['D', 'W'],
+          callback: () => this.lastCommand.set('Delete word'),
+          options: { meta: { name: 'Delete word' } },
+        },
+        {
+          hotkey: ['C', 'I', 'W'],
+          callback: () => this.lastCommand.set('Change inner word'),
+          options: { meta: { name: 'Change inner word' } },
+        },
+      ],
+      () => ({ timeout: 1500, enabled: this.vimEnabled() }),
+    )
 
-    // A getter re-registers when signals it reads, such as enabled, change.
-    injectHotkeys(() => [
-      {
-        hotkey: ['G', 'G'],
-        callback: () => addToHistory('gg → Go to top'),
-        options: {
-          meta: {
-            name: 'Go to top',
-            description: 'Scroll to the beginning of the document',
-          },
-        },
-      },
-      {
-        hotkey: ['Shift+G'],
-        callback: () => addToHistory('G → Go to bottom'),
-        options: {
-          meta: {
-            name: 'Go to bottom',
-            description: 'Scroll to the end of the document',
-          },
-        },
-      },
-      {
-        hotkey: ['D', 'D'],
-        callback: () => addToHistory('dd → Delete line'),
-        options: {
-          meta: {
-            name: 'Delete line',
-            description: 'Delete the current line',
-          },
-        },
-      },
-      {
-        hotkey: ['Y', 'Y'],
-        callback: () => addToHistory('yy → Yank (copy) line'),
-        options: {
-          meta: {
-            name: 'Yank line',
-            description: 'Copy the current line to clipboard',
-          },
-        },
-      },
-      {
-        hotkey: ['D', 'W'],
-        callback: () => addToHistory('dw → Delete word'),
-        options: {
-          meta: {
-            name: 'Delete word',
-            description: 'Delete from cursor to end of word',
-          },
-        },
-      },
-      {
-        hotkey: ['C', 'I', 'W'],
-        callback: () => addToHistory('ciw → Change inner word'),
-        options: {
-          meta: {
-            name: 'Change inner word',
-            description: 'Delete word under cursor and enter insert mode',
-          },
-        },
-      },
-      {
-        hotkey: ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'],
-        callback: () => addToHistory('↑↑↓↓ → Konami code (partial)'),
-        options: {
-          timeout: 1500,
-          meta: {
-            name: 'Konami code',
-            description: 'Partial Konami code using arrow keys',
-          },
-        },
-      },
+    // A defined hotkey and an inline item can share one array.
+    injectHotkeys([
+      this.konami,
       {
         hotkey: ['ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight'],
-        callback: () => addToHistory('←→←→ → Side to side!'),
-        options: {
-          timeout: 1500,
-          meta: {
-            name: 'Side to side',
-            description: 'Left-right-left-right arrow pattern',
-          },
-        },
-      },
-      {
-        hotkey: ['H', 'E', 'L', 'L', 'O'],
-        callback: () => addToHistory('hello → Hello World!'),
-        options: {
-          enabled: this.helloSequenceEnabled(),
-          meta: {
-            name: 'Hello',
-            description: 'Spell out hello to trigger',
-          },
-        },
-      },
-      {
-        hotkey: ['Shift+R', 'Shift+T'],
-        callback: () => addToHistory('⇧R ⇧T → Chained Shift+letter (2 steps)'),
-        options: {
-          meta: {
-            name: 'Chained Shift',
-            description: 'Two consecutive Shift+letter chords',
-          },
-        },
+        callback: () => this.arrows.update((a) => ({ ...a, side: a.side + 1 })),
+        options: { meta: { name: 'Side to side' } },
       },
     ])
-
-    injectHotkey('Escape', () => {
-      this.lastSequence.set(null)
-      this.history.set([])
-    })
-  }
-
-  clearHistory(): void {
-    this.history.set([])
-  }
-
-  toggleHelloSequence(): void {
-    this.helloSequenceEnabled.update((enabled) => !enabled)
   }
 }

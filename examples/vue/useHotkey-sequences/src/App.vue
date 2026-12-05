@@ -1,231 +1,214 @@
 <script setup lang="ts">
 import { TanStackDevtools } from '@tanstack/vue-devtools'
-import { HotkeysProvider, useHotkey } from '@tanstack/vue-hotkeys'
+import {
+  getHotkeyManager,
+  useFormatForDisplay,
+  useHotkey,
+  useHotkeyRegistrations,
+} from '@tanstack/vue-hotkeys'
 import { HotkeysDevtoolsPanel } from '@tanstack/vue-hotkeys-devtools'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
-const lastSequence = ref<string | null>(null)
-const history = ref<Array<string>>([])
-const helloSequenceEnabled = ref(true)
 const plugins = [{ name: 'TanStack Hotkeys', component: HotkeysDevtoolsPanel }]
+const formatForDisplay = useFormatForDisplay()
+const lastCommand = ref('none')
+const konamiCount = ref(0)
+const helloEnabled = ref(true)
+const helloCount = ref(0)
+const saveCount = ref(0)
+const renameCount = ref(0)
+const runTestsCount = ref(0)
 
-const addToHistory = (action: string) => {
-  lastSequence.value = action
-  history.value = [...history.value.slice(-9), action]
-}
+// An array is a sequence: press each step in order, within 1 second of the
+// step before it. `['D', 'D']` and `['D', 'W']` share a first step, and the
+// second key decides which one fires.
+useHotkey(['G', 'G'], () => (lastCommand.value = 'Go to top'))
+// A one-step array is a plain chord, the same as `'Shift+G'`.
+useHotkey(['Shift+G'], () => (lastCommand.value = 'Go to bottom'))
+useHotkey(['D', 'D'], () => (lastCommand.value = 'Delete line'))
+useHotkey(['Y', 'Y'], () => (lastCommand.value = 'Yank line'))
+useHotkey(['D', 'W'], () => (lastCommand.value = 'Delete word'))
+useHotkey(['C', 'I', 'W'], () => (lastCommand.value = 'Change inner word'))
 
-useHotkey(['G', 'G'], () => addToHistory('gg → Go to top'))
-useHotkey(['Shift+G'], () => addToHistory('G → Go to bottom'))
-useHotkey(['D', 'D'], () => addToHistory('dd → Delete line'))
-useHotkey(['Y', 'Y'], () => addToHistory('yy → Yank (copy) line'))
-useHotkey(['D', 'W'], () => addToHistory('dw → Delete word'))
-useHotkey(['C', 'I', 'W'], () => addToHistory('ciw → Change inner word'))
-
+// Sequences only: allow 1.5 seconds between steps instead of the default
+// 1 second. A longer gap clears the progress, and the next ArrowUp starts
+// over.
 useHotkey(
   ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'],
-  () => addToHistory('↑↑↓↓ → Konami code (partial)'),
+  () => konamiCount.value++,
   { timeout: 1500 },
 )
 
-useHotkey(
-  ['ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight'],
-  () => addToHistory('←→←→ → Side to side!'),
-  { timeout: 1500 },
-)
-
-useHotkey(
-  ['H', 'E', 'L', 'L', 'O'],
-  () => addToHistory('hello → Hello World!'),
-  () => ({ enabled: helloSequenceEnabled.value }),
-)
-
-useHotkey(['Shift+R', 'Shift+T'], () =>
-  addToHistory('⇧R ⇧T → Chained Shift+letter (2 steps)'),
-)
-
-useHotkey('Escape', () => {
-  lastSequence.value = null
-  history.value = []
+// While `enabled` is false, the sequence stays registered but doesn't
+// advance or fire, and H E L L O reach the page as plain keys. A sequence
+// of letters counts as a character-key shortcut, so give users a way to
+// turn it off.
+useHotkey(['H', 'E', 'L', 'L', 'O'], () => helloCount.value++, {
+  enabled: helloEnabled,
 })
 
-const usageCode = `import { useHotkey } from '@tanstack/vue-hotkeys'
+// A 5 second timeout leaves time to click Reset progress between the two
+// presses of Z.
+useHotkey(['Z', 'Z'], () => saveCount.value++, { timeout: 5000 })
 
-function VimEditor() {
-  // An array of chords registers a sequence
-  useHotkey(['G', 'G'], () => {
-    scrollToTop()
-  })
+// By default, a sequence whose first step types a character, such as
+// `['G', 'G']`, doesn't advance while focus is in a text field.
+// A sequence that starts with F2 still fires there, and the R that
+// finishes it doesn't type into the field.
+useHotkey(['F2', 'R'], () => renameCount.value++)
 
-  // With custom timeout (1.5 seconds)
-  useHotkey(
-    ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'],
-    () => activateCheatMode(),
-    { timeout: 1500 }
-  )
+// Each step is a chord. Shift can stay held between steps, and a Shift
+// press on its own doesn't reset progress. `[KeyR]` and `[KeyT]` name
+// physical keys, so the sequence fires on those positions on any layout.
+useHotkey(['Shift+[KeyR]', 'Shift+[KeyT]'], () => runTestsCount.value++)
 
-  // Three-key sequence
-  useHotkey(['C', 'I', 'W'], () => {
-    changeInnerWord()
-  })
-
-  // Same modifier on each step (Shift+letter, then Shift+letter)
-  useHotkey(['Shift+R', 'Shift+T'], () => {
-    doSomething()
-  })
-}`
+// Every sequence's progress, from its registration. Show the one with the
+// most steps matched. matchedStepCount is 0 when a sequence is idle, and
+// resets on completion, a wrong key, or a timeout.
+const registrations = useHotkeyRegistrations()
+const pendingKeys = computed(() => {
+  const pending = registrations.value
+    .filter((reg) => reg.kind === 'sequence')
+    .sort((a, b) => b.matchedStepCount - a.matchedStepCount)
+    .at(0)
+  return pending?.matchedStepCount
+    ? formatForDisplay(pending.hotkey.slice(0, pending.matchedStepCount))
+    : 'none'
+})
 </script>
 
 <template>
-  <HotkeysProvider>
-    <div class="app">
-      <header>
-        <h1>Sequences with useHotkey</h1>
+  <div class="app">
+    <header>
+      <h1>Sequences with useHotkey</h1>
+      <p>
+        Pass an array of chords to useHotkey to register a sequence, such as G
+        then G in Vim. Each key must follow the previous one within the timeout.
+      </p>
+    </header>
+
+    <main>
+      <section class="demo-section">
+        <h2>Vim-style commands</h2>
+        <table class="sequence-table">
+          <thead>
+            <tr>
+              <th>Keys</th>
+              <th>Command</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <kbd>{{ formatForDisplay(['G', 'G']) }}</kbd>
+              </td>
+              <td>Go to top</td>
+            </tr>
+            <tr>
+              <td>
+                <kbd>{{ formatForDisplay('Shift+G') }}</kbd>
+              </td>
+              <td>Go to bottom</td>
+            </tr>
+            <tr>
+              <td>
+                <kbd>{{ formatForDisplay(['D', 'D']) }}</kbd>
+              </td>
+              <td>Delete line</td>
+            </tr>
+            <tr>
+              <td>
+                <kbd>{{ formatForDisplay(['Y', 'Y']) }}</kbd>
+              </td>
+              <td>Yank line</td>
+            </tr>
+            <tr>
+              <td>
+                <kbd>{{ formatForDisplay(['D', 'W']) }}</kbd>
+              </td>
+              <td>Delete word</td>
+            </tr>
+            <tr>
+              <td>
+                <kbd>{{ formatForDisplay(['C', 'I', 'W']) }}</kbd>
+              </td>
+              <td>Change inner word</td>
+            </tr>
+          </tbody>
+        </table>
+        <p role="status">Last command: {{ lastCommand }}</p>
+      </section>
+
+      <section class="demo-section">
+        <h2>Set the time between steps</h2>
         <p>
-          Pass an array of chords to <code>useHotkey</code> to register a
-          multi-key sequence (like Vim commands). Keys must be pressed within
-          the timeout window (default: 1000ms).
+          Press
+          <kbd>{{
+            formatForDisplay(['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'])
+          }}</kbd>
+          with up to 1.5 seconds between keys.
         </p>
-      </header>
+        <p role="status">Konami code: {{ konamiCount }}</p>
+      </section>
 
-      <main>
-        <section class="demo-section">
-          <h2>Vim-Style Commands</h2>
-          <table class="sequence-table">
-            <thead>
-              <tr>
-                <th>Sequence</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><kbd>g</kbd> <kbd>g</kbd></td>
-                <td>Go to top</td>
-              </tr>
-              <tr>
-                <td><kbd>G</kbd> (Shift+G)</td>
-                <td>Go to bottom</td>
-              </tr>
-              <tr>
-                <td><kbd>d</kbd> <kbd>d</kbd></td>
-                <td>Delete line</td>
-              </tr>
-              <tr>
-                <td><kbd>y</kbd> <kbd>y</kbd></td>
-                <td>Yank (copy) line</td>
-              </tr>
-              <tr>
-                <td><kbd>d</kbd> <kbd>w</kbd></td>
-                <td>Delete word</td>
-              </tr>
-              <tr>
-                <td><kbd>c</kbd> <kbd>i</kbd> <kbd>w</kbd></td>
-                <td>Change inner word</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
+      <section class="demo-section">
+        <h2>Turn a sequence on and off</h2>
+        <label>
+          <input v-model="helloEnabled" type="checkbox" />
+          Enable the hello sequence
+        </label>
+        <p>
+          Type <kbd>{{ formatForDisplay(['H', 'E', 'L', 'L', 'O']) }}</kbd>.
+        </p>
+        <p role="status">Hello: {{ helloCount }}</p>
+      </section>
 
-        <section class="demo-section">
-          <h2>Fun Sequences</h2>
-          <div class="fun-sequences">
-            <div class="sequence-card">
-              <h3>Konami Code (Partial)</h3>
-              <p><kbd>↑</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↓</kbd></p>
-              <span class="hint">Use arrow keys within 1.5 seconds</span>
-            </div>
-            <div class="sequence-card">
-              <h3>Side to Side</h3>
-              <p><kbd>←</kbd> <kbd>→</kbd> <kbd>←</kbd> <kbd>→</kbd></p>
-              <span class="hint">Arrow keys within 1.5 seconds</span>
-            </div>
-            <div class="sequence-card">
-              <h3>Spell It Out</h3>
-              <p>
-                <kbd>h</kbd> <kbd>e</kbd> <kbd>l</kbd> <kbd>l</kbd> <kbd>o</kbd>
-              </p>
-              <span class="hint">Type "hello" quickly</span>
-              <p class="sequence-toggle-status">
-                This sequence is
-                <strong>{{
-                  helloSequenceEnabled ? 'enabled' : 'disabled'
-                }}</strong
-                >.
-              </p>
-              <button
-                type="button"
-                @click="helloSequenceEnabled = !helloSequenceEnabled"
-              >
-                {{ helloSequenceEnabled ? 'Disable' : 'Enable' }} sequence
-              </button>
-            </div>
-          </div>
-        </section>
+      <section class="demo-section">
+        <h2>Show and reset progress</h2>
+        <p>
+          Press <kbd>{{ formatForDisplay('Z') }}</kbd> once, then reset before
+          the second <kbd>{{ formatForDisplay('Z') }}</kbd>. Any other sequence
+          in progress shows here too.
+        </p>
+        <!-- A click isn't a key press, so it can't cancel a sequence the way
+             a wrong key does. resetSequenceProgress clears every sequence in
+             progress. -->
+        <button
+          type="button"
+          @click="getHotkeyManager().resetSequenceProgress()"
+        >
+          Reset progress
+        </button>
+        <p role="status">
+          Pending: {{ pendingKeys }}, Save and quit: {{ saveCount }}
+        </p>
+      </section>
 
-        <div v-if="lastSequence" class="info-box success">
-          <strong>Triggered:</strong> {{ lastSequence }}
-        </div>
+      <section class="demo-section">
+        <h2>Typing in a text field</h2>
+        <p>
+          Type <kbd>{{ formatForDisplay(['G', 'G']) }}</kbd> in the field: it
+          types text and doesn't go to top. Press
+          <kbd>{{ formatForDisplay(['F2', 'R']) }}</kbd> in the field to rename.
+        </p>
+        <label>
+          Notes
+          <input type="text" class="demo-input" />
+        </label>
+        <p role="status">Rename: {{ renameCount }}</p>
+      </section>
 
-        <section class="demo-section">
-          <h2>Input handling</h2>
-          <p>
-            Sequences are not detected when typing in text inputs, textareas,
-            selects, or contenteditable elements. Button-type inputs (
-            <code>type="button"</code>, <code>submit</code>, <code>reset</code>)
-            still receive sequences. Focus the input below and try <kbd>g</kbd>
-            <kbd>g</kbd> or <kbd>h</kbd><kbd>e</kbd><kbd>l</kbd><kbd>l</kbd
-            ><kbd>o</kbd> — nothing will trigger. Click outside to try again.
-          </p>
-          <input
-            type="text"
-            class="demo-input"
-            placeholder="Focus here – sequences won't trigger while typing..."
-          />
-        </section>
+      <section class="demo-section">
+        <h2>Hold Shift between steps</h2>
+        <p>
+          Press
+          <kbd>{{ formatForDisplay(['Shift+[KeyR]', 'Shift+[KeyT]']) }}</kbd>.
+          Shift can stay down between the two keys.
+        </p>
+        <p role="status">Run tests: {{ runTestsCount }}</p>
+      </section>
+    </main>
 
-        <section class="demo-section">
-          <h2>Chained Shift+letter sequences</h2>
-          <p>
-            Each step is a chord: hold <kbd>Shift</kbd> and press a letter. You
-            can press <kbd>Shift</kbd> alone between steps—those modifier-only
-            presses do not reset progress, so the next chord still counts.
-          </p>
-          <table class="sequence-table">
-            <thead>
-              <tr>
-                <th>Sequence</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <kbd>Shift</kbd>+<kbd>r</kbd> then <kbd>Shift</kbd>+
-                  <kbd>t</kbd>
-                </td>
-                <td>Chained Shift+letter (2 steps)</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-
-        <section class="demo-section">
-          <h2>Usage</h2>
-          <pre class="code-block">{{ usageCode }}</pre>
-        </section>
-
-        <section v-if="history.length > 0" class="demo-section">
-          <h2>History</h2>
-          <ul class="history-list">
-            <li v-for="(item, index) in history" :key="index">{{ item }}</li>
-          </ul>
-          <button @click="history = []">Clear History</button>
-        </section>
-
-        <p class="hint">Press <kbd>Escape</kbd> to clear history</p>
-      </main>
-
-      <TanStackDevtools :plugins="plugins" />
-    </div>
-  </HotkeysProvider>
+    <TanStackDevtools :plugins="plugins" />
+  </div>
 </template>

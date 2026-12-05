@@ -1,67 +1,18 @@
 import {
   FormatForDisplayController,
-  HeldKeysController,
+  HotkeyController,
   HotkeyRecorderController,
-  HotkeyRegistrationsController,
-  getHotkeyManager,
-  isModifierKey,
 } from '@tanstack/lit-hotkeys'
 import { LitElement, css, html, nothing, unsafeCSS } from 'lit'
 import { customElement, state } from 'lit/decorators.js'
 import appStyles from './index.css?raw'
-import type { Hotkey, HotkeyRegistrationHandle } from '@tanstack/lit-hotkeys'
+import type { Hotkey } from '@tanstack/lit-hotkeys'
 
-interface Shortcut {
-  id: string
-  name: string
-  description: string
-  /** A chord or a sequence; null when unassigned */
-  hotkey: Hotkey | null
+// A recorded hotkey as text: `Mod+S` for a chord, `G H` for a sequence. A
+// sequence is an array of chords, such as `['G', 'H']`.
+function hotkeyText(hotkey: Hotkey) {
+  return Array.isArray(hotkey) ? hotkey.join(' ') : hotkey
 }
-
-let nextId = 0
-function createId(): string {
-  return `shortcut_${++nextId}`
-}
-
-const INITIAL_SHORTCUTS: Array<Shortcut> = [
-  {
-    id: createId(),
-    name: 'Save',
-    description: 'Save the current document',
-    hotkey: 'Mod+S',
-  },
-  {
-    id: createId(),
-    name: 'Open (gg)',
-    description: 'Open the file browser',
-    hotkey: ['G', 'G'],
-  },
-  {
-    id: createId(),
-    name: 'New (dd)',
-    description: 'Create a new document',
-    hotkey: ['D', 'D'],
-  },
-  {
-    id: createId(),
-    name: 'Close',
-    description: 'Close the current tab',
-    hotkey: 'Mod+Shift+K',
-  },
-  {
-    id: createId(),
-    name: 'Undo (yy)',
-    description: 'Undo the last action',
-    hotkey: ['Y', 'Y'],
-  },
-  {
-    id: createId(),
-    name: 'Redo',
-    description: 'Redo the last undone action',
-    hotkey: 'Mod+Shift+G',
-  },
-]
 
 @customElement('my-app')
 export class MyApp extends LitElement {
@@ -84,433 +35,380 @@ export class MyApp extends LitElement {
     unsafeCSS(appStyles),
   ]
 
-  private heldKeys = new HeldKeysController(this)
-  private registrations = new HotkeyRegistrationsController(this)
   private formatForDisplay = new FormatForDisplayController(this)
 
-  private recorder = new HotkeyRecorderController(this, {
-    // Record up to four chords; Enter or the fourth chord commits.
-    maxSteps: 4,
+  // Shortcut list
+  @state() private listStatus = 'Not recording'
+  @state() private editing: string | null = null
+  @state() private shortcuts: Array<{ name: string; hotkey: Hotkey | null }> = [
+    { name: 'Save', hotkey: 'Mod+S' },
+    { name: 'Go to inbox', hotkey: ['G', 'I'] },
+    { name: 'Go to settings', hotkey: ['G', 'S'] },
+  ]
+
+  // With `maxSteps: Infinity`, each chord adds a step and Enter saves. One
+  // step saves as a chord string such as 'Mod+S'; two or more save as a
+  // sequence such as ['G', 'H']. Backspace removes the last step, and on an
+  // empty recording calls `onClear`. Escape cancels. The callbacks read
+  // `this.editing` when they run.
+  private listRecorder = new HotkeyRecorderController(this, {
+    maxSteps: Infinity,
     onRecord: (hotkey) => {
-      if (this._editingId) {
-        this._shortcuts = this._shortcuts.map((s) =>
-          s.id === this._editingId
-            ? {
-                ...s,
-                hotkey,
-                name: this._draftName,
-                description: this._draftDescription,
-              }
-            : s,
-        )
-        this._editingId = null
-        this._reregisterShortcuts()
-      }
+      this.shortcuts = this.shortcuts.map((s) =>
+        s.name === this.editing ? { ...s, hotkey } : s,
+      )
+      this.listStatus = `${this.editing} is now ${hotkeyText(hotkey)}`
+      this.editing = null
     },
     onCancel: () => {
-      // If this was a brand-new shortcut with no hotkey yet, remove it
-      if (this._editingId) {
-        const shortcut = this._shortcuts.find((s) => s.id === this._editingId)
-        if (shortcut && shortcut.hotkey === null) {
-          this._shortcuts = this._shortcuts.filter(
-            (s) => s.id !== this._editingId,
-          )
-        }
-      }
-      this._editingId = null
-      this._reregisterShortcuts()
+      this.listStatus = `${this.editing} unchanged`
+      this.editing = null
     },
+    // The recorder only reports the clear; this app decides that clearing
+    // unbinds the shortcut.
     onClear: () => {
-      if (this._editingId) {
-        this._shortcuts = this._shortcuts.map((s) =>
-          s.id === this._editingId
-            ? {
-                ...s,
-                hotkey: null,
-                name: this._draftName,
-                description: this._draftDescription,
-              }
-            : s,
-        )
-        this._editingId = null
-        this._reregisterShortcuts()
-      }
+      this.shortcuts = this.shortcuts.map((s) =>
+        s.name === this.editing ? { ...s, hotkey: null } : s,
+      )
+      this.listStatus = `${this.editing} cleared`
+      this.editing = null
     },
   })
 
-  @state() private _shortcuts: Array<Shortcut> = [...INITIAL_SHORTCUTS]
-  @state() private _editingId: string | null = null
-  @state() private _draftName = ''
-  @state() private _draftDescription = ''
-
-  private _registrations: Array<HotkeyRegistrationHandle> = []
-
-  override connectedCallback(): void {
-    super.connectedCallback()
-    this._reregisterShortcuts()
-  }
-
-  override disconnectedCallback(): void {
-    super.disconnectedCallback()
-    this._unregisterAll()
-  }
-
-  private _unregisterAll(): void {
-    for (const reg of this._registrations) {
-      if (reg.isActive) {
-        reg.unregister()
-      }
-    }
-    this._registrations = []
-  }
-
-  private _reregisterShortcuts(): void {
-    this._unregisterAll()
-
-    const manager = getHotkeyManager()
-
-    // Chords and sequences register the same way
-    for (const shortcut of this._shortcuts) {
-      if (shortcut.hotkey === null) continue
-
-      const reg = manager.register(
-        shortcut.hotkey,
-        () => {
-          console.log(`${shortcut.name} triggered:`, shortcut.hotkey)
-        },
-        {
-          target: document,
-          meta: {
-            name: shortcut.name,
-            description: shortcut.description,
-          },
-        },
+  constructor() {
+    super()
+    // Lit has no API that registers a list of hotkeys, so each row gets its
+    // own `HotkeyController`. The hotkey function reads the row's current
+    // hotkey after each update, so a recorded shortcut replaces the old one.
+    // Chords and sequences register the same way, and a null hotkey
+    // registers nothing. Mod+S would open the browser's Save dialog; a
+    // matched hotkey calls `preventDefault` by default. While any recorder is
+    // recording, these hotkeys pause.
+    for (const { name } of this.shortcuts) {
+      new HotkeyController(
+        this,
+        () => this.shortcuts.find((s) => s.name === name)?.hotkey,
+        () => (this.listStatus = `Ran ${name}`),
+        { meta: { name } },
       )
-      this._registrations.push(reg)
     }
   }
 
-  private _handleEdit(id: string): void {
-    const shortcut = this._shortcuts.find((s) => s.id === id)
-    if (!shortcut) return
-    this._editingId = id
-    this._draftName = shortcut.name
-    this._draftDescription = shortcut.description
-    this.recorder.startRecording()
-  }
+  // Max steps
+  @state() private maxStepsStatus = 'Not recording'
 
-  private _handleSaveEditing(): void {
-    if (this._editingId) {
-      this._shortcuts = this._shortcuts.map((s) =>
-        s.id === this._editingId
-          ? { ...s, name: this._draftName, description: this._draftDescription }
-          : s,
-      )
-      this.recorder.stopRecording()
-      this._editingId = null
-      this._reregisterShortcuts()
-    }
-  }
+  // Recording saves by itself when it reaches `maxSteps`, here the second
+  // chord. Enter still saves a single chord before that.
+  private maxStepsRecorder = new HotkeyRecorderController(this, {
+    maxSteps: 2,
+    onRecord: (hotkey) =>
+      (this.maxStepsStatus = `Recorded ${hotkeyText(hotkey)}`),
+    onCancel: () => (this.maxStepsStatus = 'Cancelled'),
+  })
 
-  private _handleCancel(): void {
-    this.recorder.cancelRecording()
-    // onCancel callback handles cleanup
-  }
+  // Commit keys
+  @state() private commitStatus = 'Not recording'
 
-  private _handleDelete(id: string): void {
-    this._shortcuts = this._shortcuts.filter((s) => s.id !== id)
-    this._reregisterShortcuts()
-  }
+  // The default, `commitKeys: 'enter'`: plain Enter saves the steps.
+  private enterSaves = new HotkeyRecorderController(this, {
+    maxSteps: Infinity,
+    commitKeys: 'enter',
+    onRecord: (hotkey) =>
+      (this.commitStatus = `Recorded ${hotkeyText(hotkey)}`),
+    onCancel: () => (this.commitStatus = 'Cancelled'),
+  })
 
-  private _handleCreateNew(): void {
-    const newShortcut: Shortcut = {
-      id: createId(),
-      name: '',
-      description: '',
-      hotkey: null,
-    }
-    this._shortcuts = [...this._shortcuts, newShortcut]
-    this._editingId = newShortcut.id
-    this._draftName = ''
-    this._draftDescription = ''
-    this.recorder.startRecording()
-  }
+  // With `commitKeys: 'none'`, Enter is recorded as a step, so a sequence
+  // can end in Enter. Save with `commitRecording()`, `idleTimeoutMs`, or
+  // `maxSteps` instead.
+  private enterRecords = new HotkeyRecorderController(this, {
+    maxSteps: Infinity,
+    commitKeys: 'none',
+    onRecord: (hotkey) =>
+      (this.commitStatus = `Recorded ${hotkeyText(hotkey)}`),
+    onCancel: () => (this.commitStatus = 'Cancelled'),
+  })
+
+  // Idle timeout
+  @state() private idleStatus = 'Not recording'
+
+  // Saves one second after the last chord, so the user doesn't need Enter.
+  // Each new chord restarts the wait. Without it, a recording waits for
+  // Enter or `maxSteps`.
+  private idleRecorder = new HotkeyRecorderController(this, {
+    maxSteps: Infinity,
+    idleTimeoutMs: 1000,
+    onRecord: (hotkey) => (this.idleStatus = `Recorded ${hotkeyText(hotkey)}`),
+    onCancel: () => (this.idleStatus = 'Cancelled'),
+  })
+
+  // Validation
+  @state() private validationStatus = 'Not recording'
+
+  // `validate` runs when the recording saves. Check `context.kind` before
+  // reading `parsedChord` (one step) or `parsedSequence` (two or more). A
+  // rejected recording keeps its steps, so the user can add a chord or press
+  // Backspace instead of starting over.
+  private validationRecorder = new HotkeyRecorderController(this, {
+    maxSteps: Infinity,
+    validate: (_hotkey, context) =>
+      context.kind === 'sequence' ||
+      context.parsedChord.modifiers.length > 0 ||
+      'A single chord needs a modifier.',
+    onReject: ({ reason, message }) =>
+      (this.validationStatus = message
+        ? `Rejected: ${message}`
+        : `Rejected (${reason})`),
+    onRecord: (hotkey) =>
+      (this.validationStatus = `Recorded ${hotkeyText(hotkey)}`),
+    onCancel: () => (this.validationStatus = 'Cancelled'),
+  })
+
+  // Conflicts
+  @state() private conflictsStatus = 'Not recording'
+
+  // `detectConflicts` rejects a recording that a registered hotkey already
+  // uses, including prefixes: a chord conflicts with a sequence that starts
+  // with it, so `G` conflicts with G I. A sequence conflicts with a chord
+  // equal to its first step. G H and G I don't conflict.
+  private conflictsRecorder = new HotkeyRecorderController(this, {
+    maxSteps: Infinity,
+    detectConflicts: true,
+    onReject: ({ reason, hotkey, conflicts }) =>
+      (this.conflictsStatus =
+        reason === 'conflict' && hotkey
+          ? `Rejected: ${hotkeyText(hotkey)} is used by ${conflicts
+              ?.map((c) => c.registration.options.meta?.name)
+              .join(', ')}`
+          : `Rejected (${reason})`),
+    onRecord: (hotkey) =>
+      (this.conflictsStatus = `Recorded ${hotkeyText(hotkey)}`),
+    onCancel: () => (this.conflictsStatus = 'Cancelled'),
+  })
 
   render() {
     const formatForDisplay = this.formatForDisplay.format
-    // Held modifiers in chord order, labeled for the platform
-    const heldModifierLabel = formatForDisplay(
-      this.heldKeys.value.filter(isModifierKey).join('+') as Hotkey,
-    )
 
     return html`
       <div class="app">
         <header>
           <h1>Recording Sequences</h1>
           <p>
-            <code>HotkeyRecorderController</code> with <code>maxSteps</code>
-            records up to that many chords. Click Edit, press each chord in
-            order, then press Enter (or reach four chords) to save. One chord
-            saves as a regular hotkey. Escape cancels; Backspace removes the
-            last chord or clears when empty.
+            With <code>maxSteps</code> above 1,
+            <code>HotkeyRecorderController</code> records several chords in a
+            row, such as G then I. Each section shows one recorder option.
           </p>
         </header>
 
         <main>
           <section class="demo-section">
-            <h2>Shortcuts</h2>
-            <div class="shortcuts-list">
-              ${this._shortcuts.map((shortcut) => {
-                const isEditing = this._editingId === shortcut.id
-                const displayName = isEditing ? this._draftName : shortcut.name
-                const displayDescription = isEditing
-                  ? this._draftDescription
-                  : shortcut.description
-
+            <h2>Shortcut list</h2>
+            <p>
+              Click Edit, press each chord in order, then press Enter. Backspace
+              removes the last chord, or clears the shortcut when none are left.
+              Escape cancels.
+            </p>
+            <ul class="shortcut-list">
+              ${this.shortcuts.map((s) => {
+                const recording =
+                  this.editing === s.name && this.listRecorder.isRecording
                 return html`
-                  <div class="shortcut-item ${isEditing ? 'recording' : ''}">
-                    <div class="shortcut-item-content">
-                      <div class="shortcut-action">
-                        ${
-                          isEditing
-                            ? html`
-                                <div class="editing-fields">
-                                  <input
-                                    type="text"
-                                    class="edit-input edit-name"
-                                    .value=${displayName}
-                                    @input=${(e: InputEvent) =>
-                                      (this._draftName = (
-                                        e.target as HTMLInputElement
-                                      ).value)}
-                                    placeholder="Shortcut name"
-                                  />
-                                  <input
-                                    type="text"
-                                    class="edit-input edit-description"
-                                    .value=${displayDescription}
-                                    @input=${(e: InputEvent) =>
-                                      (this._draftDescription = (
-                                        e.target as HTMLInputElement
-                                      ).value)}
-                                    placeholder="Description (optional)"
-                                  />
-                                </div>
-                              `
-                            : html`
-                                ${
-                                  shortcut.name ||
-                                  html`<span class="unnamed">Unnamed</span>`
-                                }
-                                ${
-                                  shortcut.description
-                                    ? html`<div class="shortcut-description">
-                                        ${shortcut.description}
-                                      </div>`
-                                    : nothing
-                                }
-                              `
-                        }
-                      </div>
-                      <div class="shortcut-hotkey">
-                        ${
-                          isEditing
-                            ? html`
-                                <div class="recording-indicator">
-                                  ${
-                                    this.recorder.steps.length > 0
-                                      ? html`
-                                          <span class="held-hotkeys">
-                                            ${formatForDisplay(
-                                              this.recorder.steps,
-                                            )}
-                                          </span>
-                                        `
-                                      : heldModifierLabel
-                                        ? html`
-                                            <div class="held-hotkeys">
-                                              <kbd>${heldModifierLabel}</kbd>
-                                            </div>
-                                          `
-                                        : html`
-                                            <span class="recording-text">
-                                              Press chords, then Enter...
-                                            </span>
-                                          `
-                                  }
-                                </div>
-                              `
-                            : shortcut.hotkey !== null
-                              ? html`<kbd>
-                                  ${formatForDisplay(shortcut.hotkey)}
-                                </kbd>`
-                              : html`<span class="no-shortcut"
-                                  >No shortcut</span
-                                >`
-                        }
-                      </div>
-                    </div>
-                    <div class="shortcut-actions">
-                      ${
-                        isEditing
-                          ? html`
-                              <button
-                                class="save-button"
-                                @click=${() => this._handleSaveEditing()}
-                              >
-                                Save
-                              </button>
-                              <button
-                                class="cancel-button"
-                                @click=${() => this._handleCancel()}
-                              >
-                                Cancel
-                              </button>
-                            `
-                          : html`
-                              <button
-                                class="edit-button"
-                                @click=${() => this._handleEdit(shortcut.id)}
-                              >
-                                Edit
-                              </button>
-                              <button
-                                class="delete-button"
-                                @click=${() => this._handleDelete(shortcut.id)}
-                              >
-                                Delete
-                              </button>
-                            `
-                      }
-                    </div>
-                  </div>
+                  <li>
+                    <span>${s.name}</span>
+                    ${
+                      recording
+                        ? this.listRecorder.steps.length > 0
+                          ? html`<kbd
+                              >${formatForDisplay(this.listRecorder.steps)}</kbd
+                            >`
+                          : html`<span>Press keys</span>`
+                        : s.hotkey
+                          ? html`<kbd>${formatForDisplay(s.hotkey)}</kbd>`
+                          : html`<span>No shortcut</span>`
+                    }
+                    ${
+                      recording
+                        ? html`<button
+                            type="button"
+                            @click=${() => this.listRecorder.cancelRecording()}
+                          >
+                            Cancel
+                          </button>`
+                        : html`<button
+                            type="button"
+                            @click=${() => {
+                              // Starting while already recording does nothing,
+                              // so a click on another row moves the recording
+                              // to that row.
+                              this.listRecorder.startRecording()
+                              this.editing = s.name
+                              this.listStatus = `Recording ${s.name}`
+                            }}
+                          >
+                            Edit
+                          </button>`
+                    }
+                  </li>
                 `
               })}
-            </div>
-            <button
-              class="create-button"
-              @click=${() => this._handleCreateNew()}
-              ?disabled=${this.recorder.isRecording}
-            >
-              + Create New Shortcut
-            </button>
+            </ul>
+            <p role="status" class="status">${this.listStatus}</p>
           </section>
 
-          ${
-            this.recorder.isRecording
-              ? html`
-                  <div class="info-box recording-notice">
-                    <strong>Recording...</strong> Press up to four chords, then
-                    Enter to finish. Escape cancels. Backspace removes the last
-                    chord or clears.
-                    ${
-                      this.recorder.steps.length > 0
-                        ? html`
-                            <div>
-                              Steps:
-                              <kbd
-                                >${formatForDisplay(this.recorder.steps)}</kbd
-                              >
-                            </div>
-                          `
-                        : nothing
-                    }
-                  </div>
-                `
-              : nothing
-          }
-
           <section class="demo-section">
-            <h2>Live Registrations</h2>
+            <h2>Max steps</h2>
             <p>
-              This table is powered by
-              <code>HotkeyRegistrationsController</code> — trigger counts,
-              names, and descriptions update in real-time as you use your
-              shortcuts.
+              Press <kbd>${formatForDisplay('G')}</kbd>, then
+              <kbd>${formatForDisplay('H')}</kbd>. Recording ends at the second
+              chord without Enter.
             </p>
-            <table class="registrations-table">
-              <thead>
-                <tr>
-                  <th>Hotkey</th>
-                  <th>Name</th>
-                  <th>Description</th>
-                  <th>Progress</th>
-                  <th>Enabled</th>
-                  <th>Triggers</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${this.registrations.hotkeys.map(
-                  (reg) => html`
-                    <tr>
-                      <td><kbd>${formatForDisplay(reg.hotkey)}</kbd></td>
-                      <td>${reg.options.meta?.name ?? '\u2014'}</td>
-                      <td class="description-cell">
-                        ${reg.options.meta?.description ?? '\u2014'}
-                      </td>
-                      <td>
-                        ${
-                          reg.kind === 'sequence'
-                            ? `${reg.matchedStepCount}/${reg.hotkey.length}`
-                            : '\u2014'
-                        }
-                      </td>
-                      <td>
-                        <span
-                          class=${reg.options.enabled !== false ? 'status-on' : 'status-off'}
-                        >
-                          ${reg.options.enabled !== false ? 'yes' : 'no'}
-                        </span>
-                      </td>
-                      <td class="trigger-count">${reg.triggerCount}</td>
-                    </tr>
-                  `,
-                )}
-                ${
-                  this.registrations.hotkeys.length === 0
-                    ? html`
-                        <tr>
-                          <td colspan="6" class="empty-row">
-                            No hotkeys registered
-                          </td>
-                        </tr>
-                      `
-                    : nothing
-                }
-              </tbody>
-            </table>
+            <div class="buttons">
+              <button
+                type="button"
+                @click=${() => {
+                  this.maxStepsRecorder.startRecording()
+                  this.maxStepsStatus = 'Recording'
+                }}
+              >
+                Record
+              </button>
+            </div>
+            <p role="status" class="status">${this.maxStepsStatus}</p>
           </section>
 
           <section class="demo-section">
-            <h2>Usage</h2>
-            <pre class="code-block">
-${`import {
-  HotkeyRecorderController,
-  HotkeyRegistrationsController,
-  getHotkeyManager,
-} from '@tanstack/lit-hotkeys'
+            <h2>Commit keys</h2>
+            <p>
+              Press <kbd>${formatForDisplay('G')}</kbd>, then
+              <kbd>${formatForDisplay('Enter')}</kbd> with each button. With
+              commitKeys: 'none', click Done to save.
+            </p>
+            <div class="buttons">
+              <button
+                type="button"
+                @click=${() => {
+                  this.enterSaves.startRecording()
+                  this.commitStatus = 'Recording'
+                }}
+              >
+                Record (commitKeys: 'enter')
+              </button>
+              <button
+                type="button"
+                @click=${() => {
+                  this.enterRecords.startRecording()
+                  this.commitStatus = 'Recording'
+                }}
+              >
+                Record (commitKeys: 'none')
+              </button>
+              <button
+                type="button"
+                ?disabled=${this.enterRecords.steps.length === 0}
+                @click=${() => this.enterRecords.commitRecording()}
+              >
+                Done
+              </button>
+            </div>
+            ${
+              this.enterRecords.steps.length > 0
+                ? html`<p>
+                    Steps:
+                    <kbd>${formatForDisplay(this.enterRecords.steps)}</kbd>
+                  </p>`
+                : nothing
+            }
+            <p role="status" class="status">${this.commitStatus}</p>
+          </section>
 
-class ShortcutSettings extends LitElement {
-  // Record a chord or a sequence of up to four chords
-  private recorder = new HotkeyRecorderController(this, {
-    maxSteps: 4,
-    onRecord: (hotkey) => {
-      this.hotkey = hotkey // 'Mod+S' or ['G', 'G']
-      this.requestUpdate()
-    },
-  })
+          <section class="demo-section">
+            <h2>Idle timeout</h2>
+            <p>
+              Press <kbd>${formatForDisplay('G')}</kbd>, then
+              <kbd>${formatForDisplay('H')}</kbd>, and wait one second.
+            </p>
+            <div class="buttons">
+              <button
+                type="button"
+                @click=${() => {
+                  this.idleRecorder.startRecording()
+                  this.idleStatus = 'Recording'
+                }}
+              >
+                Record
+              </button>
+            </div>
+            ${
+              this.idleRecorder.steps.length > 0
+                ? html`<p>
+                    Steps:
+                    <kbd>${formatForDisplay(this.idleRecorder.steps)}</kbd>
+                  </p>`
+                : nothing
+            }
+            <p role="status" class="status">${this.idleStatus}</p>
+          </section>
 
-  private registrations = new HotkeyRegistrationsController(this)
+          <section class="demo-section">
+            <h2>Validation</h2>
+            <p>
+              Press <kbd>${formatForDisplay('G')}</kbd>, then
+              <kbd>${formatForDisplay('Enter')}</kbd> to see the rejection. Then
+              press <kbd>${formatForDisplay('H')}</kbd> and
+              <kbd>${formatForDisplay('Enter')}</kbd>.
+            </p>
+            <div class="buttons">
+              <button
+                type="button"
+                @click=${() => {
+                  this.validationRecorder.startRecording()
+                  this.validationStatus = 'Recording'
+                }}
+              >
+                Record
+              </button>
+            </div>
+            ${
+              this.validationRecorder.steps.length > 0
+                ? html`<p>
+                    Steps:
+                    <kbd
+                      >${formatForDisplay(this.validationRecorder.steps)}</kbd
+                    >
+                  </p>`
+                : nothing
+            }
+            <p role="status" class="status">${this.validationStatus}</p>
+          </section>
 
-  // Chords and sequences register the same way, with meta
-  const reg = getHotkeyManager().register(hotkey, callback, {
-    meta: { name: 'Save', description: 'Save the document' },
-  })
-
-  // Read all registrations reactively
-  // this.registrations.hotkeys[0].options.meta?.name → 'Save'
-  // this.registrations.hotkeys[0].triggerCount → 3
-}`}</pre>
+          <section class="demo-section">
+            <h2>Conflicts</h2>
+            <p>
+              Record <kbd>${formatForDisplay('G')}</kbd> alone, or
+              <kbd>${formatForDisplay(['G', 'I'])}</kbd>, to conflict with the
+              list above. Then record
+              <kbd>${formatForDisplay(['G', 'H'])}</kbd>.
+            </p>
+            <div class="buttons">
+              <button
+                type="button"
+                @click=${() => {
+                  this.conflictsRecorder.startRecording()
+                  this.conflictsStatus = 'Recording'
+                }}
+              >
+                Record
+              </button>
+            </div>
+            ${
+              this.conflictsRecorder.steps.length > 0
+                ? html`<p>
+                    Steps:
+                    <kbd>${formatForDisplay(this.conflictsRecorder.steps)}</kbd>
+                  </p>`
+                : nothing
+            }
+            <p role="status" class="status">${this.conflictsStatus}</p>
           </section>
         </main>
       </div>

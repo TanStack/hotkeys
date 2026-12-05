@@ -220,4 +220,4 @@ Two app hotkeys conflict when their scopes overlap (matching scopes, or either i
 
 Each app hotkey exposes `defaultHotkey`, and `createAppHotkeyList` includes `isCustom` to highlight modified rows. For imperative usage outside components, see [`AppHotkeysStore`](../../../reference/classes/AppHotkeysStore.md).
 
-See the [Kitchen Sink example](../examples/kitchen-sink) for app hotkeys, grouped cheat sheets, and customization wired together.
+See the [App Hotkeys example](../examples/app-hotkeys) for declaring, registering, running, listing, and changing app hotkeys on one page.

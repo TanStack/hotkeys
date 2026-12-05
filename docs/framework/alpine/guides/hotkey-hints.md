@@ -145,3 +145,5 @@ const showHint =
 ```
 
 See [Held Keys](./held-key-state-helpers) for more on `getKeyStateTracker`, and check the [Kitchen Sink example](../examples/kitchen-sink) to see hints on live buttons.
+
+The [createHeldKeys example](../examples/createHeldKeys) shows hints next to the held-key state.

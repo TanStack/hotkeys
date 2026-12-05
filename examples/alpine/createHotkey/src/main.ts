@@ -1,287 +1,332 @@
 import { createHotkeysScope, hotkeysPlugin } from '@tanstack/alpine-hotkeys'
 import Alpine from 'alpinejs'
 import './index.css'
-import type { Hotkey } from '@tanstack/alpine-hotkeys'
 
 // Gives every hotkeys scope the app's Alpine instance.
 Alpine.plugin(hotkeysPlugin)
 
 class App {
+  // Owns this component's hotkeys until `destroy()`. Pass default options,
+  // such as `{ hotkey: { requireReset: true } }`, to set defaults for every
+  // hotkey it registers. Each call's own options override them.
   private hotkeysScope = createHotkeysScope()
 
   formatForDisplay = this.hotkeysScope.createFormatForDisplay()
-  usage0 =
-    "scope.createHotkey('Mod+[KeyS]', (_event, { hotkey, parsedChord }) => {\n  console.log(hotkey, parsedChord)\n})"
-  usage1 =
-    "scope.createHotkey('Mod+K', () => this.count++, { requireReset: true })"
-  usage2 =
-    "scope.createHotkey(\n  'Mod+E',\n  () => alert('Triggered!'),\n  () => ({ enabled: this.enabled }),\n)"
-  usage3 =
-    "scope.createHotkey('Mod+1', () => { this.activeTab = 1 })\nscope.createHotkey('Mod+[Digit2]', () => { this.activeTab = 2 })"
-  usage4 =
-    "scope.createHotkey('Shift+ArrowUp', selectUp)\nscope.createHotkey('Alt+ArrowLeft', navigateBack)\nscope.createHotkey('Mod+Home', goToStart)\nscope.createHotkey('Control+PageUp', previousPage)"
-  usage5 =
-    "scope.createHotkey('Alt+F4', closeWindow)\nscope.createHotkey('Control+F5', hardRefresh)\nscope.createHotkey('Mod+F1', showHelp)\nscope.createHotkey('F12', openDevTools)"
-  usage6 =
-    "scope.createHotkey('Mod+Shift+S', saveAs)\nscope.createHotkey('Control+Alt+Shift+X', runAdvancedAction)"
-  usage7 =
-    "scope.createHotkey('Mod+Enter', submitForm)\nscope.createHotkey('Mod+Backspace', deleteWord)\nscope.createHotkey('Mod+Space', openPalette)"
-  usage8 =
-    "scope.createHotkey('Mod+B', sidebarAction,\n  () => ({ target: this.sidebarRef }))\nscope.createHotkey('Escape', closeModal,\n  () => ({ target: this.modalRef, enabled: this.modalOpen }))\nscope.createHotkey('Mod+S', saveEditor,\n  () => ({ target: this.editorRef }))"
-  lastHotkey: Hotkey | null = null
-  saveCount = 0
-  incrementCount = 0
-  enabled = true
-  activeTab = 1
-  navigationCount = 0
-  functionKeyCount = 0
-  multiModifierCount = 0
-  editingKeyCount = 0
-  modalOpen = false
-  editorContent = ''
-  sidebarShortcutCount = 0
-  modalShortcutCount = 0
-  editorShortcutCount = 0
-  sidebarRef: HTMLDivElement | null = null
-  modalRef: HTMLDivElement | null = null
-  editorRef: HTMLTextAreaElement | null = null
 
-  init() {
+  lastBasic = 'none'
+  resetCount = 0
+  previewShown = false
+  stateEnabled = true
+  enabledCounts = { e: 0, g: 0 }
+  targetCounts = { panel: 0, drawer: 0 }
+  drawerOpen = false
+  drawer: HTMLElement | null = null
+  lastInputs = 'none'
+  lastPrevent = 'none'
+  stopPanel = true
+  stopCounts = { panel: 0, page: 0 }
+  captureCounts = { bubble: 0, capture: 0 }
+  handledCounts = { b: 0, i: 0 }
+  duplicateCounts = { y: 0, u: 0 }
+
+  toggleDrawer() {
+    this.drawerOpen = !this.drawerOpen
+    // x-if removes the drawer when it closes. Clearing the element here
+    // unregisters its hotkey.
+    if (!this.drawerOpen) this.drawer = null
+  }
+
+  init(this: App & Alpine.Magics<App>) {
+    // Chords as strings and objects
+
+    // `hotkey` is the chord as registered, with `Mod` kept. `parsedChord` has
+    // `Mod` resolved for this platform: Meta on macOS, Control elsewhere.
+    // Mod+S would open the browser's Save dialog. A matched hotkey calls
+    // `preventDefault` by default, so the dialog stays closed.
+    // `meta` doesn't change matching. The devtools and cheat sheets read it.
     this.hotkeysScope.createHotkey(
-      'Mod+[KeyS]',
+      'Mod+S',
       (_event, { hotkey, parsedChord }) => {
-        this.lastHotkey = hotkey
-        this.saveCount = this.saveCount + 1
-        console.log('Hotkey triggered:', hotkey)
-        console.log('Parsed hotkey:', parsedChord)
+        this.lastBasic = `${hotkey} (modifiers: ${parsedChord.modifiers.join('+') || 'none'})`
       },
+      { meta: { name: 'Save', description: 'Save the document' } },
     )
-    this.hotkeysScope.createHotkey(
-      'Mod+K',
-      (_event, { hotkey }) => {
-        this.lastHotkey = hotkey
-        this.incrementCount = this.incrementCount + 1
-      },
-      { requireReset: true },
-    )
-    this.hotkeysScope.createHotkey(
-      'Mod+E',
-      (_event, { hotkey }) => {
-        this.lastHotkey = hotkey
-        alert('This hotkey can be toggled!')
-      },
-      () => ({ enabled: this.enabled }),
-    )
-    this.hotkeysScope.createHotkey('Mod+1', () => {
-      this.lastHotkey = 'Mod+1'
-      this.activeTab = 1
-    })
-    this.hotkeysScope.createHotkey('Mod+[Digit2]', () => {
-      this.lastHotkey = 'Mod+[Digit2]'
-      this.activeTab = 2
-    })
-    this.hotkeysScope.createHotkey('Mod+3', () => {
-      this.lastHotkey = 'Mod+3'
-      this.activeTab = 3
-    })
-    this.hotkeysScope.createHotkey('Mod+4', () => {
-      this.lastHotkey = 'Mod+4'
-      this.activeTab = 4
-    })
-    this.hotkeysScope.createHotkey('Mod+5', () => {
-      this.lastHotkey = 'Mod+5'
-      this.activeTab = 5
-    })
-    this.hotkeysScope.createHotkey('Shift+ArrowUp', () => {
-      this.lastHotkey = 'Shift+ArrowUp'
-      this.navigationCount = this.navigationCount + 1
-    })
-    this.hotkeysScope.createHotkey('Shift+ArrowDown', () => {
-      this.lastHotkey = 'Shift+ArrowDown'
-      this.navigationCount = this.navigationCount + 1
-    })
-    this.hotkeysScope.createHotkey('Alt+ArrowLeft', () => {
-      this.lastHotkey = 'Alt+ArrowLeft'
-      this.navigationCount = this.navigationCount + 1
-    })
-    this.hotkeysScope.createHotkey('Alt+ArrowRight', () => {
-      this.lastHotkey = 'Alt+ArrowRight'
-      this.navigationCount = this.navigationCount + 1
-    })
-    this.hotkeysScope.createHotkey('Mod+Home', () => {
-      this.lastHotkey = 'Mod+Home'
-      this.navigationCount = this.navigationCount + 1
-    })
-    this.hotkeysScope.createHotkey('Mod+End', () => {
-      this.lastHotkey = 'Mod+End'
-      this.navigationCount = this.navigationCount + 1
-    })
-    this.hotkeysScope.createHotkey('Control+PageUp', () => {
-      this.lastHotkey = 'Control+PageUp'
-      this.navigationCount = this.navigationCount + 1
-    })
-    this.hotkeysScope.createHotkey('Control+PageDown', () => {
-      this.lastHotkey = 'Control+PageDown'
-      this.navigationCount = this.navigationCount + 1
-    })
-    this.hotkeysScope.createHotkey('Alt+F4', () => {
-      this.lastHotkey = 'Alt+F4'
-      this.functionKeyCount = this.functionKeyCount + 1
-      alert('Alt+F4 pressed (normally closes window)')
-    })
-    this.hotkeysScope.createHotkey('Control+F5', () => {
-      this.lastHotkey = 'Control+F5'
-      this.functionKeyCount = this.functionKeyCount + 1
-    })
-    this.hotkeysScope.createHotkey('Mod+F1', () => {
-      this.lastHotkey = 'Mod+F1'
-      this.functionKeyCount = this.functionKeyCount + 1
-    })
-    this.hotkeysScope.createHotkey('Shift+F10', () => {
-      this.lastHotkey = 'Shift+F10'
-      this.functionKeyCount = this.functionKeyCount + 1
-    })
-    this.hotkeysScope.createHotkey('Mod+Shift+S', () => {
-      this.lastHotkey = 'Mod+Shift+S'
-      this.multiModifierCount = this.multiModifierCount + 1
-    })
-    this.hotkeysScope.createHotkey('Mod+Shift+Z', () => {
-      this.lastHotkey = 'Mod+Shift+Z'
-      this.multiModifierCount = this.multiModifierCount + 1
-    })
-    this.hotkeysScope.createHotkey({ key: 'A', ctrl: true, alt: true }, () => {
-      this.lastHotkey = 'Control+Alt+A'
-      this.multiModifierCount = this.multiModifierCount + 1
-    })
-    this.hotkeysScope.createHotkey('Control+Shift+N', () => {
-      this.lastHotkey = 'Control+Shift+N'
-      this.multiModifierCount = this.multiModifierCount + 1
-    })
-    this.hotkeysScope.createHotkey('Mod+Alt+T', () => {
-      this.lastHotkey = 'Mod+Alt+T'
-      this.multiModifierCount = this.multiModifierCount + 1
-    })
-    this.hotkeysScope.createHotkey('Control+Alt+Shift+X', () => {
-      this.lastHotkey = 'Control+Alt+Shift+X'
-      this.multiModifierCount = this.multiModifierCount + 1
-    })
-    this.hotkeysScope.createHotkey('Mod+Enter', () => {
-      this.lastHotkey = 'Mod+Enter'
-      this.editingKeyCount = this.editingKeyCount + 1
-    })
-    this.hotkeysScope.createHotkey('Shift+Enter', () => {
-      this.lastHotkey = 'Shift+Enter'
-      this.editingKeyCount = this.editingKeyCount + 1
-    })
-    this.hotkeysScope.createHotkey('Mod+Backspace', () => {
-      this.lastHotkey = 'Mod+Backspace'
-      this.editingKeyCount = this.editingKeyCount + 1
-    })
-    this.hotkeysScope.createHotkey('Mod+Delete', () => {
-      this.lastHotkey = 'Mod+Delete'
-      this.editingKeyCount = this.editingKeyCount + 1
-    })
-    this.hotkeysScope.createHotkey('Control+Tab', () => {
-      this.lastHotkey = 'Control+Tab'
-      this.editingKeyCount = this.editingKeyCount + 1
-    })
-    this.hotkeysScope.createHotkey('Shift+Tab', () => {
-      this.lastHotkey = 'Shift+Tab'
-      this.editingKeyCount = this.editingKeyCount + 1
-    })
-    this.hotkeysScope.createHotkey('Mod+Space', () => {
-      this.lastHotkey = 'Mod+Space'
-      this.editingKeyCount = this.editingKeyCount + 1
-    })
-    this.hotkeysScope.createHotkey({ key: 'Escape' }, () => {
-      this.lastHotkey = null
-      this.saveCount = 0
-      this.incrementCount = 0
-      this.navigationCount = 0
-      this.functionKeyCount = 0
-      this.multiModifierCount = 0
-      this.editingKeyCount = 0
-      this.activeTab = 1
-    })
-    this.hotkeysScope.createHotkey('F12', () => {
-      this.lastHotkey = 'F12'
-      this.functionKeyCount = this.functionKeyCount + 1
+
+    // Function keys, arrow keys, and named keys use their `event.key` names.
+    // To match a key by position instead, write its code: 'Mod+[KeyS]'.
+    this.hotkeysScope.createHotkey('F2', (_event, { hotkey, parsedChord }) => {
+      this.lastBasic = `${hotkey} (modifiers: ${parsedChord.modifiers.join('+') || 'none'})`
     })
     this.hotkeysScope.createHotkey(
-      'Mod+B',
-      () => {
-        this.lastHotkey = 'Mod+B'
-        this.sidebarShortcutCount = this.sidebarShortcutCount + 1
-        alert(
-          'Sidebar shortcut triggered! This only works when the sidebar area is focused.',
-        )
+      'Alt+ArrowUp',
+      (_event, { hotkey, parsedChord }) => {
+        this.lastBasic = `${hotkey} (modifiers: ${parsedChord.modifiers.join('+') || 'none'})`
       },
-      () => ({ target: this.sidebarRef }),
-    )
-    this.hotkeysScope.createHotkey(
-      'Mod+N',
-      () => {
-        this.lastHotkey = 'Mod+N'
-        this.sidebarShortcutCount = this.sidebarShortcutCount + 1
-      },
-      () => ({ target: this.sidebarRef }),
     )
     this.hotkeysScope.createHotkey(
       'Escape',
-      () => {
-        this.lastHotkey = 'Escape'
-        this.modalShortcutCount = this.modalShortcutCount + 1
-        this.modalOpen = false
+      (_event, { hotkey, parsedChord }) => {
+        this.lastBasic = `${hotkey} (modifiers: ${parsedChord.modifiers.join('+') || 'none'})`
       },
-      () => ({ target: this.modalRef, enabled: this.modalOpen }),
     )
+
+    // The same chord as an object, for chords built from data such as
+    // modifier checkboxes. `hotkey` reports it as the string 'Mod+Shift+S'.
     this.hotkeysScope.createHotkey(
-      'Mod+Enter',
-      () => {
-        this.lastHotkey = 'Mod+Enter'
-        this.modalShortcutCount = this.modalShortcutCount + 1
-        alert('Modal submit shortcut!')
+      { key: 'S', mod: true, shift: true },
+      (_event, { hotkey, parsedChord }) => {
+        this.lastBasic = `${hotkey} (modifiers: ${parsedChord.modifiers.join('+') || 'none'})`
       },
-      () => ({ target: this.modalRef, enabled: this.modalOpen }),
     )
-    this.hotkeysScope.createHotkey(
-      'Mod+S',
-      () => {
-        this.lastHotkey = 'Mod+S'
-        this.editorShortcutCount = this.editorShortcutCount + 1
-        alert(
-          `Editor content saved: "${this.editorContent.substring(0, 50)}${this.editorContent.length > 50 ? '...' : ''}"`,
-        )
-      },
-      () => ({ target: this.editorRef }),
-    )
-    this.hotkeysScope.createHotkey(
-      'Mod+/',
-      () => {
-        this.lastHotkey = 'Mod+/'
-        this.editorShortcutCount = this.editorShortcutCount + 1
-        this.editorContent =
-          this.editorContent + '\n// Comment added via shortcut'
-      },
-      () => ({ target: this.editorRef }),
-    )
+
+    // Fire once while held
+
+    // Chords only. Without `requireReset`, holding Mod+K fires again on every
+    // key repeat. With it, Mod+K fires once until you release a key.
     this.hotkeysScope.createHotkey(
       'Mod+K',
       () => {
-        this.lastHotkey = 'Mod+K'
-        this.editorShortcutCount = this.editorShortcutCount + 1
-        this.editorContent = ''
+        this.resetCount++
       },
-      () => ({ target: this.editorRef }),
+      { requireReset: true },
     )
-    this.hotkeysScope.createHotkey('J', () => {
-      this.lastHotkey = 'J'
-      this.editorShortcutCount = this.editorShortcutCount + 1
+
+    // Fire on key release
+
+    // Hold Mod+P to show the preview. The keydown hotkey shows it, and the
+    // keyup hotkey hides it when you release P or Mod. The two don't conflict
+    // because their `eventType` differs. A keyup hotkey still calls
+    // `preventDefault` on the keydown, so the print dialog doesn't open.
+    this.hotkeysScope.createHotkey('Mod+P', () => {
+      this.previewShown = true
+    })
+    this.hotkeysScope.createHotkey(
+      'Mod+P',
+      () => {
+        this.previewShown = false
+      },
+      { eventType: 'keyup' },
+    )
+
+    // Turn hotkeys on and off
+
+    // A plain options object is read once, so pass a getter for options that
+    // follow Alpine state. A disabled hotkey stays registered and visible in
+    // the devtools. It doesn't call `preventDefault`, so the browser handles
+    // Mod+E.
+    this.hotkeysScope.createHotkey(
+      'Mod+E',
+      () => {
+        this.enabledCounts.e++
+      },
+      () => ({ enabled: this.stateEnabled }),
+    )
+
+    // A function is read on each key press, for state that lives outside
+    // Alpine. This one reads a checkbox that isn't bound to Alpine state.
+    // Keep the function cheap: it runs on every key press.
+    this.hotkeysScope.createHotkey(
+      'Mod+G',
+      () => {
+        this.enabledCounts.g++
+      },
+      {
+        // `$refs` types every element as HTMLElement, so name the input type.
+        enabled: () => (this.$refs.getterCheckbox as HTMLInputElement).checked,
+      },
+    )
+
+    // Listen on one element
+
+    // An element only gets key events while it or something inside it has
+    // focus, so the panel has `tabindex="0"`. Enter does nothing elsewhere.
+    // A getter lets the hotkey find the element after Alpine creates it.
+    this.hotkeysScope.createHotkey(
+      'Enter',
+      () => {
+        this.targetCounts.panel++
+      },
+      () => ({ target: this.$refs.panel }),
+    )
+
+    // The drawer is added later by x-if, so `$refs` doesn't have it when
+    // `init()` runs. Its `x-init` stores it in `drawer` instead, and the
+    // getter runs again when `drawer` changes. While `drawer` is null,
+    // nothing is registered. Each target gets its own Enter, so these two
+    // don't conflict.
+    this.hotkeysScope.createHotkey(
+      'Enter',
+      () => {
+        this.targetCounts.drawer++
+      },
+      () => ({ target: this.drawer }),
+    )
+
+    // Typing in text fields
+
+    // The default `ignoreInputs: 'auto'` decides from the hotkey. A key that
+    // types or edits text, such as N, Shift+N, Alt+N, or an arrow key, is
+    // skipped while a text field has focus, so N types into the field.
+    this.hotkeysScope.createHotkey('N', (_event, { hotkey }) => {
+      this.lastInputs = hotkey
+    })
+
+    // With 'auto', Control and Meta chords, Escape, and function keys fire in
+    // text fields too, because they type nothing.
+    this.hotkeysScope.createHotkey('Mod+Enter', (_event, { hotkey }) => {
+      this.lastInputs = hotkey
+    })
+
+    // `true` skips text fields for every hotkey. Mod+A then selects the
+    // field's text, and selects nothing on the rest of the page.
+    this.hotkeysScope.createHotkey(
+      'Mod+A',
+      (_event, { hotkey }) => {
+        this.lastInputs = hotkey
+      },
+      { ignoreInputs: true },
+    )
+
+    // `false` fires in text fields too. 'auto' would skip Shift+Enter there.
+    this.hotkeysScope.createHotkey(
+      'Shift+Enter',
+      (_event, { hotkey }) => {
+        this.lastInputs = hotkey
+      },
+      { ignoreInputs: false },
+    )
+
+    // The browser's default action
+
+    // These hotkeys listen on the text field. A hotkey targeted at a field
+    // always gets its keys, whatever `ignoreInputs` says. By default a
+    // matched hotkey calls `preventDefault`, so 1 doesn't type.
+    this.hotkeysScope.createHotkey(
+      '1',
+      (_event, { hotkey }) => {
+        this.lastPrevent = hotkey
+      },
+      () => ({ target: this.$refs.digits }),
+    )
+
+    // `false` lets the browser act too, so 2 fires the hotkey and types.
+    this.hotkeysScope.createHotkey(
+      '2',
+      (_event, { hotkey }) => {
+        this.lastPrevent = hotkey
+      },
+      () => ({ target: this.$refs.digits, preventDefault: false }),
+    )
+
+    // A disabled hotkey normally leaves the key to the browser. `'always'`
+    // keeps calling `preventDefault` while the hotkey is disabled, so 3
+    // doesn't type and the callback doesn't run.
+    this.hotkeysScope.createHotkey(
+      '3',
+      (_event, { hotkey }) => {
+        this.lastPrevent = hotkey
+      },
+      () => ({
+        target: this.$refs.digits,
+        enabled: false,
+        preventDefault: 'always',
+      }),
+    )
+
+    // Stop outer hotkeys
+
+    // With focus inside the panel, its hotkey runs before the page's hotkey
+    // for the same key. `stopPropagation: true`, the default, stops the event
+    // there, so the page's Mod+D doesn't fire. With `false`, both fire.
+    this.hotkeysScope.createHotkey(
+      'Mod+D',
+      () => {
+        this.stopCounts.panel++
+      },
+      () => ({
+        target: this.$refs.stopPanelArea,
+        stopPropagation: this.stopPanel,
+      }),
+    )
+    this.hotkeysScope.createHotkey('Mod+D', () => {
+      this.stopCounts.page++
+    })
+
+    // Run before a widget's own handler
+
+    // Hotkeys listen in the bubble phase, after the focused element's own
+    // handlers. The widget calls `stopPropagation` on every key, so
+    // Mod+ArrowUp never reaches the page while the widget has focus.
+    this.hotkeysScope.createHotkey('Mod+ArrowUp', () => {
+      this.captureCounts.bubble++
+    })
+
+    // `capture: true` runs the hotkey on the way down, before the widget's
+    // handler. With the default `stopPropagation: true`, the widget then
+    // doesn't see Mod+ArrowDown at all.
+    this.hotkeysScope.createHotkey(
+      'Mod+ArrowDown',
+      () => {
+        this.captureCounts.capture++
+      },
+      { capture: true },
+    )
+
+    // Keys another listener already handled
+
+    // The editor calls `preventDefault` on its Control and Meta chords, as
+    // rich text editors do for Mod+B. With `ignoreDefaultPrevented: true`,
+    // the hotkey skips a key press that another listener already prevented.
+    this.hotkeysScope.createHotkey(
+      'Mod+B',
+      () => {
+        this.handledCounts.b++
+      },
+      { ignoreDefaultPrevented: true },
+    )
+
+    // By default a hotkey fires even when the key was already prevented.
+    this.hotkeysScope.createHotkey('Mod+I', () => {
+      this.handledCounts.i++
+    })
+
+    // Duplicate hotkeys
+
+    // Two registrations of the same hotkey on the same target both run.
+    // `conflictBehavior` is checked when the second one registers, so set it
+    // on each registration that may register second. 'allow' registers both
+    // silently.
+    this.hotkeysScope.createHotkey(
+      'Mod+Y',
+      () => {
+        this.duplicateCounts.y++
+      },
+      { conflictBehavior: 'allow' },
+    )
+    this.hotkeysScope.createHotkey(
+      'Mod+Y',
+      () => {
+        this.duplicateCounts.y++
+      },
+      { conflictBehavior: 'allow' },
+    )
+
+    // The default, 'warn', also registers both, and logs
+    // "[hotkeys] 'Mod+U' is already registered" in development. This example
+    // triggers that warning on purpose. 'error' throws when the second one
+    // registers instead.
+    this.hotkeysScope.createHotkey('Mod+U', () => {
+      this.duplicateCounts.u++
+    })
+    this.hotkeysScope.createHotkey('Mod+U', () => {
+      this.duplicateCounts.u++
     })
   }
+
   destroy() {
     this.hotkeysScope.destroy()
   }
 }
+
 Alpine.data('app', () => new App())
 Alpine.start()

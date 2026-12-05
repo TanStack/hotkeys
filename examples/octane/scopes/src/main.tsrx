@@ -1,383 +1,344 @@
-import { createContext, createRoot, useCallback, useContext, useState } from 'octane'
+import { createPortal, createRoot, useState } from 'octane'
 
 import {
   HotkeysProvider,
   useFormatForDisplay,
   useHotkey,
+  useHotkeyScopesState,
 } from '@tanstack/octane-hotkeys'
-
-import type { HotkeysProviderProps } from '@tanstack/octane-hotkeys'
 
 import './index.css'
 
 // Every hotkey below is a plain `useHotkey` call with no `scope` option. It
-// registers in the scope of the nearest `HotkeysProvider` that sets one.
-
-interface Entry {
-  id: number
-  scope: string
-  message: string
-}
-
-interface Activity {
-  entries: Array<Entry>
-  log: (scope: string, message: string) => void
-  clear: () => void
-}
-
-const ActivityContext = createContext<Activity>({
-  entries: [],
-  log: () => {},
-  clear: () => {},
-})
-
-let nextEntryId = 0
+// registers in the scope of the nearest `HotkeysProvider` that sets one, or
+// in `global` when no provider above it sets a scope.
 
 function App() @{
-  const [entries, setEntries] = useState<Array<Entry>>([])
-  const log = useCallback((scope: string, message: string) => {
-    setEntries((prev) =>
-      [{ id: nextEntryId++, scope, message }, ...prev].slice(0, 20),
-    )
-  }, [])
-  const clear = useCallback(() => setEntries([]), [])
   <HotkeysProvider>
-    <ActivityContext value={{ entries, log, clear }}>
-      <div className="app">
-        <header>
-          <h1>Hotkey scopes</h1>
-          <p>
-            Each nested <code>HotkeysProvider</code> with a <code>scope</code>{' '}
-            is a scope. Its hotkeys fire while it is mounted and enabled. Open
-            the hotkeys devtools to see which scopes are active, suspended, or
-            allowed.
-          </p>
-        </header>
-        <ScopeFrame>
-          <HotkeysProvider scope="palette">
-            <ScopeFrame scope="palette"><Palette /></ScopeFrame>
-          </HotkeysProvider>
-          <HotkeysProvider scope="document">
-            <ScopeFrame scope="document"><NestedDemo /></ScopeFrame>
-          </HotkeysProvider>
-          <HotkeysProvider scope="mail">
-            <ScopeFrame scope="mail"><TabsDemo /></ScopeFrame>
-          </HotkeysProvider>
-          <HotkeysProvider scope="settings">
-            <ScopeFrame scope="settings"><DialogDemo /></ScopeFrame>
-          </HotkeysProvider>
-          <ActivityLog />
-        </ScopeFrame>
-      </div>
-    </ActivityContext>
+    <div className="app">
+      <header>
+        <h1>Hotkey scopes</h1>
+        <p>
+          Each <code>HotkeysProvider</code> with a <code>scope</code> groups the
+          hotkeys inside it. They fire while the provider is mounted and
+          enabled, and no exclusive scope suspends them.
+        </p>
+      </header>
+      <main>
+        <GlobalScope />
+        <HotkeysProvider scope="palette">
+          <Palette />
+        </HotkeysProvider>
+        <HotkeysProvider scope="document">
+          <NestedScopes />
+        </HotkeysProvider>
+        <HotkeysProvider scope="mail">
+          <EnabledScopes />
+        </HotkeysProvider>
+        <HotkeysProvider scope="settings">
+          <ExclusiveScopes />
+        </HotkeysProvider>
+        <ScopeState />
+      </main>
+    </div>
   </HotkeysProvider>
 }
 
-// ---------------------------------------------------------------------------
-// Providers drawn as boxes
-// ---------------------------------------------------------------------------
-
-/** A box labeled with its provider's props. Render it inside the provider. */
-function ScopeFrame({
-  scope = 'global',
-  exclusive,
-  enabled,
-  children,
-}: Pick<HotkeysProviderProps, 'scope' | 'exclusive' | 'enabled'> & {
-  children?: unknown
-}) @{
-  const attributes = [
-    scope !== 'global' && `scope="${scope}"`,
-    exclusive &&
-      `exclusive${exclusive === true ? '' : `={{ allow: [${exclusive.allow.map((s) => `'${s}'`).join(', ')}] }}`}`,
-    enabled !== undefined && `enabled={${enabled}}`,
-  ].filter(Boolean)
-  <fieldset
-    className="scope-frame"
-    data-exclusive={String(!!exclusive)}
-    data-enabled={String(enabled !== false)}
-  >
-    <legend>
-      <code>{`<HotkeysProvider${attributes.map((a) => ` ${a}`).join('')}>`}</code>
-    </legend>
-    {children}
-  </fieldset>
-}
-
-// ---------------------------------------------------------------------------
-// A hotkey in its own scope, so a dialog can allow just this one
-// ---------------------------------------------------------------------------
-
-function Palette() @{
+/** Under the root provider, which sets no scope, so it's in `global`. */
+function GlobalScope() @{
   const formatForDisplay = useFormatForDisplay()
-  const { log } = useContext(ActivityContext)
   const [opened, setOpened] = useState(0)
-  useHotkey('Mod+K', () => {
-    setOpened((n) => n + 1)
-    log('palette', 'Command palette opened')
-  })
+  useHotkey('Alt+[KeyH]', () => setOpened((n) => n + 1))
+
   <section className="demo-section">
-    <h2>Command palette</h2>
+    <h2>Global scope</h2>
     <p>
-      <kbd>{formatForDisplay('Mod+K')}</kbd> lives in its own <code>palette</code> scope, so an
-      exclusive dialog can allow it without allowing everything else.
+      <kbd>{formatForDisplay('Alt+[KeyH]')}</kbd> opens help. It's in{' '}
+      <code>global</code>, which is always active. Only an exclusive scope
+      suspends it.
     </p>
-    <div className="counter">
-      Opened {opened} {opened === 1 ? 'time' : 'times'}
-    </div>
+    <p role="status">
+      Help opened {opened} {opened === 1 ? 'time' : 'times'}
+    </p>
   </section>
 }
 
-// ---------------------------------------------------------------------------
-// Nested scopes beat their ancestors
-// ---------------------------------------------------------------------------
-
-function NestedDemo() @{
+/** In its own `palette` scope, so the dialog below can allow just this. */
+function Palette() @{
   const formatForDisplay = useFormatForDisplay()
-  const { log } = useContext(ActivityContext)
+  const [opened, setOpened] = useState(0)
+  // Mod+K would focus the browser's search bar on Windows and Linux. A
+  // matched hotkey calls `preventDefault` by default.
+  useHotkey('Mod+K', () => setOpened((n) => n + 1))
+
+  <section className="demo-section">
+    <h2>Command palette</h2>
+    <p>
+      <kbd>{formatForDisplay('Mod+K')}</kbd> opens the palette. It's in the{' '}
+      <code>palette</code> scope.
+    </p>
+    <p role="status">
+      Palette opened {opened} {opened === 1 ? 'time' : 'times'}
+    </p>
+  </section>
+}
+
+/** In the `document` scope. The comment box nests `comments` inside it. */
+function NestedScopes() @{
+  const formatForDisplay = useFormatForDisplay()
+  const [saves, setSaves] = useState(0)
+  const [posts, setPosts] = useState(0)
   const [showComments, setShowComments] = useState(true)
-  useHotkey('Mod+S', () => log('document', 'Document saved'))
+  // Mod+S would open the browser's Save dialog. A matched hotkey calls
+  // `preventDefault` by default.
+  useHotkey('Mod+S', () => setSaves((n) => n + 1))
+
   <section className="demo-section">
     <h2>Nested scopes</h2>
     <p>
-      The document and its comment box both register <kbd>{formatForDisplay('Mod+S')}</kbd>.
-      The comment box is nested, so it wins while it is mounted. Hide it and
-      the document handles the key again.
+      The document and its comment box both register{' '}
+      <kbd>{formatForDisplay('Mod+S')}</kbd>. The <code>comments</code> scope
+      is nested in <code>document</code>, so it wins while it's mounted. Hide
+      the comment box and the document saves again.
     </p>
     <label>
       <input
         type="checkbox"
         checked={showComments}
-        onInput={(e) => setShowComments(e.currentTarget.checked)}
+        onChange={(e) => setShowComments(e.currentTarget.checked)}
       />{' '}
       Show comment box
     </label>
     @if (showComments) {
       <HotkeysProvider scope="comments">
-        <ScopeFrame scope="comments"><CommentBox /></ScopeFrame>
+        <CommentBox onPost={() => setPosts((n) => n + 1)} />
       </HotkeysProvider>
     }
+    <p role="status">
+      Document saves: {saves}. Comments posted: {posts}.
+    </p>
   </section>
 }
 
-function CommentBox() @{
-  const { log } = useContext(ActivityContext)
-  const [comments, setComments] = useState(0)
-  useHotkey('Mod+S', () => {
-    setComments((n) => n + 1)
-    log('comments', 'Comment posted')
-  })
-  <div className="panel">
-    <strong>Comments</strong>
-    <p>{comments} posted</p>
-  </div>
+function CommentBox({ onPost }: { onPost: () => void }) @{
+  // Only this one runs while both are active, because `comments` is nested.
+  useHotkey('Mod+S', onPost)
+  <div className="panel">Comment box</div>
 }
 
-// ---------------------------------------------------------------------------
-// enabled turns a scope off without unmounting it
-// ---------------------------------------------------------------------------
-
-function TabsDemo() @{
+/** In the `mail` scope. Each folder nests its own scope inside it. */
+function EnabledScopes() @{
   const formatForDisplay = useFormatForDisplay()
   const [current, setCurrent] = useState('Inbox')
-  useHotkey('Alt+[Digit1]', () => setCurrent('Inbox'))
-  useHotkey('Alt+[Digit2]', () => setCurrent('Archive'))
-  useHotkey('Alt+[Digit3]', () => setCurrent('Spam'))
+  const [items, setItems] = useState({ Inbox: 0, Archive: 0, Spam: 0 })
+  useHotkey('Alt+[KeyI]', () => setCurrent('Inbox'))
+  useHotkey('Alt+[KeyA]', () => setCurrent('Archive'))
+  useHotkey('Alt+[KeyS]', () => setCurrent('Spam'))
+
   <section className="demo-section">
     <h2>Enabled scopes</h2>
     <p>
-      All three folders stay mounted and register <kbd>{formatForDisplay('Alt+N')}</kbd>. Only
-      the selected folder's provider is <code>enabled</code>, so the key adds
-      to that one. Switch with <kbd>{formatForDisplay('Alt+1')}</kbd>, <kbd>{formatForDisplay('Alt+2')}</kbd>,
-      and <kbd>{formatForDisplay('Alt+3')}</kbd>.
+      All three folders stay mounted and register{' '}
+      <kbd>{formatForDisplay('Alt+[KeyN]')}</kbd>. Only the selected folder's
+      provider is <code>enabled</code>, so the key adds to that one. Select
+      with <kbd>{formatForDisplay('Alt+[KeyI]')}</kbd>,{' '}
+      <kbd>{formatForDisplay('Alt+[KeyA]')}</kbd>, and{' '}
+      <kbd>{formatForDisplay('Alt+[KeyS]')}</kbd>.
     </p>
     <div className="folders">
+      {/* With `enabled={false}`, the scope stays mounted but inactive, so
+          its hotkeys don't fire. Unmounting would lose the folder's state. */}
       <HotkeysProvider scope="inbox" enabled={current === 'Inbox'}>
-        <ScopeFrame scope="inbox" enabled={current === 'Inbox'}>
-          <FolderPane
-            name="Inbox"
-            current={current === 'Inbox'}
-            onSelect={() => setCurrent('Inbox')}
-          />
-        </ScopeFrame>
+        <Folder
+          name="Inbox"
+          count={items.Inbox}
+          selected={current === 'Inbox'}
+          onSelect={() => setCurrent('Inbox')}
+          onAdd={() => setItems((i) => ({ ...i, Inbox: i.Inbox + 1 }))}
+        />
       </HotkeysProvider>
       <HotkeysProvider scope="archive" enabled={current === 'Archive'}>
-        <ScopeFrame scope="archive" enabled={current === 'Archive'}>
-          <FolderPane
-            name="Archive"
-            current={current === 'Archive'}
-            onSelect={() => setCurrent('Archive')}
-          />
-        </ScopeFrame>
+        <Folder
+          name="Archive"
+          count={items.Archive}
+          selected={current === 'Archive'}
+          onSelect={() => setCurrent('Archive')}
+          onAdd={() => setItems((i) => ({ ...i, Archive: i.Archive + 1 }))}
+        />
       </HotkeysProvider>
       <HotkeysProvider scope="spam" enabled={current === 'Spam'}>
-        <ScopeFrame scope="spam" enabled={current === 'Spam'}>
-          <FolderPane
-            name="Spam"
-            current={current === 'Spam'}
-            onSelect={() => setCurrent('Spam')}
-          />
-        </ScopeFrame>
+        <Folder
+          name="Spam"
+          count={items.Spam}
+          selected={current === 'Spam'}
+          onSelect={() => setCurrent('Spam')}
+          onAdd={() => setItems((i) => ({ ...i, Spam: i.Spam + 1 }))}
+        />
       </HotkeysProvider>
     </div>
+    <p role="status">
+      Selected: {current}. Items: Inbox {items.Inbox}, Archive {items.Archive}
+      , Spam {items.Spam}
+    </p>
   </section>
 }
 
-function FolderPane({
+function Folder({
   name,
-  current,
+  count,
+  selected,
   onSelect,
+  onAdd,
 }: {
   name: string
-  current: boolean
+  count: number
+  selected: boolean
   onSelect: () => void
+  onAdd: () => void
 }) @{
-  const { log } = useContext(ActivityContext)
-  const [items, setItems] = useState(0)
-  useHotkey('Alt+[KeyN]', () => {
-    setItems((n) => n + 1)
-    log(name.toLowerCase(), `Added to ${name}`)
-  })
-  <button className="panel folder" data-current={String(current)} onClick={onSelect}>
-    <strong>{name}</strong>
-    <span>{items} items</span>
+  // The same call in every folder. Only the enabled folder's scope fires it.
+  useHotkey('Alt+[KeyN]', onAdd)
+  <button className="panel folder" aria-pressed={selected} onClick={onSelect}>
+    {name}: {count} {count === 1 ? 'item' : 'items'}
   </button>
 }
 
-// ---------------------------------------------------------------------------
-// exclusive suspends every other scope, except the ones it allows
-// ---------------------------------------------------------------------------
-
-const allowOptions = ['global', 'palette'] as const
-
-function DialogDemo() @{
+/** In the `settings` scope. The dialog nests an exclusive scope inside it. */
+function ExclusiveScopes() @{
   const formatForDisplay = useFormatForDisplay()
-  const { log } = useContext(ActivityContext)
   const [open, setOpen] = useState(false)
-  const [allow, setAllow] = useState<Array<string>>(['palette'])
-  useHotkey('Alt+[KeyD]', () => setOpen(true))
-  const exclusive = allow.length > 0 ? { allow } : true
+  const [saves, setSaves] = useState(0)
+  const [allowGlobal, setAllowGlobal] = useState(false)
+  const [allowPalette, setAllowPalette] = useState(true)
+  useHotkey('Alt+[KeyO]', () => setOpen(true))
+
+  const allow = [
+    ...(allowGlobal ? ['global'] : []),
+    ...(allowPalette ? ['palette'] : []),
+  ]
+
   <section className="demo-section">
     <h2>Exclusive scopes</h2>
     <p>
-      An exclusive provider suspends every other scope while it is mounted,
-      including <code>global</code>. Scopes nested inside it keep working. List
-      scopes in <code>allow</code> to keep them working too.
+      While the dialog is open, its exclusive scope suspends every other scope,
+      including <code>global</code>. Scopes nested in it keep working, and so
+      do the scopes it allows.
     </p>
     <fieldset>
       <legend>Allow while the dialog is open</legend>
-      @for (const scope of allowOptions; key scope) {
-        <label>
-          <input
-            type="checkbox"
-            checked={allow.includes(scope)}
-            onInput={(e) => {
-              const checked = e.currentTarget.checked
-              setAllow((prev) =>
-                checked ? [...prev, scope] : prev.filter((s) => s !== scope),
-              )
-            }}
-          />{' '}
-          <code>{scope}</code>
-        </label>
-      }
+      <label>
+        <input
+          type="checkbox"
+          checked={allowGlobal}
+          onChange={(e) => setAllowGlobal(e.currentTarget.checked)}
+        />{' '}
+        global
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          checked={allowPalette}
+          onChange={(e) => setAllowPalette(e.currentTarget.checked)}
+        />{' '}
+        palette
+      </label>
     </fieldset>
     <button onClick={() => setOpen(true)}>
-      Open dialog <kbd>{formatForDisplay('Alt+D')}</kbd>
+      Open dialog <kbd>{formatForDisplay('Alt+[KeyO]')}</kbd>
     </button>
     @if (open) {
-      <HotkeysProvider scope="dialog" exclusive={exclusive}>
+      // `exclusive` without `allow` suspends every other scope. The `allow`
+      // array is compared by value, so a new array each render doesn't
+      // reactivate the scope.
+      <HotkeysProvider scope="dialog" exclusive={{ allow }}>
         <Dialog
-          exclusive={exclusive}
           onClose={() => setOpen(false)}
           onSave={() => {
-            log('dialog', 'Dialog saved')
+            setSaves((n) => n + 1)
             setOpen(false)
           }}
         />
       </HotkeysProvider>
     }
+    <p role="status">
+      Dialog is {open ? 'open' : 'closed'}. Saved {saves}{' '}
+      {saves === 1 ? 'time' : 'times'}.
+    </p>
   </section>
 }
 
 function Dialog({
-  exclusive,
   onClose,
   onSave,
 }: {
-  exclusive: HotkeysProviderProps['exclusive']
   onClose: () => void
   onSave: () => void
 }) @{
   const formatForDisplay = useFormatForDisplay()
   useHotkey('Escape', onClose)
+  // Saves the dialog. The document's Mod+S is suspended while it's open.
   useHotkey('Mod+S', onSave)
-  <div className="backdrop" onClick={onClose}>
-    <div
-      className="dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Exclusive dialog"
-      onClick={(e) => e.stopPropagation()}
-    >
-      <ScopeFrame scope="dialog" exclusive={exclusive}>
-        <h2>Exclusive dialog</h2>
-        <p>
-          <kbd>{formatForDisplay('Mod+S')}</kbd> saves this dialog instead of the document.{' '}
-          <kbd>{formatForDisplay('Escape')}</kbd> closes it. The folder hotkeys are suspended,
-          and so is anything you did not allow above.
-        </p>
-        <HotkeysProvider scope="dialog-steps">
-          <ScopeFrame scope="dialog-steps"><Steps /></ScopeFrame>
-        </HotkeysProvider>
-        <div className="actions">
-          <button className="secondary" onClick={onClose}>Cancel</button>
-          <button onClick={onSave}>Save</button>
+
+  // Portaled to the body, outside the section. The scope comes from the
+  // provider around this component, not from where its DOM renders.
+  <>
+    {createPortal(
+      <div className="backdrop">
+        <div
+          className="dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="dialog-title"
+        >
+          <h2 id="dialog-title">Edit settings</h2>
+          <p>
+            <kbd>{formatForDisplay('Mod+S')}</kbd> saves this dialog instead of
+            the document. <kbd>{formatForDisplay('Escape')}</kbd> closes it.
+          </p>
+          <HotkeysProvider scope="dialog-steps">
+            <Steps />
+          </HotkeysProvider>
+          <div className="actions">
+            <button className="secondary" onClick={onClose}>
+              Cancel
+            </button>
+            <button onClick={onSave}>Save</button>
+          </div>
         </div>
-      </ScopeFrame>
-    </div>
-  </div>
+      </div>,
+      document.body,
+    )}
+  </>
 }
 
-/** Nested in the exclusive scope, so it stays active without being allowed. */
+/** Nested in the exclusive `dialog` scope, so it stays active. */
 function Steps() @{
   const formatForDisplay = useFormatForDisplay()
-  const { log } = useContext(ActivityContext)
   const [step, setStep] = useState(1)
-  useHotkey('Alt+[KeyN]', () => {
-    setStep((n) => (n % 3) + 1)
-    log('dialog-steps', 'Next step')
-  })
-  <div className="panel">
-    Step {step} of 3. <kbd>{formatForDisplay('Alt+N')}</kbd> moves to the next step. It is in
-    the nested <code>dialog-steps</code> scope, so it still works, and it takes
-    the key from the suspended folders.
-  </div>
+  // The folders register Alt+N too, but their scopes are suspended.
+  useHotkey('Alt+[KeyN]', () => setStep((n) => (n % 3) + 1))
+
+  <p className="panel">
+    Step {step} of 3. <kbd>{formatForDisplay('Alt+[KeyN]')}</kbd> moves to the
+    next step.
+  </p>
 }
 
-// ---------------------------------------------------------------------------
-// Activity log
-// ---------------------------------------------------------------------------
+/** Reads the hotkey manager's scope state, which updates as scopes change. */
+function ScopeState() @{
+  const scopes = useHotkeyScopesState()
+  // Sorted, because the order scopes activate in depends on the order the
+  // framework mounts components. `global` is always active and isn't listed.
+  const list = (names: ReadonlyArray<string>) =>
+    names.length > 0 ? [...names].sort().join(', ') : 'none'
 
-/** Registered under the root provider, so it is in the `global` scope. */
-function ActivityLog() @{
-  const formatForDisplay = useFormatForDisplay()
-  const { entries, clear } = useContext(ActivityContext)
-  useHotkey('Alt+[KeyL]', clear)
   <section className="demo-section">
-    <h2>Activity</h2>
-    <p>
-      <kbd>{formatForDisplay('Alt+L')}</kbd> clears the log. It is registered under the root
-      provider, so it is in the <code>global</code> scope.
-    </p>
-    <div className="log">
-      @if (entries.length === 0) { <div className="hint">Press a hotkey above.</div> }
-      @for (const entry of entries; key entry.id) {
-        <div className="log-entry">
-          <code className="log-scope">{entry.scope}</code>
-          {entry.message}
-        </div>
-      }
+    <h2>Scope state</h2>
+    <div role="status">
+      <p>Active: {list(scopes.active)}</p>
+      <p>Exclusive: {scopes.exclusive ?? 'none'}</p>
+      <p>Allowed: {list(scopes.allowed)}</p>
+      <p>Suspended: {list(scopes.suspended)}</p>
     </div>
   </section>
 }

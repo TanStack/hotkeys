@@ -1,22 +1,22 @@
 <script lang="ts">
   import { createHotkey, getFormatForDisplay } from '@tanstack/svelte-hotkeys'
-  import { getActivity } from './activity.svelte'
 
-  // In its own scope, so a dialog can allow just this hotkey.
+  // In its own `palette` scope, so the dialog below can allow just this.
   const formatForDisplay = getFormatForDisplay()
-  const activity = getActivity()
   let opened = $state(0)
-  createHotkey('Mod+K', () => {
-    opened++
-    activity.log('palette', 'Command palette opened')
-  })
+  // Mod+K would focus the browser's search bar on Windows and Linux. A
+  // matched hotkey calls `preventDefault` by default.
+  createHotkey('Mod+K', () => opened++)
 </script>
 
 <section class="demo-section">
   <h2>Command palette</h2>
   <p>
-    <kbd>{formatForDisplay('Mod+K')}</kbd> lives in its own <code>palette</code> scope,
-    so an exclusive dialog can allow it without allowing everything else.
+    <kbd>{formatForDisplay('Mod+K')}</kbd> opens the palette. It's in the
+    <code>palette</code> scope.
   </p>
-  <div class="counter">Opened {opened} {opened === 1 ? 'time' : 'times'}</div>
+  <p role="status">
+    Palette opened {opened}
+    {opened === 1 ? 'time' : 'times'}
+  </p>
 </section>

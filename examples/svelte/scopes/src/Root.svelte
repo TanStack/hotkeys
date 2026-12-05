@@ -3,11 +3,10 @@
   import { HotkeysProvider } from '@tanstack/svelte-hotkeys'
   import { hotkeysDevtoolsPlugin } from '@tanstack/svelte-hotkeys-devtools'
   import App from './App.svelte'
-  import { setActivity } from './activity.svelte'
-
-  setActivity()
 </script>
 
+<!-- The root provider sets no scope, so hotkeys directly under it are in
+     `global`. -->
 <HotkeysProvider><App /></HotkeysProvider>
 
 {#if import.meta.env.DEV}
