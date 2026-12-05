@@ -30235,13 +30235,13 @@
       "evidence": ["e2e/examples/fixtures.ts"]
     },
     "source:e2e/examples/health.spec.ts": {
-      "fingerprint": "f6205768043480a89b85c1bb0e8a82cfd719fccf8408d521ac638367ef495806",
+      "fingerprint": "e9eff7337caef18209560029348376ba00f611aedbf3d959bfec6f527110013f",
       "snapshot": {
-        "e2e/examples/health.spec.ts": "8fff9591c24ab360282dedf632e7316959146388c7c4549cf2eb0653f75f1e5d"
+        "e2e/examples/health.spec.ts": "a9abde741439c8eb04065f4742199d23831d120a7c64e9fc163b137d073ce252"
       },
-      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "head": "6949336c34b17ebd28aa2cdf45c3b15dd8468425",
       "outcome": "out-of-scope",
-      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "reason": "End-to-end test for the example suite; no library guidance changes.",
       "evidence": ["e2e/examples/health.spec.ts"]
     },
     "source:e2e/examples/held-keys.spec.ts": {
