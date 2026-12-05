@@ -1,12 +1,12 @@
 import {
   createHotkeysScope,
-  defineHotkey,
   hotkeysPlugin,
   normalizeHotkey,
   validateHotkey,
 } from '@tanstack/alpine-hotkeys'
 import Alpine from 'alpinejs'
 import type {
+  AlpineHotkeyDefinition,
   Hotkey,
   HotkeyIssue,
   HotkeyRegistrationsResult,
@@ -179,20 +179,18 @@ class DynamicHotkeysDemo {
   newLabel = ''
   newDescription = ''
   error = ''
-  get definitions() {
-    return this.shortcuts.map((s) =>
-      defineHotkey({
-        hotkey: s.hotkey,
-        callback: () => {
-          this.shortcuts = this.shortcuts.map((item) =>
-            item.id === s.id ? { ...item, count: item.count + 1 } : item,
-          )
-        },
-        options: {
-          meta: { name: s.label, description: s.description },
-        },
-      }),
-    )
+  get definitions(): Array<AlpineHotkeyDefinition> {
+    return this.shortcuts.map((s) => ({
+      hotkey: s.hotkey,
+      callback: () => {
+        this.shortcuts = this.shortcuts.map((item) =>
+          item.id === s.id ? { ...item, count: item.count + 1 } : item,
+        )
+      },
+      options: {
+        meta: { name: s.label, description: s.description },
+      },
+    }))
   }
   addShortcut() {
     const trimmed = this.newHotkey.trim()

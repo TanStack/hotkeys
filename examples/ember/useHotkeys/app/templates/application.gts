@@ -10,6 +10,7 @@ import {
   useHotkeyRegistrations,
 } from '@tanstack/ember-hotkeys'
 import type {
+  EmberHotkeyDefinition,
   Hotkey,
   HotkeyIssue,
   HotkeyRegistrationView,
@@ -256,7 +257,7 @@ class CommonOptionsDemo extends Component {
 class DynamicHotkeysDemo extends Component {
   formatForDisplay = useFormatForDisplay()
   usage0 =
-    'get definitions() {\n  return this.shortcuts.map((shortcut) => defineHotkey({\n    hotkey: shortcut.hotkey,\n    callback: () => this.runShortcut(shortcut.id),\n    options: { meta: { name: shortcut.label, description: shortcut.description } },\n  }))\n}\n\n<template>{{useHotkeys this.definitions}}</template>'
+    'get definitions() {\n  return this.shortcuts.map((shortcut) => ({\n    hotkey: shortcut.hotkey,\n    callback: () => this.runShortcut(shortcut.id),\n    options: { meta: { name: shortcut.label, description: shortcut.description } },\n  }))\n}\n\n<template>{{useHotkeys this.definitions}}</template>'
   @tracked shortcuts: Array<DynamicShortcut> = DEFAULT_SHORTCUTS
   @tracked newHotkey: string = ''
   @tracked newLabel: string = ''
@@ -272,8 +273,8 @@ class DynamicHotkeysDemo extends Component {
     (this.newLabel = (e.currentTarget as HTMLInputElement).value)
   updateDescription = (e: Event) =>
     (this.newDescription = (e.currentTarget as HTMLInputElement).value)
-  get definitions() {
-    return this.shortcuts.map((s) => defineHotkey({
+  get definitions(): Array<EmberHotkeyDefinition> {
+    return this.shortcuts.map((s) => ({
       hotkey: s.hotkey,
       callback: () => {
         this.shortcuts = this.shortcuts.map((item) =>

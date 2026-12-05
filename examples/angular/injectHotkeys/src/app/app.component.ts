@@ -1,11 +1,10 @@
 import { Component, signal } from '@angular/core'
 import {
-  defineHotkey,
   injectFormatForDisplay,
   injectHotkeyRegistrations,
   injectHotkeys,
 } from '@tanstack/angular-hotkeys'
-import type { Hotkey } from '@tanstack/angular-hotkeys'
+import type { Hotkey, InjectHotkeyDefinition } from '@tanstack/angular-hotkeys'
 
 interface DynamicShortcut {
   id: number
@@ -140,21 +139,19 @@ export class AppComponent {
 
     // Dynamic hotkeys with meta
     injectHotkeys(() =>
-      this.shortcuts().map((s) =>
-        defineHotkey({
-          hotkey: s.hotkey,
-          callback: () => {
-            this.shortcuts.update((prev) =>
-              prev.map((item) =>
-                item.id === s.id ? { ...item, count: item.count + 1 } : item,
-              ),
-            )
-          },
-          options: {
-            meta: { name: s.label, description: s.description },
-          },
-        }),
-      ),
+      this.shortcuts().map((s): InjectHotkeyDefinition => ({
+        hotkey: s.hotkey,
+        callback: () => {
+          this.shortcuts.update((prev) =>
+            prev.map((item) =>
+              item.id === s.id ? { ...item, count: item.count + 1 } : item,
+            ),
+          )
+        },
+        options: {
+          meta: { name: s.label, description: s.description },
+        },
+      })),
     )
   }
 

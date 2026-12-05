@@ -5,11 +5,10 @@ import {
   createFormatForDisplay,
   createHotkeyRegistrations,
   createHotkeys,
-  defineHotkey,
 } from '@tanstack/solid-hotkeys'
 import { hotkeysDevtoolsPlugin } from '@tanstack/solid-hotkeys-devtools'
 import { For, Show, createSignal } from 'solid-js'
-import type { Hotkey } from '@tanstack/solid-hotkeys'
+import type { CreateHotkeyDefinition, Hotkey } from '@tanstack/solid-hotkeys'
 import './index.css'
 
 const plugins = [hotkeysDevtoolsPlugin()]
@@ -220,21 +219,19 @@ function DynamicHotkeysDemo() {
   const [newDescription, setNewDescription] = createSignal('')
 
   createHotkeys(() =>
-    shortcuts().map((s) =>
-      defineHotkey({
-        hotkey: s.hotkey,
-        callback: () => {
-          setShortcuts((prev) =>
-            prev.map((item) =>
-              item.id === s.id ? { ...item, count: item.count + 1 } : item,
-            ),
-          )
-        },
-        options: {
-          meta: { name: s.label, description: s.description },
-        },
-      }),
-    ),
+    shortcuts().map((s): CreateHotkeyDefinition => ({
+      hotkey: s.hotkey,
+      callback: () => {
+        setShortcuts((prev) =>
+          prev.map((item) =>
+            item.id === s.id ? { ...item, count: item.count + 1 } : item,
+          ),
+        )
+      },
+      options: {
+        meta: { name: s.label, description: s.description },
+      },
+    })),
   )
 
   const addShortcut = () => {

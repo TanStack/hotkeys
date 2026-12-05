@@ -1,11 +1,10 @@
 <script lang="ts">
   import {
     createHotkeys,
-    defineHotkey,
     getFormatForDisplay,
     getHotkeyRegistrations,
   } from '@tanstack/svelte-hotkeys'
-  import type { Hotkey } from '@tanstack/svelte-hotkeys'
+  import type { CreateHotkeyDefinition, Hotkey } from '@tanstack/svelte-hotkeys'
 
   const formatForDisplay = getFormatForDisplay()
 
@@ -134,19 +133,17 @@
   let newDescription = $state('')
 
   createHotkeys(() =>
-    shortcuts.map((s) =>
-      defineHotkey({
-        hotkey: s.hotkey as Hotkey,
-        callback: () => {
-          shortcuts = shortcuts.map((item) =>
-            item.id === s.id ? { ...item, count: item.count + 1 } : item,
-          )
-        },
-        options: {
-          meta: { name: s.label, description: s.description },
-        },
-      }),
-    ),
+    shortcuts.map((s): CreateHotkeyDefinition => ({
+      hotkey: s.hotkey as Hotkey,
+      callback: () => {
+        shortcuts = shortcuts.map((item) =>
+          item.id === s.id ? { ...item, count: item.count + 1 } : item,
+        )
+      },
+      options: {
+        meta: { name: s.label, description: s.description },
+      },
+    })),
   )
 
   function addShortcut() {

@@ -21,6 +21,7 @@ import type {
   Hotkey,
   HotkeyPlatform,
   HotkeySequence,
+  EmberHotkeyDefinition,
   RegisterableHotkey,
   HotkeyRegistrationView,
   RecorderKeyMode,
@@ -141,8 +142,8 @@ class Layout extends Component {
       ),
     ]
   }
-  get hotkeyDefinitions1() {
-    return pages.map((page) => defineHotkey({
+  get hotkeyDefinitions1(): Array<EmberHotkeyDefinition> {
+    return pages.map((page) => ({
       hotkey: page.shortcut,
       callback: () => {
         void this.navigate({ to: page.to })

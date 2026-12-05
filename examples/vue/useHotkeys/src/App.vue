@@ -2,14 +2,13 @@
 import { TanStackDevtools } from '@tanstack/vue-devtools'
 import {
   HotkeysProvider,
-  defineHotkey,
   useFormatForDisplay,
   useHotkeyRegistrations,
   useHotkeys,
 } from '@tanstack/vue-hotkeys'
 import { HotkeysDevtoolsPanel } from '@tanstack/vue-hotkeys-devtools'
 import { computed, ref } from 'vue'
-import type { Hotkey } from '@tanstack/vue-hotkeys'
+import type { Hotkey, UseHotkeyDefinition } from '@tanstack/vue-hotkeys'
 
 const formatForDisplay = useFormatForDisplay()
 
@@ -140,20 +139,18 @@ const newHotkey = ref('')
 const newLabel = ref('')
 const newDescription = ref('')
 
-const dynamicDefinitions = computed(() =>
-  shortcuts.value.map((s) =>
-    defineHotkey({
-      hotkey: s.hotkey as Hotkey,
-      callback: () => {
-        shortcuts.value = shortcuts.value.map((item) =>
-          item.id === s.id ? { ...item, count: item.count + 1 } : item,
-        )
-      },
-      options: {
-        meta: { name: s.label, description: s.description },
-      },
-    }),
-  ),
+const dynamicDefinitions = computed<Array<UseHotkeyDefinition>>(() =>
+  shortcuts.value.map((s) => ({
+    hotkey: s.hotkey as Hotkey,
+    callback: () => {
+      shortcuts.value = shortcuts.value.map((item) =>
+        item.id === s.id ? { ...item, count: item.count + 1 } : item,
+      )
+    },
+    options: {
+      meta: { name: s.label, description: s.description },
+    },
+  })),
 )
 
 useHotkeys(dynamicDefinitions)
