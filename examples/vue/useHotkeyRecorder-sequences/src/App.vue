@@ -1,333 +1,351 @@
 <script setup lang="ts">
 import { TanStackDevtools } from '@tanstack/vue-devtools'
 import {
-  HotkeysProvider,
   useFormatForDisplay,
   useHotkeyRecorder,
-  useHotkeyRegistrations,
   useHotkeys,
 } from '@tanstack/vue-hotkeys'
 import { HotkeysDevtoolsPanel } from '@tanstack/vue-hotkeys-devtools'
-import { computed, ref } from 'vue'
-import ShortcutListItem from './ShortcutListItem.vue'
-import type { Shortcut } from './types'
-
-const formatForDisplay = useFormatForDisplay()
-
-let nextId = 0
-function createId(): string {
-  return `shortcut_${++nextId}`
-}
-
-const INITIAL_SHORTCUTS: Array<Shortcut> = [
-  {
-    id: createId(),
-    name: 'Save',
-    description: 'Save the current document',
-    hotkey: 'Mod+S',
-  },
-  {
-    id: createId(),
-    name: 'Open (gg)',
-    description: 'Open the file browser',
-    hotkey: ['G', 'G'],
-  },
-  {
-    id: createId(),
-    name: 'New (dd)',
-    description: 'Create a new document',
-    hotkey: ['D', 'D'],
-  },
-  {
-    id: createId(),
-    name: 'Close',
-    description: 'Close the current tab',
-    hotkey: 'Mod+Shift+K',
-  },
-  {
-    id: createId(),
-    name: 'Undo (yy)',
-    description: 'Undo the last action',
-    hotkey: ['Y', 'Y'],
-  },
-  {
-    id: createId(),
-    name: 'Redo',
-    description: 'Redo the last undone action',
-    hotkey: 'Mod+Shift+G',
-  },
-]
-
-const shortcuts = ref<Array<Shortcut>>([...INITIAL_SHORTCUTS])
-
-// Track which shortcut is being edited
-const editingId = ref<string | null>(null)
-const draftName = ref('')
-const draftDescription = ref('')
+import { ref } from 'vue'
+import type { Hotkey } from '@tanstack/vue-hotkeys'
 
 const plugins = [{ name: 'TanStack Hotkeys', component: HotkeysDevtoolsPanel }]
+const formatForDisplay = useFormatForDisplay()
 
-const recorder = useHotkeyRecorder({
-  // Record up to four chords; Enter or the fourth chord commits.
-  maxSteps: 4,
+// A recorded hotkey as text: `Mod+S` for a chord, `G H` for a sequence. A
+// sequence is an array of chords, such as `['G', 'H']`.
+function hotkeyText(hotkey: Hotkey) {
+  return Array.isArray(hotkey) ? hotkey.join(' ') : hotkey
+}
+
+// Shortcut list
+const listStatus = ref('Not recording')
+const editing = ref<string | null>(null)
+const shortcuts = ref<Array<{ name: string; hotkey: Hotkey | null }>>([
+  { name: 'Save', hotkey: 'Mod+S' },
+  { name: 'Go to inbox', hotkey: ['G', 'I'] },
+  { name: 'Go to settings', hotkey: ['G', 'S'] },
+])
+
+// With `maxSteps: Infinity`, each chord adds a step and Enter saves. One
+// step saves as a chord string such as 'Mod+S'; two or more save as a
+// sequence such as ['G', 'H']. Backspace removes the last step, and on an
+// empty recording calls `onClear`. Escape cancels. The callbacks read
+// `editing.value` when they run, so they see the row the user picked.
+const listRecorder = useHotkeyRecorder({
+  maxSteps: Infinity,
   onRecord: (hotkey) => {
-    if (editingId.value) {
-      shortcuts.value = shortcuts.value.map((s) =>
-        s.id === editingId.value
-          ? {
-              ...s,
-              hotkey,
-              name: draftName.value,
-              description: draftDescription.value,
-            }
-          : s,
-      )
-      editingId.value = null
-    }
+    shortcuts.value = shortcuts.value.map((s) =>
+      s.name === editing.value ? { ...s, hotkey } : s,
+    )
+    listStatus.value = `${editing.value} is now ${hotkeyText(hotkey)}`
+    editing.value = null
   },
   onCancel: () => {
-    // If this was a brand-new shortcut with no hotkey yet, remove it
-    if (editingId.value) {
-      const shortcut = shortcuts.value.find((s) => s.id === editingId.value)
-      if (shortcut && shortcut.hotkey === null) {
-        shortcuts.value = shortcuts.value.filter(
-          (s) => s.id !== editingId.value,
-        )
-      }
-    }
-    editingId.value = null
+    listStatus.value = `${editing.value} unchanged`
+    editing.value = null
   },
+  // The recorder only reports the clear; this app decides that clearing
+  // unbinds the shortcut.
   onClear: () => {
-    if (editingId.value) {
-      shortcuts.value = shortcuts.value.map((s) =>
-        s.id === editingId.value
-          ? {
-              ...s,
-              hotkey: null,
-              name: draftName.value,
-              description: draftDescription.value,
-            }
-          : s,
-      )
-      editingId.value = null
-    }
+    shortcuts.value = shortcuts.value.map((s) =>
+      s.name === editing.value ? { ...s, hotkey: null } : s,
+    )
+    listStatus.value = `${editing.value} cleared`
+    editing.value = null
   },
 })
 
-// Register every shortcut, chords and sequences alike, with meta. A null
-// hotkey registers nothing.
+// The shortcuts are user data held in state, so mapping them into one
+// `useHotkeys` call is the point here. The getter makes it register again
+// when the list changes. Chords and sequences register the same way, and a
+// null hotkey registers nothing. Mod+S would open the browser's Save
+// dialog; a matched hotkey calls `preventDefault` by default. While any
+// recorder is recording, these hotkeys pause.
 useHotkeys(() =>
   shortcuts.value.map((s) => ({
     hotkey: s.hotkey,
-    callback: () => {
-      console.log(`${s.name} triggered:`, s.hotkey)
-    },
-    options: {
-      meta: { name: s.name, description: s.description },
-    },
+    callback: () => (listStatus.value = `Ran ${s.name}`),
+    options: { meta: { name: s.name } },
   })),
 )
 
-const registrations = useHotkeyRegistrations()
-
-const handleEdit = (id: string) => {
-  const shortcut = shortcuts.value.find((s) => s.id === id)
-  if (!shortcut) return
-  editingId.value = id
-  draftName.value = shortcut.name
-  draftDescription.value = shortcut.description
-  recorder.startRecording()
+function editShortcut(name: string) {
+  // Starting while already recording does nothing, so a click on another
+  // row moves the recording to that row.
+  listRecorder.startRecording()
+  editing.value = name
+  listStatus.value = `Recording ${name}`
 }
 
-const handleSaveEditing = () => {
-  if (editingId.value) {
-    shortcuts.value = shortcuts.value.map((s) =>
-      s.id === editingId.value
-        ? { ...s, name: draftName.value, description: draftDescription.value }
-        : s,
-    )
-    recorder.stopRecording()
-    editingId.value = null
-  }
-}
+// Max steps
+const maxStepsStatus = ref('Not recording')
 
-const handleCancel = () => {
-  recorder.cancelRecording()
-  // onCancel callback handles cleanup
-}
-
-const handleDelete = (id: string) => {
-  shortcuts.value = shortcuts.value.filter((s) => s.id !== id)
-}
-
-const handleCreateNew = () => {
-  const newShortcut: Shortcut = {
-    id: createId(),
-    name: '',
-    description: '',
-    hotkey: null,
-  }
-  shortcuts.value = [...shortcuts.value, newShortcut]
-  editingId.value = newShortcut.id
-  draftName.value = ''
-  draftDescription.value = ''
-  recorder.startRecording()
-}
-
-const recordingStepsDisplay = computed(() =>
-  formatForDisplay(recorder.steps.value),
-)
-
-const usageCode = `import {
-  useHotkeys,
-  useHotkeyRecorder,
-  useHotkeyRegistrations,
-} from '@tanstack/vue-hotkeys'
-
-// Record a chord or a sequence of up to four chords
-const recorder = useHotkeyRecorder({
-  maxSteps: 4,
-  onRecord: (hotkey) => save(hotkey), // 'Mod+S' or ['G', 'G']
+// Recording saves by itself when it reaches `maxSteps`, here the second
+// chord. Enter still saves a single chord before that.
+const maxStepsRecorder = useHotkeyRecorder({
+  maxSteps: 2,
+  onRecord: (hotkey) =>
+    (maxStepsStatus.value = `Recorded ${hotkeyText(hotkey)}`),
+  onCancel: () => (maxStepsStatus.value = 'Cancelled'),
 })
 
-// Register chords and sequences together, with meta
-useHotkeys(() =>
-  shortcuts.value.map((s) => ({
-    hotkey: s.hotkey,
-    callback: () => handleAction(s.id),
-    options: {
-      meta: { name: s.name, description: s.description },
-    },
-  })),
-)
+// Commit keys
+const commitStatus = ref('Not recording')
 
-// Read all registrations reactively
-const registrations = useHotkeyRegistrations()
-// registrations.value[0].options.meta?.name → 'Save'
-// registrations.value[0].triggerCount → 3`
+// The default, `commitKeys: 'enter'`: plain Enter saves the steps.
+const enterSaves = useHotkeyRecorder({
+  maxSteps: Infinity,
+  commitKeys: 'enter',
+  onRecord: (hotkey) => (commitStatus.value = `Recorded ${hotkeyText(hotkey)}`),
+  onCancel: () => (commitStatus.value = 'Cancelled'),
+})
+
+// With `commitKeys: 'none'`, Enter is recorded as a step, so a sequence
+// can end in Enter. Save with `commitRecording()`, `idleTimeoutMs`, or
+// `maxSteps` instead.
+const enterRecords = useHotkeyRecorder({
+  maxSteps: Infinity,
+  commitKeys: 'none',
+  onRecord: (hotkey) => (commitStatus.value = `Recorded ${hotkeyText(hotkey)}`),
+  onCancel: () => (commitStatus.value = 'Cancelled'),
+})
+
+// Idle timeout
+const idleStatus = ref('Not recording')
+
+// Saves one second after the last chord, so the user doesn't need Enter.
+// Each new chord restarts the wait. Without it, a recording waits for
+// Enter or `maxSteps`.
+const idleRecorder = useHotkeyRecorder({
+  maxSteps: Infinity,
+  idleTimeoutMs: 1000,
+  onRecord: (hotkey) => (idleStatus.value = `Recorded ${hotkeyText(hotkey)}`),
+  onCancel: () => (idleStatus.value = 'Cancelled'),
+})
+
+// Validation
+const validationStatus = ref('Not recording')
+
+// `validate` runs when the recording saves. Check `context.kind` before
+// reading `parsedChord` (one step) or `parsedSequence` (two or more). A
+// rejected recording keeps its steps, so the user can add a chord or press
+// Backspace instead of starting over.
+const validationRecorder = useHotkeyRecorder({
+  maxSteps: Infinity,
+  validate: (_hotkey, context) =>
+    context.kind === 'sequence' ||
+    context.parsedChord.modifiers.length > 0 ||
+    'A single chord needs a modifier.',
+  onReject: ({ reason, message }) =>
+    (validationStatus.value = message
+      ? `Rejected: ${message}`
+      : `Rejected (${reason})`),
+  onRecord: (hotkey) =>
+    (validationStatus.value = `Recorded ${hotkeyText(hotkey)}`),
+  onCancel: () => (validationStatus.value = 'Cancelled'),
+})
+
+// Conflicts
+const conflictsStatus = ref('Not recording')
+
+// `detectConflicts` rejects a recording that a mounted hotkey already
+// uses, including prefixes: a chord conflicts with a sequence that starts
+// with it, so `G` conflicts with G I. A sequence conflicts with a chord
+// equal to its first step. G H and G I don't conflict.
+const conflictsRecorder = useHotkeyRecorder({
+  maxSteps: Infinity,
+  detectConflicts: true,
+  onReject: ({ reason, hotkey, conflicts }) =>
+    (conflictsStatus.value =
+      reason === 'conflict' && hotkey
+        ? `Rejected: ${hotkeyText(hotkey)} is used by ${conflicts
+            ?.map((c) => c.registration.options.meta?.name)
+            .join(', ')}`
+        : `Rejected (${reason})`),
+  onRecord: (hotkey) =>
+    (conflictsStatus.value = `Recorded ${hotkeyText(hotkey)}`),
+  onCancel: () => (conflictsStatus.value = 'Cancelled'),
+})
 </script>
 
 <template>
-  <HotkeysProvider>
-    <div class="app">
-      <header>
-        <h1>Recording Sequences</h1>
-        <p>
-          <code>useHotkeyRecorder</code> with <code>maxSteps</code> records up
-          to that many chords. Click Edit, press each chord in order, then press
-          Enter (or reach four chords) to save. One chord saves as a regular
-          hotkey. Escape cancels; Backspace removes the last chord or clears
-          when empty.
-        </p>
-      </header>
+  <div class="app">
+    <header>
+      <h1>Recording Sequences</h1>
+      <p>
+        With <code>maxSteps</code> above 1, <code>useHotkeyRecorder</code>
+        records several chords in a row, such as G then I. Each section shows
+        one recorder option.
+      </p>
+    </header>
 
-      <main>
-        <section class="demo-section">
-          <h2>Shortcuts</h2>
-          <div class="shortcuts-list">
-            <ShortcutListItem
-              v-for="shortcut in shortcuts"
-              :key="shortcut.id"
-              :shortcut="shortcut"
-              :is-editing="editingId === shortcut.id"
-              :draft-name="
-                editingId === shortcut.id ? draftName : shortcut.name
-              "
-              :draft-description="
-                editingId === shortcut.id
-                  ? draftDescription
-                  : shortcut.description
-              "
-              :live-steps="recorder.steps.value"
-              @update:draft-name="draftName = $event"
-              @update:draft-description="draftDescription = $event"
-              @edit="handleEdit(shortcut.id)"
-              @save="handleSaveEditing"
-              @cancel="handleCancel"
-              @delete="handleDelete(shortcut.id)"
-            />
-          </div>
+    <main>
+      <section class="demo-section">
+        <h2>Shortcut list</h2>
+        <p>
+          Click Edit, press each chord in order, then press Enter. Backspace
+          removes the last chord, or clears the shortcut when none are left.
+          Escape cancels.
+        </p>
+        <ul class="shortcut-list">
+          <li v-for="s in shortcuts" :key="s.name">
+            <span>{{ s.name }}</span>
+            <template
+              v-if="editing === s.name && listRecorder.isRecording.value"
+            >
+              <kbd v-if="listRecorder.steps.value.length > 0">{{
+                formatForDisplay(listRecorder.steps.value)
+              }}</kbd>
+              <span v-else>Press keys</span>
+              <button @click="listRecorder.cancelRecording()">Cancel</button>
+            </template>
+            <template v-else>
+              <kbd v-if="s.hotkey">{{ formatForDisplay(s.hotkey) }}</kbd>
+              <span v-else>No shortcut</span>
+              <button @click="editShortcut(s.name)">Edit</button>
+            </template>
+          </li>
+        </ul>
+        <p role="status" class="status">{{ listStatus }}</p>
+      </section>
+
+      <section class="demo-section">
+        <h2>Max steps</h2>
+        <p>
+          Press <kbd>{{ formatForDisplay('G') }}</kbd>, then
+          <kbd>{{ formatForDisplay('H') }}</kbd>. Recording ends at the second
+          chord without Enter.
+        </p>
+        <div class="buttons">
           <button
             type="button"
-            class="create-button"
-            :disabled="recorder.isRecording.value"
-            @click="handleCreateNew"
+            @click="
+              maxStepsRecorder.startRecording();
+              maxStepsStatus = 'Recording'
+            "
           >
-            + Create New Shortcut
+            Record
           </button>
-        </section>
-
-        <div
-          v-if="recorder.isRecording.value"
-          class="info-box recording-notice"
-        >
-          <strong>Recording...</strong> Press up to four chords, then Enter to
-          finish. Escape cancels. Backspace removes the last chord or clears.
-          <div v-if="recorder.steps.value.length > 0">
-            Steps: <kbd>{{ recordingStepsDisplay }}</kbd>
-          </div>
         </div>
+        <p role="status" class="status">{{ maxStepsStatus }}</p>
+      </section>
 
-        <!-- Live Registrations Viewer -->
-        <section class="demo-section">
-          <h2>Live Registrations</h2>
-          <p>
-            This table is powered by <code>useHotkeyRegistrations()</code> —
-            trigger counts, names, and descriptions update in real-time as you
-            use your shortcuts.
-          </p>
-          <table class="registrations-table">
-            <thead>
-              <tr>
-                <th>Hotkey</th>
-                <th>Name</th>
-                <th>Description</th>
-                <th>Progress</th>
-                <th>Enabled</th>
-                <th>Triggers</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="reg in registrations" :key="reg.id">
-                <td>
-                  <kbd>{{ formatForDisplay(reg.hotkey) }}</kbd>
-                </td>
-                <td>{{ reg.options.meta?.name ?? '\u2014' }}</td>
-                <td class="description-cell">
-                  {{ reg.options.meta?.description ?? '\u2014' }}
-                </td>
-                <td>
-                  {{
-                    reg.kind === 'sequence'
-                      ? `${reg.matchedStepCount}/${reg.hotkey.length}`
-                      : '\u2014'
-                  }}
-                </td>
-                <td>
-                  <span
-                    :class="
-                      reg.options.enabled !== false ? 'status-on' : 'status-off'
-                    "
-                  >
-                    {{ reg.options.enabled !== false ? 'yes' : 'no' }}
-                  </span>
-                </td>
-                <td class="trigger-count">{{ reg.triggerCount }}</td>
-              </tr>
-              <tr v-if="registrations.length === 0">
-                <td colspan="6" class="hint">No hotkeys registered</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
+      <section class="demo-section">
+        <h2>Commit keys</h2>
+        <p>
+          Press <kbd>{{ formatForDisplay('G') }}</kbd>, then
+          <kbd>{{ formatForDisplay('Enter') }}</kbd> with each button. With
+          commitKeys: 'none', click Done to save.
+        </p>
+        <div class="buttons">
+          <button
+            type="button"
+            @click="
+              enterSaves.startRecording();
+              commitStatus = 'Recording'
+            "
+          >
+            Record (commitKeys: 'enter')
+          </button>
+          <button
+            type="button"
+            @click="
+              enterRecords.startRecording();
+              commitStatus = 'Recording'
+            "
+          >
+            Record (commitKeys: 'none')
+          </button>
+          <button
+            type="button"
+            :disabled="enterRecords.steps.value.length === 0"
+            @click="enterRecords.commitRecording()"
+          >
+            Done
+          </button>
+        </div>
+        <p v-if="enterRecords.steps.value.length > 0">
+          Steps: <kbd>{{ formatForDisplay(enterRecords.steps.value) }}</kbd>
+        </p>
+        <p role="status" class="status">{{ commitStatus }}</p>
+      </section>
 
-        <section class="demo-section">
-          <h2>Usage</h2>
-          <pre class="code-block">{{ usageCode }}</pre>
-        </section>
-      </main>
+      <section class="demo-section">
+        <h2>Idle timeout</h2>
+        <p>
+          Press <kbd>{{ formatForDisplay('G') }}</kbd>, then
+          <kbd>{{ formatForDisplay('H') }}</kbd>, and wait one second.
+        </p>
+        <div class="buttons">
+          <button
+            type="button"
+            @click="
+              idleRecorder.startRecording();
+              idleStatus = 'Recording'
+            "
+          >
+            Record
+          </button>
+        </div>
+        <p v-if="idleRecorder.steps.value.length > 0">
+          Steps: <kbd>{{ formatForDisplay(idleRecorder.steps.value) }}</kbd>
+        </p>
+        <p role="status" class="status">{{ idleStatus }}</p>
+      </section>
 
-      <TanStackDevtools :plugins="plugins" />
-    </div>
-  </HotkeysProvider>
+      <section class="demo-section">
+        <h2>Validation</h2>
+        <p>
+          Press <kbd>{{ formatForDisplay('G') }}</kbd>, then
+          <kbd>{{ formatForDisplay('Enter') }}</kbd> to see the rejection. Then
+          press <kbd>{{ formatForDisplay('H') }}</kbd> and
+          <kbd>{{ formatForDisplay('Enter') }}</kbd>.
+        </p>
+        <div class="buttons">
+          <button
+            type="button"
+            @click="
+              validationRecorder.startRecording();
+              validationStatus = 'Recording'
+            "
+          >
+            Record
+          </button>
+        </div>
+        <p v-if="validationRecorder.steps.value.length > 0">
+          Steps:
+          <kbd>{{ formatForDisplay(validationRecorder.steps.value) }}</kbd>
+        </p>
+        <p role="status" class="status">{{ validationStatus }}</p>
+      </section>
+
+      <section class="demo-section">
+        <h2>Conflicts</h2>
+        <p>
+          Record <kbd>{{ formatForDisplay('G') }}</kbd> alone, or
+          <kbd>{{ formatForDisplay(['G', 'I']) }}</kbd>, to conflict with the
+          list above. Then record <kbd>{{ formatForDisplay(['G', 'H']) }}</kbd>.
+        </p>
+        <div class="buttons">
+          <button
+            type="button"
+            @click="
+              conflictsRecorder.startRecording();
+              conflictsStatus = 'Recording'
+            "
+          >
+            Record
+          </button>
+        </div>
+        <p v-if="conflictsRecorder.steps.value.length > 0">
+          Steps:
+          <kbd>{{ formatForDisplay(conflictsRecorder.steps.value) }}</kbd>
+        </p>
+        <p role="status" class="status">{{ conflictsStatus }}</p>
+      </section>
+    </main>
+
+    <TanStackDevtools :plugins="plugins" />
+  </div>
 </template>

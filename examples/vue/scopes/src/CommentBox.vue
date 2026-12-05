@@ -1,19 +1,11 @@
 <script setup lang="ts">
 import { useHotkey } from '@tanstack/vue-hotkeys'
-import { ref } from 'vue'
-import { useActivity } from './activity'
 
-const { log } = useActivity()
-const comments = ref(0)
-useHotkey('Mod+S', () => {
-  comments.value++
-  log('comments', 'Comment posted')
-})
+const emit = defineEmits<{ post: [] }>()
+// Only this one runs while both are active, because `comments` is nested.
+useHotkey('Mod+S', () => emit('post'))
 </script>
 
 <template>
-  <div class="panel">
-    <strong>Comments</strong>
-    <p>{{ comments }} posted</p>
-  </div>
+  <div class="panel">Comment box</div>
 </template>

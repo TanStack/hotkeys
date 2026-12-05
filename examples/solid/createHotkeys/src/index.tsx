@@ -1,3 +1,5 @@
+/* @refresh reload */
+
 import { render } from '@solidjs/web'
 import { TanStackDevtools } from '@tanstack/solid-devtools'
 import {
@@ -5,48 +7,61 @@ import {
   createFormatForDisplay,
   createHotkeyRegistrations,
   createHotkeys,
+  defineHotkey,
+  findHotkeyConflicts,
+  normalizeHotkey,
+  validateHotkey,
 } from '@tanstack/solid-hotkeys'
 import { hotkeysDevtoolsPlugin } from '@tanstack/solid-hotkeys-devtools'
-import { For, Show, createSignal } from 'solid-js'
-import type { Hotkey } from '@tanstack/solid-hotkeys'
+import { For, createSignal } from 'solid-js'
+import type { Hotkey, HotkeyIssue } from '@tanstack/solid-hotkeys'
 import './index.css'
 
-const plugins = [hotkeysDevtoolsPlugin()]
+const devtoolsPlugins = [hotkeysDevtoolsPlugin()]
 
-function BasicMultiHotkeys() {
+function App() {
+  return (
+    <div class="app">
+      <header>
+        <h1>createHotkeys</h1>
+        <p>
+          Register a list of hotkeys in one createHotkeys call. The list can
+          change length after the component runs, which separate createHotkey
+          calls can't.
+        </p>
+      </header>
+      <main>
+        <RegisterMultipleHotkeys />
+        <DefineHotkeyDemo />
+        <SharedOptionsDemo />
+        <ListFromDataDemo />
+        <RegistrationsTable />
+      </main>
+      <TanStackDevtools plugins={devtoolsPlugins} />
+    </div>
+  )
+}
+
+function RegisterMultipleHotkeys() {
   const formatForDisplay = createFormatForDisplay()
-  const [log, setLog] = createSignal<Array<string>>([])
-  const [saveCount, setSaveCount] = createSignal(0)
-  const [undoCount, setUndoCount] = createSignal(0)
-  const [redoCount, setRedoCount] = createSignal(0)
+  const [counts, setCounts] = createSignal({ save: 0, undo: 0, redo: 0 })
 
+  // `meta` doesn't change matching. The registrations table below and the
+  // devtools read it to name each hotkey.
   createHotkeys([
     {
       hotkey: 'Shift+S',
-      callback: (_e, { hotkey }) => {
-        setSaveCount((c) => c + 1)
-        setLog((l) => [`${hotkey} pressed`, ...l].slice(0, 20))
-      },
-      options: {
-        meta: { name: 'Save', description: 'Save the current document' },
-      },
+      callback: () => setCounts((c) => ({ ...c, save: c.save + 1 })),
+      options: { meta: { name: 'Save', description: 'Save the document' } },
     },
     {
       hotkey: 'Shift+U',
-      callback: (_e, { hotkey }) => {
-        setUndoCount((c) => c + 1)
-        setLog((l) => [`${hotkey} pressed`, ...l].slice(0, 20))
-      },
-      options: {
-        meta: { name: 'Undo', description: 'Undo the last action' },
-      },
+      callback: () => setCounts((c) => ({ ...c, undo: c.undo + 1 })),
+      options: { meta: { name: 'Undo', description: 'Undo the last action' } },
     },
     {
       hotkey: 'Shift+R',
-      callback: (_e, { hotkey }) => {
-        setRedoCount((c) => c + 1)
-        setLog((l) => [`${hotkey} pressed`, ...l].slice(0, 20))
-      },
+      callback: () => setCounts((c) => ({ ...c, redo: c.redo + 1 })),
       options: {
         meta: { name: 'Redo', description: 'Redo the last undone action' },
       },
@@ -54,301 +69,279 @@ function BasicMultiHotkeys() {
   ])
 
   return (
-    <div class="demo-section">
-      <h2>Basic Multi-Hotkey Registration</h2>
-      <p>
-        All three hotkeys are registered in a single{' '}
-        <code>createHotkeys()</code> call with <code>meta</code> for name and
-        description.
-      </p>
+    <section class="demo-section">
+      <h2>Register multiple hotkeys</h2>
       <div class="hotkey-grid">
         <div>
-          <kbd>{formatForDisplay('Shift+S')}</kbd> Save ({saveCount()})
+          <kbd>{formatForDisplay('Shift+S')}</kbd> Save
         </div>
         <div>
-          <kbd>{formatForDisplay('Shift+U')}</kbd> Undo ({undoCount()})
+          <kbd>{formatForDisplay('Shift+U')}</kbd> Undo
         </div>
         <div>
-          <kbd>{formatForDisplay('Shift+R')}</kbd> Redo ({redoCount()})
+          <kbd>{formatForDisplay('Shift+R')}</kbd> Redo
         </div>
       </div>
-      <Show when={log().length > 0}>
-        <div class="log">
-          <For each={log()}>
-            {(entry) => <div class="log-entry">{entry}</div>}
-          </For>
-        </div>
-      </Show>
-      <pre class="code-block">{`createHotkeys([
-  {
-    hotkey: 'Shift+S',
-    callback: () => save(),
-    options: { meta: { name: 'Save', description: 'Save the document' } },
-  },
-  {
-    hotkey: 'Shift+U',
-    callback: () => undo(),
-    options: { meta: { name: 'Undo', description: 'Undo the last action' } },
-  },
-])`}</pre>
-    </div>
+      <p role="status">
+        Save: {counts().save}, Undo: {counts().undo}, Redo: {counts().redo}
+      </p>
+    </section>
   )
 }
 
-function CommonOptionsDemo() {
+function DefineHotkeyDemo() {
+  const formatForDisplay = createFormatForDisplay()
+  const [pins, setPins] = createSignal({ count: 0, modifiers: '' })
+
+  // createHotkeys gives every array item one type that fits any hotkey, so
+  // an item's callback `context` can be a chord or a sequence, and reading
+  // `context.parsedChord` needs a `context.kind` check first. defineHotkey
+  // types one definition by its hotkey, as createHotkey types its arguments,
+  // and returns it unchanged. Use it for a definition you keep in a variable.
+  const pin = defineHotkey({
+    hotkey: 'Shift+P',
+    // Shift+P is a chord, so `context.parsedChord` needs no kind check.
+    callback: (_event, context) =>
+      setPins((p) => ({
+        count: p.count + 1,
+        modifiers: context.parsedChord.modifiers.join('+'),
+      })),
+    // Chords only: holding Shift+P fires once. Without `requireReset`, key
+    // repeat fires it again for as long as the keys are held. `timeout` here
+    // would be a type error, because it applies only to sequences.
+    options: { requireReset: true, meta: { name: 'Pin' } },
+  })
+
+  // A defined hotkey and an inline item can share one array.
+  createHotkeys([
+    pin,
+    {
+      hotkey: 'Shift+O',
+      callback: () => setPins({ count: 0, modifiers: '' }),
+      options: { meta: { name: 'Clear pins' } },
+    },
+  ])
+
+  return (
+    <section class="demo-section">
+      <h2>Check one definition with defineHotkey</h2>
+      <p>
+        Hold <kbd>{formatForDisplay('Shift+P')}</kbd> to pin once. Press{' '}
+        <kbd>{formatForDisplay('Shift+O')}</kbd> to clear.
+      </p>
+      <p role="status">
+        Pins: {pins().count}
+        {pins().modifiers && `, modifiers: ${pins().modifiers}`}
+      </p>
+    </section>
+  )
+}
+
+function SharedOptionsDemo() {
   const formatForDisplay = createFormatForDisplay()
   const [enabled, setEnabled] = createSignal(true)
   const [counts, setCounts] = createSignal({ a: 0, b: 0, c: 0 })
 
+  // The second argument holds options for every item, and an item's own
+  // options win. Pass it as an accessor so it follows the `enabled` signal.
+  // Unchecking the box disables Action A and Action B. Action C sets
+  // `enabled: true` itself, so it keeps firing.
+  // `Alt+[KeyJ]` names the physical J key. On macOS, Option+J types ∆, so a
+  // plain `Alt+J` depends on what the layout types there.
   createHotkeys(
     [
       {
-        hotkey: 'Alt+J',
+        hotkey: 'Alt+[KeyJ]',
         callback: () => setCounts((c) => ({ ...c, a: c.a + 1 })),
-        options: {
-          meta: {
-            name: 'Action A',
-            description: 'First action (respects toggle)',
-          },
-        },
+        options: { meta: { name: 'Action A' } },
       },
       {
-        hotkey: 'Alt+K',
+        hotkey: 'Alt+[KeyK]',
         callback: () => setCounts((c) => ({ ...c, b: c.b + 1 })),
-        options: {
-          meta: {
-            name: 'Action B',
-            description: 'Second action (respects toggle)',
-          },
-        },
+        options: { meta: { name: 'Action B' } },
       },
       {
-        hotkey: 'Alt+L',
+        hotkey: 'Alt+[KeyL]',
         callback: () => setCounts((c) => ({ ...c, c: c.c + 1 })),
-        options: {
-          enabled: true,
-          meta: {
-            name: 'Action C',
-            description: 'Always-on action (overrides toggle)',
-          },
-        },
+        options: { enabled: true, meta: { name: 'Action C' } },
       },
     ],
     () => ({ enabled: enabled() }),
   )
 
   return (
-    <div class="demo-section">
-      <h2>Common Options with Per-Hotkey Overrides</h2>
-      <p>
-        <kbd>{formatForDisplay('Alt+J')}</kbd> and{' '}
-        <kbd>{formatForDisplay('Alt+K')}</kbd> respect the global toggle.{' '}
-        <kbd>{formatForDisplay('Alt+L')}</kbd> overrides{' '}
-        <code>enabled: true</code> so it always works.
-      </p>
-      <div style={{ 'margin-bottom': '12px' }}>
-        <button onClick={() => setEnabled((e) => !e)}>
-          {enabled() ? 'Disable' : 'Enable'} common hotkeys
-        </button>
-      </div>
+    <section class="demo-section">
+      <h2>Share options</h2>
+      <label>
+        <input
+          type="checkbox"
+          checked={enabled()}
+          onChange={(e) => setEnabled(e.currentTarget.checked)}
+        />{' '}
+        Enable shared hotkeys
+      </label>
       <div class="hotkey-grid">
         <div>
-          <kbd>{formatForDisplay('Alt+J')}</kbd> Action A ({counts().a})
+          <kbd>{formatForDisplay('Alt+[KeyJ]')}</kbd> Action A
         </div>
         <div>
-          <kbd>{formatForDisplay('Alt+K')}</kbd> Action B ({counts().b})
+          <kbd>{formatForDisplay('Alt+[KeyK]')}</kbd> Action B
         </div>
         <div>
-          <kbd>{formatForDisplay('Alt+L')}</kbd> Action C ({counts().c})
-          <span class="hint"> (always on)</span>
+          <kbd>{formatForDisplay('Alt+[KeyL]')}</kbd> Action C (always on)
         </div>
       </div>
-      <pre class="code-block">{`createHotkeys(
-  [
-    { hotkey: 'Alt+J', callback: () => actionA(),
-      options: { meta: { name: 'Action A' } } },
-    { hotkey: 'Alt+L', callback: () => actionC(),
-      options: { enabled: true, meta: { name: 'Action C' } } },
-  ],
-  () => ({ enabled: enabled() }), // common option
-)`}</pre>
-    </div>
+      <p role="status">
+        Action A: {counts().a}, Action B: {counts().b}, Action C: {counts().c}
+      </p>
+    </section>
   )
 }
 
-interface DynamicShortcut {
-  id: number
-  hotkey: Hotkey
-  label: string
-  description: string
-  count: number
-}
+// validateHotkey returns reason codes, so the app writes the messages.
+const issueText = ({ reason, part }: HotkeyIssue) =>
+  ({
+    empty: 'Enter a hotkey.',
+    'empty-part': 'Remove the empty part between + signs.',
+    'unknown-modifier': `Unknown modifier ${part}.`,
+    'invalid-physical-key': `${part} isn't a physical key code.`,
+    'modifier-only': `Add a key after ${part}.`,
+    'unknown-key': `Unknown key ${part}. Key names are case-sensitive.`,
+  })[reason]
 
-let nextId = 0
+let nextId = 3
 
-const DEFAULT_SHORTCUTS: Array<DynamicShortcut> = [
-  {
-    id: nextId++,
-    hotkey: 'Shift+A',
-    label: 'Action A',
-    description: 'First dynamic action',
-    count: 0,
-  },
-  {
-    id: nextId++,
-    hotkey: 'Shift+B',
-    label: 'Action B',
-    description: 'Second dynamic action',
-    count: 0,
-  },
-  {
-    id: nextId++,
-    hotkey: 'Shift+C',
-    label: 'Action C',
-    description: 'Third dynamic action',
-    count: 0,
-  },
-]
-
-function DynamicHotkeysDemo() {
+function ListFromDataDemo() {
   const formatForDisplay = createFormatForDisplay()
-  const [shortcuts, setShortcuts] =
-    createSignal<Array<DynamicShortcut>>(DEFAULT_SHORTCUTS)
+  const [shortcuts, setShortcuts] = createSignal<
+    Array<{ id: number; hotkey: Hotkey; name: string; count: number }>
+  >([
+    { id: 0, hotkey: 'Shift+A', name: 'Action 1', count: 0 },
+    { id: 1, hotkey: 'Shift+B', name: 'Action 2', count: 0 },
+    { id: 2, hotkey: 'Shift+C', name: 'Action 3', count: 0 },
+  ])
   const [newHotkey, setNewHotkey] = createSignal('')
-  const [newLabel, setNewLabel] = createSignal('')
-  const [newDescription, setNewDescription] = createSignal('')
+  const [newName, setNewName] = createSignal('')
+  const [message, setMessage] = createSignal('Add a hotkey to the list.')
 
+  // The only place in this example that maps data into the call. The list
+  // comes from the user, so its hotkeys aren't known when the code is
+  // written. A component runs once, so a fixed set of createHotkey calls
+  // can't follow a list that grows. createHotkeys takes an accessor for an
+  // array of any length and updates when it changes. It matches items by
+  // index, so removing one re-registers the items after it, and their counts
+  // in the table below start over.
   createHotkeys(() =>
     shortcuts().map((s) => ({
       hotkey: s.hotkey,
-      callback: () => {
+      callback: () =>
         setShortcuts((prev) =>
           prev.map((item) =>
             item.id === s.id ? { ...item, count: item.count + 1 } : item,
           ),
-        )
-      },
-      options: {
-        meta: { name: s.label, description: s.description },
-      },
+        ),
+      options: { meta: { name: s.name } },
     })),
   )
 
-  const addShortcut = () => {
-    const trimmed = newHotkey().trim()
-    if (!trimmed || !newLabel().trim()) return
-    setShortcuts((prev) => [
-      ...prev,
-      {
-        id: nextId++,
-        // Typed by the user, so it may not be a valid hotkey
-        hotkey: trimmed as Hotkey,
-        label: newLabel().trim(),
-        description: newDescription().trim(),
-        count: 0,
-      },
-    ])
+  const addShortcut = (event: SubmitEvent) => {
+    event.preventDefault()
+    const name = newName().trim()
+    if (!name) {
+      setMessage('Enter a name.')
+      return
+    }
+    // Check the text before registering it. Invalid text doesn't register,
+    // and an unknown key, such as a lowercase `escape`, registers but never
+    // fires. Both fail silently in production.
+    const validation = validateHotkey(newHotkey().trim())
+    const issues = [...validation.errors, ...validation.warnings]
+    if (issues.length > 0) {
+      setMessage(issues.map(issueText).join(' '))
+      return
+    }
+    const hotkey = normalizeHotkey(newHotkey().trim())
+    // findHotkeyConflicts lists live registrations that the new hotkey would
+    // duplicate. Without this check, the duplicate registers anyway, both
+    // callbacks run, and the library logs a warning in development.
+    const conflicts = findHotkeyConflicts(hotkey)
+    if (conflicts.length > 0) {
+      setMessage(
+        `Already used by ${conflicts[0].registration.options.meta?.name ?? 'another hotkey'}.`,
+      )
+      return
+    }
+    setShortcuts((prev) => [...prev, { id: nextId++, hotkey, name, count: 0 }])
+    setMessage(`Added ${name}.`)
     setNewHotkey('')
-    setNewLabel('')
-    setNewDescription('')
-  }
-
-  const removeShortcut = (id: number) => {
-    setShortcuts((prev) => prev.filter((s) => s.id !== id))
+    setNewName('')
   }
 
   return (
-    <div class="demo-section">
-      <h2>Dynamic Hotkey List</h2>
-      <p>
-        Add or remove hotkeys at runtime. Because <code>createHotkeys</code>{' '}
-        accepts a dynamic array, this works with Solid's reactivity.
-      </p>
-      <div class="dynamic-list">
+    <section class="demo-section">
+      <h2>Build the list from data</h2>
+      <ul class="dynamic-list">
         <For each={shortcuts()}>
           {(s) => (
-            <div class="dynamic-item">
+            <li class="dynamic-item">
               <kbd>{formatForDisplay(s.hotkey)}</kbd>
-              <span>{s.label}</span>
-              <span class="count">{s.count}</span>
-              <button onClick={() => removeShortcut(s.id)}>Remove</button>
-            </div>
+              <span>{s.name}</span>
+              <span class="count">Fired {s.count}</span>
+              <button
+                type="button"
+                onClick={() =>
+                  setShortcuts((prev) =>
+                    prev.filter((item) => item.id !== s.id),
+                  )
+                }
+              >
+                Remove
+              </button>
+            </li>
           )}
         </For>
-        <Show when={shortcuts().length === 0}>
-          <p class="hint">No shortcuts registered. Add one below.</p>
-        </Show>
-      </div>
-      <div class="add-form">
-        <input
-          type="text"
-          placeholder="Hotkey (e.g. Shift+D)"
-          value={newHotkey()}
-          onInput={(e) => setNewHotkey(e.currentTarget.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') addShortcut()
-          }}
-        />
-        <input
-          type="text"
-          placeholder="Name (e.g. Action D)"
-          value={newLabel()}
-          onInput={(e) => setNewLabel(e.currentTarget.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') addShortcut()
-          }}
-        />
-        <input
-          type="text"
-          placeholder="Description (optional)"
-          value={newDescription()}
-          onInput={(e) => setNewDescription(e.currentTarget.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') addShortcut()
-          }}
-        />
-        <button onClick={addShortcut} disabled={!newHotkey() || !newLabel()}>
-          Add
-        </button>
-      </div>
-      <pre class="code-block">{`const [shortcuts] = createSignal([...])
-
-createHotkeys(
-  () => shortcuts().map((s) => ({
-    hotkey: s.hotkey,
-    callback: s.action,
-    options: { meta: { name: s.label, description: s.description } },
-  })),
-)`}</pre>
-    </div>
+      </ul>
+      <form class="add-form" onSubmit={addShortcut}>
+        <label>
+          Hotkey{' '}
+          <input
+            value={newHotkey()}
+            placeholder="Shift+D"
+            onInput={(e) => setNewHotkey(e.currentTarget.value)}
+          />
+        </label>
+        <label>
+          Name{' '}
+          <input
+            value={newName()}
+            placeholder="Action 4"
+            onInput={(e) => setNewName(e.currentTarget.value)}
+          />
+        </label>
+        <button type="submit">Add</button>
+      </form>
+      <p role="status">{message()}</p>
+    </section>
   )
 }
 
-// ---------------------------------------------------------------------------
-// Live registrations viewer using createHotkeyRegistrations
-// ---------------------------------------------------------------------------
-
-function RegistrationsViewer() {
+function RegistrationsTable() {
   const formatForDisplay = createFormatForDisplay()
+  // Every registration on the page, chords and sequences. It updates when a
+  // hotkey registers, unregisters, changes `enabled`, or fires.
   const registrations = createHotkeyRegistrations()
 
   return (
     <section class="demo-section">
-      <h2>Live Registrations (createHotkeyRegistrations)</h2>
-      <p>
-        This table is rendered from <code>createHotkeyRegistrations()</code> — a
-        reactive view of every registered hotkey, chords and sequences. Progress
-        and trigger counts update in real-time.
-      </p>
+      <h2>List the registrations</h2>
+      <p role="status">{registrations().length} hotkeys registered</p>
       <table class="registrations-table">
         <thead>
           <tr>
             <th>Hotkey</th>
             <th>Name</th>
-            <th>Description</th>
-            <th>Progress</th>
-            <th>Enabled</th>
-            <th>Triggers</th>
+            <th>Status</th>
+            <th>Fired</th>
           </tr>
         </thead>
         <tbody>
@@ -358,63 +351,23 @@ function RegistrationsViewer() {
                 <td>
                   <kbd>{formatForDisplay(reg.hotkey)}</kbd>
                 </td>
-                <td>{reg.options.meta?.name ?? '\u2014'}</td>
-                <td class="description-cell">
-                  {reg.options.meta?.description ?? '\u2014'}
-                </td>
-                <td>
-                  {reg.kind === 'sequence'
-                    ? `${reg.matchedStepCount}/${reg.hotkey.length}`
-                    : '\u2014'}
-                </td>
-                <td>
-                  <span
-                    class={
-                      reg.options.enabled !== false ? 'status-on' : 'status-off'
-                    }
-                  >
-                    {reg.options.enabled !== false ? 'yes' : 'no'}
-                  </span>
-                </td>
-                <td class="trigger-count">{reg.triggerCount}</td>
+                <td>{reg.options.meta?.name}</td>
+                <td>{reg.status}</td>
+                <td>{reg.triggerCount}</td>
               </tr>
             )}
           </For>
-          <Show when={registrations().length === 0}>
-            <tr>
-              <td colspan={6} class="hint">
-                No hotkeys registered
-              </td>
-            </tr>
-          </Show>
         </tbody>
       </table>
     </section>
   )
 }
 
-function App() {
-  return (
-    <>
-      <HotkeysProvider>
-        <div class="app">
-          <header>
-            <h1>createHotkeys</h1>
-            <p>
-              Register multiple hotkeys in a single primitive call. Supports
-              dynamic arrays for variable-length shortcut lists.
-            </p>
-          </header>
-          <BasicMultiHotkeys />
-          <CommonOptionsDemo />
-          <DynamicHotkeysDemo />
-          <RegistrationsViewer />
-        </div>
-      </HotkeysProvider>
-      <TanStackDevtools plugins={plugins} />
-    </>
-  )
-}
-
-const rootElement = document.getElementById('root')!
-render(() => <App />, rootElement)
+render(
+  () => (
+    <HotkeysProvider>
+      <App />
+    </HotkeysProvider>
+  ),
+  document.getElementById('root')!,
+)

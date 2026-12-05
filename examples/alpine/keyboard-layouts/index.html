@@ -6,73 +6,129 @@
     <title>TanStack Hotkeys | Alpine Keyboard Layouts</title>
   </head>
   <body>
-    <div x-data="app">
-      <div class="app">
-        <header>
-          <h1>Keyboard Layouts</h1>
-          <p>
-            Registering a layout lets hotkey strings accept the keys it types,
-            such as Ö and ß. It changes types only: these hotkeys match the same
-            way without it.
-          </p>
-        </header>
+    <div x-data="app" class="app">
+      <header>
+        <h1>Keyboard Layouts</h1>
+        <p>
+          Type hotkeys with keys from other layouts, match keys by position, and
+          label them with the characters on the user's keyboard.
+        </p>
+      </header>
 
-        <main>
+      <main>
+        <section class="demo-section">
+          <h2>German keys</h2>
+          <p class="note">
+            Switch your keyboard layout to German to press these.
+          </p>
+          <div class="hotkey-list">
+            <div class="hotkey-row">
+              <kbd x-text="formatForDisplay('Mod+Ö')"></kbd> Toggle comment
+            </div>
+            <div class="hotkey-row">
+              <kbd x-text="formatForDisplay('Mod+Shift+Ä')"></kbd> Add
+              annotation
+            </div>
+            <div class="hotkey-row">
+              <kbd x-text="formatForDisplay('ß')"></kbd> Toggle sidebar
+            </div>
+            <div class="hotkey-row">
+              <kbd x-text="formatForDisplay('§')"></kbd> Show sections
+            </div>
+          </div>
+          <p role="status" x-text="`Last fired: ${germanFired}`"></p>
+        </section>
+
+        <section class="demo-section">
+          <h2>Keys on every layout</h2>
+          <div class="hotkey-list">
+            <div class="hotkey-row">
+              <kbd x-text="formatForDisplay('Mod+K')"></kbd> Open command
+              palette
+            </div>
+            <div class="hotkey-row">
+              <kbd x-text="formatForDisplay('Mod+Enter')"></kbd> Send
+            </div>
+            <div class="hotkey-row">
+              <kbd x-text="formatForDisplay('Escape')"></kbd> Dismiss
+            </div>
+          </div>
+          <p role="status" x-text="`Last fired: ${everyLayoutFired}`"></p>
+        </section>
+
+        <section class="demo-section">
+          <h2>Physical keys</h2>
+          <p class="note">
+            These labels show the characters on your keyboard. On French AZERTY,
+            the movement keys read Z Q S D.
+          </p>
+          <div class="hotkey-list">
+            <div class="hotkey-row">
+              <kbd x-text="formatForDisplay('[KeyW]')"></kbd> Move up
+            </div>
+            <div class="hotkey-row">
+              <kbd x-text="formatForDisplay('[KeyA]')"></kbd> Move left
+            </div>
+            <div class="hotkey-row">
+              <kbd x-text="formatForDisplay('[KeyS]')"></kbd> Move down
+            </div>
+            <div class="hotkey-row">
+              <kbd x-text="formatForDisplay('[KeyD]')"></kbd> Move right
+            </div>
+            <div class="hotkey-row">
+              <kbd x-text="formatForDisplay('Mod+[KeyZ]')"></kbd> Undo
+            </div>
+          </div>
+          <p role="status" x-text="`Last fired: ${physicalFired}`"></p>
+        </section>
+
+        <section class="demo-section">
+          <h2>On-screen keyboard</h2>
+          <p
+            class="note"
+            x-text="keyboardLayout.value ? 'The top letter row of your keyboard layout.' : 'No layout from the browser, so this is the US top row.'"
+          ></p>
+          <p role="status">
+            Top row:
+            <!-- Falls back to the US letter, the code without `Key`. -->
+            <template
+              x-for="code in ['KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT', 'KeyY', 'KeyU', 'KeyI', 'KeyO', 'KeyP']"
+              :key="code"
+            >
+              <span>
+                <kbd
+                  x-text="(keyboardLayout.value?.get(code) ?? code.slice(3)).toUpperCase()"
+                ></kbd>
+              </span>
+            </template>
+          </p>
+        </section>
+
+        <section x-data="ownLayout" class="demo-section">
+          <h2>Supply your own layout</h2>
+          <!-- Alpine has no provider: this section's own scope from
+               createHotkeysScope({ keyboardLayout: false }) plays that part. The
+               text matches the other frameworks' examples. -->
+          <p class="note">
+            When your app stores the user's layout, pass it as
+            <code>layoutMap</code>. These are the physical keys from above. This
+            section's provider sets <code>keyboardLayout: false</code>, so US
+            QWERTY shows US keys whatever your keyboard is.
+          </p>
+          <label>
+            Keyboard layout
+            <select x-model="layout">
+              <option value="us">US QWERTY</option>
+              <option value="fr">French AZERTY</option>
+              <option value="de">German QWERTZ</option>
+            </select>
+          </label>
           <p
             role="status"
-            class="note"
-            x-text="lastFired ? `Last fired: ${lastFired}` : 'Press a hotkey below.'"
+            x-text="`Move: ${formatForDisplay('[KeyW]', { layoutMap })} ${formatForDisplay('[KeyA]', { layoutMap })} ${formatForDisplay('[KeyS]', { layoutMap })} ${formatForDisplay('[KeyD]', { layoutMap })}. Undo: ${formatForDisplay('Mod+[KeyZ]', { layoutMap })}`"
           ></p>
-
-          <section class="demo-section">
-            <h2>German keys</h2>
-            <p class="note">
-              Switch your keyboard layout to German to press these.
-            </p>
-            <div class="hotkey-list">
-              <div class="hotkey-row">
-                <kbd x-text="formatForDisplay('Mod+Ö')"></kbd>
-                Toggle comment
-              </div>
-              <div class="hotkey-row">
-                <kbd x-text="formatForDisplay('Mod+Shift+Ä')"></kbd>
-                Add annotation
-              </div>
-              <div class="hotkey-row">
-                <kbd x-text="formatForDisplay('ß')"></kbd>
-                Toggle sidebar
-              </div>
-              <div class="hotkey-row">
-                <kbd x-text="formatForDisplay('§')"></kbd>
-                Show sections
-              </div>
-            </div>
-          </section>
-
-          <section class="demo-section">
-            <h2>Keys on every layout</h2>
-            <div class="hotkey-list">
-              <div class="hotkey-row">
-                <kbd x-text="formatForDisplay('Mod+K')"></kbd>
-                Open command palette
-              </div>
-              <div class="hotkey-row">
-                <kbd x-text="formatForDisplay('Alt+[Digit1]')"></kbd>
-                Go to the first tab
-              </div>
-              <div class="hotkey-row">
-                <kbd x-text="formatForDisplay('Escape')"></kbd>
-                Clear
-              </div>
-            </div>
-          </section>
-
-          <section class="demo-section">
-            <h2>Usage</h2>
-            <pre class="code-block" x-text="usage"></pre>
-          </section>
-        </main>
-      </div>
+        </section>
+      </main>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>

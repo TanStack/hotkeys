@@ -1,7 +1,5 @@
 import {
   Component,
-  ElementRef,
-  Injectable,
   computed,
   inject,
   input,
@@ -11,102 +9,57 @@ import {
 import {
   injectFormatForDisplay,
   injectHotkey,
+  injectHotkeyScopesState,
   provideHotkeys,
 } from '@tanstack/angular-hotkeys'
-import type { OnDestroy, OnInit } from '@angular/core'
-import type { ActivateHotkeyScopeOptions } from '@tanstack/angular-hotkeys'
 
 // Every hotkey below is a plain `injectHotkey` call with no `scope` option. It
-// registers in the scope of the nearest `provideHotkeys` that sets one.
+// registers in the scope of the nearest `provideHotkeys` in its component's
+// injector tree that sets one, or in `global` when none does.
 
-interface Entry {
-  id: number
-  scope: string
-  message: string
-}
-
-@Injectable({ providedIn: 'root' })
-export class Activity {
-  readonly entries = signal<Array<Entry>>([])
-  #nextId = 0
-
-  log(scope: string, message: string) {
-    this.entries.update((entries) =>
-      [{ id: this.#nextId++, scope, message }, ...entries].slice(0, 20),
-    )
-  }
-
-  clear() {
-    this.entries.set([])
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Providers drawn as boxes
-// ---------------------------------------------------------------------------
-
-/** The box alone, for content rendered apart from its provider, such as a dialog. */
+/** No provider above it sets a scope, so it's in `global`. */
 @Component({
-  selector: 'app-scope-frame',
+  selector: 'app-global-scope',
   standalone: true,
   template: `
-    <fieldset
-      class="scope-frame"
-      [attr.data-exclusive]="!!exclusive()"
-      [attr.data-enabled]="enabled() !== false"
-    >
-      <legend>
-        <code>{{ label() }}</code>
-      </legend>
-      <ng-content />
-    </fieldset>
+    <section class="demo-section">
+      <h2>Global scope</h2>
+      <p>
+        <kbd>{{ formatForDisplay('Alt+[KeyH]') }}</kbd> opens help. It's in
+        <code>global</code>, which is always active. Only an exclusive scope
+        suspends it.
+      </p>
+      <p role="status">
+        Help opened {{ opened() }} {{ opened() === 1 ? 'time' : 'times' }}
+      </p>
+    </section>
   `,
 })
-export class ScopeFrame {
-  readonly scope = input<string>('global')
-  readonly exclusive = input<ActivateHotkeyScopeOptions['exclusive']>()
-  readonly enabled = input<boolean | undefined>(undefined)
-  readonly label = computed(() => {
-    const scope = this.scope()
-    const exclusive = this.exclusive()
-    const enabled = this.enabled()
-    const attributes = [
-      scope !== 'global' && `scope: '${scope}'`,
-      exclusive &&
-        `exclusive: ${exclusive === true ? 'true' : `{ allow: [${exclusive.allow.map((s) => `'${s}'`).join(', ')}] }`}`,
-      enabled !== undefined && `enabled: ${enabled}`,
-    ].filter(Boolean)
-    // The root has no scoped provider; its hotkeys are in the `global` scope.
-    return attributes.length > 0
-      ? `provideHotkeys({ ${attributes.join(', ')} })`
-      : 'Root injector'
-  })
+export class GlobalScope {
+  readonly formatForDisplay = injectFormatForDisplay()
+  readonly opened = signal(0)
+
+  constructor() {
+    injectHotkey('Alt+[KeyH]', () => this.opened.update((n) => n + 1))
+  }
 }
 
-// ---------------------------------------------------------------------------
-// A hotkey in its own scope, so a dialog can allow just this one
-// ---------------------------------------------------------------------------
-
+/** In its own `palette` scope, so the dialog below can allow just this. */
 @Component({
   selector: 'app-palette',
   standalone: true,
-  imports: [ScopeFrame],
   providers: [provideHotkeys({ scope: 'palette' })],
   template: `
-    <app-scope-frame scope="palette">
-      <section class="demo-section">
-        <h2>Command palette</h2>
-        <p>
-          <kbd>{{ formatForDisplay('Mod+K') }}</kbd> lives in its own
-          <code>palette</code>
-          scope, so an exclusive dialog can allow it without allowing everything
-          else.
-        </p>
-        <div class="counter">
-          Opened {{ opened() }} {{ opened() === 1 ? 'time' : 'times' }}
-        </div>
-      </section>
-    </app-scope-frame>
+    <section class="demo-section">
+      <h2>Command palette</h2>
+      <p>
+        <kbd>{{ formatForDisplay('Mod+K') }}</kbd> opens the palette. It's in
+        the <code>palette</code> scope.
+      </p>
+      <p role="status">
+        Palette opened {{ opened() }} {{ opened() === 1 ? 'time' : 'times' }}
+      </p>
+    </section>
   `,
 })
 export class Palette {
@@ -114,195 +67,184 @@ export class Palette {
   readonly opened = signal(0)
 
   constructor() {
-    const activity = inject(Activity)
-    injectHotkey('Mod+K', () => {
-      this.opened.update((n) => n + 1)
-      activity.log('palette', 'Command palette opened')
-    })
+    // Mod+K would focus the browser's search bar on Windows and Linux. A
+    // matched hotkey calls `preventDefault` by default.
+    injectHotkey('Mod+K', () => this.opened.update((n) => n + 1))
   }
 }
-
-// ---------------------------------------------------------------------------
-// Nested scopes beat their ancestors
-// ---------------------------------------------------------------------------
 
 @Component({
   selector: 'app-comment-box',
   standalone: true,
-  imports: [ScopeFrame],
   providers: [provideHotkeys({ scope: 'comments' })],
-  template: `
-    <app-scope-frame scope="comments">
-      <div class="panel">
-        <strong>Comments</strong>
-        <p>{{ comments() }} posted</p>
-      </div>
-    </app-scope-frame>
-  `,
+  template: `<div class="panel">Comment box</div>`,
 })
 export class CommentBox {
-  readonly comments = signal(0)
+  readonly post = output()
 
   constructor() {
-    const activity = inject(Activity)
-    injectHotkey('Mod+S', () => {
-      this.comments.update((n) => n + 1)
-      activity.log('comments', 'Comment posted')
-    })
+    // Only this one runs while both are active, because `comments` is nested.
+    injectHotkey('Mod+S', () => this.post.emit())
   }
 }
 
+/** In the `document` scope. The comment box nests `comments` inside it. */
 @Component({
-  selector: 'app-nested-demo',
+  selector: 'app-nested-scopes',
   standalone: true,
-  imports: [CommentBox, ScopeFrame],
+  imports: [CommentBox],
   providers: [provideHotkeys({ scope: 'document' })],
   template: `
-    <app-scope-frame scope="document">
-      <section class="demo-section">
-        <h2>Nested scopes</h2>
-        <p>
-          The document and its comment box both register
-          <kbd>{{ formatForDisplay('Mod+S') }}</kbd
-          >. The comment box is nested, so it wins while it is mounted. Hide it
-          and the document handles the key again.
-        </p>
-        <label>
-          <input
-            type="checkbox"
-            [checked]="showComments()"
-            (change)="showComments.set($any($event.target).checked)"
-          />
-          Show comment box
-        </label>
-        @if (showComments()) {
-          <app-comment-box />
-        }
-      </section>
-    </app-scope-frame>
+    <section class="demo-section">
+      <h2>Nested scopes</h2>
+      <p>
+        The document and its comment box both register
+        <kbd>{{ formatForDisplay('Mod+S') }}</kbd
+        >. The <code>comments</code> scope is nested in <code>document</code>,
+        so it wins while it's mounted. Hide the comment box and the document
+        saves again.
+      </p>
+      <label>
+        <input
+          #checkbox
+          type="checkbox"
+          [checked]="showComments()"
+          (change)="showComments.set(checkbox.checked)"
+        />
+        Show comment box
+      </label>
+      @if (showComments()) {
+        <app-comment-box (post)="posts.set(posts() + 1)" />
+      }
+      <p role="status">
+        Document saves: {{ saves() }}. Comments posted: {{ posts() }}.
+      </p>
+    </section>
   `,
 })
-export class NestedDemo {
+export class NestedScopes {
   readonly formatForDisplay = injectFormatForDisplay()
+  readonly saves = signal(0)
+  readonly posts = signal(0)
   readonly showComments = signal(true)
 
   constructor() {
-    const activity = inject(Activity)
-    injectHotkey('Mod+S', () => activity.log('document', 'Document saved'))
+    // Mod+S would open the browser's Save dialog. A matched hotkey calls
+    // `preventDefault` by default.
+    injectHotkey('Mod+S', () => this.saves.update((n) => n + 1))
   }
 }
 
-// ---------------------------------------------------------------------------
-// enabled turns a scope off without destroying it
-// ---------------------------------------------------------------------------
-
 @Component({
-  selector: 'app-folder-pane',
+  selector: 'app-folder',
   standalone: true,
-  imports: [ScopeFrame],
+  // The getters run in this component's injector, so they read its inputs.
+  // With `enabled` false, the scope stays in the page but inactive, so its
+  // hotkeys don't fire. Destroying the folder would lose its state.
   providers: [
     provideHotkeys({
-      scope: () => inject(FolderPane).name().toLowerCase(),
-      enabled: () => inject(FolderPane).current(),
+      scope: () => inject(Folder).scope(),
+      enabled: () => inject(Folder).selected(),
     }),
   ],
   template: `
-    <app-scope-frame [scope]="name().toLowerCase()" [enabled]="current()">
-      <button
-        class="panel folder"
-        [attr.data-current]="current()"
-        (click)="selected.emit()"
-      >
-        <strong>{{ name() }}</strong>
-        <span>{{ items() }} items</span>
-      </button>
-    </app-scope-frame>
+    <button
+      class="panel folder"
+      [attr.aria-pressed]="selected()"
+      (click)="selectFolder.emit()"
+    >
+      {{ name() }}: {{ count() }} {{ count() === 1 ? 'item' : 'items' }}
+    </button>
   `,
 })
-export class FolderPane {
+export class Folder {
+  readonly scope = input.required<string>()
   readonly name = input.required<string>()
-  readonly current = input(false)
-  readonly selected = output()
-  readonly items = signal(0)
+  readonly count = input.required<number>()
+  readonly selected = input.required<boolean>()
+  readonly selectFolder = output()
+  readonly add = output()
 
   constructor() {
-    const activity = inject(Activity)
-    injectHotkey('Alt+[KeyN]', () => {
-      this.items.update((n) => n + 1)
-      activity.log(this.name().toLowerCase(), `Added to ${this.name()}`)
-    })
+    // The same call in every folder. Only the enabled folder's scope fires it.
+    injectHotkey('Alt+[KeyN]', () => this.add.emit())
   }
 }
 
+/** In the `mail` scope. Each folder nests its own scope inside it. */
 @Component({
-  selector: 'app-tabs-demo',
+  selector: 'app-enabled-scopes',
   standalone: true,
-  imports: [FolderPane, ScopeFrame],
+  imports: [Folder],
   providers: [provideHotkeys({ scope: 'mail' })],
   template: `
-    <app-scope-frame scope="mail">
-      <section class="demo-section">
-        <h2>Enabled scopes</h2>
-        <p>
-          All three folders stay in the page and register
-          <kbd>{{ formatForDisplay('Alt+N') }}</kbd
-          >. Only the selected folder's provider is <code>enabled</code>, so the
-          key adds to that one. Switch with
-          <kbd>{{ formatForDisplay('Alt+1') }}</kbd
-          >, <kbd>{{ formatForDisplay('Alt+2') }}</kbd
-          >, and <kbd>{{ formatForDisplay('Alt+3') }}</kbd
-          >.
-        </p>
-        <div class="folders">
-          <app-folder-pane
-            name="Inbox"
-            [current]="current() === 'Inbox'"
-            (selected)="current.set('Inbox')"
-          />
-          <app-folder-pane
-            name="Archive"
-            [current]="current() === 'Archive'"
-            (selected)="current.set('Archive')"
-          />
-          <app-folder-pane
-            name="Spam"
-            [current]="current() === 'Spam'"
-            (selected)="current.set('Spam')"
-          />
-        </div>
-      </section>
-    </app-scope-frame>
+    <section class="demo-section">
+      <h2>Enabled scopes</h2>
+      <p>
+        All three folders stay mounted and register
+        <kbd>{{ formatForDisplay('Alt+[KeyN]') }}</kbd
+        >. Only the selected folder's provider is <code>enabled</code>, so the
+        key adds to that one. Select with
+        <kbd>{{ formatForDisplay('Alt+[KeyI]') }}</kbd
+        >, <kbd>{{ formatForDisplay('Alt+[KeyA]') }}</kbd
+        >, and <kbd>{{ formatForDisplay('Alt+[KeyS]') }}</kbd
+        >.
+      </p>
+      <div class="folders">
+        <app-folder
+          scope="inbox"
+          name="Inbox"
+          [count]="items().Inbox"
+          [selected]="current() === 'Inbox'"
+          (selectFolder)="current.set('Inbox')"
+          (add)="items.set({ ...items(), Inbox: items().Inbox + 1 })"
+        />
+        <app-folder
+          scope="archive"
+          name="Archive"
+          [count]="items().Archive"
+          [selected]="current() === 'Archive'"
+          (selectFolder)="current.set('Archive')"
+          (add)="items.set({ ...items(), Archive: items().Archive + 1 })"
+        />
+        <app-folder
+          scope="spam"
+          name="Spam"
+          [count]="items().Spam"
+          [selected]="current() === 'Spam'"
+          (selectFolder)="current.set('Spam')"
+          (add)="items.set({ ...items(), Spam: items().Spam + 1 })"
+        />
+      </div>
+      <p role="status">
+        Selected: {{ current() }}. Items: Inbox {{ items().Inbox }}, Archive
+        {{ items().Archive }}, Spam {{ items().Spam }}
+      </p>
+    </section>
   `,
 })
-export class TabsDemo {
+export class EnabledScopes {
   readonly formatForDisplay = injectFormatForDisplay()
   readonly current = signal('Inbox')
+  readonly items = signal({ Inbox: 0, Archive: 0, Spam: 0 })
 
   constructor() {
-    injectHotkey('Alt+[Digit1]', () => this.current.set('Inbox'))
-    injectHotkey('Alt+[Digit2]', () => this.current.set('Archive'))
-    injectHotkey('Alt+[Digit3]', () => this.current.set('Spam'))
+    injectHotkey('Alt+[KeyI]', () => this.current.set('Inbox'))
+    injectHotkey('Alt+[KeyA]', () => this.current.set('Archive'))
+    injectHotkey('Alt+[KeyS]', () => this.current.set('Spam'))
   }
 }
 
-// ---------------------------------------------------------------------------
-// exclusive suspends every other scope, except the ones it allows
-// ---------------------------------------------------------------------------
-
-/** Nested in the exclusive scope, so it stays active without being allowed. */
+/** Nested in the exclusive `dialog` scope, so it stays active. */
 @Component({
   selector: 'app-steps',
   standalone: true,
-  imports: [ScopeFrame],
   providers: [provideHotkeys({ scope: 'dialog-steps' })],
   template: `
-    <app-scope-frame scope="dialog-steps">
-      <div class="panel">
-        Step {{ step() }} of 3. <kbd>{{ formatForDisplay('Alt+N') }}</kbd> moves
-        to the next step. It is in the nested <code>dialog-steps</code> scope,
-        so it still works, and it takes the key from the suspended folders.
-      </div>
-    </app-scope-frame>
+    <p class="panel">
+      Step {{ step() }} of 3. <kbd>{{ formatForDisplay('Alt+[KeyN]') }}</kbd>
+      moves to the next step.
+    </p>
   `,
 })
 export class Steps {
@@ -310,203 +252,186 @@ export class Steps {
   readonly step = signal(1)
 
   constructor() {
-    const activity = inject(Activity)
-    injectHotkey('Alt+[KeyN]', () => {
-      this.step.update((n) => (n % 3) + 1)
-      activity.log('dialog-steps', 'Next step')
-    })
+    // The folders register Alt+N too, but their scopes are suspended.
+    injectHotkey('Alt+[KeyN]', () => this.step.update((n) => (n % 3) + 1))
   }
 }
 
-/**
- * The dialog provides its own exclusive scope. Its element moves to the body,
- * outside the providers above; the scope still comes from the injector tree,
- * not from where it renders.
- */
 @Component({
-  selector: 'app-exclusive-dialog',
+  selector: 'app-settings-dialog',
   standalone: true,
-  imports: [ScopeFrame, Steps],
+  imports: [Steps],
+  // `exclusive` without `allow` suspends every other scope. The `allow`
+  // array is compared by value, so a new array doesn't reactivate the scope.
   providers: [
     provideHotkeys({
       scope: 'dialog',
-      exclusive: () => inject(ExclusiveDialog).exclusive(),
+      exclusive: () => ({ allow: inject(SettingsDialog).allow() }),
     }),
   ],
+  // Renders in place, inside the settings section. The scope comes from the
+  // injector tree, not from where the DOM renders, so moving the element to
+  // the body would change nothing.
   template: `
-    <div class="backdrop" (click)="closed.emit()">
+    <div class="backdrop">
       <div
         class="dialog"
         role="dialog"
         aria-modal="true"
-        aria-label="Exclusive dialog"
-        (click)="$event.stopPropagation()"
+        aria-labelledby="dialog-title"
       >
-        <app-scope-frame scope="dialog" [exclusive]="exclusive()">
-          <h2>Exclusive dialog</h2>
-          <p>
-            <kbd>{{ formatForDisplay('Mod+S') }}</kbd> saves this dialog instead
-            of the document. <kbd>{{ formatForDisplay('Escape') }}</kbd> closes
-            it. The folder hotkeys are suspended, and so is anything you did not
-            allow above.
-          </p>
-          <app-steps />
-          <div class="actions">
-            <button class="secondary" (click)="closed.emit()">Cancel</button>
-            <button (click)="saved.emit()">Save</button>
-          </div>
-        </app-scope-frame>
+        <h2 id="dialog-title">Edit settings</h2>
+        <p>
+          <kbd>{{ formatForDisplay('Mod+S') }}</kbd> saves this dialog instead
+          of the document. <kbd>{{ formatForDisplay('Escape') }}</kbd> closes
+          it.
+        </p>
+        <app-steps />
+        <div class="actions">
+          <button class="secondary" (click)="close.emit()">Cancel</button>
+          <button (click)="save.emit()">Save</button>
+        </div>
       </div>
     </div>
   `,
 })
-export class ExclusiveDialog implements OnInit, OnDestroy {
+export class SettingsDialog {
   readonly formatForDisplay = injectFormatForDisplay()
-  readonly exclusive = input.required<ActivateHotkeyScopeOptions['exclusive']>()
-  readonly closed = output()
-  readonly saved = output()
-  readonly #element = inject(ElementRef<HTMLElement>)
+  readonly allow = input.required<Array<string>>()
+  readonly close = output()
+  readonly save = output()
 
   constructor() {
-    injectHotkey('Escape', () => this.closed.emit())
-    injectHotkey('Mod+S', () => this.saved.emit())
-  }
-
-  ngOnInit() {
-    document.body.append(this.#element.nativeElement)
-  }
-
-  ngOnDestroy() {
-    this.#element.nativeElement.remove()
+    injectHotkey('Escape', () => this.close.emit())
+    // Saves the dialog. The document's Mod+S is suspended while it's open.
+    injectHotkey('Mod+S', () => this.save.emit())
   }
 }
 
+/** In the `settings` scope. The dialog nests an exclusive scope inside it. */
 @Component({
-  selector: 'app-dialog-demo',
+  selector: 'app-exclusive-scopes',
   standalone: true,
-  imports: [ExclusiveDialog, ScopeFrame],
+  imports: [SettingsDialog],
   providers: [provideHotkeys({ scope: 'settings' })],
   template: `
-    <app-scope-frame scope="settings">
-      <section class="demo-section">
-        <h2>Exclusive scopes</h2>
-        <p>
-          An exclusive provider suspends every other scope while it exists,
-          including <code>global</code>. Scopes nested inside it keep working.
-          List scopes in <code>allow</code> to keep them working too.
-        </p>
-        <fieldset>
-          <legend>Allow while the dialog is open</legend>
-          @for (scope of allowOptions; track scope) {
-            <label>
-              <input
-                type="checkbox"
-                [checked]="allow().includes(scope)"
-                (change)="toggle(scope, $any($event.target).checked)"
-              />
-              <code>{{ scope }}</code>
-            </label>
-          }
-        </fieldset>
-        <button (click)="open.set(true)">
-          Open dialog <kbd>{{ formatForDisplay('Alt+D') }}</kbd>
-        </button>
-        @if (open()) {
-          <app-exclusive-dialog
-            [exclusive]="exclusive()"
-            (closed)="open.set(false)"
-            (saved)="save()"
+    <section class="demo-section">
+      <h2>Exclusive scopes</h2>
+      <p>
+        While the dialog is open, its exclusive scope suspends every other
+        scope, including <code>global</code>. Scopes nested in it keep working,
+        and so do the scopes it allows.
+      </p>
+      <fieldset>
+        <legend>Allow while the dialog is open</legend>
+        <label>
+          <input
+            #global
+            type="checkbox"
+            [checked]="allowGlobal()"
+            (change)="allowGlobal.set(global.checked)"
           />
-        }
-      </section>
-    </app-scope-frame>
+          global
+        </label>
+        <label>
+          <input
+            #palette
+            type="checkbox"
+            [checked]="allowPalette()"
+            (change)="allowPalette.set(palette.checked)"
+          />
+          palette
+        </label>
+      </fieldset>
+      <button (click)="open.set(true)">
+        Open dialog <kbd>{{ formatForDisplay('Alt+[KeyO]') }}</kbd>
+      </button>
+      @if (open()) {
+        <app-settings-dialog
+          [allow]="allow()"
+          (close)="open.set(false)"
+          (save)="saves.set(saves() + 1); open.set(false)"
+        />
+      }
+      <p role="status">
+        Dialog is {{ open() ? 'open' : 'closed' }}. Saved {{ saves() }}
+        {{ saves() === 1 ? 'time' : 'times' }}.
+      </p>
+    </section>
   `,
 })
-export class DialogDemo {
+export class ExclusiveScopes {
   readonly formatForDisplay = injectFormatForDisplay()
-  readonly allowOptions = ['global', 'palette'] as const
   readonly open = signal(false)
-  readonly allow = signal<Array<string>>(['palette'])
-  readonly exclusive = computed(() =>
-    this.allow().length > 0 ? { allow: this.allow() } : true,
-  )
-  readonly #activity = inject(Activity)
+  readonly saves = signal(0)
+  readonly allowGlobal = signal(false)
+  readonly allowPalette = signal(true)
+  readonly allow = computed(() => [
+    ...(this.allowGlobal() ? ['global'] : []),
+    ...(this.allowPalette() ? ['palette'] : []),
+  ])
 
   constructor() {
-    injectHotkey('Alt+[KeyD]', () => this.open.set(true))
-  }
-
-  toggle(scope: string, checked: boolean) {
-    this.allow.update((allow) =>
-      checked ? [...allow, scope] : allow.filter((s) => s !== scope),
-    )
-  }
-
-  save() {
-    this.#activity.log('dialog', 'Dialog saved')
-    this.open.set(false)
+    injectHotkey('Alt+[KeyO]', () => this.open.set(true))
   }
 }
 
-// ---------------------------------------------------------------------------
-// Activity log
-// ---------------------------------------------------------------------------
-
-/** Registered with no scoped provider above it, so it is in the `global` scope. */
+/** Reads the hotkey manager's scope state, which updates as scopes change. */
 @Component({
-  selector: 'app-activity-log',
+  selector: 'app-scope-state',
   standalone: true,
   template: `
     <section class="demo-section">
-      <h2>Activity</h2>
-      <p>
-        <kbd>{{ formatForDisplay('Alt+L') }}</kbd> clears the log. No scoped
-        provider is above it, so it is in the <code>global</code> scope.
-      </p>
-      <div class="log">
-        @for (entry of activity.entries(); track entry.id) {
-          <div class="log-entry">
-            <code class="log-scope">{{ entry.scope }}</code>
-            {{ entry.message }}
-          </div>
-        } @empty {
-          <div class="hint">Press a hotkey above.</div>
-        }
+      <h2>Scope state</h2>
+      <div role="status">
+        <p>Active: {{ list(scopes().active) }}</p>
+        <p>Exclusive: {{ scopes().exclusive ?? 'none' }}</p>
+        <p>Allowed: {{ list(scopes().allowed) }}</p>
+        <p>Suspended: {{ list(scopes().suspended) }}</p>
       </div>
     </section>
   `,
 })
-export class ActivityLog {
-  readonly formatForDisplay = injectFormatForDisplay()
-  readonly activity = inject(Activity)
+export class ScopeState {
+  readonly scopes = injectHotkeyScopesState()
 
-  constructor() {
-    injectHotkey('Alt+[KeyL]', () => this.activity.clear())
+  // Sorted, because the order scopes activate in depends on the order the
+  // framework creates components. `global` is always active and isn't listed.
+  list(names: ReadonlyArray<string>) {
+    return names.length > 0 ? [...names].sort().join(', ') : 'none'
   }
 }
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [ActivityLog, DialogDemo, NestedDemo, Palette, ScopeFrame, TabsDemo],
+  imports: [
+    EnabledScopes,
+    ExclusiveScopes,
+    GlobalScope,
+    NestedScopes,
+    Palette,
+    ScopeState,
+  ],
   template: `
     <div class="app">
       <header>
         <h1>Hotkey scopes</h1>
         <p>
-          Each <code>provideHotkeys</code> with a <code>scope</code> in a
-          component's <code>providers</code> is a scope. Its hotkeys fire while
-          the component exists and is enabled. Open the hotkeys devtools to see
-          which scopes are active, suspended, or allowed.
+          Each <code>provideHotkeys</code> with a <code>scope</code> groups the
+          hotkeys of the component that provides it and its children. They fire
+          while that component exists and the provider is enabled, and no
+          exclusive scope suspends them.
         </p>
       </header>
-      <app-scope-frame>
+      <main>
+        <app-global-scope />
         <app-palette />
-        <app-nested-demo />
-        <app-tabs-demo />
-        <app-dialog-demo />
-        <app-activity-log />
-      </app-scope-frame>
+        <app-nested-scopes />
+        <app-enabled-scopes />
+        <app-exclusive-scopes />
+        <app-scope-state />
+      </main>
     </div>
   `,
 })

@@ -1,22 +1,210 @@
-import { fn } from '@ember/helper'
-import { defineHotkey, normalizeHotkey, validateHotkey } from '@tanstack/ember-hotkeys'
 import Component from '@glimmer/component'
 import { tracked } from '@glimmer/tracking'
-
+import { fn } from '@ember/helper'
 import { on } from '@ember/modifier'
 import {
+  defineHotkey,
+  findHotkeyConflicts,
+  normalizeHotkey,
   useFormatForDisplay,
-  useHotkeys,
   useHotkeyRegistrations,
+  useHotkeys,
+  validateHotkey,
 } from '@tanstack/ember-hotkeys'
 import type {
   EmberHotkeyDefinition,
   Hotkey,
   HotkeyIssue,
-  HotkeyRegistrationView,
 } from '@tanstack/ember-hotkeys'
 
-// validateHotkey sends reason codes, so the app writes the text
+export default class App extends Component {
+  <template>
+    <div class='app'>
+      <header>
+        <h1>useHotkeys</h1>
+        <p>
+          Register a list of hotkeys in one helper call. The list can change
+          length between renders.
+        </p>
+      </header>
+      <main>
+        <RegisterMultipleHotkeys />
+        <DefineHotkeyDemo />
+        <SharedOptionsDemo />
+        <ListFromDataDemo />
+        <RegistrationsTable />
+      </main>
+    </div>
+  </template>
+}
+
+class RegisterMultipleHotkeys extends Component {
+  formatForDisplay = useFormatForDisplay()
+  @tracked save = 0
+  @tracked undo = 0
+  @tracked redo = 0
+
+  // `meta` doesn't change matching. The registrations table below and the
+  // devtools read it to name each hotkey.
+  shortcuts: Array<EmberHotkeyDefinition> = [
+    {
+      hotkey: 'Shift+S',
+      callback: () => this.save++,
+      options: { meta: { name: 'Save', description: 'Save the document' } },
+    },
+    {
+      hotkey: 'Shift+U',
+      callback: () => this.undo++,
+      options: { meta: { name: 'Undo', description: 'Undo the last action' } },
+    },
+    {
+      hotkey: 'Shift+R',
+      callback: () => this.redo++,
+      options: {
+        meta: { name: 'Redo', description: 'Redo the last undone action' },
+      },
+    },
+  ]
+
+  <template>
+    {{useHotkeys this.shortcuts}}
+    <section class='demo-section'>
+      <h2>Register multiple hotkeys</h2>
+      <div class='hotkey-grid'>
+        <div>
+          <kbd>{{this.formatForDisplay 'Shift+S'}}</kbd>
+          Save
+        </div>
+        <div>
+          <kbd>{{this.formatForDisplay 'Shift+U'}}</kbd>
+          Undo
+        </div>
+        <div>
+          <kbd>{{this.formatForDisplay 'Shift+R'}}</kbd>
+          Redo
+        </div>
+      </div>
+      <p role='status'>Save: {{this.save}}, Undo: {{this.undo}}, Redo: {{this.redo}}</p>
+    </section>
+  </template>
+}
+
+class DefineHotkeyDemo extends Component {
+  formatForDisplay = useFormatForDisplay()
+  @tracked pinCount = 0
+  @tracked pinModifiers = ''
+
+  // useHotkeys gives every array item one type that fits any hotkey, so an
+  // item's callback `context` can be a chord or a sequence, and reading
+  // `context.parsedChord` needs a `context.kind` check first. defineHotkey
+  // types one definition by its hotkey and returns it unchanged. Use it for
+  // a definition you keep in a variable.
+  pin = defineHotkey({
+    hotkey: 'Shift+P',
+    // Shift+P is a chord, so `context.parsedChord` needs no kind check.
+    callback: (_event, context) => {
+      this.pinCount++
+      this.pinModifiers = context.parsedChord.modifiers.join('+')
+    },
+    // Chords only: holding Shift+P fires once. Without `requireReset`, key
+    // repeat fires it again for as long as the keys are held. `timeout` here
+    // would be a type error, because it applies only to sequences.
+    options: { requireReset: true, meta: { name: 'Pin' } },
+  })
+
+  // A defined hotkey and an inline item can share one array.
+  shortcuts: Array<EmberHotkeyDefinition> = [
+    this.pin,
+    {
+      hotkey: 'Shift+O',
+      callback: () => {
+        this.pinCount = 0
+        this.pinModifiers = ''
+      },
+      options: { meta: { name: 'Clear pins' } },
+    },
+  ]
+
+  <template>
+    {{useHotkeys this.shortcuts}}
+    <section class='demo-section'>
+      <h2>Check one definition with defineHotkey</h2>
+      <p>
+        Hold
+        <kbd>{{this.formatForDisplay 'Shift+P'}}</kbd>
+        to pin once. Press
+        <kbd>{{this.formatForDisplay 'Shift+O'}}</kbd>
+        to clear.
+      </p>
+      <p role='status'>Pins: {{this.pinCount}}{{#if this.pinModifiers}}, modifiers: {{this.pinModifiers}}{{/if}}</p>
+    </section>
+  </template>
+}
+
+class SharedOptionsDemo extends Component {
+  formatForDisplay = useFormatForDisplay()
+  @tracked enabled = true
+  @tracked a = 0
+  @tracked b = 0
+  @tracked c = 0
+  toggleEnabled = (event: Event) =>
+    (this.enabled = (event.target as HTMLInputElement).checked)
+
+  // `Alt+[KeyJ]` names the physical J key. On macOS, Option+J types ∆, so a
+  // plain `Alt+J` depends on what the layout types there.
+  shortcuts: Array<EmberHotkeyDefinition> = [
+    {
+      hotkey: 'Alt+[KeyJ]',
+      callback: () => this.a++,
+      options: { meta: { name: 'Action A' } },
+    },
+    {
+      hotkey: 'Alt+[KeyK]',
+      callback: () => this.b++,
+      options: { meta: { name: 'Action B' } },
+    },
+    {
+      hotkey: 'Alt+[KeyL]',
+      callback: () => this.c++,
+      options: { enabled: true, meta: { name: 'Action C' } },
+    },
+  ]
+
+  <template>
+    {{! Named arguments hold options for every item, and an item's own
+        options win. Unchecking the box disables Action A and Action B.
+        Action C sets enabled: true itself, so it keeps firing. }}
+    {{useHotkeys this.shortcuts enabled=this.enabled}}
+    <section class='demo-section'>
+      <h2>Share options</h2>
+      <label>
+        <input
+          type='checkbox'
+          checked={{this.enabled}}
+          {{on 'change' this.toggleEnabled}}
+        />
+        Enable shared hotkeys
+      </label>
+      <div class='hotkey-grid'>
+        <div>
+          <kbd>{{this.formatForDisplay 'Alt+[KeyJ]'}}</kbd>
+          Action A
+        </div>
+        <div>
+          <kbd>{{this.formatForDisplay 'Alt+[KeyK]'}}</kbd>
+          Action B
+        </div>
+        <div>
+          <kbd>{{this.formatForDisplay 'Alt+[KeyL]'}}</kbd>
+          Action C (always on)
+        </div>
+      </div>
+      <p role='status'>Action A: {{this.a}}, Action B: {{this.b}}, Action C: {{this.c}}</p>
+    </section>
+  </template>
+}
+
+// validateHotkey returns reason codes, so the app writes the messages.
 const issueText = ({ reason, part }: HotkeyIssue) =>
   ({
     empty: 'Enter a hotkey.',
@@ -27,252 +215,30 @@ const issueText = ({ reason, part }: HotkeyIssue) =>
     'unknown-key': `Unknown key ${part}. Key names are case-sensitive.`,
   })[reason]
 
-const eq = (a: unknown, b: unknown) => a === b
-const neq = (a: unknown, b: unknown) => a !== b
-const gt = (a: number, b: number) => a > b
-const and = (a: unknown, b: unknown) => a && b
-const or = <T, U>(a: T, b: U) => a || b
-const not = (a: unknown) => !a
-interface DynamicShortcut {
-  id: number
-  hotkey: Hotkey
-  label: string
-  description: string
-  count: number
-}
+let nextId = 3
 
-let nextId = 0
-
-const DEFAULT_SHORTCUTS: Array<DynamicShortcut> = [
-  {
-    id: nextId++,
-    hotkey: 'Shift+A',
-    label: 'Action A',
-    description: 'First dynamic action',
-    count: 0,
-  },
-  {
-    id: nextId++,
-    hotkey: 'Shift+B',
-    label: 'Action B',
-    description: 'Second dynamic action',
-    count: 0,
-  },
-  {
-    id: nextId++,
-    hotkey: 'Shift+C',
-    label: 'Action C',
-    description: 'Third dynamic action',
-    count: 0,
-  },
-]
-
-const progress = (reg: HotkeyRegistrationView) =>
-  reg.kind === 'sequence'
-    ? `${reg.matchedStepCount}/${reg.hotkey.length}`
-    : '\u2014'
-
-class App extends Component {
-  <template>
-    <div class='app'>
-      <header>
-        <h1>useHotkeys</h1>
-        <p>
-          Register multiple hotkeys in a single helper invocation. Supports dynamic
-          arrays for variable-length shortcut lists.
-        </p>
-      </header>
-      <BasicMultiHotkeys />
-      <CommonOptionsDemo />
-      <DynamicHotkeysDemo />
-      <RegistrationsViewer />
-    </div>
-  </template>
-}
-
-class BasicMultiHotkeys extends Component {
+class ListFromDataDemo extends Component {
   formatForDisplay = useFormatForDisplay()
-  usage0 =
-    "get definitions() {\n  return [\n    defineHotkey({ hotkey: 'Shift+S', callback: this.save,\n      options: { meta: { name: 'Save', description: 'Save the document' } } }),\n    defineHotkey({ hotkey: 'Shift+U', callback: this.undo,\n      options: { meta: { name: 'Undo' } } }),\n  ]\n}\n\n<template>{{useHotkeys this.definitions}}</template>"
-  @tracked log: Array<string> = []
-  @tracked saveCount: number = 0
-  @tracked undoCount: number = 0
-  @tracked redoCount: number = 0
-  get definitions() {
-    return [
-      defineHotkey({
-        hotkey: 'Shift+S',
-        callback: (_e, { hotkey }) => {
-          this.saveCount = this.saveCount + 1
-          this.log = [`${hotkey} pressed`, ...this.log].slice(0, 20)
-        },
-        options: {
-          meta: { name: 'Save', description: 'Save the current document' },
-        },
-      }),
-      defineHotkey({
-        hotkey: 'Shift+U',
-        callback: (_e, { hotkey }) => {
-          this.undoCount = this.undoCount + 1
-          this.log = [`${hotkey} pressed`, ...this.log].slice(0, 20)
-        },
-        options: {
-          meta: { name: 'Undo', description: 'Undo the last action' },
-        },
-      }),
-      defineHotkey({
-        hotkey: 'Shift+R',
-        callback: (_e, { hotkey }) => {
-          this.redoCount = this.redoCount + 1
-          this.log = [`${hotkey} pressed`, ...this.log].slice(0, 20)
-        },
-        options: {
-          meta: { name: 'Redo', description: 'Redo the last undone action' },
-        },
-      }),
-    ]
-  }
+  @tracked shortcuts: Array<{
+    id: number
+    hotkey: Hotkey
+    name: string
+    count: number
+  }> = [
+    { id: 0, hotkey: 'Shift+A', name: 'Action 1', count: 0 },
+    { id: 1, hotkey: 'Shift+B', name: 'Action 2', count: 0 },
+    { id: 2, hotkey: 'Shift+C', name: 'Action 3', count: 0 },
+  ]
+  @tracked newHotkey = ''
+  @tracked newName = ''
+  @tracked message = 'Add a hotkey to the list.'
 
-  <template>
-    {{useHotkeys this.definitions}}
-    <div class='demo-section'>
-      <h2>Basic Multi-Hotkey Registration</h2>
-      <p>
-        All three hotkeys are registered in a single
-        <code>useHotkeys()</code>
-        call with
-        <code>meta</code>
-        for name and description.
-      </p>
-      <div class='hotkey-grid'>
-        <div>
-          <kbd>{{this.formatForDisplay 'Shift+S'}}</kbd>
-          Save ({{this.saveCount}})
-        </div>
-        <div>
-          <kbd>{{this.formatForDisplay 'Shift+U'}}</kbd>
-          Undo ({{this.undoCount}})
-        </div>
-        <div>
-          <kbd>{{this.formatForDisplay 'Shift+R'}}</kbd>
-          Redo ({{this.redoCount}})
-        </div>
-      </div>
-      {{#if (gt this.log.length 0)}}<div class='log'>
-          {{#each this.log as |entry i|}}<div class='log-entry'>
-              {{entry}}
-            </div>{{/each}}
-        </div>{{/if}}
-      <pre class='code-block'>{{this.usage0}}</pre>
-    </div>
-  </template>
-}
-
-class CommonOptionsDemo extends Component {
-  formatForDisplay = useFormatForDisplay()
-  usage0 =
-    "get definitions() {\n  return [\n    defineHotkey({ hotkey: 'Alt+J', callback: this.actionA }),\n    defineHotkey({ hotkey: 'Alt+L', callback: this.actionC, options: { enabled: true } }),\n  ]\n}\n\n<template>{{useHotkeys this.definitions enabled=this.enabled}}</template>"
-  @tracked enabled: boolean = true
-  @tracked counts: { a: number; b: number; c: number } = { a: 0, b: 0, c: 0 }
-  toggleEnabled = () => (this.enabled = !this.enabled)
-  get definitions() {
-    return [
-      defineHotkey({
-        hotkey: 'Alt+J',
-        callback: () =>
-          (this.counts = { ...this.counts, a: this.counts.a + 1 }),
-        options: {
-          meta: {
-            name: 'Action A',
-            description: 'First action (respects toggle)',
-          },
-        },
-      }),
-      defineHotkey({
-        hotkey: 'Alt+K',
-        callback: () =>
-          (this.counts = { ...this.counts, b: this.counts.b + 1 }),
-        options: {
-          meta: {
-            name: 'Action B',
-            description: 'Second action (respects toggle)',
-          },
-        },
-      }),
-      defineHotkey({
-        hotkey: 'Alt+L',
-        callback: () =>
-          (this.counts = { ...this.counts, c: this.counts.c + 1 }),
-        options: {
-          enabled: true,
-          meta: {
-            name: 'Action C',
-            description: 'Always-on action (overrides toggle)',
-          },
-        },
-      }),
-    ]
-  }
-
-  <template>
-    {{useHotkeys this.definitions enabled=this.enabled}}
-    <div class='demo-section'>
-      <h2>Common Options with Per-Hotkey Overrides</h2>
-      <p>
-        <kbd>{{this.formatForDisplay 'Alt+J'}}</kbd>
-        and
-        <kbd>{{this.formatForDisplay 'Alt+K'}}</kbd>
-        respect the global toggle.
-        <kbd>{{this.formatForDisplay 'Alt+L'}}</kbd>
-        overrides
-        <code>enabled: true</code>
-        so it always works.
-      </p>
-      <div style='margin-bottom:12px'>
-        <button {{on 'click' this.toggleEnabled}}>
-          {{if this.enabled 'Disable' 'Enable'}}
-          common hotkeys
-        </button>
-      </div>
-      <div class='hotkey-grid'>
-        <div>
-          <kbd>{{this.formatForDisplay 'Alt+J'}}</kbd>
-          Action A ({{this.counts.a}})
-        </div>
-        <div>
-          <kbd>{{this.formatForDisplay 'Alt+K'}}</kbd>
-          Action B ({{this.counts.b}})
-        </div>
-        <div>
-          <kbd>{{this.formatForDisplay 'Alt+L'}}</kbd>
-          Action C ({{this.counts.c}})
-          <span class='hint'> (always on)</span>
-        </div>
-      </div>
-      <pre class='code-block'>{{this.usage0}}</pre>
-    </div>
-  </template>
-}
-
-class DynamicHotkeysDemo extends Component {
-  formatForDisplay = useFormatForDisplay()
-  usage0 =
-    'get definitions() {\n  return this.shortcuts.map((shortcut) => ({\n    hotkey: shortcut.hotkey,\n    callback: () => this.runShortcut(shortcut.id),\n    options: { meta: { name: shortcut.label, description: shortcut.description } },\n  }))\n}\n\n<template>{{useHotkeys this.definitions}}</template>'
-  @tracked shortcuts: Array<DynamicShortcut> = DEFAULT_SHORTCUTS
-  @tracked newHotkey: string = ''
-  @tracked newLabel: string = ''
-  @tracked newDescription: string = ''
-  @tracked error = ''
-  remove = (s: DynamicShortcut) => this.removeShortcut(s.id)
-  updateHotkey = (e: Event) =>
-    (this.newHotkey = (e.currentTarget as HTMLInputElement).value)
-  addOnEnter = (e: KeyboardEvent) => {
-    if (e.key === 'Enter') this.addShortcut()
-  }
-  updateLabel = (e: Event) =>
-    (this.newLabel = (e.currentTarget as HTMLInputElement).value)
-  updateDescription = (e: Event) =>
-    (this.newDescription = (e.currentTarget as HTMLInputElement).value)
+  // The only place in this example that maps data into the call. The list
+  // comes from the user, so its hotkeys aren't known when the code is
+  // written, and useHotkeys takes an array of any length. A getter that
+  // reads tracked state updates the registrations when the list changes.
+  // useHotkeys matches items by index, so removing one re-registers the
+  // items after it, and their counts in the table below start over.
   get definitions(): Array<EmberHotkeyDefinition> {
     return this.shortcuts.map((s) => ({
       hotkey: s.hotkey,
@@ -281,156 +247,124 @@ class DynamicHotkeysDemo extends Component {
           item.id === s.id ? { ...item, count: item.count + 1 } : item,
         )
       },
-      options: {
-        meta: { name: s.label, description: s.description },
-      },
+      options: { meta: { name: s.name } },
     }))
   }
-  addShortcut = () => {
-    const trimmed = this.newHotkey.trim()
-    if (!this.newLabel.trim()) return
-    const validation = validateHotkey(trimmed)
-    if (!validation.valid || validation.warnings.length > 0) {
-      this.error = [...validation.errors, ...validation.warnings]
-        .map(issueText)
-        .join(' ')
+
+  updateHotkey = (event: Event) =>
+    (this.newHotkey = (event.target as HTMLInputElement).value)
+  updateName = (event: Event) =>
+    (this.newName = (event.target as HTMLInputElement).value)
+  remove = (id: number) => {
+    this.shortcuts = this.shortcuts.filter((item) => item.id !== id)
+  }
+
+  addShortcut = (event: SubmitEvent) => {
+    event.preventDefault()
+    const name = this.newName.trim()
+    if (!name) {
+      this.message = 'Enter a name.'
       return
     }
-    this.error = ''
+    // Check the text before registering it. Invalid text doesn't register,
+    // and an unknown key, such as a lowercase `escape`, registers but never
+    // fires. Both fail silently in production.
+    const validation = validateHotkey(this.newHotkey.trim())
+    const issues = [...validation.errors, ...validation.warnings]
+    if (issues.length > 0) {
+      this.message = issues.map(issueText).join(' ')
+      return
+    }
+    const hotkey = normalizeHotkey(this.newHotkey.trim())
+    // findHotkeyConflicts lists live registrations that the new hotkey would
+    // duplicate. Without this check, the duplicate registers anyway, both
+    // callbacks run, and the library logs a warning in development.
+    const conflicts = findHotkeyConflicts(hotkey)
+    if (conflicts.length > 0) {
+      this.message = `Already used by ${conflicts[0]?.registration.options.meta?.name ?? 'another hotkey'}.`
+      return
+    }
     this.shortcuts = [
       ...this.shortcuts,
-      {
-        id: nextId++,
-        hotkey: normalizeHotkey(trimmed),
-        label: this.newLabel.trim(),
-        description: this.newDescription.trim(),
-        count: 0,
-      },
+      { id: nextId++, hotkey, name, count: 0 },
     ]
+    this.message = `Added ${name}.`
     this.newHotkey = ''
-    this.newLabel = ''
-    this.newDescription = ''
-  }
-  removeShortcut = (id: number) => {
-    this.shortcuts = this.shortcuts.filter((s) => s.id !== id)
+    this.newName = ''
   }
 
   <template>
     {{useHotkeys this.definitions}}
-    <div class='demo-section'>
-      <h2>Dynamic Hotkey List</h2>
-      <p>
-        Add or remove hotkeys at runtime. Because
-        <code>useHotkeys</code>
-        accepts a dynamic array, this is safe without breaking the registration
-        lifecycle.
-      </p>
-      {{#if this.error}}<p role='alert'>{{this.error}}</p>{{/if}}
-      <div class='dynamic-list'>
-        {{#each this.shortcuts key='id' as |s|}}<div class='dynamic-item'>
+    <section class='demo-section'>
+      <h2>Build the list from data</h2>
+      <ul class='dynamic-list'>
+        {{#each this.shortcuts key='id' as |s|}}
+          <li class='dynamic-item'>
             <kbd>{{this.formatForDisplay s.hotkey}}</kbd>
-            <span>{{s.label}}</span>
-            <span class='count'>{{s.count}}</span>
-            <button {{on 'click' (fn this.remove s)}}>Remove</button>
-          </div>{{/each}}
-        {{#if (eq this.shortcuts.length 0)}}<p class='hint'>No shortcuts registered.
-            Add one below.</p>{{/if}}
-      </div>
-      <div class='add-form'>
-        <input
-          type='text'
-          placeholder='Hotkey (e.g. Shift+D)'
-          value={{this.newHotkey}}
-          {{on 'input' this.updateHotkey}}
-          {{on 'keydown' this.addOnEnter}}
-        />
-        <input
-          type='text'
-          placeholder='Name (e.g. Action D)'
-          value={{this.newLabel}}
-          {{on 'input' this.updateLabel}}
-          {{on 'keydown' this.addOnEnter}}
-        />
-        <input
-          type='text'
-          placeholder='Description (optional)'
-          value={{this.newDescription}}
-          {{on 'input' this.updateDescription}}
-          {{on 'keydown' this.addOnEnter}}
-        />
-        <button
-          {{on 'click' this.addShortcut}}
-          disabled={{or (not this.newHotkey) (not this.newLabel)}}
-        >
-          Add
-        </button>
-      </div>
-      <pre class='code-block'>{{this.usage0}}</pre>
-    </div>
+            <span>{{s.name}}</span>
+            <span class='count'>Fired {{s.count}}</span>
+            <button type='button' {{on 'click' (fn this.remove s.id)}}>
+              Remove
+            </button>
+          </li>
+        {{/each}}
+      </ul>
+      <form class='add-form' {{on 'submit' this.addShortcut}}>
+        <label>
+          Hotkey
+          <input
+            value={{this.newHotkey}}
+            placeholder='Shift+D'
+            {{on 'input' this.updateHotkey}}
+          />
+        </label>
+        <label>
+          Name
+          <input
+            value={{this.newName}}
+            placeholder='Action 4'
+            {{on 'input' this.updateName}}
+          />
+        </label>
+        <button type='submit'>Add</button>
+      </form>
+      <p role='status'>{{this.message}}</p>
+    </section>
   </template>
 }
 
-class RegistrationsViewer extends Component {
+class RegistrationsTable extends Component {
   formatForDisplay = useFormatForDisplay()
-  usage0 =
-    'registrations = useHotkeyRegistrations(this)\n\n<template>\n  {{#each this.registrations.hotkeys key="id" as |registration|}}\n    <p>{{registration.options.meta.name}}: {{registration.triggerCount}}</p>\n  {{/each}}\n</template>'
-  registrationsState = useHotkeyRegistrations(this)
-  get hotkeys() {
-    return this.registrationsState.hotkeys
-  }
+  // Every registration on the page, chords and sequences. It updates when a
+  // hotkey registers, unregisters, changes `enabled`, or fires.
+  registrations = useHotkeyRegistrations(this)
+
   <template>
-    <div class='demo-section'>
-      <h2>Live Registrations (useHotkeyRegistrations)</h2>
-      <p>
-        This table is rendered from
-        <code>useHotkeyRegistrations()</code>
-        — a reactive view of all registered hotkeys, chords and sequences. It
-        updates automatically as
-        hotkeys are added, removed, enabled/disabled, or triggered.
-      </p>
+    <section class='demo-section'>
+      <h2>List the registrations</h2>
+      <p role='status'>{{this.registrations.hotkeys.length}} hotkeys registered</p>
       <table class='registrations-table'>
         <thead>
           <tr>
             <th>Hotkey</th>
             <th>Name</th>
-            <th>Description</th>
-            <th>Progress</th>
-            <th>Enabled</th>
-            <th>Triggers</th>
+            <th>Status</th>
+            <th>Fired</th>
           </tr>
         </thead>
         <tbody>
-          {{#each this.hotkeys key='id' as |reg|}}<tr>
+          {{#each this.registrations.hotkeys key='id' as |reg|}}
+            <tr>
               <td>
                 <kbd>{{this.formatForDisplay reg.hotkey}}</kbd>
               </td>
-              <td>{{or reg.options.meta.name '—'}}</td>
-              <td class='description-cell'>
-                {{or reg.options.meta.description '—'}}
-              </td>
-              <td>{{progress reg}}</td>
-              <td>
-                <span
-                  class={{if
-                    (neq reg.options.enabled false)
-                    'status-on'
-                    'status-off'
-                  }}
-                >
-                  {{if (neq reg.options.enabled false) 'yes' 'no'}}
-                </span>
-              </td>
-              <td class='trigger-count'>{{reg.triggerCount}}</td>
-            </tr>{{/each}}
-          {{#if (eq this.hotkeys.length 0)}}<tr>
-              <td colspan={{6}} class='hint'>
-                No hotkeys registered
-              </td>
-            </tr>{{/if}}
+              <td>{{reg.options.meta.name}}</td>
+              <td>{{reg.status}}</td>
+              <td>{{reg.triggerCount}}</td>
+            </tr>
+          {{/each}}
         </tbody>
       </table>
-      <pre class='code-block'>{{this.usage0}}</pre>
-    </div>
+    </section>
   </template>
 }
-export default App

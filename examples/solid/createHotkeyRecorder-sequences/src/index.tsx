@@ -5,490 +5,425 @@ import { TanStackDevtools } from '@tanstack/solid-devtools'
 import {
   HotkeysProvider,
   createFormatForDisplay,
-  createHeldKeys,
   createHotkeyRecorder,
-  createHotkeyRegistrations,
   createHotkeys,
-  isModifierKey,
 } from '@tanstack/solid-hotkeys'
 import { hotkeysDevtoolsPlugin } from '@tanstack/solid-hotkeys-devtools'
 import { For, Show, createSignal } from 'solid-js'
-import type { Hotkey, HotkeySequence } from '@tanstack/solid-hotkeys'
+import type { Hotkey } from '@tanstack/solid-hotkeys'
 import './index.css'
 
-interface Shortcut {
-  id: string
-  name: string
-  description: string
-  /** A chord or a sequence; null when unassigned */
-  hotkey: Hotkey | null
+const devtoolsPlugins = [hotkeysDevtoolsPlugin()]
+
+// A recorded hotkey as text: `Mod+S` for a chord, `G H` for a sequence. A
+// sequence is an array of chords, such as `['G', 'H']`.
+function hotkeyText(hotkey: Hotkey) {
+  return Array.isArray(hotkey) ? hotkey.join(' ') : hotkey
 }
 
-let nextId = 0
-function createId(): string {
-  return `shortcut_${++nextId}`
-}
-
-const INITIAL_SHORTCUTS: Array<Shortcut> = [
-  {
-    id: createId(),
-    name: 'Save',
-    description: 'Save the current document',
-    hotkey: 'Mod+S',
-  },
-  {
-    id: createId(),
-    name: 'Open (gg)',
-    description: 'Open the file browser',
-    hotkey: ['G', 'G'],
-  },
-  {
-    id: createId(),
-    name: 'New (dd)',
-    description: 'Create a new document',
-    hotkey: ['D', 'D'],
-  },
-  {
-    id: createId(),
-    name: 'Close',
-    description: 'Close the current tab',
-    hotkey: 'Mod+Shift+K',
-  },
-  {
-    id: createId(),
-    name: 'Undo (yy)',
-    description: 'Undo the last action',
-    hotkey: ['Y', 'Y'],
-  },
-  {
-    id: createId(),
-    name: 'Redo',
-    description: 'Redo the last undone action',
-    hotkey: 'Mod+Shift+G',
-  },
-]
-
-function App() {
+function ShortcutList() {
   const formatForDisplay = createFormatForDisplay()
-  const [shortcuts, setShortcuts] =
-    createSignal<Array<Shortcut>>(INITIAL_SHORTCUTS)
+  const [status, setStatus] = createSignal('Not recording')
+  const [editing, setEditing] = createSignal<string | null>(null)
+  const [shortcuts, setShortcuts] = createSignal<
+    Array<{ name: string; hotkey: Hotkey | null }>
+  >([
+    { name: 'Save', hotkey: 'Mod+S' },
+    { name: 'Go to inbox', hotkey: ['G', 'I'] },
+    { name: 'Go to settings', hotkey: ['G', 'S'] },
+  ])
 
-  // Track which shortcut is being edited
-  const [editingId, setEditingId] = createSignal<string | null>(null)
-  const [draftName, setDraftName] = createSignal('')
-  const [draftDescription, setDraftDescription] = createSignal('')
-
+  // With `maxSteps: Infinity`, each chord adds a step and Enter saves. One
+  // step saves as a chord string such as 'Mod+S'; two or more save as a
+  // sequence such as ['G', 'H']. Backspace removes the last step, and on an
+  // empty recording calls `onClear`. Escape cancels. The callbacks read the
+  // `editing` signal when they run, so they always see the current row.
   const recorder = createHotkeyRecorder({
-    // Record up to four chords; Enter or the fourth chord commits.
-    maxSteps: 4,
+    maxSteps: Infinity,
     onRecord: (hotkey) => {
-      const id = editingId()
-      if (id) {
-        setShortcuts((prev) =>
-          prev.map((s) =>
-            s.id === id
-              ? {
-                  ...s,
-                  hotkey,
-                  name: draftName(),
-                  description: draftDescription(),
-                }
-              : s,
-          ),
-        )
-        setEditingId(null)
-      }
+      setShortcuts((prev) =>
+        prev.map((s) => (s.name === editing() ? { ...s, hotkey } : s)),
+      )
+      setStatus(`${editing()} is now ${hotkeyText(hotkey)}`)
+      setEditing(null)
     },
     onCancel: () => {
-      const id = editingId()
-      if (id) {
-        setShortcuts((prev) => {
-          const shortcut = prev.find((s) => s.id === id)
-          if (shortcut && shortcut.hotkey === null) {
-            return prev.filter((s) => s.id !== id)
-          }
-          return prev
-        })
-      }
-      setEditingId(null)
+      setStatus(`${editing()} unchanged`)
+      setEditing(null)
     },
+    // The recorder only reports the clear; this app decides that clearing
+    // unbinds the shortcut.
     onClear: () => {
-      const id = editingId()
-      if (id) {
-        setShortcuts((prev) =>
-          prev.map((s) =>
-            s.id === id
-              ? {
-                  ...s,
-                  hotkey: null,
-                  name: draftName(),
-                  description: draftDescription(),
-                }
-              : s,
-          ),
-        )
-        setEditingId(null)
-      }
+      setShortcuts((prev) =>
+        prev.map((s) => (s.name === editing() ? { ...s, hotkey: null } : s)),
+      )
+      setStatus(`${editing()} cleared`)
+      setEditing(null)
     },
   })
 
-  // Register every shortcut, chords and sequences alike, with meta. A null
-  // hotkey registers nothing.
+  // The shortcuts are user data held in a signal, so mapping them into one
+  // `createHotkeys` call is the point here. Pass an accessor so the list
+  // re-registers when it changes. Chords and sequences register the same
+  // way, and a null hotkey registers nothing. Mod+S would open the browser's
+  // Save dialog; a matched hotkey calls `preventDefault` by default. While
+  // any recorder is recording, these hotkeys pause.
   createHotkeys(() =>
     shortcuts().map((s) => ({
       hotkey: s.hotkey,
-      callback: () => {
-        console.log(`${s.name} triggered:`, s.hotkey)
-      },
-      options: {
-        meta: { name: s.name, description: s.description },
-      },
+      callback: () => setStatus(`Ran ${s.name}`),
+      options: { meta: { name: s.name } },
     })),
   )
 
-  const handleEdit = (id: string) => {
-    const shortcut = shortcuts().find((s) => s.id === id)
-    if (!shortcut) return
-    setEditingId(id)
-    setDraftName(shortcut.name)
-    setDraftDescription(shortcut.description)
-    recorder.startRecording()
-  }
+  return (
+    <section class="demo-section">
+      <h2>Shortcut list</h2>
+      <p>
+        Click Edit, press each chord in order, then press Enter. Backspace
+        removes the last chord, or clears the shortcut when none are left.
+        Escape cancels.
+      </p>
+      <ul class="shortcut-list">
+        <For each={shortcuts()}>
+          {(s) => (
+            <li>
+              <span>{s.name}</span>
+              <Show
+                when={editing() === s.name && recorder.isRecording()}
+                fallback={
+                  <Show when={s.hotkey} fallback={<span>No shortcut</span>}>
+                    {(hotkey) => <kbd>{formatForDisplay(hotkey())}</kbd>}
+                  </Show>
+                }
+              >
+                <Show
+                  when={recorder.steps().length > 0}
+                  fallback={<span>Press keys</span>}
+                >
+                  <kbd>{formatForDisplay(recorder.steps())}</kbd>
+                </Show>
+              </Show>
+              <Show
+                when={editing() === s.name && recorder.isRecording()}
+                fallback={
+                  <button
+                    type="button"
+                    onClick={() => {
+                      // Starting while already recording does nothing, so a
+                      // click on another row moves the recording to that row.
+                      recorder.startRecording()
+                      setEditing(s.name)
+                      setStatus(`Recording ${s.name}`)
+                    }}
+                  >
+                    Edit
+                  </button>
+                }
+              >
+                <button type="button" onClick={recorder.cancelRecording}>
+                  Cancel
+                </button>
+              </Show>
+            </li>
+          )}
+        </For>
+      </ul>
+      <p role="status" class="status">
+        {status()}
+      </p>
+    </section>
+  )
+}
 
-  const handleSaveEditing = () => {
-    const id = editingId()
-    if (id) {
-      setShortcuts((prev) =>
-        prev.map((s) =>
-          s.id === id
-            ? { ...s, name: draftName(), description: draftDescription() }
-            : s,
-        ),
-      )
-      recorder.stopRecording()
-      setEditingId(null)
-    }
-  }
+function MaxSteps() {
+  const formatForDisplay = createFormatForDisplay()
+  const [status, setStatus] = createSignal('Not recording')
 
-  const handleCancel = () => {
-    recorder.cancelRecording()
-    // onCancel callback handles cleanup
-  }
+  // Recording saves by itself when it reaches `maxSteps`, here the second
+  // chord. Enter still saves a single chord before that.
+  const recorder = createHotkeyRecorder({
+    maxSteps: 2,
+    onRecord: (hotkey) => setStatus(`Recorded ${hotkeyText(hotkey)}`),
+    onCancel: () => setStatus('Cancelled'),
+  })
 
-  const handleDelete = (id: string) => {
-    setShortcuts((prev) => prev.filter((s) => s.id !== id))
-  }
+  return (
+    <section class="demo-section">
+      <h2>Max steps</h2>
+      <p>
+        Press <kbd>{formatForDisplay('G')}</kbd>, then{' '}
+        <kbd>{formatForDisplay('H')}</kbd>. Recording ends at the second chord
+        without Enter.
+      </p>
+      <div class="buttons">
+        <button
+          type="button"
+          onClick={() => {
+            recorder.startRecording()
+            setStatus('Recording')
+          }}
+        >
+          Record
+        </button>
+      </div>
+      <p role="status" class="status">
+        {status()}
+      </p>
+    </section>
+  )
+}
 
-  const handleCreateNew = () => {
-    const newShortcut: Shortcut = {
-      id: createId(),
-      name: '',
-      description: '',
-      hotkey: null,
-    }
-    setShortcuts((prev) => [...prev, newShortcut])
-    setEditingId(newShortcut.id)
-    setDraftName('')
-    setDraftDescription('')
-    recorder.startRecording()
-  }
+function CommitKeys() {
+  const formatForDisplay = createFormatForDisplay()
+  const [status, setStatus] = createSignal('Not recording')
 
+  // The default, `commitKeys: 'enter'`: plain Enter saves the steps.
+  const enterSaves = createHotkeyRecorder({
+    maxSteps: Infinity,
+    commitKeys: 'enter',
+    onRecord: (hotkey) => setStatus(`Recorded ${hotkeyText(hotkey)}`),
+    onCancel: () => setStatus('Cancelled'),
+  })
+
+  // With `commitKeys: 'none'`, Enter is recorded as a step, so a sequence
+  // can end in Enter. Save with `commitRecording()`, `idleTimeoutMs`, or
+  // `maxSteps` instead.
+  const enterRecords = createHotkeyRecorder({
+    maxSteps: Infinity,
+    commitKeys: 'none',
+    onRecord: (hotkey) => setStatus(`Recorded ${hotkeyText(hotkey)}`),
+    onCancel: () => setStatus('Cancelled'),
+  })
+
+  return (
+    <section class="demo-section">
+      <h2>Commit keys</h2>
+      <p>
+        Press <kbd>{formatForDisplay('G')}</kbd>, then{' '}
+        <kbd>{formatForDisplay('Enter')}</kbd> with each button. With
+        commitKeys: 'none', click Done to save.
+      </p>
+      <div class="buttons">
+        <button
+          type="button"
+          onClick={() => {
+            enterSaves.startRecording()
+            setStatus('Recording')
+          }}
+        >
+          Record (commitKeys: 'enter')
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            enterRecords.startRecording()
+            setStatus('Recording')
+          }}
+        >
+          Record (commitKeys: 'none')
+        </button>
+        <button
+          type="button"
+          disabled={enterRecords.steps().length === 0}
+          onClick={enterRecords.commitRecording}
+        >
+          Done
+        </button>
+      </div>
+      <Show when={enterRecords.steps().length > 0}>
+        <p>
+          Steps: <kbd>{formatForDisplay(enterRecords.steps())}</kbd>
+        </p>
+      </Show>
+      <p role="status" class="status">
+        {status()}
+      </p>
+    </section>
+  )
+}
+
+function IdleTimeout() {
+  const formatForDisplay = createFormatForDisplay()
+  const [status, setStatus] = createSignal('Not recording')
+
+  // Saves one second after the last chord, so the user doesn't need Enter.
+  // Each new chord restarts the wait. Without it, a recording waits for
+  // Enter or `maxSteps`.
+  const recorder = createHotkeyRecorder({
+    maxSteps: Infinity,
+    idleTimeoutMs: 1000,
+    onRecord: (hotkey) => setStatus(`Recorded ${hotkeyText(hotkey)}`),
+    onCancel: () => setStatus('Cancelled'),
+  })
+
+  return (
+    <section class="demo-section">
+      <h2>Idle timeout</h2>
+      <p>
+        Press <kbd>{formatForDisplay('G')}</kbd>, then{' '}
+        <kbd>{formatForDisplay('H')}</kbd>, and wait one second.
+      </p>
+      <div class="buttons">
+        <button
+          type="button"
+          onClick={() => {
+            recorder.startRecording()
+            setStatus('Recording')
+          }}
+        >
+          Record
+        </button>
+      </div>
+      <Show when={recorder.steps().length > 0}>
+        <p>
+          Steps: <kbd>{formatForDisplay(recorder.steps())}</kbd>
+        </p>
+      </Show>
+      <p role="status" class="status">
+        {status()}
+      </p>
+    </section>
+  )
+}
+
+function Validation() {
+  const formatForDisplay = createFormatForDisplay()
+  const [status, setStatus] = createSignal('Not recording')
+
+  // `validate` runs when the recording saves. Check `context.kind` before
+  // reading `parsedChord` (one step) or `parsedSequence` (two or more). A
+  // rejected recording keeps its steps, so the user can add a chord or press
+  // Backspace instead of starting over.
+  const recorder = createHotkeyRecorder({
+    maxSteps: Infinity,
+    validate: (_hotkey, context) =>
+      context.kind === 'sequence' ||
+      context.parsedChord.modifiers.length > 0 ||
+      'A single chord needs a modifier.',
+    onReject: ({ reason, message }) =>
+      setStatus(message ? `Rejected: ${message}` : `Rejected (${reason})`),
+    onRecord: (hotkey) => setStatus(`Recorded ${hotkeyText(hotkey)}`),
+    onCancel: () => setStatus('Cancelled'),
+  })
+
+  return (
+    <section class="demo-section">
+      <h2>Validation</h2>
+      <p>
+        Press <kbd>{formatForDisplay('G')}</kbd>, then{' '}
+        <kbd>{formatForDisplay('Enter')}</kbd> to see the rejection. Then press{' '}
+        <kbd>{formatForDisplay('H')}</kbd> and{' '}
+        <kbd>{formatForDisplay('Enter')}</kbd>.
+      </p>
+      <div class="buttons">
+        <button
+          type="button"
+          onClick={() => {
+            recorder.startRecording()
+            setStatus('Recording')
+          }}
+        >
+          Record
+        </button>
+      </div>
+      <Show when={recorder.steps().length > 0}>
+        <p>
+          Steps: <kbd>{formatForDisplay(recorder.steps())}</kbd>
+        </p>
+      </Show>
+      <p role="status" class="status">
+        {status()}
+      </p>
+    </section>
+  )
+}
+
+function Conflicts() {
+  const formatForDisplay = createFormatForDisplay()
+  const [status, setStatus] = createSignal('Not recording')
+
+  // `detectConflicts` rejects a recording that a mounted hotkey already
+  // uses, including prefixes: a chord conflicts with a sequence that starts
+  // with it, so `G` conflicts with G I. A sequence conflicts with a chord
+  // equal to its first step. G H and G I don't conflict.
+  const recorder = createHotkeyRecorder({
+    maxSteps: Infinity,
+    detectConflicts: true,
+    onReject: ({ reason, hotkey, conflicts }) =>
+      setStatus(
+        reason === 'conflict' && hotkey
+          ? `Rejected: ${hotkeyText(hotkey)} is used by ${conflicts
+              ?.map((c) => c.registration.options.meta?.name)
+              .join(', ')}`
+          : `Rejected (${reason})`,
+      ),
+    onRecord: (hotkey) => setStatus(`Recorded ${hotkeyText(hotkey)}`),
+    onCancel: () => setStatus('Cancelled'),
+  })
+
+  return (
+    <section class="demo-section">
+      <h2>Conflicts</h2>
+      <p>
+        Record <kbd>{formatForDisplay('G')}</kbd> alone, or{' '}
+        <kbd>{formatForDisplay(['G', 'I'])}</kbd>, to conflict with the list
+        above. Then record <kbd>{formatForDisplay(['G', 'H'])}</kbd>.
+      </p>
+      <div class="buttons">
+        <button
+          type="button"
+          onClick={() => {
+            recorder.startRecording()
+            setStatus('Recording')
+          }}
+        >
+          Record
+        </button>
+      </div>
+      <Show when={recorder.steps().length > 0}>
+        <p>
+          Steps: <kbd>{formatForDisplay(recorder.steps())}</kbd>
+        </p>
+      </Show>
+      <p role="status" class="status">
+        {status()}
+      </p>
+    </section>
+  )
+}
+
+function App() {
   return (
     <div class="app">
       <header>
         <h1>Recording Sequences</h1>
         <p>
-          <code>createHotkeyRecorder</code> with <code>maxSteps</code> records
-          up to that many chords. Click Edit, press each chord in order, then
-          press Enter (or reach four chords) to save. One chord saves as a
-          regular hotkey. Escape cancels; Backspace removes the last chord or
-          clears when empty.
+          With <code>maxSteps</code> above 1, <code>createHotkeyRecorder</code>{' '}
+          records several chords in a row, such as G then I. Each section shows
+          one recorder option.
         </p>
       </header>
 
       <main>
-        <section class="demo-section">
-          <h2>Shortcuts</h2>
-          <div class="shortcuts-list">
-            <For each={shortcuts()}>
-              {(shortcut) => (
-                <ShortcutListItem
-                  shortcut={shortcut}
-                  isEditing={editingId() === shortcut.id}
-                  draftName={
-                    editingId() === shortcut.id ? draftName() : shortcut.name
-                  }
-                  draftDescription={
-                    editingId() === shortcut.id
-                      ? draftDescription()
-                      : shortcut.description
-                  }
-                  onDraftNameChange={setDraftName}
-                  onDraftDescriptionChange={setDraftDescription}
-                  liveSteps={recorder.steps()}
-                  onEdit={() => handleEdit(shortcut.id)}
-                  onSave={handleSaveEditing}
-                  onCancel={handleCancel}
-                  onDelete={() => handleDelete(shortcut.id)}
-                />
-              )}
-            </For>
-          </div>
-          <button
-            type="button"
-            class="create-button"
-            onClick={handleCreateNew}
-            disabled={recorder.isRecording()}
-          >
-            + Create New Shortcut
-          </button>
-        </section>
-
-        <Show when={recorder.isRecording()}>
-          <div class="info-box recording-notice">
-            <strong>Recording...</strong> Press up to four chords, then Enter to
-            finish. Escape cancels. Backspace removes the last chord or clears.
-            <Show when={recorder.steps().length > 0}>
-              <div>
-                Steps:{' '}
-                <For each={recorder.steps()}>
-                  {(h, i) => (
-                    <>
-                      {i() > 0 && ' '}
-                      <kbd>{formatForDisplay(h)}</kbd>
-                    </>
-                  )}
-                </For>
-              </div>
-            </Show>
-          </div>
-        </Show>
-
-        <RegistrationsViewer />
-
-        <section class="demo-section">
-          <h2>Usage</h2>
-          <pre class="code-block">{`import {
-  createHotkeys,
-  createHotkeyRecorder,
-  createHotkeyRegistrations,
-} from '@tanstack/solid-hotkeys'
-
-// Record a chord or a sequence of up to four chords
-const recorder = createHotkeyRecorder({
-  maxSteps: 4,
-  onRecord: (hotkey) => save(hotkey), // 'Mod+S' or ['G', 'G']
-})
-
-// Register chords and sequences together, with meta
-createHotkeys(() =>
-  shortcuts().map((s) => ({
-    hotkey: s.hotkey,
-    callback: () => handleAction(s.id),
-    options: {
-      meta: { name: s.name, description: s.description },
-    },
-  })),
-)
-
-// Read all registrations reactively
-const registrations = createHotkeyRegistrations()
-// registrations()[0].options.meta?.name → 'Save'
-// registrations()[0].triggerCount → 3`}</pre>
-        </section>
+        <ShortcutList />
+        <MaxSteps />
+        <CommitKeys />
+        <IdleTimeout />
+        <Validation />
+        <Conflicts />
       </main>
-      <TanStackDevtools plugins={[hotkeysDevtoolsPlugin()]} />
+
+      <TanStackDevtools plugins={devtoolsPlugins} />
     </div>
   )
 }
 
-// ---------------------------------------------------------------------------
-// Live registrations viewer using createHotkeyRegistrations
-// ---------------------------------------------------------------------------
-
-function RegistrationsViewer() {
-  const formatForDisplay = createFormatForDisplay()
-  const registrations = createHotkeyRegistrations()
-
-  return (
-    <section class="demo-section">
-      <h2>Live Registrations (createHotkeyRegistrations)</h2>
-      <p>
-        This table is rendered from <code>createHotkeyRegistrations()</code> — a
-        reactive view of every registered hotkey, chords and sequences. Progress
-        and trigger counts update in real-time.
-      </p>
-      <table class="registrations-table">
-        <thead>
-          <tr>
-            <th>Hotkey</th>
-            <th>Name</th>
-            <th>Description</th>
-            <th>Progress</th>
-            <th>Enabled</th>
-            <th>Triggers</th>
-          </tr>
-        </thead>
-        <tbody>
-          <For each={registrations()}>
-            {(reg) => (
-              <tr>
-                <td>
-                  <kbd>{formatForDisplay(reg.hotkey)}</kbd>
-                </td>
-                <td>{reg.options.meta?.name ?? '\u2014'}</td>
-                <td class="description-cell">
-                  {reg.options.meta?.description ?? '\u2014'}
-                </td>
-                <td>
-                  {reg.kind === 'sequence'
-                    ? `${reg.matchedStepCount}/${reg.hotkey.length}`
-                    : '\u2014'}
-                </td>
-                <td>
-                  <span
-                    class={
-                      reg.options.enabled !== false ? 'status-on' : 'status-off'
-                    }
-                  >
-                    {reg.options.enabled !== false ? 'yes' : 'no'}
-                  </span>
-                </td>
-                <td class="trigger-count">{reg.triggerCount}</td>
-              </tr>
-            )}
-          </For>
-          <Show when={registrations().length === 0}>
-            <tr>
-              <td colspan={6} class="hint">
-                No hotkeys registered
-              </td>
-            </tr>
-          </Show>
-        </tbody>
-      </table>
-    </section>
-  )
-}
-
-// ---------------------------------------------------------------------------
-// Shortcut list item with inline editing
-// ---------------------------------------------------------------------------
-
-function ShortcutListItem(props: {
-  shortcut: Shortcut
-  isEditing: boolean
-  draftName: string
-  draftDescription: string
-  onDraftNameChange: (value: string) => void
-  onDraftDescriptionChange: (value: string) => void
-  liveSteps: HotkeySequence
-  onEdit: () => void
-  onSave: () => void
-  onCancel: () => void
-  onDelete: () => void
-}) {
-  const formatForDisplay = createFormatForDisplay()
-  const heldKeys = createHeldKeys()
-  // Held modifiers in chord order, labeled for the platform
-  const heldModifierLabel = () =>
-    formatForDisplay(heldKeys().filter(isModifierKey).join('+') as Hotkey)
-
-  return (
-    <div class={`shortcut-item ${props.isEditing ? 'recording' : ''}`}>
-      <div class="shortcut-item-content">
-        <div class="shortcut-action">
-          {props.isEditing ? (
-            <div class="editing-fields">
-              <input
-                type="text"
-                class="edit-input edit-name"
-                value={props.draftName}
-                onInput={(e) => props.onDraftNameChange(e.currentTarget.value)}
-                placeholder="Shortcut name"
-              />
-              <input
-                type="text"
-                class="edit-input edit-description"
-                value={props.draftDescription}
-                onInput={(e) =>
-                  props.onDraftDescriptionChange(e.currentTarget.value)
-                }
-                placeholder="Description (optional)"
-              />
-            </div>
-          ) : (
-            <>
-              {props.shortcut.name || <span class="unnamed">Unnamed</span>}
-              <Show when={props.shortcut.description}>
-                <div class="shortcut-description">
-                  {props.shortcut.description}
-                </div>
-              </Show>
-            </>
-          )}
-        </div>
-        <div class="shortcut-hotkey">
-          {props.isEditing ? (
-            <div class="recording-indicator">
-              {props.liveSteps.length > 0 ? (
-                <span class="held-hotkeys">
-                  {formatForDisplay(props.liveSteps)}
-                </span>
-              ) : heldModifierLabel() ? (
-                <div class="held-hotkeys">
-                  <kbd>{heldModifierLabel()}</kbd>
-                </div>
-              ) : (
-                <span class="recording-text">Press chords, then Enter...</span>
-              )}
-            </div>
-          ) : props.shortcut.hotkey !== null ? (
-            <kbd>{formatForDisplay(props.shortcut.hotkey)}</kbd>
-          ) : (
-            <span class="no-shortcut">No shortcut</span>
-          )}
-        </div>
-      </div>
-      <div class="shortcut-actions">
-        {props.isEditing ? (
-          <>
-            <button type="button" onClick={props.onSave} class="save-button">
-              Save
-            </button>
-            <button
-              type="button"
-              onClick={props.onCancel}
-              class="cancel-button"
-            >
-              Cancel
-            </button>
-          </>
-        ) : (
-          <>
-            <button type="button" onClick={props.onEdit} class="edit-button">
-              Edit
-            </button>
-            <button
-              type="button"
-              onClick={props.onDelete}
-              class="delete-button"
-            >
-              Delete
-            </button>
-          </>
-        )}
-      </div>
-    </div>
-  )
-}
-
-const root = document.getElementById('root')!
 render(
   () => (
     <HotkeysProvider>
       <App />
     </HotkeysProvider>
   ),
-  root,
+  document.getElementById('root')!,
 )

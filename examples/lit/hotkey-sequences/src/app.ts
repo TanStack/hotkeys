@@ -1,9 +1,17 @@
-import { hotkey } from '@tanstack/lit-hotkeys'
+import {
+  FormatForDisplayController,
+  HotkeyController,
+  HotkeyRegistrationsController,
+  getHotkeyManager,
+  hotkey,
+} from '@tanstack/lit-hotkeys'
 import { LitElement, css, html, unsafeCSS } from 'lit'
 import { customElement, state } from 'lit/decorators.js'
 import appStyles from './index.css?raw'
-import type { HotkeyCallbackContext } from '@tanstack/lit-hotkeys'
 
+// Lit has no provider for default options, so there is no global `timeout`.
+// Set it on each sequence that needs a different one, as the Konami code
+// below does.
 @customElement('my-app')
 export class MyApp extends LitElement {
   static styles = [
@@ -25,225 +33,243 @@ export class MyApp extends LitElement {
     unsafeCSS(appStyles),
   ]
 
-  @state() private lastSequence: string | null = null
-  @state() private history: Array<string> = []
+  private formatForDisplay = new FormatForDisplayController(this)
+  private registrations = new HotkeyRegistrationsController(this)
 
-  private addToHistory(action: string) {
-    this.lastSequence = action
-    this.history = [...this.history.slice(-9), action]
+  @state() private lastCommand = 'none'
+  @state() private konamiCount = 0
+  @state() private helloEnabled = true
+  @state() private helloCount = 0
+  @state() private saveCount = 0
+  @state() private renameCount = 0
+  @state() private runTestsCount = 0
+
+  // An array is a sequence: press each step in order, within 1 second of the
+  // step before it. `['D', 'D']` and `['D', 'W']` share a first step, and the
+  // second key decides which one fires.
+  @hotkey(['G', 'G'])
+  goToTop() {
+    this.lastCommand = 'Go to top'
+  }
+
+  // A one-step array is a plain chord, the same as `'Shift+G'`.
+  @hotkey(['Shift+G'])
+  goToBottom() {
+    this.lastCommand = 'Go to bottom'
+  }
+
+  @hotkey(['D', 'D'])
+  deleteLine() {
+    this.lastCommand = 'Delete line'
+  }
+
+  @hotkey(['Y', 'Y'])
+  yankLine() {
+    this.lastCommand = 'Yank line'
+  }
+
+  @hotkey(['D', 'W'])
+  deleteWord() {
+    this.lastCommand = 'Delete word'
+  }
+
+  @hotkey(['C', 'I', 'W'])
+  changeInnerWord() {
+    this.lastCommand = 'Change inner word'
+  }
+
+  // Sequences only: allow 1.5 seconds between steps instead of the default
+  // 1 second. A longer gap clears the progress, and the next ArrowUp starts
+  // over.
+  @hotkey(['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'], { timeout: 1500 })
+  countKonami() {
+    this.konamiCount++
+  }
+
+  // Decorator options are fixed when the class is defined, so a sequence
+  // whose options read element state uses `HotkeyController` with an options
+  // function. The controller calls it again after each update.
+  // While `enabled` is false, the sequence stays registered but doesn't
+  // advance or fire, and H E L L O reach the page as plain keys. A sequence
+  // of letters counts as a character-key shortcut, so give users a way to
+  // turn it off.
+  private hello = new HotkeyController(
+    this,
+    ['H', 'E', 'L', 'L', 'O'],
+    () => this.helloCount++,
+    () => ({ enabled: this.helloEnabled }),
+  )
+
+  // A 5 second timeout leaves time to click Reset progress between the two
+  // presses of Z.
+  @hotkey(['Z', 'Z'], { timeout: 5000 })
+  saveAndQuit() {
+    this.saveCount++
+  }
+
+  // By default, a sequence whose first step types a character, such as
+  // `['G', 'G']`, doesn't advance while focus is in a text field.
+  // A sequence that starts with F2 still fires there, and the R that
+  // finishes it doesn't type into the field.
+  @hotkey(['F2', 'R'])
+  rename() {
+    this.renameCount++
+  }
+
+  // Each step is a chord. Shift can stay held between steps, and a Shift
+  // press on its own doesn't reset progress. `[KeyR]` and `[KeyT]` name
+  // physical keys, so the sequence fires on those positions on any layout.
+  @hotkey(['Shift+[KeyR]', 'Shift+[KeyT]'])
+  runTests() {
+    this.runTestsCount++
   }
 
   render() {
+    const formatForDisplay = this.formatForDisplay.format
+
+    // Every sequence's progress, from its registration. Show the one with the
+    // most steps matched. matchedStepCount is 0 when a sequence is idle, and
+    // resets on completion, a wrong key, or a timeout.
+    const pending = this.registrations.hotkeys
+      .filter((reg) => reg.kind === 'sequence')
+      .sort((a, b) => b.matchedStepCount - a.matchedStepCount)
+      .at(0)
+    const pendingKeys = pending?.matchedStepCount
+      ? formatForDisplay(pending.hotkey.slice(0, pending.matchedStepCount))
+      : 'none'
+
     return html`
       <div class="app">
         <header>
           <h1>Sequences with @hotkey</h1>
           <p>
-            Pass an array of chords to <code>@hotkey</code> to register a
-            multi-key sequence (like Vim commands). Keys must be pressed within
-            the timeout window (default: 1000ms).
+            Pass an array of chords to @hotkey to register a sequence, such as G
+            then G in Vim. Each key must follow the previous one within the
+            timeout.
           </p>
         </header>
 
         <main>
           <section class="demo-section">
-            <h2>Vim-Style Commands</h2>
+            <h2>Vim-style commands</h2>
             <table class="sequence-table">
               <thead>
                 <tr>
-                  <th>Sequence</th>
-                  <th>Action</th>
+                  <th>Keys</th>
+                  <th>Command</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><kbd>g</kbd> <kbd>g</kbd></td>
+                  <td><kbd>${formatForDisplay(['G', 'G'])}</kbd></td>
                   <td>Go to top</td>
                 </tr>
                 <tr>
-                  <td><kbd>G</kbd> (Shift+G)</td>
+                  <td><kbd>${formatForDisplay('Shift+G')}</kbd></td>
                   <td>Go to bottom</td>
                 </tr>
                 <tr>
-                  <td><kbd>d</kbd> <kbd>d</kbd></td>
+                  <td><kbd>${formatForDisplay(['D', 'D'])}</kbd></td>
                   <td>Delete line</td>
                 </tr>
                 <tr>
-                  <td><kbd>y</kbd> <kbd>y</kbd></td>
-                  <td>Yank (copy) line</td>
+                  <td><kbd>${formatForDisplay(['Y', 'Y'])}</kbd></td>
+                  <td>Yank line</td>
                 </tr>
                 <tr>
-                  <td><kbd>d</kbd> <kbd>w</kbd></td>
+                  <td><kbd>${formatForDisplay(['D', 'W'])}</kbd></td>
                   <td>Delete word</td>
                 </tr>
                 <tr>
-                  <td><kbd>c</kbd> <kbd>i</kbd> <kbd>w</kbd></td>
+                  <td><kbd>${formatForDisplay(['C', 'I', 'W'])}</kbd></td>
                   <td>Change inner word</td>
                 </tr>
               </tbody>
             </table>
+            <p role="status">Last command: ${this.lastCommand}</p>
           </section>
 
           <section class="demo-section">
-            <h2>Fun Sequences</h2>
-            <div class="fun-sequences">
-              <div class="sequence-card">
-                <h3>Konami Code (Partial)</h3>
-                <p><kbd>↑</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↓</kbd></p>
-                <span class="hint">Use arrow keys within 1.5 seconds</span>
-              </div>
-              <div class="sequence-card">
-                <h3>Side to Side</h3>
-                <p><kbd>←</kbd> <kbd>→</kbd> <kbd>←</kbd> <kbd>→</kbd></p>
-                <span class="hint">Arrow keys within 1.5 seconds</span>
-              </div>
-              <div class="sequence-card">
-                <h3>Spell It Out</h3>
-                <p>
-                  <kbd>h</kbd> <kbd>e</kbd> <kbd>l</kbd> <kbd>l</kbd>
-                  <kbd>o</kbd>
-                </p>
-                <span class="hint">Type "hello" quickly</span>
-              </div>
-            </div>
-          </section>
-
-          ${
-            this.lastSequence
-              ? html`
-                  <div class="info-box success">
-                    <strong>Triggered:</strong> ${this.lastSequence}
-                  </div>
-                `
-              : null
-          }
-
-          <section class="demo-section">
-            <h2>Input handling</h2>
+            <h2>Set the time between steps</h2>
             <p>
-              Sequences are not detected when typing in text inputs, textareas,
-              selects, or contenteditable elements. Button-type inputs (
-              <code>type="button"</code>, <code>submit</code>,
-              <code>reset</code>) still receive sequences. Focus the input below
-              and try <kbd>g</kbd> <kbd>g</kbd> or <kbd>h</kbd><kbd>e</kbd
-              ><kbd>l</kbd><kbd>l</kbd><kbd>o</kbd>
-              — nothing will trigger. Click outside to try again.
+              Press
+              <kbd
+                >${formatForDisplay([
+                  'ArrowUp',
+                  'ArrowUp',
+                  'ArrowDown',
+                  'ArrowDown',
+                ])}</kbd
+              >
+              with up to 1.5 seconds between keys.
             </p>
-            <input
-              type="text"
-              class="demo-input"
-              placeholder="Focus here – sequences won't trigger while typing..."
-            />
+            <p role="status">Konami code: ${this.konamiCount}</p>
           </section>
 
           <section class="demo-section">
-            <h2>Usage</h2>
-            <pre class="code-block">
-${`import { hotkey } from '@tanstack/lit-hotkeys'
-
-class VimEditor extends LitElement {
-  // Basic sequence
-  @hotkey(['G', 'G'])
-  goToTop() {
-    window.scrollTo(0, 0)
-  }
-
-  // With custom timeout (1.5 seconds)
-  @hotkey(
-    ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'],
-    { timeout: 1500 }
-  )
-  activateCheatMode() {
-    // ...
-  }
-
-  // Three-key sequence
-  @hotkey(['C', 'I', 'W'])
-  changeInnerWord() {
-    // ...
-  }
-}`}</pre>
+            <h2>Turn a sequence on and off</h2>
+            <label>
+              <input
+                type="checkbox"
+                .checked=${this.helloEnabled}
+                @change=${(event: Event) =>
+                  (this.helloEnabled = (
+                    event.target as HTMLInputElement
+                  ).checked)}
+              />
+              Enable the hello sequence
+            </label>
+            <p>
+              Type <kbd>${formatForDisplay(['H', 'E', 'L', 'L', 'O'])}</kbd>.
+            </p>
+            <p role="status">Hello: ${this.helloCount}</p>
           </section>
 
-          ${
-            this.history.length > 0
-              ? html`
-                  <section class="demo-section">
-                    <h2>History</h2>
-                    <ul class="history-list">
-                      ${this.history.map((item) => html`<li>${item}</li>`)}
-                    </ul>
-                    <button @click=${() => (this.history = [])}>
-                      Clear History
-                    </button>
-                  </section>
-                `
-              : null
-          }
+          <section class="demo-section">
+            <h2>Show and reset progress</h2>
+            <p>
+              Press <kbd>${formatForDisplay('Z')}</kbd> once, then reset before
+              the second <kbd>${formatForDisplay('Z')}</kbd>. Any other sequence
+              in progress shows here too.
+            </p>
+            <!-- A click isn't a key press, so it can't cancel a sequence the
+                 way a wrong key does. resetSequenceProgress clears every
+                 sequence in progress. -->
+            <button
+              type="button"
+              @click=${() => getHotkeyManager().resetSequenceProgress()}
+            >
+              Reset progress
+            </button>
+            <p role="status">
+              Pending: ${pendingKeys}, Save and quit: ${this.saveCount}
+            </p>
+          </section>
 
-          <p class="hint">Press <kbd>Escape</kbd> to clear history</p>
+          <section class="demo-section">
+            <h2>Typing in a text field</h2>
+            <p>
+              Type <kbd>${formatForDisplay(['G', 'G'])}</kbd> in the field: it
+              types text and doesn't go to top. Press
+              <kbd>${formatForDisplay(['F2', 'R'])}</kbd> in the field to
+              rename.
+            </p>
+            <label> Notes <input type="text" class="demo-input" /> </label>
+            <p role="status">Rename: ${this.renameCount}</p>
+          </section>
+
+          <section class="demo-section">
+            <h2>Hold Shift between steps</h2>
+            <p>
+              Press
+              <kbd>${formatForDisplay(['Shift+[KeyR]', 'Shift+[KeyT]'])}</kbd>.
+              Shift can stay down between the two keys.
+            </p>
+            <p role="status">Run tests: ${this.runTestsCount}</p>
+          </section>
         </main>
       </div>
     `
-  }
-
-  // ============================================================================
-  // Sequences
-  // ============================================================================
-
-  @hotkey(['G', 'G'])
-  private _gg() {
-    this.addToHistory('gg → Go to top')
-  }
-
-  @hotkey(['Shift+G'])
-  private _shiftG() {
-    this.addToHistory('G → Go to bottom')
-  }
-
-  @hotkey(['D', 'D'])
-  private _dd() {
-    this.addToHistory('dd → Delete line')
-  }
-
-  @hotkey(['Y', 'Y'])
-  private _yy() {
-    this.addToHistory('yy → Yank (copy) line')
-  }
-
-  @hotkey(['D', 'W'])
-  private _dw() {
-    this.addToHistory('dw → Delete word')
-  }
-
-  @hotkey(['C', 'I', 'W'])
-  private _ciw() {
-    this.addToHistory('ciw → Change inner word')
-  }
-
-  @hotkey(['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'], {
-    timeout: 1500,
-  })
-  private _konami() {
-    this.addToHistory('↑↑↓↓ → Konami code (partial)')
-  }
-
-  @hotkey(['ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight'], {
-    timeout: 1500,
-  })
-  private _sideToSide() {
-    this.addToHistory('←→←→ → Side to side!')
-  }
-
-  @hotkey(['H', 'E', 'L', 'L', 'O'])
-  private _hello() {
-    this.addToHistory('hello → Hello World!')
-  }
-
-  @hotkey('Escape')
-  private _escape(_event: KeyboardEvent, _ctx: HotkeyCallbackContext) {
-    this.lastSequence = null
-    this.history = []
   }
 }
 
