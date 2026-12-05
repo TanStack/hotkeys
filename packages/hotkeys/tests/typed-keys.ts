@@ -1,10 +1,11 @@
-import { LOGICAL_ONLY_NAMED_KEYS, SHARED_NAMED_KEYS } from '../src/_constants'
 import type {
   EditingKey,
   FunctionKey,
   LetterKey,
+  LogicalOnlyNamedKey,
   NavigationKey,
   NumberKey,
+  SharedNamedKey,
   SymbolKey,
 } from '../src'
 
@@ -53,6 +54,24 @@ export const SYMBOL_KEY_NAMES = names<SymbolKey>({
   ':': 0, '"': 0, '<': 0, '>': 0, '~': 0,
 })
 
+// prettier-ignore
+export const SHARED_NAMED_KEY_NAMES = names<SharedNamedKey>({
+  CapsLock: 0, ContextMenu: 0, Convert: 0, KanaMode: 0, NonConvert: 0, Help: 0,
+  Insert: 0, NumLock: 0, ScrollLock: 0, Pause: 0, BrowserBack: 0,
+  BrowserFavorites: 0, BrowserForward: 0, BrowserHome: 0, BrowserRefresh: 0,
+  BrowserSearch: 0, BrowserStop: 0, LaunchMail: 0, MediaPlayPause: 0,
+  MediaStop: 0, MediaTrackNext: 0, MediaTrackPrevious: 0, AudioVolumeDown: 0,
+  AudioVolumeMute: 0, AudioVolumeUp: 0, Again: 0, Copy: 0, Cut: 0, Find: 0,
+  Open: 0, Paste: 0, Props: 0, Select: 0, Undo: 0, Hiragana: 0, Katakana: 0,
+})
+
+// prettier-ignore
+export const LOGICAL_ONLY_NAMED_KEY_NAMES = names<LogicalOnlyNamedKey>({
+  Clear: 0, Cancel: 0, LaunchApplication1: 0, LaunchApplication2: 0,
+  LaunchMediaPlayer: 0, HangulMode: 0, HanjaMode: 0, Zenkaku: 0, Hankaku: 0,
+  ZenkakuHankaku: 0,
+})
+
 /**
  * Every logical key the hotkey types accept by name: letters, digits, function
  * keys, navigation, editing, punctuation, and the other named keys.
@@ -64,6 +83,23 @@ export const TYPED_KEYS: ReadonlyArray<string> = [
   ...NAVIGATION_KEY_NAMES,
   ...EDITING_KEY_NAMES,
   ...SYMBOL_KEY_NAMES,
-  ...SHARED_NAMED_KEYS,
-  ...LOGICAL_ONLY_NAMED_KEYS,
+  ...SHARED_NAMED_KEY_NAMES,
+  ...LOGICAL_ONLY_NAMED_KEY_NAMES,
+]
+
+/**
+ * Named keys the types leave out, because the operating system or the
+ * keyboard firmware handles them before a page sees them. Hotkeys with them
+ * still match at runtime, so event tests keep them. Each is both a key name
+ * and a code name. The logical-only Standby is left out of the types too.
+ */
+export const OS_HANDLED_KEYS: ReadonlyArray<string> = [
+  'Fn',
+  'FnLock',
+  'PrintScreen',
+  'Eject',
+  'Power',
+  'WakeUp',
+  'Hyper',
+  'Super',
 ]

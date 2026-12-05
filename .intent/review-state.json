@@ -2021,14 +2021,16 @@
       "evidence": ["Changed files: docs/framework/vue/reference/index.md"]
     },
     "source:docs/reference/index.md": {
-      "fingerprint": "db27080d5b22cacfab9c6e0bb5e838919b1eb7981ef28d6c8c87853a516846ab",
+      "fingerprint": "daa6b34bf85ad964863c4df78ba104d1cb1efa5bd91e03b1b2c145e6c8edae81",
       "snapshot": {
-        "docs/reference/index.md": "7e4c8d34b3792b28188fcec536cdc587e0de8b16603423987968ed22377d0974"
+        "docs/reference/index.md": "f222f3378006214324448c1020e0e01f5b79bd6a758e27e6a53346290bb436d0"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
-      "evidence": ["Changed files: docs/reference/index.md"]
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
+      "outcome": "no-change",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
+      "evidence": [
+        "Changed: docs/reference/index.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
+      ]
     },
     "source:docs/reference/type-aliases/HotkeyRegistrationStatus.md": {
       "fingerprint": "7d9c38af4202d02aa3914a1aba3cf39e6272c466d21d69feb2e20a8bdd869101",
@@ -6097,14 +6099,16 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:packages/hotkeys/tests/key-tables.test.ts": {
-      "fingerprint": "f962e6c6d44da554fbc725ec4d73ab29ce3a13fbe4a2beda639b1662e2c5b562",
+      "fingerprint": "412dfb129e22bce5664b1e15eeda6fe095daf763a179a159c408598c8e45bd3c",
       "snapshot": {
-        "packages/hotkeys/tests/key-tables.test.ts": "50101bf18757a0598f55512198bb3d71d529d164480d0500cd4a5bea9cdb2760"
+        "packages/hotkeys/tests/key-tables.test.ts": "cc52a7ee2dd7046ffb735618484be6dec03f568d2a858eefa3908137eaf3b1b5"
       },
-      "head": "f8a1f08596e7712addb6d514c7771fa61b78ca7e",
-      "outcome": "out-of-scope",
-      "reason": "Test code for the macOS Option and Cmd+Shift matching rules, AltGr in sequences, and the removed key Sets; it carries no guidance for library users.",
-      "evidence": ["packages/hotkeys/tests/key-tables.test.ts"]
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
+      "outcome": "no-change",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/key-tables.test.ts at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
+      ]
     },
     "source:docs/framework/alpine/guides/formatting-display.md": {
       "fingerprint": "698cd93fc800dd499434a7cc83b7ebfe60ea87942f9b7cb0173a7548cd45c00d",
@@ -6635,14 +6639,16 @@
       ]
     },
     "source:packages/hotkeys/tests/key-coverage.test.ts": {
-      "fingerprint": "d7d20f11eab2618f750ce752f7a1cdce5e9d655d0802111d5563abf8566f1079",
+      "fingerprint": "e74dc1f76bd5965225ce2904dc36d3cfdea3e5060642a4db63c8621b7a21352d",
       "snapshot": {
-        "packages/hotkeys/tests/key-coverage.test.ts": "0c28ab8d800fd4b4c47a82b4391c48a7d73cb7713626e8ad186c65d22bd916c1"
+        "packages/hotkeys/tests/key-coverage.test.ts": "8f1fc7edc491cee6a0a5ab8a05c90cda070ea4625337cbed7520947fae0be23d"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
-      "outcome": "out-of-scope",
-      "reason": "Test change; it describes no library behavior the guidance covers.",
-      "evidence": ["packages/hotkeys/tests/key-coverage.test.ts"]
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
+      "outcome": "no-change",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/key-coverage.test.ts at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
+      ]
     },
     "source:packages/hotkeys/tests/parse.test.ts": {
       "fingerprint": "e985728896fb8eda177277fe131aa051010f987aef744fdcf07a4ac08892a628",
@@ -6655,14 +6661,16 @@
       "evidence": ["packages/hotkeys/tests/parse.test.ts"]
     },
     "source:packages/hotkeys/tests/typed-behavior.test.ts": {
-      "fingerprint": "57213f4b24f2c77e252520ceed786890eccb3fa60ac04869f371defc39703a8a",
+      "fingerprint": "673a6f5599c8ee88e68edb0b8e8b77a9e3b69564a77d9a9ab7d101f40527e4d9",
       "snapshot": {
-        "packages/hotkeys/tests/typed-behavior.test.ts": "52d64e68db21e9684e82aa00fbf27c4aa039fd5f4fa58db72533ee0b61606ced"
+        "packages/hotkeys/tests/typed-behavior.test.ts": "fad0ad9ce98e5c4542ddc2fe6d1815aba988568b071943d7a9f5b4a491bd3c4d"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
+      "outcome": "no-change",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/typed-behavior.test.ts at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
+      ]
     },
     "source:packages/hotkeys/tests/unified-hotkeys.test.ts": {
       "fingerprint": "5376b7825f3808e4a1c5dffa2e97f5ca8ab40da61d416fbc198f4f4253e2f93f",
@@ -11785,27 +11793,27 @@
       ]
     },
     "source:docs/reference/type-aliases/PhysicalKeyCode.md": {
-      "fingerprint": "90cccb1c270ddcb09099c1125c5d991cb033f75a5b66f872395e729ded30a62d",
+      "fingerprint": "c89cd40630fb76e4ea6d8bd761e455810efd9e146b78211ac2e726ad2213ccfe",
       "snapshot": {
-        "docs/reference/type-aliases/PhysicalKeyCode.md": "1a897492090aaa5e39257cd76de469af390faa4ec4a0ec6453aa4d77a55b001b"
+        "docs/reference/type-aliases/PhysicalKeyCode.md": "8ed1891f5e3f899f765e349f32df4dd7eced5ebb9e54a62c883f714253cbd749"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/PhysicalKeyCode.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: docs/reference/type-aliases/PhysicalKeyCode.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:packages/hotkeys/src/key.types.ts": {
-      "fingerprint": "b1b0cbdaf2c5a6707400cf7da41d54d24fabf1c39dd8d864bba3d807b39cb2a4",
+      "fingerprint": "24f795d6b0e4bc48d244352f8833fd6fc27fe98603b7832ec730538ac5751fd7",
       "snapshot": {
-        "packages/hotkeys/src/key.types.ts": "8306cba73c73082fd0fd7a8106c015a9a5eac33258f79cdd60418a0fd365ab53"
+        "packages/hotkeys/src/key.types.ts": "19e05661815b56051981fc1000e2253bcc22f99c9f4d8c7e1b2e6c9607a7edc7"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "Changed: packages/hotkeys/src/key.types.ts at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: packages/hotkeys/src/key.types.ts at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:packages/hotkeys/src/parse.ts": {
@@ -13185,15 +13193,15 @@
       ]
     },
     "source:docs/reference/interfaces/NormalizedKeyboardEvent.md": {
-      "fingerprint": "1b28e832e0c7a5a7c22dbe86fa256e64582d9177ff11f314d06ea4d617f8707f",
+      "fingerprint": "d638b19ec8095045428bab87020b0d13f9e38244ea2652866c29724cbda4f74d",
       "snapshot": {
-        "docs/reference/interfaces/NormalizedKeyboardEvent.md": "8502629898143150d3d8ea9f8498008e93ac48db5ce7a8a3b6abc30f02b5a719"
+        "docs/reference/interfaces/NormalizedKeyboardEvent.md": "920b6046fac116b268fcc9158ddd4aeb5b60d7dd1b94c5584fe5385949e0dcaf"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "Changed: docs/reference/interfaces/NormalizedKeyboardEvent.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: docs/reference/interfaces/NormalizedKeyboardEvent.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:docs/reference/interfaces/ParsedModifiers.md": {
@@ -13221,15 +13229,15 @@
       ]
     },
     "source:docs/reference/type-aliases/CanonicalModifier.md": {
-      "fingerprint": "88aef4a00efdf11afa62c5d9f54e42bef87b44dec78e2d48e82dc2f0034d01f7",
+      "fingerprint": "bba4572e1f9798676b922901e004146d5fd89194676d2a60583017a730949a43",
       "snapshot": {
-        "docs/reference/type-aliases/CanonicalModifier.md": "613879bc9bdc00da8a095a081c1510d680b7ae4ff3644b525ed37f9ec6ceeb4f"
+        "docs/reference/type-aliases/CanonicalModifier.md": "4733f93d6e20858249b5969c649f29855db17aa186d3267235bbb02c5b9e4da1"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/CanonicalModifier.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:docs/reference/type-aliases/ConflictBehavior.md": {
@@ -13245,15 +13253,15 @@
       ]
     },
     "source:docs/reference/type-aliases/EditingKey.md": {
-      "fingerprint": "921017e628641f44027203767f3750871a654eeb9f831863d7ad6da23aaec62a",
+      "fingerprint": "344778a50d81b54ddbc8f15201b0bb3cfc39fd818ba465eed3333a815f69c046",
       "snapshot": {
-        "docs/reference/type-aliases/EditingKey.md": "201290fffa620d076af15a690db69a25525c6ab4b1a07640f476822340ed95ca"
+        "docs/reference/type-aliases/EditingKey.md": "2c46eb07147736d6c639c34c802a625a105aa9fabdf8963ee113e43d28308939"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/EditingKey.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:docs/reference/type-aliases/FourModifierHotkeyChord.md": {
@@ -13269,15 +13277,15 @@
       ]
     },
     "source:docs/reference/type-aliases/FunctionKey.md": {
-      "fingerprint": "13db0c6160eaebcf7c30fd65283a9292b1ceb0077278023bdb5c4506a7407305",
+      "fingerprint": "593b649ec4a657b8242bbf471d6fcea4da65b43c919bde3f277a66e31ef581fd",
       "snapshot": {
-        "docs/reference/type-aliases/FunctionKey.md": "55fa8c427219af4b575795bad9508400f0ca513300bf7f955899096adab562d8"
+        "docs/reference/type-aliases/FunctionKey.md": "1de185ea63eb901c45d9c75370039abcf78ac70e06b375e289c9541e7d14ddbe"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/FunctionKey.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:docs/reference/type-aliases/Hotkey.md": {
@@ -13353,87 +13361,87 @@
       ]
     },
     "source:docs/reference/type-aliases/IndividualKey.md": {
-      "fingerprint": "df99f899907ca1bbf5a61160583d2d38dfeea624f812f08d9a9a3f9fc40ffeac",
+      "fingerprint": "b37017bfa1669e0b4d032e93de49276b26612d861251048cd758c64440c06226",
       "snapshot": {
-        "docs/reference/type-aliases/IndividualKey.md": "342d644c64e37120360deebe7add736e570435cd4c99c3a5f9d5d65d8581da62"
+        "docs/reference/type-aliases/IndividualKey.md": "898d64c96014b5fa6a86dbf67f18c808766705636042a75b17768489ade9ce31"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/IndividualKey.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: docs/reference/type-aliases/IndividualKey.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:docs/reference/type-aliases/Key.md": {
-      "fingerprint": "ea684e140c8c0935efa3248c62ec28b0bf6a023446bd06549e8fca5e9b2e6619",
+      "fingerprint": "a24adff39b3bb239cbc9d659bd1c2af566da6ba117ba71f3555a0becded391c7",
       "snapshot": {
-        "docs/reference/type-aliases/Key.md": "4967f2c4de8497014b032c97118900f367390976173ccef77713f029f6feea0f"
+        "docs/reference/type-aliases/Key.md": "35610714c12e2ca31ec34b07b32a08cd6d3ff5fa6ceaee96f3ccbdcfe1e52295"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/Key.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: docs/reference/type-aliases/Key.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:docs/reference/type-aliases/LetterKey.md": {
-      "fingerprint": "d882d2f62052f23b150755b37311862ea25a160413ad09d662a666f08e54e30b",
+      "fingerprint": "2879e49816fd9fc127e779312d25f9371ac64a3b4c2805ee4cd21b70fd8dfd1d",
       "snapshot": {
-        "docs/reference/type-aliases/LetterKey.md": "3a5afb44356f00e7311367c6c27bce7946ba3bf2691c51ce7b45d5bffcc4c79f"
+        "docs/reference/type-aliases/LetterKey.md": "65bd2f1dd5dfa315298d2ef9720fa2ab445e88cd0b88d0656a116f863eb86bf5"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/LetterKey.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:docs/reference/type-aliases/LogicalKey.md": {
-      "fingerprint": "e984407f5a2c8f491771ad34421a2c1e97ee2b3f7321e9f83cf06cf3feba3e4c",
+      "fingerprint": "1d41d1aedff06a387bbdc4e6eea684174f30566f2db35be7edc97af51ae2b31d",
       "snapshot": {
-        "docs/reference/type-aliases/LogicalKey.md": "7f0f9c6c87ea0ab64a7612b3546892a9fc11f56607000cd5535ecb096f2e87da"
+        "docs/reference/type-aliases/LogicalKey.md": "444a6e4ea8f9abe2726b0dcb4c4bcb28bc13d6c5df62ae859c3b40e875adc2d0"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/LogicalKey.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: docs/reference/type-aliases/LogicalKey.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:docs/reference/type-aliases/Modifier.md": {
-      "fingerprint": "0e994ab8552e5c51046e8419ebbceeaadc5e062d99e35015b39f88079fb69059",
+      "fingerprint": "9a3bfa50b5a654c96463396a6ab7d12e45d9542e9f4bc157a83dcce0c9023d94",
       "snapshot": {
-        "docs/reference/type-aliases/Modifier.md": "e2a9ca36ac391112e06c0bab92c4dc1361f41bb2e51894c2dffa65dd3b50e421"
+        "docs/reference/type-aliases/Modifier.md": "facdabba0cdc261778126d5de931fd621b50ef305c56fae96ce571a4a65c9d0f"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/Modifier.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:docs/reference/type-aliases/NamedKey.md": {
-      "fingerprint": "7a58bf9b38b69024f0822b0dd67222545c6ae65c6a9a15d87e01f08845dcaea3",
+      "fingerprint": "69906ea92d057c53d445cf59e9372139b9d8ffb0ffce0ac1a906b0571568d119",
       "snapshot": {
-        "docs/reference/type-aliases/NamedKey.md": "2f6d4be51adf9a01c4af27f2c60df78e262193607913e9712d21cb42e737ca55"
+        "docs/reference/type-aliases/NamedKey.md": "0ccedd6a5b02fefe7bacc454d1c1d463ad2468226abed2ac8f6c74c893cb0b8e"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/NamedKey.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:docs/reference/type-aliases/NavigationKey.md": {
-      "fingerprint": "760daa0e9908872dd026ae68206748643a2c91618067caa18ee9d2589daa5d25",
+      "fingerprint": "bf8b9a101eafc56326b22d500350c5dbcd3b2783749c36c8a384d4f6133cf289",
       "snapshot": {
-        "docs/reference/type-aliases/NavigationKey.md": "78bf2cc7751ba0d994c19292413e4d7743e3a883a3c336caf8c009c9b233be36"
+        "docs/reference/type-aliases/NavigationKey.md": "e18d7c160da425173201c205a5ccbf378dda02a73b802d89aa86a6fd52283f82"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/NavigationKey.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:docs/reference/type-aliases/NonPunctuationKey.md": {
@@ -13449,15 +13457,15 @@
       ]
     },
     "source:docs/reference/type-aliases/NumberKey.md": {
-      "fingerprint": "b371a48e358cb8399ca7615c7d18dabffcf378493d2effb7f41e50f8b7ecc4af",
+      "fingerprint": "33233b1322e26abd1a71b333fe4bd5996454f906f66aa9d1e13016582ee675aa",
       "snapshot": {
-        "docs/reference/type-aliases/NumberKey.md": "073ebdbf1a58d53f688a2932e1d47cb4f2a926497cc5edc707442fd6ced2fdda"
+        "docs/reference/type-aliases/NumberKey.md": "1978c35577253998de5e5dd87927ef68411e7fd87d4719ebf0cbea60abfdc2a5"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/NumberKey.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:docs/reference/type-aliases/ParsedHotkeyChord.md": {
@@ -13473,15 +13481,15 @@
       ]
     },
     "source:docs/reference/type-aliases/PhysicalKey.md": {
-      "fingerprint": "a612b211607d95f0abc505910bd66843bba662816ae8500f50353519500a7a28",
+      "fingerprint": "bd7d7682033de4b19ce7e85c286acb28a9d8f02606ec19fa84b50b10623baecb",
       "snapshot": {
-        "docs/reference/type-aliases/PhysicalKey.md": "bf02cfa9ec15558fb140a3557488bfcf7696098165540ac60723cbdc5e571cc4"
+        "docs/reference/type-aliases/PhysicalKey.md": "16ebb13e2be13233353ad01dcf106f3b1c57f314ea84f33abd1849b0d7c7d7d6"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/PhysicalKey.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: docs/reference/type-aliases/PhysicalKey.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:docs/reference/type-aliases/PunctuationKey.md": {
@@ -18924,14 +18932,16 @@
       "evidence": ["packages/hotkeys/tests/invariants/event-fuzz.test.ts"]
     },
     "source:packages/hotkeys/tests/invariants/fixtures.ts": {
-      "fingerprint": "c208b93d176cd8dda42d811bd554ca749eaa175c0343ea99b4778d1357df7862",
+      "fingerprint": "d16869f2d8a8f062539cad1235e717de2925bdd1b47c77f2eeeead2e2a4865f6",
       "snapshot": {
-        "packages/hotkeys/tests/invariants/fixtures.ts": "cf2dc51845325b3d254107786f47c478f0e35f0cdd874284f046246a5395e385"
+        "packages/hotkeys/tests/invariants/fixtures.ts": "5e696f93500ff6af9a0cc6864ff4bf9f7cb1bc7ab6c8d4e60a3e4c91a681feb8"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
-      "outcome": "out-of-scope",
-      "reason": "Test change; it describes no library behavior the guidance covers.",
-      "evidence": ["packages/hotkeys/tests/invariants/fixtures.ts"]
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
+      "outcome": "no-change",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/invariants/fixtures.ts at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
+      ]
     },
     "source:packages/hotkeys/tests/invariants/matching.test.ts": {
       "fingerprint": "3e9fb894f4d64a435b9d03bf62c968d14ce2bd200e10603d33ee73f5095bd43d",
@@ -19812,14 +19822,16 @@
       ]
     },
     "source:packages/hotkeys/tests/typed-keys.ts": {
-      "fingerprint": "59f61e65628c5bec09da06a6f2b3371e7dce9d278b7deff017f8ea02b85b2c95",
+      "fingerprint": "0804b17f9e20eb04d6e2a0854d7fc7d3eea76b340521046c845ea135c2152c13",
       "snapshot": {
-        "packages/hotkeys/tests/typed-keys.ts": "05beb9a58b3348d11df4f8653372b15ba48506e46a4ac1225a71178a48c2270a"
+        "packages/hotkeys/tests/typed-keys.ts": "24f99877af64ea6dfd1627be07fd6f4435c22352b5a3340bae8784f99e419b97"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
+      "outcome": "no-change",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/typed-keys.ts at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
+      ]
     },
     "source:packages/hotkeys/tests/app-hotkeys-type-performance.test.ts": {
       "fingerprint": "9c38573cbeab2346e2cef5395905c1974dfc32ea5bf2ad8d3eaaf9f7b7a32e72",
@@ -21303,15 +21315,15 @@
       ]
     },
     "source:docs/reference/interfaces/KeyIdentity.md": {
-      "fingerprint": "b2793d66f948c8e32478a94c66f841ac8a954c5c31b54c84779a887c77d9ae6f",
+      "fingerprint": "323e91ca0a6555957d3b08f99a5ee699bed6c97526a143c4713b47a14dfef6c0",
       "snapshot": {
-        "docs/reference/interfaces/KeyIdentity.md": "24505ae62627ca51a041ec07b975906926846ce8caf904141fd2370cc896bbcc"
+        "docs/reference/interfaces/KeyIdentity.md": "60ec74e05b717a27b2c82fe533cf5f37406cdf1d3a68f94670e802bd067d2193"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "Changed: docs/reference/interfaces/KeyIdentity.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: docs/reference/interfaces/KeyIdentity.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:docs/reference/type-aliases/HotkeyCommonOptions.md": {
@@ -21361,15 +21373,15 @@
       ]
     },
     "source:docs/reference/type-aliases/ResolvableModifier.md": {
-      "fingerprint": "08429fa072a8e582d5e0730b42d034a4dd771e14bcc1094a28a503d355255c06",
+      "fingerprint": "fcb4596a0b2b6fea6a50fc233100d68908142fd1c1c40254655601e6cce29489",
       "snapshot": {
-        "docs/reference/type-aliases/ResolvableModifier.md": "86dfdb7d7e869ca716b8c3922ce58f3fd235981a171a6f695517a2ae6479e5dd"
+        "docs/reference/type-aliases/ResolvableModifier.md": "75ae6b3d2a8ba25acdbac599bc50fab958a81be070385de5a75c7a6351f0cb7f"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/ResolvableModifier.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:examples/svelte/create-hotkey-recorder-sequences/src/types.ts": {
@@ -21978,15 +21990,15 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/type-aliases/LayoutKey.md": {
-      "fingerprint": "7b9c6896da47fc288651ae722a8681c6f60e6e417c7726479d1cafe8f52e1187",
+      "fingerprint": "0eea7eebadaf327290316a31e4997ba94fc827c070d27a388c1e7eb8a31f9a72",
       "snapshot": {
-        "docs/reference/type-aliases/LayoutKey.md": "3ccd15e4568835abacc575f94e78691e12b989e0096b331ca50830e062c37dd5"
+        "docs/reference/type-aliases/LayoutKey.md": "01580a2d6f072dc44ac80cadc17324379bc331bd32326028d1e87e6a87e51a5d"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/LayoutKey.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: docs/reference/type-aliases/LayoutKey.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:docs/reference/type-aliases/LithuanianKeys.md": {
@@ -24543,14 +24555,16 @@
       "evidence": ["packages/hotkeys-devtools/tests/scopes.test.ts"]
     },
     "source:packages/hotkeys/src/_constants.ts": {
-      "fingerprint": "e93c3fbf892b223519c4b2dd925f18d2316f61325ac6e6bb1f4f16faa281d055",
+      "fingerprint": "7a4c899dbcf7bb7b6f1fd8143e6c2f5ce48b6ba6bd17a5525d96a355068355e9",
       "snapshot": {
-        "packages/hotkeys/src/_constants.ts": "46d87732561d2fd1e223a6d32926ef685f3d203d41a3581e639c99b9e3442b06"
+        "packages/hotkeys/src/_constants.ts": "3528d063d056ca8d826040db307208b5d1c67ae7e7f3d3bd4a852d1600059156"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Internal change: the private constants move or the character-key classification behind suspendCharacterKeys. The core skill covers the public behavior.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
+      "evidence": [
+        "Changed: packages/hotkeys/src/_constants.ts at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
+      ]
     },
     "source:packages/hotkeys/tests/character-keys.test.ts": {
       "fingerprint": "e35b926e1ec64804b135950d1b9fe0ba190d0ccf1cea9566320a51dff50d5d7f",
@@ -26161,39 +26175,39 @@
       ]
     },
     "source:docs/reference/type-aliases/NonSymbolKey.md": {
-      "fingerprint": "f15fc7d8bc93a5ebc7a1afb016c9ec56616f54da876bfe4c2ea69958175573a7",
+      "fingerprint": "eca44155ab6766085a5e6e8a3ab77e89e9deea1960e047b999bc65a1de990a45",
       "snapshot": {
-        "docs/reference/type-aliases/NonSymbolKey.md": "ceb82729277c1e350ecf5a7e89897ff7675ff2169f6c307075512842f7dffc23"
+        "docs/reference/type-aliases/NonSymbolKey.md": "03d342e529945fca071a4377ebc4cf258700828fe2b1c43cf1719dd9b0a0d7bd"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/NonSymbolKey.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:docs/reference/type-aliases/ShiftableKey.md": {
-      "fingerprint": "645c729eddadeeda0dbe5796aea91ac83b888026b3e3169d9ca277dcb6c49752",
+      "fingerprint": "7a29ea2a7844eab9198a653bbb18fe5e35ad7c565f765f7bbf2b7df9052f7c21",
       "snapshot": {
-        "docs/reference/type-aliases/ShiftableKey.md": "e0c18611bdfaf29de9d3c42d97803e495d0584087a5c738e3cd828e030390c8f"
+        "docs/reference/type-aliases/ShiftableKey.md": "a6056d34c9fc38ba3457442cc6023046ef1eb61f95f24299925bc959b2e43d02"
       },
-      "head": "358865838ab2319a2e1abb0464d47fd4315f92dd",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Hotkey string types reject Shift with a symbol again, and the deprecated PunctuationKey and NonPunctuationKey names are removed, which returns the source to its 0.41.0 state. The skills already describe this rule, so no skill text changes. The reference pages are regenerated from the type changes.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/ShiftableKey.md at 358865838ab2319a2e1abb0464d47fd4315f92dd"
+        "Changed: docs/reference/type-aliases/ShiftableKey.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:docs/reference/type-aliases/SymbolKey.md": {
-      "fingerprint": "6eb0c65d5287bc7de62a7f046f188eefb1d8eca9669aaacb9296f1f7d9564f08",
+      "fingerprint": "bb5220bdab3b9715cc6d7ffcf48e5d458fda7e5f45872e444603ce46e68d1d3a",
       "snapshot": {
-        "docs/reference/type-aliases/SymbolKey.md": "1366a8081dddeaea7462a2144071920b6debf7e2a6d6d9b34ecc4da04b1b348e"
+        "docs/reference/type-aliases/SymbolKey.md": "965e989f1f97aa03cafa6fcf1b9a11f23ffe1fad9213c76f22cec4a858c69c71"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
       "outcome": "no-change",
-      "reason": "Generated reference docs regenerated from source comments after key.types.ts changed.",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
       "evidence": [
-        "pnpm generate-docs; ShiftableKey.md now says custom key-set keys such as Arabic ا go with Shift."
+        "Changed: docs/reference/type-aliases/SymbolKey.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     },
     "source:packages/hotkeys/tests/shift-chord-types.test.ts": {
@@ -30184,6 +30198,42 @@
       "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
       "evidence": [
         "Changed: examples/vue/useHotkeys/src/index.ts at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+      ]
+    },
+    "source:docs/reference/type-aliases/LogicalOnlyNamedKey.md": {
+      "fingerprint": "bdfc7211c0676b137a41d77cb12987be0a8b8bfb6f04713c333628509727e3fb",
+      "snapshot": {
+        "docs/reference/type-aliases/LogicalOnlyNamedKey.md": "09ccc10a58fe88687f15190bf626c93ca0fd4716295a1c4b698f10bc69822c6d"
+      },
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
+      "outcome": "no-change",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
+      "evidence": [
+        "Changed: docs/reference/type-aliases/LogicalOnlyNamedKey.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
+      ]
+    },
+    "source:docs/reference/type-aliases/SharedNamedKey.md": {
+      "fingerprint": "fc05cf98ad2bd31248eb6e3c02329201f115327b1864b1fa91b9b2474b0a693d",
+      "snapshot": {
+        "docs/reference/type-aliases/SharedNamedKey.md": "03b0a6c46b16704a1146ecb9060302cbf62b2af49f11f8258db308d9d3523f2d"
+      },
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
+      "outcome": "no-change",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
+      "evidence": [
+        "Changed: docs/reference/type-aliases/SharedNamedKey.md at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
+      ]
+    },
+    "source:packages/hotkeys/tests/os-key-types.test.ts": {
+      "fingerprint": "82286b83d4781fd5a77cbb496ec9c70f8d178324dc3394c8ed86f8468712dcd1",
+      "snapshot": {
+        "packages/hotkeys/tests/os-key-types.test.ts": "14570197be88437556eb1a5bf81c3c808b48ae183a4ed4ac28af7698eece3ed0"
+      },
+      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
+      "outcome": "no-change",
+      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/os-key-types.test.ts at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
       ]
     }
   }

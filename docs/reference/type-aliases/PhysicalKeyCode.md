@@ -13,7 +13,7 @@ type PhysicalKeyCode =
   | EditingKey
   | NavigationKey
   | FunctionKey
-  | typeof SHARED_NAMED_KEYS[number]
+  | SharedNamedKey
   | "Backquote"
   | "Backslash"
   | "BracketLeft"
@@ -33,14 +33,13 @@ type PhysicalKeyCode =
   | "LaunchApp1"
   | "LaunchApp2"
   | "MediaSelect"
-  | "Sleep"
   | "Turbo"
   | "Abort"
   | "Resume"
   | "Suspend";
 ```
 
-Defined in: [key.types.ts:197](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L197)
+Defined in: [key.types.ts:252](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L252)
 
 Supported physical KeyboardEvent.code names, independent of keyboard layout.
 Letter, digit, and numpad names use finite template unions. Modifier codes

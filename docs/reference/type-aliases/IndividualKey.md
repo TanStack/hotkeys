@@ -9,6 +9,6 @@ title: IndividualKey
 type IndividualKey = CanonicalModifier | Key;
 ```
 
-Defined in: [key.types.ts:355](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L355)
+Defined in: [key.types.ts:409](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L409)
 
 Includes both modifier keys and regular keys.

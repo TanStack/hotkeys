@@ -9,6 +9,6 @@ title: LogicalKey
 type LogicalKey = NonSymbolKey | LayoutKey;
 ```
 
-Defined in: [key.types.ts:278](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L278)
+Defined in: [key.types.ts:332](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L332)
 
 Supported logical key names, excluding bracketed physical-code syntax.

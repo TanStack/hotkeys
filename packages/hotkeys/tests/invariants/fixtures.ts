@@ -1,7 +1,10 @@
 import { keyEvent } from '@tanstack/hotkeys-test-utils'
-import { SHARED_NAMED_KEYS } from '../../src/_constants'
 import { findLayout, layoutPress, layoutsFor } from '../fixtures/layout-events'
-import { TYPED_KEYS } from '../typed-keys'
+import {
+  OS_HANDLED_KEYS,
+  SHARED_NAMED_KEY_NAMES,
+  TYPED_KEYS,
+} from '../typed-keys'
 import type { HotkeyPlatform } from '../../src'
 import type { LayoutModifiers } from '../fixtures/layout-events'
 
@@ -44,7 +47,17 @@ const PREFIXES: Array<string> = [
 const TABLE_KEYS: ReadonlyArray<string> = TYPED_KEYS
 
 /** Keys outside the tables that browsers report and the recorder stores. */
-const EXTRA_KEYS = ['é', 'ß', 'ф', '€', 'µ', 'ą', 'Dead']
+const EXTRA_KEYS = [
+  'é',
+  'ß',
+  'ф',
+  '€',
+  'µ',
+  'ą',
+  'Dead',
+  ...OS_HANDLED_KEYS,
+  'Standby',
+]
 
 const LETTERS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']
 const DIGITS = [...'0123456789']
@@ -88,7 +101,9 @@ export const PHYSICAL_CODES: Array<string> = [
   'NumpadDivide',
   'NumpadDecimal',
   'NumpadEnter',
-  ...SHARED_NAMED_KEYS,
+  ...SHARED_NAMED_KEY_NAMES,
+  ...OS_HANDLED_KEYS,
+  'Sleep',
 ]
 
 /** Key tokens: every logical key plus every physical `[Code]` token. */
