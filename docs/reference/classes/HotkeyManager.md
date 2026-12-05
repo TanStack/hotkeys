@@ -113,7 +113,7 @@ manager.activateScope('dialog', { exclusive: { allow: ['global'] } })
 destroy(): void;
 ```
 
-Defined in: [hotkey-manager.ts:2416](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2416)
+Defined in: [hotkey-manager.ts:2420](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2420)
 
 Destroys the manager and removes all listeners.
 
@@ -142,10 +142,10 @@ Gets the number of registered hotkeys, chords and sequences.
 ### hasActiveRegistration()
 
 ```ts
-hasActiveRegistration(hotkey): boolean;
+hasActiveRegistration(hotkey, ofAppHotkey?): boolean;
 ```
 
-Defined in: [hotkey-manager.ts:2390](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2390)
+Defined in: [hotkey-manager.ts:2392](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2392)
 
 Checks whether a hotkey can fire now: at least one registration is
 enabled, in an active scope, and listening where key presses go. A
@@ -164,6 +164,13 @@ registrations by id, so custom hotkeys apply.
 
 A chord, sequence, hotkey object, or app hotkey. No hotkey
   (`undefined`, `null`, or `''`) returns false.
+
+##### ofAppHotkey?
+
+[`AppHotkey`](../interfaces/AppHotkey.md)\<`string`, [`AppHotkeyBinding`](../type-aliases/AppHotkeyBinding.md)\>
+
+Count only the registrations of this app hotkey, to
+  ask whether one of its own registrations has the hotkey
 
 #### Returns
 

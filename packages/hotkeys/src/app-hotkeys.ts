@@ -273,9 +273,16 @@ type IsValidEntry<THotkey> = [THotkey] extends [null]
  * entries.
  */
 type IsValidPlatformHotkeys<THotkey> = [
-  // The keys of every member of a union, not only the keys they share.
-  THotkey extends unknown ? keyof THotkey : never,
-] extends [HotkeyPlatform | 'default' | 'alternates']
+  // Each member of a union is checked on its own: its keys, its entries, and
+  // its alternates.
+  THotkey extends unknown ? IsValidPlatformObject<THotkey> : never,
+] extends [true]
+  ? true
+  : false
+
+type IsValidPlatformObject<THotkey> = [keyof THotkey] extends [
+  HotkeyPlatform | 'default' | 'alternates',
+]
   ? [IsValidPlatformEntries<THotkey>] extends [true]
     ? // An optional property too. `unknown` means the object has none.
       [THotkey] extends [{ alternates?: infer TAlternates }]

@@ -409,6 +409,43 @@ describe('formatting a hotkey with alternates', () => {
     ).toBe(false)
   })
 
+  it('shows an app hotkey hint only while its own shown hotkey can fire', () => {
+    const declared = defineAppHotkeys({
+      search: { hotkey: { default: 'Shift+K', alternates: ['Mod+K'] } },
+    })
+    const options = { platform: 'windows' } as const
+    const store = new AppHotkeysStore(declared, options)
+    const manager = HotkeyManager.getInstance()
+    const bindings = createHotkeyBindings()
+    bindings.update(
+      prepareHotkeyDefinitions(
+        [{ hotkey: declared.search, callback: () => {} }],
+        { appHotkeysStore: store, defaults: options },
+      ),
+    )
+    // Another registration of the same chord, on a focused element.
+    const input = document.createElement('input')
+    document.body.append(input)
+    input.focus()
+    manager.register('Shift+K', () => {}, {
+      ...options,
+      target: input,
+      ignoreInputs: false,
+      conflictBehavior: 'allow',
+    })
+    expect(
+      isHotkeyHintVisible(declared.search, ['Shift'], options, store),
+    ).toBe(true)
+    const resume = manager.suspendCharacterKeys()
+    // The app's `Shift+K` is suspended. The other one doesn't count for it.
+    expect(
+      isHotkeyHintVisible(declared.search, ['Shift'], options, store),
+    ).toBe(false)
+    resume()
+    bindings.destroy()
+    input.remove()
+  })
+
   it('skips an empty sequence', () => {
     const options = {
       platform: 'windows',
@@ -854,6 +891,25 @@ describe('types of a hotkey with alternates', () => {
         alternates?: readonly ['Mod+K']
       } = { default: 'K' }
       defineAppHotkeys({ action: { hotkey: valid } })
+    }
+    expect(check).toBeTypeOf('function')
+  })
+
+  it('checks every member of a union of hotkey objects in defineAppHotkeys', () => {
+    const check = (
+      badAlternate:
+        | { default: 'K'; alternates: readonly ['Mdo+K'] }
+        | { default: 'K'; mac: 'J' },
+      badEntry: { default: 'K'; mac: 'Mdo+K' } | { default: 'K'; windows: 'J' },
+      good: { default: 'K'; mac: 'Mod+K' } | { default: 'K'; windows: 'J' },
+    ) => {
+      defineAppHotkeys({
+        // @ts-expect-error not a hotkey
+        a: { hotkey: badAlternate },
+        // @ts-expect-error not a hotkey
+        b: { hotkey: badEntry },
+        c: { hotkey: good },
+      })
     }
     expect(check).toBeTypeOf('function')
   })

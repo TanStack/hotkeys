@@ -2385,10 +2385,13 @@ export class HotkeyManager {
    *
    * @param hotkey - A chord, sequence, hotkey object, or app hotkey. No hotkey
    *   (`undefined`, `null`, or `''`) returns false.
+   * @param ofAppHotkey - Count only the registrations of this app hotkey, to
+   *   ask whether one of its own registrations has the hotkey
    * @returns True if a registration that can fire exists
    */
   hasActiveRegistration(
     hotkey: RegisterableHotkey | AppHotkey | null | undefined,
+    ofAppHotkey?: AppHotkey,
   ): boolean {
     if (!hotkey) return false
     // Checks the brand inline; importing `isAppHotkey` would bundle the app hotkeys store.
@@ -2402,7 +2405,8 @@ export class HotkeyManager {
         targetHasFocus(registration.target) &&
         (id === undefined
           ? sameHotkey(registration, hotkey as RegisterableHotkey)
-          : registration.options.appHotkeyId === id)
+          : registration.options.appHotkeyId === id) &&
+        (!ofAppHotkey || registration.options.appHotkeyId === ofAppHotkey.id)
       ) {
         return true
       }

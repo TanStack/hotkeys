@@ -169,7 +169,7 @@
         "svelte",
         "svelte/reactivity"
       ],
-      "limit": "10.35 KB"
+      "limit": "10.4 KB"
     },
     {
       "name": "Angular injectHotkey",

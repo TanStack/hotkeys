@@ -666,10 +666,10 @@ export function isHotkeyHintVisible(
   // The hint belongs to the hotkey the label shows, so that one must be able
   // to fire, not just an alternate of it.
   const shown = resolveHotkeys(resolved, options.platform)[0]
-  const manager = getHotkeyManager()
-  return (
-    manager.hasActiveRegistration(shown) &&
-    (!isAppHotkey(hotkey) || manager.hasActiveRegistration(hotkey))
+  // For an app hotkey, one of its own registrations.
+  return getHotkeyManager().hasActiveRegistration(
+    shown,
+    isAppHotkey(hotkey) ? hotkey : undefined,
   )
 }
 
