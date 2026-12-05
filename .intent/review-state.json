@@ -8066,11 +8066,11 @@
       ]
     },
     "source:docs/framework/vue/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "e9f53086b38f0c1c325fe061f1337077ff804241b1f54e0e48c3c86f85e8ed3b",
+      "fingerprint": "7c566c71e11a0a08f8142e4af9a6f75e2554276bad06c55cb3a754bd06edc3c0",
       "snapshot": {
-        "docs/framework/vue/reference/functions/useFormatForDisplay.md": "78041433353de296d94fbfa2665ec8b68b5c066683a1fc0c22cd887cefc728a6"
+        "docs/framework/vue/reference/functions/useFormatForDisplay.md": "b575fb7f01dedf335b1e0d3214162eee4ae8efe84601f4471f8418e199ee5e7c"
       },
-      "head": "c537a82325650e85325980822641413efc8f7619",
+      "head": "b62f2984903d1ff7b6fb80fdc7318dd4a397e81c",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
@@ -24404,11 +24404,11 @@
       ]
     },
     "source:docs/framework/vue/reference/functions/useFormatForAria.md": {
-      "fingerprint": "4ae216dfc53bfadc9e868788abc3e912030e1c10abdcf3ce5839e05a5cc98681",
+      "fingerprint": "bae941f3c8d2e3ac216617f7795484387a3afcb3347fbc44e54eac9da884d266",
       "snapshot": {
-        "docs/framework/vue/reference/functions/useFormatForAria.md": "afcec233efc9a90bd3ee4524cf3433302438a75ddac8de6a6932b1e7b5389a8b"
+        "docs/framework/vue/reference/functions/useFormatForAria.md": "edf274b6d13ea5ea8ed834d99c79ee3864b2d6cfd2be81c001a2d166f77a013e"
       },
-      "head": "c537a82325650e85325980822641413efc8f7619",
+      "head": "b62f2984903d1ff7b6fb80fdc7318dd4a397e81c",
       "outcome": "out-of-scope",
       "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
       "evidence": [
