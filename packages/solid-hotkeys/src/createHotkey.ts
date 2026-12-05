@@ -18,6 +18,7 @@ import type {
   AdapterHotkeyOptions,
   AdapterOptionsFor,
   AdapterSequenceOptions,
+  AdapterWrapperHotkey,
 } from '@tanstack/hotkeys/adapter'
 
 /**
@@ -79,9 +80,9 @@ export function createHotkey<const T extends AdapterHotkeyInput>(
 // getter can't return a hotkey object here, because an object a getter returns
 // is not checked for unknown keys.
 export function createHotkey(
-  hotkey:
-    | RegisterableHotkey
-    | MaybeGetter<Hotkey | AppHotkey | null | undefined>,
+  hotkey: AdapterWrapperHotkey<
+    MaybeGetter<Hotkey | AppHotkey | null | undefined>
+  >,
   callback: HotkeyCallback,
   options?: MaybeGetter<CreateHotkeyOptions>,
 ): void

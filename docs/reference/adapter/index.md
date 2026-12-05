@@ -23,6 +23,7 @@ title: "@tanstack/hotkeys"
 - [AdapterHotkeyOptions](type-aliases/AdapterHotkeyOptions.md)
 - [AdapterOptionsFor](type-aliases/AdapterOptionsFor.md)
 - [AdapterSequenceOptions](type-aliases/AdapterSequenceOptions.md)
+- [AdapterWrapperHotkey](type-aliases/AdapterWrapperHotkey.md)
 - [HotkeyBindingsCommonOptions](type-aliases/HotkeyBindingsCommonOptions.md)
 - [HotkeyDefinition](type-aliases/HotkeyDefinition.md)
 - [HotkeyRecorderDefaults](type-aliases/HotkeyRecorderDefaults.md)

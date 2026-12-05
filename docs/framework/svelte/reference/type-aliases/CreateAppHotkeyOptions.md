@@ -9,7 +9,7 @@ title: CreateAppHotkeyOptions
 type CreateAppHotkeyOptions<T> = AdapterAppHotkeyOptions<T, CreateHotkeyTarget>;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:45](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L45)
+Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:46](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L46)
 
 Call-site options for an app hotkey, typed by its declared default kind.
 

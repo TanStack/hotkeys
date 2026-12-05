@@ -9,6 +9,6 @@ title: CreateHotkeySequenceOptions
 type CreateHotkeySequenceOptions = AdapterSequenceOptions<CreateHotkeyTarget>;
 ```
 
-Defined in: [createHotkey.ts:37](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L37)
+Defined in: [createHotkey.ts:38](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L38)
 
 Options for a sequence such as `['G', 'G']`.

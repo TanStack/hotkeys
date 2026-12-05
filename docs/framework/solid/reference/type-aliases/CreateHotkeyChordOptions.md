@@ -9,6 +9,6 @@ title: CreateHotkeyChordOptions
 type CreateHotkeyChordOptions = AdapterChordOptions<CreateHotkeyTarget>;
 ```
 
-Defined in: [createHotkey.ts:34](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L34)
+Defined in: [createHotkey.ts:35](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L35)
 
 Options for a chord such as `'Mod+S'`.

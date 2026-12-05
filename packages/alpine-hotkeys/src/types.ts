@@ -34,6 +34,7 @@ import type {
   AdapterHotkeyInput,
   AdapterHotkeyOptions,
   AdapterOptionsFor,
+  AdapterWrapperHotkey,
   HotkeyRecorderDefaults,
 } from '@tanstack/hotkeys/adapter'
 
@@ -87,9 +88,9 @@ export interface AlpineCreateHotkey {
   // shares. A getter can't return a hotkey object here, because an object a
   // getter returns is not checked for unknown keys.
   (
-    hotkey:
-      | RegisterableHotkey
-      | MaybeGetter<Hotkey | AppHotkey | null | undefined>,
+    hotkey: AdapterWrapperHotkey<
+      MaybeGetter<Hotkey | AppHotkey | null | undefined>
+    >,
     callback: HotkeyCallback,
     options?: MaybeGetter<AdapterHotkeyOptions<AlpineHotkeyTarget>>,
   ): void

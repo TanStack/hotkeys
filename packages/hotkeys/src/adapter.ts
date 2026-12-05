@@ -241,6 +241,15 @@ export type AdapterHotkeyInput =
   | RegisterableHotkey
   | { readonly '~appHotkey': true }
 
+/**
+ * The hotkey that a hotkey function with getters takes in its second
+ * signature, for a hotkey whose type is a type parameter: any hotkey passed
+ * directly, or `TReactive`, the framework's getter or ref of a chord, a
+ * sequence, or an app hotkey. A named type keeps the generated reference
+ * from listing every chord.
+ */
+export type AdapterWrapperHotkey<TReactive> = RegisterableHotkey | TReactive
+
 /** The callback context for an `AdapterHotkeyInput`. An app hotkey's kind can change, so it takes either. */
 export type AdapterCallbackContextFor<T> = [T] extends [AppHotkey]
   ? HotkeyCallbackContext

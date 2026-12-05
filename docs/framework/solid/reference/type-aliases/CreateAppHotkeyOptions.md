@@ -9,7 +9,7 @@ title: CreateAppHotkeyOptions
 type CreateAppHotkeyOptions<T> = AdapterAppHotkeyOptions<T, CreateHotkeyTarget>;
 ```
 
-Defined in: [createHotkey.ts:47](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L47)
+Defined in: [createHotkey.ts:48](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L48)
 
 Call-site options for an app hotkey, typed by its declared default kind.
 

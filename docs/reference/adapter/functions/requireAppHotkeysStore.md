@@ -9,7 +9,7 @@ title: requireAppHotkeysStore
 function requireAppHotkeysStore(store, message): AppHotkeysStore<Readonly<Record<string, AppHotkey<string, AppHotkeyBinding>>>>;
 ```
 
-Defined in: [adapter.ts:606](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L606)
+Defined in: [adapter.ts:615](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L615)
 
 The app hotkeys store, typed by `Register`, or throws when there is none.
 `message` says which API needs it and how to provide one.

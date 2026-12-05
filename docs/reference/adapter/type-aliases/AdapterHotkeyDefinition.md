@@ -44,7 +44,7 @@ type AdapterHotkeyDefinition<TTarget> =
 };
 ```
 
-Defined in: [adapter.ts:272](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L272)
+Defined in: [adapter.ts:281](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L281)
 
 One hotkey and its callback for adapter APIs such as `useHotkeys`. Chords
 accept `requireReset`; sequences accept `timeout`; a hotkey object accepts

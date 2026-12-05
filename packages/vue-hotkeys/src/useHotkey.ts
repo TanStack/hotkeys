@@ -16,6 +16,7 @@ import type {
   AdapterHotkeyOptions,
   AdapterOptionsFor,
   AdapterSequenceOptions,
+  AdapterWrapperHotkey,
 } from '@tanstack/hotkeys/adapter'
 import type { ComponentPublicInstance, MaybeRefOrGetter } from 'vue'
 
@@ -103,9 +104,9 @@ export function useHotkey<const T extends AdapterHotkeyInput>(
 // getter can't return a hotkey object here, because an object a getter returns
 // is not checked for unknown keys.
 export function useHotkey(
-  hotkey:
-    | RegisterableHotkey
-    | MaybeRefOrGetter<Hotkey | AppHotkey | null | undefined>,
+  hotkey: AdapterWrapperHotkey<
+    MaybeRefOrGetter<Hotkey | AppHotkey | null | undefined>
+  >,
   callback: HotkeyCallback,
   options?: MaybeRefOrGetter<UseHotkeyOptions>,
 ): void

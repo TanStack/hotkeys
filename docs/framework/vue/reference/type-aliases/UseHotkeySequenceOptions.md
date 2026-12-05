@@ -9,6 +9,6 @@ title: UseHotkeySequenceOptions
 type UseHotkeySequenceOptions = WithReactiveEnabled<AdapterSequenceOptions<UseHotkeyTarget>>;
 ```
 
-Defined in: [useHotkey.ts:56](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L56)
+Defined in: [useHotkey.ts:57](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L57)
 
 Options for a sequence such as `['G', 'G']`.

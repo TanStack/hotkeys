@@ -13,7 +13,7 @@ function createFormatter<TFormat>(
 ): TFormat;
 ```
 
-Defined in: [adapter.ts:686](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L686)
+Defined in: [adapter.ts:695](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L695)
 
 Returns `format`, such as `formatForDisplay` or `formatForAria`, with a
 provider's platform and keyboard layout used when the call doesn't pass

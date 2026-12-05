@@ -9,6 +9,6 @@ title: UseHotkeyOptions
 type UseHotkeyOptions = WithReactiveEnabled<AdapterHotkeyOptions<UseHotkeyTarget>>;
 ```
 
-Defined in: [useHotkey.ts:46](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L46)
+Defined in: [useHotkey.ts:47](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L47)
 
 Options shared by chords and sequences.
