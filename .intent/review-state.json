@@ -8477,13 +8477,13 @@
       "evidence": ["packages/vue-hotkeys/tests/platform.test.ts"]
     },
     "source:.github/workflows/e2e.yml": {
-      "fingerprint": "d57198c41b362eda73a15009e68f0bafa7d07892b25ff842859a92e95f6f2f81",
+      "fingerprint": "200a8452865ca3d356da9b79824c97e2e8bd387719b14bf1dbea26ba7a66952e",
       "snapshot": {
-        ".github/workflows/e2e.yml": "e1685ff7493d4f736318848a4ca1764b9fa87d89d45c3af71edda03469f5a161"
+        ".github/workflows/e2e.yml": "aa5a2e0636c67f2b0ff258f692b3c5e7db1573416161d5e52ec9cc5e2c72b352"
       },
-      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "head": "5b32d66f6727b4b105889a305b5dd75b04d00f54",
       "outcome": "out-of-scope",
-      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "reason": "End-to-end tests and CI for the example suite; no library guidance changes.",
       "evidence": [".github/workflows/e2e.yml"]
     },
     "source:.prettierignore": {
@@ -8497,13 +8497,13 @@
       "evidence": ["oxfmt.config.ts", "pnpm format:check passes"]
     },
     "source:e2e/README.md": {
-      "fingerprint": "ffcaa5e45d9f973b400ff6244385e741c5a2f3ed5eeba87b83f53970859220c0",
+      "fingerprint": "998e66f55799919679969f8de639ff357fe6faef7228368704dec8cd882a24de",
       "snapshot": {
-        "e2e/README.md": "b4a5d14daac621c5d6f6599abd48066c5351e99e13945579218cbc067b491b98"
+        "e2e/README.md": "045e9dda5dc094aae0306a32e1b10a6916d5972e879a1a2e2e4af0bb1e722219"
       },
-      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "head": "5b32d66f6727b4b105889a305b5dd75b04d00f54",
       "outcome": "out-of-scope",
-      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "reason": "End-to-end tests and CI for the example suite; no library guidance changes.",
       "evidence": ["e2e/README.md"]
     },
     "source:e2e/playwright.ssr.config.ts": {
@@ -18142,13 +18142,13 @@
       ]
     },
     "source:.github/workflows/e2e-flaky.yml": {
-      "fingerprint": "6ac25b5b735185e5f3fef0752db43ba5a9cb6ab6b73351904300d094bfa72613",
+      "fingerprint": "f40186406cff0981a01308775bfdef374dc29729fc3bcc1833cb13c23319b4d7",
       "snapshot": {
-        ".github/workflows/e2e-flaky.yml": "b4f28c99ef6708ee3366e7c39cb441dd0a2894fc04fa8cb1156915e4cc8028d3"
+        ".github/workflows/e2e-flaky.yml": "986552c95f33cf7e2bbd5dab3143a3213017a78be0bde48307315491bcbeaf9f"
       },
-      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "head": "5b32d66f6727b4b105889a305b5dd75b04d00f54",
       "outcome": "out-of-scope",
-      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "reason": "End-to-end tests and CI for the example suite; no library guidance changes.",
       "evidence": [".github/workflows/e2e-flaky.yml"]
     },
     "source:.github/workflows/e2e-platforms.yml": {
@@ -30225,13 +30225,13 @@
       "evidence": ["e2e/examples/examples.ts"]
     },
     "source:e2e/examples/fixtures.ts": {
-      "fingerprint": "ab621763365ae4a4153215e58f223ddfee63280cce7a061fec66ffa65d75e64c",
+      "fingerprint": "2bbeb6e0f6a4e16ba2b0ef585948dcc567139635dcb5159915b4d7c8779d3578",
       "snapshot": {
-        "e2e/examples/fixtures.ts": "3055c6a5a802f786f229c0535ba151aadd15c876fe9856101ff2a11cbe00154d"
+        "e2e/examples/fixtures.ts": "a1a967719507d21b7d9cdd29e7facbb970e03e90dc5c8c4219b7a3b9477d85b2"
       },
-      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "head": "5b32d66f6727b4b105889a305b5dd75b04d00f54",
       "outcome": "out-of-scope",
-      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "reason": "End-to-end tests and CI for the example suite; no library guidance changes.",
       "evidence": ["e2e/examples/fixtures.ts"]
     },
     "source:e2e/examples/health.spec.ts": {
@@ -30265,13 +30265,13 @@
       "evidence": ["e2e/examples/hotkey-alternates.spec.ts"]
     },
     "source:e2e/examples/hotkey-recorder-sequences.spec.ts": {
-      "fingerprint": "b16957a821c7b65cdd194dc285294cfd41d2595805e44993bf49321c8936a970",
+      "fingerprint": "a87bf79daa30d71dc22d8f6f6ba02e4cc2bea37f77e81a08659f39ac838255c6",
       "snapshot": {
-        "e2e/examples/hotkey-recorder-sequences.spec.ts": "90eeb5f81b57a6d58c0c70ad91aa0d71bf9d0cedbb7201597489dd406bc5114e"
+        "e2e/examples/hotkey-recorder-sequences.spec.ts": "e73f857bb239052b2df5a65bdc9cf9d0e38a4fda2b762179db14be8c4ccf9d9b"
       },
-      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "head": "5b32d66f6727b4b105889a305b5dd75b04d00f54",
       "outcome": "out-of-scope",
-      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "reason": "End-to-end tests and CI for the example suite; no library guidance changes.",
       "evidence": ["e2e/examples/hotkey-recorder-sequences.spec.ts"]
     },
     "source:e2e/examples/hotkey-recorder.spec.ts": {
@@ -30335,33 +30335,33 @@
       "evidence": ["e2e/examples/key-hold.spec.ts"]
     },
     "source:e2e/examples/key-lock-state.spec.ts": {
-      "fingerprint": "85da3b0fc54b965c9feda084685a50b30b91576ec8d98a5551758070489e8c49",
+      "fingerprint": "01e93d5b171f58bade806cc6b2757e4a6eb80911ce3831cc8bf8ddf6fdd40057",
       "snapshot": {
-        "e2e/examples/key-lock-state.spec.ts": "547651b1a7e5c854f52ec826718aa14acff4070786fed85a22cab930294b33c9"
+        "e2e/examples/key-lock-state.spec.ts": "80e6d27720ba7c5321558f00afe2f6a67cf6158d3b59bec6d208a1640897ee39"
       },
-      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "head": "5b32d66f6727b4b105889a305b5dd75b04d00f54",
       "outcome": "out-of-scope",
-      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "reason": "End-to-end tests and CI for the example suite; no library guidance changes.",
       "evidence": ["e2e/examples/key-lock-state.spec.ts"]
     },
     "source:e2e/examples/keyboard-layouts.spec.ts": {
-      "fingerprint": "b8fcedba6ce974cc5d7b01fb18aa7a2da7f8e7597c53125b5b4b6e41bd02d84b",
+      "fingerprint": "f5b786cfe185cce53b37ee4c5a1a030626dbc151e2a06c540aa36a057ad2e928",
       "snapshot": {
-        "e2e/examples/keyboard-layouts.spec.ts": "e89af11ea528b7d83f9132a63716e889cba8cf17c291a94c481573724ee340aa"
+        "e2e/examples/keyboard-layouts.spec.ts": "be6c70dc8a49825bd5c265248410cac9dbc18137f9b19f73ae3b4df22dce7c24"
       },
-      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "head": "5b32d66f6727b4b105889a305b5dd75b04d00f54",
       "outcome": "out-of-scope",
-      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "reason": "End-to-end tests and CI for the example suite; no library guidance changes.",
       "evidence": ["e2e/examples/keyboard-layouts.spec.ts"]
     },
     "source:e2e/examples/kitchen-sink.spec.ts": {
-      "fingerprint": "01e9495989a4e9a234dae36946b602a1cf1d26375962cb8b77bcc37204ace50f",
+      "fingerprint": "a26b0b54d9cd5fee3b7f04654d76499de963332fb1323e64c0e19a7d9eef9110",
       "snapshot": {
-        "e2e/examples/kitchen-sink.spec.ts": "8ce0423e618ac886ee40042451bad8fe6a1b53871aa1eebb5e84ba2b9506ecbf"
+        "e2e/examples/kitchen-sink.spec.ts": "04d08d3ff73b2443cc97e454532ab9cfaa6da196e2444a0db3855d1e5660fbd8"
       },
-      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "head": "5b32d66f6727b4b105889a305b5dd75b04d00f54",
       "outcome": "out-of-scope",
-      "reason": "End-to-end tests, CI, and scripts for the example suite; no library guidance changes.",
+      "reason": "End-to-end tests and CI for the example suite; no library guidance changes.",
       "evidence": ["e2e/examples/kitchen-sink.spec.ts"]
     },
     "source:e2e/examples/scopes.spec.ts": {
