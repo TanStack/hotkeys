@@ -1,4 +1,4 @@
-import { validateHotkey, normalizeHotkey } from '@tanstack/octane-hotkeys'
+import { defineHotkey, normalizeHotkey, validateHotkey } from '@tanstack/octane-hotkeys'
 import { createRoot, useState } from 'octane'
 
 import {
@@ -11,7 +11,6 @@ import {
 import type {
   Hotkey,
   HotkeyIssue,
-  UseHotkeyDefinition,
 } from '@tanstack/octane-hotkeys'
 
 import './index.css'
@@ -242,7 +241,7 @@ function DynamicHotkeysDemo() @{
   const [newLabel, setNewLabel] = useState('')
   const [newDescription, setNewDescription] = useState('')
   const [error, setError] = useState('')
-  const definitions: Array<UseHotkeyDefinition> = shortcuts.map((s) => ({
+  const definitions = shortcuts.map((s) => defineHotkey({
     hotkey: s.hotkey,
     callback: () => {
       setShortcuts((prev) =>

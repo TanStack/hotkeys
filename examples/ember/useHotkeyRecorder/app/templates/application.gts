@@ -5,14 +5,15 @@ import { tracked } from '@glimmer/tracking'
 import { on } from '@ember/modifier'
 
 import {
-  useFormatForDisplay,
-  useHotkeyRecorder,
-  useHotkeys,
-  useHotkeyRegistrations,
-  useHeldKeys,
+  defineHotkey,
   isModifierKey,
+  useFormatForDisplay,
+  useHeldKeys,
+  useHotkeyRecorder,
+  useHotkeyRegistrations,
+  useHotkeys,
 } from '@tanstack/ember-hotkeys'
-import type { EmberHotkeyDefinition, Hotkey } from '@tanstack/ember-hotkeys'
+import type { Hotkey } from '@tanstack/ember-hotkeys'
 const eq = (a: unknown, b: unknown) => a === b
 const neq = (a: unknown, b: unknown) => a !== b
 const or = <T, U>(a: T, b: U) => a || b
@@ -141,10 +142,10 @@ class App extends Component {
   get isRecording() {
     return this.recorder.isRecording
   }
-  get hotkeyDefinitions(): Array<EmberHotkeyDefinition> {
+  get hotkeyDefinitions() {
     return this.shortcuts
       .filter((s) => s.hotkey !== '')
-      .map((s) => ({
+      .map((s) => defineHotkey({
         hotkey: s.hotkey as Hotkey,
         callback: () => {
           console.log(`${s.name} triggered:`, s.hotkey)

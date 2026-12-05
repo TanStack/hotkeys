@@ -5,15 +5,15 @@ import { tracked } from '@glimmer/tracking'
 import { on } from '@ember/modifier'
 
 import {
-  useFormatForDisplay,
-  useHotkeyRecorder,
-  useHotkeys,
-  useHotkeyRegistrations,
-  useHeldKeys,
+  defineHotkey,
   isModifierKey,
+  useFormatForDisplay,
+  useHeldKeys,
+  useHotkeyRecorder,
+  useHotkeyRegistrations,
+  useHotkeys,
 } from '@tanstack/ember-hotkeys'
 import type {
-  EmberHotkeyDefinition,
   Hotkey,
   HotkeyRegistrationView,
   HotkeySequence,
@@ -159,12 +159,12 @@ class App extends Component {
     return this.recorder.isRecording
   }
   // Every assigned shortcut, chords and sequences alike, with meta
-  get definitions(): Array<EmberHotkeyDefinition> {
+  get definitions() {
     return this.shortcuts.flatMap((s) =>
       s.hotkey === null
         ? []
         : [
-            {
+            defineHotkey({
               hotkey: s.hotkey,
               callback: () => {
                 console.log(`${s.name} triggered:`, s.hotkey)
@@ -172,7 +172,7 @@ class App extends Component {
               options: {
                 meta: { name: s.name, description: s.description },
               },
-            },
+            }),
           ],
     )
   }

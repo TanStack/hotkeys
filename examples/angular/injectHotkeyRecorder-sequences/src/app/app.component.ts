@@ -1,12 +1,13 @@
 import { Component, signal } from '@angular/core'
 import {
+  defineHotkey,
   injectFormatForDisplay,
   injectHeldKeys,
   injectHotkeyRecorder,
   injectHotkeyRegistrations,
   injectHotkeys,
 } from '@tanstack/angular-hotkeys'
-import type { Hotkey, InjectHotkeyDefinition } from '@tanstack/angular-hotkeys'
+import type { Hotkey } from '@tanstack/angular-hotkeys'
 
 interface Shortcut {
   id: string
@@ -137,11 +138,11 @@ export class AppComponent {
   constructor() {
     // Register every assigned shortcut, chords and sequences alike, with meta
     injectHotkeys(() =>
-      this.shortcuts().flatMap((s): Array<InjectHotkeyDefinition> =>
+      this.shortcuts().flatMap((s) =>
         s.hotkey === null
           ? []
           : [
-              {
+              defineHotkey({
                 hotkey: s.hotkey,
                 callback: () => {
                   console.log(`${s.name} triggered:`, s.hotkey)
@@ -149,7 +150,7 @@ export class AppComponent {
                 options: {
                   meta: { name: s.name, description: s.description },
                 },
-              },
+              }),
             ],
       ),
     )

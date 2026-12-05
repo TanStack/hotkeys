@@ -34,7 +34,7 @@ type UseHotkeyDefinition =
 };
 ```
 
-Defined in: [useHotkeys.ts:38](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkeys.ts#L38)
+Defined in: [useHotkeys.ts:44](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkeys.ts#L44)
 
 One hotkey for `useHotkeys`. The hotkey and options may be refs or getters.
 Chords accept `requireReset`; sequences accept `timeout`; hotkeys of unknown

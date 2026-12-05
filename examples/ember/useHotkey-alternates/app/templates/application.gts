@@ -5,6 +5,7 @@ import { tracked } from '@glimmer/tracking'
 import {
   createHotkeysScope,
   defineAppHotkeys,
+  defineHotkey,
   detectPlatform,
   provideAppHotkeys,
   resolveHotkeyAlternates,
@@ -13,7 +14,6 @@ import {
   useFormatForDisplay,
 } from '@tanstack/ember-hotkeys'
 import type {
-  EmberHotkeyDefinition,
   HotkeyCallback,
   HotkeyPlatform,
 } from '@tanstack/ember-hotkeys'
@@ -137,16 +137,16 @@ class App extends Component {
   }
 
   // `useHotkeys` takes the same objects.
-  get zoomHotkeys(): Array<EmberHotkeyDefinition> {
+  get zoomHotkeys() {
     return [
-      {
+      defineHotkey({
         hotkey: { default: 'Mod+=', alternates: ['Mod+[NumpadAdd]'] },
         callback: this.fire('Zoom in'),
-      },
-      {
+      }),
+      defineHotkey({
         hotkey: { default: 'Mod+-', alternates: ['Mod+[NumpadSubtract]'] },
         callback: this.fire('Zoom out'),
-      },
+      }),
     ]
   }
 

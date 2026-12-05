@@ -10,18 +10,26 @@ import {
 import type {
   AppHotkey,
   HotkeyCallback,
+  HotkeyCallbackContext,
+  IfTypeParameter,
+  KnownHotkey,
   PlatformHotkeys,
   RegisterableHotkey,
   RegisterableHotkeyChord,
   RegisterableHotkeySequence,
 } from '@tanstack/hotkeys'
-import type { AdapterHotkeyDefinition } from '@tanstack/hotkeys/adapter'
+import type {
+  AdapterCallbackContextFor,
+  AdapterHotkeyDefinition,
+  AdapterHotkeyInput,
+} from '@tanstack/hotkeys/adapter'
 import type { Attachment } from 'svelte/attachments'
 import type {
   CreateAppHotkeyOptions,
   CreateHotkeyChordOptions,
   CreateHotkeyCommonOptions,
   CreateHotkeyOptions,
+  CreateHotkeyOptionsFor,
   CreateHotkeySequenceOptions,
   CreateHotkeyTarget,
 } from './createHotkey.svelte.js'
@@ -71,6 +79,50 @@ export type CreateHotkeyDefinition =
       callback: HotkeyCallback
       options?: MaybeGetter<CreateHotkeyOptions>
     }
+
+/**
+ * Checks one hotkey for `createHotkeys` as `createHotkey` checks its arguments, and
+ * returns it unchanged. In an array, a hotkey object is checked only when it
+ * is written inline, and it takes the options of both kinds. Here the hotkey
+ * can be a variable, a key no hotkey object has is a type error, and the
+ * callback context and the options follow the kind of the hotkey.
+ * The hotkey and the options may be getters.
+ *
+ * @example
+ * ```ts
+ * const play = defineHotkey({
+ *   hotkey: { default: 'Space', alternates: ['K'] },
+ *   callback: () => togglePlay(),
+ *   options: { requireReset: true },
+ * })
+ *
+ * createHotkeys([play])
+ * ```
+ */
+export function defineHotkey<const T extends AdapterHotkeyInput>(definition: {
+  /** A chord, a sequence, a hotkey object, or an app hotkey */
+  hotkey: IfTypeParameter<
+    T,
+    MaybeGetter<T | null | undefined>,
+    KnownHotkey<T, MaybeGetter<T | null | undefined>>
+  >
+  /** The function to call when the hotkey is pressed */
+  callback: HotkeyCallback<
+    IfTypeParameter<T, HotkeyCallbackContext, AdapterCallbackContextFor<T>>
+  >
+  /** Per-hotkey options (merged on top of commonOptions) */
+  options?: IfTypeParameter<
+    T,
+    MaybeGetter<CreateHotkeyOptions>,
+    MaybeGetter<
+      [T] extends [AppHotkey]
+        ? CreateAppHotkeyOptions<Extract<T, AppHotkey>>
+        : CreateHotkeyOptionsFor<T>
+    >
+  >
+}): CreateHotkeyDefinition {
+  return definition as never
+}
 
 /**
  * Registers definitions in an effect. With an element, every hotkey listens on

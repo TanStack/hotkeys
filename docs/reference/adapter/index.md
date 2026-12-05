@@ -7,6 +7,7 @@ title: "@tanstack/hotkeys"
 
 ## Interfaces
 
+- [AdapterHotkeyDefinitionInput](interfaces/AdapterHotkeyDefinitionInput.md)
 - [HotkeysContextValue](interfaces/HotkeysContextValue.md)
 - [HotkeysDefaultOptions](interfaces/HotkeysDefaultOptions.md)
 - [HotkeysProviderScopeProps](interfaces/HotkeysProviderScopeProps.md)

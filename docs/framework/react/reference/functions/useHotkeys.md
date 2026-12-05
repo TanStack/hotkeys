@@ -9,7 +9,7 @@ title: useHotkeys
 function useHotkeys(hotkeys, commonOptions?): void;
 ```
 
-Defined in: [useHotkeys.ts:62](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/useHotkeys.ts#L62)
+Defined in: [useHotkeys.ts:92](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/useHotkeys.ts#L92)
 
 React hook for registering several hotkeys at once: chords, sequences, and
 app hotkeys. Accepts a dynamic array, so it is safe to use with

@@ -1,6 +1,7 @@
 export * from '@tanstack/hotkeys'
 
 export * from './createHotkeysScope'
+export * from './defineHotkey'
 // Replaces the core export, to point components to the scope's function
 export { formatForDisplay } from './formatForDisplay'
 export { formatForAria } from './formatForAria'

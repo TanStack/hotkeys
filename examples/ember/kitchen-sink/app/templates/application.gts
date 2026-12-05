@@ -5,22 +5,22 @@ import { registerDestructor } from '@ember/destroyable'
 import { on } from '@ember/modifier'
 import {
   createHotkeysScope,
+  defineHotkey,
   getHotkeyManager,
+  isHotkeySequence,
   useFormatForAria,
   useFormatForDisplay,
-  isHotkeySequence,
+  useHeldKeyCodes,
+  useHeldKeys,
   useHotkeyHint,
   useHotkeyRecorder,
-  useHeldKeys,
-  useHeldKeyCodes,
-  useKeyHold,
   useHotkeyRegistrations,
+  useKeyHold,
 } from '@tanstack/ember-hotkeys'
 import type {
   Hotkey,
   HotkeyPlatform,
   HotkeySequence,
-  EmberHotkeyDefinition,
   RegisterableHotkey,
   HotkeyRegistrationView,
   RecorderKeyMode,
@@ -141,8 +141,8 @@ class Layout extends Component {
       ),
     ]
   }
-  get hotkeyDefinitions1(): Array<EmberHotkeyDefinition> {
-    return pages.map((page) => ({
+  get hotkeyDefinitions1() {
+    return pages.map((page) => defineHotkey({
       hotkey: page.shortcut,
       callback: () => {
         void this.navigate({ to: page.to })
@@ -353,9 +353,9 @@ class EditorPane extends Component<{
   @tracked saves: number = 0
   updateText = (e: Event) =>
     (this.text = (e.currentTarget as HTMLInputElement).value)
-  get hotkeyDefinitions(): Array<EmberHotkeyDefinition> {
+  get hotkeyDefinitions() {
     return [
-      {
+      defineHotkey({
         hotkey: 'Mod+[KeyS]',
         callback: () => {
           this.saves = this.saves + 1
@@ -368,15 +368,15 @@ class EditorPane extends Component<{
             description: 'Limited to this editor',
           },
         },
-      },
-      {
+      }),
+      defineHotkey({
         hotkey: 'Alt+[Backspace]',
         callback: () => {
           this.text = ''
           this.args.log(`${this.args.name} cleared`)
         },
         options: { meta: { name: `Clear ${this.args.name}`, group: 'Editor' } },
-      },
+      }),
     ]
   }
 
@@ -512,18 +512,18 @@ class Sequences extends Component<{
     return ['[KeyG]', '[KeyG]']
   }
   goToTop: HotkeyCallback = () => this.args.log('Sequence: go to top')
-  get sequenceDefinitions1(): Array<EmberHotkeyDefinition> {
+  get sequenceDefinitions1() {
     return [
-      {
+      defineHotkey({
         hotkey: ['[KeyG]', '[KeyI]'],
         callback: () => this.args.log('Sequence: inbox'),
         options: { meta: { name: 'Open inbox', group: 'Sequences' } },
-      },
-      {
+      }),
+      defineHotkey({
         hotkey: ['Shift+[KeyR]', 'Shift+[KeyT]'],
         callback: () => this.args.log('Sequence: shifted chord chain'),
         options: { meta: { name: 'Shifted chain', group: 'Sequences' } },
-      },
+      }),
     ]
   }
   get sequences() {

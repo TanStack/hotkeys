@@ -1,6 +1,7 @@
 import { TanStackDevtools } from '@tanstack/preact-devtools'
 import {
   HotkeysProvider,
+  defineHotkey,
   useFormatForDisplay,
   useHotkeyRegistrations,
   useHotkeys,
@@ -8,7 +9,7 @@ import {
 import { hotkeysDevtoolsPlugin } from '@tanstack/preact-hotkeys-devtools'
 import { render } from 'preact'
 import React from 'preact/compat'
-import type { Hotkey, UseHotkeyDefinition } from '@tanstack/preact-hotkeys'
+import type { Hotkey } from '@tanstack/preact-hotkeys'
 import './index.css'
 
 const plugins = [hotkeysDevtoolsPlugin()]
@@ -254,19 +255,21 @@ function DynamicHotkeysDemo() {
   const [newLabel, setNewLabel] = React.useState('')
   const [newDescription, setNewDescription] = React.useState('')
 
-  const definitions: Array<UseHotkeyDefinition> = shortcuts.map((s) => ({
-    hotkey: s.hotkey as Hotkey,
-    callback: () => {
-      setShortcuts((prev) =>
-        prev.map((item) =>
-          item.id === s.id ? { ...item, count: item.count + 1 } : item,
-        ),
-      )
-    },
-    options: {
-      meta: { name: s.label, description: s.description },
-    },
-  }))
+  const definitions = shortcuts.map((s) =>
+    defineHotkey({
+      hotkey: s.hotkey as Hotkey,
+      callback: () => {
+        setShortcuts((prev) =>
+          prev.map((item) =>
+            item.id === s.id ? { ...item, count: item.count + 1 } : item,
+          ),
+        )
+      },
+      options: {
+        meta: { name: s.label, description: s.description },
+      },
+    }),
+  )
 
   useHotkeys(definitions)
 

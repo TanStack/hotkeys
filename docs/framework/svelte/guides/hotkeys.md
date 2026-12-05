@@ -251,6 +251,26 @@ createHotkeys([
 ])
 ```
 
+### Check one definition with defineHotkey
+
+An array can't check each definition as closely as `createHotkey` checks its arguments. A hotkey object in the array is checked only where it is written inline, it accepts the options of both kinds, and the callback's `context` can belong to either kind. `defineHotkey` checks one definition as `createHotkey` does and returns it unchanged:
+
+```svelte
+<script lang="ts">
+  import { createHotkeys, defineHotkey } from '@tanstack/svelte-hotkeys'
+
+  const redo = defineHotkey({
+    hotkey: { default: 'Mod+Y', mac: 'Mod+Shift+Z' },
+    callback: (event, context) => console.log(context.parsedChord.modifiers),
+    options: { requireReset: true },
+  })
+
+  createHotkeys([redo, { hotkey: 'Mod+S', callback: () => save() }])
+</script>
+```
+
+Here `timeout` is a type error, because every hotkey of the object is a chord, and so is a misspelled key such as `macos`. Use `defineHotkey` for a definition that you keep in a variable or return from a function. Plain objects still work in the same array.
+
 ### Share options
 
 Pass shared options as the second argument. Individual definitions override them:

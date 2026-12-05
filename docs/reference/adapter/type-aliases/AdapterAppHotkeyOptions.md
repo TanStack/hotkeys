@@ -9,7 +9,7 @@ title: AdapterAppHotkeyOptions
 type AdapterAppHotkeyOptions<T, TTarget> = [T["defaultHotkey"]] extends [HotkeySequence | PlatformHotkeys<HotkeySequence>] ? AdapterSequenceOptions<TTarget> : [T["defaultHotkey"]] extends [HotkeyChord | PlatformHotkeys<HotkeyChord>] ? AdapterChordOptions<TTarget> : AdapterCommonOptions<TTarget>;
 ```
 
-Defined in: [adapter.ts:275](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L275)
+Defined in: [adapter.ts:277](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L277)
 
 Call-site options for an app hotkey. `meta` merges over the declared meta
 for this registration only, such as a page-specific `name` for a shared

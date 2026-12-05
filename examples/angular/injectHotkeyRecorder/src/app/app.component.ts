@@ -1,12 +1,13 @@
 import { Component, signal } from '@angular/core'
 import {
+  defineHotkey,
   injectFormatForDisplay,
   injectHeldKeys,
   injectHotkeyRecorder,
   injectHotkeyRegistrations,
   injectHotkeys,
 } from '@tanstack/angular-hotkeys'
-import type { Hotkey, InjectHotkeyDefinition } from '@tanstack/angular-hotkeys'
+import type { Hotkey } from '@tanstack/angular-hotkeys'
 
 interface Shortcut {
   id: string
@@ -135,18 +136,20 @@ export class AppComponent {
     injectHotkeys(() =>
       this.shortcuts()
         .filter((s) => s.hotkey !== '')
-        .map((s): InjectHotkeyDefinition => ({
-          hotkey: s.hotkey as Hotkey,
-          callback: () => {
-            console.log(`${s.name} triggered:`, s.hotkey)
-          },
-          options: {
-            meta: {
-              name: s.name,
-              description: s.description,
+        .map((s) =>
+          defineHotkey({
+            hotkey: s.hotkey as Hotkey,
+            callback: () => {
+              console.log(`${s.name} triggered:`, s.hotkey)
             },
-          },
-        })),
+            options: {
+              meta: {
+                name: s.name,
+                description: s.description,
+              },
+            },
+          }),
+        ),
     )
   }
 

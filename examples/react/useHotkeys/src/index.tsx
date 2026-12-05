@@ -1,6 +1,7 @@
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import {
   HotkeysProvider,
+  defineHotkey,
   normalizeHotkey,
   useFormatForDisplay,
   useHotkeyRegistrations,
@@ -10,11 +11,7 @@ import {
 import { hotkeysDevtoolsPlugin } from '@tanstack/react-hotkeys-devtools'
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import type {
-  Hotkey,
-  HotkeyIssue,
-  UseHotkeyDefinition,
-} from '@tanstack/react-hotkeys'
+import type { Hotkey, HotkeyIssue } from '@tanstack/react-hotkeys'
 import './index.css'
 
 // validateHotkey sends reason codes, so the app writes the text
@@ -272,19 +269,21 @@ function DynamicHotkeysDemo() {
   const [newDescription, setNewDescription] = React.useState('')
   const [error, setError] = React.useState('')
 
-  const definitions: Array<UseHotkeyDefinition> = shortcuts.map((s) => ({
-    hotkey: s.hotkey,
-    callback: () => {
-      setShortcuts((prev) =>
-        prev.map((item) =>
-          item.id === s.id ? { ...item, count: item.count + 1 } : item,
-        ),
-      )
-    },
-    options: {
-      meta: { name: s.label, description: s.description },
-    },
-  }))
+  const definitions = shortcuts.map((s) =>
+    defineHotkey({
+      hotkey: s.hotkey,
+      callback: () => {
+        setShortcuts((prev) =>
+          prev.map((item) =>
+            item.id === s.id ? { ...item, count: item.count + 1 } : item,
+          ),
+        )
+      },
+      options: {
+        meta: { name: s.label, description: s.description },
+      },
+    }),
+  )
 
   useHotkeys(definitions)
 

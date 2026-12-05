@@ -30,6 +30,7 @@ title: "@tanstack/preact-hotkeys"
 
 ## Functions
 
+- [defineHotkey](functions/defineHotkey.md)
 - [HotkeysProvider](functions/HotkeysProvider.md)
 - [useAppHotkeyList](functions/useAppHotkeyList.md)
 - [useAppHotkeys](functions/useAppHotkeys.md)

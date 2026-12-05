@@ -9,6 +9,6 @@ title: HotkeyBindingsCommonOptions
 type HotkeyBindingsCommonOptions = HotkeyCommonOptions;
 ```
 
-Defined in: [adapter.ts:101](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L101)
+Defined in: [adapter.ts:103](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L103)
 
 Options shared by every definition. Each option applies only to the kinds that support it.
