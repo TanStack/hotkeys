@@ -44,8 +44,12 @@ jobs:
         run: pnpm test:e2e:adapters
 
   examples:
-    name: Examples
+    name: Examples (${{ matrix.shard }}/3)
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -60,9 +64,10 @@ jobs:
         env:
           BROWSERS: ${{ github.event_name == 'pull_request' && 'chromium webkit' || 'chromium firefox webkit' }}
       - name: Run Example Tests
-        run: pnpm test:e2e:examples $PROJECTS
+        run: pnpm test:e2e:examples $PROJECTS --shard=$SHARD/3
         env:
           PROJECTS: ${{ github.event_name == 'pull_request' && '--project=chromium --project=webkit' || '' }}
+          SHARD: ${{ matrix.shard }}
 
   keyboard-layouts:
     name: Keyboard Layouts

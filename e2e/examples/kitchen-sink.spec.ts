@@ -261,7 +261,7 @@ forEachExample('kitchen-sink', (example) => {
         `${mac ? '⌘ J' : 'Ctrl+J'} (custom)`,
       )
 
-      await page.keyboard.press('Alt+Digit1')
+      await goTo(page, 1, 'Tickets')
       await page.keyboard.press(`${mod}+j`)
       await expect(main).toContainText('Created: 1.')
       await page.keyboard.press('Alt+c')

@@ -96,14 +96,21 @@ forEachExample('hotkey-recorder-sequences', (example) => {
     page,
     openExample,
   }) => {
+    await page.clock.install()
     await openExample(example)
     const idle = section(page, 'Idle timeout')
     const status = idle.getByRole('status')
 
     await idle.getByRole('button', { name: 'Record' }).click()
+    // The page's clock stays paused, so the idle timer runs only as far as
+    // the test moves it. runFor also runs the frameworks' render timers.
+    await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000)
     await pressEach(page, ['g', 'h'])
+    await page.clock.runFor(900)
     await expect(status).toHaveText('Recording')
+    await page.clock.runFor(200)
     await expect(status).toHaveText('Recorded G H')
+    await page.clock.resume()
   })
 
   test('rejects a single chord without a modifier and keeps its steps', async ({

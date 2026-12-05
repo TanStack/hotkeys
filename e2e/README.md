@@ -58,7 +58,7 @@ Every example also gets a load test in `examples/health.spec.ts`, and every test
 
 Run `pnpm test:e2e:examples` from the repository root: it builds the examples, then runs the tests. Run `pnpm --filter @tanstack/hotkeys-e2e test:e2e:examples` to skip the build. Each test is tagged with its framework, so `--grep @vue` runs one framework's examples. Playwright serves each example's build from its own made-up origin, such as `https://react-hotkey.examples.test/`, so no server starts.
 
-Pull requests run Chromium and WebKit. Chromium uses Control as `Mod`. Playwright's WebKit reports a Mac user agent on Linux, so it uses Meta and the examples render macOS labels such as `⌘ S`. Merges to `main` add Firefox. On a macOS host, every engine reports a Mac platform. Set `E2E_PLATFORM=linux` there to make the pages detect Linux and run the Control path.
+Pull requests run Chromium and WebKit, split into three shards. Chromium uses Control as `Mod`. Playwright's WebKit reports a Mac user agent on Linux, so it uses Meta and the examples render macOS labels such as `⌘ S`. Merges to `main` add Firefox. On a macOS host, every engine reports a Mac platform. Set `E2E_PLATFORM=linux` there to make the pages detect Linux and run the Control path.
 
 Playwright's simulated Caps Lock and Num Lock change `getModifierState()` only in Firefox, and Scroll Lock in no engine, so the lock key test runs in Firefox only.
 

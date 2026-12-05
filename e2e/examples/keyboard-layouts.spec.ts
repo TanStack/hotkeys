@@ -73,8 +73,8 @@ forEachExample('keyboard-layouts', (example) => {
   }) => {
     await openExample(example)
 
-    // Chromium reports the layout and the others fall back to US. Both give
-    // the US row here.
+    // Chromium reads the layout map, which the fixture pins to US, and the
+    // others fall back to US.
     await expect(
       section(page, 'On-screen keyboard').getByRole('status'),
     ).toHaveText('Top row: Q W E R T Y U I O P')

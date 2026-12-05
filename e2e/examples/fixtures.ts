@@ -77,6 +77,42 @@ async function pretendLinux(page: Page): Promise<void> {
   })
 }
 
+/**
+ * Gives Chromium's `navigator.keyboard.getLayoutMap()` a US layout, so labels
+ * that follow the user's layout read the same on any host keyboard. The
+ * other engines have no layout map and fall back to US labels.
+ */
+async function pinUsLayout(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const keyboard = (navigator as { keyboard?: { getLayoutMap?: unknown } })
+      .keyboard
+    if (!keyboard?.getLayoutMap) return
+    const entries: Array<[string, string]> = [
+      ...'QWERTYUIOPASDFGHJKLZXCVBNM'
+        .split('')
+        .map((letter): [string, string] => [
+          `Key${letter}`,
+          letter.toLowerCase(),
+        ]),
+      ...'1234567890'
+        .split('')
+        .map((digit): [string, string] => [`Digit${digit}`, digit]),
+      ['Backquote', '`'],
+      ['Minus', '-'],
+      ['Equal', '='],
+      ['BracketLeft', '['],
+      ['BracketRight', ']'],
+      ['Backslash', '\\'],
+      ['Semicolon', ';'],
+      ['Quote', "'"],
+      ['Comma', ','],
+      ['Period', '.'],
+      ['Slash', '/'],
+    ]
+    keyboard.getLayoutMap = () => Promise.resolve(new Map(entries))
+  })
+}
+
 export interface OpenedExample {
   /**
    * The key `Mod` resolves to in this page. Use it instead of Playwright's
@@ -110,6 +146,7 @@ export const test = base.extend<{
       }
       problems = collectProblems(page)
       if (process.env.E2E_PLATFORM === 'linux') await pretendLinux(page)
+      await pinUsLayout(page)
       await serve(page, example)
       await page.goto(`${example.origin}/`)
       await expect(page.locator('h1').first()).toBeVisible()
