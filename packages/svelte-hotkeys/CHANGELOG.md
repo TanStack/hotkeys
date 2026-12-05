@@ -1,5 +1,23 @@
 # @tanstack/svelte-hotkeys
 
+## 0.31.0
+
+### Minor Changes
+
+- [#348](https://github.com/TanStack/hotkeys/pull/348) [`a770f16`](https://github.com/TanStack/hotkeys/commit/a770f167cb9b86e76e4611afdf607197f76bb635) - Breaking: hotkey string types no longer accept keys that the operating system or the keyboard firmware handles before a page sees them:
+
+  - `PrintScreen` and `[PrintScreen]`. Desktops take it for screenshots, and Windows reports only its release, so a chord with it can't fire there.
+  - `Fn`, `FnLock`, `[Fn]`, and `[FnLock]`. The keyboard firmware handles them.
+  - `Super`, `Hyper`, `[Super]`, and `[Hyper]`. These are modifier keys, and browsers report the Super key as `Meta`.
+  - `Power`, `WakeUp`, `Eject`, and their codes, and `Standby` with its code, `[Sleep]`. The operating system handles them.
+
+  Only the types changed, and the bundle is unchanged. `NamedKey` is now written as two exported unions, `SharedNamedKey` and `LogicalOnlyNamedKey`, instead of being derived from internal arrays. A saved or untyped string such as `'PrintScreen'` still matches at runtime as before.
+
+### Patch Changes
+
+- Updated dependencies [[`a770f16`](https://github.com/TanStack/hotkeys/commit/a770f167cb9b86e76e4611afdf607197f76bb635)]:
+  - @tanstack/hotkeys@0.45.0
+
 ## 0.30.0
 
 ### Minor Changes
