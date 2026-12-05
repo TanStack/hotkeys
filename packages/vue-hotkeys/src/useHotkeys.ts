@@ -121,7 +121,7 @@ export function defineHotkey<const T extends AdapterHotkeyInput>(definition: {
         : UseHotkeyOptionsFor<T>
     >
   >
-}): UseHotkeyDefinition {
+}): Readonly<UseHotkeyDefinition> {
   return definition as never
 }
 

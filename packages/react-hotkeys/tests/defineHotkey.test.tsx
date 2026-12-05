@@ -118,6 +118,19 @@ describe('defineHotkey', () => {
     expect(check).toBeTypeOf('function')
   })
 
+  it('returns a read-only definition, so its hotkey keeps its kind', () => {
+    const save = defineHotkey({
+      hotkey: 'Mod+S',
+      callback: (_event, context) => void context.parsedChord,
+    })
+    // The type check of this function is the test.
+    function check() {
+      // @ts-expect-error the callback was typed for a chord
+      save.hotkey = ['G', 'G']
+    }
+    expect(check).toBeTypeOf('function')
+  })
+
   it('compiles in a wrapper whose hotkey is a type parameter', () => {
     function shortcut<T extends Hotkey>(hotkey: T, callback: () => void) {
       return defineHotkey({ hotkey, callback })

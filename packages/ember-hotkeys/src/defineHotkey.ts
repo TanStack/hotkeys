@@ -24,6 +24,6 @@ import type { EmberHotkeyDefinition, EmberHotkeyTarget } from './types'
  */
 export function defineHotkey<const T extends AdapterHotkeyInput>(
   definition: AdapterHotkeyDefinitionInput<T, EmberHotkeyTarget>,
-): EmberHotkeyDefinition {
+): Readonly<EmberHotkeyDefinition> {
   return definition as never
 }

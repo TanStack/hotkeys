@@ -25,7 +25,7 @@
       ]
     },
     "skill:packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": {
-      "fingerprint": "e656e9601b7c7a62b4fc9f822cc69afe7f5613529dec80c6027202d2daada3c7",
+      "fingerprint": "50c7586add1d7eeac0f13974ebfd16ed417f812b73c0d506bf21e8d1d07c9d12",
       "snapshot": {
         "docs/framework/angular/guides/provide-hotkeys-and-scopes.md": "2cf7b561968f2caf257fd4676221a4f89f26ee039560b03c6731d37e851b0239",
         "docs/framework/angular/quick-start.md": "6853a3618a349160d18f61b97e8996c3ad4709930d4048192a724afa0b291690",
@@ -35,11 +35,11 @@
         "packages/angular-hotkeys/src/injectAppHotkeys.ts": "4be08715cf59eeefc5c07d5dd77c2abfd60bdd5d9a4cab57d8c7fb39e632d257",
         "packages/angular-hotkeys/src/injectHotkey.ts": "479a5669785dd8fef8707cc29c2cb4f92019ebd9542d6c4cf563057e4106ca4f",
         "packages/angular-hotkeys/src/injectHotkeyRecorder.ts": "ae7602e6ba1b54bdb1029a703df1e286c699c0915e6001ae68863beefcb65636",
-        "packages/angular-hotkeys/src/injectHotkeys.ts": "bc7f6a1401127aed04f88d78899e97f41f1280206d92e6142c10c0aba1543243"
+        "packages/angular-hotkeys/src/injectHotkeys.ts": "4d148891069c46da98490d3780f45cbd3cdb3e9465644f43c41a1c9e57aea34e"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "no-change",
-      "reason": "A guide or plural module it tracks gained defineHotkey. The skill names no plural item typing; the hotkeys-core skill covers defineHotkey for every adapter.",
+      "reason": "defineHotkey now returns a read-only definition. The hotkeys-core skill says it returns the item unchanged, which still holds, and no skill reassigns a definition.",
       "evidence": [
         "Changed files: packages/angular-hotkeys/src/injectHotkeys.ts"
       ]
@@ -138,7 +138,7 @@
       ]
     },
     "skill:packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": {
-      "fingerprint": "373fcd0e694808f9b36156c3fb2329ec186ce31164d3361557fffed6107adc40",
+      "fingerprint": "2e05156a669d8e8e3edca2fea4d48027c51843df4ce771a2440f206e1744d0e1",
       "snapshot": {
         "docs/framework/octane/guides/hotkeys-provider-and-scopes.md": "9cbd09514a6d869bb2a9da0b57b743a2fe5b233bc13f330a369316fc4c820f4b",
         "docs/framework/octane/quick-start.md": "239e2bc768ad1a9ebb0c6c972756d23ff6d78752d9355da6bb566eb4cd1591d1",
@@ -147,15 +147,15 @@
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "000f3421ab5f99e66516a73283c83814a1fb5d72f517fefccc1eacf0dd891ce5",
         "packages/octane-hotkeys/src/useAppHotkeys.ts": "e8b50b1c87560fd3d0169596405121326bd64b3f99108f83cf87c4d18802eed8",
         "packages/octane-hotkeys/src/useHotkey.ts": "485fe20b738f5bc4ae336d3c62d3c957a8d05ed626978b0f502cac858314a608",
-        "packages/octane-hotkeys/src/useHotkeys.ts": "1f87566579b5b6c8548f276b2463d40838360d2d8388cb878e741d70c11a9832"
+        "packages/octane-hotkeys/src/useHotkeys.ts": "b7b984b8bce32325b037775d6dee6a0a44d9c174090f8a889709325950dab727"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "no-change",
-      "reason": "Its guide or plural module gained defineHotkey. The skill names no plural item typing; the hotkeys-core skill covers defineHotkey for every adapter.",
+      "reason": "defineHotkey now returns a read-only definition. The hotkeys-core skill says it returns the item unchanged, which still holds, and no skill reassigns a definition.",
       "evidence": ["Changed files: packages/octane-hotkeys/src/useHotkeys.ts"]
     },
     "skill:packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": {
-      "fingerprint": "bcc1cead65ce343d593a4609a0e586096fc87a875b402962edba775d16d0dc0a",
+      "fingerprint": "e318725f618f5b2de0868a0f542ee014e3e35e2171333fc4cfd44d8d73ac3e5d",
       "snapshot": {
         "docs/framework/preact/guides/hotkeys-provider-and-scopes.md": "1bc452334df3ef96debf4377310266eca28dbc6330f38a403521c50e45fd076b",
         "docs/framework/preact/quick-start.md": "247a2beda75d6c50bc0345aa8a9ef0a247e588fe8f4cfe7ea7733c6c8c9f15db",
@@ -164,15 +164,15 @@
         "packages/preact-hotkeys/src/HotkeysProvider.tsx": "0163a1bed2fa773280547ee5ae2a41172fe2ae8a0cac0e54d51833cde0e34531",
         "packages/preact-hotkeys/src/useAppHotkeys.ts": "fbb458f908868598903c1bdaccfe07371a8059939d5e327699097ce92aec15a4",
         "packages/preact-hotkeys/src/useHotkey.ts": "c4ae3ccd3dae62c8efba3b20e64670acf637f45a699c34f8657c4c812713cf03",
-        "packages/preact-hotkeys/src/useHotkeys.ts": "d3321cf77e28bd6808e51ecaa13be8c949c1d21ef67ad7d16c9c2f688eb6c695"
+        "packages/preact-hotkeys/src/useHotkeys.ts": "4183155a0fff6dec8429ea3e7384c816a38315ae87c307e57fe2d5426eace515"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "no-change",
-      "reason": "Its guide or plural module gained defineHotkey. The skill names no plural item typing; the hotkeys-core skill covers defineHotkey for every adapter.",
+      "reason": "defineHotkey now returns a read-only definition. The hotkeys-core skill says it returns the item unchanged, which still holds, and no skill reassigns a definition.",
       "evidence": ["Changed files: packages/preact-hotkeys/src/useHotkeys.ts"]
     },
     "skill:packages/react-hotkeys/skills/react-hotkeys/SKILL.md": {
-      "fingerprint": "b1183e9d64c52601d578373d04b565e2dde7af03fc5b2e6bd25cb7e56c6d5d8e",
+      "fingerprint": "1235d436f54126716ef5099cb60a44d3288febdabd5a910d1326a902d5c68c78",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "57039ef29571e18c058ea77d104140e33c9b7fbda7de561c4d77247a47a566ce",
         "docs/framework/react/quick-start.md": "f6024d88aae3520c0457cf3d8590a5cad61e9c5a9ff9278528cfebaedc523c49",
@@ -182,7 +182,7 @@
         "packages/react-hotkeys/src/HotkeysProvider.tsx": "fdd85693fa9b1d84341a0152601c606ca2be92d33e66019472d78029661dca78",
         "packages/react-hotkeys/src/useAppHotkeys.ts": "8d7efa7cc540e31fc1a36dc82cc87c710a71a0424bd49f09b9c09727f2dee307",
         "packages/react-hotkeys/src/useHotkey.ts": "ab5ca8ac9a5381b98618ac513100029d79d146829955bb8530d5bb4bbd5caa0d",
-        "packages/react-hotkeys/src/useHotkeys.ts": "476defd76c86f40de055b9d8100ca9108a2f95d77ebefed5ee3f90ae5b361867",
+        "packages/react-hotkeys/src/useHotkeys.ts": "665ac8114b8e19a6e447d33e66825640ae9462b7d92e72d5f6791acdf83f665a",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "73411ec7c25652244ed31ad4120880dfc08d6e10af959bef04d2df5360769fde",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx": "613a833bb6412b600925deb4009d16cfbfe7afa9a5dc0b82d1a39b8da8c0230b",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/grade.tsx": "abb8c54f80f8f64bc55dbf9082ac2275aea03d5626437c3366bd8393463cdb1c",
@@ -201,13 +201,13 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "no-change",
-      "reason": "Its guide or plural module gained defineHotkey. The skill names no plural item typing; the hotkeys-core skill covers defineHotkey for every adapter.",
+      "reason": "defineHotkey now returns a read-only definition. The hotkeys-core skill says it returns the item unchanged, which still holds, and no skill reassigns a definition.",
       "evidence": ["Changed files: packages/react-hotkeys/src/useHotkeys.ts"]
     },
     "skill:packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": {
-      "fingerprint": "97ef76fbd5da4af7d13c0133fdf3179adf88303ccf1a4b2a0ce03925b0b3e790",
+      "fingerprint": "ff1869475d5831d334ea3b73a40df4ca4141f92c76726f40703a6259e44d2423",
       "snapshot": {
         "docs/framework/solid/guides/hotkeys-provider-and-scopes.md": "bb0d2f900a842db0783c98be2e7aba49ddbc8e5230534ca4dbe3434663ade674",
         "docs/framework/solid/quick-start.md": "0f52444f47723a9340efdb2369a18dc6ede31b9afcdc0d8dc9344343bc5a4f5f",
@@ -216,15 +216,15 @@
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "06ca96422058799bbc2ef9b266fcbc790265ef0313f704763ed48d91a6ef597c",
         "packages/solid-hotkeys/src/appHotkeys.ts": "4494eabd3760ecc81a40936e03e34ea9a7ad26fb3998668b34d5f2c0cdd25136",
         "packages/solid-hotkeys/src/createHotkey.ts": "14a9bf4ffde4dab0f71fe9b954f6a036678f5bce61542c9cf1dd63dfcc66da99",
-        "packages/solid-hotkeys/src/createHotkeys.ts": "1d53288406e90bbbdbd8fc7600e79ca4708cf37d46cb06452cc7b12a08a0b92e"
+        "packages/solid-hotkeys/src/createHotkeys.ts": "6caeb2c97fdbd9efd7660141ef4a3f2385f561ac461a2fc7dce7e5e473621262"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "no-change",
-      "reason": "A guide or plural module it tracks gained defineHotkey. The skill names no plural item typing; the hotkeys-core skill covers defineHotkey for every adapter.",
+      "reason": "defineHotkey now returns a read-only definition. The hotkeys-core skill says it returns the item unchanged, which still holds, and no skill reassigns a definition.",
       "evidence": ["Changed files: packages/solid-hotkeys/src/createHotkeys.ts"]
     },
     "skill:packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": {
-      "fingerprint": "43f2c65d6c51a46d7a4dcdf9885dfe19eaa2587aebb834212da780df6d22cee8",
+      "fingerprint": "e530efc26d20bfce3cf142ca1862cfd32d4482ac0420f6c5c3362f56fa0ea1da",
       "snapshot": {
         "docs/framework/svelte/guides/hotkeys-provider-and-scopes.md": "5d2c01722fa2357435fe3216c462071f8c8815ebe21ef9acfbabf620e2335103",
         "docs/framework/svelte/quick-start.md": "d1995321a1c5032843ee5a802f3b699fa41cee6d17dd6f3c9349faed3c663b12",
@@ -234,18 +234,18 @@
         "packages/svelte-hotkeys/src/HotkeysProvider.svelte": "abd035cea0913fb80716bd04b710267118c83ec761081b5de97047a2f98f5ce0",
         "packages/svelte-hotkeys/src/createHotkey.svelte.ts": "3b62e72788f26ffef6f084f2316714512b53a8be739d9a067be5b328e18c10ed",
         "packages/svelte-hotkeys/src/createHotkeyRecorder.svelte.ts": "78dc96dcc7127235a29ec03fb41920503bda7838b8e54b878cf5b7320d2c8f6b",
-        "packages/svelte-hotkeys/src/createHotkeys.svelte.ts": "4cd3c6d06cabb14900be3b988cd5e23723ef03c7293fc1ad0a78de5dea71c00a",
+        "packages/svelte-hotkeys/src/createHotkeys.svelte.ts": "81bd45e05a0e5af4bda5ca777a3506ed07f3316bd20ce04f32efd956036c3435",
         "packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts": "5ec9bad56cc543b56d985c56324f5cb557e5fee624b209e8361a0002e4fd888e"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "no-change",
-      "reason": "Its guide or plural module gained defineHotkey. The skill names no plural item typing; the hotkeys-core skill covers defineHotkey for every adapter.",
+      "reason": "defineHotkey now returns a read-only definition. The hotkeys-core skill says it returns the item unchanged, which still holds, and no skill reassigns a definition.",
       "evidence": [
         "Changed files: packages/svelte-hotkeys/src/createHotkeys.svelte.ts"
       ]
     },
     "skill:packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": {
-      "fingerprint": "fded896a05d27894e692353c62c070a89aca43fd533f889be750c3ed5c6d7e8a",
+      "fingerprint": "db81382c7b428256c4df56448c6876bc4b4171f2dc673345b77ae0ea54d6ac08",
       "snapshot": {
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "939a50350a1f9bd8d80f4b0ef903293a8441bf783991af28d96c57da0efb2564",
         "docs/framework/vue/quick-start.md": "00e4e57173a5e03a8299398a1611e0a309738b0563f69e765bc10cda8fa95be1",
@@ -256,15 +256,15 @@
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "b89d4a02c1b08fb51999e1b28bec8b911267375eca5cf39c73e04955511a5f17",
         "packages/vue-hotkeys/src/useHotkey.ts": "770587241ffd3c75eb5ac9fcfd71a7ada6a7b25f6e1789e54ebfa13336536f95",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
-        "packages/vue-hotkeys/src/useHotkeys.ts": "b11b1ebeaec37832c5de94934dffa9f58a01e487b8c650f578a77bdee7d1bd75"
+        "packages/vue-hotkeys/src/useHotkeys.ts": "a13098446c305723d0e7fc87ae5d905939bcd5a6710cdd89a1fcfc8acffa3063"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "no-change",
-      "reason": "Its guide or plural module gained defineHotkey. The skill names no plural item typing; the hotkeys-core skill covers defineHotkey for every adapter.",
+      "reason": "defineHotkey now returns a read-only definition. The hotkeys-core skill says it returns the item unchanged, which still holds, and no skill reassigns a definition.",
       "evidence": ["Changed files: packages/vue-hotkeys/src/useHotkeys.ts"]
     },
     "planning:_artifacts": {
-      "fingerprint": "5909fb3e18020cdf4189ade1b95ab2b9b9e2c98c9603f9de4e633ec4540006df",
+      "fingerprint": "84ca03b2c74538e89a9138e026db1e075052b2747370d765dacb86ba646cf821",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a2a642e6d4870485210bda93518dd74564757b387afb9526fefaf43b5127fce8",
         "_artifacts/skill_spec.md": "fa4d4072fea3ba4de7aad126caae39ec88c659092ea1435da9c6bc279bfa628d",
@@ -310,7 +310,7 @@
         "packages/angular-hotkeys/src/injectAppHotkeys.ts": "4be08715cf59eeefc5c07d5dd77c2abfd60bdd5d9a4cab57d8c7fb39e632d257",
         "packages/angular-hotkeys/src/injectHotkey.ts": "479a5669785dd8fef8707cc29c2cb4f92019ebd9542d6c4cf563057e4106ca4f",
         "packages/angular-hotkeys/src/injectHotkeyRecorder.ts": "ae7602e6ba1b54bdb1029a703df1e286c699c0915e6001ae68863beefcb65636",
-        "packages/angular-hotkeys/src/injectHotkeys.ts": "bc7f6a1401127aed04f88d78899e97f41f1280206d92e6142c10c0aba1543243",
+        "packages/angular-hotkeys/src/injectHotkeys.ts": "4d148891069c46da98490d3780f45cbd3cdb3e9465644f43c41a1c9e57aea34e",
         "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "80f84449e5baf6eee842e9885fe446ce673e388c9730ca62489d87a3e4f7f416",
         "packages/ember-hotkeys/skills/ember-hotkeys/references/app-hotkeys.md": "c05e28c04a262a096adc28cf0fd3fdcc108d8e0c5740dda41a53a00f11f7e038",
         "packages/ember-hotkeys/src/createHotkeysScope.ts": "d7ff70b05c966c0cc62fa41254c8a0b40d4cb96cd081be5eb49878a3e148cbac",
@@ -341,20 +341,20 @@
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "000f3421ab5f99e66516a73283c83814a1fb5d72f517fefccc1eacf0dd891ce5",
         "packages/octane-hotkeys/src/useAppHotkeys.ts": "e8b50b1c87560fd3d0169596405121326bd64b3f99108f83cf87c4d18802eed8",
         "packages/octane-hotkeys/src/useHotkey.ts": "485fe20b738f5bc4ae336d3c62d3c957a8d05ed626978b0f502cac858314a608",
-        "packages/octane-hotkeys/src/useHotkeys.ts": "1f87566579b5b6c8548f276b2463d40838360d2d8388cb878e741d70c11a9832",
+        "packages/octane-hotkeys/src/useHotkeys.ts": "b7b984b8bce32325b037775d6dee6a0a44d9c174090f8a889709325950dab727",
         "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "8381abcdc9fbc74d58c1d40a6edc77e04ab78bc6e635cfabd5167c318ea8c9a0",
         "packages/preact-hotkeys/skills/preact-hotkeys/references/app-hotkeys.md": "5a085c1f20970900d432fa488a03562dd61f011304306aa6d4836b9ddff705d5",
         "packages/preact-hotkeys/src/HotkeysProvider.tsx": "0163a1bed2fa773280547ee5ae2a41172fe2ae8a0cac0e54d51833cde0e34531",
         "packages/preact-hotkeys/src/useAppHotkeys.ts": "fbb458f908868598903c1bdaccfe07371a8059939d5e327699097ce92aec15a4",
         "packages/preact-hotkeys/src/useHotkey.ts": "c4ae3ccd3dae62c8efba3b20e64670acf637f45a699c34f8657c4c812713cf03",
-        "packages/preact-hotkeys/src/useHotkeys.ts": "d3321cf77e28bd6808e51ecaa13be8c949c1d21ef67ad7d16c9c2f688eb6c695",
+        "packages/preact-hotkeys/src/useHotkeys.ts": "4183155a0fff6dec8429ea3e7384c816a38315ae87c307e57fe2d5426eace515",
         "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "4ead31b71e6b4421acd117a6dc88f9f99be166b1e97a27317871fd949df9994b",
         "packages/react-hotkeys/skills/react-hotkeys/references/app-hotkeys.md": "4e446e9bfbdcf748bd4b221358506794c6479f9f7ee9ec240c9eae6e7e5a7601",
         "packages/react-hotkeys/src/AppHotkeysProvider.tsx": "b75dd646421fc7f5f5fa868607aa342aeb0b55c109c1adc666d78d968b1fad1a",
         "packages/react-hotkeys/src/HotkeysProvider.tsx": "fdd85693fa9b1d84341a0152601c606ca2be92d33e66019472d78029661dca78",
         "packages/react-hotkeys/src/useAppHotkeys.ts": "8d7efa7cc540e31fc1a36dc82cc87c710a71a0424bd49f09b9c09727f2dee307",
         "packages/react-hotkeys/src/useHotkey.ts": "ab5ca8ac9a5381b98618ac513100029d79d146829955bb8530d5bb4bbd5caa0d",
-        "packages/react-hotkeys/src/useHotkeys.ts": "476defd76c86f40de055b9d8100ca9108a2f95d77ebefed5ee3f90ae5b361867",
+        "packages/react-hotkeys/src/useHotkeys.ts": "665ac8114b8e19a6e447d33e66825640ae9462b7d92e72d5f6791acdf83f665a",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "73411ec7c25652244ed31ad4120880dfc08d6e10af959bef04d2df5360769fde",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx": "613a833bb6412b600925deb4009d16cfbfe7afa9a5dc0b82d1a39b8da8c0230b",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/grade.tsx": "abb8c54f80f8f64bc55dbf9082ac2275aea03d5626437c3366bd8393463cdb1c",
@@ -377,14 +377,14 @@
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "06ca96422058799bbc2ef9b266fcbc790265ef0313f704763ed48d91a6ef597c",
         "packages/solid-hotkeys/src/appHotkeys.ts": "4494eabd3760ecc81a40936e03e34ea9a7ad26fb3998668b34d5f2c0cdd25136",
         "packages/solid-hotkeys/src/createHotkey.ts": "14a9bf4ffde4dab0f71fe9b954f6a036678f5bce61542c9cf1dd63dfcc66da99",
-        "packages/solid-hotkeys/src/createHotkeys.ts": "1d53288406e90bbbdbd8fc7600e79ca4708cf37d46cb06452cc7b12a08a0b92e",
+        "packages/solid-hotkeys/src/createHotkeys.ts": "6caeb2c97fdbd9efd7660141ef4a3f2385f561ac461a2fc7dce7e5e473621262",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "5eaa409fa539f4a0c6271a0535ba87cc47ea546e5bec7e7c36334418f8aa6755",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/references/app-hotkeys.md": "1405d5e8b8fa207c8c7a75c0e066523c6f7112a2b9773b35673d39f05ea1ac8a",
         "packages/svelte-hotkeys/src/HotkeysCtx.ts": "4fd46081dcce520aea19e850e1443f696353419940bc9a9801bd073817a6a585",
         "packages/svelte-hotkeys/src/HotkeysProvider.svelte": "abd035cea0913fb80716bd04b710267118c83ec761081b5de97047a2f98f5ce0",
         "packages/svelte-hotkeys/src/createHotkey.svelte.ts": "3b62e72788f26ffef6f084f2316714512b53a8be739d9a067be5b328e18c10ed",
         "packages/svelte-hotkeys/src/createHotkeyRecorder.svelte.ts": "78dc96dcc7127235a29ec03fb41920503bda7838b8e54b878cf5b7320d2c8f6b",
-        "packages/svelte-hotkeys/src/createHotkeys.svelte.ts": "4cd3c6d06cabb14900be3b988cd5e23723ef03c7293fc1ad0a78de5dea71c00a",
+        "packages/svelte-hotkeys/src/createHotkeys.svelte.ts": "81bd45e05a0e5af4bda5ca777a3506ed07f3316bd20ce04f32efd956036c3435",
         "packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts": "5ec9bad56cc543b56d985c56324f5cb557e5fee624b209e8361a0002e4fd888e",
         "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "9b05d9755ea133380817aa2ff46b4bc11fd7b5cbb7cf8a9ea70788a7ac3d9663",
         "packages/vue-hotkeys/skills/vue-hotkeys/references/app-hotkeys.md": "ce819188202687967b789a1c6a4fc080fcc83780eafd5203706da3a5aa92035c",
@@ -393,13 +393,13 @@
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "b89d4a02c1b08fb51999e1b28bec8b911267375eca5cf39c73e04955511a5f17",
         "packages/vue-hotkeys/src/useHotkey.ts": "770587241ffd3c75eb5ac9fcfd71a7ada6a7b25f6e1789e54ebfa13336536f95",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
-        "packages/vue-hotkeys/src/useHotkeys.ts": "b11b1ebeaec37832c5de94934dffa9f58a01e487b8c650f578a77bdee7d1bd75"
+        "packages/vue-hotkeys/src/useHotkeys.ts": "a13098446c305723d0e7fc87ae5d905939bcd5a6710cdd89a1fcfc8acffa3063"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "no-change",
-      "reason": "defineHotkey adds no skill and removes none. The hotkeys-core skill was updated in place.",
+      "reason": "defineHotkey now returns a read-only definition. The hotkeys-core skill says it returns the item unchanged, which still holds, and no skill reassigns a definition.",
       "evidence": [
-        "Changed files: packages/angular-hotkeys/src/injectHotkeys.ts, packages/solid-hotkeys/src/createHotkeys.ts"
+        "Changed files: packages/angular-hotkeys/src/injectHotkeys.ts, packages/octane-hotkeys/src/useHotkeys.ts, packages/preact-hotkeys/src/useHotkeys.ts, packages/react-hotkeys/src/useHotkeys.ts, packages/solid-hotkeys/src/createHotkeys.ts, packages/svelte-hotkeys/src/createHotkeys.svelte.ts, packages/vue-hotkeys/src/useHotkeys.ts"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -27371,109 +27371,109 @@
       ]
     },
     "source:docs/framework/alpine/reference/functions/defineHotkey.md": {
-      "fingerprint": "60536305e6452fd7eb52d3bb04876ec73126ae02ad111b6765bc082062f01481",
+      "fingerprint": "0e1442c07bf9065284df7f4833a2a166bf5f34058a7a135495b48a65e733f172",
       "snapshot": {
-        "docs/framework/alpine/reference/functions/defineHotkey.md": "c194fb0b91419c41bf6032ef5284929fd80dc83146ff58c4149f042ca2255faf"
+        "docs/framework/alpine/reference/functions/defineHotkey.md": "df2dd7d146d52d301157c0d784b556fcee0d7140af0e52baabb9a98c813f9495"
       },
-      "head": "f0ea5569ef55f4779760496dd6c022a3ef4ccbb5",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "out-of-scope",
-      "reason": "A generated reference page, regenerated by the autofix bot. No skill describes it.",
+      "reason": "Adapter return types, a test, and generated reference pages. No skill describes them.",
       "evidence": [
         "Changed files: docs/framework/alpine/reference/functions/defineHotkey.md"
       ]
     },
     "source:docs/framework/angular/reference/functions/defineHotkey.md": {
-      "fingerprint": "7363fc0cc36e5ff1c2fcc5e411dbd4f7d6beec059a3ce408bb40279d509ee4ee",
+      "fingerprint": "a0ae7685bb99d091058b73df807b4eb9c985a90179738b773ac5ff6c6a1b021c",
       "snapshot": {
-        "docs/framework/angular/reference/functions/defineHotkey.md": "0eec2d25db9f6d943f733f0c2df94490defc9c9d9f5693ef5c6e96a7d992ecdf"
+        "docs/framework/angular/reference/functions/defineHotkey.md": "09f883fbfa68d0b559aed34f09e7a6c7cee2543c66bd14f162d05e7f1070bdbd"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, tsconfig includes, and examples. No skill describes them.",
+      "reason": "Adapter return types, a test, and generated reference pages. No skill describes them.",
       "evidence": [
         "Changed files: docs/framework/angular/reference/functions/defineHotkey.md"
       ]
     },
     "source:docs/framework/ember/reference/functions/defineHotkey.md": {
-      "fingerprint": "9a520131db8ffc6d42b8e36bb9a5cd27694781d6e0dca1f6f9fde81f7aff77d4",
+      "fingerprint": "40c01e7f8d496b26a46bc47b101a92014962e38cffdde0d4af25dce4290ea0d0",
       "snapshot": {
-        "docs/framework/ember/reference/functions/defineHotkey.md": "d81abec2285971f1d7c58cdbcbe3b9905223a13093d97f1c5aeaa595b4dc117f"
+        "docs/framework/ember/reference/functions/defineHotkey.md": "7225cafe10ca3a6f44ef252030a9d30d7de9282e537557bf6aae5fd1cca1f29e"
       },
-      "head": "f0ea5569ef55f4779760496dd6c022a3ef4ccbb5",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "out-of-scope",
-      "reason": "A generated reference page, regenerated by the autofix bot. No skill describes it.",
+      "reason": "Adapter return types, a test, and generated reference pages. No skill describes them.",
       "evidence": [
         "Changed files: docs/framework/ember/reference/functions/defineHotkey.md"
       ]
     },
     "source:docs/framework/octane/reference/functions/defineHotkey.md": {
-      "fingerprint": "95ad1d83d8bb6e5458936774171d124c82d10bb7c058e2633df307923869886d",
+      "fingerprint": "84fbbf39e5cb5cb65a4eb46c254ad414fea6e93a09d53711a2dbc8c5974d7696",
       "snapshot": {
-        "docs/framework/octane/reference/functions/defineHotkey.md": "ba6d5cd8b5a222f7292b3381c1809743e04525c92902a91b236d5b8cef8d341e"
+        "docs/framework/octane/reference/functions/defineHotkey.md": "1c08394e7be62ffc6970748cec07501bc22bc413d99b2eadbb9c71d5945fbf00"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, and adapter signatures. No skill describes them.",
+      "reason": "Adapter return types, a test, and generated reference pages. No skill describes them.",
       "evidence": [
         "Changed files: docs/framework/octane/reference/functions/defineHotkey.md"
       ]
     },
     "source:docs/framework/preact/reference/functions/defineHotkey.md": {
-      "fingerprint": "12d74393e6a1c859298230deb59892a9ca89c004f6a48f72bf3f41a71c346ec9",
+      "fingerprint": "14a602780770a811f402f0f951e279c395f7870aee0b0fb1964598b83d8d0f4c",
       "snapshot": {
-        "docs/framework/preact/reference/functions/defineHotkey.md": "b50f67317ceb21683a62281cef4be86ea71df187de61aa545409083060a4bc81"
+        "docs/framework/preact/reference/functions/defineHotkey.md": "ba3b57c7bf94e70ead316b46eb81dcd36086a3e5bfd111327998c677e318b846"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, and adapter signatures. No skill describes them.",
+      "reason": "Adapter return types, a test, and generated reference pages. No skill describes them.",
       "evidence": [
         "Changed files: docs/framework/preact/reference/functions/defineHotkey.md"
       ]
     },
     "source:docs/framework/react/reference/functions/defineHotkey.md": {
-      "fingerprint": "5afd06a7cf72b87baa4de1c061b3a7972ec1cbb90feaa3c9defacbeb337e3ea8",
+      "fingerprint": "7f017271d46c44b79141fcbb21c3c2efb4dcc7de96835b95a9b9cd5508921295",
       "snapshot": {
-        "docs/framework/react/reference/functions/defineHotkey.md": "92344c234f7df5ebc1be43a502d2d8aecbee72e09f1ec4422f08b72e98b7dec4"
+        "docs/framework/react/reference/functions/defineHotkey.md": "bb7ff4012333678ab5c37f266dcb37a18dfbb6b5b09bd854ca0997fbb5414396"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, and adapter signatures. No skill describes them.",
+      "reason": "Adapter return types, a test, and generated reference pages. No skill describes them.",
       "evidence": [
         "Changed files: docs/framework/react/reference/functions/defineHotkey.md"
       ]
     },
     "source:docs/framework/solid/reference/functions/defineHotkey.md": {
-      "fingerprint": "8612efa394d19b48fa6501cba4e74b7307c46677aa96a8ab23467305bb6b510d",
+      "fingerprint": "5a9cb8802edac7e64726ff28d3545f2efc02e5e466c80bba2ee02b5c7a5289f7",
       "snapshot": {
-        "docs/framework/solid/reference/functions/defineHotkey.md": "60e605360b5db005b84f03143eaa28eeb546705c61412e0b2c44db0d481b56f5"
+        "docs/framework/solid/reference/functions/defineHotkey.md": "ce5f3ca180420dc8ef252fc5f2b4ea2d463bd09453a9411cb4f793776319fdcf"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, tsconfig includes, and examples. No skill describes them.",
+      "reason": "Adapter return types, a test, and generated reference pages. No skill describes them.",
       "evidence": [
         "Changed files: docs/framework/solid/reference/functions/defineHotkey.md"
       ]
     },
     "source:docs/framework/svelte/reference/functions/defineHotkey.md": {
-      "fingerprint": "0043d0926055926063e0ca6facaf5edc89d1e91b0ea520a1f0712aa6ccfad2bb",
+      "fingerprint": "98c5cb268e99c15e6cd15fe2247136a86ec68e3a2646a91d466ac7befc4cf676",
       "snapshot": {
-        "docs/framework/svelte/reference/functions/defineHotkey.md": "aadfae1d4ef480834bbd50e2da909ff9e46e3c1553699259336907dbb5872fae"
+        "docs/framework/svelte/reference/functions/defineHotkey.md": "77142b2d13729c03a64b04f0f842b3006a28b11dfeb1464ef2f5856760a75c6e"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, and adapter signatures. No skill describes them.",
+      "reason": "Adapter return types, a test, and generated reference pages. No skill describes them.",
       "evidence": [
         "Changed files: docs/framework/svelte/reference/functions/defineHotkey.md"
       ]
     },
     "source:docs/framework/vue/reference/functions/defineHotkey.md": {
-      "fingerprint": "d0d5b96f9e389e77f69d8d501ce1022239daebcc757b6c3009657c1691d28425",
+      "fingerprint": "34e9bb1a383e3db3e319f997c1959748ff99634f4edd9598a1dfbfe67d86505a",
       "snapshot": {
-        "docs/framework/vue/reference/functions/defineHotkey.md": "0ddec4cf4e938a715f76e387c3dd3df11f10a301f5b1ad424db5db749ef8f4f5"
+        "docs/framework/vue/reference/functions/defineHotkey.md": "f7a769b53d925b0f64c8f497e187d0bf053353a06b5e0faf7023891146837f2d"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, and adapter signatures. No skill describes them.",
+      "reason": "Adapter return types, a test, and generated reference pages. No skill describes them.",
       "evidence": [
         "Changed files: docs/framework/vue/reference/functions/defineHotkey.md"
       ]
@@ -27491,13 +27491,13 @@
       ]
     },
     "source:packages/alpine-hotkeys/src/defineHotkey.ts": {
-      "fingerprint": "18bea4bf96c2c1446ea4c92f2ca0dd3a5eb3fc6e13ab1804b4f3952d8f27e9e8",
+      "fingerprint": "be32584e8107c51ee5770cfdf197e395751f3970be3f98df614f170b923dff92",
       "snapshot": {
-        "packages/alpine-hotkeys/src/defineHotkey.ts": "dca820f94acc7ff723b3c021895435b690b09591b4692741fe723cd9e8ae40da"
+        "packages/alpine-hotkeys/src/defineHotkey.ts": "0c0a77ac7ca8d8ae29bd3fc44bab68d5f705fbd724ff5f5cd3607a8d93e65f49"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, tsconfig includes, and examples. No skill describes them.",
+      "reason": "Adapter return types, a test, and generated reference pages. No skill describes them.",
       "evidence": ["Changed files: packages/alpine-hotkeys/src/defineHotkey.ts"]
     },
     "source:packages/alpine-hotkeys/tests/defineHotkey.test.ts": {
@@ -27525,13 +27525,13 @@
       ]
     },
     "source:packages/ember-hotkeys/src/defineHotkey.ts": {
-      "fingerprint": "03ee5cc47d2f69a8ca50fef5f2b6db5a41cb8925c6ab3d3b4d92c22e3bb3f6aa",
+      "fingerprint": "11e18844b0b68d2fe81e751cd5e6211c635ddddc811765d0317deac694585230",
       "snapshot": {
-        "packages/ember-hotkeys/src/defineHotkey.ts": "1ca69db6ea4a2f9be8593a81d58443f3f041970f6088484b72aaa313026ef75a"
+        "packages/ember-hotkeys/src/defineHotkey.ts": "efffb3b0942ac8779f48df69d97a8653e5c83d1afd104656d3a262edee34dbca"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, tsconfig includes, and examples. No skill describes them.",
+      "reason": "Adapter return types, a test, and generated reference pages. No skill describes them.",
       "evidence": ["Changed files: packages/ember-hotkeys/src/defineHotkey.ts"]
     },
     "source:packages/ember-hotkeys/tests/integration/define-hotkey.test.ts": {
@@ -27571,13 +27571,13 @@
       ]
     },
     "source:packages/react-hotkeys/tests/defineHotkey.test.tsx": {
-      "fingerprint": "314d4516aa7a8656f9c3308e09601b2ec8691da885e23c4cc54352d3dbb30117",
+      "fingerprint": "aecf45485eb0b05d79eea8e7f68ab919703f994a742a8b36676dddfe4355f47a",
       "snapshot": {
-        "packages/react-hotkeys/tests/defineHotkey.test.tsx": "75fed7f0644eff2613ca69b5efc87e1c707ce24af6e42219942a6369981c032b"
+        "packages/react-hotkeys/tests/defineHotkey.test.tsx": "121eecaa7b7ca83a5a08d2b2c42ac9b8da2415fcac6e74243fb67b0e592a7853"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
+      "head": "a24ad345d276458054b1478931d4da7ec6f25c41",
       "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, and adapter signatures. No skill describes them.",
+      "reason": "Adapter return types, a test, and generated reference pages. No skill describes them.",
       "evidence": [
         "Changed files: packages/react-hotkeys/tests/defineHotkey.test.tsx"
       ]

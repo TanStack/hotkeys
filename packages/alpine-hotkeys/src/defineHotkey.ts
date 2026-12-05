@@ -25,6 +25,6 @@ import type { AlpineHotkeyDefinition, AlpineHotkeyTarget } from './types'
  */
 export function defineHotkey<const T extends AdapterHotkeyInput>(
   definition: AdapterHotkeyDefinitionInput<T, AlpineHotkeyTarget>,
-): AlpineHotkeyDefinition {
+): Readonly<AlpineHotkeyDefinition> {
   return definition as never
 }

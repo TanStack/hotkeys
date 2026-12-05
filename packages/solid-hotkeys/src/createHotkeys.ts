@@ -46,7 +46,7 @@ export type CreateHotkeyDefinition = AdapterHotkeyDefinition<CreateHotkeyTarget>
  */
 export function defineHotkey<const T extends AdapterHotkeyInput>(
   definition: AdapterHotkeyDefinitionInput<T, CreateHotkeyTarget>,
-): CreateHotkeyDefinition {
+): Readonly<CreateHotkeyDefinition> {
   return definition as never
 }
 
