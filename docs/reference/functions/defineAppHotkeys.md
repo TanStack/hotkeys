@@ -9,23 +9,28 @@ title: defineAppHotkeys
 function defineAppHotkeys<T>(definitions): DefinedAppHotkeys<T>;
 ```
 
-Defined in: [app-hotkeys.ts:181](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L181)
+Defined in: [app-hotkeys.ts:495](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L495)
 
 Declares every app hotkey up front, without registering any, so cheat
 sheets and settings screens can list hotkeys whose components have not
 mounted. Pass the result to `HotkeysProvider` as `appHotkeys`.
 
+Spread the results of other `defineAppHotkeys` calls to combine
+declarations from several files. To pick declarations at runtime, call
+`defineAppHotkeys` in each branch: a union of declaration objects doesn't
+type-check.
+
 ## Type Parameters
 
 ### T
 
-`T` *extends* `Record`\<`string`, [`AppHotkeyInput`](../interfaces/AppHotkeyInput.md)\>
+`T` *extends* `Record`\<`string`, [`AppHotkeyDeclaration`](../interfaces/AppHotkeyDeclaration.md)\>
 
 ## Parameters
 
 ### definitions
 
-`T` & `ValidatedAppHotkeyInputs`\<`T`\>
+`ValidatedAppHotkeyInputs`\<`T`\>
 
 ## Returns
 

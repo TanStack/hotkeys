@@ -1,4 +1,5 @@
 import { isModifierCode, modifierAlias } from './_chord'
+import { NAMED_CODE_KEYS } from './_constants'
 import { ownValue } from './_keys'
 import { PUNCTUATION_CODE_MAP, normalizeKeyName } from './constants'
 import type { NormalizedKeyboardEvent } from './key.types'
@@ -89,11 +90,13 @@ export function isModifierPress(event: KeyboardEvent): boolean {
 
 /**
  * Whether a key event can be a step of a sequence. Auto-repeats, keys an
- * input method editor reads, and modifier presses are not steps: they neither
- * advance a sequence nor reset it.
+ * input method editor reads, modifier presses, and events without a key,
+ * such as the ones autofill sends, are not steps: they neither advance a
+ * sequence nor reset it.
  */
 export function isSequenceStep(event: KeyboardEvent): boolean {
   return (
+    !!event.key &&
     !(event.type === 'keydown' && event.repeat) &&
     !isComposingEvent(event) &&
     !isModifierPress(event)
@@ -121,16 +124,7 @@ export function codeToLogicalKey(code: string): string | undefined {
   const punctuation = ownValue(PUNCTUATION_CODE_MAP, code)
   if (punctuation !== undefined) return punctuation
 
-  const named: Record<string, string> = {
-    NumpadAdd: '+',
-    NumpadSubtract: '-',
-    NumpadMultiply: '*',
-    NumpadDivide: '/',
-    NumpadDecimal: '.',
-    NumpadEnter: 'Enter',
-    Space: 'Space',
-  }
-  return ownValue(named, code)
+  return ownValue(NAMED_CODE_KEYS, code)
 }
 
 /**

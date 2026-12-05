@@ -9,7 +9,7 @@ title: AppHotkeyControllerOptions
 type AppHotkeyControllerOptions<T> = AdapterAppHotkeyOptions<T, HotkeyControllerTarget>;
 ```
 
-Defined in: [controllers/hotkey.ts:52](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey.ts#L52)
+Defined in: [controllers/hotkey.ts:59](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey.ts#L59)
 
 Call-site options for an app hotkey, typed by its declared default kind.
 

@@ -7,16 +7,16 @@ title: getPublishedAppHotkeysStore
 
 ```ts
 function getPublishedAppHotkeysStore(): 
-  | AppHotkeysStore<Readonly<Record<string, AppHotkey<string, HotkeyChord | HotkeySequence | null>>>>
+  | AppHotkeysStore<Readonly<Record<string, AppHotkey<string, AppHotkeyBinding>>>>
   | null;
 ```
 
-Defined in: [adapter.ts:582](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L582)
+Defined in: [adapter.ts:636](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L636)
 
 The store published with `publishAppHotkeysStore` or `provideAppHotkeys`,
 or `null`. For adapters that resolve app hotkeys without a provider.
 
 ## Returns
 
-  \| `AppHotkeysStore`\<`Readonly`\<`Record`\<`string`, `AppHotkey`\<`string`, `HotkeyChord` \| `HotkeySequence` \| `null`\>\>\>\>
+  \| `AppHotkeysStore`\<`Readonly`\<`Record`\<`string`, `AppHotkey`\<`string`, `AppHotkeyBinding`\>\>\>\>
   \| `null`

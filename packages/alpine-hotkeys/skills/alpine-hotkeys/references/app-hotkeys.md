@@ -61,7 +61,7 @@ Alpine.data('shortcutRow', (id: AppHotkeyId) => {
     recorder,
     get label() {
       const { meta, hotkey } = appHotkeys.value[id]
-      return `${meta?.name}: ${hotkey ? formatForDisplay(hotkey) : 'Unassigned'}`
+      return `${meta?.name}: ${(hotkey && formatForDisplay(hotkey)) || 'Unassigned'}`
     },
     reset: () => custom.resetCustomHotkey(id),
     destroy: () => hotkeys.destroy(),

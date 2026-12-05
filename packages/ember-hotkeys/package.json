@@ -1,6 +1,6 @@
 {
   "name": "@tanstack/ember-hotkeys",
-  "version": "0.14.4",
+  "version": "0.18.0",
   "description": "Ember adapter for TanStack Hotkeys",
   "author": "Tanner Linsley",
   "license": "MIT",
@@ -80,7 +80,7 @@
     "vite": "^8.3.7"
   },
   "peerDependencies": {
-    "ember-source": ">=6.8.3 <6.9.0 || >=6.10.1"
+    "ember-source": ">=4.12.0"
   },
   "ember-addon": {
     "version": 2,

@@ -21,6 +21,7 @@ title: "@tanstack/svelte-hotkeys"
 - [SvelteHotkeyRegistrations](interfaces/SvelteHotkeyRegistrations.md)
 - [SvelteHotkeyScopesState](interfaces/SvelteHotkeyScopesState.md)
 - [SvelteKeyboardLayout](interfaces/SvelteKeyboardLayout.md)
+- [SvelteKeyLockState](interfaces/SvelteKeyLockState.md)
 
 ## Type Aliases
 
@@ -37,6 +38,7 @@ title: "@tanstack/svelte-hotkeys"
 ## Variables
 
 - [DEFAULT\_OPTIONS](variables/DEFAULT_OPTIONS.md)
+- [~~formatForAria~~](variables/formatForAria.md)
 - [~~formatForDisplay~~](variables/formatForDisplay.md)
 - [HotkeysProvider](variables/HotkeysProvider.md)
 
@@ -51,6 +53,7 @@ title: "@tanstack/svelte-hotkeys"
 - [getAppHotkeys](functions/getAppHotkeys.md)
 - [getCustomHotkeys](functions/getCustomHotkeys.md)
 - [getDefaultHotkeysOptions](functions/getDefaultHotkeysOptions.md)
+- [getFormatForAria](functions/getFormatForAria.md)
 - [getFormatForDisplay](functions/getFormatForDisplay.md)
 - [getHeldKeyCodesMap](functions/getHeldKeyCodesMap.md)
 - [getHeldKeys](functions/getHeldKeys.md)
@@ -60,4 +63,5 @@ title: "@tanstack/svelte-hotkeys"
 - [getHotkeyScopesState](functions/getHotkeyScopesState.md)
 - [getIsKeyHeld](functions/getIsKeyHeld.md)
 - [getKeyboardLayout](functions/getKeyboardLayout.md)
+- [getKeyLockState](functions/getKeyLockState.md)
 - [setHotkeysContext](functions/setHotkeysContext.md)

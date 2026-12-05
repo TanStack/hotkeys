@@ -9,7 +9,7 @@ title: HotkeyCallback
 type HotkeyCallback<TContext> = (event, context) => void;
 ```
 
-Defined in: [hotkey.types.ts:298](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L298)
+Defined in: [hotkey.types.ts:608](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L608)
 
 Callback function type for hotkey handlers.
 

@@ -3,10 +3,12 @@ import {
   HotkeyController,
   HotkeyRecorderController,
   KeyHoldController,
+  KeyLockStateController,
   detectPlatform,
   getHotkeyManager,
 } from '@tanstack/lit-hotkeys'
 import { LitElement, html } from 'lit'
+import { createRef, ref } from 'lit/directives/ref.js'
 import { exposeFixture, logCall, setRecorded } from '../../../shared/fixture'
 import type { Hotkey } from '@tanstack/lit-hotkeys'
 
@@ -56,7 +58,9 @@ class FixtureApp extends LitElement {
 
   recorder = new HotkeyRecorderController(this, { onRecord: setRecorded })
   shiftHeld = new KeyHoldController(this, 'Shift')
+  capsLock = new KeyLockStateController(this, 'CapsLock')
   heldKeys = new HeldKeysController(this)
+  elementHost = createRef<HTMLDivElement>()
 
   constructor() {
     super()
@@ -64,6 +68,12 @@ class FixtureApp extends LitElement {
     this.enabled = true
     this.hotkey = 'K'
     new HotkeyController(this, ['G', 'G'], () => logCall('sequence'))
+    new HotkeyController(
+      this,
+      'L',
+      () => logCall('element hotkey'),
+      () => ({ target: this.elementHost.value }),
+    )
   }
 
   protected override createRenderRoot() {
@@ -95,6 +105,10 @@ class FixtureApp extends LitElement {
       <div id="recording">${this.recorder.isRecording ? 'yes' : 'no'}</div>
       <div id="shift-held">${this.shiftHeld.value ? 'held' : 'released'}</div>
       <div id="held-keys">${this.heldKeys.value.join('+')}</div>
+      <div id="caps-lock">
+        ${this.capsLock.value === null ? 'unknown' : this.capsLock.value ? 'on' : 'off'}
+      </div>
+      <div id="element-host" ${ref(this.elementHost)} tabindex="0"></div>
     `
   }
 }

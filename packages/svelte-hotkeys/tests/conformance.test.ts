@@ -5,6 +5,7 @@ import Format from './conformance/Format.svelte'
 import HeldKeysView from './conformance/HeldKeysView.svelte'
 import Hint from './conformance/Hint.svelte'
 import Hotkeys from './conformance/Hotkeys.svelte'
+import KeyLockStateView from './conformance/KeyLockStateView.svelte'
 import Recorder from './conformance/Recorder.svelte'
 import RegistrationsView from './conformance/RegistrationsView.svelte'
 import Wrap from './conformance/Wrap.svelte'
@@ -12,6 +13,8 @@ import { cell } from './conformance/cell.svelte'
 import type {
   HotkeyRegistrationView,
   IndividualKey,
+  LockKey,
+  formatForAria,
   formatForDisplay,
 } from '@tanstack/hotkeys'
 import type { ConformanceHarness } from '@tanstack/hotkeys-test-utils/conformance'
@@ -63,6 +66,22 @@ const harness: ConformanceHarness = {
       keys: () => JSON.parse(view.text('keys')),
       codes: () => JSON.parse(view.text('codes')),
       held: () => view.text('held') === 'true',
+      setKey(key) {
+        setKey(key)
+        flushSync()
+      },
+      unmount: view.unmount,
+    }
+  },
+
+  mountKeyLockState(watch) {
+    let setKey!: (key: LockKey) => void
+    const view = render(KeyLockStateView, {
+      watch,
+      ready: (update: typeof setKey) => (setKey = update),
+    })
+    return {
+      value: () => JSON.parse(view.text('lock')),
       setKey(key) {
         setKey(key)
         flushSync()
@@ -150,13 +169,20 @@ const harness: ConformanceHarness = {
 
   mountFormat({ platform }) {
     let format!: typeof formatForDisplay
+    let formatAria!: typeof formatForAria
     const view = render(Wrap, {
       provider: platform ? { platform } : undefined,
       view: Format,
-      props: { ready: (value: typeof formatForDisplay) => (format = value) },
+      props: {
+        ready: (value: typeof formatForDisplay, aria: typeof formatForAria) => {
+          format = value
+          formatAria = aria
+        },
+      },
     })
     return {
       format: (hotkey, formatOptions) => format(hotkey, formatOptions),
+      formatAria: (hotkey, options) => formatAria(hotkey, options),
       unmount: view.unmount,
     }
   },

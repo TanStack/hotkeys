@@ -3,6 +3,7 @@ import {
   createAppHotkeys,
   createCustomHotkeys,
 } from './createAppHotkeys'
+import { createFormatForAria } from './createFormatForAria'
 import { createFormatForDisplay } from './createFormatForDisplay'
 import { createHeldKeyCodes } from './createHeldKeyCodes'
 import { createHeldKeys } from './createHeldKeys'
@@ -12,10 +13,15 @@ import { createHotkeyRegistrations } from './createHotkeyRegistrations'
 import { createHotkeyScopesState } from './createHotkeyScopesState'
 import { createHotkeys } from './createHotkeys'
 import { createKeyHold } from './createKeyHold'
+import { createKeyLockState } from './createKeyLockState'
 import { createKeyboardLayout } from './createKeyboardLayout'
 import { createScope, ownerScopes } from './scope'
 import type { MaybeGetter } from '@tanstack/hotkeys'
-import type { AlpineHotkeys, DefaultHotkeysOptions } from './types'
+import type {
+  AlpineCreateHotkey,
+  AlpineHotkeys,
+  DefaultHotkeysOptions,
+} from './types'
 
 export type { AlpineHotkeys, DefaultHotkeysOptions } from './types'
 
@@ -29,20 +35,32 @@ export function createHotkeysScope(
 ): AlpineHotkeys {
   const scope = createScope(defaultOptions)
   const owner: AlpineHotkeys = {
-    createHotkey: (
+    // Cast: comparing the implementation with the generic signature is too
+    // complex for TypeScript to finish.
+    createHotkey: ((
       ...args: Parameters<typeof createHotkey> extends [unknown, ...infer TArgs]
         ? TArgs
         : never
-    ) => createHotkey(scope, ...args),
+    ) => createHotkey(scope, ...args)) as AlpineCreateHotkey,
     createHotkeys: (...args) => createHotkeys(scope, ...args),
     createHeldKeys: (...args) => createHeldKeys(scope, ...args),
     createHeldKeyCodes: (...args) => createHeldKeyCodes(scope, ...args),
     createKeyHold: (...args) => createKeyHold(scope, ...args),
-    createHotkeyHint: (...args) => createHotkeyHint(scope, ...args),
+    createKeyLockState: (...args) => createKeyLockState(scope, ...args),
+    // Cast: as for `createHotkey` above.
+    createHotkeyHint: ((
+      ...args: Parameters<typeof createHotkeyHint> extends [
+        unknown,
+        ...infer TArgs,
+      ]
+        ? TArgs
+        : never
+    ) => createHotkeyHint(scope, ...args)) as AlpineHotkeys['createHotkeyHint'],
     createHotkeyRegistrations: (...args) =>
       createHotkeyRegistrations(scope, ...args),
     createHotkeyScopesState: () => createHotkeyScopesState(scope),
     createFormatForDisplay: () => createFormatForDisplay(scope),
+    createFormatForAria: () => createFormatForAria(scope),
     createKeyboardLayout: () => createKeyboardLayout(scope),
     createAppHotkeys: () => createAppHotkeys(scope),
     createAppHotkeyList: () => createAppHotkeyList(scope),

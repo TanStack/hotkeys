@@ -1,5 +1,6 @@
 import { describe, expect, expectTypeOf, it } from 'vitest'
 import { defineAppHotkeys } from '../src/index'
+import type { AdapterAppHotkeyOptions } from '../src/adapter'
 import type { AppHotkey, HotkeyChord, HotkeySequence } from '../src/index'
 
 // The type check of this file is the test. TypeScript 5.7 and later took
@@ -318,5 +319,42 @@ describe('defineAppHotkeys with many entries', () => {
     expectTypeOf(appHotkeys['sequence.49']).toEqualTypeOf<
       AppHotkey<'sequence.49', HotkeySequence>
     >()
+  })
+})
+
+describe('defineAppHotkeys with many spread-in entries', () => {
+  it('keeps each entry typed by id and kind', () => {
+    const combined = defineAppHotkeys({
+      ...appHotkeys,
+      'help.open': { hotkey: '?' },
+    })
+    expect(Object.keys(combined)).toHaveLength(101)
+    expectTypeOf(combined['chord.49']).toEqualTypeOf<
+      AppHotkey<'chord.49', HotkeyChord>
+    >()
+    expectTypeOf(combined['sequence.49']).toEqualTypeOf<
+      AppHotkey<'sequence.49', HotkeySequence>
+    >()
+  })
+})
+
+describe('a generic id over spread-in app hotkeys', () => {
+  // A component that takes any app hotkey id, such as a shortcut button,
+  // looks up `typeof appHotkeys[TId]`. With spread-in entries, TypeScript
+  // reported that lookup as a union too complex to represent.
+  it('resolves the options of any id', () => {
+    const combined = defineAppHotkeys({
+      ...appHotkeys,
+      'help.open': { hotkey: '?' },
+    })
+    function optionsFor<TId extends keyof typeof combined>(
+      _id: TId,
+      options?: AdapterAppHotkeyOptions<(typeof combined)[TId], EventTarget>,
+    ) {
+      return options
+    }
+    expect(optionsFor('sequence.49', { timeout: 500 })).toEqual({
+      timeout: 500,
+    })
   })
 })

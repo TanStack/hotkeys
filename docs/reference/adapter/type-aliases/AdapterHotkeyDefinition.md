@@ -19,8 +19,23 @@ type AdapterHotkeyDefinition<TTarget> =
 }
   | {
   callback: HotkeyCallback;
+  hotkey: PlatformHotkeys<RegisterableHotkeyChord>;
+  options?: AdapterChordOptions<TTarget>;
+}
+  | {
+  callback: HotkeyCallback;
+  hotkey: PlatformHotkeys<RegisterableHotkeySequence>;
+  options?: AdapterSequenceOptions<TTarget>;
+}
+  | {
+  callback: HotkeyCallback;
+  hotkey: PlatformHotkeys;
+  options?: AdapterCommonOptions<TTarget>;
+}
+  | {
+  callback: HotkeyCallback;
   hotkey: AppHotkey;
-  options?: Omit<AdapterCommonOptions<TTarget>, "meta">;
+  options?: AdapterCommonOptions<TTarget>;
 }
   | {
   callback: HotkeyCallback;
@@ -32,8 +47,8 @@ type AdapterHotkeyDefinition<TTarget> =
 Defined in: [adapter.ts:288](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L288)
 
 One hotkey and its callback for adapter APIs such as `useHotkeys`. Chords
-accept `requireReset`; sequences accept `timeout`; hotkeys of unknown kind
-accept only shared options.
+accept `requireReset`; sequences accept `timeout`; a hotkey object accepts
+both; hotkeys of unknown kind accept only shared options.
 
 ## Type Parameters
 
@@ -116,8 +131,106 @@ optional options?: AdapterSequenceOptions<TTarget>;
 ```ts
 {
   callback: HotkeyCallback;
+  hotkey: PlatformHotkeys<RegisterableHotkeyChord>;
+  options?: AdapterChordOptions<TTarget>;
+}
+```
+
+#### callback
+
+```ts
+callback: HotkeyCallback;
+```
+
+#### hotkey
+
+```ts
+hotkey: PlatformHotkeys<RegisterableHotkeyChord>;
+```
+
+A chord per platform, such as `{ default: 'Mod+Y', mac: 'Mod+Shift+Z' }`
+
+#### options?
+
+```ts
+optional options?: AdapterChordOptions<TTarget>;
+```
+
+***
+
+### Type Literal
+
+```ts
+{
+  callback: HotkeyCallback;
+  hotkey: PlatformHotkeys<RegisterableHotkeySequence>;
+  options?: AdapterSequenceOptions<TTarget>;
+}
+```
+
+#### callback
+
+```ts
+callback: HotkeyCallback;
+```
+
+#### hotkey
+
+```ts
+hotkey: PlatformHotkeys<RegisterableHotkeySequence>;
+```
+
+A sequence per platform
+
+#### options?
+
+```ts
+optional options?: AdapterSequenceOptions<TTarget>;
+```
+
+***
+
+### Type Literal
+
+```ts
+{
+  callback: HotkeyCallback;
+  hotkey: PlatformHotkeys;
+  options?: AdapterCommonOptions<TTarget>;
+}
+```
+
+#### callback
+
+```ts
+callback: HotkeyCallback;
+```
+
+#### hotkey
+
+```ts
+hotkey: PlatformHotkeys;
+```
+
+A hotkey object whose hotkeys can mix chords and sequences, such as
+`{ default: 'Mod+K', alternates: [['G', 'S']] }`. It takes the
+options of both kinds, and each applies to the hotkeys of its kind.
+
+#### options?
+
+```ts
+optional options?: AdapterCommonOptions<TTarget>;
+```
+
+***
+
+### Type Literal
+
+```ts
+{
+  callback: HotkeyCallback;
   hotkey: AppHotkey;
-  options?: Omit<AdapterCommonOptions<TTarget>, "meta">;
+  options?: AdapterCommonOptions<TTarget>;
 }
 ```
 
@@ -139,8 +252,10 @@ only while its effective hotkey has that kind.
 #### options?
 
 ```ts
-optional options?: Omit<AdapterCommonOptions<TTarget>, "meta">;
+optional options?: AdapterCommonOptions<TTarget>;
 ```
+
+`meta` merges over the declared meta for this registration only.
 
 ***
 

@@ -41,11 +41,37 @@ declare module '@tanstack/alpine-hotkeys' {
 ```
 
 - The object key is the app hotkey's id. Treat ids as a stable contract, because saved custom hotkeys use them as keys.
-- `hotkey` is the default: a chord, a sequence, or `null` for an action without a default. An unbound app hotkey registers nothing until the user assigns one.
+- `hotkey` is the default: a chord, a sequence, or `null` for an action without a default. An unbound app hotkey registers nothing until the user assigns one. To give each platform its own default, pass an object such as `{ default: 'Mod+Y', mac: 'Mod+Shift+Z' }`. See [Give each platform its own hotkey](./hotkeys#give-each-platform-its-own-hotkey). The object can also list [alternates](./hotkeys#add-more-hotkeys-for-one-action), such as `{ default: 'Space', alternates: ['K'] }`. Until the user sets a custom hotkey, the app hotkey's `hotkey` is the object, even where the entry for the platform is `null`, and `formatForDisplay` returns `''` where the platform has no hotkey. A custom hotkey is one chord or sequence that replaces the whole object, alternates included, so it applies on every platform. To find an unassigned action, read `status === 'unbound'` from the app hotkey list.
 - `options` describe the hotkey itself: `capture`, `conflictBehavior`, `eventType`, `ignoreInputs`, `preventDefault`, `stopPropagation`, plus `requireReset` for a chord default or `timeout` for a sequence default. [Hotkey options](./hotkeys#hotkey-options) describes each one. Options that don't match the default's kind are type errors. Pass `target` and `enabled` where you register the hotkey.
 - `scope` names the scope the hotkey fires in, such as `'editor'`. Hotkeys outside the default `'global'` scope fire only while their scope is active. Alpine has no provider to activate scopes, so activate them on the hotkey manager. See [Activate a scope](./hotkey-manager#activate-a-scope). App hotkeys in different scopes may share a hotkey.
 
 The `Register` augmentation types `createAppHotkeys()`, the ids accepted by `createCustomHotkeys()`, and the `CustomHotkeys` type.
+
+### Split declarations across files
+
+A large app can declare its hotkeys next to the features that own them. Call `defineAppHotkeys` in each file, then spread the results into the one object you register:
+
+```ts
+// features/editor/hotkeys.ts
+import { defineAppHotkeys } from '@tanstack/alpine-hotkeys'
+
+export const editorHotkeys = defineAppHotkeys({
+  'editor.format': { hotkey: 'Mod+Shift+F', meta: { name: 'Format document' } },
+})
+```
+
+```ts
+// app-hotkeys.ts
+import { defineAppHotkeys } from '@tanstack/alpine-hotkeys'
+import { editorHotkeys } from './features/editor/hotkeys'
+
+export const appHotkeys = defineAppHotkeys({
+  ...editorHotkeys,
+  'palette.open': { hotkey: null, meta: { name: 'Command palette' } },
+})
+```
+
+Each file's call checks its own declarations, so a mismatched option is a type error in that file. Spread-in entries keep their id and the kind of their default. Register and provide only the combined object, since a file's own object lists only that file's hotkeys. A later spread replaces an entry with the same id without an error, so keep ids unique across files.
 
 ## Provide app hotkeys
 
@@ -86,7 +112,7 @@ Alpine.data('editor', () => ({
 
 Both forms use the effective hotkey for that id, so a user's custom hotkey applies even to a direct import, such as `this.hotkeys.createHotkey(appHotkeys['doc.save'], save)`. Without `provideAppHotkeys`, the declared default is used.
 
-The registration takes `meta` and `options` from the declaration. Options merge in this order: the owner's defaults, then declared options, then call-site options. `meta` comes only from the declaration, so the cheat sheet and the registration cannot disagree. Call-site options are typed by the declared default's kind, so `timeout` is accepted for `nav.home` but not for `doc.save`.
+The registration takes `meta` and `options` from the declaration. Options merge in this order: the owner's defaults, then declared options, then call-site options. `meta` comes from the declaration. Call-site `meta` adds to it for that registration only, such as a page-specific `name` for a shared hotkey: registration lists show the merged meta, and app hotkey lists keep the declared one. Call-site options are typed by the declared default's kind, so `timeout` is accepted for `nav.home` but not for `doc.save`.
 
 When a component registers several hotkeys, pass app hotkeys to `createHotkeys` in the same field, and mix in plain hotkeys as needed:
 
@@ -162,7 +188,7 @@ Alpine.data('shortcutRow', (id: AppHotkeyId) => {
     },
     get label() {
       const { hotkey } = appHotkeys.value[id]
-      return hotkey ? formatForDisplay(hotkey) : 'Unassigned'
+      return (hotkey && formatForDisplay(hotkey)) || 'Unassigned'
     },
     reset() {
       custom.resetCustomHotkey(id)
@@ -182,7 +208,7 @@ Alpine.data('shortcutRow', (id: AppHotkeyId) => {
 </div>
 ```
 
-Pass the recorder's `context` to `findConflicts` and `setCustomHotkey`. It holds the key press that made the recording, so the check also finds an app hotkey that is written differently but fires for the same press. On a US keyboard, a recorded `Shift+[Slash]` and a declared `?` are one key press, and only the key press shows that.
+Pass the recorder's `context` to `findConflicts` and `setCustomHotkey`. It holds the key press that made the recording, so the check also finds an app hotkey that is written differently but fires for the same press. On a US keyboard, `Shift+[Slash]`, recorded by code or saved by an earlier version, and a declared `?` are one key press, and only the key press shows that.
 
 | Member | Description |
 | --- | --- |

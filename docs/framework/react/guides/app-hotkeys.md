@@ -39,11 +39,37 @@ declare module '@tanstack/react-hotkeys' {
 ```
 
 - **IDs are your storage contract.** Keep object keys (`'doc.save'`) stable because persisted user overrides key off them.
-- **Defaults (`hotkey`).** Pass a chord, a sequence, or `null` for an unassigned action that registers nothing until the user sets one.
+- **Defaults (`hotkey`).** Pass a chord, a sequence, or `null` for an unassigned action that registers nothing until the user sets one. To give each platform its own default, pass an object such as `{ default: 'Mod+Y', mac: 'Mod+Shift+Z' }`. See [Give each platform its own hotkey](./hotkeys#give-each-platform-its-own-hotkey). The object can also list [alternates](./hotkeys#add-more-hotkeys-for-one-action), such as `{ default: 'Space', alternates: ['K'] }`. Until the user sets a custom hotkey, the app hotkey's `hotkey` is the object, even where the entry for the platform is `null`, and `formatForDisplay` returns `''` where the platform has no hotkey. A custom hotkey is one chord or sequence that replaces the whole object, alternates included, so it applies on every platform. To find an unassigned action, read `status === 'unbound'` from the app hotkey list.
 - **Options (`options`).** Accepts hotkey behavior options (`capture`, `conflictBehavior`, `eventType`, `ignoreInputs`, `preventDefault`, `stopPropagation`, plus `requireReset` for chords or `timeout` for sequences). Options mismatched to the default's kind are type errors. Pass `target` and `enabled` at registration time instead.
 - **Scopes (`scope`).** Overrides the scope of whichever provider the hotkey registers under. Declarations in different scopes can share keys.
 
 The `Register` module augmentation enables autocomplete and type checking for `useAppHotkeys()`, `useCustomHotkeys()`, and `CustomHotkeys`.
+
+### Split declarations across files
+
+A large app can declare its hotkeys next to the features that own them. Call `defineAppHotkeys` in each file, then spread the results into the one object you register:
+
+```ts
+// features/editor/hotkeys.ts
+import { defineAppHotkeys } from '@tanstack/react-hotkeys'
+
+export const editorHotkeys = defineAppHotkeys({
+  'editor.format': { hotkey: 'Mod+Shift+F', meta: { name: 'Format document' } },
+})
+```
+
+```ts
+// app-hotkeys.ts
+import { defineAppHotkeys } from '@tanstack/react-hotkeys'
+import { editorHotkeys } from './features/editor/hotkeys'
+
+export const appHotkeys = defineAppHotkeys({
+  ...editorHotkeys,
+  'palette.open': { hotkey: null, meta: { name: 'Command palette' } },
+})
+```
+
+Each file's call checks its own declarations, so a mismatched option is a type error in that file. Spread-in entries keep their id and the kind of their default. Register and provide only the combined object, since a file's own object lists only that file's hotkeys. A later spread replaces an entry with the same id without an error, so keep ids unique across files.
 
 ## Provide app hotkeys
 
@@ -81,7 +107,7 @@ function Editor() {
 Inside `HotkeysProvider`, `useAppHotkeys()` and direct imports both resolve to the user's current custom binding. Without a provider, direct imports fall back to the declared defaults, while `useAppHotkeys()` requires a provider with `appHotkeys`. When a user rebinds an app hotkey, active registrations update immediately, even when switching between a chord and a sequence.
 
 - **Option merging.** Options merge in order from provider `defaultOptions`, then declared `options`, then call-site options. Call-site options are typed against the declared default's kind.
-- **Metadata.** `meta` always comes from the declaration so cheat sheets and handlers stay in sync.
+- **Metadata.** `meta` comes from the declaration. Pass `meta` at the call site to add to it for that registration only, such as `{ name: 'Search tables' }` on one page of a shared `list.focus-search` hotkey. Registration lists show the merged meta; app hotkey lists and settings keep the declared one.
 
 Mix app hotkeys and regular hotkeys freely in `useHotkeys`:
 
@@ -166,7 +192,7 @@ function ShortcutRow({ id }: { id: AppHotkeyId }) {
   return (
     <div>
       {appHotkey.meta?.name}:{' '}
-      {appHotkey.hotkey ? formatForDisplay(appHotkey.hotkey) : 'Unassigned'}
+      {(appHotkey.hotkey && formatForDisplay(appHotkey.hotkey)) || 'Unassigned'}
       <button onClick={recorder.startRecording}>Change</button>
       <button onClick={() => resetCustomHotkey(id)}>Reset</button>
     </div>
@@ -174,7 +200,7 @@ function ShortcutRow({ id }: { id: AppHotkeyId }) {
 }
 ```
 
-Pass the recorder's `context` into `findConflicts` and `setCustomHotkey` so conflict detection compares the physical keypresses too. That catches differently spelled bindings that fire for the same press, like a recorded `Shift+[Slash]` against a declared `?` on US keyboards.
+Pass the recorder's `context` into `findConflicts` and `setCustomHotkey` so conflict detection compares the physical keypresses too. That catches differently spelled bindings that fire for the same press, like `Shift+[Slash]`, recorded by code, against a declared `?` on US keyboards.
 
 | Member | Description |
 | --- | --- |

@@ -91,6 +91,10 @@ function Toolbar() @{
 }
 ```
 
+## Hints on right-to-left pages
+
+On a page with `dir="rtl"`, the browser displays many hint labels in reverse order, so `Ctrl+/` displays as `/+Ctrl`. Set `dir="ltr"` on the `<kbd>` that holds the hint. See [Keep labels in order on right-to-left pages](./formatting-display#keep-labels-in-order-on-right-to-left-pages).
+
 ## Check held modifiers without the hook
 
 Outside Octane components, such as canvas draw loops, combine `matchesHeldModifiers` with `getKeyStateTracker()` and `getHotkeyManager().hasActiveRegistration()`:

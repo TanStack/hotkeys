@@ -6,6 +6,7 @@ import {
   useHeldKeys,
   useHotkey,
   useHotkeyScopesState,
+  useHotkeys,
   useKeyHold,
 } from '../src'
 import type { Hotkey } from '@tanstack/hotkeys'
@@ -32,10 +33,52 @@ describe('composable types', () => {
       useHotkey(() => (open ? 'Escape' : null), callback)
       useHotkey(() => props.hotkey, callback)
       useHotkey(() => ['G', 'G'] as const, callback, { timeout: 500 })
+      useHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, callback)
+      useHotkey(() => ({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }), callback, {
+        requireReset: true,
+      })
+      useHotkey({ default: 'Mod+S', mac: ['G', 'G'] }, callback, {
+        timeout: 500,
+      })
+      // @ts-expect-error macos is not a platform
+      useHotkey({ default: 'Mod+Y', macos: 'Mod+J' }, callback)
+      useHotkey({ default: 'Space', alternates: ['K'] }, callback, {
+        requireReset: true,
+      })
+      useHotkey(
+        () => ({ default: 'Space', alternates: ['K', ['G', 'P']] }),
+        callback,
+        { timeout: 500, requireReset: true },
+      )
+      useHotkey(
+        { default: 'Space', alternates: ['K'] },
+        callback,
+        // @ts-expect-error timeout applies only to sequences
+        { timeout: 500 },
+      )
+      // @ts-expect-error `default` is required
+      useHotkey({ alternates: ['K'] }, callback)
+      // @ts-expect-error macos is not a platform
+      useHotkey(() => ({ default: 'Mod+Y', macos: 'Mod+J' }), callback)
       // @ts-expect-error not a hotkey
       useHotkey(() => 'Mod+NotAKey', callback)
       // @ts-expect-error not a hotkey
       useHotkey(ref('Mod+NotAKey'), callback)
+    }
+    expect(check).toBeTypeOf('function')
+  })
+
+  it('takes both kinds of options for a hotkey object in useHotkeys', () => {
+    const check = (callback: () => void) => {
+      useHotkeys([
+        {
+          hotkey: { default: 'K', alternates: [['G', 'P']] },
+          callback,
+          options: { requireReset: true, timeout: 500 },
+        },
+        // @ts-expect-error `default` is required
+        { hotkey: { alternates: ['K'] }, callback },
+      ])
     }
     expect(check).toBeTypeOf('function')
   })

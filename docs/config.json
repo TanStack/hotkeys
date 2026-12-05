@@ -143,16 +143,16 @@
               "to": "framework/react/guides/sequences"
             },
             {
+              "label": "HotkeysProvider & Scopes",
+              "to": "framework/react/guides/hotkeys-provider-and-scopes"
+            },
+            {
               "label": "Sensible Defaults",
               "to": "guides/sensible-defaults"
             },
             {
-              "label": "Formatting & Display",
-              "to": "framework/react/guides/formatting-display"
-            },
-            {
-              "label": "HotkeysProvider & Scopes",
-              "to": "framework/react/guides/hotkeys-provider-and-scopes"
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/react/guides/choosing-valid-hotkeys"
             }
           ]
         },
@@ -168,16 +168,16 @@
               "to": "framework/preact/guides/sequences"
             },
             {
+              "label": "HotkeysProvider & Scopes",
+              "to": "framework/preact/guides/hotkeys-provider-and-scopes"
+            },
+            {
               "label": "Sensible Defaults",
               "to": "guides/sensible-defaults"
             },
             {
-              "label": "Formatting & Display",
-              "to": "framework/preact/guides/formatting-display"
-            },
-            {
-              "label": "HotkeysProvider & Scopes",
-              "to": "framework/preact/guides/hotkeys-provider-and-scopes"
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/preact/guides/choosing-valid-hotkeys"
             }
           ]
         },
@@ -193,16 +193,16 @@
               "to": "framework/solid/guides/sequences"
             },
             {
+              "label": "HotkeysProvider & Scopes",
+              "to": "framework/solid/guides/hotkeys-provider-and-scopes"
+            },
+            {
               "label": "Sensible Defaults",
               "to": "guides/sensible-defaults"
             },
             {
-              "label": "Formatting & Display",
-              "to": "framework/solid/guides/formatting-display"
-            },
-            {
-              "label": "HotkeysProvider & Scopes",
-              "to": "framework/solid/guides/hotkeys-provider-and-scopes"
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/solid/guides/choosing-valid-hotkeys"
             }
           ]
         },
@@ -218,16 +218,16 @@
               "to": "framework/angular/guides/sequences"
             },
             {
+              "label": "provideHotkeys & Scopes",
+              "to": "framework/angular/guides/provide-hotkeys-and-scopes"
+            },
+            {
               "label": "Sensible Defaults",
               "to": "guides/sensible-defaults"
             },
             {
-              "label": "Formatting & Display",
-              "to": "framework/angular/guides/formatting-display"
-            },
-            {
-              "label": "provideHotkeys & Scopes",
-              "to": "framework/angular/guides/provide-hotkeys-and-scopes"
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/angular/guides/choosing-valid-hotkeys"
             }
           ]
         },
@@ -243,16 +243,16 @@
               "to": "framework/vue/guides/sequences"
             },
             {
+              "label": "HotkeysProvider & Scopes",
+              "to": "framework/vue/guides/hotkeys-provider-and-scopes"
+            },
+            {
               "label": "Sensible Defaults",
               "to": "guides/sensible-defaults"
             },
             {
-              "label": "Formatting & Display",
-              "to": "framework/vue/guides/formatting-display"
-            },
-            {
-              "label": "HotkeysProvider & Scopes",
-              "to": "framework/vue/guides/hotkeys-provider-and-scopes"
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/vue/guides/choosing-valid-hotkeys"
             }
           ]
         },
@@ -272,8 +272,8 @@
               "to": "guides/sensible-defaults"
             },
             {
-              "label": "Formatting & Display",
-              "to": "framework/lit/guides/formatting-display"
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/lit/guides/choosing-valid-hotkeys"
             }
           ]
         },
@@ -289,16 +289,16 @@
               "to": "framework/svelte/guides/sequences"
             },
             {
+              "label": "HotkeysProvider & Scopes",
+              "to": "framework/svelte/guides/hotkeys-provider-and-scopes"
+            },
+            {
               "label": "Sensible Defaults",
               "to": "guides/sensible-defaults"
             },
             {
-              "label": "Formatting & Display",
-              "to": "framework/svelte/guides/formatting-display"
-            },
-            {
-              "label": "HotkeysProvider & Scopes",
-              "to": "framework/svelte/guides/hotkeys-provider-and-scopes"
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/svelte/guides/choosing-valid-hotkeys"
             }
           ]
         },
@@ -318,8 +318,8 @@
               "to": "guides/sensible-defaults"
             },
             {
-              "label": "Formatting & Display",
-              "to": "framework/alpine/guides/formatting-display"
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/alpine/guides/choosing-valid-hotkeys"
             }
           ]
         },
@@ -339,8 +339,8 @@
               "to": "guides/sensible-defaults"
             },
             {
-              "label": "Formatting & Display",
-              "to": "framework/ember/guides/formatting-display"
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/ember/guides/choosing-valid-hotkeys"
             }
           ]
         },
@@ -356,16 +356,16 @@
               "to": "framework/octane/guides/sequences"
             },
             {
+              "label": "HotkeysProvider & Scopes",
+              "to": "framework/octane/guides/hotkeys-provider-and-scopes"
+            },
+            {
               "label": "Sensible Defaults",
               "to": "guides/sensible-defaults"
             },
             {
-              "label": "Formatting & Display",
-              "to": "framework/octane/guides/formatting-display"
-            },
-            {
-              "label": "HotkeysProvider & Scopes",
-              "to": "framework/octane/guides/hotkeys-provider-and-scopes"
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/octane/guides/choosing-valid-hotkeys"
             }
           ]
         }
@@ -388,6 +388,10 @@
               "to": "framework/react/guides/custom-hotkey-recording"
             },
             {
+              "label": "Formatting & Display",
+              "to": "framework/react/guides/formatting-display"
+            },
+            {
               "label": "Cheat Sheets",
               "to": "framework/react/guides/cheat-sheet-ui-helpers"
             },
@@ -398,6 +402,14 @@
             {
               "label": "Held Keys",
               "to": "framework/react/guides/held-key-state-helpers"
+            },
+            {
+              "label": "Lock Keys",
+              "to": "framework/react/guides/key-lock-state"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/react/guides/accessibility"
             }
           ]
         },
@@ -413,6 +425,10 @@
               "to": "framework/preact/guides/custom-hotkey-recording"
             },
             {
+              "label": "Formatting & Display",
+              "to": "framework/preact/guides/formatting-display"
+            },
+            {
               "label": "Cheat Sheets",
               "to": "framework/preact/guides/cheat-sheet-ui-helpers"
             },
@@ -423,6 +439,14 @@
             {
               "label": "Held Keys",
               "to": "framework/preact/guides/held-key-state-helpers"
+            },
+            {
+              "label": "Lock Keys",
+              "to": "framework/preact/guides/key-lock-state"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/preact/guides/accessibility"
             }
           ]
         },
@@ -438,6 +462,10 @@
               "to": "framework/solid/guides/custom-hotkey-recording"
             },
             {
+              "label": "Formatting & Display",
+              "to": "framework/solid/guides/formatting-display"
+            },
+            {
               "label": "Cheat Sheets",
               "to": "framework/solid/guides/cheat-sheet-ui-helpers"
             },
@@ -448,6 +476,14 @@
             {
               "label": "Held Keys",
               "to": "framework/solid/guides/held-key-state-helpers"
+            },
+            {
+              "label": "Lock Keys",
+              "to": "framework/solid/guides/key-lock-state"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/solid/guides/accessibility"
             }
           ]
         },
@@ -463,6 +499,10 @@
               "to": "framework/angular/guides/custom-hotkey-recording"
             },
             {
+              "label": "Formatting & Display",
+              "to": "framework/angular/guides/formatting-display"
+            },
+            {
               "label": "Cheat Sheets",
               "to": "framework/angular/guides/cheat-sheet-ui-helpers"
             },
@@ -473,6 +513,14 @@
             {
               "label": "Held Keys",
               "to": "framework/angular/guides/held-key-state-helpers"
+            },
+            {
+              "label": "Lock Keys",
+              "to": "framework/angular/guides/key-lock-state"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/angular/guides/accessibility"
             }
           ]
         },
@@ -488,6 +536,10 @@
               "to": "framework/vue/guides/custom-hotkey-recording"
             },
             {
+              "label": "Formatting & Display",
+              "to": "framework/vue/guides/formatting-display"
+            },
+            {
               "label": "Cheat Sheets",
               "to": "framework/vue/guides/cheat-sheet-ui-helpers"
             },
@@ -498,6 +550,14 @@
             {
               "label": "Held Keys",
               "to": "framework/vue/guides/held-key-state-helpers"
+            },
+            {
+              "label": "Lock Keys",
+              "to": "framework/vue/guides/key-lock-state"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/vue/guides/accessibility"
             }
           ]
         },
@@ -513,6 +573,10 @@
               "to": "framework/lit/guides/custom-hotkey-recording"
             },
             {
+              "label": "Formatting & Display",
+              "to": "framework/lit/guides/formatting-display"
+            },
+            {
               "label": "Cheat Sheets",
               "to": "framework/lit/guides/cheat-sheet-ui-helpers"
             },
@@ -523,6 +587,14 @@
             {
               "label": "Held Keys",
               "to": "framework/lit/guides/held-key-state-helpers"
+            },
+            {
+              "label": "Lock Keys",
+              "to": "framework/lit/guides/key-lock-state"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/lit/guides/accessibility"
             }
           ]
         },
@@ -538,6 +610,10 @@
               "to": "framework/svelte/guides/custom-hotkey-recording"
             },
             {
+              "label": "Formatting & Display",
+              "to": "framework/svelte/guides/formatting-display"
+            },
+            {
               "label": "Cheat Sheets",
               "to": "framework/svelte/guides/cheat-sheet-ui-helpers"
             },
@@ -548,6 +624,14 @@
             {
               "label": "Held Keys",
               "to": "framework/svelte/guides/held-key-state-helpers"
+            },
+            {
+              "label": "Lock Keys",
+              "to": "framework/svelte/guides/key-lock-state"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/svelte/guides/accessibility"
             }
           ]
         },
@@ -563,6 +647,10 @@
               "to": "framework/alpine/guides/custom-hotkey-recording"
             },
             {
+              "label": "Formatting & Display",
+              "to": "framework/alpine/guides/formatting-display"
+            },
+            {
               "label": "Cheat Sheets",
               "to": "framework/alpine/guides/cheat-sheet-ui-helpers"
             },
@@ -573,6 +661,14 @@
             {
               "label": "Held Keys",
               "to": "framework/alpine/guides/held-key-state-helpers"
+            },
+            {
+              "label": "Lock Keys",
+              "to": "framework/alpine/guides/key-lock-state"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/alpine/guides/accessibility"
             }
           ]
         },
@@ -588,6 +684,10 @@
               "to": "framework/ember/guides/custom-hotkey-recording"
             },
             {
+              "label": "Formatting & Display",
+              "to": "framework/ember/guides/formatting-display"
+            },
+            {
               "label": "Cheat Sheets",
               "to": "framework/ember/guides/cheat-sheet-ui-helpers"
             },
@@ -598,6 +698,14 @@
             {
               "label": "Held Keys",
               "to": "framework/ember/guides/held-key-state-helpers"
+            },
+            {
+              "label": "Lock Keys",
+              "to": "framework/ember/guides/key-lock-state"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/ember/guides/accessibility"
             }
           ]
         },
@@ -613,6 +721,10 @@
               "to": "framework/octane/guides/custom-hotkey-recording"
             },
             {
+              "label": "Formatting & Display",
+              "to": "framework/octane/guides/formatting-display"
+            },
+            {
               "label": "Cheat Sheets",
               "to": "framework/octane/guides/cheat-sheet-ui-helpers"
             },
@@ -623,6 +735,14 @@
             {
               "label": "Held Keys",
               "to": "framework/octane/guides/held-key-state-helpers"
+            },
+            {
+              "label": "Lock Keys",
+              "to": "framework/octane/guides/key-lock-state"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/octane/guides/accessibility"
             }
           ]
         }
@@ -1622,6 +1742,10 @@
             {
               "label": "createHotkeysScope",
               "to": "framework/alpine/reference/functions/createHotkeysScope"
+            },
+            {
+              "label": "hotkeyDirective",
+              "to": "framework/alpine/reference/functions/hotkeyDirective"
             },
             {
               "label": "hotkeyRecorderPlugin",
@@ -2732,6 +2856,10 @@
               "to": "framework/react/examples/useHotkey-sequences"
             },
             {
+              "label": "useHotkey (platforms and alternates)",
+              "to": "framework/react/examples/useHotkey-alternates"
+            },
+            {
               "label": "useHotkeys",
               "to": "framework/react/examples/useHotkeys"
             },
@@ -2754,6 +2882,10 @@
             {
               "label": "useKeyhold",
               "to": "framework/react/examples/useKeyhold"
+            },
+            {
+              "label": "useKeyLockState",
+              "to": "framework/react/examples/useKeyLockState"
             },
             {
               "label": "useFormatForDisplay (TanStack Start)",
@@ -2796,6 +2928,11 @@
               "label": "useHotkey (sequences)",
               "to": "framework/preact/examples/useHotkey-sequences"
             },
+
+            {
+              "label": "useHotkey (platforms and alternates)",
+              "to": "framework/preact/examples/useHotkey-alternates"
+            },
             {
               "label": "useHotkeys",
               "to": "framework/preact/examples/useHotkeys"
@@ -2819,6 +2956,10 @@
             {
               "label": "useKeyhold",
               "to": "framework/preact/examples/useKeyhold"
+            },
+            {
+              "label": "useKeyLockState",
+              "to": "framework/preact/examples/useKeyLockState"
             },
             {
               "label": "useFormatForDisplay (Vite SSR)",
@@ -2853,6 +2994,11 @@
               "label": "createHotkey (sequences)",
               "to": "framework/solid/examples/createHotkey-sequences"
             },
+
+            {
+              "label": "createHotkey (platforms and alternates)",
+              "to": "framework/solid/examples/createHotkey-alternates"
+            },
             {
               "label": "createHotkeys",
               "to": "framework/solid/examples/createHotkeys"
@@ -2876,6 +3022,10 @@
             {
               "label": "createKeyHold",
               "to": "framework/solid/examples/createKeyHold"
+            },
+            {
+              "label": "createKeyLockState",
+              "to": "framework/solid/examples/createKeyLockState"
             },
             {
               "label": "createFormatForDisplay (SolidStart)",
@@ -2914,6 +3064,11 @@
               "label": "injectHotkey (sequences)",
               "to": "framework/angular/examples/injectHotkey-sequences"
             },
+
+            {
+              "label": "injectHotkey (platforms and alternates)",
+              "to": "framework/angular/examples/injectHotkey-alternates"
+            },
             {
               "label": "injectHotkeys",
               "to": "framework/angular/examples/injectHotkeys"
@@ -2937,6 +3092,10 @@
             {
               "label": "injectKeyHold",
               "to": "framework/angular/examples/injectKeyHold"
+            },
+            {
+              "label": "injectKeyLockState",
+              "to": "framework/angular/examples/injectKeyLockState"
             },
             {
               "label": "injectFormatForDisplay (Angular SSR)",
@@ -2971,6 +3130,11 @@
               "label": "useHotkey (sequences)",
               "to": "framework/vue/examples/useHotkey-sequences"
             },
+
+            {
+              "label": "useHotkey (platforms and alternates)",
+              "to": "framework/vue/examples/useHotkey-alternates"
+            },
             {
               "label": "useHotkeys",
               "to": "framework/vue/examples/useHotkeys"
@@ -2994,6 +3158,10 @@
             {
               "label": "useKeyhold",
               "to": "framework/vue/examples/useKeyhold"
+            },
+            {
+              "label": "useKeyLockState",
+              "to": "framework/vue/examples/useKeyLockState"
             },
             {
               "label": "useFormatForDisplay (Nuxt)",
@@ -3032,6 +3200,11 @@
               "label": "hotkey (sequences)",
               "to": "framework/lit/examples/hotkey-sequences"
             },
+
+            {
+              "label": "hotkey (platforms and alternates)",
+              "to": "framework/lit/examples/hotkey-alternates"
+            },
             {
               "label": "hotkey-recorder",
               "to": "framework/lit/examples/hotkey-recorder"
@@ -3047,6 +3220,10 @@
             {
               "label": "key-hold",
               "to": "framework/lit/examples/key-hold"
+            },
+            {
+              "label": "key-lock-state",
+              "to": "framework/lit/examples/key-lock-state"
             },
             {
               "label": "Keyboard Layouts",
@@ -3073,6 +3250,11 @@
               "label": "create-hotkey (sequences)",
               "to": "framework/svelte/examples/create-hotkey-sequences"
             },
+
+            {
+              "label": "create-hotkey (platforms and alternates)",
+              "to": "framework/svelte/examples/create-hotkey-alternates"
+            },
             {
               "label": "create-hotkeys",
               "to": "framework/svelte/examples/create-hotkeys"
@@ -3096,6 +3278,10 @@
             {
               "label": "get-is-key-held",
               "to": "framework/svelte/examples/get-is-key-held"
+            },
+            {
+              "label": "get-key-lock-state",
+              "to": "framework/svelte/examples/get-key-lock-state"
             },
             {
               "label": "getFormatForDisplay (SvelteKit)",
@@ -3126,6 +3312,11 @@
               "label": "createHotkey (sequences)",
               "to": "framework/alpine/examples/createHotkey-sequences"
             },
+
+            {
+              "label": "createHotkey (platforms and alternates)",
+              "to": "framework/alpine/examples/createHotkey-alternates"
+            },
             {
               "label": "createHotkeys",
               "to": "framework/alpine/examples/createHotkeys"
@@ -3151,6 +3342,10 @@
               "to": "framework/alpine/examples/createKeyHold"
             },
             {
+              "label": "createKeyLockState",
+              "to": "framework/alpine/examples/createKeyLockState"
+            },
+            {
               "label": "Keyboard Layouts",
               "to": "framework/alpine/examples/keyboard-layouts"
             }
@@ -3170,6 +3365,11 @@
             {
               "label": "useHotkey (sequences)",
               "to": "framework/ember/examples/useHotkey-sequences"
+            },
+
+            {
+              "label": "useHotkey (platforms and alternates)",
+              "to": "framework/ember/examples/useHotkey-alternates"
             },
             {
               "label": "useHotkeys",
@@ -3196,6 +3396,10 @@
               "to": "framework/ember/examples/useKeyHold"
             },
             {
+              "label": "useKeyLockState",
+              "to": "framework/ember/examples/useKeyLockState"
+            },
+            {
               "label": "Keyboard Layouts",
               "to": "framework/ember/examples/keyboard-layouts"
             }
@@ -3220,6 +3424,11 @@
               "label": "useHotkey (sequences)",
               "to": "framework/octane/examples/useHotkey-sequences"
             },
+
+            {
+              "label": "useHotkey (platforms and alternates)",
+              "to": "framework/octane/examples/useHotkey-alternates"
+            },
             {
               "label": "useHotkeys",
               "to": "framework/octane/examples/useHotkeys"
@@ -3243,6 +3452,10 @@
             {
               "label": "useKeyHold",
               "to": "framework/octane/examples/useKeyHold"
+            },
+            {
+              "label": "useKeyLockState",
+              "to": "framework/octane/examples/useKeyLockState"
             },
             {
               "label": "useFormatForDisplay (server rendering)",

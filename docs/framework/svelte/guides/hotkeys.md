@@ -4,7 +4,7 @@ id: hotkeys
 description: Register keyboard shortcuts in Svelte with createHotkey, createHotkeys, and attachments. Write chords and sequences, set reactive options, turn hotkeys on and off, and listen on one element.
 ---
 
-`createHotkey` registers a keyboard shortcut while the component that calls it is mounted, and `createHotkeys` registers several. For hotkeys that belong to one element, `createHotkeyAttachment` and `createHotkeysAttachment` do the same through `{@attach}`. All four take the same hotkeys and options. To register hotkeys outside Svelte components, use the [hotkey manager](./hotkey-manager).
+`createHotkey` registers a keyboard shortcut while the component that calls it is mounted, and `createHotkeys` registers several. For hotkeys that belong to one element, `createHotkeyAttachment` and `createHotkeysAttachment` do the same through `{@attach}`. They all take the same hotkeys and options. To register hotkeys outside Svelte components, use the [hotkey manager](./hotkey-manager).
 
 ## Chords and sequences
 
@@ -122,6 +122,47 @@ createHotkey(['G', { key: 'H', shift: true }], () => goToHistory())
 
 The function registers every chord and sequence step as a string, so `context.hotkey` and devtools show `'Mod+Shift+S'` for the first object above. [Match a key's position instead](../../../guides/sensible-defaults.md#match-a-keys-position-instead) explains codes such as `[KeyW]`.
 
+### Give each platform its own hotkey
+
+`Mod` covers a shortcut that differs only by the Command or Control key. When platforms use different keys for one action, pass an object keyed by platform:
+
+```ts
+createHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, () => redo())
+createHotkey({ default: null, mac: 'Mod+,' }, () => openPreferences()) // macOS only
+createHotkey({ default: 'F3', mac: 'Mod+G' }, () => findNext())
+```
+
+- Give a `default` and name only the platforms that differ: `mac`, `windows`, or `linux`. An object without a `default` is a type error. So is any other key, such as `macos`.
+- `null` leaves a platform without that hotkey. Nothing registers there, unless the object lists [alternates](#add-more-hotkeys-for-one-action) for the platform.
+- Each entry is a chord or a sequence, so an array inside the object is still a sequence.
+
+The entry is chosen by the same platform that resolves `Mod`. `context.hotkey` reports the entry that registered. The [devtools](../../../devtools) list the entry of each platform. The [display formatters](./formatting-display) accept the same object and format the entry for their platform. To read the entry yourself, call `resolvePlatformHotkey(hotkey, platform)`.
+
+### Add more hotkeys for one action
+
+To fire one callback from more than one hotkey, list the others in `alternates`:
+
+```ts
+createHotkey({ default: 'Space', alternates: ['K', 'MediaPlayPause'] }, () => togglePlay())
+createHotkey({ default: 'Mod+K', alternates: ['/', ['G', 'S']] }, () => openSearch())
+createHotkey(
+  {
+    default: 'Mod+Y',
+    mac: 'Mod+Shift+Z',
+    alternates: [{ default: 'Mod+Shift+Z', mac: null }], // not on macOS
+  },
+  () => redo(),
+)
+```
+
+- Every alternate that has a hotkey on the platform is active together with the first hotkey. Options such as `enabled` and `target` apply to all of them.
+- An alternate is a chord, a sequence, or an object with a `default` and platforms. The object resolves the same way as the first hotkey. An alternate can't have `alternates` of its own.
+- An array in the list is a sequence. `alternates: ['G', 'P']` is two alternates, G or P. `alternates: [['G', 'P']]` is one alternate, G then P.
+- When the hotkeys mix chords and sequences, the callback's `context` can be either kind, so check `context.kind`. Both `requireReset` and `timeout` are then accepted, and each applies to the hotkeys of its kind.
+- An alternate equal to the first hotkey on a platform registers once.
+
+`context.hotkey` reports the hotkey that fired. The [display formatters](./formatting-display) show the first hotkey, or every hotkey when you pass `alternatesSeparator`, such as `' or '`. The `aria-keyshortcuts` formatter lists every chord. To read the hotkeys yourself, call `resolveHotkeys(hotkey, platform)`, which returns every hotkey for the platform with the one labels show first. `resolveHotkeyAlternates(hotkey, platform)` returns the ones after it, such as for keycaps next to a label. Each hotkey that registers is its own registration, so the [devtools](../../../devtools) show one row for each and mark the rows after the first as alternates.
+
 ## Hotkey options
 
 Pass options as the third argument:
@@ -231,9 +272,9 @@ Pass shared options as the second argument. Individual definitions override them
 <div contenteditable {@attach editorHotkeys}></div>
 ```
 
-The attachment also makes all three hotkeys listen on the editor only. [Hotkey targets](#hotkey-targets) explains attachments.
+The attachment also makes every hotkey in the list listen on the editor only. [Hotkey targets](#hotkey-targets) explains attachments.
 
-Options merge in three layers: defaults from the provider first, then the shared options, then per-item options.
+Options merge in layers: defaults from the provider first, then the shared options, then per-item options.
 
 ### Build the list from data
 
@@ -332,10 +373,9 @@ Registering the same canonical binding on the same target, scope, and `eventType
 
 - `'warn'` (default) logs a development warning and keeps both registrations
 - `'error'` throws an error
-- `'replace'` unregisters the earlier registration
 - `'allow'` keeps both silently
 
-Two sequences conflict only when all steps match, so `['G', 'H']` and `['G', 'S']` do not. Registrations in different [scopes](./hotkeys-provider-and-scopes) don't conflict either. When both are active, the [higher-precedence scope](./hotkeys-provider-and-scopes#nested-scopes-win) wins for overlapping chords, whereas matching sequences in active scopes advance and fire independently unless suspended by an `exclusive` scope.
+Two sequences conflict only when all steps match, so `['G', 'H']` and `['G', 'S']` do not. Registrations in different [scopes](./hotkeys-provider-and-scopes) don't conflict either. When both are active, the [higher-precedence scope](./hotkeys-provider-and-scopes#nested-scopes-win) wins for overlapping chords and for a sequence that completes in both. Sequences in both scopes still advance, so a dialog's `['G', 'G']` doesn't stop a page's `['G', 'I']`.
 
 ## Describe hotkeys with `meta`
 

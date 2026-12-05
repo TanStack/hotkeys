@@ -1,3 +1,4 @@
+import { US_SHIFTED, US_UNSHIFTED } from './_constants'
 import {
   altGraphTypedCharacter,
   codeToLogicalKey,
@@ -17,10 +18,6 @@ import type { ParsedHotkeyChord } from './hotkey.types'
 import type { KeyIdentity, NormalizedKeyboardEvent } from './key.types'
 import type { HotkeyPlatform } from './platform'
 
-/** What US Shift types on each punctuation key, and the key itself. */
-const US_SHIFTED = '~_+{}|:"<>?'
-const US_UNSHIFTED = "`-=[]\\;',./"
-
 /**
  * How a key event matched a chord. The score ranks matches of one key press:
  * - 3: the exact code, or the exact key with Shift as the binding names it
@@ -36,13 +33,26 @@ export interface KeyboardEventMatch {
   identity?: KeyIdentity
 }
 
-/** Matches an event and reports the winning candidate and release identity. */
+/** The event as each platform reads it, kept while it is matched against many chords. */
+export type KeyboardEventReads = Partial<
+  Record<HotkeyPlatform, NormalizedKeyboardEvent>
+>
+
+/**
+ * Matches an event and reports the winning candidate and release identity.
+ * A caller that matches one event against many chords passes the same `reads`
+ * object each time, so the event is read once per platform.
+ */
 export function matchKeyboardEvent(
   event: KeyboardEvent,
   parsed: ParsedHotkeyChord,
   platform: HotkeyPlatform = detectPlatform(),
+  reads: KeyboardEventReads = {},
 ): KeyboardEventMatch {
-  const normalized = normalizeKeyboardEvent(event, platform)
+  const normalized = (reads[platform] ??= normalizeKeyboardEvent(
+    event,
+    platform,
+  ))
   const noMatch: KeyboardEventMatch = { matched: false, score: 0 }
 
   // Keys pressed while composing belong to the input method editor.
@@ -66,25 +76,37 @@ export function matchKeyboardEvent(
 
   if (parsed.code !== undefined) {
     return !altGraph && shiftMatches && normalized.code === parsed.code
-      ? matched(3)
+      ? matched(3, normalized)
       : noMatch
   }
 
+  // With Command held, macOS reports the unshifted character for many keys:
+  // Cmd+Shift+/ arrives as `/`. Shift was then a modifier of its own, not
+  // how the character was typed, so `Mod+/` stays quiet. The position's US
+  // character is the only evidence, so other layouts keep the implicit
+  // Shift. So do the digit row and the numpad: French types digits with
+  // Shift, and sends the event a US keyboard sends for Cmd+Shift+1. With
+  // Option held too, the character comes from the Option layer instead.
+  const shiftTypedNothing =
+    platform === 'mac' &&
+    normalized.meta &&
+    normalized.shift &&
+    !normalized.alt &&
+    !/^(Digit|Numpad)/.test(normalized.code) &&
+    codeToLogicalKey(normalized.code) === normalized.key
+  // The character US Shift types there is what the press typed, as Windows
+  // reports it: macOS Cmd+Shift+/ fires `Mod+?`. Not for `<` and `>`: most
+  // layouts with `,` and `.` in their US position type `;` and `:` there.
+  if (
+    shiftTypedNothing &&
+    !parsed.shift &&
+    !'<>'.includes(parsed.key) &&
+    US_SHIFTED[US_UNSHIFTED.indexOf(normalized.key)] === parsed.key
+  ) {
+    return matched(2, normalized)
+  }
+
   if (keysEqual(normalized.key, parsed.key)) {
-    // With Command held, macOS reports the unshifted character for many keys:
-    // Cmd+Shift+/ arrives as `/`. Shift was then a modifier of its own, not
-    // how the character was typed, so `Mod+/` stays quiet. The position's US
-    // character is the only evidence, so other layouts keep the implicit
-    // Shift. So do the digit row and the numpad: French types digits with
-    // Shift, and sends the event a US keyboard sends for Cmd+Shift+1. With
-    // Option held too, the character comes from the Option layer instead.
-    const shiftTypedNothing =
-      platform === 'mac' &&
-      normalized.meta &&
-      normalized.shift &&
-      !normalized.alt &&
-      !/^(Digit|Numpad)/.test(normalized.code) &&
-      codeToLogicalKey(normalized.code) === normalized.key
     // Shift that typed a symbol, such as `?`, is not a modifier of the binding.
     const implicitShift =
       isPrintableKey(normalized.key) &&
@@ -92,7 +114,7 @@ export function matchKeyboardEvent(
       !parsed.shift &&
       !shiftTypedNothing
     if (shiftMatches || (implicitShift && normalized.shift)) {
-      return matched(implicitShift ? 2 : 3)
+      return matched(implicitShift ? 2 : 3, normalized)
     }
   }
 
@@ -104,7 +126,7 @@ export function matchKeyboardEvent(
   // native Windows apps. An exact `ı` binding outranks it. With Alt, the
   // position decides instead: macOS Option+Shift+B types `ı` too.
   if (normalized.key === 'ı' && parsed.key === 'I' && !normalized.alt) {
-    return matched(2)
+    return matched(2, normalized)
   }
 
   // macOS Option changes what a key types: French Option+A types `æ` on the
@@ -154,17 +176,19 @@ export function matchKeyboardEvent(
     codeToLogicalKey(normalized.code) ??
     (normalized.key === 'Unidentified' ? normalized.code : undefined)
   return fallbackKey !== undefined && keysEqual(fallbackKey, parsed.key)
-    ? matched(1)
+    ? matched(1, normalized)
     : noMatch
+}
 
-  // Preserve the triggering code so keyup can reset a shortcut even if its character changes.
-  function matched(score: 1 | 2 | 3): KeyboardEventMatch {
-    return {
-      matched: true,
-      score,
-      identity: { key: normalized.key, code: normalized.code },
-    }
-  }
+/**
+ * A match of the given score. It keeps the pressed key, so the key's release
+ * ends the press even if its character changed.
+ */
+function matched(
+  score: 1 | 2 | 3,
+  { key, code }: NormalizedKeyboardEvent,
+): KeyboardEventMatch {
+  return { matched: true, score, identity: { key, code } }
 }
 
 /**
@@ -200,7 +224,7 @@ export function matchKeyboardEvent(
  * Control+Alt as AltGr, so Polish Control+Alt+A types `ą`.
  */
 function positionStandsIn(
-  { key, code, ctrl, meta, shift, alt, altGraph }: NormalizedKeyboardEvent,
+  { key, code, ctrl, meta, shift, alt }: NormalizedKeyboardEvent,
   platform: HotkeyPlatform,
   keyCode: number,
 ): boolean {
@@ -231,7 +255,7 @@ function positionStandsIn(
     // its `,` reports VK_OEM_COMMA.
     if (letterKey) {
       return (
-        namesLetter({ code, shift, alt, altGraph }, keyCode) ||
+        namesLetter({ code, shift, alt }, keyCode) ||
         (alt && platform === 'mac')
       )
     }
@@ -244,23 +268,16 @@ function positionStandsIn(
 }
 
 /**
- * Whether a key's legacy keyCode names the letter of its position. AltGr, or
- * Alt without Shift, types a character of its own, such as German `@` on
- * VK_Q, so then it doesn't. Greek Alt+Shift+Q typing `:` is still Q.
+ * Whether a key's legacy keyCode names the letter of its position. Alt
+ * without Shift types a character of its own, so then it doesn't; Greek
+ * Alt+Shift+Q typing `:` is still Q. AltGr presses, such as German `@` on
+ * VK_Q, never get here: matchKeyboardEvent returns before any fallback.
  */
 function namesLetter(
-  {
-    code,
-    shift,
-    alt,
-    altGraph,
-  }: Pick<NormalizedKeyboardEvent, 'code' | 'shift' | 'alt' | 'altGraph'>,
+  { code, shift, alt }: Pick<NormalizedKeyboardEvent, 'code' | 'shift' | 'alt'>,
   keyCode: number,
 ): boolean {
   return (
-    !altGraph &&
-    (!alt || shift) &&
-    /^Key[A-Z]$/.test(code) &&
-    keyCode === code.charCodeAt(3)
+    (!alt || shift) && /^Key[A-Z]$/.test(code) && keyCode === code.charCodeAt(3)
   )
 }

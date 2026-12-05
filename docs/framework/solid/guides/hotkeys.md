@@ -143,6 +143,47 @@ createHotkey(['G', { key: 'H', shift: true }], () => goToHistory())
 
 Internally, TanStack Hotkeys normalizes objects to canonical strings, so `context.hotkey` and devtools report `'Mod+Shift+S'` for `{ key: 'S', mod: true, shift: true }`. See [Match a key's position instead](../../../guides/sensible-defaults.md#match-a-keys-position-instead) for more on physical codes like `[KeyW]`.
 
+### Give each platform its own hotkey
+
+`Mod` covers a shortcut that differs only by the Command or Control key. When platforms use different keys for one action, pass an object keyed by platform:
+
+```tsx
+createHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, () => redo())
+createHotkey({ default: null, mac: 'Mod+,' }, () => openPreferences()) // macOS only
+createHotkey({ default: 'F3', mac: 'Mod+G' }, () => findNext())
+```
+
+- Give a `default` and name only the platforms that differ: `mac`, `windows`, or `linux`. An object without a `default` is a type error. So is any other key, such as `macos`.
+- `null` leaves a platform without that hotkey. Nothing registers there, unless the object lists [alternates](#add-more-hotkeys-for-one-action) for the platform.
+- Each entry is a chord or a sequence, so an array inside the object is still a sequence.
+
+The entry is chosen by the same platform that resolves `Mod`. `context.hotkey` reports the entry that registered. The [devtools](../../../devtools) list the entry of each platform. The [display formatters](./formatting-display) accept the same object and format the entry for their platform. To read the entry yourself, call `resolvePlatformHotkey(hotkey, platform)`.
+
+### Add more hotkeys for one action
+
+To fire one callback from more than one hotkey, list the others in `alternates`:
+
+```tsx
+createHotkey({ default: 'Space', alternates: ['K', 'MediaPlayPause'] }, () => togglePlay())
+createHotkey({ default: 'Mod+K', alternates: ['/', ['G', 'S']] }, () => openSearch())
+createHotkey(
+  {
+    default: 'Mod+Y',
+    mac: 'Mod+Shift+Z',
+    alternates: [{ default: 'Mod+Shift+Z', mac: null }], // not on macOS
+  },
+  () => redo(),
+)
+```
+
+- Every alternate that has a hotkey on the platform is active together with the first hotkey. Options such as `enabled` and `target` apply to all of them.
+- An alternate is a chord, a sequence, or an object with a `default` and platforms. The object resolves the same way as the first hotkey. An alternate can't have `alternates` of its own.
+- An array in the list is a sequence. `alternates: ['G', 'P']` is two alternates, G or P. `alternates: [['G', 'P']]` is one alternate, G then P.
+- When the hotkeys mix chords and sequences, the callback's `context` can be either kind, so check `context.kind`. Both `requireReset` and `timeout` are then accepted, and each applies to the hotkeys of its kind.
+- An alternate equal to the first hotkey on a platform registers once.
+
+`context.hotkey` reports the hotkey that fired. The [display formatters](./formatting-display) show the first hotkey, or every hotkey when you pass `alternatesSeparator`, such as `' or '`. The `aria-keyshortcuts` formatter lists every chord. To read the hotkeys yourself, call `resolveHotkeys(hotkey, platform)`, which returns every hotkey for the platform with the one labels show first. `resolveHotkeyAlternates(hotkey, platform)` returns the ones after it, such as for keycaps next to a label. Each hotkey that registers is its own registration, so the [devtools](../../../devtools) show one row for each and mark the rows after the first as alternates.
+
 ## Hotkey options
 
 Pass options as the third argument:
@@ -260,7 +301,7 @@ function RichTextEditor() {
 }
 ```
 
-Options merge in three layers: provider defaults first, then shared `createHotkeys` options, then per-item options.
+Options merge in layers: provider defaults first, then shared `createHotkeys` options, then per-item options.
 
 ### Build the list from data
 
@@ -311,6 +352,8 @@ createHotkey('Mod+S', () => save(), () => ({
 ```
 
 See [Hotkeys that can't fire leave the key alone](../../../guides/sensible-defaults.md#hotkeys-that-cant-fire-leave-the-key-alone) for when to avoid `'always'`, such as clipboard chords, single keys behind an accessibility switch, and `Tab`.
+
+When a `<Loading>` boundary shows its fallback again, the content it hid stays mounted, so its hotkeys keep firing. Solid gives the adapter no signal for this. If those hotkeys shouldn't run while the fallback shows, pass `enabled` from the same state that is pending.
 
 > [!NOTE]
 > Single-key shortcuts like `K` need a user setting to turn them off or remap them for accessibility. See [Single-key shortcuts need an off switch](../../../guides/sensible-defaults.md#single-key-shortcuts-need-an-off-switch). To toggle a group of shortcuts together, use [scopes](./hotkeys-provider-and-scopes) instead of passing `enabled` on every call.
@@ -386,10 +429,9 @@ Registering the same canonical binding on the same target, scope, and `eventType
 
 - `'warn'` (default) logs a dev warning and keeps both registrations
 - `'error'` throws an error
-- `'replace'` unregisters the earlier registration
 - `'allow'` keeps both silently
 
-Two sequences conflict only when all steps match (`['G', 'H']` and `['G', 'S']` do not). Registrations in different [scopes](./hotkeys-provider-and-scopes) don't conflict either. When both are active, the [higher-precedence scope](./hotkeys-provider-and-scopes#nested-scopes-win) wins for overlapping chords, whereas matching sequences in active scopes advance and fire independently unless suspended by an `exclusive` scope.
+Two sequences conflict only when all steps match (`['G', 'H']` and `['G', 'S']` do not). Registrations in different [scopes](./hotkeys-provider-and-scopes) don't conflict either. When both are active, the [higher-precedence scope](./hotkeys-provider-and-scopes#nested-scopes-win) wins for overlapping chords and for a sequence that completes in both. Sequences in both scopes still advance, so a dialog's `['G', 'G']` doesn't stop a page's `['G', 'I']`.
 
 ## Describe hotkeys with `meta`
 

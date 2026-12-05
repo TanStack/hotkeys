@@ -102,6 +102,34 @@ describe('adapter bindings', () => {
     bindings.destroy()
     expect(getHotkeyManager().registrations.state.size).toBe(0)
   })
+
+  it('registers a hotkey skipped during server rendering once there is a document', () => {
+    const bindings = createHotkeyBindings()
+    const callback = vi.fn()
+    vi.stubGlobal('document', undefined)
+    bindings.update([{ hotkey: 'A', callback }])
+    vi.unstubAllGlobals()
+    expect(getHotkeyManager().registrations.state.size).toBe(0)
+    bindings.update([{ hotkey: 'A', callback }])
+    press('a')
+    expect(callback).toHaveBeenCalledOnce()
+    bindings.destroy()
+  })
+
+  it('registers hotkeys as written, like HotkeyManager.register', () => {
+    const bindings = createHotkeyBindings()
+    const callback = vi.fn()
+    bindings.update([
+      { hotkey: 'Control+[1]' as never, callback },
+      { hotkey: ['g', 'g'] as never, callback },
+    ])
+    expect(
+      [...getHotkeyManager().registrations.state.values()].map(
+        (registration) => registration.hotkey,
+      ),
+    ).toEqual(['Control+[1]', ['g', 'g']])
+    bindings.destroy()
+  })
 })
 
 describe('adapter bindings with an invalid hotkey', () => {
@@ -113,6 +141,8 @@ describe('adapter bindings with an invalid hotkey', () => {
     const definitions = [
       { hotkey: 'Ctl+K' as never, callback: vi.fn() },
       { hotkey: ['G', 'Shift'] as never, callback: vi.fn() },
+      // A dangling modifier has no key, not the plus key
+      { hotkey: 'Mod+' as never, callback: vi.fn() },
       { hotkey: 'Mod+S' as const, callback: vi.fn() },
     ]
     bindings.update(definitions)
@@ -120,8 +150,30 @@ describe('adapter bindings with an invalid hotkey', () => {
     expect(warn.mock.calls).toEqual([
       ['[hotkeys] Invalid hotkey "Ctl+K" was not registered'],
       ['[hotkeys] Invalid hotkey ["G","Shift"] was not registered'],
+      ['[hotkeys] Invalid hotkey "Mod+" was not registered'],
     ])
     expect(getHotkeyManager().registrations.state.size).toBe(1)
+    bindings.destroy()
+  })
+
+  it('warn once when the hotkey moves, changes target, or remounts', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const a = document.createElement('div')
+    const b = document.createElement('div')
+    const invalid = { hotkey: 'Ctl+K' as never, callback: vi.fn() }
+    const valid = { hotkey: 'Mod+S' as const, callback: vi.fn() }
+    const bindings = createHotkeyBindings()
+    bindings.update([invalid], { target: a })
+    bindings.update([invalid], { target: b })
+    bindings.update([valid, invalid])
+    bindings.update([])
+    bindings.update([invalid])
+    // Lit reuses its bindings when an element reconnects
+    bindings.destroy()
+    bindings.update([invalid])
+    expect(warn.mock.calls).toEqual([
+      ['[hotkeys] Invalid hotkey "Ctl+K" was not registered'],
+    ])
     bindings.destroy()
   })
 
@@ -181,8 +233,6 @@ describe('adapter entry', () => {
       ),
     ].map((match) => match[1])
     expect(relative.sort()).toEqual([
-      './_chord',
-      './_dev',
       './_getter',
       './_registration',
       './_registration',

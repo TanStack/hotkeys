@@ -9,6 +9,6 @@ title: CreateHotkeyCommonOptions
 type CreateHotkeyCommonOptions = AdapterCommonOptions<CreateHotkeyTarget>;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:36](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L36)
+Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:40](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L40)
 
 Options applied to every hotkey, such as provider defaults. Each applies to the kinds that support it.

@@ -1,9 +1,10 @@
 'use client'
 
 import { HotkeyRecorder } from '@tanstack/hotkeys'
-import { withDefaults } from '@tanstack/hotkeys/adapter'
+import { syncRecorderOptions, withDefaults } from '@tanstack/hotkeys/adapter'
 import { useEffect, useRef, useState } from 'react'
 import { useDefaultHotkeysOptions } from './HotkeysProvider'
+import { useIsomorphicLayoutEffect } from './_useIsomorphicLayoutEffect'
 import { useSelector } from './_useSelector'
 import type {
   Hotkey,
@@ -28,7 +29,7 @@ export interface ReactHotkeyRecorder<THotkey extends Hotkey = Hotkey>
  * `commitKeys: 'none'`), after `idleTimeoutMs`, or when it reaches `maxSteps`,
  * and `onRecord` receives a chord (one step) or a sequence.
  *
- * Escape cancels, and so do Tab and Shift+Tab unless `recordTab` is set.
+ * Escape alone cancels, and so do Tab and Shift+Tab unless `recordTab` is set.
  * Backspace/Delete removes the last step, or calls `onClear` when nothing is
  * recorded.
  *
@@ -82,8 +83,12 @@ export function useHotkeyRecorder(
     )
   }
 
-  // Sync options on every render so callbacks always see the latest values
-  recorderRef.current.setOptions(mergedOptions)
+  // Sync options after every committed render, before the next key event, so
+  // a render React discards can't change the recorder
+  const recorderForSync = recorderRef.current
+  useIsomorphicLayoutEffect(() => {
+    syncRecorderOptions(recorderForSync, mergedOptions)
+  })
 
   const recorder = recorderRef.current
   const isRecording = useSelector(recorder.store, (state) => state.isRecording)

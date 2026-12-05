@@ -39,7 +39,7 @@ const { isRecording, recordedHotkey, startRecording, cancelRecording } =
 </template>
 ```
 
-With the default `recordBy: 'auto'`, the recorder outputs portable strings, written like a hand-typed string. Command+S on macOS and Control+S on Windows and Linux both record `Mod+S`. For presses whose characters vary across platforms or layouts, it falls back to physical bracketed codes, such as `Shift+[Slash]` and `Alt+[Digit1]`. See [Recording captures what the user pressed](../../../guides/sensible-defaults.md#recording-captures-what-the-user-pressed) for the full rules. Set `recordBy: 'code'` to always record the physical key, or `recordBy: 'key'` to always record the typed character. Pass the result straight to `useHotkey`, and label it with `useFormatForDisplay`.
+With the default `recordBy: 'auto'`, the recorder outputs portable strings, written like a hand-typed string. Command+S on macOS and Control+S on Windows and Linux both record `Mod+S`. It records what the press typed, such as `?` for Shift+/ and `Mod+1` for AZERTY Ctrl+&. For the few presses whose character the browser reports differently by platform, it falls back to physical bracketed codes, such as `Alt+[Slash]` for macOS Option+/. A recorded character such as `@` fires wherever the layout types it, which can be a different key. See [Recording captures what the user pressed](../../../guides/sensible-defaults.md#recording-captures-what-the-user-pressed) for the full rules. Set `recordBy: 'code'` to always record the physical key, or `recordBy: 'key'` to record the typed character. Pass the result straight to `useHotkey`, and label it with `useFormatForDisplay`.
 
 The composable returns the recorder's state and controls. State members are readonly refs, so destructure them at the top level of `<script setup>` for templates to unwrap them, or read `.value`:
 
@@ -92,11 +92,43 @@ Options can also be a ref or getter, such as `useHotkeyRecorder(() => ({ maxStep
 | Standalone modifier, such as `Shift` or `Control` | Waits for a non-modifier key |
 | Key press, with or without modifiers | Captures a chord such as `Mod+S` or `F1` |
 | `Enter` | Commits a sequence. With `maxSteps: 1` or `commitKeys: 'none'`, records `Enter` instead. |
-| `Escape` | Cancels recording and calls `onCancel` |
+| `Escape` | Cancels recording and calls `onCancel`. Escape with a modifier, such as `Shift+Escape`, is recorded instead, except in a text field with the default `ignoreInputs` |
 | `Tab` or `Shift+Tab` without `Control`, `Alt`, or `Meta` | Cancels and lets focus move normally, so keyboard users never get stuck on the recorder ([WCAG 2.1.2](https://www.w3.org/WAI/WCAG21/Understanding/no-keyboard-trap.html)). In a text field, `Tab` moves focus without cancelling. Set `recordTab: true` to record `Tab` instead, and show "Press Escape to cancel". |
 | `Backspace` or `Delete` without modifiers | Removes the last sequence step, or stops and calls `onClear` when empty |
 
-Key auto-repeats and IME compositions never add steps. Typing inside other text fields passes through while recording, and `Escape` still cancels. Pass `ignoreInputs: false` to record inside inputs. `onClear` doesn't delete anything on its own, so decide in your callback whether clearing unbinds the shortcut or resets its default.
+The recorder also cancels and calls `onCancel` when the window loses focus, such as when the user switches apps or tabs, opens browser devtools, or clicks into an iframe. Set `cancelOnBlur: false` to keep recording. While debugging with devtools open, Chrome's **Rendering > Emulate a focused page** setting keeps the page focused.
+
+To record in another window, such as a Picture-in-Picture window that holds the recorder's button, pass that window or its document as `target`. The recorder reads `target` when recording starts, listens only in that window, and cancels when that window loses focus or closes. A closed window doesn't start recording.
+
+A click elsewhere on the page doesn't cancel, because the recorder doesn't know which element is your recorder. To cancel on a click outside it, listen for `pointerdown` while recording. Don't rely on the button's `blur` event: Safari and Firefox on macOS don't focus a button when it is clicked.
+
+```ts
+const button = ref<HTMLButtonElement | null>(null)
+const { isRecording, startRecording, cancelRecording } = useHotkeyRecorder({
+  onRecord,
+})
+
+watchEffect((onCleanup) => {
+  if (!isRecording.value) return
+  const onPointerDown = (event: PointerEvent) => {
+    if (!button.value?.contains(event.target as Node)) cancelRecording()
+  }
+  // The button's document, which can be a Picture-in-Picture window
+  const doc = button.value?.ownerDocument ?? document
+  doc.addEventListener('pointerdown', onPointerDown, true)
+  onCleanup(() => doc.removeEventListener('pointerdown', onPointerDown, true))
+})
+```
+
+```vue
+<button ref="button" @click="startRecording">
+  {{ isRecording ? 'Press keys...' : 'Record' }}
+</button>
+```
+
+Shortcuts that the browser or the operating system keeps, such as `Mod+T`, `Mod+N`, and `Mod+W` in Chrome or most `Win` shortcuts on Windows, never reach the page. The recorder can't see them, so it can't reject them either.
+
+Key auto-repeats and IME compositions never add steps. Typing inside other text fields passes through while recording, and `Escape` alone still cancels. Pass `ignoreInputs: false` to record inside inputs. `onClear` doesn't delete anything on its own, so decide in your callback whether clearing unbinds the shortcut or resets its default.
 
 ## Validate and check conflicts
 
@@ -128,6 +160,24 @@ useHotkeyRecorder({
 
 Rejected recordings keep the recorder active, and rejected sequences keep their captured `steps` so users can edit them with `Backspace`.
 
+### Save hotkeys that work on another platform
+
+A recorded hotkey's modifiers mean the same keys on every platform when they are `Mod`, `Shift`, and `Alt`. A recorded character such as `@` follows the layout, so it can sit on a different key, while a bracketed code such as `[Slash]` stays on the same physical key. The recorder writes Command on macOS and Control elsewhere as `Mod`. The other two modifiers stay platform-specific: Control+S recorded on a Mac is `Control+S`, which on Windows is the same press as `Mod+S`, and the Windows key recorded on Windows is `Meta`, which on a Mac is Command.
+
+If your app syncs hotkeys between machines, pick one rule:
+
+- Store each hotkey with the platform it was recorded on, and use it only there. `context.platform` names it.
+- Reject the platform-specific modifiers, so every saved hotkey's modifiers work on every platform:
+
+```ts
+useHotkeyRecorder({
+  validate: (_hotkey, { parsedChord, platform }) =>
+    !(platform === 'mac' ? parsedChord.ctrl : parsedChord.meta) ||
+    'Use Ctrl or Cmd, Shift, and Alt.',
+  onRecord: (hotkey) => saveHotkey(hotkey),
+})
+```
+
 ### Check for conflicts
 
 Pass `detectConflicts: true` to reject bindings already registered on the page:
@@ -142,7 +192,7 @@ useHotkeyRecorder({
 })
 ```
 
-By default, `detectConflicts` checks every enabled `keydown` registration across all [scopes](./hotkeys-provider-and-scopes). It treats chords and sequences that share a prefix as colliding, and compares the underlying key presses, so a recorded `Shift+[Slash]` catches a registered `?`. Pass an options object to narrow the check:
+By default, `detectConflicts` checks every enabled `keydown` registration across all [scopes](./hotkeys-provider-and-scopes). It treats chords and sequences that share a prefix as colliding, and compares the underlying key presses, so `Shift+[Slash]`, recorded by code, catches a registered `?`. Pass an options object to narrow the check:
 
 ```ts
 detectConflicts: {
@@ -165,7 +215,7 @@ detectConflicts: {
 | `'validation'` | Rejected by your `validate` callback (`message` holds your return value) |
 | `'whitespace'` | The user pressed a whitespace character, which can't be recorded |
 | `'missing-code'` | The key press had no physical `code` when one was needed |
-| `'alt-graph'` | An `AltGr` combination that can't be recorded |
+| `'alt-graph'` | An `AltGr` combination that typed no character to record, or, with `recordBy: 'code'`, any other `AltGr` combination. On Windows, the recorder treats `AltGr` with a key it doesn't change, such as `Home`, as Control+Alt, so no mode rejects that press: it records `Mod+Alt+Home`, or `Mod+Alt+[Home]` with `recordBy: 'code'` |
 
 `findHotkeyConflicts(hotkey, options)` runs the same conflict check outside a recording and returns `HotkeyConflict` objects (`{ registration }`) wrapping matching [registration views](./cheat-sheet-ui-helpers#list-the-hotkeys-on-screen).
 
@@ -234,7 +284,9 @@ function edit(action: Action) {
 | Option | Default | Description |
 | --- | --- | --- |
 | `onRecord` | Required | Called with the recorded `hotkey` and `context` when a recording commits |
-| `onCancel` | None | Called on `Escape`, `Tab`, `Shift+Tab`, or `cancelRecording()` |
+| `onCancel` | None | Called on `Escape`, `Tab`, `Shift+Tab`, the window losing focus, or `cancelRecording()` |
+| `cancelOnBlur` | `true` | Cancels when the window loses focus. Set `false` to keep recording |
+| `target` | `window` | The window, or its document, to record in, such as a Picture-in-Picture window |
 | `onClear` | None | Called when `Backspace` or `Delete` is pressed with no recorded steps |
 | `maxSteps` | `1` | `1` for chords, `Infinity` for sequences |
 | `commitKeys` | `'enter'` | With `maxSteps: Infinity`, whether `Enter` commits (`'enter'`) or records as a step (`'none'`) |

@@ -6,6 +6,7 @@ import {
   HeldKeysView,
   HintView,
   HotkeysView,
+  KeyLockStateView,
   RecorderView,
   RegistrationsView,
 } from './conformance.tsrx'
@@ -17,6 +18,7 @@ import type {
 import type {
   HotkeyRegistrationView,
   OctaneHotkeyRecorder,
+  formatForAria,
   formatForDisplay,
 } from '@tanstack/octane-hotkeys'
 
@@ -62,6 +64,15 @@ const harness: ConformanceHarness = {
       keys: () => JSON.parse(view.text('keys')),
       codes: () => JSON.parse(view.text('codes')),
       held: () => view.text('held') === 'true',
+      setKey: (key) => view.rerender({ watch: key }),
+      unmount: view.unmount,
+    }
+  },
+
+  mountKeyLockState(watch) {
+    const view = render(KeyLockStateView, { watch })
+    return {
+      value: () => JSON.parse(view.text('lock')),
       setKey: (key) => view.rerender({ watch: key }),
       unmount: view.unmount,
     }
@@ -129,12 +140,17 @@ const harness: ConformanceHarness = {
 
   mountFormat({ platform }) {
     let format!: typeof formatForDisplay
+    let formatAria!: typeof formatForAria
     const view = render(FormatView, {
       provider: platform ? { platform } : undefined,
-      ready: (value: typeof formatForDisplay) => (format = value),
+      ready: (value: typeof formatForDisplay, aria: typeof formatForAria) => {
+        format = value
+        formatAria = aria
+      },
     })
     return {
       format: (hotkey, options) => format(hotkey, options ?? {}),
+      formatAria: (hotkey, options) => formatAria(hotkey, options),
       unmount: view.unmount,
     }
   },

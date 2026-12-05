@@ -42,7 +42,7 @@ this.hotkeys.createHotkeys([
 `meta` is typed as `HotkeyMeta`. To add fields of your own, such as an icon, extend it with declaration merging:
 
 ```ts
-declare module '@tanstack/hotkeys' {
+declare module '@tanstack/alpine-hotkeys' {
   interface HotkeyMeta {
     icon?: string
   }
@@ -94,13 +94,22 @@ Alpine.data('shortcutList', () => {
 
 Filtering by name leaves out hotkeys you didn't mean to list, such as a dialog's `Escape`. Filtering by `status` leaves only the hotkeys that are on right now.
 
-`status` is `'active'` when the hotkey is enabled and its scope is active, `'suspended'` when its [scope](./hotkey-manager#activate-a-scope) is inactive or suspended by an exclusive scope, and `'disabled'` when it has `enabled: false`. `createHotkeyRegistrations` updates when scopes change, so the list stays current.
+`status` is `'active'` when the hotkey is enabled and nothing suspends it, `'suspended'` when its [scope](./hotkey-manager#activate-a-scope) is inactive or suspended by an exclusive scope or it is a document-level character key shortcut while [character keys are suspended](./accessibility#turn-them-off), and `'disabled'` when `enabled` is `false`, or its getter returned `false` when the list last updated. `createHotkeyRegistrations` updates when scopes change, so the list stays current.
 
-Each registration view has an `id`, the `hotkey`, a `status`, its `options` (including `meta`, `enabled`, and `scope`), its `target`, and a `triggerCount`. Narrow with `kind`: chord views add `parsedChord`, and sequence views add `parsedSequence` and `matchedStepCount`, the number of steps the user has pressed so far. [Show sequences in your UI](./sequences#show-sequences-in-your-ui) uses it to show which keys the user has pressed.
+Each registration view has an `id`, the `hotkey`, a `status`, its `options` (including `meta`, `enabled`, and `scope`), its `target`, a `triggerCount`, and [`trigger()`](#run-hotkeys-from-a-command-palette). Narrow with `kind`: chord views add `parsedChord`, and sequence views add `parsedSequence` and `matchedStepCount`, the number of steps the user has pressed so far. [Show sequences in your UI](./sequences#show-sequences-in-your-ui) uses it to show which keys the user has pressed. A view registered with a [hotkey per platform](./hotkeys#give-each-platform-its-own-hotkey) has `platformHotkeys`, the object it came from, and `hotkey` is the entry for the platform. A hotkey with [alternates](./hotkeys#add-more-hotkeys-for-one-action) gives one entry for each hotkey that registers on the platform. Every entry after the first has `alternateOf`, the `id` of the first. To show one row for the action, group the entries by `alternateOf ?? id` and keep the first entry of each group, after any filter of your own such as by `status`. That way an alternate that can still fire stands in for a first hotkey that is suspended.
 
 A hotkey that several components register, such as one per list row, appears once for each registration.
 
 Registrations exist only while their owners exist, so this list can't show shortcuts from other pages. To list those, declare them as app hotkeys.
+
+
+## Run hotkeys from a command palette
+
+Each entry has `trigger()`, which runs the registered callback without a key press, so a command palette can list the mounted hotkeys and run the one a user picks. The callback gets the same context as a key press, and a `keydown` event for the hotkey (a `keyup` for a hotkey registered with `eventType: 'keyup'`) that is never dispatched, so its `target` is `null`. Pass your own event, such as `trigger(event)`, to use that one instead.
+
+`trigger()` checks only `enabled` and returns whether the callback ran. It runs a hotkey whose scope is suspended, because a palette usually owns the keyboard while it is open, and it doesn't apply `preventDefault` or `stopPropagation` to the event. It counts toward `triggerCount` and ends a sequence's attempt in progress.
+
+Filter the palette's list with `status !== 'disabled'`, not `status === 'active'`: a palette that opens its own exclusive scope suspends the other hotkeys, and `trigger()` still runs them. A hotkey with an `enabled` getter shows the status from the list's last update, so the palette can hide a command whose getter has since turned true.
 
 ## List every app hotkey
 
@@ -129,7 +138,7 @@ Alpine.data('cheatSheet', () => {
   <template x-for="item in items" :key="item.appHotkey.id">
     <li :data-status="item.status">
       <span x-text="item.appHotkey.meta?.name"></span>:
-      <span x-text="item.appHotkey.hotkey ? formatForDisplay(item.appHotkey.hotkey) : 'Unassigned'"></span>
+      <span x-text="(item.appHotkey.hotkey && formatForDisplay(item.appHotkey.hotkey)) || 'Unassigned'"></span>
       <span x-show="item.isCustom">(custom)</span>
     </li>
   </template>
@@ -138,11 +147,11 @@ Alpine.data('cheatSheet', () => {
 
 | Status | Meaning |
 | --- | --- |
-| `'active'` | At least one enabled registration |
-| `'suspended'` | Has an enabled registration, but none in an active scope |
+| `'active'` | At least one registration reports `'active'` |
+| `'suspended'` | Has an enabled registration, but none can fire: its scope is inactive, or character keys are suspended |
 | `'disabled'` | Registered, but every registration has `enabled: false` |
 | `'inactive'` | Has a hotkey, but nothing has registered it |
-| `'unbound'` | No hotkey assigned |
+| `'unbound'` | No hotkey assigned, or none for the platform |
 
 `createAppHotkeyList` needs app hotkeys published with `provideAppHotkeys`. An app hotkey that many components register appears once, and its `registrations` array holds each live registration.
 
@@ -184,6 +193,8 @@ get groups() {
 ```
 
 To show keycaps, pass `parts: true` to the function from `createFormatForDisplay` and render each part in its own `<kbd>`. See [Render individual keycaps](./formatting-display#render-individual-keycaps).
+
+On a page with `dir="rtl"`, set `dir="ltr"` on the `<kbd>` that holds a label, or on the element that wraps the keycaps, so the browser keeps the keys in order. See [Keep labels in order on right-to-left pages](./formatting-display#keep-labels-in-order-on-right-to-left-pages).
 
 ## Open the cheat sheet with a hotkey
 

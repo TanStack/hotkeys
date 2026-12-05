@@ -31,7 +31,7 @@ class SaveButton extends LitElement {
 }
 ```
 
-The label is `⌘ S` on macOS and `Ctrl+S` on Windows and Linux. The controller fills in two things for you:
+The label is `⌘ S` on macOS and `Ctrl+S` on Windows and Linux. The controller fills in the following for you:
 
 - **The platform** from the controller's `platform` option, or the detected platform without one.
 - **The user's keyboard layout**, for physical keys, in Chromium browsers. See [Label physical keys for the user's keyboard](#label-physical-keys-for-the-users-keyboard).
@@ -77,6 +77,20 @@ formatForDisplay(['Mod+[KeyK]', 'C'], { platform: 'mac', parts: true })
 ```
 
 With `parts: true`, a sequence returns one array per step, so you can render each step as a group of keycaps. To show the steps a user has pressed so far, see [Show sequences in your UI](./sequences#show-sequences-in-your-ui).
+
+## Format a hotkey with alternates
+
+A [hotkey object](./hotkeys#add-more-hotkeys-for-one-action) formats as its first hotkey for the platform. Pass `alternatesSeparator` to list every hotkey:
+
+```ts
+const search = { default: 'Mod+K', alternates: ['/', ['G', 'S']] } as const
+
+formatForDisplay(search, { platform: 'windows' }) // 'Ctrl+K'
+formatForDisplay(search, { platform: 'windows', alternatesSeparator: ' or ' })
+// 'Ctrl+K or / or G S'
+```
+
+Where a platform has only alternates, the label is the first alternate. With `parts: true`, the result is the keycaps of the first hotkey. For keycaps of each alternate, format the hotkeys that `resolveHotkeyAlternates(hotkey, platform)` returns. It leaves out the hotkey that the label shows.
 
 ## Choose symbols and separators
 
@@ -162,6 +176,74 @@ formatForDisplay('Mod+[KeyQ]', {
 
 `keyLabels` wins over a layout entry, which wins over the fallback label. Layout entries get normal letter casing and key symbols, and missing or empty entries fall back. All of these options affect display only. `keyLabels` works anywhere, including on the server.
 
+## Keep labels in order on right-to-left pages
+
+On a page with `dir="rtl"`, such as a Hebrew or Arabic page, the browser displays many labels in reverse order. `Ctrl+/` displays as `/+Ctrl`, and `⇧ ⌘ S` displays as `S ⌘ ⇧`. The browser also mirrors brackets, so `Ctrl+[` displays as `]+Ctrl`, which names a different key. A label such as `Ctrl+Shift+S` keeps its order, so one menu can show labels in both orders.
+
+Set `dir="ltr"` on the element that holds the label:
+
+```ts
+html`<kbd dir="ltr">${this.formatForDisplay.format('Mod+S')}</kbd>`
+```
+
+For keycaps from `parts: true`, set `dir="ltr"` on the element that wraps the keycaps, not on each `<kbd>`. Don't use `<bdi>` for a label. `<bdi>` takes its direction from the first letter in the label, so a label whose only letter is Hebrew or Arabic, such as `⌘ ש`, still displays in reverse order.
+
+Where a label is part of a longer string, such as a `placeholder`, the text of an `<option>`, or canvas text, pass `isolate: true`:
+
+```ts
+// searchLabel is right-to-left text
+const placeholder = `${searchLabel} ${formatForDisplay('Mod+K', { isolate: true })}`
+```
+
+`isolate: true` puts the invisible Unicode characters U+2066 and U+2069 around the label. In a sequence, it also puts them around each step and each separator. The text between those two characters is a [left-to-right isolate](https://www.unicode.org/reports/tr9/#Explicit_Directional_Isolates), which the surrounding text can't reorder. The returned label contains the added characters, so it doesn't equal `'Ctrl+K'` in a comparison or a test assertion. `isolate` has no effect with `parts: true`.
+
+Inside `dir="ltr"`, a sequence still displays its steps in reverse order when each step's label is a right-to-left letter, such as `['[KeyA]', '[KeyS]']` on a Hebrew keyboard layout. For such a sequence, pass `isolate: true`. When you render it as keycaps, also set `dir="ltr"` on the element that wraps each step.
+
+On a left-to-right page, `dir="ltr"` and `isolate: true` put no label out of order, so a component that serves both directions can always set them.
+
+## Format for `aria-keyshortcuts`
+
+`FormatForAriaController` provides a `format` function for the [`aria-keyshortcuts`](https://w3c.github.io/aria/#aria-keyshortcuts) attribute so screen readers can announce a shortcut. It uses the same platform and keyboard layout as `FormatForDisplayController`. See [Accessibility](./accessibility#announce-shortcuts-to-screen-readers) for where to place the attribute.
+
+```ts
+import { LitElement, html } from 'lit'
+import { ifDefined } from 'lit/directives/if-defined.js'
+import {
+  FormatForAriaController,
+  FormatForDisplayController,
+  hotkey,
+} from '@tanstack/lit-hotkeys'
+
+class SearchButton extends LitElement {
+  private formatForAria = new FormatForAriaController(this)
+  private formatForDisplay = new FormatForDisplayController(this)
+
+  @hotkey('Mod+K')
+  openSearch() {
+    // ...
+  }
+
+  render() {
+    return html`
+      <button
+        @click=${this.openSearch}
+        aria-keyshortcuts=${ifDefined(this.formatForAria.format('Mod+K'))}
+      >
+        Search <kbd>${this.formatForDisplay.format('Mod+K')}</kbd>
+      </button>
+    `
+  }
+}
+```
+
+The output uses the key names from the ARIA specification:
+
+- **Modifiers.** `Mod` becomes `Meta` on macOS and `Control` elsewhere. Modifiers use `Control`, `Alt`, `Shift`, and `Meta` in that order before the key, so `Mod+Shift+P` formats as `Shift+Meta+P` on macOS.
+- **Keys.** Keys use `KeyboardEvent.key` values (`K`, `/`, `Escape`, `ArrowUp`), with `Space` for the space bar and `Plus` for the plus key. A physical binding names the key at that position from the user's keyboard layout where the browser reports it, so `[KeyQ]` formats as `Q`, or `A` on a French AZERTY keyboard. A logical hotkey's punctuation stays as written, so `'?'` formats as `?` rather than the `Shift+/` you press on a US keyboard. The key that types `?` depends on the layout. For punctuation that takes `Shift` to type, pass your own `aria-keyshortcuts` value for the layout, or use a physical binding such as `Shift+[Slash]`, which also changes which key the hotkey matches.
+- **No value.** Returns `undefined` for a multi-step sequence, a standalone modifier, an empty or `null` hotkey, or a physical code with no key name such as `[NumpadMemoryAdd]`, so `ifDefined` omits the attribute. ARIA has no syntax for multi-step sequences. The adapter's formatter also returns `undefined` while the hotkey can't fire, such as when it is disabled, its scope is suspended, character keys are suspended, or nothing has registered it, so a screen reader doesn't announce a shortcut that no registration can fire. The plain `formatForAria` function only formats.
+
+For a control with two shortcuts, join both formatted values with a space, such as `Control+K /`. A hotkey object with [alternates](./hotkeys#add-more-hotkeys-for-one-action) formats as that list on its own: every chord for the platform, without its sequences.
+
 ## Server-side rendering
 
 With Lit SSR, the server doesn't know the user's platform, so server-rendered labels use `'linux'` unless the element sets a `platform`. Give the element a `platform` property, and set it from the request's `User-Agent` header. See [SSR & Hydration](./ssr) for the full setup and a note on caching.
@@ -179,6 +261,8 @@ formatForDisplay('Mod+S', { platform }) // '⌘ S' when platform is 'mac'
 The plain function takes the same options as the controller's `format`. It doesn't read a controller's options, and it uses only the `layoutMap` you pass. Without a `platform`, it detects one in the browser and uses `'linux'` on a server. To give it the user's layout, call `loadKeyboardLayout()` in the browser, and read the layout from `getKeyboardLayoutStore()`.
 
 The export is marked deprecated so that your editor points element code to the controller. Outside an element, it is the function to use.
+
+For `aria-keyshortcuts` outside an element, call `formatForAria` directly with `platform` and an optional `layoutMap`. For example, `formatForAria('Mod+S', { platform: 'mac' })` returns `'Meta+S'`. Like `formatForDisplay`, the plain export is marked `@deprecated`, so editors point element code to the adapter's formatter.
 
 ## Parse, compare, and store hotkeys
 

@@ -1,11 +1,11 @@
-import { LOGICAL_ONLY_NAMED_KEYS, SHARED_NAMED_KEYS } from '../src/_named-keys'
+import { LOGICAL_ONLY_NAMED_KEYS, SHARED_NAMED_KEYS } from '../src/_constants'
 import type {
   EditingKey,
   FunctionKey,
   LetterKey,
   NavigationKey,
   NumberKey,
-  PunctuationKey,
+  SymbolKey,
 } from '../src'
 
 // The library has no runtime table of key names, so tests list them here.
@@ -46,7 +46,7 @@ export const EDITING_KEY_NAMES = names<EditingKey>({
 })
 
 // prettier-ignore
-export const PUNCTUATION_KEY_NAMES = names<PunctuationKey>({
+export const SYMBOL_KEY_NAMES = names<SymbolKey>({
   '/': 0, '[': 0, ']': 0, '\\': 0, '=': 0, '-': 0, ',': 0, '.': 0, ';': 0,
   '`': 0, "'": 0, '+': 0, '?': 0, '!': 0, '@': 0, '#': 0, '$': 0, '%': 0,
   '^': 0, '&': 0, '*': 0, '(': 0, ')': 0, '_': 0, '{': 0, '}': 0, '|': 0,
@@ -63,7 +63,7 @@ export const TYPED_KEYS: ReadonlyArray<string> = [
   ...FUNCTION_KEY_NAMES,
   ...NAVIGATION_KEY_NAMES,
   ...EDITING_KEY_NAMES,
-  ...PUNCTUATION_KEY_NAMES,
+  ...SYMBOL_KEY_NAMES,
   ...SHARED_NAMED_KEYS,
   ...LOGICAL_ONLY_NAMED_KEYS,
 ]

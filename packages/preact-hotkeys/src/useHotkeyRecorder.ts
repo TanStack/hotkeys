@@ -1,5 +1,5 @@
 import { HotkeyRecorder } from '@tanstack/hotkeys'
-import { withDefaults } from '@tanstack/hotkeys/adapter'
+import { syncRecorderOptions, withDefaults } from '@tanstack/hotkeys/adapter'
 import { useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { useDefaultHotkeysOptions } from './HotkeysProvider'
 import { useSelector } from './_useSelector'
@@ -26,7 +26,7 @@ export interface PreactHotkeyRecorder<THotkey extends Hotkey = Hotkey>
  * `commitKeys: 'none'`), after `idleTimeoutMs`, or when it reaches `maxSteps`,
  * and `onRecord` receives a chord (one step) or a sequence.
  *
- * Escape cancels, and so do Tab and Shift+Tab unless `recordTab` is set.
+ * Escape alone cancels, and so do Tab and Shift+Tab unless `recordTab` is set.
  * Backspace/Delete removes the last step, or calls `onClear` when nothing is
  * recorded.
  *
@@ -81,7 +81,7 @@ export function useHotkeyRecorder(
   }
 
   // Sync options on every render so callbacks always see the latest values
-  recorderRef.current.setOptions(mergedOptions)
+  syncRecorderOptions(recorderRef.current, mergedOptions)
 
   const recorder = recorderRef.current
   const isRecording = useSelector(recorder.store, (state) => state.isRecording)

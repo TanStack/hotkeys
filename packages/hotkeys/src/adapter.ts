@@ -2,25 +2,21 @@
 // bundles each entry on its own, and a relative import would give this entry
 // a second HotkeyManager and app hotkeys factory.
 import {
-  detectPlatform,
   formatForDisplay,
+  formatHotkey,
   getAppHotkeyRegistrationOptions,
   getHotkeyManager,
   getKeyboardLayoutStore,
   isAppHotkey,
-  isHotkeySequence,
+  isPlatformHotkeys,
   loadKeyboardLayout,
   matchesHeldModifiers,
-  normalizeHotkey,
   parseHotkey,
   resolveAppHotkey,
+  resolveHotkeys,
   toHotkeyRegistrationView,
 } from '@tanstack/hotkeys'
-// Stateless once loaded, apart from a collator created on first use, so a
-// copy per entry is fine.
-import { chordHasKey } from './_chord'
-import { canWarn } from './_dev'
-import { defaultHotkeyOptions, definedOptions } from './_registration'
+import { definedOptions } from './_registration'
 // Stateless apart from a once-only dev warning, so a copy per entry is fine.
 import { warnServerPlatform } from './_server'
 import type {
@@ -29,7 +25,7 @@ import type {
   CustomHotkeyActions,
   RegisteredAppHotkeys,
 } from './app-hotkeys'
-import type { DisplayHotkey, FormatDisplayOptions } from './format'
+import type { DisplayHotkey, formatForAria } from './format'
 import type { HeldModifierOptions } from './hint'
 import type {
   ActivateHotkeyScopeOptions,
@@ -43,12 +39,19 @@ import type {
 } from './hotkey-manager'
 import type {
   HotkeyChordRecorderOptions,
+  HotkeyRecorder,
+  HotkeyRecorderOptions,
   HotkeySequenceRecorderOptions,
 } from './hotkey-recorder'
 import type {
   HotkeyCallback,
+  HotkeyCallbackContext,
+  HotkeyCallbackContextFor,
   HotkeyChord,
+  HotkeyMeta,
   HotkeySequence,
+  PlatformHotkeyEntries,
+  PlatformHotkeys,
   RegisterableHotkey,
   RegisterableHotkeyChord,
   RegisterableHotkeySequence,
@@ -82,6 +85,12 @@ export type HotkeyDefinition =
       options?: HotkeySequenceOptions
     }
   | {
+      /** A hotkey per platform. Options apply to the kind it resolves to. */
+      hotkey: PlatformHotkeys
+      callback: HotkeyCallback
+      options?: HotkeyCommonOptions
+    }
+  | {
       /** No hotkey. Registers nothing. */
       hotkey: null | undefined
       callback: HotkeyCallback
@@ -109,80 +118,32 @@ export function createHotkeyBindings(
     }
   >()
 
-  // Invalid hotkeys already warned about, in development only
-  let warned: Set<string> | undefined
-
   return {
     /**
      * Registers new definitions, updates existing ones in place, and removes
-     * stale ones. Definitions with no hotkey (undefined, null, empty string, or
-     * empty sequence) or a null target are skipped.
+     * stale ones. `HotkeyManager.register` validates each hotkey, so
+     * definitions with no hotkey (undefined, null, empty string, or empty
+     * sequence), an invalid hotkey, or a null target register nothing, and
+     * are tried again on the next update.
      */
     update(
       definitions: ReadonlyArray<HotkeyDefinition>,
       commonOptions: HotkeyBindingsCommonOptions = {},
     ) {
-      const prepared: Array<{
-        key: string
-        callback: HotkeyCallback
-        options: HotkeyCommonOptions
-        register: () => HotkeyRegistrationHandle
-      }> = []
-      definitions.forEach((definition, index) => {
+      const prepared = definitions.map((definition, index) => ({
+        // Hotkeys are plain strings, arrays, and objects, so a new array or
+        // object each render keeps its key.
+        key: `${index}:${JSON.stringify(definition.hotkey ?? null)}`,
+        definition,
         // `undefined` means "not set", so it keeps the default.
-        const merged = definedOptions<HotkeyCommonOptions>(
-          commonOptions,
-          definition.options,
-        )
-        const options: HotkeyCommonOptions = {
-          ...defaultHotkeyOptions,
-          ...merged,
+        options: {
+          ...definedOptions<HotkeyCommonOptions>(
+            commonOptions,
+            definition.options,
+          ),
           ...adapterOptions,
-          target:
-            'target' in merged
-              ? (merged.target ?? null)
-              : typeof document === 'undefined'
-                ? null
-                : document,
-          platform: merged.platform ?? detectPlatform(),
-        }
-        // Only a hotkey registers: not undefined, null, '', or [].
-        if (
-          !options.target ||
-          !definition.hotkey ||
-          (isHotkeySequence(definition.hotkey) &&
-            definition.hotkey.length === 0)
-        ) {
-          return
-        }
-        // A step without a usable key, such as '', { key: '', ctrl: true },
-        // 'Shift', or 'Ctl+K', registers nothing.
-        const parsed = parseHotkey(definition.hotkey, options.platform)
-        if (!(Array.isArray(parsed) ? parsed : [parsed]).every(chordHasKey)) {
-          // Dev-only guard: see `canWarn`. Hooks call `update` on every
-          // render, so each hotkey warns once.
-          if (canWarn && process.env.NODE_ENV !== 'production') {
-            const text = JSON.stringify(definition.hotkey)
-            if (!(warned ??= new Set()).has(text)) {
-              warned.add(text)
-              console.warn(
-                `[hotkeys] Invalid hotkey ${text} was not registered`,
-              )
-            }
-          }
-          return
-        }
-        const hotkey = normalizeHotkey(parsed, options.platform)
-        if (isHotkeySequence(hotkey)) delete options.requireReset
-        else delete options.timeout
-        prepared.push({
-          key: `${index}:${isHotkeySequence(hotkey) ? hotkey.join(' ') : hotkey}`,
-          callback: definition.callback,
-          options,
-          register: () =>
-            getHotkeyManager().register(hotkey, definition.callback, options),
-        })
-      })
+        },
+      }))
 
       const keys = new Set(prepared.map((binding) => binding.key))
       // Remove stale entries before registering replacements to avoid conflicts.
@@ -192,28 +153,34 @@ export function createHotkeyBindings(
           registrations.delete(key)
         }
       }
-      for (const binding of prepared) {
-        const previous = registrations.get(binding.key)
-        const { target, platform } = binding.options
+      for (const { key, definition, options } of prepared) {
+        const previous = registrations.get(key)
+        const { target, platform } = options
         if (
           previous?.handle.isActive &&
           previous.target === target &&
           previous.platform === platform
         ) {
-          previous.handle.callback = binding.callback
+          previous.handle.callback = definition.callback
           // setOptions merges, so explicitly reset options removed by the caller.
           const reset = Object.fromEntries(
-            Object.keys(previous.options).map((key) => [key, undefined]),
+            Object.keys(previous.options).map((name) => [name, undefined]),
           )
-          previous.handle.setOptions({ ...reset, ...binding.options })
-          previous.options = binding.options
+          previous.handle.setOptions({ ...reset, ...options })
+          previous.options = options
         } else {
           previous?.handle.unregister()
-          registrations.set(binding.key, {
-            handle: binding.register(),
+          registrations.set(key, {
+            // `register` returns an inactive handle for no hotkey
+            // (`undefined`, `null`, `''`, or `[]`), which its type leaves out.
+            handle: getHotkeyManager().register(
+              definition.hotkey as RegisterableHotkey,
+              definition.callback,
+              options,
+            ),
             target,
             platform,
-            options: binding.options,
+            options,
           })
         }
       }
@@ -254,36 +221,69 @@ export type AdapterCommonOptions<TTarget> = AdapterChordOptions<TTarget> &
   AdapterSequenceOptions<TTarget>
 
 /** Chord options for chords, sequence options for sequences. */
-export type AdapterOptionsFor<T extends RegisterableHotkey, TTarget> = [
-  T,
-] extends [never]
+export type AdapterOptionsFor<T, TTarget> = [PlatformHotkeyEntries<T>] extends [
+  never,
+]
   ? AdapterCommonOptions<TTarget>
-  : T extends readonly [unknown]
-    ? AdapterChordOptions<TTarget>
-    : T extends ReadonlyArray<unknown>
-      ? AdapterSequenceOptions<TTarget>
-      : AdapterChordOptions<TTarget>
+  : PlatformHotkeyEntries<T> extends infer TEntry
+    ? TEntry extends readonly [unknown]
+      ? AdapterChordOptions<TTarget>
+      : TEntry extends ReadonlyArray<unknown>
+        ? AdapterSequenceOptions<TTarget>
+        : AdapterChordOptions<TTarget>
+    : never
 
 /**
- * Call-site options for an app hotkey. `meta` comes from the declaration.
+ * The constraint for a function that takes a hotkey or an app hotkey in one
+ * signature. One signature puts a type error on the hotkey that caused it;
+ * with an overload per kind, TypeScript reports the error on the call. The
+ * app hotkey is named by its brand alone, so editors don't suggest its fields
+ * inside a hotkey object. Pair it with `IfTypeParameter`, so a wrapper whose
+ * hotkey is a type parameter still compiles.
+ */
+export type AdapterHotkeyInput =
+  | RegisterableHotkey
+  | { readonly '~appHotkey': true }
+
+/**
+ * What a hotkey function takes in a wrapper whose hotkey is a type parameter:
+ * any hotkey, or none. Keep it a named type. Written inline in a signature,
+ * TypeScript infers into the union member by member, which costs over a
+ * second of type checking for each call with a hotkey typed `Hotkey`.
+ */
+export type AdapterWrapperHotkey =
+  | RegisterableHotkey
+  | AppHotkey
+  | null
+  | undefined
+
+/** The callback context for an `AdapterHotkeyInput`. An app hotkey's kind can change, so it takes either. */
+export type AdapterCallbackContextFor<T> = [T] extends [AppHotkey]
+  ? HotkeyCallbackContext
+  : HotkeyCallbackContextFor<T>
+
+/**
+ * Call-site options for an app hotkey. `meta` merges over the declared meta
+ * for this registration only, such as a page-specific `name` for a shared
+ * hotkey. Registration lists show the merged meta; app hotkey lists keep the
+ * declared one.
  * Kind-specific options follow the declared default: `requireReset` for a
  * chord, `timeout` for a sequence, both for an app hotkey without a default.
  * If the user rebinds it to the other kind, options for the old kind no
  * longer apply.
  */
-export type AdapterAppHotkeyOptions<T extends AppHotkey, TTarget> = Omit<
-  [T['defaultHotkey']] extends [HotkeySequence]
-    ? AdapterSequenceOptions<TTarget>
-    : [T['defaultHotkey']] extends [HotkeyChord]
-      ? AdapterChordOptions<TTarget>
-      : AdapterCommonOptions<TTarget>,
-  'meta'
->
+export type AdapterAppHotkeyOptions<T extends AppHotkey, TTarget> = [
+  T['defaultHotkey'],
+] extends [HotkeySequence | PlatformHotkeys<HotkeySequence>]
+  ? AdapterSequenceOptions<TTarget>
+  : [T['defaultHotkey']] extends [HotkeyChord | PlatformHotkeys<HotkeyChord>]
+    ? AdapterChordOptions<TTarget>
+    : AdapterCommonOptions<TTarget>
 
 /**
  * One hotkey and its callback for adapter APIs such as `useHotkeys`. Chords
- * accept `requireReset`; sequences accept `timeout`; hotkeys of unknown kind
- * accept only shared options.
+ * accept `requireReset`; sequences accept `timeout`; a hotkey object accepts
+ * both; hotkeys of unknown kind accept only shared options.
  */
 export type AdapterHotkeyDefinition<TTarget> =
   | {
@@ -301,13 +301,36 @@ export type AdapterHotkeyDefinition<TTarget> =
       options?: AdapterSequenceOptions<TTarget>
     }
   | {
+      /** A chord per platform, such as `{ default: 'Mod+Y', mac: 'Mod+Shift+Z' }` */
+      hotkey: PlatformHotkeys<RegisterableHotkeyChord>
+      callback: HotkeyCallback
+      options?: AdapterChordOptions<TTarget>
+    }
+  | {
+      /** A sequence per platform */
+      hotkey: PlatformHotkeys<RegisterableHotkeySequence>
+      callback: HotkeyCallback
+      options?: AdapterSequenceOptions<TTarget>
+    }
+  | {
+      /**
+       * A hotkey object whose hotkeys can mix chords and sequences, such as
+       * `{ default: 'Mod+K', alternates: [['G', 'S']] }`. It takes the
+       * options of both kinds, and each applies to the hotkeys of its kind.
+       */
+      hotkey: PlatformHotkeys
+      callback: HotkeyCallback
+      options?: AdapterCommonOptions<TTarget>
+    }
+  | {
       /**
        * An app hotkey from `defineAppHotkeys`. Kind-specific options apply
        * only while its effective hotkey has that kind.
        */
       hotkey: AppHotkey
       callback: HotkeyCallback
-      options?: Omit<AdapterCommonOptions<TTarget>, 'meta'>
+      /** `meta` merges over the declared meta for this registration only. */
+      options?: AdapterCommonOptions<TTarget>
     }
   | {
       /**
@@ -350,7 +373,7 @@ export function prepareHotkeyDefinitions<TTarget>(
 ): Array<HotkeyDefinition> {
   return definitions.map((definition) => {
     let hotkey = definition.hotkey
-    let declared = {}
+    let declared: { meta?: HotkeyMeta } | undefined
     if (isAppHotkey(hotkey)) {
       const appHotkey = resolveAppHotkey(hotkey, options.appHotkeysStore)
       declared = getAppHotkeyRegistrationOptions(appHotkey)
@@ -366,6 +389,17 @@ export function prepareHotkeyDefinitions<TTarget>(
     const { target, ...merged } = definedOptions<AdapterCommonOptions<TTarget>>(
       ...layers,
     )
+    // An app hotkey's meta layers add to each other rather than replace, so
+    // a page can rename a shared hotkey and keep the rest. A single layer
+    // keeps its reference.
+    if (declared) {
+      const metas = [
+        declared.meta,
+        options.commonOptions?.meta,
+        definition.options?.meta,
+      ].filter((meta) => meta !== undefined)
+      if (metas.length > 1) merged.meta = definedOptions<HotkeyMeta>(...metas)
+    }
     // Only an omitted `target` means the document. A target that is set but
     // not there yet, such as an unmounted ref, waits like `null`.
     const resolved =
@@ -428,6 +462,20 @@ export interface HotkeysProviderScopeProps {
    * providers nested in it, without unmounting. Defaults to true.
    */
   enabled?: boolean
+  /**
+   * While mounted, suspend document-level character key shortcuts across the
+   * app, including hotkeys such as `K`, `?`, `Shift+K`, `Space`, or
+   * `['G', 'H']` that use only keys that type a character. Wire this option to
+   * a user setting so people who use speech input or press keys by accident
+   * can turn single-key shortcuts off for WCAG 2.1.4 (Character Key
+   * Shortcuts). Hotkeys with `Control`, `Alt`, or `Meta`, non-character keys
+   * such as `Escape` or `F1`, and hotkeys targeted at an element other than
+   * the body keep working. This option applies even when the provider sets
+   * `enabled` to `false`, and to every hotkey in the app, not only those under
+   * the provider. See
+   * `HotkeyManager.suspendCharacterKeys`. Defaults to `false`.
+   */
+  suspendCharacterKeys?: boolean
 }
 
 /**
@@ -558,6 +606,12 @@ export function namesPhysicalKey(hotkey: DisplayHotkey): boolean {
   // `Mod+[` names the character, not a position.
   if (typeof hotkey === 'string') return /\[\w+\]/.test(hotkey)
   if (Array.isArray(hotkey)) return hotkey.some(namesPhysicalKey)
+  // Any platform's entry, so the label follows the layout on that platform.
+  if (isPlatformHotkeys(hotkey)) {
+    return Object.values(hotkey).some(
+      (entry) => !!entry && namesPhysicalKey(entry as DisplayHotkey),
+    )
+  }
   return (hotkey as { code?: unknown }).code !== undefined
 }
 
@@ -623,29 +677,130 @@ export function isHotkeyHintVisible(
     ? resolveAppHotkey(hotkey, appHotkeysStore).hotkey
     : hotkey
   return (
-    resolved !== null &&
     matchesHeldModifiers(resolved, heldKeys, options) &&
-    getHotkeyManager().hasActiveRegistration(hotkey)
+    canHintedHotkeyFire(hotkey, options, appHotkeysStore)
   )
 }
 
 /**
+ * Whether the hotkey that a hint belongs to can fire: the hotkey its label
+ * shows, not just an alternate of it. For an app hotkey, one of its own
+ * registrations must have it. Adapters that read registrations and held keys
+ * apart select on this, so a hint follows its hotkey when an alternate stays
+ * registered.
+ */
+export function canHintedHotkeyFire(
+  hotkey: RegisterableHotkey | AppHotkey | null | undefined,
+  options: Pick<HeldModifierOptions, 'platform'> = {},
+  appHotkeysStore?: AppHotkeysStore | null,
+): boolean {
+  const resolved = isAppHotkey(hotkey)
+    ? resolveAppHotkey(hotkey, appHotkeysStore).hotkey
+    : hotkey
+  const shown = resolveHotkeys(resolved, options.platform)[0]
+  if (shown === undefined) return false
+  let explicit: RegisterableHotkey
+  try {
+    // With `Mod` spelled out for the hint's platform. A registration made
+    // for another platform would read `Mod` as its own modifier.
+    explicit = formatHotkey(
+      parseHotkey(shown, options.platform),
+    ) as RegisterableHotkey
+  } catch {
+    return false
+  }
+  return getHotkeyManager().hasActiveRegistration(
+    explicit,
+    isAppHotkey(hotkey) ? hotkey : undefined,
+  )
+}
+
+/** The options a formatter takes from its adapter: a platform and a layout. */
+interface FormatterOptions {
+  platform?: HotkeyPlatform
+  layoutMap?: { get: (code: string) => string | undefined }
+}
+
+/**
+ * Returns `format`, such as `formatForDisplay` or `formatForAria`, with a
+ * provider's platform and keyboard layout used when the call doesn't pass
+ * them. Only a hotkey that names a physical key reads `getLayoutMap`, so
+ * other hotkeys don't depend on the layout.
+ *
+ * @example
+ * ```ts
+ * const format = createFormatter(formatForAria, () => provider.platform, () => layoutMap)
+ * ```
+ */
+export function createFormatter<
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- each formatter's own hotkey and return types
+  TFormat extends (hotkey: any, options?: FormatterOptions) => unknown,
+>(
+  format: TFormat,
+  getPlatform: () => HotkeyPlatform | undefined,
+  getLayoutMap: () => KeyboardLayoutMap | null | undefined,
+): TFormat {
+  return ((
+    hotkey: DisplayHotkey | null | undefined,
+    options?: FormatterOptions,
+  ) =>
+    format(hotkey, {
+      ...options,
+      platform: options?.platform ?? getPlatform(),
+      layoutMap:
+        options?.layoutMap ??
+        (hotkey && namesPhysicalKey(hotkey)
+          ? (getLayoutMap() ?? undefined)
+          : undefined),
+    })) as TFormat
+}
+
+/**
+ * Wraps an ARIA formatter so it returns `undefined` for a hotkey that can't
+ * fire, so screen readers announce only working shortcuts. A hotkey counts
+ * when any enabled registration in an active scope announces the same keys,
+ * so a disabled control's shortcut is still announced while another
+ * registration uses it. Suspended character keys and hotkeys nothing has
+ * registered aren't announced. Focus isn't checked, because the attribute
+ * sits on the control the shortcut acts on. Read the adapter's registrations
+ * reactively in `getRegistrations`, so the value updates when they change.
+ */
+export function announceLiveHotkeys(
+  format: typeof formatForAria,
+  getRegistrations: () => ReadonlyArray<HotkeyRegistrationView>,
+): typeof formatForAria {
+  return (hotkey, options) => {
+    const value = format(hotkey, options)
+    if (value === undefined) return undefined
+    const registrations = getRegistrations()
+    // A hotkey with alternates formats as a list, so each shortcut is checked
+    // on its own. A registration matches when it announces the same keys on
+    // its own platform, so `Mod+S` registered for Windows doesn't match
+    // `Meta+S`.
+    const live = value.split(' ').filter((shortcut) =>
+      registrations.some(
+        (registration) =>
+          registration.status === 'active' &&
+          format(registration.hotkey, {
+            ...options,
+            platform: registration.options.platform,
+          }) === shortcut,
+      ),
+    )
+    return live.length > 0 ? live.join(' ') : undefined
+  }
+}
+
+/**
  * A `formatForDisplay` that uses a provider's platform and keyboard layout
- * when the call doesn't pass them. Only a label that names a physical key
- * reads `getLayoutMap`, so other labels don't depend on the layout.
+ * when the call doesn't pass them. Same as
+ * `createFormatter(formatForDisplay, getPlatform, getLayoutMap)`.
  */
 export function createFormatForDisplay(
   getPlatform: () => HotkeyPlatform | undefined,
   getLayoutMap: () => KeyboardLayoutMap | null | undefined,
 ): typeof formatForDisplay {
-  return ((hotkey: DisplayHotkey, options?: FormatDisplayOptions) =>
-    formatForDisplay(hotkey, {
-      ...options,
-      platform: options?.platform ?? getPlatform(),
-      layoutMap:
-        options?.layoutMap ??
-        (namesPhysicalKey(hotkey) ? (getLayoutMap() ?? undefined) : undefined),
-    })) as typeof formatForDisplay
+  return createFormatter(formatForDisplay, getPlatform, getLayoutMap)
 }
 
 /**
@@ -684,4 +839,24 @@ export function resolveRefTarget(
   return target !== null && typeof target === 'object' && 'current' in target
     ? target.current
     : target
+}
+
+/** The option keys each recorder last received from `syncRecorderOptions`. */
+const syncedRecorderKeys = new WeakMap<HotkeyRecorder, Array<string>>()
+
+/**
+ * Gives a recorder the full set of options an adapter resolved. Unlike
+ * `setOptions`, which merges, an option the caller stopped passing, such as
+ * a conditional `validate`, stops applying.
+ */
+export function syncRecorderOptions(
+  recorder: HotkeyRecorder,
+  options: HotkeyRecorderOptions,
+): void {
+  const next: Record<string, unknown> = { ...options }
+  for (const key of syncedRecorderKeys.get(recorder) ?? []) {
+    if (!(key in next)) next[key] = undefined
+  }
+  syncedRecorderKeys.set(recorder, Object.keys(next))
+  recorder.setOptions(next)
 }

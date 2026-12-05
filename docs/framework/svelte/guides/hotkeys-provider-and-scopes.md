@@ -129,7 +129,7 @@ A scope and a [target](./hotkeys#hotkey-targets) both limit when a hotkey works,
 
 ## Nested scopes win
 
-When several active scopes register the same chord, only the highest-precedence scope runs (sequences in active scopes advance and fire independently unless suspended by an `exclusive` scope):
+When several active scopes register the same chord, or a sequence that completes in more than one of them, only the highest-precedence scope runs:
 
 1. A nested scope beats its parent scopes.
 2. Among scopes that are not nested, the most recently activated scope wins.
@@ -252,6 +252,10 @@ export const appHotkeys = defineAppHotkeys({
 ## Scopes outside Svelte
 
 For UI that Svelte doesn't render, such as a dialog from another library, activate a scope on the hotkey manager. See [Activate a scope](./hotkey-manager#activate-a-scope).
+
+## Suspend character key shortcuts
+
+Pass `suspendCharacterKeys` to `HotkeysProvider` to pause document-level character key shortcuts, such as `K` or `['G', 'H']`, across the app while the prop is `true`. Suspended hotkeys report the status `'suspended'`, like hotkeys in an inactive scope, and the prop applies even when `enabled` is `false`. Wire it to a user setting as shown in [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts).
 
 ## Inspect scopes
 

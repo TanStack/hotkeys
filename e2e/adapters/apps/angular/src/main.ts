@@ -1,6 +1,9 @@
 import '@angular/compiler'
 import {
   Component,
+  Directive,
+  ElementRef,
+  inject,
   provideZonelessChangeDetection,
   signal,
 } from '@angular/core'
@@ -12,6 +15,7 @@ import {
   injectHotkey,
   injectHotkeyRecorder,
   injectKeyHold,
+  injectKeyLockState,
 } from '@tanstack/angular-hotkeys'
 import { exposeFixture, logCall, setRecorded } from '../../../shared/fixture'
 import type { Hotkey } from '@tanstack/angular-hotkeys'
@@ -37,9 +41,20 @@ const HotkeyHost = Component({
   },
 )
 
+// Listens on the element it's applied to
+const ElementHotkey = Directive({ selector: '[elementHotkey]' })(
+  class ElementHotkey {
+    constructor() {
+      injectHotkey('L', () => logCall('element hotkey'), {
+        target: inject(ElementRef),
+      })
+    }
+  },
+)
+
 const App = Component({
   selector: 'app-root',
-  imports: [HotkeyHost],
+  imports: [HotkeyHost, ElementHotkey],
   template: `
     @if (shown()) {
       <hotkey-host />
@@ -47,12 +62,15 @@ const App = Component({
     <div id="recording">{{ recorder.isRecording() ? 'yes' : 'no' }}</div>
     <div id="shift-held">{{ shiftHeld() ? 'held' : 'released' }}</div>
     <div id="held-keys">{{ heldKeys().join('+') }}</div>
+    <div id="caps-lock">{{ capsLock() === null ? 'unknown' : capsLock() ? 'on' : 'off' }}</div>
+    <div id="element-host" tabindex="0" elementHotkey></div>
   `,
 })(
   class App {
     shown = signal(true)
     recorder = injectHotkeyRecorder({ onRecord: setRecorded })
     shiftHeld = injectKeyHold('Shift')
+    capsLock = injectKeyLockState('CapsLock')
     heldKeys = injectHeldKeys()
 
     constructor() {

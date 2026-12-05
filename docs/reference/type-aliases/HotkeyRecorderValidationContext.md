@@ -11,7 +11,7 @@ type HotkeyRecorderValidationContext =
   | HotkeySequenceRecorderValidationContext;
 ```
 
-Defined in: [hotkey-recorder.ts:107](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-recorder.ts#L107)
+Defined in: [hotkey-recorder.ts:126](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-recorder.ts#L126)
 
 Validation context for a recorded chord or sequence. Narrow with `kind` to
 read `parsedChord` or `parsedSequence`.

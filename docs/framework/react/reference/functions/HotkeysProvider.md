@@ -9,7 +9,7 @@ title: HotkeysProvider
 function HotkeysProvider<T>(__namedParameters): ReactElement;
 ```
 
-Defined in: [HotkeysProvider.tsx:121](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/HotkeysProvider.tsx#L121)
+Defined in: [HotkeysProvider.tsx:122](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/HotkeysProvider.tsx#L122)
 
 Provides default options, app hotkeys, and the user's custom hotkeys.
 
@@ -21,7 +21,7 @@ while it is mounted and enabled; with `exclusive`, only its hotkeys fire.
 
 ### T
 
-`T` *extends* `Readonly`\<`Record`\<`string`, `AppHotkey`\<`string`, `HotkeyChord` \| `HotkeySequence` \| `null`\>\>\> = `Readonly`\<`Record`\<`string`, `AppHotkey`\<`string`, `HotkeyChord` \| `HotkeySequence` \| `null`\>\>\>
+`T` *extends* `Readonly`\<`Record`\<`string`, `AppHotkey`\<`string`, `AppHotkeyBinding`\>\>\> = `Readonly`\<`Record`\<`string`, `AppHotkey`\<`string`, `AppHotkeyBinding`\>\>\>
 
 ## Parameters
 

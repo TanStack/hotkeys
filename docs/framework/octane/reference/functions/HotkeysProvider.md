@@ -9,7 +9,7 @@ title: HotkeysProvider
 function HotkeysProvider(__namedParameters): ElementDescriptor<{
   children: unknown;
   value: {
-     appHotkeysStore:   | AppHotkeysStore<Readonly<Record<string, AppHotkey<string, HotkeyChord | HotkeySequence | null>>>>
+     appHotkeysStore:   | AppHotkeysStore<Readonly<Record<string, AppHotkey<string, AppHotkeyBinding>>>>
         | null;
      defaultOptions: DefaultHotkeysOptions;
      enabled: boolean;
@@ -36,7 +36,7 @@ while it is mounted and enabled; with `exclusive`, only its hotkeys fire.
 `ElementDescriptor`\<\{
   `children`: `unknown`;
   `value`: \{
-     `appHotkeysStore`:   \| `AppHotkeysStore`\<`Readonly`\<`Record`\<`string`, `AppHotkey`\<`string`, `HotkeyChord` \| `HotkeySequence` \| `null`\>\>\>\>
+     `appHotkeysStore`:   \| `AppHotkeysStore`\<`Readonly`\<`Record`\<`string`, `AppHotkey`\<`string`, `AppHotkeyBinding`\>\>\>\>
         \| `null`;
      `defaultOptions`: [`DefaultHotkeysOptions`](../interfaces/DefaultHotkeysOptions.md);
      `enabled`: `boolean`;

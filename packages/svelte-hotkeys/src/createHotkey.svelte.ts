@@ -5,13 +5,17 @@ import {
 import type {
   AppHotkey,
   HotkeyCallback,
-  HotkeyCallbackContextFor,
+  HotkeyCallbackContext,
+  IfTypeParameter,
+  KnownHotkey,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
 import type {
   AdapterAppHotkeyOptions,
+  AdapterCallbackContextFor,
   AdapterChordOptions,
   AdapterCommonOptions,
+  AdapterHotkeyInput,
   AdapterHotkeyOptions,
   AdapterOptionsFor,
   AdapterSequenceOptions,
@@ -36,8 +40,7 @@ export type CreateHotkeySequenceOptions =
 export type CreateHotkeyCommonOptions = AdapterCommonOptions<CreateHotkeyTarget>
 
 /** The options type for a hotkey: chord options for chords, sequence options for sequences. */
-export type CreateHotkeyOptionsFor<T extends RegisterableHotkey> =
-  AdapterOptionsFor<T, CreateHotkeyTarget>
+export type CreateHotkeyOptionsFor<T> = AdapterOptionsFor<T, CreateHotkeyTarget>
 
 /** Call-site options for an app hotkey, typed by its declared default kind. */
 export type CreateAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
@@ -64,15 +67,24 @@ export type CreateAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
  * </script>
  * ```
  */
-export function createHotkey<T extends AppHotkey>(
-  hotkey: MaybeGetter<T | null | undefined>,
-  callback: HotkeyCallback,
-  options?: MaybeGetter<CreateAppHotkeyOptions<T>>,
-): void
-export function createHotkey<const T extends RegisterableHotkey>(
-  hotkey: MaybeGetter<T | null | undefined>,
-  callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
-  options?: MaybeGetter<CreateHotkeyOptionsFor<T>>,
+export function createHotkey<const T extends AdapterHotkeyInput>(
+  hotkey: IfTypeParameter<
+    T,
+    MaybeGetter<T | null | undefined>,
+    KnownHotkey<T, MaybeGetter<T | null | undefined>>
+  >,
+  callback: HotkeyCallback<
+    IfTypeParameter<T, HotkeyCallbackContext, AdapterCallbackContextFor<T>>
+  >,
+  options?: IfTypeParameter<
+    T,
+    MaybeGetter<CreateHotkeyOptions>,
+    MaybeGetter<
+      [T] extends [AppHotkey]
+        ? CreateAppHotkeyOptions<Extract<T, AppHotkey>>
+        : CreateHotkeyOptionsFor<T>
+    >
+  >,
 ): void
 export function createHotkey(
   hotkey: MaybeGetter<RegisterableHotkey | AppHotkey | null | undefined>,
@@ -96,15 +108,24 @@ export function createHotkey(
  * <div tabindex="0" {@attach saveKey}>Editor content</div>
  * ```
  */
-export function createHotkeyAttachment<T extends AppHotkey>(
-  hotkey: MaybeGetter<T | null | undefined>,
-  callback: HotkeyCallback,
-  options?: MaybeGetter<CreateAppHotkeyOptions<T>>,
-): Attachment<HTMLElement>
-export function createHotkeyAttachment<const T extends RegisterableHotkey>(
-  hotkey: MaybeGetter<T | null | undefined>,
-  callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
-  options?: MaybeGetter<CreateHotkeyOptionsFor<T>>,
+export function createHotkeyAttachment<const T extends AdapterHotkeyInput>(
+  hotkey: IfTypeParameter<
+    T,
+    MaybeGetter<T | null | undefined>,
+    KnownHotkey<T, MaybeGetter<T | null | undefined>>
+  >,
+  callback: HotkeyCallback<
+    IfTypeParameter<T, HotkeyCallbackContext, AdapterCallbackContextFor<T>>
+  >,
+  options?: IfTypeParameter<
+    T,
+    MaybeGetter<CreateHotkeyOptions>,
+    MaybeGetter<
+      [T] extends [AppHotkey]
+        ? CreateAppHotkeyOptions<Extract<T, AppHotkey>>
+        : CreateHotkeyOptionsFor<T>
+    >
+  >,
 ): Attachment<HTMLElement>
 export function createHotkeyAttachment(
   hotkey: MaybeGetter<RegisterableHotkey | AppHotkey | null | undefined>,

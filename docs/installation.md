@@ -26,6 +26,8 @@ Every framework adapter re-exports the core `@tanstack/hotkeys` package, so you 
 > [!NOTE]
 > Not using a framework? Install `@tanstack/hotkeys` directly for vanilla JavaScript or TypeScript.
 
+The types need TypeScript 5.4 or later. `defineAppHotkeys` needs TypeScript 6.0 or later for a declaration with more than a `hotkey`: an earlier version reports that the declaration "is not assignable to type 'defineAppHotkeys needs TypeScript 6.0 or later'". An earlier version also can't tell a chord from a sequence in `alternates` written inline in a declaration, so it rejects `timeout` for that app hotkey.
+
 <!-- ::start:framework -->
 
 # React
@@ -78,7 +80,7 @@ Start with the [Alpine Quick Start](./framework/alpine/quick-start) and [Alpine 
 
 # Ember
 
-Requires Ember 6.8.3 or newer (excluding 6.9.0 and 6.10.0), and works with Vite (Embroider) or classic `ember-cli` with `ember-auto-import`. Register hotkeys in strict-mode `.gts` components and pass the component as owner to state readers and recorders.
+Requires Ember 4.12 or newer, and works with Vite (Embroider) or classic `ember-cli` with `ember-auto-import` 2. Register hotkeys in strict-mode `.gts` components and pass the component as owner to state readers and recorders.
 
 Start with the [Ember Quick Start](./framework/ember/quick-start) and [Ember guides](./framework/ember/guides/hotkeys). Ember ships the hotkeys adapter only and has no dedicated devtools package.
 

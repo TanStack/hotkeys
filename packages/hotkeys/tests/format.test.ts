@@ -42,6 +42,88 @@ describe('formatForDisplay with sequences', () => {
   })
 })
 
+describe('formatForDisplay with isolate', () => {
+  // U+2066 LEFT-TO-RIGHT ISOLATE and U+2069 POP DIRECTIONAL ISOLATE
+  const LRI = '\u2066'
+  const PDI = '\u2069'
+
+  it('wraps a chord in a left-to-right isolate', () => {
+    expect(
+      formatForDisplay('Mod+[', { platform: 'windows', isolate: true }),
+    ).toBe(`${LRI}Ctrl+[${PDI}`)
+    expect(
+      formatForDisplay('Mod+Shift+S', { platform: 'mac', isolate: true }),
+    ).toBe(`${LRI}⇧ ⌘ S${PDI}`)
+  })
+
+  it('adds no characters by default', () => {
+    expect(formatForDisplay('Mod+[', { platform: 'windows' })).toBe('Ctrl+[')
+    expect(
+      formatForDisplay('Mod+[', { platform: 'windows', isolate: false }),
+    ).toBe('Ctrl+[')
+  })
+
+  it('isolates each step of a sequence, then the whole label', () => {
+    const hebrew = new Map([
+      ['KeyA', 'ש'],
+      ['KeyS', 'ד'],
+    ])
+    expect(
+      formatForDisplay(['[KeyA]', '[KeyS]'], {
+        platform: 'windows',
+        layoutMap: hebrew,
+        isolate: true,
+      }),
+    ).toBe(`${LRI}${LRI}ש${PDI}${LRI} ${PDI}${LRI}ד${PDI}${PDI}`)
+    expect(
+      formatForDisplay(['G', 'H'], {
+        platform: 'mac',
+        sequenceSeparator: ' → ',
+        isolate: true,
+      }),
+    ).toBe(`${LRI}${LRI}G${PDI}${LRI} → ${PDI}${LRI}H${PDI}${PDI}`)
+  })
+
+  it('isolates the separator, so a right-to-left one keeps the step order', () => {
+    expect(
+      formatForDisplay(['A', 'B', 'C'], {
+        platform: 'mac',
+        sequenceSeparator: ' ואז ',
+        isolate: true,
+      }),
+    ).toBe(
+      `${LRI}${LRI}A${PDI}${LRI} ואז ${PDI}${LRI}B${PDI}${LRI} ואז ${PDI}${LRI}C${PDI}${PDI}`,
+    )
+  })
+
+  it('formats a one-step sequence like its chord', () => {
+    expect(
+      formatForDisplay(['Escape'], { platform: 'mac', isolate: true }),
+    ).toBe(`${LRI}Esc${PDI}`)
+  })
+
+  it('returns an empty label for an empty sequence', () => {
+    expect(formatForDisplay([], { platform: 'mac', isolate: true })).toBe('')
+  })
+
+  it('leaves parts untouched', () => {
+    expect(
+      formatForDisplay('Mod+[', {
+        platform: 'windows',
+        parts: true,
+        isolate: true,
+      }),
+    ).toEqual(['Ctrl', '['])
+    expect(
+      formatForDisplay(['Shift+R', 'T'], {
+        platform: 'windows',
+        parts: true,
+        isolate: true,
+      }),
+    ).toEqual([['Shift', 'R'], ['T']])
+  })
+})
+
 describe('formatHotkey', () => {
   it('should format a simple key', () => {
     const parsed: ParsedHotkeyChord = {
@@ -546,6 +628,15 @@ describe('formatForDisplay with single keys', () => {
     expect(formatForDisplay('Control', { platform: 'windows' })).toBe('Ctrl')
     expect(formatForDisplay('Meta', { platform: 'windows' })).toBe('Win')
     expect(formatForDisplay('Meta', { platform: 'linux' })).toBe('Super')
+  })
+
+  it('resolves Mod on its own per platform', () => {
+    expect(formatForDisplay('Mod', { platform: 'mac' })).toBe('⌘')
+    expect(formatForDisplay('Mod', { platform: 'windows' })).toBe('Ctrl')
+    expect(formatForDisplay('Mod', { platform: 'linux' })).toBe('Ctrl')
+    expect(formatForDisplay(['Mod'], { platform: 'mac', parts: true })).toEqual(
+      [['⌘']],
+    )
   })
 
   it('formats typed keys and keys from events', () => {

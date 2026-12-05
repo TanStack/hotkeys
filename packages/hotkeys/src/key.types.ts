@@ -1,4 +1,5 @@
-import type { LOGICAL_ONLY_NAMED_KEYS, SHARED_NAMED_KEYS } from './_named-keys'
+import type { LOGICAL_ONLY_NAMED_KEYS, SHARED_NAMED_KEYS } from './_constants'
+import type { BuiltInLayoutKey } from './key-sets/_all'
 import type { UsKeys } from './key-sets/us'
 import type { Register } from './register'
 
@@ -129,10 +130,11 @@ export type EditingKey =
   | 'Delete'
 
 /**
- * Printable punctuation glyphs used in keyboard shortcuts. Matching uses the
- * final KeyboardEvent.key glyph, independent of which layout produced it.
+ * The symbols of the US QWERTY layout, such as `/`, `?`, and `+`. Hotkey
+ * strings accept these when `Register['keys']` names no layouts. Matching
+ * uses the character the key types, whichever layout produced it.
  */
-export type PunctuationKey =
+export type SymbolKey =
   | '/'
   | '['
   | ']'
@@ -171,8 +173,12 @@ export type NamedKey =
   | (typeof SHARED_NAMED_KEYS)[number]
   | (typeof LOGICAL_ONLY_NAMED_KEYS)[number]
 
-/** Supported logical key names other than printable punctuation. */
-export type NonPunctuationKey =
+/**
+ * The keys every layout accepts: A-Z, digits, and named keys such as `Tab`.
+ * Symbols, and letters such as `Ä` from registered layouts, come from
+ * `LayoutKey`.
+ */
+export type NonSymbolKey =
   | LetterKey
   | NumberKey
   | EditingKey
@@ -269,10 +275,79 @@ export type LayoutKey = Register extends { keys: infer TKeys extends string }
   : UsKeys
 
 /** Supported logical key names, excluding bracketed physical-code syntax. */
-export type LogicalKey = NonPunctuationKey | LayoutKey
+export type LogicalKey = NonSymbolKey | LayoutKey
 
 /** All supported logical keys and bracketed physical key tokens. */
 export type Key = LogicalKey | PhysicalKey
+
+/**
+ * Letters in the layout key sets with no one-character capital: German `ß`,
+ * Spanish and Portuguese `ª` and `º`, and the Hebrew letters. `BuiltInSymbolKey`
+ * can't tell them from symbols by case. tests/key-sets.test.ts checks every
+ * key set against a copy of this list, so update both together.
+ */
+type UncasedLetterKey =
+  | 'ß'
+  | 'ª'
+  | 'º'
+  | 'א'
+  | 'ב'
+  | 'ג'
+  | 'ד'
+  | 'ה'
+  | 'ו'
+  | 'ז'
+  | 'ח'
+  | 'ט'
+  | 'י'
+  | 'כ'
+  | 'ך'
+  | 'ל'
+  | 'מ'
+  | 'ם'
+  | 'נ'
+  | 'ן'
+  | 'ס'
+  | 'ע'
+  | 'פ'
+  | 'ף'
+  | 'צ'
+  | 'ץ'
+  | 'ק'
+  | 'ר'
+  | 'ש'
+  | 'ת'
+
+/** The keys of a key set that aren't letters, such as `/` and `§`. */
+type SymbolOf<TKey extends string> = TKey extends unknown
+  ? TKey extends UncasedLetterKey
+    ? never
+    : Uppercase<TKey> extends Lowercase<TKey>
+      ? TKey
+      : never
+  : never
+
+/** The symbols of the built-in key sets, such as `/`, `§` and `°`. */
+type BuiltInSymbolKey = SymbolOf<BuiltInLayoutKey>
+
+/**
+ * The keys a hotkey string can combine with `Shift`: letters, digits, named
+ * keys such as `Tab`, and physical keys. From `LayoutKey`, the symbols of the
+ * built-in key sets are left out, so `Shift+Ä` is allowed and `Shift+§` isn't.
+ * A key from a custom key set that no built-in set has, such as Arabic `ا`, is
+ * allowed.
+ *
+ * Symbols are left out, because Shift
+ * changes which symbol a key types and layouts put symbols on different keys:
+ * `Shift+/` would fire on `?` on a US keyboard and on `/` on a German one.
+ * Write the symbol Shift types, such as `?`, or name the physical key, such as
+ * `Shift+[Slash]`. The rule holds with every other modifier too: write
+ * `Mod+?`, not `Mod+Shift+/`.
+ */
+export type ShiftableKey =
+  | NonSymbolKey
+  | Exclude<LayoutKey, BuiltInSymbolKey>
+  | PhysicalKey
 
 /**
  * Includes both modifier keys and regular keys.

@@ -1,6 +1,6 @@
 'use client'
 
-import { publishAppHotkeysStore } from '@tanstack/hotkeys'
+import { getHotkeyManager, publishAppHotkeysStore } from '@tanstack/hotkeys'
 import {
   activateHotkeysProviderScope,
   createAppHotkeysStore,
@@ -14,6 +14,7 @@ import React, {
   useMemo,
   useRef,
 } from 'react'
+import { useIsomorphicLayoutEffect } from './_useIsomorphicLayoutEffect'
 import type {
   AppHotkeys,
   AppHotkeysStore,
@@ -127,6 +128,7 @@ export function HotkeysProvider<T extends AppHotkeys = AppHotkeys>({
   scope,
   exclusive = false,
   enabled = true,
+  suspendCharacterKeys = false,
 }: HotkeysProviderProps<T>): ReactElement {
   // eslint-disable-next-line @eslint-react/no-use-context -- React 19+ only; we support React >=18
   const parent = useContext(HotkeysContext) ?? NO_PARENT
@@ -153,10 +155,17 @@ export function HotkeysProvider<T extends AppHotkeys = AppHotkeys>({
     parent: parent.defaultOptions.hotkey?.scope,
   })
 
-  // Activate this provider's scope while mounted and enabled.
-  useEffect(() => {
+  // Activate this provider's scope while mounted, shown, and enabled.
+  useIsomorphicLayoutEffect(() => {
     return scopeKey ? activateHotkeysProviderScope(scopeKey) : undefined
   }, [scopeKey])
+
+  // Suspend character key shortcuts while mounted, as the user's setting asks.
+  useIsomorphicLayoutEffect(() => {
+    return suspendCharacterKeys
+      ? getHotkeyManager().suspendCharacterKeys()
+      : undefined
+  }, [suspendCharacterKeys])
 
   // Keep the latest callback, platform, and saved custom hotkeys. Saved data
   // with the same value, such as an inline JSON.parse, keeps the user's

@@ -25,12 +25,14 @@ title: "@tanstack/solid-hotkeys"
 
 ## Variables
 
+- [~~formatForAria~~](variables/formatForAria.md)
 - [~~formatForDisplay~~](variables/formatForDisplay.md)
 - [HotkeysProvider](variables/HotkeysProvider.md)
 
 ## Functions
 
 - [createAppHotkeyList](functions/createAppHotkeyList.md)
+- [createFormatForAria](functions/createFormatForAria.md)
 - [createFormatForDisplay](functions/createFormatForDisplay.md)
 - [createHeldKeyCodes](functions/createHeldKeyCodes.md)
 - [createHeldKeys](functions/createHeldKeys.md)
@@ -42,6 +44,7 @@ title: "@tanstack/solid-hotkeys"
 - [createHotkeyScopesState](functions/createHotkeyScopesState.md)
 - [createKeyboardLayout](functions/createKeyboardLayout.md)
 - [createKeyHold](functions/createKeyHold.md)
+- [createKeyLockState](functions/createKeyLockState.md)
 - [useAppHotkeys](functions/useAppHotkeys.md)
 - [useCustomHotkeys](functions/useCustomHotkeys.md)
 - [useDefaultHotkeysOptions](functions/useDefaultHotkeysOptions.md)

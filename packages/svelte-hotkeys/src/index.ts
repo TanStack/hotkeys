@@ -9,6 +9,7 @@ export * from './getHotkeyRegistrations.svelte.js'
 export * from './getHotkeyScopesState.svelte.js'
 export * from './getHeldKeyCodesMap.svelte.js'
 export * from './getIsKeyHeld.svelte.js'
+export * from './getKeyLockState.svelte.js'
 export * from './getAppHotkeys.svelte.js'
 export { default as HotkeysProvider } from './HotkeysProvider.svelte'
 export {
@@ -24,6 +25,8 @@ export type {
 } from './HotkeysCtx.js'
 export * from './getHotkeyHint.svelte.js'
 export * from './getFormatForDisplay.js'
+export * from './getFormatForAria.js'
 // Replaces the core export, to point components to `getFormatForDisplay`
 export { formatForDisplay } from './formatForDisplay.js'
+export { formatForAria } from './formatForAria.js'
 export * from './getKeyboardLayout.svelte.js'

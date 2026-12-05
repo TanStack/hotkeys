@@ -11,6 +11,7 @@ import {
 import type {
   AppHotkey,
   HotkeyCallback,
+  PlatformHotkeys,
   RegisterableHotkey,
   RegisterableHotkeyChord,
   RegisterableHotkeySequence,
@@ -50,6 +51,15 @@ export type UseHotkeyDefinition =
       options?: MaybeRefOrGetter<UseHotkeySequenceOptions>
     }
   | {
+      /**
+       * A hotkey object, whose hotkeys can mix chords and sequences. It takes
+       * the options of both kinds, and each applies to the hotkeys of its kind.
+       */
+      hotkey: MaybeRefOrGetter<PlatformHotkeys>
+      callback: HotkeyCallback
+      options?: MaybeRefOrGetter<UseHotkeyCommonOptions>
+    }
+  | {
       /** An app hotkey from `defineAppHotkeys` */
       hotkey: MaybeRefOrGetter<AppHotkey>
       callback: HotkeyCallback
@@ -65,7 +75,11 @@ export type UseHotkeyDefinition =
       options?: MaybeRefOrGetter<UseHotkeyOptions>
     }
 
-/** Resolves a ref or getter `enabled` so the core sees a boolean. */
+/**
+ * Resolves a ref or getter `enabled` so the core sees a boolean. In Vue a
+ * getter is a reactive source, as for other options, so the watcher reruns
+ * when its reactive state changes. The core never stores the getter.
+ */
 function resolveEnabled<T extends { enabled?: MaybeRefOrGetter<boolean> }>(
   options: T | undefined,
 ): AdapterCommonOptions<UseHotkeyTarget> | undefined {

@@ -110,6 +110,47 @@ useHotkey(['G', { key: 'H', shift: true }], () => goToHistory())
 
 Internally, TanStack Hotkeys normalizes objects to canonical strings, so `context.hotkey` and devtools report `'Mod+Shift+S'` for `{ key: 'S', mod: true, shift: true }`. See [Match a key's position instead](../../../guides/sensible-defaults.md#match-a-keys-position-instead) for more on physical codes like `[KeyW]`.
 
+### Give each platform its own hotkey
+
+`Mod` covers a shortcut that differs only by the Command or Control key. When platforms use different keys for one action, pass an object keyed by platform:
+
+```tsx
+useHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, () => redo())
+useHotkey({ default: null, mac: 'Mod+,' }, () => openPreferences()) // macOS only
+useHotkey({ default: 'F3', mac: 'Mod+G' }, () => findNext())
+```
+
+- Give a `default` and name only the platforms that differ: `mac`, `windows`, or `linux`. An object without a `default` is a type error. So is any other key, such as `macos`.
+- `null` leaves a platform without that hotkey. Nothing registers there, unless the object lists [alternates](#add-more-hotkeys-for-one-action) for the platform.
+- Each entry is a chord or a sequence, so an array inside the object is still a sequence.
+
+The entry is chosen by the same platform that resolves `Mod`. `context.hotkey` reports the entry that registered. The [devtools](../../../devtools) list the entry of each platform. The [display formatters](./formatting-display) accept the same object and format the entry for their platform. To read the entry yourself, call `resolvePlatformHotkey(hotkey, platform)`.
+
+### Add more hotkeys for one action
+
+To fire one callback from more than one hotkey, list the others in `alternates`:
+
+```tsx
+useHotkey({ default: 'Space', alternates: ['K', 'MediaPlayPause'] }, () => togglePlay())
+useHotkey({ default: 'Mod+K', alternates: ['/', ['G', 'S']] }, () => openSearch())
+useHotkey(
+  {
+    default: 'Mod+Y',
+    mac: 'Mod+Shift+Z',
+    alternates: [{ default: 'Mod+Shift+Z', mac: null }], // not on macOS
+  },
+  () => redo(),
+)
+```
+
+- Every alternate that has a hotkey on the platform is active together with the first hotkey. Options such as `enabled` and `target` apply to all of them.
+- An alternate is a chord, a sequence, or an object with a `default` and platforms. The object resolves the same way as the first hotkey. An alternate can't have `alternates` of its own.
+- An array in the list is a sequence. `alternates: ['G', 'P']` is two alternates, G or P. `alternates: [['G', 'P']]` is one alternate, G then P.
+- When the hotkeys mix chords and sequences, the callback's `context` can be either kind, so check `context.kind`. Both `requireReset` and `timeout` are then accepted, and each applies to the hotkeys of its kind.
+- An alternate equal to the first hotkey on a platform registers once.
+
+`context.hotkey` reports the hotkey that fired. The [display formatters](./formatting-display) show the first hotkey, or every hotkey when you pass `alternatesSeparator`, such as `' or '`. The `aria-keyshortcuts` formatter lists every chord. To read the hotkeys yourself, call `resolveHotkeys(hotkey, platform)`, which returns every hotkey for the platform with the one labels show first. `resolveHotkeyAlternates(hotkey, platform)` returns the ones after it, such as for keycaps next to a label. Each hotkey that registers is its own registration, so the [devtools](../../../devtools) show one row for each and mark the rows after the first as alternates.
+
 ## Hotkey options
 
 Pass options as the third argument:
@@ -223,7 +264,7 @@ function RichTextEditor() {
 }
 ```
 
-Options merge in three layers: provider defaults first, then shared `useHotkeys` options, then per-item options.
+Options merge in layers: provider defaults first, then shared `useHotkeys` options, then per-item options.
 
 ### Build the list from data
 
@@ -252,6 +293,8 @@ For state conditions while the component stays mounted, pass `enabled`:
 ```tsx
 useHotkey('Mod+S', () => save(), { enabled: hasUnsavedChanges })
 ```
+
+`enabled` also takes a function, read each time a key is pressed, for state that lives outside your framework, such as `enabled: () => editor.hasFocus()`. A `keydown` hotkey whose function turns true during a key press doesn't fire on that press, as with `enabled: true` set then; a `keyup` chord still fires on that press's release, to end a mode. A function that throws counts as `false`. Lists that show `status`, such as a cheat sheet, show the function's result as of their last update. Keep the function cheap, because it runs on every key press.
 
 Toggling `enabled` keeps the hotkey registered and visible in devtools without re-registering listeners. While disabled, it lets the browser handle the key, so `Mod+S` opens the Save Page dialog. To keep blocking the browser action while disabled or suspended, set `preventDefault: 'always'`:
 
@@ -349,10 +392,9 @@ Registering the same canonical binding on the same target, scope, and `eventType
 
 - `'warn'` (default) logs a dev warning and keeps both registrations
 - `'error'` throws an error
-- `'replace'` unregisters the earlier registration
 - `'allow'` keeps both silently
 
-Two sequences conflict only when all steps match (`['G', 'H']` and `['G', 'S']` do not). Registrations in different [scopes](./hotkeys-provider-and-scopes) don't conflict either. When both are active, the [higher-precedence scope](./hotkeys-provider-and-scopes#nested-scopes-win) wins for overlapping chords, whereas matching sequences in active scopes advance and fire independently unless suspended by an `exclusive` scope.
+Two sequences conflict only when all steps match (`['G', 'H']` and `['G', 'S']` do not). Registrations in different [scopes](./hotkeys-provider-and-scopes) don't conflict either. When both are active, the [higher-precedence scope](./hotkeys-provider-and-scopes#nested-scopes-win) wins for overlapping chords and for a sequence that completes in both. Sequences in both scopes still advance, so a dialog's `['G', 'G']` doesn't stop a page's `['G', 'I']`.
 
 ## Describe hotkeys with `meta`
 

@@ -2,13 +2,22 @@ import {
   DEFAULT_SEQUENCE_TIMEOUT,
   detectPlatform,
   formatForDisplay,
+  isPlatformHotkeys,
   normalizeHotkey,
   parseHotkey,
+  resolveHotkeyAlternates,
 } from '@tanstack/hotkeys'
 import clsx from 'clsx'
 import { For, Show, createMemo } from 'solid-js'
 import { useHotkeysDevtoolsState } from '../HotkeysContextProvider'
 import { describeHotkeyIssues } from '../_issues'
+import {
+  PLATFORM_ROWS,
+  differsByPlatform,
+  listedByPlatform,
+  platformLabel,
+  shownHotkey,
+} from '../_platforms'
 import {
   formatRegistration,
   getBindingKind,
@@ -29,25 +38,29 @@ import type {
   HotkeyRegistrationView,
   HotkeySequenceRegistrationView,
   ParsedHotkeyChord,
+  PlatformHotkeys,
   Target,
 } from '@tanstack/hotkeys'
-
-const PLATFORM_ROWS: ReadonlyArray<{ id: HotkeyPlatform; label: string }> = [
-  { id: 'mac', label: 'macOS' },
-  { id: 'windows', label: 'Windows' },
-  { id: 'linux', label: 'Linux' },
-]
 
 function KeyBreakdownPlatformTable(props: {
   getParsed: () => ParsedHotkeyChord
   /** Platform used when the parsed hotkey was produced (registration `options.platform`). */
   getCanonicalPlatform: () => HotkeyPlatform
+  /**
+   * Whether the chord came from a hotkey per platform. Other platforms then
+   * have their own entry, so only the registration's platform is shown.
+   */
+  perPlatform?: boolean
   styles: ReturnType<typeof useStyles>
 }) {
   const st = () => props.styles()
+  const rows = () =>
+    props.perPlatform
+      ? PLATFORM_ROWS.filter((row) => row.id === props.getCanonicalPlatform())
+      : PLATFORM_ROWS
   return (
     <div class={st().platformBreakdown}>
-      <For each={PLATFORM_ROWS}>
+      <For each={rows()}>
         {(row) => (
           <div class={st().platformBreakdownRow}>
             <span class={st().platformBreakdownLabel}>{row.label}</span>
@@ -65,6 +78,63 @@ function KeyBreakdownPlatformTable(props: {
           </div>
         )}
       </For>
+    </div>
+  )
+}
+
+/** A title for the hotkeys of a hotkey object, by what it varies. */
+function entriesTitle(hotkeys: PlatformHotkeys): string {
+  return differsByPlatform(hotkeys) ? 'Per platform' : 'Alternates'
+}
+
+/** The hotkey and the alternates of each platform in a hotkey object. */
+function PlatformEntriesSection(props: {
+  title: string
+  hotkeys: PlatformHotkeys
+  /** The platform in use, which is marked. */
+  platform: HotkeyPlatform
+  styles: ReturnType<typeof useStyles>
+}) {
+  const st = () => props.styles()
+  const format = (hotkey: Hotkey, platform: HotkeyPlatform) =>
+    formatForDisplay(hotkey, { platform, sequenceSeparator: ' → ' })
+  const entry = (platform: HotkeyPlatform) => {
+    const hotkey = shownHotkey(props.hotkeys, platform)
+    return hotkey ? format(hotkey as Hotkey, platform) : 'None'
+  }
+  const alternates = (platform: HotkeyPlatform) =>
+    resolveHotkeyAlternates(props.hotkeys, platform)
+      .map((hotkey) => format(hotkey as Hotkey, platform))
+      .join(', ')
+  return (
+    <div class={st().detailSection} data-platform-entries>
+      <div class={st().detailSectionHeader}>{props.title}</div>
+      <div class={st().platformBreakdown}>
+        <For each={PLATFORM_ROWS}>
+          {(row) => (
+            <div
+              class={clsx(
+                st().platformBreakdownRow,
+                row.id === props.platform && st().platformBreakdownRowCurrent,
+              )}
+            >
+              <span class={st().platformBreakdownLabel}>{row.label}</span>
+              {/* One cell: the row is a grid of two columns. */}
+              <span class={st().platformBreakdownPretty}>
+                {entry(row.id)}
+                <Show when={alternates(row.id)}>
+                  {(list) => (
+                    <span class={st().platformBreakdownLabel}>
+                      {' '}
+                      also {list()}
+                    </span>
+                  )}
+                </Show>
+              </span>
+            </div>
+          )}
+        </For>
+      </div>
     </div>
   )
 }
@@ -170,11 +240,23 @@ function HotkeyDetails(props: {
               <KeyBreakdownPlatformTable
                 getParsed={() => parsed()}
                 getCanonicalPlatform={registrationPlatform}
+                perPlatform={differsByPlatform(reg().platformHotkeys)}
                 styles={props.styles}
               />
             </div>
           </div>
         </div>
+
+        <Show when={listedByPlatform(reg().platformHotkeys)}>
+          {(hotkeys) => (
+            <PlatformEntriesSection
+              title={entriesTitle(hotkeys())}
+              hotkeys={hotkeys()}
+              platform={registrationPlatform()}
+              styles={props.styles}
+            />
+          )}
+        </Show>
 
         <div class={styles().detailSection}>
           <div class={styles().detailSectionHeader}>Actions</div>
@@ -227,12 +309,12 @@ function HotkeyDetails(props: {
               <span class={styles().optionLabel}>enabled</span>
               <span
                 class={
-                  reg().options.enabled !== false
+                  reg().status !== 'disabled'
                     ? styles().optionValueTrue
                     : styles().optionValueFalse
                 }
               >
-                {String(reg().options.enabled !== false)}
+                {String(reg().status !== 'disabled')}
               </span>
             </div>
             <div class={styles().optionRow}>
@@ -512,6 +594,9 @@ function SequenceDetails(props: {
                       <KeyBreakdownPlatformTable
                         getParsed={stepParsed}
                         getCanonicalPlatform={() => sequenceCanonicalPlatform()}
+                        perPlatform={differsByPlatform(
+                          liveReg().platformHotkeys,
+                        )}
                         styles={props.styles}
                       />
                     </div>
@@ -521,6 +606,17 @@ function SequenceDetails(props: {
             }}
           </For>
         </div>
+
+        <Show when={listedByPlatform(liveReg().platformHotkeys)}>
+          {(hotkeys) => (
+            <PlatformEntriesSection
+              title={entriesTitle(hotkeys())}
+              hotkeys={hotkeys()}
+              platform={sequenceCanonicalPlatform()}
+              styles={props.styles}
+            />
+          )}
+        </Show>
 
         <div class={styles().detailSection}>
           <div class={styles().detailSectionHeader}>Actions</div>
@@ -573,12 +669,12 @@ function SequenceDetails(props: {
               <span class={styles().optionLabel}>enabled</span>
               <span
                 class={
-                  liveReg().options.enabled !== false
+                  liveReg().status !== 'disabled'
                     ? styles().optionValueTrue
                     : styles().optionValueFalse
                 }
               >
-                {String(liveReg().options.enabled !== false)}
+                {String(liveReg().status !== 'disabled')}
               </span>
             </div>
             <div class={styles().optionRow}>
@@ -692,11 +788,36 @@ function AppHotkeyDetails(props: {
   styles: ReturnType<typeof useStyles>
 }) {
   const styles = props.styles
+  const state = useHotkeysDevtoolsState()
   const appHotkey = () => props.item.appHotkey
-  const format = (hotkey: AppHotkeyListItem['appHotkey']['hotkey']) =>
-    hotkey
-      ? formatForDisplay(hotkey, { sequenceSeparator: ' → ' })
-      : 'Unassigned'
+  const platform = () => state.appHotkeysPlatform()
+  // A hotkey per platform shows its entry for the store's platform.
+  const format = (hotkey: AppHotkeyListItem['appHotkey']['hotkey']) => {
+    const resolved = shownHotkey(hotkey, platform())
+    return resolved
+      ? formatForDisplay(resolved, {
+          sequenceSeparator: ' → ',
+          platform: platform(),
+        })
+      : differsByPlatform(hotkey)
+        ? `No hotkey on ${platformLabel(platform())}`
+        : 'Unassigned'
+  }
+  // A custom hotkey replaces the whole object, so the default may be the
+  // only one that differs by platform.
+  const perPlatform = () => {
+    const { hotkey, defaultHotkey } = appHotkey()
+    const listed = listedByPlatform(hotkey)
+    const listedDefault = listedByPlatform(defaultHotkey)
+    return isPlatformHotkeys(listed)
+      ? { title: entriesTitle(listed), hotkeys: listed }
+      : isPlatformHotkeys(listedDefault)
+        ? {
+            title: `Default ${entriesTitle(listedDefault).toLowerCase()}`,
+            hotkeys: listedDefault,
+          }
+        : undefined
+  }
   const row = (label: string, value: string) => (
     <div class={styles().optionRow}>
       <span class={styles().optionLabel}>{label}</span>
@@ -725,8 +846,18 @@ function AppHotkeyDetails(props: {
         </div>
       </div>
       <div class={styles().detailsGrid}>
-        <Show when={appHotkey().hotkey}>
+        <Show when={shownHotkey(appHotkey().hotkey, platform())}>
           {(hotkey) => <IssuesSection hotkey={hotkey()} styles={styles} />}
+        </Show>
+        <Show when={perPlatform()}>
+          {(entries) => (
+            <PlatformEntriesSection
+              title={entries().title}
+              hotkeys={entries().hotkeys}
+              platform={platform()}
+              styles={styles}
+            />
+          )}
         </Show>
         <div class={styles().detailSection}>
           <div class={styles().detailSectionHeader}>Meta</div>

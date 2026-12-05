@@ -25,11 +25,13 @@ title: "@tanstack/alpine-hotkeys"
 
 ## Variables
 
+- [~~formatForAria~~](variables/formatForAria.md)
 - [~~formatForDisplay~~](variables/formatForDisplay.md)
 
 ## Functions
 
 - [createHotkeyRecorder](functions/createHotkeyRecorder.md)
 - [createHotkeysScope](functions/createHotkeysScope.md)
+- [hotkeyDirective](functions/hotkeyDirective.md)
 - [hotkeyRecorderPlugin](functions/hotkeyRecorderPlugin.md)
 - [hotkeysPlugin](functions/hotkeysPlugin.md)

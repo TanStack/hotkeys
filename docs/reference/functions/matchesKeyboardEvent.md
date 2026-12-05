@@ -13,7 +13,7 @@ function matchesKeyboardEvent(
 ): boolean;
 ```
 
-Defined in: [match.ts:59](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/match.ts#L59)
+Defined in: [match.ts:78](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/match.ts#L78)
 
 Checks if a KeyboardEvent matches a hotkey.
 
@@ -41,6 +41,9 @@ Turkish `ı` is its own letter: an `ı` binding never fires on the `i` key,
 but `I` fires on the `ı` key. Keys pressed while an input method editor is
 composing match nothing.
 
+A chord object is read as `register` reads it, so one with a physical key
+in `key`, such as `{ key: '[KeyS]' }`, throws. Use `code: 'KeyS'` instead.
+
 ## Parameters
 
 ### event
@@ -51,10 +54,11 @@ The KeyboardEvent to check
 
 ### chord
 
-  \| [`HotkeyChord`](../type-aliases/HotkeyChord.md)
   \| [`ParsedHotkeyChord`](../type-aliases/ParsedHotkeyChord.md)
+  \| [`RegisterableHotkeyChord`](../type-aliases/RegisterableHotkeyChord.md)
 
-The chord string or parsed chord to match against
+The chord to match against: a string, a chord object as
+`register` takes it, or a parsed chord
 
 ### platform?
 

@@ -7,6 +7,7 @@ import { vitestRunner } from '@tanstack/hotkeys-test-utils/conformance/vitest'
 import { For, createMemo, createSignal, flush } from 'solid-js'
 import {
   HotkeysProvider,
+  createFormatForAria,
   createFormatForDisplay,
   createHeldKeyCodes,
   createHeldKeys,
@@ -16,12 +17,15 @@ import {
   createHotkeyRegistrations,
   createHotkeys,
   createKeyHold,
+  createKeyLockState,
 } from '../src'
 import type { JSX } from '@solidjs/web'
 import type {
   HotkeyRegistrationView,
   IndividualKey,
+  LockKey,
   RegisterableHotkey,
+  formatForAria,
   formatForDisplay,
 } from '@tanstack/hotkeys'
 import type {
@@ -44,6 +48,7 @@ function withProvider(
       scope={provider()?.scope}
       enabled={provider()?.enabled}
       exclusive={provider()?.exclusive}
+      suspendCharacterKeys={provider()?.suspendCharacterKeys}
       appHotkeys={provider()?.appHotkeys}
       customHotkeys={provider()?.customHotkeys as never}
       defaultOptions={{
@@ -98,6 +103,19 @@ const harness: ConformanceHarness = {
       keys: () => JSON.parse(text('keys')),
       codes: () => JSON.parse(text('codes')),
       held: () => text('held') === 'true',
+      setKey: (next) => void setKey(() => next),
+      unmount: () => view.unmount(),
+    }
+  },
+
+  mountKeyLockState(watch) {
+    const [key, setKey] = createSignal<LockKey>(watch)
+    const view = render(() => {
+      const lock = createKeyLockState(key)
+      return <output data-testid="lock">{JSON.stringify(lock())}</output>
+    })
+    return {
+      value: () => JSON.parse(view.getByTestId('lock').textContent ?? ''),
       setKey: (next) => void setKey(() => next),
       unmount: () => view.unmount(),
     }
@@ -213,17 +231,20 @@ const harness: ConformanceHarness = {
 
   mountFormat({ platform }) {
     let format!: typeof formatForDisplay
+    let formatAria!: typeof formatForAria
     const view = render(() =>
       withProvider(
         () => (platform ? { platform } : undefined),
         () => {
           format = createFormatForDisplay()
+          formatAria = createFormatForAria()
           return null
         },
       ),
     )
     return {
       format: (hotkey, formatOptions) => format(hotkey, formatOptions ?? {}),
+      formatAria: (hotkey, options) => formatAria(hotkey, options),
       unmount: () => view.unmount(),
     }
   },

@@ -24,7 +24,7 @@ This guide explains each default and how to override it.
 | Already-prevented keys | Hotkeys still fire | `ignoreDefaultPrevented` |
 | Sequence step timeout | 1 second (`1000` ms) | `timeout` |
 | Duplicate registrations | Allowed, with a development console warning | `conflictBehavior` |
-| Recording | Portable name or physical fallback. `Escape`, `Tab`, `Shift+Tab` cancel | `recordBy`, `recordTab`, recorder options |
+| Recording | What the press typed, written as by hand, or a physical fallback. `Escape` alone, `Tab`, `Shift+Tab` cancel | `recordBy`, `recordTab`, recorder options |
 | Display formatting | Symbols on macOS (`⇧ ⌘ S`), text elsewhere (`Ctrl+Shift+S`) | Label formatter options (such as `useFormatForDisplay`) |
 
 ## `Mod` follows the platform
@@ -32,7 +32,7 @@ This guide explains each default and how to override it.
 `Mod` resolves to the platform's primary shortcut modifier: Command (`Meta`) on macOS, and Control on Windows and Linux. A single `Mod+S` binding adapts to each user's operating system automatically.
 
 - **Platform detection.** Detected from `navigator` in the browser, defaulting to `'linux'` during server rendering where `navigator` doesn't exist. Pass `platform: 'mac' | 'windows' | 'linux'` to override detection in tests or when previewing another OS.
-- **Canonical storage.** Hotkeys normalize to canonical strings. On Windows and Linux, `Control+S` and `ctrl+s` store as `Mod+S`. On macOS, `Control+S` stays `Control+S` because Control isn't the primary modifier. That's why `Mod+S` and `Control+S` collide on Windows and Linux, not on macOS.
+- **Same chord, different spellings.** On Windows and Linux, `Mod+S`, `Control+S`, and `ctrl+s` parse to the same chord, so they match the same press and collide as duplicates. On macOS, `Control+S` and `Mod+S` stay separate, because Control isn't the primary modifier there. A registration keeps a string hotkey as you wrote it. A chord object registers in normalized form, such as `Mod+S` for `{ key: 'S', mod: true }`.
 
 ## Keys match the character the user types
 
@@ -40,7 +40,7 @@ Logical bindings like `Mod+S` or `?` match `event.key`, which is the character p
 
 ### When matching falls back to physical position
 
-`event.key` doesn't always tell you which key was pressed, so the matcher falls back to the key's position (`event.code` or keycap identity) in four cases:
+`event.key` doesn't always tell you which key was pressed, so the matcher falls back to the key's position (`event.code` or keycap identity) in these cases:
 
 - **Non-Latin layouts.** On a Russian layout, the `S` key types `ы`. `Mod+S` still matches so shortcuts work without switching layouts.
 - **macOS `Option`.** Option changes characters (`Option+S` types `ß`, German `Option+L` types `@`). `Alt+S` and `Alt+L` still match based on the letter printed on the key (`event.keyCode`, falling back to position when `keyCode` isn't a letter). On a French AZERTY Mac, `Alt+A` fires on the key labeled `A` (the US `Q` position).
@@ -48,18 +48,18 @@ Logical bindings like `Mod+S` or `?` match `event.key`, which is the character p
   - *Zoom shortcut exception.* When a digit key types `-`, `+`, or `=` (such as `-` on AZERTY's `6` key), pressing `Control` (or `Command` on macOS) with it lets the browser zoom instead of firing `Mod+6`. `Ctrl+Shift+6` still fires `Mod+6`.
   - *Rare layouts without shifted digits.* Thai (`3` key) and Programmer Dvorak (`6` and `9` keys) don't type digits even with Shift. Add a physical fallback like `Mod+[Digit3]` if you need those keys everywhere.
 - **Symbols typed with Shift on digits.** `Shift+1` types `!` on a US layout, and `Shift+1` still matches.
-- **`Shift` with a US punctuation key.** `Shift+-` means the `_` that US `Shift+-` types, and `Shift+/` means `?`, wherever the layout puts them. On German QWERTZ, `Shift+-` fires on the key that types `_`, and `Shift+ß` (which types `?`) fires `Shift+/`, not `Shift+-`. Other symbols typed with `Shift` on a punctuation key, such as UK `Shift+'` typing `@`, keep the key's position.
+- **`Shift` with a US punctuation key.** The types reject `Shift` with a symbol, so write `_` and `?`. A saved or untyped string still matches: `Shift+-` means the `_` that US `Shift+-` types, and `Shift+/` means `?`, wherever the layout puts them. On German QWERTZ, `Shift+-` fires on the key that types `_`, and `Shift+ß` (which types `?`) fires `Shift+/`, not `Shift+-`. Other symbols typed with `Shift` on a punctuation key, such as UK `Shift+'` typing `@`, keep the key's position.
 - **Greek and Hebrew Q key.** Greek types `;` and Hebrew types `/` on the Q key. `Mod+Q` still fires there when the browser's legacy `keyCode` names Q: on Windows, and for Hebrew in Chromium and Firefox on Linux. Greek `Ctrl+Q` in Chromium on Linux reports the code of `;`, so it fires `Mod+;` and not `Mod+Q`. To catch it there too, also register `Mod+[KeyQ]` with the same callback. On a US keyboard, the physical binding then fires instead of `Mod+Q`, not with it. On AZERTY, `[KeyQ]` is the key labeled `A`, so add it only where Greek users need it.
 
 ### When the reported character wins (and layout quirks)
 
 Outside the fallbacks above, the character the key types wins even if that key sits in a different spot than on US QWERTY:
 
-- **Letters and non-digit symbols.** Outside the digit row, ASCII letters never fall back. ASCII symbols fall back only with `Shift` on a punctuation key, or when macOS `Option` typed them on a letter key. On AZERTY, the key in the US `/` position types `+`, so `Cmd++` zooms instead of firing `Mod+/`, and `Shift+,` types `?`, which fires `Shift+/` and not `Shift+M`. On Dvorak, typing `'` doesn't fire `Q`.
+- **Letters and non-digit symbols.** Outside the digit row, ASCII letters never fall back. ASCII symbols fall back only with `Shift` on a punctuation key, or when macOS `Option` typed them on a letter key. On AZERTY, the key in the US `/` position types `+`, so `Cmd++` zooms instead of firing `Mod+/`, and `Shift+,` types `?`, which fires `?` and not `Shift+M`. On Dvorak, typing `'` doesn't fire `Q`.
 - **Dead keys pressed alone.** A dead key falls back to its position only on a letter key, on the digit row, or where US International puts its accent (`'` and `` ` ``). Swiss German `^` on the US `=` key doesn't fire `=`. With `Control`, `Alt` or `Command` held, a dead key keeps its position.
 - **Accented Latin letters (`ü`, `ö`, `ø`).** Match only themselves when pressed alone, but fall back on punctuation keys when held with `Control` or `Command`. German `Cmd+ü`, for example, still triggers `Mod+[`.
 - **Turkish `ı` and `İ`.** Treated as distinct letters, not case variants of `I` and `i`. `ı` and `İ` match only themselves. `I` matches `i` and `I`, and also falls back on `ı`, with an explicit `ı` binding taking priority.
-- **macOS `Cmd+Shift+symbol`.** With `Command` held, macOS browsers report the unshifted key (`/` instead of `?`), so `Mod+?` can't match there and `Mod+/` won't match because `Shift` is held. Bind the Shift form instead: `Mod+Shift+/` for `Cmd+?`, and `Mod+Shift+=` alongside `Mod+=` for zoom in. On German QWERTZ, symbols typed with `Shift` (such as `/` on `Shift+7`) also report the unshifted character (`7`) with `Command` on macOS, so register `Mod+Shift+7` as well. On Windows and Linux, `Ctrl+Shift+7` on QWERTZ fires `Mod+Shift+/` when registered, and `Mod+/` otherwise. The digit row is exempt so AZERTY Mac `Cmd+Shift+1` still fires `Mod+1`.
+- **macOS `Cmd+Shift+symbol`.** With `Command` held, macOS browsers report another character for some keys, often the unshifted one (`/` instead of `?`). On the key's US position, the press fires the character US `Shift` types there, as on Windows: `Cmd+Shift+/` fires `Mod+?`, and `Cmd+Shift+=` fires `Mod++`. `Mod+/` won't match because `Shift` is held, so bind `Mod++` alongside `Mod+=` for zoom in. `,` and `.` are exempt, because most layouts with them in the US position type `;` and `:` there with `Shift`, so `Cmd+Shift+,` and `Cmd+Shift+.` don't fire `Mod+<` and `Mod+>` on macOS. Off the US position, a `Mod` chord on a shifted symbol may not fire on a Mac: German `Cmd+Shift+ß` reports `/`, so `Mod+?` doesn't fire there. For a `Mod` shortcut that must work on every Mac layout, use a letter or a digit, such as `Mod+Shift+K`, or a physical code, such as `Mod+Shift+[Comma]`. On German QWERTZ, symbols typed with `Shift` on the digit row (such as `/` on `Shift+7`) report the digit (`7`) with `Command`, so register `Mod+Shift+7` as well. On Windows and Linux, `Ctrl+Shift+7` on QWERTZ fires `Mod+/`. The digit row is exempt so AZERTY Mac `Cmd+Shift+1` still fires `Mod+1`. For the same reason, `Mod+!` never fires on a US Mac, where `Cmd+Shift+1` reports `1`; register `Mod+Shift+1`. Development builds warn when you register `Mod+!` or `Mod+<` for macOS.
 - **Named keys and numpad.** Named keys never fall back. With NumLock off, Numpad `1` reports `End` and triggers `End` rather than `1`, and Numpad `5` fires no digit even in Firefox (`Unidentified`).
 - **Priority.** The active scope decides first: when chords in two scopes on the same target match one press, the nested or most recently activated scope handles it, even if the other scope's binding matches more exactly. Within that scope, when one press could match both an exact character binding and a fallback on the same target, the exact match wins. When a logical and a physical binding on the same target and phase both match exactly, such as `Enter` and `[NumpadEnter]` on Numpad Enter, the physical one wins.
 
@@ -195,14 +195,14 @@ For most shortcuts, setting `preventDefault: 'always'` in your shared defaults i
 Don't use `'always'` on hotkeys you turn off specifically to hand keys back to the browser. Set `preventDefault: true` on those instead:
 
 - **Clipboard and editing chords.** `Mod+C`, `Mod+A`, and `Mod+Z` enabled only while canvas cells are selected would block native copy and undo in text inputs if `'always'` were set.
-- **Single-key shortcuts.** Shortcuts behind an accessibility off switch would keep blocking `Space`, arrow keys, or `/` when turned off.
+- **Single-key shortcuts.** Shortcuts behind an accessibility off switch, including character key shortcuts suspended with `suspendCharacterKeys`, would keep blocking `Space`, arrow keys, or `/` when turned off.
 - **`Tab` hotkeys.** Disabling them would still trap focus.
 
 ## Single-key shortcuts need an off switch
 
 Ignoring text inputs prevents `K` from firing while typing, but speech-input users dictate words as single keystrokes. Under [WCAG 2.1.4](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html), any shortcut using only letters, numbers, or symbols (including `Shift+K` or a sequence like `['G', 'G']`) must satisfy at least one of these conditions:
 
-- **Turn it off.** Wire `enabled` to a user preference.
+- **Turn it off.** Pass `suspendCharacterKeys` to your provider, or call `getHotkeyManager().suspendCharacterKeys()`, from a user preference. Each framework's Accessibility guide shows how.
 - **Remap it.** Let users add a modifier through app hotkeys and the recorder.
 - **Scope it to focus.** Give it an element `target` so it fires only while that widget is focused.
 
@@ -328,12 +328,14 @@ When writing your own `Escape` hotkeys:
 1. **Let the browser close native `<dialog>` and `popover`.** Build overlays on `<dialog>` with `showModal()` or `popover` (`"auto"`) without registering a custom `Escape` hotkey. A `popover="manual"` popover doesn't close on Escape, so close it with an `Escape` hotkey targeted at it. For a dialog users cannot dismiss, use `<dialog closedby="none">` and also call `preventDefault()` on its `cancel` event for browsers without `closedby`.
 2. **Target custom overlays directly.** For a custom ARIA dialog you manage yourself, pass `target` on the overlay element rather than registering a global `Escape`.
 3. **Guard global `Escape` when needed.** Automatic detection can't see overlays in these cases:
-   - An overlay without focus inside it (such as a popover in a shadow root while its trigger has focus)
+   - An overlay without focus inside it. This usually happens when the focused control is removed from the page, such as a row's delete button or a wizard's Next button, which moves focus to `<body>` in Chromium and Firefox. A popover in a shadow root while its trigger has focus is another case.
    - An overlay without one of the ARIA or native roles above (such as `@keydown.escape.window`)
    - An overlay inside a closed shadow root
    - An overlay closed by a `window` capture listener added before the first registered hotkey
 
    Wrap those in an `exclusive` scope while open, or pass `enabled: !open` to your global `Escape` hotkey while keeping the default `preventDefault` (not `'always'`) so the overlay still receives `Escape`.
+
+   With the exclusive scope, also set `ignoreDefaultPrevented: true` on the global `Escape` hotkey. Libraries such as Radix UI, cmdk, and the Angular CDK close the overlay before the hotkey's listener runs, so the scope is already released when the hotkey checks. They prevent the event as they close, and the option makes the hotkey skip it. `enabled: !open` needs no extra option, because a hotkey that turns on during a key press skips that press.
 4. **Keep `Escape` out of page sections and sequences.** Inside `role="dialog"` or `role="alertdialog"`, hotkeys in any named scope keep `Escape`, so a page section's `Escape` hotkey steals it from a library's dialog, and a sequence step on `Escape` competes with every overlay.
 
 While focus is inside a `role="dialog"` or `role="alertdialog"` element, hotkeys in any named scope keep `Escape` (regardless of `target`), so a dialog component using its own scope can still close itself while an inner combobox or menu still closes first. Native `<dialog>` and `popover` overlays take `Escape` before any hotkey outside them regardless of scope. Make a dialog's scope `exclusive` if other named scopes can stay active behind it.
@@ -342,9 +344,7 @@ While focus is inside a `role="dialog"` or `role="alertdialog"` element, hotkeys
 
 # React
 
-Tested: Radix UI and shadcn/ui dialogs and Headless UI `Dialog` close on Escape without triggering outer hotkeys. The first Escape in an open React Aria `ComboBox` closes its list, and the next runs your hotkey.
-
-Not yet tested with this rule: Ant Design and Mantine.
+Tested: dialogs from Radix UI and shadcn/ui, Headless UI, Mantine, MUI, Ant Design, Base UI, React Aria, and Ark UI close on Escape without triggering outer hotkeys. So do Radix UI popovers and dropdown menus, and cmdk's `Command.Dialog`. The first Escape in an open React Aria `ComboBox` closes its list, and the next runs your hotkey.
 
 See [Group hotkeys into scopes](../framework/react/guides/hotkeys-provider-and-scopes.md#group-hotkeys-into-scopes) to give an overlay its own scope.
 
@@ -362,7 +362,7 @@ See [Group hotkeys into scopes](../framework/solid/guides/hotkeys-provider-and-s
 
 # Angular
 
-Tested: Angular CDK dialogs and Angular Material dialogs close on Escape without triggering outer hotkeys.
+Tested: Angular CDK dialogs and Angular Material dialogs and menus close on Escape without triggering outer hotkeys.
 
 Not yet tested with this rule: ng-bootstrap and PrimeNG.
 
@@ -370,7 +370,7 @@ See [Group hotkeys into scopes](../framework/angular/guides/provide-hotkeys-and-
 
 # Vue
 
-Tested: Reka UI dialogs (plus shadcn-vue and Nuxt UI built on Reka UI), Headless UI `Dialog`, Vuetify dialogs, and PrimeVue dialogs close on Escape without triggering outer hotkeys.
+Tested: Reka UI dialogs and popovers (plus shadcn-vue and Nuxt UI built on Reka UI), Headless UI `Dialog`, Vuetify dialogs, and PrimeVue dialogs close on Escape without triggering outer hotkeys.
 
 Not yet tested with this rule: Naive UI, Quasar, and Element Plus.
 
@@ -379,6 +379,8 @@ See [Group hotkeys into scopes](../framework/vue/guides/hotkeys-provider-and-sco
 # Svelte
 
 Tested: Bits UI dialogs (and shadcn-svelte built on Bits UI) close on Escape without triggering outer hotkeys.
+
+Bits UI `Popover` content has no `role`, so it isn't detected while focus is inside it. Guard a global `Escape` hotkey next to it as described above.
 
 Not yet tested with this rule: Melt UI and Flowbite Svelte.
 
@@ -426,26 +428,30 @@ A sequence like `['G', 'G']` completes when each step arrives within `1000` ms (
 
 ## Duplicate registrations warn
 
-Registering two hotkeys with the same canonical binding, target, scope, and event type logs a console warning in development and runs both callbacks. Set `conflictBehavior` to `'replace'`, `'error'`, or `'allow'` to customize this.
+Registering two hotkeys with the same canonical binding, target, scope, and event type logs a console warning in development and runs both callbacks. Set `conflictBehavior` to `'error'` or `'allow'` to customize this.
 
 Dev warnings check `process.env.NODE_ENV`, so bundlers strip them in production. If you load the library without a bundler (no `process` global), use `validateHotkey` or `assertValidHotkey` to validate strings, or set `conflictBehavior: 'error'`.
 
 ## Recording captures what the user pressed
 
-With the default `recordBy: 'auto'`, the hotkey recorder writes portable strings just as you would by hand. Command+S on macOS and Control+S elsewhere both record `'Mod+S'`.
+With the default `recordBy: 'auto'`, the hotkey recorder writes what the user typed, just as you would by hand. Command+S on macOS and Control+S elsewhere both record `'Mod+S'`.
 
-- **Fallback to physical codes.** When presses aren't portable across layouts or operating systems, the recorder falls back to bracketed physical codes: `Shift+/` becomes `Shift+[Slash]`, `Shift+1` becomes `Shift+[Digit1]`, macOS `Option+1` becomes `Alt+[Digit1]`, plus dead keys (except `Option+letter` accents like `Alt+E`) and numpad keys. Non-Latin letter presses record as their US position (`Control+ы` becomes `Mod+S`).
-- **Explicit modes.** Set `recordBy: 'code'` to always record physical positions (for games), or `recordBy: 'key'` to always record typed characters (`Option+S` becomes `Alt+ß`).
-- **Conflict detection.** Enable `detectConflicts` (or pass `context` to `findConflicts`) to catch collisions even when a recording (`Shift+[Slash]`) and a declared hotkey (`?`) are spelled differently.
+- **Typed characters.** A symbol typed with `Shift` records without `Shift`, the way the matcher reads it: `Shift+/` records `?`, `Shift+1` records `!`, AZERTY `Shift+&` records `1`, and German `Shift+3` records `§`. With `Control` or `Command`, `Ctrl+Shift+/` and macOS `Cmd+Shift+/` both record `Mod+?`. On macOS, `Command` may report the unshifted character, and `Shift` can't go with a symbol, so off the key's US position `Cmd+Shift+symbol` records the key's physical code: Dvorak `Cmd+Shift+/` records `Mod+Shift+[BracketLeft]`, and `Cmd+Shift+,` records `Mod+Shift+[Comma]`. Where macOS reports a symbol only when `Shift` typed it, such as `?`, `:` or `_`, the symbol records: French `Cmd+Shift` on the `?` key records `Mod+?`. The code names the physical key, so it fires on that key on every layout. Without a layout map, which only Chromium provides, `formatForDisplay` labels the code with the key's US character, so German `Cmd+Shift+ß` records `Mod+Shift+[Minus]` and shows as `⇧ ⌘ -`. A character typed with `AltGr` records as itself (German `AltGr+Q` records `@`). Numpad `Enter` records `Enter`, and the numpad operators without `Shift` record their character (`Ctrl+numpad +` records `Mod++`).
+- **The digit row with modifiers.** With `Control`, `Command` or `Alt`, a digit-row key records its digit, as the matcher reads it: AZERTY `Ctrl+&` records `Mod+1`, and `Ctrl+Shift+1` records `Mod+Shift+1` on every platform, though Windows reports `!` and macOS reports `1`. `Control` or `Command` alone with `-`, `+` or `=` keeps the character for zoom (AZERTY `Ctrl+-` records `Mod+-`).
+- **Fallback to physical codes.** When a typed character changes with the platform or layout, the recorder falls back to bracketed physical codes: macOS `Option` with a symbol (`Option+/` becomes `Alt+[Slash]`), dead keys (except `Option+letter` accents like `Alt+E`), numpad digits and the decimal key (what they type depends on NumLock and the layout), and `Shift` with a numpad operator. Non-Latin letter presses record as their US position (`Control+ы` becomes `Mod+S`), so they keep working after a switch to an English layout. Where that position is a symbol and `Shift` is held, the code is recorded instead (Russian `Shift+Х` becomes `Shift+[BracketLeft]`).
+- **Explicit modes.** Set `recordBy: 'code'` to always record physical positions (for games), or `recordBy: 'key'` to record typed characters (`Option+S` becomes `Alt+ß`). Recording by key also writes a symbol without `Shift` (`Shift+/` becomes `?`), and records the physical code where macOS `Cmd+Shift+symbol` may not report the character it typed, as **Typed characters** describes, and for `Shift` with a numpad operator.
+- **Conflict detection.** Enable `detectConflicts` (or pass `context` to `findConflicts`) to catch collisions even when a recording and a declared hotkey are spelled differently, such as `Shift+[Slash]` recorded by code, or saved by an earlier version, and a declared `?`.
 
 While recording is active:
 
-- `Escape`, `Tab`, and `Shift+Tab` cancel so keyboard users aren't trapped (`recordTab: true` records Tab instead).
+- `Escape`, `Tab`, and `Shift+Tab` cancel so keyboard users aren't trapped (`recordTab: true` records Tab instead). Escape with a modifier, such as `Mod+Escape`, is a shortcut, so the recorder records it. In a text field with the default `ignoreInputs`, it passes through to the field like other keys.
+- The window losing focus cancels and calls `onCancel`: switching apps or tabs, opening browser devtools, clicking into an iframe, or an OS shortcut such as Spotlight. Keys pressed elsewhere never reach the page, so a recording left running would take the first key pressed after coming back (`cancelOnBlur: false` keeps recording). A click elsewhere on the page doesn't cancel.
 - `Backspace` or `Delete` undoes the last sequence step, or clears when empty.
 - `Enter` commits multi-step sequences (`maxSteps: Infinity`).
 - Existing registered hotkeys pause automatically, while typing in other inputs passes through.
 - To show the modifiers held so far, join the held modifier keys from the key state tracker with `+` and pass them to `formatForDisplay`. Leave other keys out, because a string that starts with a non-modifier key formats as empty. It orders them as in a chord: `⌃ ⌥ ⇧ ⌘` on macOS, `Ctrl+Alt+Shift+Win` elsewhere.
-- `AltGr` presses are rejected unless `recordBy: 'key'`, except `AltGr+Home` on Windows which records as `Control+Alt+Home`.
+- `AltGr` presses record the character they typed. `recordBy: 'code'` rejects them, and every mode rejects `AltGr` that typed nothing new, except on Windows, where the recorder treats `AltGr` with a key it doesn't change, such as `Home` or `F`, as a Control+Alt shortcut: `AltGr+Home` records `Mod+Alt+Home`, or `Mod+Alt+[Home]` with `recordBy: 'code'`.
+- Shortcuts that the browser or the operating system keeps never reach the page, so the recorder can't record them and shows no error: `Mod+T`, `Mod+N`, and `Mod+W` in Chrome, `Command+Tab` and `Command+Space` on macOS, and most `Win` shortcuts on Windows. Tell users which keys they can't use, next to the recorder.
 
 ## Held keys reset when the window loses focus
 

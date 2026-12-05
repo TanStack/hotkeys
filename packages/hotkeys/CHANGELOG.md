@@ -1,5 +1,241 @@
 # @tanstack/hotkeys
 
+## 0.43.0
+
+### Minor Changes
+
+- [#342](https://github.com/TanStack/hotkeys/pull/342) [`807eebb`](https://github.com/TanStack/hotkeys/commit/807eebb466a3cdc6bf0458e93441a7514039da1e) - Add an `isolate` option to `formatForDisplay` for labels on right-to-left pages. On a page with `dir="rtl"`, the browser displays many labels in reverse order and mirrors brackets, so `Ctrl+[` displays as `]+Ctrl`. `formatForDisplay('Mod+[', { isolate: true })` wraps the label in the invisible Unicode characters U+2066 and U+2069, and each step and separator of a sequence too, so the label keeps its left-to-right order. Use it where the label is part of a longer string, such as a `placeholder` or the text of an `<option>`. Where the label has its own element, set `dir="ltr"` on that element instead. The option is off by default, and every adapter's formatter accepts it.
+
+- [#344](https://github.com/TanStack/hotkeys/pull/344) [`2df4f17`](https://github.com/TanStack/hotkeys/commit/2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc) - Register one hotkey with different keys per platform. Anywhere a hotkey is registered or formatted, pass an object keyed by platform in place of the chord or sequence, such as `useHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, redo)`. Give a `default` and name only the platforms that differ: `mac`, `windows`, or `linux`. `null` leaves a platform without a hotkey, as in `{ default: null, mac: 'Mod+,' }`. An object without a `default` is a type error, so a platform is never left out by accident. The entry is chosen by the same platform that resolves `Mod`, so a provider's `platform` applies. Every adapter's hotkey API, `HotkeyManager.register`, `formatForDisplay`, `formatForAria`, `matchesHeldModifiers`, and `defineAppHotkeys` accept the object. `resolvePlatformHotkey(hotkey, platform)` returns the entry for one platform.
+
+  The same object lists more hotkeys for one action in `alternates`, such as `useHotkey({ default: 'Space', alternates: ['K', 'MediaPlayPause'] }, togglePlay)`. Every alternate is active together with the first hotkey, and the options apply to all of them. An alternate is a chord, a sequence, or an object with a `default` and platforms, such as `{ default: 'Mod+Shift+Z', mac: null }`, which resolves the same way as the first hotkey. An array in the list is a sequence, so `['G', 'P']` is two alternates and `[['G', 'P']]` is one. When the hotkeys mix chords and sequences, the callback context is either kind and both kinds' options are accepted. An alternate equal to the first hotkey on a platform registers once. `formatForDisplay` shows the first hotkey, or every hotkey for the platform with the new `alternatesSeparator` option, such as `' or '`. Where a platform has only alternates, the label is the first alternate. `formatForAria` lists every chord, separated by spaces, as `aria-keyshortcuts` allows. The new `resolveHotkeys(hotkey, platform)` returns every hotkey for the platform, with the one labels show first, and `resolveHotkeyAlternates(hotkey, platform)` returns the ones after it. `matchesHeldModifiers` and the hotkey hints follow the hotkey the label shows. Each hotkey that registers is its own registration behind one handle, and every registration after the first has `alternateOf`, the `id` of the first, in registration views. In `useHotkeys` and the other plural APIs, a hotkey object accepts the options of both kinds. A custom app hotkey replaces the alternates too. `HotkeyAlternate` is the type of one alternate.
+
+  An app hotkey declared this way keeps the object in `hotkey` and `defaultHotkey`, so `AppHotkey['hotkey']` is now `Hotkey | PlatformHotkeys<Hotkey> | null`. Code that passes it to a function that takes a chord or a sequence, such as `areHotkeysEqual`, resolves it first with `resolvePlatformHotkey`. A custom hotkey is still one chord or sequence. It replaces the whole object, and the saved format is unchanged.
+
+  `RegisterableHotkey` now includes the object. The new `RegisterableChordOrSequence` names a chord or a sequence alone, which is what `parseHotkey`, `normalizeHotkey`, `areHotkeysEqual`, and `findHotkeyConflicts` take. A chord object such as `{ key: 'S', mod: true }` can no longer carry a `default`, `mac`, `windows`, `linux`, or `alternates` property. An object keyed by platform can't carry `key`, `code`, or a modifier.
+
+  A hotkey object with a key that no hotkey object has is now a type error in every adapter's hotkey function and in `HotkeyManager.register`, such as a misspelled platform in `{ default: 'Mod+Y', macos: 'Mod+J' }` or a misspelled modifier in `{ key: 'S', shfit: true }`. Both compiled before, and the extra key was ignored. The check covers an object written inline or held in a variable, the chord object of a platform entry or an alternate, and a chord object in a sequence, such as `['G', { key: 'H', shfit: true }]`. Each adapter's hotkey hint function and the Lit `HotkeyController` and `HotkeyHintController` check the same way. `HotkeyController` now types its options and its callback context by the kind of its hotkey, as the `@hotkey` decorator does, so `timeout` on a chord is a type error there too. The plural APIs, such as `useHotkeys`, check a hotkey object written inline but not one held in a variable or returned from a getter. Adapter authors get the same check with the new `KnownHotkey` type.
+
+  The devtools show a hotkey per platform. A row whose hotkey differs by platform has a `per platform` badge, and its details list the macOS, Windows, and Linux entries, each followed by its alternates. The row of an alternate has an `alternate` badge. App hotkeys resolve on the platform of their provider, not on the detected platform, and an app hotkey with no entry for that platform reads `No hotkey on Windows` in place of `Unassigned`. To support this, a registration view has `platformHotkeys`, the object it was registered with, and `AppHotkeysStore` has a `platform` getter.
+
+  Every adapter's hotkey function now has one signature for hotkeys and app hotkeys, in place of an overload for each. A type error is reported on the hotkey that caused it, such as the misspelled key or the object with an invalid chord, not on the call. A wrapper whose hotkey is generic still compiles: a type parameter, as in `function useShortcut<T extends Hotkey>(hotkey: T) { useHotkey(hotkey, run) }`, or a type built from one, such as `shortcuts[name]` or `` `Mod+${key}` ``. Inside such a wrapper the hotkey is not checked and the function takes the options every kind shares. A wrapper that forwards a callback or options typed by the hotkey's kind, such as `options?: UseHotkeyOptionsFor<T>`, no longer compiles. Type its parameters with `IfTypeParameter` as the hotkey function does, or cast inside the wrapper. `IfTypeParameter` is the type behind that, and `AdapterHotkeyInput` and `AdapterCallbackContextFor` in `@tanstack/hotkeys/adapter` are the types behind the signature. Each adapter's `OptionsFor` type no longer constrains its parameter.
+
+  The types need TypeScript 5.4 or later, and `defineAppHotkeys` needs TypeScript 6.0 or later for a declaration with more than a `hotkey`, or with `alternates` written inline. An earlier version now names that in its error.
+
+## 0.42.1
+
+### Patch Changes
+
+- [#340](https://github.com/TanStack/hotkeys/pull/340) [`e3c5fde`](https://github.com/TanStack/hotkeys/commit/e3c5fdec4fd5a539a93a1d7b1b979ff06a470501) - The `hotkeys-core` skill now says how focus leaves an open overlay, and that a global `Escape` hotkey guarded by an exclusive scope also needs `ignoreDefaultPrevented: true` next to libraries such as Radix UI. `hasActiveRegistration` reuses the Escape rule's ancestor check, with no change in behavior.
+
+## 0.42.0
+
+### Minor Changes
+
+- [#338](https://github.com/TanStack/hotkeys/pull/338) [`a577e1e`](https://github.com/TanStack/hotkeys/commit/a577e1ef4fbdd31ba25bd83fc0b5cca2ef42f2a2) - Breaking: hotkey string types no longer accept `Shift` with a symbol, such as `Shift+/` or `Mod+Shift+/`. Which symbol Shift types depends on the keyboard layout: on a German keyboard, Shift+7 types `/` and fires a `Shift+/` binding meant for `?`. Write the symbol Shift types instead:
+
+  - `Shift+/` becomes `?`, and `Shift+;` becomes `:`.
+  - `Shift+?` becomes `?`, since Shift is already part of typing it.
+  - Other modifiers stay: `Control+Shift+/` becomes `Control+?`, and `Mod+Shift+/` becomes `Mod+?`.
+  - To bind a key by position, use its physical code, such as `Shift+[Slash]`.
+
+  `Shift` still goes with letters, digits, named keys, and physical codes, which the `ShiftableKey` type lists, so `Shift+K`, `Shift+1`, `Shift+Tab`, and `Mod+Shift+[Slash]` are unchanged. Letters from registered key sets, such as `Shift+Ä`, and keys of custom key sets that no built-in set has, such as Arabic `ا`, also go with Shift.
+
+  Only the types changed. A saved or untyped string such as `'Shift+/'` still matches at runtime as before. The [Choosing Valid Hotkeys guide](https://tanstack.com/hotkeys/latest/docs/framework/react/guides/choosing-valid-hotkeys) explains the rule.
+
+  This change first shipped in `@tanstack/hotkeys` 0.41.0. The framework adapters delivered it as a patch release, so `@tanstack/hotkeys` 0.41.2 and a patch release of each adapter restored the old types. It now ships as a minor release of every package that exports the hotkey types.
+
+- [#338](https://github.com/TanStack/hotkeys/pull/338) [`a577e1e`](https://github.com/TanStack/hotkeys/commit/a577e1ef4fbdd31ba25bd83fc0b5cca2ef42f2a2) - Breaking: remove the deprecated `PunctuationKey` and `NonPunctuationKey` types. Import `SymbolKey` and `NonSymbolKey` instead, which are the same types under the names the docs use.
+
+## 0.41.2
+
+### Patch Changes
+
+- [#336](https://github.com/TanStack/hotkeys/pull/336) [`edee89e`](https://github.com/TanStack/hotkeys/commit/edee89e076740813a1b144eabfe67bdf38097236) - Hotkey string types accept `Shift` with a symbol again, such as `Shift+/` and `Mod+Shift+/`. The types `PunctuationKey` and `NonPunctuationKey` are back as deprecated names for `SymbolKey` and `NonSymbolKey`.
+
+  `@tanstack/hotkeys` 0.41.0 removed all of these as a minor release. The framework adapters re-export those types, and they delivered the same change as a patch release, so code that a patch should not break stopped compiling. See issue [#335](https://github.com/TanStack/hotkeys/issues/335).
+
+  The next minor release of every package removes them again. To get ready for it:
+
+  - Write the symbol Shift types: `Shift+/` becomes `?`, `Shift+;` becomes `:`, and `Mod+Shift+/` becomes `Mod+?`.
+  - To bind a key by position, use its physical code, such as `Shift+[Slash]`.
+  - Import `SymbolKey` and `NonSymbolKey` in place of `PunctuationKey` and `NonPunctuationKey`.
+
+  Two changes from 0.41.0 stay, and neither breaks typed code. The recorder still records the symbol alone, so Shift+/ records `?`. `formatForDisplay` and `formatForAria` still accept `Mod` on its own.
+
+## 0.41.1
+
+### Patch Changes
+
+- [#333](https://github.com/TanStack/hotkeys/pull/333) [`3bd9117`](https://github.com/TanStack/hotkeys/commit/3bd9117c48542fa15d8950ee2dd0477d9641e8b2) - Key presses cost less when many hotkeys are registered. With 100 hotkeys on the document, a key press takes about a fifth of the time it did in Chromium, and about a seventh with 1,000. The manager now reads each key event once for all hotkeys, compares the key before it checks a hotkey's state, and no longer copies its list of hotkeys several times per event. Which hotkeys fire is unchanged.
+
+## 0.41.0
+
+### Minor Changes
+
+- [#331](https://github.com/TanStack/hotkeys/pull/331) [`986a952`](https://github.com/TanStack/hotkeys/commit/986a952f636556e48fcd939ca70668ff93699805) - The recorder no longer records `Shift` with a symbol, such as `Shift+?` or `Mod+Shift+/`, which the types now reject. `recordBy: 'auto'` and `recordBy: 'key'` record the symbol alone when it fires on the press: Shift+/ records `?`, and Ctrl+Shift+/ records `Mod+?`. When the symbol alone wouldn't fire, or could also fire without Shift, as with macOS Command off the key's US position or a numpad operator, they record the key's physical code instead: Dvorak Cmd+Shift+/ records `Mod+Shift+[BracketLeft]`, and Cmd+Shift+, records `Mod+Shift+[Comma]`. A symbol that macOS reports with Command only when Shift typed it, such as `?`, is kept: French Cmd+Shift on the `?` key records `Mod+?`. Hotkeys recorded before this change still match as before.
+
+- [#331](https://github.com/TanStack/hotkeys/pull/331) [`986a952`](https://github.com/TanStack/hotkeys/commit/986a952f636556e48fcd939ca70668ff93699805) - Hotkey string types no longer accept `Shift` with a symbol, such as `Shift+/` or `Mod+Shift+/`. Which symbol Shift types depends on the keyboard layout: on a German keyboard, Shift+7 types `/` and fires a `Shift+/` binding meant for `?`. Write the symbol Shift types instead:
+
+  - `Shift+/` becomes `?`, and `Shift+;` becomes `:`.
+  - `Shift+?` becomes `?`, since Shift is already part of typing it.
+  - Other modifiers stay: `Control+Shift+/` becomes `Control+?`, and `Mod+Shift+/` becomes `Mod+?`.
+  - To bind a key by position, use its physical code, such as `Shift+[Slash]`.
+
+  `Shift` still goes with letters, digits, named keys, and physical codes, which the new `ShiftableKey` type lists, so `Shift+K`, `Shift+1`, `Shift+Tab`, and `Mod+Shift+[Slash]` are unchanged. Letters from registered key sets, such as `Shift+Ä`, and keys of custom key sets that no built-in set has, such as Arabic `ا`, also go with Shift. Only the types changed. A saved or untyped string such as `'Shift+/'` still matches at runtime as before.
+
+- [#331](https://github.com/TanStack/hotkeys/pull/331) [`986a952`](https://github.com/TanStack/hotkeys/commit/986a952f636556e48fcd939ca70668ff93699805) - Rename the `PunctuationKey` type to `SymbolKey`, and `NonPunctuationKey` to `NonSymbolKey`. The set includes symbols such as `+`, `=`, and `$` that aren't punctuation, and the docs call them symbols. Update any imports of the old names.
+
+### Patch Changes
+
+- [#331](https://github.com/TanStack/hotkeys/pull/331) [`986a952`](https://github.com/TanStack/hotkeys/commit/986a952f636556e48fcd939ca70668ff93699805) - `formatForDisplay` and `formatForAria` accept `Mod` on its own again, such as `formatForDisplay('Mod')`. It already formatted as `⌘` on macOS and `Ctrl` elsewhere, but since 0.20 the types rejected it.
+
+## 0.40.2
+
+### Patch Changes
+
+- [#327](https://github.com/TanStack/hotkeys/pull/327) [`0b0e4fa`](https://github.com/TanStack/hotkeys/commit/0b0e4faa9e6ec21f6d238c029a8815a4c420af68) - `defineAppHotkeys` no longer slows editors down. Typing a hotkey in a call with 300 declarations took up to 2 seconds per keystroke and now takes about 0.25 seconds, with the same hotkey and option checks and "Did you mean" suggestions.
+
+  - A generic lookup such as `typeof appHotkeys[TId]` over spread-in app hotkeys no longer fails with "Expression produces a union type that is too complex to represent".
+  - A union of declaration objects no longer type-checks; call `defineAppHotkeys` in each branch instead. A generic function that passes its argument to `defineAppHotkeys` now type-checks.
+  - Completions list every chord while a hotkey is empty or doesn't yet form a chord. When the text already forms one, such as `'M'` or `'Mod+S'`, they list only that chord.
+  - `DefinedAppHotkeys` takes declarations of the new `AppHotkeyDeclaration` shape and no longer checks their hotkeys itself; `defineAppHotkeys` does.
+
+## 0.40.1
+
+### Patch Changes
+
+- [#325](https://github.com/TanStack/hotkeys/pull/325) [`d68f11c`](https://github.com/TanStack/hotkeys/commit/d68f11c0262f224c73af9076cbd48e5db4c312b3) - App hotkeys spread from one `defineAppHotkeys` call into another keep the kind of their default hotkey, so adapters accept `timeout` or `requireReset` for them, and an entry that replaces a spread-in `hotkey` or `options` is checked like any other declaration. A large app can declare its hotkeys in several files and combine them with full types.
+
+## 0.40.0
+
+### Minor Changes
+
+- [#323](https://github.com/TanStack/hotkeys/pull/323) [`60066c8`](https://github.com/TanStack/hotkeys/commit/60066c890a0f6f316082503c4daad56f891357bf) - App hotkey registrations accept `meta`, which merges over the declared meta, and over `useHotkeys` common meta, for that registration only. A shared hotkey such as `list.focus-search` can register with `{ meta: { name: 'Search tables' } }` on one page. Registration lists, such as `useHotkeyRegistrations()`, show the merged meta; app hotkey lists and settings keep the declared one.
+
+- [#323](https://github.com/TanStack/hotkeys/pull/323) [`60066c8`](https://github.com/TanStack/hotkeys/commit/60066c890a0f6f316082503c4daad56f891357bf) - `enabled` accepts a function, such as `enabled: () => dialog.open`. It is read on each key press, on `trigger()`, and when registration views report `status`. A `keydown` hotkey whose getter turns true during a key press doesn't fire on that press, the same as `setOptions({ enabled: true })`; a `keyup` chord still fires on that press's release. A getter that throws counts as `false` and is reported. The result changing doesn't notify registration subscribers, so lists show `status` as of their last update. In Vue, a getter is a reactive source, as for other Vue options.
+
+- [#323](https://github.com/TanStack/hotkeys/pull/323) [`60066c8`](https://github.com/TanStack/hotkeys/commit/60066c890a0f6f316082503c4daad56f891357bf) - Add `trigger()` to run a registration's callback without a key press, such as from a command palette. It is on registration views, such as those from `useHotkeyRegistrations()`, on the handle `register` returns, and on the manager as `trigger(id)`. The callback gets the same context as a key press and, unless you pass an event, a `keydown` for the hotkey (a `keyup` for a keyup hotkey) that is never dispatched. Only `enabled` is checked; scopes, focus, `ignoreInputs`, and `requireReset` don't apply, and `preventDefault` and `stopPropagation` aren't applied to the event. Triggering a sequence ends its attempt in progress. The devtools Trigger button now uses it, so it no longer runs disabled hotkeys.
+
+## 0.39.1
+
+### Patch Changes
+
+- [#320](https://github.com/TanStack/hotkeys/pull/320) [`54a14dd`](https://github.com/TanStack/hotkeys/commit/54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b) - `matchesKeyboardEvent` and `createHotkeyChordHandler` accept a chord object, such as `{ key: 'S', mod: true }`, as `register` does. Before, a chord object never matched.
+
+- [#320](https://github.com/TanStack/hotkeys/pull/320) [`54a14dd`](https://github.com/TanStack/hotkeys/commit/54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b) - The recorder records Escape pressed with a modifier, such as `Shift+Escape` or `Mod+Escape`, instead of cancelling. Escape alone still cancels.
+
+- [#322](https://github.com/TanStack/hotkeys/pull/322) [`3471fbe`](https://github.com/TanStack/hotkeys/commit/3471fbe9f4eaeb3ff53f33d30a1187e4a9ffdeee) - Framework adapters now pass hotkeys to `HotkeyManager.register` unchanged and let it validate them, so every entry point registers a hotkey the same way:
+
+  - A string hotkey registers as written. `useHotkey('Control+S')` on Windows or Linux used to list `Mod+S` in registrations, devtools, and `context.hotkey`. It now lists `Control+S`, as `register` always did. Matching and duplicate detection compare parsed hotkeys, so `Control+S` and `Mod+S` still match the same press and still collide there.
+  - A chord object registers in normalized form everywhere. `register({ key: 'K', mod: true })` on macOS used to list `Meta+K`. It now lists `Mod+K`, as adapters already did. `createHotkeyChordHandler` reports a chord object the same way in its callback context.
+  - A hotkey with a bracketed key that isn't a code, such as `'Control+[1]'`, no longer throws in adapters. `register` already accepted it.
+
+  In development, `HotkeyManager` now warns about each invalid hotkey once, instead of on every `register` call. Adapters register again when a component remounts or its target changes, and before this they kept their own record of warnings.
+
+- [#320](https://github.com/TanStack/hotkeys/pull/320) [`54a14dd`](https://github.com/TanStack/hotkeys/commit/54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b) - A modifier with no key after it, such as `Mod+` or `Control+Shift+`, is no longer read as the plus key. `validateHotkey` reports it as an `empty-part` error, and registering it registers nothing. Write the plus key as `Mod++`.
+
+## 0.39.0
+
+### Minor Changes
+
+- [#318](https://github.com/TanStack/hotkeys/pull/318) [`729cf66`](https://github.com/TanStack/hotkeys/commit/729cf66c27202dab33babb3744acc4f738d3cd8f) - The recorder has a `target` option: the window to record key presses in, or its document. Pass a Picture-in-Picture window to record a hotkey from a button inside it. Recording listens only in that window, and `cancelOnBlur` cancels when that window loses focus. Closing the window cancels the recording, and a closed window doesn't start one. The option is read when recording starts and defaults to the page's `window`. Every adapter's recorder accepts it.
+
+### Patch Changes
+
+- [#318](https://github.com/TanStack/hotkeys/pull/318) [`729cf66`](https://github.com/TanStack/hotkeys/commit/729cf66c27202dab33babb3744acc4f738d3cd8f) - In React, Octane, Solid, and Svelte, an element-targeted hotkey now keeps working when its element moves to another document or shadow root, or is registered before its element is in the page. These adapters listen on the element's document, so that `onKeyDown` handlers run before the hotkey. They found that document once, at registration, so the hotkey went quiet in these cases:
+
+  - An app moves an existing element into a popup or Document Picture-in-Picture window, as a Solid `Portal` does when its `mount` changes.
+  - An element moves into or out of a shadow root.
+  - A hotkey registers while its element is in a container that isn't in the page yet. If only the container is attached later, the hotkey fired before handlers on the document, so they couldn't stop it. If the element is moved out of the container, the hotkey never fired.
+
+  The hotkey now moves its listener to the element's current document when focus enters the element, before the next key press there.
+
+## 0.38.0
+
+### Minor Changes
+
+- [#316](https://github.com/TanStack/hotkeys/pull/316) [`2bfc5f1`](https://github.com/TanStack/hotkeys/commit/2bfc5f11dae08c4f996cf761db1bfc8db8caf6a8) - Track whether Caps Lock, Num Lock, and Scroll Lock are on. `KeyStateTracker` adds `locks` to its store state and a `getKeyLockState(key)` method. Each value is `true`, `false`, or `null`. It stays `null` until the user presses a key, clicks, or moves the mouse, because browsers can't report lock state on page load. It goes back to `null` when the window loses focus or the page is hidden. Num Lock and Scroll Lock are always `null` on macOS and iOS, where browsers don't report them. The tracker reads lock state only from real user input.
+
+  Each framework adapter provides a reactive helper for reading lock state:
+
+  - `useKeyLockState` (React, Preact, Octane, Vue, Ember)
+  - `createKeyLockState` (Solid, and on Alpine scopes)
+  - `getKeyLockState` (Svelte)
+  - `injectKeyLockState` (Angular)
+  - `KeyLockStateController` (Lit)
+
+  The devtools panel shows each lock as on, off, unknown, or unavailable next to the held keys.
+
+## 0.37.0
+
+### Minor Changes
+
+- [#315](https://github.com/TanStack/hotkeys/pull/315) [`f9fc17f`](https://github.com/TanStack/hotkeys/commit/f9fc17f0bbb537e70119ec81cec5d3d94294aa8e) - Add `formatForAria` to format hotkeys for the `aria-keyshortcuts` attribute. `formatForAria('Mod+K')` returns `'Meta+K'` on macOS and `'Control+K'` elsewhere. Modifiers and keys use the ARIA specification's names, with `Space` for the space bar, `Plus` for the plus key, and the key at that position for physical bindings. Punctuation in a logical hotkey stays as written, so `'?'` gives `?` rather than `Shift+/`. `formatForAria` returns `undefined` for multi-step sequences, standalone modifiers, empty hotkeys, and physical codes with no key value so the attribute is omitted.
+
+  Each framework adapter exports a formatter that fills in the configured platform and the user's keyboard layout, and returns `undefined` while the hotkey can't fire, so screen readers announce only working shortcuts:
+
+  - `useFormatForAria` (React, Preact, Octane, Vue, Ember)
+  - `createFormatForAria` (Solid, and on Alpine scopes)
+  - `getFormatForAria` (Svelte)
+  - `injectFormatForAria` (Angular)
+  - `FormatForAriaController` (Lit)
+
+- [#315](https://github.com/TanStack/hotkeys/pull/315) [`f9fc17f`](https://github.com/TanStack/hotkeys/commit/f9fc17f0bbb537e70119ec81cec5d3d94294aa8e) - Add `HotkeyManager.suspendCharacterKeys()` and the `suspendCharacterKeys` provider option so apps can let users turn off character key shortcuts for WCAG 2.1.4.
+
+  A character key shortcut is a document-level hotkey whose every step types a character, alone or with `Shift`, such as `'K'`, `'?'`, `'Shift+K'`, `'Space'`, or `['G', 'H']`. While suspended, those hotkeys do not fire and report the status `'suspended'`. Hotkeys with `Control`, `Alt`, or `Meta`, non-character keys such as `Escape` or `F1`, and hotkeys targeted at an element keep working.
+
+  Suspensions are counted like scope activations, and `HotkeyScopesState` now includes `characterKeysSuspended`. Bind the provider option to a user setting with `<HotkeysProvider suspendCharacterKeys={!settings.characterKeyShortcuts}>` (or `provideHotkeys({ suspendCharacterKeys })` in Angular).
+
+## 0.36.0
+
+### Minor Changes
+
+- [#309](https://github.com/TanStack/hotkeys/pull/309) [`05be129`](https://github.com/TanStack/hotkeys/commit/05be1291a103f39c2570697d44e8df5e039f4497) - The recorder cancels and calls `onCancel` when the window loses focus, as when the user switches apps or tabs. A recording left running took the first key the user pressed after coming back. Set `cancelOnBlur: false` to keep recording.
+
+- [#309](https://github.com/TanStack/hotkeys/pull/309) [`05be129`](https://github.com/TanStack/hotkeys/commit/05be1291a103f39c2570697d44e8df5e039f4497) - The recorder's `validate` and `onRecord` context has a `platform` field: the platform the hotkey was recorded on. A recorded `Control` on macOS or `Meta` on Windows and Linux means other keys on the other platforms, so apps that sync hotkeys between machines can store the platform with the hotkey, or reject those modifiers in `validate`.
+
+- [#309](https://github.com/TanStack/hotkeys/pull/309) [`05be129`](https://github.com/TanStack/hotkeys/commit/05be1291a103f39c2570697d44e8df5e039f4497) - A recorder option that a component stops passing, such as a `validate` passed only in a strict mode, now stops applying. Before, the recorder kept the old value, so it kept rejecting recordings. The new `syncRecorderOptions` helper in `@tanstack/hotkeys/adapter` does this for every adapter. Angular already handled this and now uses the same helper.
+
+- [#309](https://github.com/TanStack/hotkeys/pull/309) [`05be129`](https://github.com/TanStack/hotkeys/commit/05be1291a103f39c2570697d44e8df5e039f4497) - `cancel()` on a recorder that isn't recording does nothing. Before, it called `onCancel` and cleared the last recorded hotkey, so a Cancel button or a click-outside handler that ran while idle called the app's `onCancel` with nothing to cancel.
+
+- [#309](https://github.com/TanStack/hotkeys/pull/309) [`05be129`](https://github.com/TanStack/hotkeys/commit/05be1291a103f39c2570697d44e8df5e039f4497) - Starting a recorder cancels any other recorder that is recording, and calls its `onCancel`. Before, both recorded the next key press, so one press could be saved for two shortcuts.
+
+- [#311](https://github.com/TanStack/hotkeys/pull/311) [`b6ecd58`](https://github.com/TanStack/hotkeys/commit/b6ecd587ecbefe5e0ed667ec6dbbf843cf36577b) - The recorder's default `recordBy: 'auto'` records what the user typed, written as by hand, where it recorded a physical code before:
+
+  - A symbol typed with Shift records without Shift: Shift+/ records `?` (was `Shift+[Slash]`), AZERTY Shift+& records `1`, and German Shift+3 records `§`. Ctrl+Shift+/ and macOS Cmd+Shift+/ both record `Mod+?` (was `Mod+Shift+[Slash]`). On macOS, where Command may report the unshifted character, Command+Shift keeps Shift unless the key is in its US position: Dvorak Cmd+Shift+/ records `Mod+Shift+/`, and Cmd+Shift+, records `Mod+Shift+,`.
+  - With Control, Command or Alt, a digit-row key records its digit: AZERTY Ctrl+& records `Mod+1` (was `Mod+&`), Ctrl+Shift+1 records `Mod+Shift+1`, and macOS Option+1 records `Alt+1`.
+  - A character typed with AltGr records as itself (German AltGr+Q records `@`). It was rejected with `'alt-graph'`, which is now reported only for an AltGr press that typed nothing to record, and for every AltGr press with `recordBy: 'code'`.
+  - Numpad Enter records `Enter`, and a numpad operator without Shift records its character (Ctrl+numpad + records `Mod++`).
+
+  These recordings compare equal to the same hotkey written by hand, fire on every layout that types the character, and show the character as their label. macOS Cmd+Shift+/ also fires `Mod+?` now, as Ctrl+Shift+/ does on Windows and Linux, on keys in their US position other than `,` and `.`. `Mod+Shift+/` still fires and ranks first. The development warning about Command on macOS now names only the bindings that still can't fire there: the shifted digit row, such as `Mod+!`, and `Mod+<` and `Mod+>`.
+
+  Hotkeys saved by earlier versions, such as `Shift+[Slash]`, keep firing on the same key. They are spelled differently from a new recording of the same press, so pass the recorder's `context` to `findConflicts` and `setCustomHotkey`, or use `detectConflicts`, to find the collision. Set `recordBy: 'code'` to keep recording physical codes.
+
+### Patch Changes
+
+- [#309](https://github.com/TanStack/hotkeys/pull/309) [`05be129`](https://github.com/TanStack/hotkeys/commit/05be1291a103f39c2570697d44e8df5e039f4497) - The release of a key the recorder recorded no longer reaches the page, as its press already didn't, so a dialog that closes on an Escape keyup stays open when Escape cancels a recording. A sequence in progress now resets when a recording starts, since the recorder takes every key until it ends. An autofill keydown during a recording no longer leaves the recorder blocking later autofill events.
+
+- [#309](https://github.com/TanStack/hotkeys/pull/309) [`05be129`](https://github.com/TanStack/hotkeys/commit/05be1291a103f39c2570697d44e8df5e039f4497) - The recorder listens for key presses on the window in the capture phase instead of the document. Escape that cancels a recording no longer also closes a dialog whose library listens on the document in the capture phase, such as Radix. A window listener that starts a recording on a key press no longer records that same press.
+
+- [#309](https://github.com/TanStack/hotkeys/pull/309) [`05be129`](https://github.com/TanStack/hotkeys/commit/05be1291a103f39c2570697d44e8df5e039f4497) - A key event without a key, such as the ones Chrome autofill sends, no longer resets a sequence in progress.
+
+- [#309](https://github.com/TanStack/hotkeys/pull/309) [`05be129`](https://github.com/TanStack/hotkeys/commit/05be1291a103f39c2570697d44e8df5e039f4497) - `setCustomHotkey` no longer saves a value that isn't a valid hotkey, such as `''`. Loading dropped such a value, so the hotkey went back to its default after a reload. In development, it warns about an invalid value or an unknown id.
+
+## 0.35.0
+
+### Minor Changes
+
+- [#307](https://github.com/TanStack/hotkeys/pull/307) [`15d225f`](https://github.com/TanStack/hotkeys/commit/15d225f5a0883143b484985215675251f6d2cbb6) - Remove `conflictBehavior: 'replace'`. It silently unregistered the earlier of two duplicate registrations, so whichever mounted last won and the earlier one never came back, and in framework adapters the next render registered the earlier one again. Use scopes for a hotkey that takes over a key and hands it back, and register a hotkey once at a shared owner when two components would register the same one. `'warn'` (the default), `'error'`, and `'allow'` remain.
+
+- [#307](https://github.com/TanStack/hotkeys/pull/307) [`15d225f`](https://github.com/TanStack/hotkeys/commit/15d225f5a0883143b484985215675251f6d2cbb6) - When the same sequence completes in two active scopes, only the nested or most recently activated scope's sequence fires, as chords already do and as `activateScope` describes. Before, both fired. Sequences in every active scope still advance, so a dialog's `['G', 'G']` doesn't stop a page's `['G', 'I']`, and the scope decides before the match score.
+
+- [#307](https://github.com/TanStack/hotkeys/pull/307) [`15d225f`](https://github.com/TanStack/hotkeys/commit/15d225f5a0883143b484985215675251f6d2cbb6) - A key that continues a sequence in progress can no longer start another sequence. With `['A', 'B', 'C']` and `['B', 'C']` registered, typing A B C now runs only `['A', 'B', 'C']`, as in Vim and VS Code. Chords already worked this way. Two cases change: with `['G', 'G']` and `['G', 'G', 'G']`, `['G', 'G']` starts again on the fourth G and fires on the fifth, and with `['A', 'B', 'C']` and `['B', 'D']`, typing A B D no longer fires `['B', 'D']`.
+
+### Patch Changes
+
+- [#307](https://github.com/TanStack/hotkeys/pull/307) [`15d225f`](https://github.com/TanStack/hotkeys/commit/15d225f5a0883143b484985215675251f6d2cbb6) - A hotkey that a key press registers, enables, or brings into an active scope no longer fires on that same press. Before, pressing Enter on a button that opens a dialog also fired the dialog's `Enter` hotkey, because the dialog registered it, or activated its scope, while the press was still being handled. This also covers a click or focus handler that the key press triggers. A keyup sequence doesn't start on the release of that press either. Holding a key behaves as before, so its auto-repeats still reach hotkeys that registered during the hold, and a keyup hotkey that its own keydown enables, to end a mode, still fires on that release.
+
 ## 0.34.0
 
 ### Minor Changes

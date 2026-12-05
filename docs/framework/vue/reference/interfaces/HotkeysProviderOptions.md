@@ -12,13 +12,23 @@ Defined in: [HotkeysProviderContext.ts:32](https://github.com/TanStack/hotkeys/b
 ### hotkey?
 
 ```ts
-optional hotkey?: UseHotkeyCommonOptions;
+optional hotkey?: Omit<AdapterCommonOptions<UseHotkeyTarget>, "enabled"> & object;
 ```
 
 Defined in: [HotkeysProviderContext.ts:51](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/HotkeysProviderContext.ts#L51)
 
 Defaults for every hotkey registered by `useHotkey` and `useHotkeys`.
 `requireReset` applies to chords and `timeout` applies to sequences.
+
+#### Type Declaration
+
+##### enabled?
+
+```ts
+optional enabled?: MaybeRefOrGetter<boolean>;
+```
+
+Whether the hotkey is active. Can be a ref, getter, or boolean. Defaults to true.
 
 ***
 

@@ -7,11 +7,11 @@ title: RegisterableHotkey
 
 ```ts
 type RegisterableHotkey = 
-  | RegisterableHotkeyChord
-  | RegisterableHotkeySequence;
+  | RegisterableChordOrSequence
+  | PlatformHotkeys;
 ```
 
-Defined in: [hotkey.types.ts:235](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L235)
+Defined in: [hotkey.types.ts:304](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L304)
 
 Anything that can be registered: a chord or a sequence, with each chord
-written as a string or an object.
+written as a string or an object, or one of those per platform.

@@ -156,10 +156,10 @@ skills:
         source: docs/guides/sensible-defaults.md#modifiers-must-match-exactly; probe on 2026-10-18
         priority: MEDIUM
         status: active
-      - mistake: Binding a shifted symbol with Mod
-        mechanism: With Command held, macOS browsers report the unshifted character, so Cmd+Shift+/ arrives as `/` with Shift. Mod+? never matches it, and Mod+/ does not fire for it either.
-        wrong_pattern: register('Mod+?', showHelp); register('Mod+=', zoomIn)
-        correct_pattern: register('Mod+Shift+/', showHelp); register('Mod+=', zoomIn); register('Mod+Shift+=', zoomIn)
+      - mistake: Writing Shift with a symbol
+        mechanism: Shift and a symbol name different keys on different layouts, so the types reject them. German Shift+7 types `/` and fires `Shift+/`. Write the symbol Shift types. With Command held, macOS reports another character for some keys, so a Mod chord on a shifted symbol fires on keys in their US position but not on every Mac layout; use a letter, a digit, or a physical code for shortcuts that must work everywhere.
+        wrong_pattern: register('Shift+/', showHelp); register('Mod+Shift+/', showHelp); register('Mod+Shift+=', zoomIn)
+        correct_pattern: register('?', showHelp); register('Mod+?', showHelp); register('Mod+=', zoomIn); register('Mod++', zoomIn)
         source: docs/guides/sensible-defaults.md#keys-match-the-character-the-user-types; src/_match.ts
         priority: MEDIUM
         status: active
@@ -182,6 +182,13 @@ skills:
         wrong_pattern: "register('Mod+S', save); dispatch({ key: 's', metaKey: true })"
         correct_pattern: "register('Mod+S', save, { platform: 'mac' })"
         source: src/platform.ts; probe on 2026-10-18
+        priority: MEDIUM
+        status: active
+      - mistake: Rendering a label on a right-to-left page without dir="ltr"
+        mechanism: On a page with dir="rtl", the browser displays a label that starts or ends with a symbol or punctuation in reverse order and mirrors brackets, so Ctrl+[ displays as ]+Ctrl.
+        wrong_pattern: '<kbd>{formatForDisplay(''Mod+['')}</kbd> // on a dir="rtl" page'
+        correct_pattern: '<kbd dir="ltr">{formatForDisplay(''Mod+['')}</kbd>, or formatForDisplay(''Mod+['', { isolate: true }) inside a longer string'
+        source: src/format.ts; docs/framework/react/guides/formatting-display.md#keep-labels-in-order-on-right-to-left-pages; painted order read in Chromium, Firefox, and WebKit on 2026-12-03
         priority: MEDIUM
         status: active
   - name: app-hotkeys
@@ -213,6 +220,30 @@ skills:
         correct_pattern: "export const appHotkeys = defineAppHotkeys({ 'doc.save': { hotkey: 'Mod+S', meta: { name: 'Save' } } })"
         source: docs/framework/react/guides/app-hotkeys.md
         priority: HIGH
+        status: active
+      - mistake: Keeping a command palette action map beside the registrations
+        mechanism: App hotkeys hold no callback, so a palette that stores its own copy of each action drifts from the mounted components and lists actions whose components are gone.
+        wrong_pattern: "const commands = [{ id: 'doc.save', run: save }] // registered separately with useHotkey"
+        correct_pattern: "useHotkeyRegistrations().flatMap((reg) => { const name = reg.options.meta?.name; return name && reg.status !== 'disabled' ? [{ name, run: () => reg.trigger() }] : [] })"
+        source: src/hotkey-manager.ts (trigger); docs/framework/react/guides/cheat-sheet-ui-helpers.md
+        priority: HIGH
+        status: active
+        skills:
+          - app-hotkeys
+          - hotkeys-core
+      - mistake: Splitting declarations with satisfies instead of nested defineAppHotkeys
+        mechanism: '`as const satisfies Record<string, AppHotkeyInput>` checks hotkey strings but not kind-specific options, so a `timeout` on a chord fails only at the final defineAppHotkeys call, far from the file that declares it.'
+        wrong_pattern: "export const editorHotkeys = { 'editor.format': { hotkey: 'Mod+Shift+F' } } as const satisfies Record<string, AppHotkeyInput>"
+        correct_pattern: "export const editorHotkeys = defineAppHotkeys({ 'editor.format': { hotkey: 'Mod+Shift+F' } }); defineAppHotkeys({ ...editorHotkeys })"
+        source: src/app-hotkeys.ts (DefinedAppHotkeys); docs/framework/react/guides/app-hotkeys.md#split-declarations-across-files
+        priority: MEDIUM
+        status: active
+      - mistake: Declaring a copy of a shared hotkey per page
+        mechanism: One app hotkey per page splits the user's custom binding and settings row for what is one shortcut.
+        wrong_pattern: "defineAppHotkeys({ 'tables.search': { hotkey: 'Shift+F' }, 'roles.search': { hotkey: 'Shift+F' } })"
+        correct_pattern: "useHotkey(appHotkeys['list.search'], focus, { meta: { name: 'Search tables' } })"
+        source: src/adapter.ts (prepareHotkeyDefinitions)
+        priority: MEDIUM
         status: active
       - mistake: Registering the app hotkey value instead of the app hotkey
         mechanism: The declared default ignores the user custom hotkey, and the registration loses its id, meta, scope, and options, so the list reports it as inactive.

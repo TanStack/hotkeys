@@ -12,8 +12,8 @@ import {
   parseHotkey,
   validateHotkey,
 } from '../src'
+import { LOGICAL_ONLY_NAMED_KEYS, SHARED_NAMED_KEYS } from '../src/_constants'
 import { normalizeKeyboardEvent } from '../src/_keyboard-event'
-import { LOGICAL_ONLY_NAMED_KEYS, SHARED_NAMED_KEYS } from '../src/_named-keys'
 import { hotkeyChordFromKeydown } from '../src/_recorder-chord'
 import {
   EDITING_KEY_NAMES,
@@ -21,7 +21,7 @@ import {
   LETTER_KEY_NAMES,
   NAVIGATION_KEY_NAMES,
   NUMBER_KEY_NAMES,
-  PUNCTUATION_KEY_NAMES,
+  SYMBOL_KEY_NAMES,
   TYPED_KEYS,
 } from './typed-keys'
 import type { FormatDisplayOptions, HotkeyChord } from '../src'
@@ -36,7 +36,7 @@ const DIGITS: Array<string> = NUMBER_KEY_NAMES
 const FUNCTION_KEYS: Array<string> = FUNCTION_KEY_NAMES
 const NAVIGATION: Array<string> = NAVIGATION_KEY_NAMES
 const EDITING: Array<string> = EDITING_KEY_NAMES
-const PUNCTUATION: Array<string> = PUNCTUATION_KEY_NAMES
+const PUNCTUATION: Array<string> = SYMBOL_KEY_NAMES
 const LOGICAL_KEYS = TYPED_KEYS
 const PHYSICAL_CODES = [
   ...LETTERS.map((letter) => `Key${letter}`),
@@ -488,9 +488,9 @@ describe('typed hotkeys and real events', { timeout: 120_000 }, () => {
 
     expect({ recorded, recorders, fired }).toMatchInlineSnapshot(`
       {
-        "fired": "71e1f1a88a839b27",
-        "recorded": "b8d0674472cda8fb",
-        "recorders": "279cdb991f021d8e",
+        "fired": "521107fc5cde7e55",
+        "recorded": "d90b0a3bed5debb7",
+        "recorders": "afe79aaca3baca6b",
       }
     `)
   })

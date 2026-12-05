@@ -11,7 +11,7 @@ export function useRegistrationConflicts(
   return createMemo(() => {
     state.registrations()
     const reg = registration()
-    if (reg.options.enabled === false) return { overlapping: [], separate: [] }
+    if (reg.status === 'disabled') return { overlapping: [], separate: [] }
     const binding = reg.hotkey
     const options = {
       target: reg.target,

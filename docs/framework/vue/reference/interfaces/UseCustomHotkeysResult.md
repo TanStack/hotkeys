@@ -18,7 +18,7 @@ Custom hotkey state and actions returned by `useCustomHotkeys`.
 ### customHotkeys
 
 ```ts
-customHotkeys: ComputedRef<CustomHotkeys<Readonly<Record<string, AppHotkey<string, HotkeyChord | HotkeySequence | null>>>>>;
+customHotkeys: ComputedRef<CustomHotkeys<Readonly<Record<string, AppHotkey<string, AppHotkeyBinding>>>>>;
 ```
 
 Defined in: [useAppHotkeys.ts:65](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useAppHotkeys.ts#L65)

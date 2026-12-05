@@ -11,9 +11,12 @@ import type { Signal } from '@angular/core'
 import type {
   AppHotkey,
   HeldModifierOptions,
+  IfTypeParameter,
+  KnownHotkey,
   MaybeGetter,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
+import type { AdapterHotkeyInput } from '@tanstack/hotkeys/adapter'
 
 /**
  * Returns a signal indicating whether held modifiers reveal this shortcut.
@@ -24,6 +27,14 @@ import type {
  * unbound). No hotkey (`undefined`, `null`, or `''`) returns false. This
  * helper does not register a shortcut. A hotkey on an element counts only while focus is inside it.
  */
+export function injectHotkeyHint<const T extends AdapterHotkeyInput>(
+  hotkey: IfTypeParameter<
+    T,
+    MaybeGetter<T | null | undefined>,
+    KnownHotkey<T, MaybeGetter<T | null | undefined>>
+  >,
+  options?: MaybeGetter<HeldModifierOptions>,
+): Signal<boolean>
 export function injectHotkeyHint(
   hotkey: MaybeGetter<RegisterableHotkey | AppHotkey | null | undefined>,
   options: MaybeGetter<HeldModifierOptions> = {},

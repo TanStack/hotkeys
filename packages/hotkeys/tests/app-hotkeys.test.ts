@@ -6,10 +6,17 @@ import {
   getAppHotkeyRegistrationOptions,
   isAppHotkey,
   isCustomHotkey,
+  parseHotkey,
   resolveAppHotkey,
   toHotkeyRegistrationView,
 } from '../src'
-import { namesPhysicalKey } from '../src/adapter'
+import {
+  announceLiveHotkeys,
+  createFormatter,
+  getHotkeyRegistrationViews,
+  namesPhysicalKey,
+} from '../src/adapter'
+import { formatForAria as coreFormatForAria } from '../src/format'
 import type {
   AppHotkey,
   CustomHotkeys,
@@ -97,6 +104,140 @@ describe('defineAppHotkeys', () => {
     })
   })
 
+  it('accepts the app hotkeys of another call, keeping their types', () => {
+    const profileHotkeys = defineAppHotkeys({
+      'profile.edit': { hotkey: 'Mod+E', meta: { name: 'Edit profile' } },
+    })
+    const combined = defineAppHotkeys({
+      ...appHotkeys,
+      ...profileHotkeys,
+      'help.open': { hotkey: '?' },
+      renamed: appHotkeys['nav.home'],
+    })
+
+    expect(combined['nav.home']).toMatchObject({
+      '~appHotkey': true,
+      id: 'nav.home',
+      hotkey: ['G', 'H'],
+      defaultHotkey: ['G', 'H'],
+      meta: { name: 'Go home' },
+      options: { timeout: 500 },
+    })
+    expect(combined['profile.edit'].meta).toEqual({ name: 'Edit profile' })
+    expect(combined.renamed.id).toBe('renamed')
+
+    expectTypeOf(combined['doc.save']).toEqualTypeOf<
+      AppHotkey<'doc.save', HotkeyChord>
+    >()
+    expectTypeOf(combined['nav.home']).toEqualTypeOf<
+      AppHotkey<'nav.home', HotkeySequence>
+    >()
+    expectTypeOf(combined['palette.open']).toEqualTypeOf<
+      AppHotkey<'palette.open', null>
+    >()
+    expectTypeOf(combined['profile.edit']).toEqualTypeOf<
+      AppHotkey<'profile.edit', HotkeyChord>
+    >()
+    expectTypeOf(combined['help.open']).toEqualTypeOf<
+      AppHotkey<'help.open', HotkeyChord>
+    >()
+    expectTypeOf(combined.renamed).toEqualTypeOf<
+      AppHotkey<'renamed', HotkeySequence>
+    >()
+    defineAppHotkeys({
+      ...appHotkeys,
+      // @ts-expect-error timeout applies only to sequences
+      a: { hotkey: 'Mod+S', options: { timeout: 500 } },
+    })
+  })
+
+  it('types conditional and nullable hotkeys like the declared values', () => {
+    const flag = Math.random() > 0.5
+    const original = defineAppHotkeys({ x: { hotkey: 'G' } })
+    const result = defineAppHotkeys({
+      mixed: { hotkey: flag ? (['G'] as const) : (['G', 'G'] as const) },
+      nullable: { ...original.x, hotkey: flag ? ('G' as const) : null },
+    })
+    expectTypeOf(result.mixed).toEqualTypeOf<
+      AppHotkey<'mixed', HotkeyChord | HotkeySequence>
+    >()
+    expectTypeOf(result.nullable).toEqualTypeOf<
+      AppHotkey<'nullable', HotkeyChord | null>
+    >()
+    defineAppHotkeys({
+      // @ts-expect-error not a hotkey
+      y: { hotkey: {} as {} | null },
+    })
+    const unchecked = 'Mod+S' as string | ReadonlyArray<string> | null
+    defineAppHotkeys({
+      // @ts-expect-error may not be a hotkey
+      w: { hotkey: unchecked },
+    })
+    const maybeSequence = ['G', 'S'] as HotkeySequence | null
+    const replaced = defineAppHotkeys({
+      v: {
+        ...original.x,
+        hotkey: maybeSequence,
+        options: { timeout: 500 },
+      },
+    })
+    expectTypeOf(replaced.v).toEqualTypeOf<
+      AppHotkey<'v', HotkeySequence | null>
+    >()
+    defineAppHotkeys({
+      // @ts-expect-error not a hotkey
+      z: { hotkey: 1 },
+    })
+    const maybe = Math.random() > 0.5 ? null : undefined
+    defineAppHotkeys({
+      conditional: {
+        hotkey: flag ? ['G', 'H'] : ['G', 'J'],
+        options: { timeout: 500 },
+      },
+      fallback: { hotkey: maybe ?? ['G', 'H'], options: { timeout: 500 } },
+    })
+    defineAppHotkeys({
+      conditional: {
+        hotkey: flag ? ['G', 'H'] : ['G', 'J'],
+        // @ts-expect-error requireReset applies only to chords
+        options: { requireReset: true },
+      },
+    })
+    defineAppHotkeys({
+      fallback: {
+        hotkey: maybe ?? ['G', 'H'],
+        // @ts-expect-error requireReset applies only to chords
+        options: { requireReset: true },
+      },
+    })
+  })
+
+  it('checks a spread-in app hotkey whose hotkey or options change', () => {
+    const changed = defineAppHotkeys({
+      sequence: { ...appHotkeys['doc.save'], hotkey: ['G', 'S'] },
+      chord: { ...appHotkeys['doc.save'], options: { requireReset: false } },
+      unbound: { ...appHotkeys['nav.home'], hotkey: null },
+    })
+    expectTypeOf(changed.unbound).toEqualTypeOf<AppHotkey<'unbound', null>>()
+    expect(changed.sequence.defaultHotkey).toEqual(['G', 'S'])
+    expectTypeOf(changed.sequence).toEqualTypeOf<
+      AppHotkey<'sequence', HotkeySequence>
+    >()
+    expectTypeOf(changed.chord).toEqualTypeOf<AppHotkey<'chord', HotkeyChord>>()
+    defineAppHotkeys({
+      // @ts-expect-error timeout applies only to sequences
+      a: { ...appHotkeys['doc.save'], options: { timeout: 500 } },
+    })
+    defineAppHotkeys({
+      b: {
+        ...appHotkeys['doc.save'],
+        hotkey: ['G', 'H'],
+        // @ts-expect-error requireReset applies only to chords
+        options: { requireReset: true },
+      },
+    })
+  })
+
   it('isAppHotkey distinguishes app hotkeys from hotkeys', () => {
     expect(isAppHotkey(appHotkeys['doc.save'])).toBe(true)
     expect(isAppHotkey('Mod+S')).toBe(false)
@@ -169,6 +310,36 @@ describe('AppHotkeysStore', () => {
     expect(store.appHotkeys['palette.open'].hotkey).toBeNull()
   })
 
+  // Loading drops values that aren't hotkeys, so a saved '' would bring the
+  // default back after a reload.
+  it.each([[''], ['Foo+Bar'], [['G', '']]])(
+    'refuses to save %j and warns in development',
+    (value) => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      const onCustomHotkeysChange = vi.fn()
+      const store = new AppHotkeysStore(appHotkeys, { onCustomHotkeysChange })
+      store.setCustomHotkey('doc.save', 'Mod+K')
+      onCustomHotkeysChange.mockClear()
+      expect(store.setCustomHotkey('doc.save', value as never)).toEqual([])
+      expect(onCustomHotkeysChange).not.toHaveBeenCalled()
+      expect(store.appHotkeys['doc.save'].hotkey).toBe('Mod+K')
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining("setCustomHotkey('doc.save') ignored"),
+      )
+    },
+  )
+
+  it('warns in development about an unknown id', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const onCustomHotkeysChange = vi.fn()
+    const store = new AppHotkeysStore(appHotkeys, { onCustomHotkeysChange })
+    expect(store.setCustomHotkey('doc.typo' as never, 'Mod+K')).toEqual([])
+    expect(onCustomHotkeysChange).not.toHaveBeenCalled()
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining("unknown app hotkey id: 'doc.typo'"),
+    )
+  })
+
   it('treats scopes and sequence prefixes when finding conflicts', () => {
     const store = new AppHotkeysStore(
       defineAppHotkeys({
@@ -238,6 +409,83 @@ describe('adapter helpers', () => {
     // The `[` and `]` characters name keys of their own
     expect(namesPhysicalKey('Mod+[')).toBe(false)
     expect(namesPhysicalKey('Mod+]')).toBe(false)
+  })
+
+  it('binds a formatter to the platform and layout it is given', () => {
+    let layoutReads = 0
+    const formatForAria = createFormatter(
+      coreFormatForAria,
+      () => 'mac',
+      () => {
+        layoutReads++
+        return new Map([['KeyQ', 'a']])
+      },
+    )
+    expect(formatForAria('Mod+K')).toBe('Meta+K')
+    expect(formatForAria(null)).toBe(undefined)
+    // Only a physical key reads the layout.
+    expect(layoutReads).toBe(0)
+    expect(formatForAria('Mod+[KeyQ]')).toBe('Meta+A')
+    expect(layoutReads).toBe(1)
+    // Options passed to the call win.
+    expect(formatForAria('Mod+K', { platform: 'windows' })).toBe('Control+K')
+    expect(
+      formatForAria('[KeyQ]', { layoutMap: new Map([['KeyQ', 'q']]) }),
+    ).toBe('Q')
+  })
+
+  it('announces only hotkeys that can fire', () => {
+    const manager = HotkeyManager.getInstance()
+    const formatForAria = announceLiveHotkeys(
+      createFormatter(
+        coreFormatForAria,
+        () => 'mac',
+        () => null,
+      ),
+      () => getHotkeyRegistrationViews(manager.registrations.state),
+    )
+    // Nothing has registered it.
+    expect(formatForAria('Mod+K')).toBe(undefined)
+    const handle = manager.register('Mod+K', () => {}, { platform: 'mac' })
+    expect(formatForAria('Mod+K')).toBe('Meta+K')
+    expect(formatForAria({ key: 'K', mod: true })).toBe('Meta+K')
+    handle.setOptions({ enabled: false })
+    expect(formatForAria('Mod+K')).toBe(undefined)
+    handle.setOptions({ enabled: true })
+    const close = manager.activateScope('dialog', { exclusive: true })
+    expect(formatForAria('Mod+K')).toBe(undefined)
+    close()
+    manager.register('K', () => {}, { platform: 'mac' })
+    expect(formatForAria('K')).toBe('K')
+    const resume = manager.suspendCharacterKeys()
+    expect(formatForAria('K')).toBe(undefined)
+    expect(formatForAria('Mod+K')).toBe('Meta+K')
+    resume()
+    // A hotkey on an element counts whether or not it has focus.
+    const element = document.createElement('div')
+    document.body.append(element)
+    manager.register('Mod+J', () => {}, { platform: 'mac', target: element })
+    expect(formatForAria('Mod+J')).toBe('Meta+J')
+    element.remove()
+  })
+
+  it('matches a hotkey on the platform each side resolves it on', () => {
+    const manager = HotkeyManager.getInstance()
+    const formatForAria = announceLiveHotkeys(
+      createFormatter(
+        coreFormatForAria,
+        () => 'windows',
+        () => null,
+      ),
+      () => getHotkeyRegistrationViews(manager.registrations.state),
+    )
+    // A Windows Mod+S listens for Control, so Meta+S on macOS isn't live.
+    manager.register('Mod+S', () => {}, { platform: 'windows' })
+    expect(formatForAria('Mod+S')).toBe('Control+S')
+    expect(formatForAria('Mod+S', { platform: 'mac' })).toBe(undefined)
+    // A parsed chord keeps the modifiers it was parsed with.
+    manager.register('Control+K', () => {}, { platform: 'mac' })
+    expect(formatForAria(parseHotkey('Control+K', 'windows'))).toBe('Control+K')
   })
 
   it('resolves an app hotkey from the store by id', () => {

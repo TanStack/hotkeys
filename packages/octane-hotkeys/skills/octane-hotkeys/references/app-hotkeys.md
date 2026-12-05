@@ -60,7 +60,7 @@ export function ShortcutRow({ id }: { id: AppHotkeyId }) @{
   })
 
   <div>
-    {appHotkey.meta?.name}: {appHotkey.hotkey ? formatForDisplay(appHotkey.hotkey) : 'Unassigned'}
+    {appHotkey.meta?.name}: {(appHotkey.hotkey && formatForDisplay(appHotkey.hotkey)) || 'Unassigned'}
     <button onClick={recorder.startRecording}>Change</button>
     <button onClick={() => resetCustomHotkey(id)}>Reset</button>
   </div>

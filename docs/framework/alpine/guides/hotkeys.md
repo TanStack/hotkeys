@@ -8,7 +8,7 @@ description: Register keyboard shortcuts in Alpine components with createHotkey 
 
 ## Chords and sequences
 
-A hotkey is one of two kinds:
+A hotkey is one of these kinds:
 
 - A **chord** is keys pressed together, such as `'Mod+S'`, or a single key, such as `'Escape'`.
 - A **sequence** is chords pressed one after another, such as `['G', 'H']`. Write it as an array of chords.
@@ -90,7 +90,7 @@ To register hotkeys from markup, install `hotkeysPlugin` and call the same funct
 </div>
 ```
 
-The plugin destroys `$hotkeys` with its element. The rest of this guide uses an owner from `createHotkeysScope`.
+The plugin destroys `$hotkeys` with its element. For a fixed hotkey with the default options, the `x-hotkey` directive is shorter and follows morphs: `x-hotkey.mod.s="count++"`. See [Use the `x-hotkey` directive](../quick-start#use-the-x-hotkey-directive). The rest of this guide uses an owner from `createHotkeysScope`.
 
 ### Optional hotkeys
 
@@ -133,6 +133,47 @@ this.hotkeys.createHotkey(['G', { key: 'H', shift: true }], () => goToHistory())
 ```
 
 Every chord and sequence step registers as a string, so `context.hotkey` shows `'Mod+Shift+S'` for the first object above. [Match a key's position instead](../../../guides/sensible-defaults.md#match-a-keys-position-instead) explains codes such as `[KeyW]`.
+
+### Give each platform its own hotkey
+
+`Mod` covers a shortcut that differs only by the Command or Control key. When platforms use different keys for one action, pass an object keyed by platform:
+
+```ts
+this.hotkeys.createHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, () => redo())
+this.hotkeys.createHotkey({ default: null, mac: 'Mod+,' }, () => openPreferences()) // macOS only
+this.hotkeys.createHotkey({ default: 'F3', mac: 'Mod+G' }, () => findNext())
+```
+
+- Give a `default` and name only the platforms that differ: `mac`, `windows`, or `linux`. An object without a `default` is a type error. So is any other key, such as `macos`.
+- `null` leaves a platform without that hotkey. Nothing registers there, unless the object lists [alternates](#add-more-hotkeys-for-one-action) for the platform.
+- Each entry is a chord or a sequence, so an array inside the object is still a sequence.
+
+The entry is chosen by the same platform that resolves `Mod`. `context.hotkey` reports the entry that registered. The [devtools](../../../devtools) list the entry of each platform. The [display formatters](./formatting-display) accept the same object and format the entry for their platform. To read the entry yourself, call `resolvePlatformHotkey(hotkey, platform)`.
+
+### Add more hotkeys for one action
+
+To fire one callback from more than one hotkey, list the others in `alternates`:
+
+```ts
+this.hotkeys.createHotkey({ default: 'Space', alternates: ['K', 'MediaPlayPause'] }, () => togglePlay())
+this.hotkeys.createHotkey({ default: 'Mod+K', alternates: ['/', ['G', 'S']] }, () => openSearch())
+this.hotkeys.createHotkey(
+  {
+    default: 'Mod+Y',
+    mac: 'Mod+Shift+Z',
+    alternates: [{ default: 'Mod+Shift+Z', mac: null }], // not on macOS
+  },
+  () => redo(),
+)
+```
+
+- Every alternate that has a hotkey on the platform is active together with the first hotkey. Options such as `enabled` and `target` apply to all of them.
+- An alternate is a chord, a sequence, or an object with a `default` and platforms. The object resolves the same way as the first hotkey. An alternate can't have `alternates` of its own.
+- An array in the list is a sequence. `alternates: ['G', 'P']` is two alternates, G or P. `alternates: [['G', 'P']]` is one alternate, G then P.
+- When the hotkeys mix chords and sequences, the callback's `context` can be either kind, so check `context.kind`. Both `requireReset` and `timeout` are then accepted, and each applies to the hotkeys of its kind.
+- An alternate equal to the first hotkey on a platform registers once.
+
+`context.hotkey` reports the hotkey that fired. The [display formatters](./formatting-display) show the first hotkey, or every hotkey when you pass `alternatesSeparator`, such as `' or '`. The `aria-keyshortcuts` formatter lists every chord. To read the hotkeys yourself, call `resolveHotkeys(hotkey, platform)`, which returns every hotkey for the platform with the one labels show first. `resolveHotkeyAlternates(hotkey, platform)` returns the ones after it, such as for keycaps next to a label. Each hotkey that registers is its own registration, so the [devtools](../../../devtools) show one row for each and mark the rows after the first as alternates.
 
 ## Hotkey options
 
@@ -249,7 +290,7 @@ Alpine.data('richTextEditor', () => ({
 </div>
 ```
 
-The shared `target` makes all three hotkeys listen on the editor only. [Hotkey targets](#hotkey-targets) explains targets. Passing the array as a getter lets `enabled` follow `canUndo`.
+The shared `target` makes every hotkey in the list listen on the editor only. [Hotkey targets](#hotkey-targets) explains targets. Passing the array as a getter lets `enabled` follow `canUndo`.
 
 Options merge in this order: the owner's defaults, then the shared options, then each definition's options.
 
@@ -285,6 +326,8 @@ Alpine.data('settingsDialog', () => ({
   },
 }))
 ```
+
+`enabled` also takes a function, read each time a key is pressed, for state that lives outside your framework, such as `enabled: () => editor.hasFocus()`. A `keydown` hotkey whose function turns true during a key press doesn't fire on that press, as with `enabled: true` set then; a `keyup` chord still fires on that press's release, to end a mode. A function that throws counts as `false`. Lists that show `status`, such as a cheat sheet, show the function's result as of their last update. Keep the function cheap, because it runs on every key press.
 
 ```html
 <template x-if="isOpen">
@@ -365,12 +408,11 @@ Registering a hotkey that already exists on the same target, in the same scope, 
 
 - `'warn'` (default) logs a warning in development and keeps both registrations.
 - `'error'` throws an error.
-- `'replace'` unregisters the existing registration.
 - `'allow'` keeps both without a warning.
 
 The comparison resolves modifiers first, so `Mod+S` and `Meta+S` are duplicates on macOS. Two sequences are duplicates when all their steps match. Sequences that only start with the same chord, such as `['G', 'H']` and `['G', 'S']`, are not duplicates.
 
-The same hotkey in two different scopes is not a duplicate either. When both scopes are active, the scope with higher precedence handles overlapping chords, whereas matching sequences in active scopes advance and fire independently unless suspended by an `exclusive` scope.
+The same hotkey in two different scopes is not a duplicate either. When both scopes are active, the scope with higher precedence handles overlapping chords and a sequence that completes in both. Sequences in both scopes still advance, so a dialog's `['G', 'G']` doesn't stop a page's `['G', 'I']`.
 
 ## Describe hotkeys with `meta`
 

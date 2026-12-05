@@ -1,5 +1,149 @@
 # @tanstack/hotkeys-devtools
 
+## 1.14.0
+
+### Minor Changes
+
+- [#344](https://github.com/TanStack/hotkeys/pull/344) [`2df4f17`](https://github.com/TanStack/hotkeys/commit/2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc) - Register one hotkey with different keys per platform. Anywhere a hotkey is registered or formatted, pass an object keyed by platform in place of the chord or sequence, such as `useHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, redo)`. Give a `default` and name only the platforms that differ: `mac`, `windows`, or `linux`. `null` leaves a platform without a hotkey, as in `{ default: null, mac: 'Mod+,' }`. An object without a `default` is a type error, so a platform is never left out by accident. The entry is chosen by the same platform that resolves `Mod`, so a provider's `platform` applies. Every adapter's hotkey API, `HotkeyManager.register`, `formatForDisplay`, `formatForAria`, `matchesHeldModifiers`, and `defineAppHotkeys` accept the object. `resolvePlatformHotkey(hotkey, platform)` returns the entry for one platform.
+
+  The same object lists more hotkeys for one action in `alternates`, such as `useHotkey({ default: 'Space', alternates: ['K', 'MediaPlayPause'] }, togglePlay)`. Every alternate is active together with the first hotkey, and the options apply to all of them. An alternate is a chord, a sequence, or an object with a `default` and platforms, such as `{ default: 'Mod+Shift+Z', mac: null }`, which resolves the same way as the first hotkey. An array in the list is a sequence, so `['G', 'P']` is two alternates and `[['G', 'P']]` is one. When the hotkeys mix chords and sequences, the callback context is either kind and both kinds' options are accepted. An alternate equal to the first hotkey on a platform registers once. `formatForDisplay` shows the first hotkey, or every hotkey for the platform with the new `alternatesSeparator` option, such as `' or '`. Where a platform has only alternates, the label is the first alternate. `formatForAria` lists every chord, separated by spaces, as `aria-keyshortcuts` allows. The new `resolveHotkeys(hotkey, platform)` returns every hotkey for the platform, with the one labels show first, and `resolveHotkeyAlternates(hotkey, platform)` returns the ones after it. `matchesHeldModifiers` and the hotkey hints follow the hotkey the label shows. Each hotkey that registers is its own registration behind one handle, and every registration after the first has `alternateOf`, the `id` of the first, in registration views. In `useHotkeys` and the other plural APIs, a hotkey object accepts the options of both kinds. A custom app hotkey replaces the alternates too. `HotkeyAlternate` is the type of one alternate.
+
+  An app hotkey declared this way keeps the object in `hotkey` and `defaultHotkey`, so `AppHotkey['hotkey']` is now `Hotkey | PlatformHotkeys<Hotkey> | null`. Code that passes it to a function that takes a chord or a sequence, such as `areHotkeysEqual`, resolves it first with `resolvePlatformHotkey`. A custom hotkey is still one chord or sequence. It replaces the whole object, and the saved format is unchanged.
+
+  `RegisterableHotkey` now includes the object. The new `RegisterableChordOrSequence` names a chord or a sequence alone, which is what `parseHotkey`, `normalizeHotkey`, `areHotkeysEqual`, and `findHotkeyConflicts` take. A chord object such as `{ key: 'S', mod: true }` can no longer carry a `default`, `mac`, `windows`, `linux`, or `alternates` property. An object keyed by platform can't carry `key`, `code`, or a modifier.
+
+  A hotkey object with a key that no hotkey object has is now a type error in every adapter's hotkey function and in `HotkeyManager.register`, such as a misspelled platform in `{ default: 'Mod+Y', macos: 'Mod+J' }` or a misspelled modifier in `{ key: 'S', shfit: true }`. Both compiled before, and the extra key was ignored. The check covers an object written inline or held in a variable, the chord object of a platform entry or an alternate, and a chord object in a sequence, such as `['G', { key: 'H', shfit: true }]`. Each adapter's hotkey hint function and the Lit `HotkeyController` and `HotkeyHintController` check the same way. `HotkeyController` now types its options and its callback context by the kind of its hotkey, as the `@hotkey` decorator does, so `timeout` on a chord is a type error there too. The plural APIs, such as `useHotkeys`, check a hotkey object written inline but not one held in a variable or returned from a getter. Adapter authors get the same check with the new `KnownHotkey` type.
+
+  The devtools show a hotkey per platform. A row whose hotkey differs by platform has a `per platform` badge, and its details list the macOS, Windows, and Linux entries, each followed by its alternates. The row of an alternate has an `alternate` badge. App hotkeys resolve on the platform of their provider, not on the detected platform, and an app hotkey with no entry for that platform reads `No hotkey on Windows` in place of `Unassigned`. To support this, a registration view has `platformHotkeys`, the object it was registered with, and `AppHotkeysStore` has a `platform` getter.
+
+  Every adapter's hotkey function now has one signature for hotkeys and app hotkeys, in place of an overload for each. A type error is reported on the hotkey that caused it, such as the misspelled key or the object with an invalid chord, not on the call. A wrapper whose hotkey is generic still compiles: a type parameter, as in `function useShortcut<T extends Hotkey>(hotkey: T) { useHotkey(hotkey, run) }`, or a type built from one, such as `shortcuts[name]` or `` `Mod+${key}` ``. Inside such a wrapper the hotkey is not checked and the function takes the options every kind shares. A wrapper that forwards a callback or options typed by the hotkey's kind, such as `options?: UseHotkeyOptionsFor<T>`, no longer compiles. Type its parameters with `IfTypeParameter` as the hotkey function does, or cast inside the wrapper. `IfTypeParameter` is the type behind that, and `AdapterHotkeyInput` and `AdapterCallbackContextFor` in `@tanstack/hotkeys/adapter` are the types behind the signature. Each adapter's `OptionsFor` type no longer constrains its parameter.
+
+  The types need TypeScript 5.4 or later, and `defineAppHotkeys` needs TypeScript 6.0 or later for a declaration with more than a `hotkey`, or with `alternates` written inline. An earlier version now names that in its error.
+
+### Patch Changes
+
+- Updated dependencies [[`807eebb`](https://github.com/TanStack/hotkeys/commit/807eebb466a3cdc6bf0458e93441a7514039da1e), [`2df4f17`](https://github.com/TanStack/hotkeys/commit/2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc)]:
+  - @tanstack/hotkeys@0.43.0
+
+## 1.13.10
+
+### Patch Changes
+
+- Updated dependencies [[`e3c5fde`](https://github.com/TanStack/hotkeys/commit/e3c5fdec4fd5a539a93a1d7b1b979ff06a470501)]:
+  - @tanstack/hotkeys@0.42.1
+
+## 1.13.9
+
+### Patch Changes
+
+- Updated dependencies [[`a577e1e`](https://github.com/TanStack/hotkeys/commit/a577e1ef4fbdd31ba25bd83fc0b5cca2ef42f2a2), [`a577e1e`](https://github.com/TanStack/hotkeys/commit/a577e1ef4fbdd31ba25bd83fc0b5cca2ef42f2a2)]:
+  - @tanstack/hotkeys@0.42.0
+
+## 1.13.8
+
+### Patch Changes
+
+- Updated dependencies [[`edee89e`](https://github.com/TanStack/hotkeys/commit/edee89e076740813a1b144eabfe67bdf38097236)]:
+  - @tanstack/hotkeys@0.41.2
+
+## 1.13.7
+
+### Patch Changes
+
+- Updated dependencies [[`3bd9117`](https://github.com/TanStack/hotkeys/commit/3bd9117c48542fa15d8950ee2dd0477d9641e8b2)]:
+  - @tanstack/hotkeys@0.41.1
+
+## 1.13.6
+
+### Patch Changes
+
+- Updated dependencies [[`986a952`](https://github.com/TanStack/hotkeys/commit/986a952f636556e48fcd939ca70668ff93699805), [`986a952`](https://github.com/TanStack/hotkeys/commit/986a952f636556e48fcd939ca70668ff93699805), [`986a952`](https://github.com/TanStack/hotkeys/commit/986a952f636556e48fcd939ca70668ff93699805), [`986a952`](https://github.com/TanStack/hotkeys/commit/986a952f636556e48fcd939ca70668ff93699805)]:
+  - @tanstack/hotkeys@0.41.0
+
+## 1.13.5
+
+### Patch Changes
+
+- Updated dependencies [[`0b0e4fa`](https://github.com/TanStack/hotkeys/commit/0b0e4faa9e6ec21f6d238c029a8815a4c420af68)]:
+  - @tanstack/hotkeys@0.40.2
+
+## 1.13.4
+
+### Patch Changes
+
+- Updated dependencies [[`d68f11c`](https://github.com/TanStack/hotkeys/commit/d68f11c0262f224c73af9076cbd48e5db4c312b3)]:
+  - @tanstack/hotkeys@0.40.1
+
+## 1.13.3
+
+### Patch Changes
+
+- [#323](https://github.com/TanStack/hotkeys/pull/323) [`60066c8`](https://github.com/TanStack/hotkeys/commit/60066c890a0f6f316082503c4daad56f891357bf) - Add `trigger()` to run a registration's callback without a key press, such as from a command palette. It is on registration views, such as those from `useHotkeyRegistrations()`, on the handle `register` returns, and on the manager as `trigger(id)`. The callback gets the same context as a key press and, unless you pass an event, a `keydown` for the hotkey (a `keyup` for a keyup hotkey) that is never dispatched. Only `enabled` is checked; scopes, focus, `ignoreInputs`, and `requireReset` don't apply, and `preventDefault` and `stopPropagation` aren't applied to the event. Triggering a sequence ends its attempt in progress. The devtools Trigger button now uses it, so it no longer runs disabled hotkeys.
+- Updated dependencies [[`60066c8`](https://github.com/TanStack/hotkeys/commit/60066c890a0f6f316082503c4daad56f891357bf), [`60066c8`](https://github.com/TanStack/hotkeys/commit/60066c890a0f6f316082503c4daad56f891357bf), [`60066c8`](https://github.com/TanStack/hotkeys/commit/60066c890a0f6f316082503c4daad56f891357bf)]:
+  - @tanstack/hotkeys@0.40.0
+
+## 1.13.2
+
+### Patch Changes
+
+- Updated dependencies [[`54a14dd`](https://github.com/TanStack/hotkeys/commit/54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b), [`54a14dd`](https://github.com/TanStack/hotkeys/commit/54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b), [`3471fbe`](https://github.com/TanStack/hotkeys/commit/3471fbe9f4eaeb3ff53f33d30a1187e4a9ffdeee), [`54a14dd`](https://github.com/TanStack/hotkeys/commit/54a14ddc4520bff0edd7a3c55b4c0db068d1bf1b)]:
+  - @tanstack/hotkeys@0.39.1
+
+## 1.13.1
+
+### Patch Changes
+
+- Updated dependencies [[`729cf66`](https://github.com/TanStack/hotkeys/commit/729cf66c27202dab33babb3744acc4f738d3cd8f), [`729cf66`](https://github.com/TanStack/hotkeys/commit/729cf66c27202dab33babb3744acc4f738d3cd8f)]:
+  - @tanstack/hotkeys@0.39.0
+
+## 1.13.0
+
+### Minor Changes
+
+- [#316](https://github.com/TanStack/hotkeys/pull/316) [`2bfc5f1`](https://github.com/TanStack/hotkeys/commit/2bfc5f11dae08c4f996cf761db1bfc8db8caf6a8) - Track whether Caps Lock, Num Lock, and Scroll Lock are on. `KeyStateTracker` adds `locks` to its store state and a `getKeyLockState(key)` method. Each value is `true`, `false`, or `null`. It stays `null` until the user presses a key, clicks, or moves the mouse, because browsers can't report lock state on page load. It goes back to `null` when the window loses focus or the page is hidden. Num Lock and Scroll Lock are always `null` on macOS and iOS, where browsers don't report them. The tracker reads lock state only from real user input.
+
+  Each framework adapter provides a reactive helper for reading lock state:
+
+  - `useKeyLockState` (React, Preact, Octane, Vue, Ember)
+  - `createKeyLockState` (Solid, and on Alpine scopes)
+  - `getKeyLockState` (Svelte)
+  - `injectKeyLockState` (Angular)
+  - `KeyLockStateController` (Lit)
+
+  The devtools panel shows each lock as on, off, unknown, or unavailable next to the held keys.
+
+### Patch Changes
+
+- Updated dependencies [[`2bfc5f1`](https://github.com/TanStack/hotkeys/commit/2bfc5f11dae08c4f996cf761db1bfc8db8caf6a8)]:
+  - @tanstack/hotkeys@0.38.0
+
+## 1.12.4
+
+### Patch Changes
+
+- [#315](https://github.com/TanStack/hotkeys/pull/315) [`f9fc17f`](https://github.com/TanStack/hotkeys/commit/f9fc17f0bbb537e70119ec81cec5d3d94294aa8e) - Add `HotkeyManager.suspendCharacterKeys()` and the `suspendCharacterKeys` provider option so apps can let users turn off character key shortcuts for WCAG 2.1.4.
+
+  A character key shortcut is a document-level hotkey whose every step types a character, alone or with `Shift`, such as `'K'`, `'?'`, `'Shift+K'`, `'Space'`, or `['G', 'H']`. While suspended, those hotkeys do not fire and report the status `'suspended'`. Hotkeys with `Control`, `Alt`, or `Meta`, non-character keys such as `Escape` or `F1`, and hotkeys targeted at an element keep working.
+
+  Suspensions are counted like scope activations, and `HotkeyScopesState` now includes `characterKeysSuspended`. Bind the provider option to a user setting with `<HotkeysProvider suspendCharacterKeys={!settings.characterKeyShortcuts}>` (or `provideHotkeys({ suspendCharacterKeys })` in Angular).
+
+- Updated dependencies [[`f9fc17f`](https://github.com/TanStack/hotkeys/commit/f9fc17f0bbb537e70119ec81cec5d3d94294aa8e), [`f9fc17f`](https://github.com/TanStack/hotkeys/commit/f9fc17f0bbb537e70119ec81cec5d3d94294aa8e)]:
+  - @tanstack/hotkeys@0.37.0
+
+## 1.12.3
+
+### Patch Changes
+
+- Updated dependencies [[`05be129`](https://github.com/TanStack/hotkeys/commit/05be1291a103f39c2570697d44e8df5e039f4497), [`05be129`](https://github.com/TanStack/hotkeys/commit/05be1291a103f39c2570697d44e8df5e039f4497), [`05be129`](https://github.com/TanStack/hotkeys/commit/05be1291a103f39c2570697d44e8df5e039f4497), [`05be129`](https://github.com/TanStack/hotkeys/commit/05be1291a103f39c2570697d44e8df5e039f4497), [`05be129`](https://github.com/TanStack/hotkeys/commit/05be1291a103f39c2570697d44e8df5e039f4497), [`05be129`](https://github.com/TanStack/hotkeys/commit/05be1291a103f39c2570697d44e8df5e039f4497), [`b6ecd58`](https://github.com/TanStack/hotkeys/commit/b6ecd587ecbefe5e0ed667ec6dbbf843cf36577b), [`05be129`](https://github.com/TanStack/hotkeys/commit/05be1291a103f39c2570697d44e8df5e039f4497), [`05be129`](https://github.com/TanStack/hotkeys/commit/05be1291a103f39c2570697d44e8df5e039f4497), [`05be129`](https://github.com/TanStack/hotkeys/commit/05be1291a103f39c2570697d44e8df5e039f4497)]:
+  - @tanstack/hotkeys@0.36.0
+
+## 1.12.2
+
+### Patch Changes
+
+- Updated dependencies [[`15d225f`](https://github.com/TanStack/hotkeys/commit/15d225f5a0883143b484985215675251f6d2cbb6), [`15d225f`](https://github.com/TanStack/hotkeys/commit/15d225f5a0883143b484985215675251f6d2cbb6), [`15d225f`](https://github.com/TanStack/hotkeys/commit/15d225f5a0883143b484985215675251f6d2cbb6), [`15d225f`](https://github.com/TanStack/hotkeys/commit/15d225f5a0883143b484985215675251f6d2cbb6)]:
+  - @tanstack/hotkeys@0.35.0
+
 ## 1.12.1
 
 ### Patch Changes

@@ -1,5 +1,6 @@
 import { keydown, keyup } from '@tanstack/hotkeys-test-utils'
 import { describe, expect, it, vi } from 'vitest'
+import { matchKeyboardEvent } from '../src/_match'
 import { normalizeKeyName } from '../src/constants'
 import { HotkeyManager } from '../src/hotkey-manager'
 import {
@@ -8,8 +9,12 @@ import {
   createMultiHotkeyChordHandler,
   matchesKeyboardEvent,
 } from '../src/match'
+import { parseHotkey } from '../src/parse'
 import type { KeyOptions } from '@tanstack/hotkeys-test-utils'
 import type { CanonicalModifier, HotkeyChord, HotkeyPlatform } from '../src'
+
+/** Shift with a symbol, such as `Shift+/`, is untyped but still matches. */
+const untyped = (hotkey: string) => hotkey as HotkeyChord
 
 /**
  * Creates a keydown event, inferring `code` for US letters and digits when it
@@ -176,6 +181,35 @@ describe('matchesKeyboardEvent', () => {
         modifiers: ['Meta'] as Array<CanonicalModifier>,
       }
       expect(matchesKeyboardEvent(event, parsed)).toBe(true)
+    })
+  })
+
+  describe('with chord objects', () => {
+    it('matches a chord object as register reads it', () => {
+      const event = createKeyboardEvent('s', { metaKey: true })
+      expect(matchesKeyboardEvent(event, { key: 'S', mod: true }, 'mac')).toBe(
+        true,
+      )
+      expect(matchesKeyboardEvent(event, { key: 's', meta: true }, 'mac')).toBe(
+        true,
+      )
+      expect(
+        matchesKeyboardEvent(event, { key: 'S', mod: true }, 'windows'),
+      ).toBe(false)
+    })
+
+    it('matches a physical chord object', () => {
+      const event = createKeyboardEvent('s', { ctrlKey: true })
+      expect(
+        matchesKeyboardEvent(event, { code: 'KeyS', mod: true }, 'linux'),
+      ).toBe(true)
+      expect(
+        matchesKeyboardEvent(
+          event,
+          { code: 'KeyS', mod: true, shift: true },
+          'linux',
+        ),
+      ).toBe(false)
     })
   })
 
@@ -1368,12 +1402,60 @@ describe('matchesKeyboardEvent', () => {
       'Cmd+Shift+%s fires the binding that names Shift, and no other',
       (key, code) => {
         const event = cmdShift(key, code)
-        expect(matchesKeyboardEvent(event, `Mod+Shift+${key}`, 'mac')).toBe(
-          true,
-        )
+        expect(
+          matchesKeyboardEvent(event, untyped(`Mod+Shift+${key}`), 'mac'),
+        ).toBe(true)
         expect(matchesKeyboardEvent(event, `Mod+${key}`, 'mac')).toBe(false)
       },
     )
+
+    it.each([
+      ['/', 'Slash', '?'],
+      ['=', 'Equal', '+'],
+      ['-', 'Minus', '_'],
+      ['[', 'BracketLeft', '{'],
+      [';', 'Semicolon', ':'],
+      ["'", 'Quote', '"'],
+      ['`', 'Backquote', '~'],
+    ] as const)(
+      'Cmd+Shift+%s fires the character US Shift types there, as on Windows',
+      (key, code, shifted) => {
+        const event = cmdShift(key, code)
+        expect(matchesKeyboardEvent(event, `Mod+${shifted}`, 'mac')).toBe(true)
+        expect(
+          matchesKeyboardEvent(event, untyped(`Mod+Shift+${shifted}`), 'mac'),
+        ).toBe(false)
+        // The exact spelling ranks first
+        expect(
+          matchKeyboardEvent(
+            event,
+            parseHotkey(`Mod+Shift+${key}`, 'mac'),
+            'mac',
+          ).score,
+        ).toBeGreaterThan(
+          matchKeyboardEvent(event, parseHotkey(`Mod+${shifted}`, 'mac'), 'mac')
+            .score,
+        )
+      },
+    )
+
+    it('leaves `,` and `.` alone', () => {
+      // Most layouts with them in the US position type `;` and `:` with
+      // Shift there, and put `<` and `>` on another key
+      expect(matchesKeyboardEvent(cmdShift(',', 'Comma'), 'Mod+<', 'mac')).toBe(
+        false,
+      )
+      expect(
+        matchesKeyboardEvent(cmdShift('.', 'Period'), 'Mod+>', 'mac'),
+      ).toBe(false)
+      expect(
+        matchesKeyboardEvent(
+          cmdShift(',', 'Comma'),
+          untyped('Mod+Shift+,'),
+          'mac',
+        ),
+      ).toBe(true)
+    })
 
     it('still fires without Shift', () => {
       const event = createKeyboardEvent('/', { metaKey: true, code: 'Slash' })
@@ -1445,13 +1527,17 @@ describe('matchesKeyboardEvent', () => {
         shiftKey: true,
         code: 'Slash',
       })
-      expect(matchesKeyboardEvent(help, 'Mod+Shift+/', 'windows')).toBe(true)
+      expect(
+        matchesKeyboardEvent(help, untyped('Mod+Shift+/'), 'windows'),
+      ).toBe(true)
       const zoom = createKeyboardEvent('+', {
         ctrlKey: true,
         shiftKey: true,
         code: 'Equal',
       })
-      expect(matchesKeyboardEvent(zoom, 'Mod+Shift+=', 'linux')).toBe(true)
+      expect(matchesKeyboardEvent(zoom, untyped('Mod+Shift+='), 'linux')).toBe(
+        true,
+      )
     })
 
     it('fires only the Shift registration when both are registered', () => {
@@ -1459,7 +1545,7 @@ describe('matchesKeyboardEvent', () => {
       const onComment = vi.fn()
       const onHelp = vi.fn()
       manager.register('Mod+/', onComment, { platform: 'mac' })
-      manager.register('Mod+Shift+/', onHelp, { platform: 'mac' })
+      manager.register(untyped('Mod+Shift+/'), onHelp, { platform: 'mac' })
       const press = {
         key: '/',
         code: 'Slash',
@@ -1954,9 +2040,9 @@ describe('matchesKeyboardEvent', () => {
       ['Nordic Shift++ (?) does not fire Shift+-', '?', 'Minus', 'Shift+-'],
     ] as const)('%s', (_, key, code, hotkey) => {
       for (const platform of ['windows', 'linux', 'mac'] as const) {
-        expect(matchesKeyboardEvent(shifted(key, code), hotkey, platform)).toBe(
-          false,
-        )
+        expect(
+          matchesKeyboardEvent(shifted(key, code), untyped(hotkey), platform),
+        ).toBe(false)
       }
     })
 
@@ -2003,7 +2089,9 @@ describe('matchesKeyboardEvent', () => {
         keyCode: 81,
       })
       expect(matchesKeyboardEvent(event, 'Shift+Q', 'windows')).toBe(true)
-      expect(matchesKeyboardEvent(event, 'Shift+;', 'windows')).toBe(false)
+      expect(matchesKeyboardEvent(event, untyped('Shift+;'), 'windows')).toBe(
+        false,
+      )
     })
 
     it('still fires the character it typed', () => {
@@ -2187,6 +2275,23 @@ describe('areHotkeysEqual', () => {
 })
 
 describe('createHotkeyChordHandler', () => {
+  it('accepts a chord object and reports it as register does', () => {
+    const callback = vi.fn()
+    const handler = createHotkeyChordHandler(
+      { key: 's', mod: true },
+      callback,
+      {
+        platform: 'mac',
+      },
+    )
+    const event = createKeyboardEvent('s', { metaKey: true })
+    handler(event)
+    expect(callback).toHaveBeenCalledWith(
+      event,
+      expect.objectContaining({ kind: 'chord', hotkey: 'Mod+S' }),
+    )
+  })
+
   it('should call callback with event and context when hotkey matches', () => {
     const callback = vi.fn()
     const handler = createHotkeyChordHandler('Mod+S', callback, {

@@ -1,5 +1,110 @@
 # @tanstack/solid-hotkeys-devtools
 
+## 0.14.16
+
+### Patch Changes
+
+- Updated dependencies [[`2df4f17`](https://github.com/TanStack/hotkeys/commit/2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc)]:
+  - @tanstack/hotkeys-devtools@1.14.0
+
+## 0.14.15
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tanstack/hotkeys-devtools@1.13.10
+
+## 0.14.14
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tanstack/hotkeys-devtools@1.13.9
+
+## 0.14.13
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tanstack/hotkeys-devtools@1.13.8
+
+## 0.14.12
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tanstack/hotkeys-devtools@1.13.7
+
+## 0.14.11
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tanstack/hotkeys-devtools@1.13.6
+
+## 0.14.10
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tanstack/hotkeys-devtools@1.13.5
+
+## 0.14.9
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tanstack/hotkeys-devtools@1.13.4
+
+## 0.14.8
+
+### Patch Changes
+
+- Updated dependencies [[`60066c8`](https://github.com/TanStack/hotkeys/commit/60066c890a0f6f316082503c4daad56f891357bf)]:
+  - @tanstack/hotkeys-devtools@1.13.3
+
+## 0.14.7
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tanstack/hotkeys-devtools@1.13.2
+
+## 0.14.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tanstack/hotkeys-devtools@1.13.1
+
+## 0.14.5
+
+### Patch Changes
+
+- Updated dependencies [[`2bfc5f1`](https://github.com/TanStack/hotkeys/commit/2bfc5f11dae08c4f996cf761db1bfc8db8caf6a8)]:
+  - @tanstack/hotkeys-devtools@1.13.0
+
+## 0.14.4
+
+### Patch Changes
+
+- Updated dependencies [[`f9fc17f`](https://github.com/TanStack/hotkeys/commit/f9fc17f0bbb537e70119ec81cec5d3d94294aa8e)]:
+  - @tanstack/hotkeys-devtools@1.12.4
+
+## 0.14.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tanstack/hotkeys-devtools@1.12.3
+
+## 0.14.2
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tanstack/hotkeys-devtools@1.12.2
+
 ## 0.14.1
 
 ### Patch Changes

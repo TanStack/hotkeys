@@ -1,4 +1,5 @@
 import { splitChordParts } from './_chord'
+import { INITIAL_RECORDER_STATE } from './_constants'
 import { isTypingEvent } from './_event-target'
 import { resolveMaybeGetter } from './_getter'
 import { isModifierPress, normalizeKeyboardEvent } from './_keyboard-event'
@@ -8,6 +9,7 @@ import {
   beginRecording,
   captureRecordingEvent,
   endRecording,
+  stopRecordingRelease,
 } from './_recording-guard'
 import { createStore } from './_store'
 import { findHotkeyConflicts } from './conflicts'
@@ -27,26 +29,35 @@ import type { HotkeyPlatform } from './platform'
 /**
  * How the recorder writes the pressed key:
  *
- * - `'auto'` (default): by name when the press has one, such as `Mod+S` or
- *   `Shift+Enter`, and by physical code otherwise, such as `Alt+[Digit1]` for
- *   macOS Option+1. The result reads like a hotkey written by hand, so it
- *   compares equal to one, and its label follows the user's keyboard layout.
- *   Recorded by code: Shift or macOS Option with a digit or a symbol, dead
- *   keys and the numpad.
+ * - `'auto'` (default): by what the press typed, written as by hand, such as
+ *   `Mod+S`, `Shift+Enter`, `?` for Shift+/ and `@` for German AltGr+Q. The
+ *   result compares equal to a hotkey written by hand, and its label follows
+ *   the user's keyboard layout. With Control, Command or Alt, a digit-row key
+ *   records its digit (AZERTY Ctrl+& is `Mod+1`). Recorded by code: macOS
+ *   Option with a symbol, such as `Alt+[Slash]`, dead keys, the numpad digits
+ *   and decimal key, and Shift with a numpad operator.
  * - `'code'`: always by physical code, such as `Mod+[KeyS]`. The hotkey names
  *   a position on the keyboard, whatever that key types.
- * - `'key'`: always by the character or key name the press produced, such as
+ * - `'key'`: by the character or key name the press produced, such as
  *   `Alt+ß` for macOS Option+S.
+ *
+ * `'auto'` and `'key'` never write Shift with a symbol, which the types
+ * reject: Shift+/ records `?`. Where the symbol alone wouldn't fire on the
+ * press, or macOS Command may have reported the unshifted character, they
+ * record the key's position instead: Dvorak Cmd+Shift+/ records
+ * `Mod+Shift+[BracketLeft]`.
  */
 export type RecorderKeyMode = 'auto' | 'code' | 'key'
 
 /**
  * Why the recorder rejected a key press or a recording:
  *
- * - `'alt-graph'`: AltGr was held. Only `recordBy: 'key'` records AltGr
- *   presses, as the characters AltGr types. It still rejects AltGr that typed
- *   nothing new, such as AltGr+Home on Linux, because no hotkey matches that
- *   press.
+ * - `'alt-graph'`: AltGr was held and typed nothing the mode can record:
+ *   recording by code rejects every AltGr press, `'auto'` rejects a dead key,
+ *   and both `'auto'` and `'key'` reject AltGr that typed nothing new, such
+ *   as AltGr+Home on Linux, because no hotkey matches that press. On
+ *   Windows, AltGr with a key it doesn't change counts as Control+Alt, which
+ *   no mode rejects: AltGr+Home records `Mod+Alt+Home`, or `Mod+Alt+[Home]` by code.
  * - `'missing-code'`: the event has no usable physical key code. Recording by
  *   code always needs one. `recordBy: 'auto'` records what the press typed
  *   instead, and rejects only a press that typed nothing it can record.
@@ -89,6 +100,12 @@ export interface HotkeyChordRecorderValidationContext {
   event: KeyboardEvent
   /** The chord with `Mod` resolved for the recorder's platform. */
   parsedChord: ParsedHotkeyChord
+  /**
+   * The platform the chord was recorded on. `Control` recorded on macOS and
+   * `Meta` recorded elsewhere mean other keys on the other platforms, so
+   * store it with the hotkey if users sync bindings across machines.
+   */
+  platform: HotkeyPlatform
 }
 
 /** Validation context for a recorded sequence. */
@@ -98,6 +115,8 @@ export interface HotkeySequenceRecorderValidationContext {
   events: ReadonlyArray<KeyboardEvent>
   /** Each step with `Mod` resolved for the recorder's platform. */
   parsedSequence: Array<ParsedHotkeyChord>
+  /** The platform the sequence was recorded on. */
+  platform: HotkeyPlatform
 }
 
 /**
@@ -137,8 +156,26 @@ export interface HotkeyRecorderActions {
 export type HotkeyRecorderCommitKeys = 'enter' | 'none'
 
 interface HotkeyRecorderBaseOptions extends RecorderOptions {
-  /** Optional callback when recording is cancelled: Escape, or Tab without `recordTab` */
+  /**
+   * Optional callback when recording is cancelled: Escape without modifiers,
+   * Tab without `recordTab`, or the window losing focus with `cancelOnBlur`
+   */
   onCancel?: () => void
+  /**
+   * Whether to cancel recording when the window loses focus, as when the user
+   * switches apps or tabs, opens browser devtools, or clicks into an iframe.
+   * Keys pressed elsewhere never reach the page. Focus moving to another
+   * element on the page doesn't cancel. Default: true
+   */
+  cancelOnBlur?: boolean
+  /**
+   * The window to record key presses in, or its document, such as a
+   * Picture-in-Picture window that holds the recorder's button. Recording
+   * listens only there, and `cancelOnBlur` follows that window. Closing the
+   * window cancels, and a closed window doesn't start recording. Read when
+   * recording starts. Default: the page's `window`
+   */
+  target?: Window | Document | null
   /**
    * Optional callback when the recording is cleared: Backspace/Delete with no
    * modifiers and no recorded steps
@@ -147,7 +184,8 @@ interface HotkeyRecorderBaseOptions extends RecorderOptions {
   /**
    * Whether to ignore keyboard events from input-like elements (text inputs,
    * textarea, select, contenteditable) while recording. When true, typing in
-   * inputs passes through normally (Escape still cancels). Defaults to true.
+   * inputs passes through normally, and so does Escape with a modifier.
+   * Escape alone still cancels. Defaults to true.
    */
   ignoreInputs?: boolean
   /**
@@ -221,12 +259,6 @@ type ResolvedRecorderOptions = HotkeyRecorderBaseOptions & {
   idleTimeoutMs?: number
 }
 
-const initialState: HotkeyRecorderState = {
-  isRecording: false,
-  steps: [],
-  recordedHotkey: null,
-}
-
 /**
  * Framework-agnostic class for recording keyboard shortcuts.
  *
@@ -234,8 +266,10 @@ const initialState: HotkeyRecorderState = {
  * `maxSteps`, each chord adds a step; the recording commits on Enter (unless
  * `commitKeys: 'none'`), after `idleTimeoutMs`, or when it reaches `maxSteps`.
  * Backspace/Delete removes the last step, and on an empty recording calls
- * `onClear`. Escape cancels. Tab and Shift+Tab cancel and move focus unless
- * `recordTab` is true. A one-step result is a chord string.
+ * `onClear`. Escape cancels, and Escape with a modifier, such as Mod+Escape,
+ * is recorded. Tab and Shift+Tab cancel and move focus unless
+ * `recordTab` is true. The window losing focus cancels unless `cancelOnBlur`
+ * is false. A one-step result is a chord string.
  *
  * State Management:
  * - Uses TanStack Store for reactive state management
@@ -263,15 +297,25 @@ const initialState: HotkeyRecorderState = {
  * ```
  */
 export class HotkeyRecorder {
-  readonly store: Store<HotkeyRecorderState> =
-    createStore<HotkeyRecorderState>(initialState)
+  readonly store: Store<HotkeyRecorderState> = createStore<HotkeyRecorderState>(
+    INITIAL_RECORDER_STATE,
+  )
 
   #keydownHandler: ((event: KeyboardEvent) => void) | null = null
+  /** The window the current recording listens in. */
+  #view: Window | null = null
   #optionsSource: MaybeGetter<HotkeyRecorderOptions>
   #optionOverrides: Partial<ResolvedRecorderOptions> = {}
   #platform: HotkeyPlatform
   #events: Array<KeyboardEvent> = []
   #idleTimer: ReturnType<typeof setTimeout> | null = null
+  // Switching apps or tabs blurs the window
+  #blurHandler = () => {
+    if (this.#options.cancelOnBlur !== false) this.cancel()
+  }
+
+  // A closed window can't send the keys that would end the recording.
+  #closeHandler = () => this.cancel()
 
   get #options(): ResolvedRecorderOptions {
     return {
@@ -334,9 +378,22 @@ export class HotkeyRecorder {
       return
     }
 
+    const { target } = this.#options
+    const view = !target
+      ? window
+      : 'document' in target
+        ? target
+        : target.defaultView
+    // A closed window, or a document without one, sends no key events.
+    if (!view || view.closed) return
     // Ending a recording cleared its idle timer and events
-    beginRecording(this)
-    this.store.setState(() => ({ ...initialState, isRecording: true }))
+    beginRecording(this, view)
+    // After beginRecording: another recorder's onCancel can stop this one
+    this.#view = view
+    this.store.setState(() => ({
+      ...INITIAL_RECORDER_STATE,
+      isRecording: true,
+    }))
 
     const handler = (event: KeyboardEvent) => {
       // Ending the recording removes this listener, but happy-dom still runs a
@@ -345,19 +402,29 @@ export class HotkeyRecorder {
         return
       }
 
+      const platform = this.#options.platform ?? this.#platform
+      const normalized = normalizeKeyboardEvent(event, platform)
+      // Normalized flags include AltGr reported as Control+Alt on Windows.
+      const unmodified =
+        !normalized.ctrl &&
+        !normalized.shift &&
+        !normalized.alt &&
+        !normalized.meta &&
+        !normalized.altGraph
+      // Escape alone cancels, even from a text field. With a modifier, such
+      // as Mod+Escape, it's a chord to record like any other.
+      const cancels = event.key === 'Escape' && unmodified
+
       // If ignoreInputs is enabled (default) and focus is in a text field,
       // let the event pass through so the user can type normally. Buttons
       // don't count: focus often stays on the button that started recording.
-      // Escape is the exception — it should always cancel recording.
       if (
         this.#options.ignoreInputs !== false &&
-        event.key !== 'Escape' &&
-        isTypingEvent(event, document)
+        !cancels &&
+        isTypingEvent(event, view.document)
       )
         return
 
-      const platform = this.#options.platform ?? this.#platform
-      const normalized = normalizeKeyboardEvent(event, platform)
       if (normalized.isComposing) return
       captureRecordingEvent(event)
       // Tab and Shift+Tab leave the recorder: the browser moves focus, and
@@ -375,20 +442,14 @@ export class HotkeyRecorder {
       }
       event.preventDefault()
       event.stopPropagation()
+      // A repeat continues a press the page may have seen begin.
       if (event.repeat) return
+      stopRecordingRelease(event)
 
-      if (event.key === 'Escape') {
+      if (cancels) {
         this.cancel()
         return
       }
-
-      // Normalized flags include AltGr reported as Control+Alt on Windows.
-      const unmodified =
-        !normalized.ctrl &&
-        !normalized.shift &&
-        !normalized.alt &&
-        !normalized.meta &&
-        !normalized.altGraph
       const multiStep = this.#maxSteps > 1
 
       // Backspace/Delete removes the last step, or clears an empty recording
@@ -445,7 +506,12 @@ export class HotkeyRecorder {
     }
 
     this.#keydownHandler = handler
-    listen(document, 'keydown', handler as EventListener, true)
+    // Window capture runs before page listeners on the document and below, so
+    // a dialog's Escape listener doesn't close it while recording. A listener
+    // that started this recording during a key press doesn't see that press.
+    listen(view, 'keydown', handler as EventListener, true)
+    view.addEventListener('blur', this.#blurHandler)
+    view.addEventListener('pagehide', this.#closeHandler)
   }
 
   /**
@@ -481,8 +547,14 @@ export class HotkeyRecorder {
             kind: 'chord',
             event: this.#events[this.#events.length - 1]!,
             parsedChord: parsedSequence[0]!,
+            platform,
           }
-        : { kind: 'sequence', events: [...this.#events], parsedSequence }
+        : {
+            kind: 'sequence',
+            events: [...this.#events],
+            parsedSequence,
+            platform,
+          }
     const accepted = options.validate?.(hotkey, context)
     if (accepted !== undefined && accepted !== true) {
       rejectAndKeepRecording({
@@ -522,10 +594,13 @@ export class HotkeyRecorder {
     this.#clearIdleTimer()
     // Without a document, start() never added a listener
     if (this.#keydownHandler) {
-      document.removeEventListener('keydown', this.#keydownHandler, true)
+      this.#view?.removeEventListener('keydown', this.#keydownHandler, true)
+      this.#view?.removeEventListener('blur', this.#blurHandler)
+      this.#view?.removeEventListener('pagehide', this.#closeHandler)
       this.#keydownHandler = null
     }
-    this.store.setState(() => ({ ...initialState, recordedHotkey }))
+    this.#view = null
+    this.store.setState(() => ({ ...INITIAL_RECORDER_STATE, recordedHotkey }))
   }
 
   /**
@@ -544,6 +619,8 @@ export class HotkeyRecorder {
    * the onCancel callback if provided.
    */
   cancel(): void {
+    // Nothing to cancel while idle, so the last recorded hotkey stays.
+    if (!this.store.state.isRecording) return
     this.#finish(null)
     this.#options.onCancel?.()
   }

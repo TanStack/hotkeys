@@ -1,4 +1,3 @@
-import { triggerRegistration } from '../_trigger'
 import { useStyles } from '../styles/use-styles'
 import type { HotkeyRegistrationView } from '@tanstack/hotkeys'
 
@@ -9,13 +8,14 @@ type ActionButtonsProps = {
 export function ActionButtons(props: ActionButtonsProps) {
   const styles = useStyles()
 
-  const handleTrigger = () => {
-    triggerRegistration(props.registration.id)
-  }
-
   return (
     <div class={styles().actionsRow}>
-      <button class={styles().actionButton} onMouseDown={handleTrigger}>
+      {/* trigger() checks `enabled` itself, including a getter whose result
+          changed since this view was made, and does nothing while disabled. */}
+      <button
+        class={styles().actionButton}
+        onMouseDown={() => props.registration.trigger()}
+      >
         <span class={styles().actionDotGreen} />
         Trigger
       </button>

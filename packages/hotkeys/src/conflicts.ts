@@ -8,7 +8,7 @@ import { detectPlatform } from './platform'
 import type { HotkeyRegistrationView } from './hotkey-manager'
 import type {
   HotkeyEventType,
-  RegisterableHotkey,
+  RegisterableChordOrSequence,
   RegisterableHotkeyChord,
   Target,
 } from './hotkey.types'
@@ -52,7 +52,7 @@ function targetsOverlap(a: Target, b: Target): boolean {
  * discover unmounted handlers, external listeners, or other keyboard layouts.
  */
 export function findHotkeyConflicts(
-  candidate: RegisterableHotkey,
+  candidate: RegisterableChordOrSequence,
   options: HotkeyConflictOptions = {},
 ): Array<HotkeyConflict> {
   const steps = hotkeySteps(candidate)
@@ -69,7 +69,7 @@ export function findHotkeyConflicts(
     bindings: ReadonlyArray<RegisterableHotkeyChord>,
   ) => {
     if (
-      (!options.includeDisabled && registration.options.enabled === false) ||
+      (!options.includeDisabled && registration.status === 'disabled') ||
       (registration.options.eventType ?? 'keydown') !==
         (options.eventType ?? 'keydown') ||
       options.excludeIds?.includes(registration.id) ||

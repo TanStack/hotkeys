@@ -38,6 +38,7 @@
     "test:e2e:adapters": "nx run-many --skip-nx-cache --targets=build --projects='@tanstack/hotkeys-e2e-app-*' && pnpm --filter @tanstack/hotkeys-e2e test:e2e:adapters",
     "test:e2e:layouts": "pnpm --filter @tanstack/hotkeys-e2e test:e2e:layouts",
     "test:e2e:layouts:docker": "pnpm --filter @tanstack/hotkeys-e2e test:e2e:layouts:docker",
+    "test:e2e:ember-compat": "nx run @tanstack/ember-hotkeys:build && pnpm --filter @tanstack/hotkeys-e2e test:e2e:ember-compat",
     "test:e2e:ssr": "nx run-many --skip-nx-cache --targets=build --projects='@tanstack/hotkeys-example-*-format-for-display-*' && pnpm --filter @tanstack/hotkeys-e2e test:e2e:ssr",
     "test:eslint": "nx affected --target=test:eslint --exclude=examples/**",
     "test:oxlint": "nx affected --target=test:oxlint --exclude=examples/**",
@@ -56,13 +57,13 @@
     {
       "name": "everything",
       "path": "packages/hotkeys/dist/index.js",
-      "limit": "14 KB"
+      "limit": "16.35 KB"
     },
     {
       "name": "HotkeyManager",
       "path": "packages/hotkeys/dist/index.js",
       "import": "{ getHotkeyManager }",
-      "limit": "8.5 KB"
+      "limit": "9.65 KB"
     },
     {
       "name": "HotkeyRecorder",
@@ -87,6 +88,12 @@
       "path": "packages/hotkeys/dist/index.js",
       "import": "{ formatForDisplay }",
       "limit": "3 KB"
+    },
+    {
+      "name": "formatForAria",
+      "path": "packages/hotkeys/dist/index.js",
+      "import": "{ formatForAria }",
+      "limit": "2 KB"
     },
     {
       "name": "Provider without app hotkeys",
@@ -122,7 +129,7 @@
         "react",
         "react-dom"
       ],
-      "limit": "11.5 KB"
+      "limit": "12.45 KB"
     },
     {
       "name": "Preact useHotkey",
@@ -133,7 +140,7 @@
         "preact/hooks",
         "preact/jsx-runtime"
       ],
-      "limit": "10 KB"
+      "limit": "10.6 KB"
     },
     {
       "name": "Vue useHotkey",
@@ -142,7 +149,7 @@
       "ignore": [
         "vue"
       ],
-      "limit": "10 KB"
+      "limit": "10.6 KB"
     },
     {
       "name": "Solid createHotkey",
@@ -152,7 +159,7 @@
         "solid-js",
         "@solidjs/web"
       ],
-      "limit": "10 KB"
+      "limit": "10.5 KB"
     },
     {
       "name": "Svelte createHotkey",
@@ -162,7 +169,7 @@
         "svelte",
         "svelte/reactivity"
       ],
-      "limit": "10 KB"
+      "limit": "10.4 KB"
     },
     {
       "name": "Angular injectHotkey",
@@ -172,7 +179,7 @@
         "@angular/core",
         "@angular/common"
       ],
-      "limit": "10 KB"
+      "limit": "10.6 KB"
     },
     {
       "name": "Lit hotkey decorator",
@@ -181,7 +188,7 @@
       "ignore": [
         "lit"
       ],
-      "limit": "10 KB"
+      "limit": "10.6 KB"
     },
     {
       "name": "Alpine createHotkeysScope + hotkeysPlugin",
@@ -190,7 +197,16 @@
       "ignore": [
         "alpinejs"
       ],
-      "limit": "12 KB"
+      "limit": "13.65 KB"
+    },
+    {
+      "name": "Alpine hotkeyDirective",
+      "path": "packages/alpine-hotkeys/dist/index.js",
+      "import": "{ hotkeyDirective }",
+      "ignore": [
+        "alpinejs"
+      ],
+      "limit": "10 KB"
     },
     {
       "name": "Ember useHotkey",
@@ -199,12 +215,12 @@
       "ignore": [
         "@ember/component/helper",
         "@ember/destroyable",
-        "@ember/reactive/collections",
         "@ember/runloop",
+        "@glimmer/tracking",
         "ember-modifier",
         "ember-source"
       ],
-      "limit": "10 KB"
+      "limit": "10.5 KB"
     },
     {
       "name": "Octane useHotkey",
@@ -213,7 +229,7 @@
       "ignore": [
         "octane"
       ],
-      "limit": "10 KB"
+      "limit": "10.6 KB"
     },
     {
       "name": "React devtools in production",

@@ -16,7 +16,7 @@ Defined in: [HotkeysProvider.tsx:57](https://github.com/TanStack/hotkeys/blob/ma
 ### appHotkeys?
 
 ```ts
-optional appHotkeys?: Readonly<Record<string, AppHotkey<string, HotkeyChord | HotkeySequence | null>>>;
+optional appHotkeys?: Readonly<Record<string, AppHotkey<string, AppHotkeyBinding>>>;
 ```
 
 Defined in: [HotkeysProvider.tsx:64](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/HotkeysProvider.tsx#L64)
@@ -41,7 +41,7 @@ Defined in: [HotkeysProvider.tsx:58](https://github.com/TanStack/hotkeys/blob/ma
 
 ```ts
 optional customHotkeys?: 
-  | CustomHotkeys<Readonly<Record<string, AppHotkey<string, HotkeyChord | HotkeySequence | null>>>>
+  | CustomHotkeys<Readonly<Record<string, AppHotkey<string, AppHotkeyBinding>>>>
   | null;
 ```
 

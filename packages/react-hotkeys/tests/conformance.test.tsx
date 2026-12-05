@@ -4,6 +4,7 @@ import { act, cleanup, render } from '@testing-library/react'
 import React, { useRef } from 'react'
 import {
   HotkeysProvider,
+  useFormatForAria,
   useFormatForDisplay,
   useHeldKeyCodes,
   useHeldKeys,
@@ -13,10 +14,13 @@ import {
   useHotkeyRegistrations,
   useHotkeys,
   useKeyHold,
+  useKeyLockState,
 } from '../src'
 import type {
   HotkeyRegistrationView,
   IndividualKey,
+  LockKey,
+  formatForAria,
   formatForDisplay,
 } from '@tanstack/hotkeys'
 import type {
@@ -125,6 +129,11 @@ function HeldKeysView({ watch }: { watch: IndividualKey }) {
   )
 }
 
+function KeyLockStateView({ watch }: { watch: LockKey }) {
+  const value = useKeyLockState(watch)
+  return <output data-testid="lock">{JSON.stringify(value)}</output>
+}
+
 function RegistrationsView({
   onValue,
 }: {
@@ -153,6 +162,15 @@ const harness: ConformanceHarness = {
       codes: () => JSON.parse(text('codes')),
       held: () => text('held') === 'true',
       setKey: (key) => view.rerender(<HeldKeysView watch={key} />),
+      unmount: () => view.unmount(),
+    }
+  },
+
+  mountKeyLockState(watch) {
+    const view = render(<KeyLockStateView watch={watch} />)
+    return {
+      value: () => JSON.parse(view.getByTestId('lock').textContent ?? ''),
+      setKey: (key) => view.rerender(<KeyLockStateView watch={key} />),
       unmount: () => view.unmount(),
     }
   },
@@ -225,8 +243,10 @@ const harness: ConformanceHarness = {
 
   mountFormat({ platform }) {
     let format!: typeof formatForDisplay
+    let formatAria!: typeof formatForAria
     function FormatView() {
       format = useFormatForDisplay()
+      formatAria = useFormatForAria()
       return null
     }
     const view = render(
@@ -236,6 +256,7 @@ const harness: ConformanceHarness = {
     )
     return {
       format: (hotkey, formatOptions) => format(hotkey, formatOptions ?? {}),
+      formatAria: (hotkey, options) => formatAria(hotkey, options),
       unmount: () => view.unmount(),
     }
   },

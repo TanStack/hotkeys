@@ -64,7 +64,7 @@ test.describe('recorder', () => {
     expect(await hk.firedNames()).toEqual(['recorded'])
   })
 
-  test('records Shift with a symbol by physical key and the result fires', async ({
+  test('records Shift with a symbol as the character it typed and the result fires', async ({
     page,
     harness,
   }) => {
@@ -72,9 +72,27 @@ test.describe('recorder', () => {
     await hk.call('startRecorder')
     await page.keyboard.press('Shift+Slash')
     const { recorded } = await hk.call('recorderState')
-    expect(recorded).toBe('Shift+[Slash]')
-    await hk.register('recorded', recorded as 'Shift+[Slash]')
+    expect(recorded).toBe('?')
+    await hk.register('recorded', recorded as '?')
     await page.keyboard.press('Shift+Slash')
+    expect(await hk.firedNames()).toEqual(['recorded'])
+  })
+
+  // Windows and Linux report `?` for Ctrl+Shift+/. A US Mac reports `/` with
+  // Command, and Playwright on a Mac host reports `?`, as French macOS does.
+  // macOS reports `?` with Command only when Shift typed it, so every one of
+  // these records `Mod+?`.
+  test('records Mod+Shift with a symbol as typed', async ({
+    page,
+    harness,
+  }) => {
+    const hk = await harness()
+    await hk.call('startRecorder')
+    await page.keyboard.press(`${hk.mod}+Shift+Slash`)
+    const { recorded } = await hk.call('recorderState')
+    expect(recorded).toBe('Mod+?')
+    await hk.register('recorded', recorded as 'Mod+?')
+    await page.keyboard.press(`${hk.mod}+Shift+Slash`)
     expect(await hk.firedNames()).toEqual(['recorded'])
   })
 
@@ -89,7 +107,8 @@ test.describe('recorder', () => {
     const hk = await harness()
     await hk.call('startRecorder', { recordBy: 'key' })
     await page.keyboard.press('Shift+Slash')
-    expect((await hk.call('recorderState')).recorded).toBe('Shift+?')
+    // Shift can't go with a symbol, so it records the symbol alone
+    expect((await hk.call('recorderState')).recorded).toBe('?')
   })
 
   test('records a sequence and commits on Enter', async ({ page, harness }) => {
@@ -195,5 +214,37 @@ test.describe('recorder', () => {
       recorded: undefined,
       isRecording: true,
     })
+  })
+
+  // Escape cancels the recording and nothing else: a modal dialog stays open,
+  // and so does one whose library listens on the document in the capture
+  // phase, as Radix does, from before the recording started.
+  test('Escape cancels without closing a dialog', async ({ page, harness }) => {
+    const hk = await harness(
+      '<dialog id="native"><button id="inside">Record</button></dialog>',
+    )
+    await page.evaluate(() => {
+      const dialog = document.querySelector<HTMLDialogElement>('#native')!
+      dialog.showModal()
+      document.addEventListener(
+        'keydown',
+        (event) => {
+          if (event.key === 'Escape') {
+            document.body.dataset.libraryClosed = 'true'
+          }
+        },
+        true,
+      )
+    })
+    await page.focus('#inside')
+    await hk.call('startRecorder')
+    await page.keyboard.press('Escape')
+    expect((await hk.call('recorderState')).recorded).toBe('cancelled')
+    expect(
+      await page.evaluate(() => ({
+        open: document.querySelector<HTMLDialogElement>('#native')!.open,
+        libraryClosed: document.body.dataset.libraryClosed ?? 'false',
+      })),
+    ).toEqual({ open: true, libraryClosed: 'false' })
   })
 })

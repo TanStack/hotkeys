@@ -49,7 +49,7 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
 | 12  | A second copy of @tanstack/hotkeys                | MEDIUM   | src/_manager-ref.ts                 | —                                 |
 | 13  | Testing without a fixed platform                  | MEDIUM   | src/platform.ts, runtime probe      | —                                 |
 
-### app-hotkeys (8 failure modes)
+### app-hotkeys (11 failure modes)
 
 | #   | Mistake                                          | Priority | Source                             | Cross-skill?         |
 | --- | ------------------------------------------------ | -------- | ---------------------------------- | -------------------- |
@@ -61,6 +61,9 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
 | 6   | Sharing keys without declared scopes             | MEDIUM   | src/app-hotkeys.ts                 | —                    |
 | 7   | A recorder built from keydown events             | HIGH     | guides/custom-hotkey-recording.md  | —                    |
 | 8   | Rewriting recorded physical bindings             | MEDIUM   | sensible-defaults.md               | —                    |
+| 9   | A palette that keeps its own action map          | HIGH     | src/hotkey-manager.ts (trigger)    | hotkeys-core         |
+| 10  | Declaring a copy of a shared hotkey per page     | MEDIUM   | src/adapter.ts (call-site meta)    | —                    |
+| 11  | Splitting declarations with `satisfies`          | MEDIUM   | src/app-hotkeys.ts (nested define) | —                    |
 
 ### Framework skills
 
@@ -203,3 +206,33 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
 - **Source:** branch `feat/keyboard-layout-labels`. Each adapter's label primitive is now the documented way to format every label in component code, not only in server-rendered apps, because it fills in both the provider's platform and the user's keyboard layout. Each adapter exports a deprecated `formatForDisplay`, the core function, that points to the primitive. Lit gains `FormatForDisplayController` and Alpine gains a scope's `createFormatForDisplay()` and a scope `platform` option. Examples name the primitive's result `formatForDisplay`.
 - **Changes:** every framework skill's opening snippet and app hotkeys reference use the label primitive, its API table row says to use it for every label and that layout labels work only in Chromium browsers, the re-export sentence says the plain export is deprecated and is still the function to call outside a component, and the server rendering pitfall no longer recommends the plain function. `hotkeys-core` points label maps to the adapter's label primitive. The Angular skill's scope pitfall now says a label also activates a lazily created provider. `domain_map.yaml` and `skill_tree.yaml` are unchanged.
 - **Checks:** each adapter tests that its deprecated export is the core function; Lit and Alpine have a label primitive test file. `intent validate` passes. Not run: fresh-consumer sessions.
+
+### Source sync — 2026-11-27 — accessible shortcuts
+
+- **Source:** branch `feat/format-for-aria` from `d7e198df`. Core adds `formatForAria`, which formats a hotkey as an `aria-keyshortcuts` value, and each adapter has an ARIA formatter beside its label primitive, such as `useFormatForAria`, plus a deprecated plain `formatForAria` export like `formatForDisplay`. `HotkeyManager.suspendCharacterKeys()` and a `suspendCharacterKeys` provider option suspend character key shortcuts for WCAG 2.1.4, and suspended hotkeys report `'suspended'`. Each framework has a new Accessibility guide.
+- **Changes:** every framework skill gains an API table row for its ARIA formatter, which returns `undefined` while the hotkey can't fire, and says its plain `formatForAria` export is deprecated. The seven adapters with a provider list `suspendCharacterKeys` in the provider row and say it applies app-wide. `hotkeys-core` replaces the advice to pass `enabled` for WCAG 2.1.4 with `suspendCharacterKeys`, and gains rows for a hand-written `aria-keyshortcuts` value and a hand-written single-key off switch. `domain_map.yaml` and `skill_tree.yaml` are unchanged: no failure mode or scope decision moved.
+- **Checks:** `packages/hotkeys/tests/format-aria.test.ts` and `character-keys.test.ts` cover the formatter and the suspension; the shared conformance suite covers each adapter's ARIA formatter and provider option; each adapter tests that its deprecated export is the core function. `intent validate` passes. Not run: fresh-consumer sessions.
+
+### Source sync — 2026-11-29 — command palettes and enabled getters
+
+- **Source:** branch `feat/hotkey-trigger` from `7cf53a0c`. Registration views, registration handles, and `HotkeyManager` gain `trigger()`, which runs the registered callback without a key press with the key press's context, a synthetic event for the hotkey when none is passed, and only `enabled` checked. The devtools Trigger button uses it. App hotkey registrations accept call-site `meta`, merged over the declared meta for that registration only. `enabled` accepts a getter, read on each key press, on `trigger()`, and when views report `status`.
+- **Changes:** `app-hotkeys` gains two pitfalls: a command palette runs registrations with `view.trigger()` instead of keeping its own action map, and a shared hotkey gets a page-specific name with call-site `meta` instead of a copy per page. `hotkeys-core` gains a table row for a palette that copies each shortcut's action. `references/scopes.md` describes `'disabled'` for getters. `domain_map.yaml` records both failure modes. Framework skills are unchanged: none claims `meta` comes only from the declaration, and Vue already resolves a getter `enabled` as a reactive source. `skill_tree.yaml` is unchanged.
+- **Checks:** `packages/hotkeys/tests/trigger.test.ts` covers `trigger()`, getters, and the meta merge; React and Preact app hotkey tests cover call-site meta through an adapter. `intent validate` passes. Not run: fresh-consumer sessions.
+
+### Source sync — 2026-11-29 — app hotkeys split across files
+
+- **Source:** branch `feat/nested-app-hotkeys` from `00217cf3`. `defineAppHotkeys` accepts the app hotkeys of another `defineAppHotkeys` call. Spread-in entries keep their id and the kind of their default, and skip the option check that their own call already ran. An entry that replaces a spread-in `hotkey` or `options` is checked like any other declaration. Types only; no runtime change.
+- **Changes:** `app-hotkeys` gains a pitfall: split a large catalog with nested `defineAppHotkeys` calls instead of `as const satisfies Record<string, AppHotkeyInput>`, which defers the kind-specific option check to the final call. Every framework's `app-hotkeys.md` guide gains a "Split declarations across files" section. `domain_map.yaml` records the failure mode. Framework skills and `skill_tree.yaml` are unchanged: no framework skill shows split declarations.
+- **Checks:** `packages/hotkeys/tests/app-hotkeys.test.ts` covers spread-in types, a renamed entry, and option errors beside spread-in entries; `app-hotkeys-type-performance.test.ts` spreads 100 entries. `intent validate` passes. Not run: fresh-consumer sessions.
+
+### Source sync — 2026-11-29 — defineAppHotkeys editor speed
+
+- **Source:** branch `perf/define-app-hotkeys-editor` from `33e0b46f`. `defineAppHotkeys` infers declarations against `AppHotkeyDeclaration`, which names no hotkey union, and checks each hotkey once the declarations are inferred. Typing in a 300-entry call drops from about 2 seconds per keystroke to about 0.25 seconds, with the same errors and suggestions. Completions list only the current text once it forms a chord, such as `'M'`. A generic lookup such as `typeof appHotkeys[TId]` over spread-in app hotkeys no longer fails with TS2590. A union of declaration objects no longer type-checks.
+- **Changes:** none to skills or `domain_map.yaml`. No skill shows a union of declaration objects, and the `app-hotkeys` pitfall about nested `defineAppHotkeys` calls stays accurate. `skill_tree.yaml` is unchanged.
+- **Checks:** `packages/hotkeys/tests/app-hotkeys-editor-latency.test.ts` compares editor latency with `as const satisfies`; `app-hotkeys-type-performance.test.ts` covers the generic lookup. `intent validate` passes. Not run: fresh-consumer sessions.
+
+### Source sync — 2026-12-03 — labels on right-to-left pages
+
+- **Source:** branch `feat-format-isolate-rtl` from `4a4ed455`. `formatForDisplay` gains an `isolate` option that wraps the label, and each step of a sequence, in U+2066 and U+2069. On a page with `dir="rtl"`, the browser displays a label that starts or ends with a symbol or punctuation in reverse order and mirrors brackets, so `Ctrl+[` displays as `]+Ctrl`. The option is off by default, so existing labels are unchanged.
+- **Changes:** `hotkeys-core` gains a pitfall: set `dir="ltr"` on a label's element, pass `isolate: true` where the label is part of a longer string, and don't use `<bdi>`. Every framework's `formatting-display.md` and `accessibility.md` guide gains a "Keep labels in order on right-to-left pages" section. `domain_map.yaml` records the failure mode. Framework skills and `skill_tree.yaml` are unchanged: the pitfall is the same in every framework, and the adapters pass the option through to the core function.
+- **Checks:** `packages/hotkeys/tests/format.test.ts` covers the option for chords, sequences, an empty sequence, and `parts: true`. Painted order of 28 labels read in Chromium, Firefox, and WebKit on a `dir="rtl"` page: 8 in written order as returned, 27 with `dir="ltr"` on the `<kbd>`, 28 with `isolate: true`, and 28 as `inline-block` keycaps in a `dir="ltr"` wrapper. `intent validate` passes. Not run: fresh-consumer sessions.

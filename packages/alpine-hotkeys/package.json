@@ -1,6 +1,6 @@
 {
   "name": "@tanstack/alpine-hotkeys",
-  "version": "0.15.4",
+  "version": "0.19.0",
   "description": "Alpine adapter for TanStack Hotkeys",
   "author": "Tanner Linsley",
   "license": "MIT",
@@ -50,6 +50,8 @@
     "@tanstack/hotkeys": "workspace:*"
   },
   "devDependencies": {
+    "@alpinejs/csp": "3.17.5",
+    "@alpinejs/morph": "3.17.5",
     "@tanstack/hotkeys-test-utils": "workspace:*",
     "@types/alpinejs": "^3.17.0",
     "alpinejs": "^3.17.5"

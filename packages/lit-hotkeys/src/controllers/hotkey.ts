@@ -8,14 +8,19 @@ import { isServer } from './_server'
 import type {
   AppHotkey,
   HotkeyCallback,
+  HotkeyCallbackContext,
+  IfTypeParameter,
+  KnownHotkey,
   MaybeGetter,
   RegisterableHotkey,
   Target,
 } from '@tanstack/hotkeys'
 import type {
   AdapterAppHotkeyOptions,
+  AdapterCallbackContextFor,
   AdapterChordOptions,
   AdapterCommonOptions,
+  AdapterHotkeyInput,
   AdapterHotkeyOptions,
   AdapterOptionsFor,
   AdapterSequenceOptions,
@@ -45,8 +50,10 @@ export type HotkeyControllerCommonOptions =
   AdapterCommonOptions<HotkeyControllerTarget>
 
 /** The options type for a hotkey: chord options for chords, sequence options for sequences. */
-export type HotkeyControllerOptionsFor<T extends RegisterableHotkey> =
-  AdapterOptionsFor<T, HotkeyControllerTarget>
+export type HotkeyControllerOptionsFor<T> = AdapterOptionsFor<
+  T,
+  HotkeyControllerTarget
+>
 
 /** Call-site options for an app hotkey, typed by its declared default kind. */
 export type AppHotkeyControllerOptions<T extends AppHotkey = AppHotkey> =
@@ -70,7 +77,9 @@ export type AppHotkeyControllerOptions<T extends AppHotkey = AppHotkey> =
  * }
  * ```
  */
-export class HotkeyController implements ReactiveController {
+export class HotkeyController<
+  const T extends AdapterHotkeyInput = AdapterHotkeyInput,
+> implements ReactiveController {
   private _bindings = createHotkeyBindings()
   private _connected = false
   private _boundCallback: HotkeyCallback
@@ -84,15 +93,23 @@ export class HotkeyController implements ReactiveController {
    */
   constructor(
     host: ReactiveControllerHost,
-    hotkey: MaybeGetter<AppHotkey | null | undefined>,
-    callback: HotkeyCallback,
-    options?: MaybeGetter<AppHotkeyControllerOptions>,
-  )
-  constructor(
-    host: ReactiveControllerHost,
-    hotkey: MaybeGetter<RegisterableHotkey | null | undefined>,
-    callback: HotkeyCallback,
-    options?: MaybeGetter<HotkeyControllerCommonOptions>,
+    hotkey: IfTypeParameter<
+      T,
+      MaybeGetter<T | null | undefined>,
+      KnownHotkey<T, MaybeGetter<T | null | undefined>>
+    >,
+    callback: HotkeyCallback<
+      IfTypeParameter<T, HotkeyCallbackContext, AdapterCallbackContextFor<T>>
+    >,
+    options?: IfTypeParameter<
+      T,
+      MaybeGetter<HotkeyControllerOptions>,
+      MaybeGetter<
+        [T] extends [AppHotkey]
+          ? AppHotkeyControllerOptions<Extract<T, AppHotkey>>
+          : HotkeyControllerOptionsFor<T>
+      >
+    >,
   )
   constructor(
     private _host: ReactiveControllerHost,

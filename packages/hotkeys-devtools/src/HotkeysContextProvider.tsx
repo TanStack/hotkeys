@@ -1,6 +1,7 @@
 import {
   HotkeyManager,
   KeyStateTracker,
+  detectPlatform,
   getKeyboardLayoutStore,
   loadKeyboardLayout,
   toHotkeyRegistrationView,
@@ -17,8 +18,10 @@ import { needsSequenceProgressClock } from './sequence-progress'
 import type {
   AppHotkeyListItem,
   AppHotkeysStore,
+  HotkeyPlatform,
   HotkeyRegistrationView,
   HotkeyScopesState,
+  KeyStateTrackerState,
   KeyboardLayoutMap,
 } from '@tanstack/hotkeys'
 import type { Accessor } from 'solid-js'
@@ -28,10 +31,14 @@ interface HotkeysDevtoolsContextType {
   registrations: Accessor<Array<HotkeyRegistrationView>>
   /** Declared app hotkeys from a framework provider, with live status. Empty without one. */
   appHotkeys: Accessor<Array<AppHotkeyListItem>>
+  /** The platform the app hotkeys store resolves hotkeys on. */
+  appHotkeysPlatform: Accessor<HotkeyPlatform>
   /** Active hotkey scopes. */
   scopes: Accessor<HotkeyScopesState>
   heldKeys: Accessor<Array<string>>
   heldCodes: Accessor<Record<string, string>>
+  /** Whether each lock key is on, or null while the browser hasn't reported it. */
+  keyLocks: Accessor<KeyStateTrackerState['locks']>
   /** Monotonic clock for sequence in-progress UI (updates while a sequence match is active). */
   sequenceProgressNow: Accessor<number>
   /** The browser's keyboard layout, or null where it reports none. */
@@ -41,9 +48,17 @@ interface HotkeysDevtoolsContextType {
 const HotkeysDevtoolsContext = createContext<HotkeysDevtoolsContextType>({
   registrations: () => [],
   appHotkeys: () => [],
-  scopes: () => ({ active: [], exclusive: null, allowed: [], suspended: [] }),
+  appHotkeysPlatform: detectPlatform,
+  scopes: () => ({
+    active: [],
+    exclusive: null,
+    allowed: [],
+    suspended: [],
+    characterKeysSuspended: false,
+  }),
   heldKeys: () => [],
   heldCodes: () => ({}),
+  keyLocks: () => ({ CapsLock: null, NumLock: null, ScrollLock: null }),
   sequenceProgressNow: () => Date.now(),
   keyboardLayout: () => null,
 })
@@ -76,6 +91,7 @@ export function HotkeysContextProvider(props: { children: any }) {
   const [heldCodes, setHeldCodes] = createSignal<Record<string, string>>(
     tracker.store.state.heldCodes,
   )
+  const [keyLocks, setKeyLocks] = createSignal(tracker.store.state.locks)
 
   // Subscribe to HotkeyManager registrations store
   onSettled(
@@ -128,6 +144,10 @@ export function HotkeysContextProvider(props: { children: any }) {
     appHotkeysVersion()
     return appHotkeysStore()?.getList(registrations()) ?? []
   })
+  const appHotkeysPlatform = createMemo(() => {
+    appHotkeysVersion()
+    return appHotkeysStore()?.platform ?? detectPlatform()
+  })
 
   // Subscribe to KeyStateTracker store
   onSettled(
@@ -135,6 +155,7 @@ export function HotkeysContextProvider(props: { children: any }) {
       tracker.store.subscribe(() => {
         setHeldKeys(tracker.store.state.heldKeys)
         setHeldCodes(tracker.store.state.heldCodes)
+        setKeyLocks(tracker.store.state.locks)
       }).unsubscribe,
   )
 
@@ -165,9 +186,11 @@ export function HotkeysContextProvider(props: { children: any }) {
       value={{
         registrations,
         appHotkeys,
+        appHotkeysPlatform,
         scopes,
         heldKeys,
         heldCodes,
+        keyLocks,
         sequenceProgressNow,
         keyboardLayout,
       }}

@@ -5,6 +5,7 @@ import {
 import { vitestRunner } from '@tanstack/hotkeys-test-utils/conformance/vitest'
 import { createApp, defineComponent, h, nextTick, ref, shallowRef } from 'vue'
 import { HotkeysProvider } from '../src/HotkeysProvider'
+import { useFormatForAria } from '../src/useFormatForAria'
 import { useFormatForDisplay } from '../src/useFormatForDisplay'
 import { useHeldKeyCodes } from '../src/useHeldKeyCodes'
 import { useHeldKeys } from '../src/useHeldKeys'
@@ -14,10 +15,13 @@ import { useHotkeyRecorder } from '../src/useHotkeyRecorder'
 import { useHotkeyRegistrations } from '../src/useHotkeyRegistrations'
 import { useHotkeys } from '../src/useHotkeys'
 import { useKeyHold } from '../src/useKeyHold'
+import { useKeyLockState } from '../src/useKeyLockState'
 import type {
   HotkeyRegistrationView,
   IndividualKey,
+  LockKey,
   RegisterableHotkey,
+  formatForAria,
   formatForDisplay,
 } from '@tanstack/hotkeys'
 import type {
@@ -143,6 +147,20 @@ const harness: ConformanceHarness = {
     }
   },
 
+  async mountKeyLockState(watch) {
+    const key = ref<LockKey>(watch)
+    const view = await render(() => {
+      const value = useKeyLockState(key)
+      return () =>
+        h('output', { 'data-testid': 'lock' }, JSON.stringify(value.value))
+    })
+    return {
+      value: () => JSON.parse(view.text('lock')),
+      setKey: (next) => settle(() => (key.value = next)),
+      unmount: view.unmount,
+    }
+  },
+
   async mountRegistrations() {
     let registrations!: Readonly<Ref<Array<HotkeyRegistrationView>>>
     const view = await render(() => {
@@ -220,9 +238,11 @@ const harness: ConformanceHarness = {
 
   async mountFormat({ platform }) {
     let format!: typeof formatForDisplay
+    let formatAria!: typeof formatForAria
     const Format = defineComponent({
       setup() {
         format = useFormatForDisplay()
+        formatAria = useFormatForAria()
         return () => null
       },
     })
@@ -232,6 +252,7 @@ const harness: ConformanceHarness = {
     )
     return {
       format: (hotkey, formatOptions) => format(hotkey, formatOptions ?? {}),
+      formatAria: (hotkey, options) => formatAria(hotkey, options),
       unmount: view.unmount,
     }
   },

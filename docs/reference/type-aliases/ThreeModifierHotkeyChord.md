@@ -7,14 +7,14 @@ title: ThreeModifierHotkeyChord
 
 ```ts
 type ThreeModifierHotkeyChord = 
-  | `Control+Alt+Shift+${Key}`
+  | `Control+Alt+Shift+${ShiftableKey}`
   | `Control+Alt+Meta+${Key}`
-  | `Control+Shift+Meta+${Key}`
-  | `Alt+Shift+Meta+${Key}`
-  | `Mod+Alt+Shift+${Key}`;
+  | `Control+Shift+Meta+${ShiftableKey}`
+  | `Alt+Shift+Meta+${ShiftableKey}`
+  | `Mod+Alt+Shift+${ShiftableKey}`;
 ```
 
-Defined in: [hotkey.types.ts:59](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L59)
+Defined in: [hotkey.types.ts:65](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L65)
 
 Three modifier + key combinations.
 

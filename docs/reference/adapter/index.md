@@ -15,12 +15,15 @@ title: "@tanstack/hotkeys"
 ## Type Aliases
 
 - [AdapterAppHotkeyOptions](type-aliases/AdapterAppHotkeyOptions.md)
+- [AdapterCallbackContextFor](type-aliases/AdapterCallbackContextFor.md)
 - [AdapterChordOptions](type-aliases/AdapterChordOptions.md)
 - [AdapterCommonOptions](type-aliases/AdapterCommonOptions.md)
 - [AdapterHotkeyDefinition](type-aliases/AdapterHotkeyDefinition.md)
+- [AdapterHotkeyInput](type-aliases/AdapterHotkeyInput.md)
 - [AdapterHotkeyOptions](type-aliases/AdapterHotkeyOptions.md)
 - [AdapterOptionsFor](type-aliases/AdapterOptionsFor.md)
 - [AdapterSequenceOptions](type-aliases/AdapterSequenceOptions.md)
+- [AdapterWrapperHotkey](type-aliases/AdapterWrapperHotkey.md)
 - [HotkeyBindingsCommonOptions](type-aliases/HotkeyBindingsCommonOptions.md)
 - [HotkeyDefinition](type-aliases/HotkeyDefinition.md)
 - [HotkeyRecorderDefaults](type-aliases/HotkeyRecorderDefaults.md)
@@ -31,9 +34,12 @@ title: "@tanstack/hotkeys"
 ## Functions
 
 - [activateHotkeysProviderScope](functions/activateHotkeysProviderScope.md)
+- [announceLiveHotkeys](functions/announceLiveHotkeys.md)
 - [bindCustomHotkeyActions](functions/bindCustomHotkeyActions.md)
+- [canHintedHotkeyFire](functions/canHintedHotkeyFire.md)
 - [createAppHotkeysStore](functions/createAppHotkeysStore.md)
 - [createFormatForDisplay](functions/createFormatForDisplay.md)
+- [createFormatter](functions/createFormatter.md)
 - [createHotkeyBindings](functions/createHotkeyBindings.md)
 - [createStore](functions/createStore.md)
 - [definedOptions](functions/definedOptions.md)
@@ -51,4 +57,5 @@ title: "@tanstack/hotkeys"
 - [resolveMaybeGetter](functions/resolveMaybeGetter.md)
 - [resolveRefTarget](functions/resolveRefTarget.md)
 - [subscribePublishedAppHotkeys](functions/subscribePublishedAppHotkeys.md)
+- [syncRecorderOptions](functions/syncRecorderOptions.md)
 - [withDefaults](functions/withDefaults.md)

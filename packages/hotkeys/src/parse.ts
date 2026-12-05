@@ -14,6 +14,7 @@ import type {
   HotkeySequence,
   ParsedHotkeyChord,
   RawHotkeyChord,
+  RegisterableChordOrSequence,
   RegisterableHotkey,
   RegisterableHotkeyChord,
   RegisterableHotkeySequence,
@@ -57,14 +58,16 @@ export function isHotkeySequence<T extends RegisterableHotkey>(
  * Collapses a one-step sequence to its chord without otherwise changing the hotkey.
  * Registration APIs treat `['Mod+S']` exactly like `'Mod+S'`.
  */
-export function simplifyHotkey<T extends RegisterableHotkey>(
+export function simplifyHotkey<T extends RegisterableChordOrSequence>(
   hotkey: T,
 ): T extends HotkeySequence
   ? Hotkey
   : T extends RegisterableHotkeySequence
-    ? RegisterableHotkey
+    ? RegisterableChordOrSequence
     : T
-export function simplifyHotkey(hotkey: RegisterableHotkey): RegisterableHotkey {
+export function simplifyHotkey(
+  hotkey: RegisterableChordOrSequence,
+): RegisterableChordOrSequence {
   return isHotkeySequence(hotkey) && hotkey.length === 1 ? hotkey[0]! : hotkey
 }
 

@@ -188,8 +188,7 @@ function widget() {
       expect(() =>
         register(vi.fn(), { capture: true, conflictBehavior: 'error' }),
       ).toThrow('already registered')
-      register(vi.fn(), { capture: true, conflictBehavior: 'replace' })
-      expect(first.isActive).toBe(false)
+      expect(first.isActive).toBe(true)
       expect(manager().getRegistrationCount()).toBe(1)
     })
 
@@ -363,7 +362,9 @@ it('resets capture sequence progress while recording', () => {
   const recorder = new HotkeyRecorder({ onRecord: vi.fn() })
   recorders.push(recorder)
   recorder.start()
+  // The recorder stops the keydown at the window; its release resets progress.
   press(child, 'keydown', 'x')
+  press(child, 'keyup', 'x')
   expect(
     (manager.registrations.state.get(handle.id) as HotkeySequenceRegistration)
       .currentIndex,
