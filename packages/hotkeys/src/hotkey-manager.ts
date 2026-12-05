@@ -240,8 +240,8 @@ interface RegistrationBase<TOptions extends HotkeyOptions> {
   platformHotkeys?: PlatformHotkeys
   /**
    * Whether this is a further registration of `platformHotkeys`, after the
-   * first hotkey of it that registered. Leave these out of a list to show one
-   * entry for the action.
+   * first hotkey of it that registered. The registrations of one call share
+   * the same `platformHotkeys` object.
    */
   isAlternate?: boolean
 }
@@ -295,8 +295,8 @@ interface RegistrationViewBase {
   platformHotkeys?: PlatformHotkeys
   /**
    * Whether this is a further registration of `platformHotkeys`, after the
-   * first hotkey of it that registered. Leave these out of a list to show one
-   * entry for the action.
+   * first hotkey of it that registered. The registrations of one call share
+   * the same `platformHotkeys` object.
    */
   isAlternate?: boolean
   /**
@@ -465,7 +465,8 @@ export interface HotkeyRegistrationHandle<
    * Update options (merged with existing options).
    * Useful for updating `enabled`, `preventDefault`, etc. without re-registering.
    * A hotkey object keeps the hotkeys it resolved to when it registered, so
-   * to move one to another `platform`, unregister it and register again.
+   * a new `platform` is ignored for one. To move it to another platform,
+   * unregister it and register again.
    * Changing `capture` moves the listener phase without clearing `requireReset`
    * state or sequence progress. A registration already processed for an event
    * cannot process it again in another phase.
@@ -1429,6 +1430,8 @@ export class HotkeyManager {
             optionsForKind(reg.kind, newOptions),
           )
           for (const [key, value] of entries) {
+            // A hotkey object stays on the platform that chose its hotkeys.
+            if (key === 'platform' && reg.platformHotkeys) continue
             if (value !== undefined) options[key] = value
             else if (key in defaults) options[key] = defaults[key]
             else delete options[key]

@@ -277,22 +277,25 @@ type IsValidPlatformHotkeys<THotkey> = [
   THotkey extends unknown ? keyof THotkey : never,
 ] extends [HotkeyPlatform | 'default' | 'alternates']
   ? [IsValidPlatformEntries<THotkey>] extends [true]
-    ? [THotkey] extends [{ alternates: infer TAlternates }]
-      ? [NonNullable<TAlternates>] extends [never]
+    ? // An optional property too. `unknown` means the object has none.
+      [THotkey] extends [{ alternates?: infer TAlternates }]
+      ? [unknown] extends [TAlternates]
         ? true
-        : [NonNullable<TAlternates>] extends [ReadonlyArray<infer TAlternate>]
-          ? [
-              TAlternate extends string | ReadonlyArray<unknown>
-                ? IsValidEntry<TAlternate>
-                : TAlternate extends object
-                  ? keyof TAlternate extends HotkeyPlatform | 'default'
-                    ? IsValidPlatformEntries<TAlternate>
-                    : false
-                  : false,
-            ] extends [true]
-            ? true
+        : [NonNullable<TAlternates>] extends [never]
+          ? true
+          : [NonNullable<TAlternates>] extends [ReadonlyArray<infer TAlternate>]
+            ? [
+                TAlternate extends string | ReadonlyArray<unknown>
+                  ? IsValidEntry<TAlternate>
+                  : TAlternate extends object
+                    ? keyof TAlternate extends HotkeyPlatform | 'default'
+                      ? IsValidPlatformEntries<TAlternate>
+                      : false
+                    : false,
+              ] extends [true]
+              ? true
+              : false
             : false
-          : false
       : true
     : false
   : false

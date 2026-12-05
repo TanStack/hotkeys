@@ -66,8 +66,8 @@ optional isAlternate?: boolean;
 Defined in: [hotkey-manager.ts:301](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L301)
 
 Whether this is a further registration of `platformHotkeys`, after the
-first hotkey of it that registered. Leave these out of a list to show one
-entry for the action.
+first hotkey of it that registered. The registrations of one call share
+the same `platformHotkeys` object.
 
 #### Inherited from
 

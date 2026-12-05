@@ -78,12 +78,13 @@ Check if this registration is still active (not unregistered)
 setOptions: (options) => void;
 ```
 
-Defined in: [hotkey-manager.ts:473](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L473)
+Defined in: [hotkey-manager.ts:474](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L474)
 
 Update options (merged with existing options).
 Useful for updating `enabled`, `preventDefault`, etc. without re-registering.
 A hotkey object keeps the hotkeys it resolved to when it registered, so
-to move one to another `platform`, unregister it and register again.
+a new `platform` is ignored for one. To move it to another platform,
+unregister it and register again.
 Changing `capture` moves the listener phase without clearing `requireReset`
 state or sequence progress. A registration already processed for an event
 cannot process it again in another phase.
@@ -106,7 +107,7 @@ cannot process it again in another phase.
 trigger: (event?) => boolean;
 ```
 
-Defined in: [hotkey-manager.ts:478](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L478)
+Defined in: [hotkey-manager.ts:479](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L479)
 
 Runs the callback, as for a command palette entry. See
 `HotkeyManager.trigger`.
@@ -129,7 +130,7 @@ Runs the callback, as for a command palette entry. See
 unregister: () => void;
 ```
 
-Defined in: [hotkey-manager.ts:480](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L480)
+Defined in: [hotkey-manager.ts:481](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L481)
 
 Unregister this hotkey
 

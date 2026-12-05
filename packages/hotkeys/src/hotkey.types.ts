@@ -349,13 +349,13 @@ type KnownEntries<T> = {
 // The unknown keys of the objects in `alternates`.
 type UnknownAlternateKeys<T> = [T] extends [string | ReadonlyArray<unknown>]
   ? never
-  : UnknownHotkeyKeys<AlternatesOf<T>>
+  : UnknownHotkeyKeys<AlternatesOf<T>> | UnknownEntryKeys<AlternatesOf<T>>
 
 type KnownAlternates<T> = T extends { alternates?: infer TAlternates }
   ? {
       [I in keyof NonNullable<TAlternates>]: NonNullable<TAlternates>[I] & {
         [K in UnknownHotkeyKeys<NonNullable<TAlternates>[I]>]: never
-      }
+      } & KnownEntries<NonNullable<TAlternates>[I]>
     }
   : never
 

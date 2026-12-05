@@ -278,6 +278,20 @@ describe('HotkeyManager with alternates', () => {
     expect(registered(manager)).toEqual(['K'])
   })
 
+  it('keeps a hotkey object on the platform it registered for', () => {
+    const manager = HotkeyManager.getInstance()
+    const hotkey = { default: 'K', mac: 'J' } as const
+    const handle = manager.register(hotkey, () => {}, { platform: 'windows' })
+    handle.setOptions({ platform: 'mac', enabled: false })
+    const [registration] = [...manager.registrations.state.values()]
+    expect(registration).toMatchObject({ hotkey: 'K' })
+    expect(registration!.options).toMatchObject({
+      platform: 'windows',
+      enabled: false,
+    })
+    expect(manager.isRegistered(hotkey)).toBe(true)
+  })
+
   it('ignores an empty list of alternates', () => {
     const manager = HotkeyManager.getInstance()
     manager.register({ default: 'Space', alternates: [] }, () => {})
@@ -666,6 +680,25 @@ describe('types of a hotkey with alternates', () => {
     expect(wrapHotkey).toBeTypeOf('function')
   })
 
+  it('checks an optional list of alternates in defineAppHotkeys', () => {
+    const check = () => {
+      const invalid: {
+        default: 'K'
+        alternates?: readonly ['Mdo+K']
+      } = { default: 'K', alternates: ['Mdo+K'] }
+      defineAppHotkeys({
+        // @ts-expect-error not a hotkey
+        action: { hotkey: invalid },
+      })
+      const valid: {
+        default: 'K'
+        alternates?: readonly ['Mod+K']
+      } = { default: 'K' }
+      defineAppHotkeys({ action: { hotkey: valid } })
+    }
+    expect(check).toBeTypeOf('function')
+  })
+
   it('rejects an unknown key in an alternate held in a variable', () => {
     const check = () => {
       const alternate = { default: 'K', macos: 'J' } as const
@@ -718,6 +751,18 @@ describe('types of a hotkey with alternates', () => {
           // @ts-expect-error shfit is not a modifier
           mac: { key: 'Z', shfit: true },
         },
+        () => {},
+      )
+      manager.register(
+        {
+          default: 'X',
+          // @ts-expect-error shfit is not a modifier
+          alternates: [{ default: { key: 'K', shfit: true } }],
+        },
+        () => {},
+      )
+      manager.register(
+        { default: 'X', alternates: [{ default: { key: 'K', shift: true } }] },
         () => {},
       )
       manager.register(
