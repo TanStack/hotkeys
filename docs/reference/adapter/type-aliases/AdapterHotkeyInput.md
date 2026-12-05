@@ -13,10 +13,11 @@ type AdapterHotkeyInput =
 };
 ```
 
-Defined in: [adapter.ts:241](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L241)
+Defined in: [adapter.ts:242](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L242)
 
-The constraint for the checked signature of a function that takes a hotkey
-or an app hotkey. Checking both in one signature puts a type error on the
-hotkey that caused it; with an overload per kind, TypeScript reports the
-error on the call. The app hotkey is named by its brand alone, so editors
-don't suggest its fields inside a hotkey object.
+The constraint for a function that takes a hotkey or an app hotkey in one
+signature. One signature puts a type error on the hotkey that caused it;
+with an overload per kind, TypeScript reports the error on the call. The
+app hotkey is named by its brand alone, so editors don't suggest its fields
+inside a hotkey object. Pair it with `IfTypeParameter`, so a wrapper whose
+hotkey is a type parameter still compiles.

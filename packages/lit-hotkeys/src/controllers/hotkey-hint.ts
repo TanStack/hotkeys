@@ -8,20 +8,34 @@ import { isServer } from './_server'
 import type {
   AppHotkey,
   HeldModifierOptions,
+  IfTypeParameter,
+  KnownHotkey,
   MaybeGetter,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
+import type { AdapterHotkeyInput } from '@tanstack/hotkeys/adapter'
 import type { ReactiveController, ReactiveControllerHost } from 'lit'
 
 /**
  * Modifier hint controller. Getter arguments can read reactive host
  * properties. No hotkey (`undefined`, `null`, or `''`) is never visible.
  */
-export class HotkeyHintController implements ReactiveController {
+export class HotkeyHintController<
+  const T extends AdapterHotkeyInput = AdapterHotkeyInput,
+> implements ReactiveController {
   private unsubscribe?: () => void
   private visible = false
 
   /** Attaches to the host; getter arguments can read changing reactive properties. */
+  constructor(
+    host: ReactiveControllerHost,
+    hotkey: IfTypeParameter<
+      T,
+      MaybeGetter<T | null | undefined>,
+      KnownHotkey<T, MaybeGetter<T | null | undefined>>
+    >,
+    options?: MaybeGetter<HeldModifierOptions>,
+  )
   constructor(
     private host: ReactiveControllerHost,
     private hotkey: MaybeGetter<

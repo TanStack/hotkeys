@@ -8,11 +8,14 @@ import { HotkeysProvider } from '../src/HotkeysProvider'
 import { useAppHotkeyList } from '../src/useAppHotkeys'
 import { useFormatForDisplay } from '../src/useFormatForDisplay'
 import { useHotkey } from '../src/useHotkey'
+import { useHotkeyHint } from '../src/useHotkeyHint'
 import { useHotkeys } from '../src/useHotkeys'
 import type {
+  AppHotkey,
   Hotkey,
   HotkeyCallback,
   HotkeyCallbackContext,
+  HotkeyChord,
   HotkeyChordCallbackContext,
   HotkeyPlatform,
   HotkeySequenceCallbackContext,
@@ -212,8 +215,57 @@ describe('a hotkey with alternates', () => {
       // @ts-expect-error a wrapper takes only the options every kind shares
       useHotkey(hotkey, callback, { timeout: 500 })
     }
+    // A hotkey built around a type parameter.
+    function useWithEntry<T extends HotkeyChord>(hotkey: T) {
+      useHotkey({ default: hotkey, mac: 'Mod+K' }, () => {})
+      useHotkey({ default: 'X', alternates: [hotkey] }, () => {})
+      useHotkey(['G', hotkey], () => {})
+      useHotkey(
+        // @ts-expect-error macos is not a platform
+        { default: hotkey, macos: 'Mod+K' },
+        () => {},
+      )
+    }
+    function useWrappedApp<T extends AppHotkey>(hotkey: T) {
+      useHotkey(hotkey, (_event, context) => {
+        const wide: HotkeyCallbackContext = context
+        return wide
+      })
+    }
     expect(useWrapped).toBeTypeOf('function')
     expect(useUserHotkey).toBeTypeOf('function')
+    expect(useWithEntry).toBeTypeOf('function')
+    expect(useWrappedApp).toBeTypeOf('function')
+  })
+
+  it('rejects an unknown key on a hotkey held in a variable', () => {
+    const check = () => {
+      const bad = { default: 'Mod+Y', macos: 'Mod+J' } as const
+      // @ts-expect-error macos is not a platform
+      useHotkey(bad, () => {})
+      // The error stays on the hotkey when an option is passed too.
+      useHotkey(
+        // @ts-expect-error macos is not a platform
+        bad,
+        () => {},
+        { requireReset: true },
+      )
+      const badAlternate = {
+        default: 'X',
+        alternates: [{ default: 'K', macos: 'J' }],
+      } as const
+      // @ts-expect-error macos is not a platform
+      useHotkey(badAlternate, () => {})
+      const good = { default: 'Mod+Y', mac: 'Mod+Shift+Z' } as const
+      useHotkey(good, () => {}, { requireReset: true })
+      // The hint hook checks the same way.
+      // @ts-expect-error macos is not a platform
+      useHotkeyHint(bad)
+      // @ts-expect-error macos is not a platform
+      useHotkeyHint({ default: 'Mod+Y', macos: 'Mod+J' })
+      useHotkeyHint(good)
+    }
+    expect(check).toBeTypeOf('function')
   })
 
   it('rejects an invalid hotkey object', () => {

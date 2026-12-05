@@ -9,7 +9,7 @@ title: bindCustomHotkeyActions
 function bindCustomHotkeyActions(getStore): CustomHotkeyActions;
 ```
 
-Defined in: [adapter.ts:638](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L638)
+Defined in: [adapter.ts:630](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L630)
 
 Custom hotkey actions that call the store from `getStore` each time, so they
 follow a store that changes.

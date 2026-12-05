@@ -1,6 +1,7 @@
 import { LitElement } from 'lit'
 import { expect, it } from 'vitest'
 import { HotkeyController } from '../src/controllers/hotkey'
+import { HotkeyHintController } from '../src/controllers/hotkey-hint'
 import { hotkey } from '../src/decorators/hotkey'
 import type {
   HotkeyCallbackContext,
@@ -83,6 +84,40 @@ function controllerTypes(host: Host) {
     'Control+Ed',
     () => {},
   )
+  // A variable and a getter's return value are checked too.
+  const bad = { default: 'Mod+Y', macos: 'Mod+J' } as const
+  new HotkeyController(
+    host,
+    // @ts-expect-error macos is not a platform
+    bad,
+    () => {},
+  )
+  new HotkeyController(
+    host,
+    // @ts-expect-error macos is not a platform
+    () => ({ default: 'Mod+S', macos: 'Mod+Z' }),
+    () => {},
+  )
+  // Options and the callback context follow the kind.
+  new HotkeyController(
+    host,
+    'Mod+S',
+    (_event, context) => context.parsedChord,
+    { requireReset: true },
+  )
+  new HotkeyController(
+    host,
+    'Mod+S',
+    () => {},
+    // @ts-expect-error timeout applies only to sequences
+    { timeout: 500 },
+  )
+  new HotkeyHintController(
+    host,
+    // @ts-expect-error macos is not a platform
+    bad,
+  )
+  new HotkeyHintController(host, () => 'Mod+S')
 }
 
 it('reports a controller hotkey error on the hotkey', () => {

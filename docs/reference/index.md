@@ -112,6 +112,7 @@ title: "@tanstack/hotkeys"
 - [HotkeySequence](type-aliases/HotkeySequence.md)
 - [HungarianKeys](type-aliases/HungarianKeys.md)
 - [IcelandicKeys](type-aliases/IcelandicKeys.md)
+- [IfTypeParameter](type-aliases/IfTypeParameter.md)
 - [IndividualKey](type-aliases/IndividualKey.md)
 - [ItalianKeys](type-aliases/ItalianKeys.md)
 - [Key](type-aliases/Key.md)

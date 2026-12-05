@@ -3,6 +3,7 @@ import type {
   AppHotkey,
   HotkeyCallback,
   HotkeyCallbackContext,
+  IfTypeParameter,
   KnownHotkey,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
@@ -72,17 +73,17 @@ export type HotkeyDecorator<
  * ```
  */
 export function hotkey<const T extends AdapterHotkeyInput>(
-  hotkey: KnownHotkey<T>,
-  options?: [T] extends [AppHotkey]
-    ? AppHotkeyControllerOptions<Extract<T, AppHotkey>>
-    : HotkeyControllerOptionsFor<T>,
-): HotkeyDecorator<AdapterCallbackContextFor<T>>
-// For a hotkey whose type is a type parameter, as in a wrapper. The signature
-// above can't check one. This one takes the options every kind shares.
-export function hotkey(
-  hotkey: RegisterableHotkey | AppHotkey,
-  options?: HotkeyControllerOptions,
-): HotkeyDecorator
+  hotkey: IfTypeParameter<T, RegisterableHotkey | AppHotkey, KnownHotkey<T>>,
+  options?: IfTypeParameter<
+    T,
+    HotkeyControllerOptions,
+    [T] extends [AppHotkey]
+      ? AppHotkeyControllerOptions<Extract<T, AppHotkey>>
+      : HotkeyControllerOptionsFor<T>
+  >,
+): HotkeyDecorator<
+  IfTypeParameter<T, HotkeyCallbackContext, AdapterCallbackContextFor<T>>
+>
 export function hotkey(
   hotkey: RegisterableHotkey | AppHotkey,
   options?: HotkeyControllerCommonOptions,

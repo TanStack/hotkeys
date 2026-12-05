@@ -1,8 +1,9 @@
 import { useHotkeys } from './useHotkeys'
 import type {
   AppHotkey,
-  Hotkey,
   HotkeyCallback,
+  HotkeyCallbackContext,
+  IfTypeParameter,
   KnownHotkey,
   RegisterableHotkey,
   Target,
@@ -16,7 +17,6 @@ import type {
   AdapterHotkeyOptions,
   AdapterOptionsFor,
   AdapterSequenceOptions,
-  AdapterWrapperHotkey,
 } from '@tanstack/hotkeys/adapter'
 import type { ComponentPublicInstance, MaybeRefOrGetter } from 'vue'
 
@@ -91,24 +91,23 @@ export type UseAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
  * ```
  */
 export function useHotkey<const T extends AdapterHotkeyInput>(
-  hotkey: KnownHotkey<T, MaybeRefOrGetter<T | null | undefined>>,
-  callback: HotkeyCallback<AdapterCallbackContextFor<T>>,
-  options?: MaybeRefOrGetter<
-    [T] extends [AppHotkey]
-      ? UseAppHotkeyOptions<Extract<T, AppHotkey>>
-      : UseHotkeyOptionsFor<T>
+  hotkey: IfTypeParameter<
+    T,
+    MaybeRefOrGetter<T | null | undefined>,
+    KnownHotkey<T, MaybeRefOrGetter<T | null | undefined>>
   >,
-): void
-// For a hotkey whose type is a type parameter, as in a wrapper. The signature
-// above can't check one. This one takes the options every kind shares. A
-// getter can't return a hotkey object here, because an object a getter returns
-// is not checked for unknown keys.
-export function useHotkey(
-  hotkey: AdapterWrapperHotkey<
-    MaybeRefOrGetter<Hotkey | AppHotkey | null | undefined>
+  callback: HotkeyCallback<
+    IfTypeParameter<T, HotkeyCallbackContext, AdapterCallbackContextFor<T>>
   >,
-  callback: HotkeyCallback,
-  options?: MaybeRefOrGetter<UseHotkeyOptions>,
+  options?: IfTypeParameter<
+    T,
+    MaybeRefOrGetter<UseHotkeyOptions>,
+    MaybeRefOrGetter<
+      [T] extends [AppHotkey]
+        ? UseAppHotkeyOptions<Extract<T, AppHotkey>>
+        : UseHotkeyOptionsFor<T>
+    >
+  >,
 ): void
 export function useHotkey(
   hotkey: MaybeRefOrGetter<RegisterableHotkey | AppHotkey | null | undefined>,

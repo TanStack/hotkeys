@@ -52,6 +52,7 @@ import type {
   HotkeyEventType,
   HotkeyMeta,
   HotkeySequence,
+  IfTypeParameter,
   KnownHotkey,
   MaybeGetter,
   ParsedHotkeyChord,
@@ -1204,18 +1205,16 @@ export class HotkeyManager {
    * ```
    */
   register<const T extends RegisterableHotkey>(
-    hotkey: KnownHotkey<T>,
-    callback: HotkeyCallback<HotkeyCallbackContextFor<T>>,
-    options?: HotkeyOptionsFor<T>,
-  ): HotkeyRegistrationHandle<HotkeyOptionsFor<T>>
-  // For a hotkey whose type is a type parameter, as in a wrapper. The
-  // signature above can't check one. This one takes the options every kind
-  // shares.
-  register(
-    hotkey: RegisterableHotkey,
-    callback: HotkeyCallback,
-    options?: HotkeyOptions,
-  ): HotkeyRegistrationHandle<HotkeyOptions>
+    // In a wrapper whose hotkey is a type parameter, any hotkey with the
+    // options every kind shares. See `IfTypeParameter`.
+    hotkey: IfTypeParameter<T, RegisterableHotkey, KnownHotkey<T>>,
+    callback: HotkeyCallback<
+      IfTypeParameter<T, HotkeyCallbackContext, HotkeyCallbackContextFor<T>>
+    >,
+    options?: IfTypeParameter<T, HotkeyOptions, HotkeyOptionsFor<T>>,
+  ): HotkeyRegistrationHandle<
+    IfTypeParameter<T, HotkeyOptions, HotkeyOptionsFor<T>>
+  >
   register(
     input: RegisterableHotkey,
     callback: HotkeyCallback,

@@ -9,7 +9,7 @@ title: getAppHotkeyRegistrationOptions
 function getAppHotkeyRegistrationOptions(appHotkey): AppHotkeyChordOptions & AppHotkeySequenceOptions & object;
 ```
 
-Defined in: [app-hotkeys.ts:1049](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L1049)
+Defined in: [app-hotkeys.ts:1052](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L1052)
 
 Options that adapters pass to the manager when registering an app hotkey:
 declared options, scope, meta, and the app hotkey id. The manager drops options

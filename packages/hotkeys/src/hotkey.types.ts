@@ -307,8 +307,9 @@ export type RegisterableHotkey = RegisterableChordOrSequence | PlatformHotkeys
  * The parameter type for a function that infers its hotkey's type `T`. It is
  * `TParam`, unless the hotkey is an object with a key that no hotkey object
  * has, such as a misspelled platform (`macos`) or modifier (`shfit`). That
- * key is then an error, at the top level, in the chord object of a platform
- * entry, and in an alternate. A type parameter alone accepts extra keys.
+ * key is then an error, at the top level, in a step of a sequence, in the
+ * chord object of a platform entry, and in an alternate. A type parameter
+ * alone accepts extra keys.
  *
  * @example
  * ```ts
@@ -318,44 +319,73 @@ export type RegisterableHotkey = RegisterableChordOrSequence | PlatformHotkeys
  * ```
  */
 export type KnownHotkey<T, TParam = T> = [
-  UnknownHotkeyKeys<T> | UnknownEntryKeys<T> | UnknownAlternateKeys<T>,
+  | UnknownHotkeyKeys<T>
+  | UnknownStepKeys<T>
+  | UnknownEntryKeys<T>
+  | UnknownAlternateKeys<T>,
 ] extends [never]
   ? TParam
   : // `infer` keeps `T` from being inferred from this branch.
     [T] extends [infer THotkey]
-    ? THotkey & { [K in UnknownHotkeyKeys<THotkey>]: never } & ([
-          UnknownEntryKeys<THotkey>,
-        ] extends [never]
-          ? unknown
-          : KnownEntries<THotkey>) &
-        ([UnknownAlternateKeys<THotkey>] extends [never]
-          ? unknown
-          : { alternates: KnownAlternates<THotkey> })
+    ? [THotkey] extends [ReadonlyArray<unknown>]
+      ? KnownSteps<THotkey>
+      : THotkey & { [K in UnknownHotkeyKeys<THotkey>]: never } & ([
+            UnknownEntryKeys<THotkey>,
+          ] extends [never]
+            ? unknown
+            : KnownEntries<THotkey>) &
+          ([UnknownAlternateKeys<THotkey>] extends [never]
+            ? unknown
+            : { alternates: KnownAlternates<THotkey> })
     : never
+
+// The unknown keys of the chord objects in a sequence. A sequence of strings
+// is answered first, so a union such as `Hotkey` is not walked.
+type UnknownStepKeys<T> = [T] extends [
+  string | ReadonlyArray<string> | null | undefined,
+]
+  ? never
+  : T extends ReadonlyArray<infer TStep>
+    ? UnknownHotkeyKeys<TStep>
+    : never
+
+type KnownSteps<T> = {
+  [I in keyof T]: T[I] & { [K in UnknownHotkeyKeys<T[I]>]: never }
+}
+
+// A chord, a sequence, or a hotkey object with its unknown keys typed `never`.
+type KnownEntry<T> =
+  T extends ReadonlyArray<unknown>
+    ? KnownSteps<T>
+    : T & { [K in UnknownHotkeyKeys<T>]: never }
 
 // The unknown keys of the chord objects in `default` and the platforms.
 type UnknownEntryKeys<T> = [T] extends [string | ReadonlyArray<unknown>]
   ? never
   : T extends string | ReadonlyArray<unknown> | { '~appHotkey': true }
     ? never
-    : UnknownHotkeyKeys<T[Extract<keyof T, HotkeyPlatform | 'default'>]>
+    :
+        | UnknownHotkeyKeys<T[Extract<keyof T, HotkeyPlatform | 'default'>]>
+        | UnknownStepKeys<T[Extract<keyof T, HotkeyPlatform | 'default'>]>
 
 type KnownEntries<T> = {
-  [K in Extract<keyof T, HotkeyPlatform | 'default'>]: T[K] & {
-    [U in UnknownHotkeyKeys<T[K]>]: never
-  }
+  [K in Extract<keyof T, HotkeyPlatform | 'default'>]: KnownEntry<T[K]>
 }
 
 // The unknown keys of the objects in `alternates`.
 type UnknownAlternateKeys<T> = [T] extends [string | ReadonlyArray<unknown>]
   ? never
-  : UnknownHotkeyKeys<AlternatesOf<T>> | UnknownEntryKeys<AlternatesOf<T>>
+  :
+      | UnknownHotkeyKeys<AlternatesOf<T>>
+      | UnknownStepKeys<AlternatesOf<T>>
+      | UnknownEntryKeys<AlternatesOf<T>>
 
 type KnownAlternates<T> = T extends { alternates?: infer TAlternates }
   ? {
-      [I in keyof NonNullable<TAlternates>]: NonNullable<TAlternates>[I] & {
-        [K in UnknownHotkeyKeys<NonNullable<TAlternates>[I]>]: never
-      } & KnownEntries<NonNullable<TAlternates>[I]>
+      [I in keyof NonNullable<TAlternates>]: KnownEntry<
+        NonNullable<TAlternates>[I]
+      > &
+        KnownEntries<NonNullable<TAlternates>[I]>
     }
   : never
 
@@ -403,11 +433,76 @@ export type PlatformHotkeyEntries<T> =
               : never)
 
 // The members of `alternates`, whether the property is required or optional.
-type AlternatesOf<T> = T extends { alternates?: infer TAlternates }
-  ? NonNullable<TAlternates> extends ReadonlyArray<infer TAlternate>
-    ? TAlternate
+type AlternatesOf<T> = [T] extends [string | ReadonlyArray<unknown>]
+  ? never
+  : T extends { alternates?: infer TAlternates }
+    ? // `never extends ReadonlyArray<infer U>` would give `unknown`.
+      [NonNullable<TAlternates>] extends [never]
+      ? never
+      : NonNullable<TAlternates> extends ReadonlyArray<infer TAlternate>
+        ? TAlternate
+        : never
     : never
-  : never
+
+// The values of `default` and the platforms of a hotkey object.
+type EntriesOf<T> = [T] extends [string | ReadonlyArray<unknown>]
+  ? never
+  : T extends string | ReadonlyArray<unknown>
+    ? never
+    : T[Extract<keyof T, HotkeyPlatform | 'default'>]
+
+/**
+ * A type that TypeScript relates to every unresolved type parameter and to
+ * no hotkey. TypeScript relates a mapped type `{ [P in Q]: X }` to a type
+ * parameter `T` when `keyof T` is in `Q` and `X` is in `T[P]`, and `never` is
+ * in every `T[P]`.
+ */
+type TypeParameterProbe = { [K in PropertyKey]: never }
+
+/**
+ * `TThen` while the hotkey type `T`, one of its entries, alternates, or
+ * sequence steps is still a type parameter, as in a wrapper around a hotkey
+ * function, and `TElse` once `T` is a hotkey type.
+ *
+ * A function that checks its hotkey with a conditional type, such as
+ * `KnownHotkey`, can't check a type parameter: the condition stays
+ * unresolved, and TypeScript rejects the call. With this type the function
+ * takes `TThen` in a wrapper and keeps its check everywhere else, in one
+ * signature. TypeScript relates an argument to an unresolved conditional
+ * type by its branches, and skips the false branch when the checked type is
+ * assignable to the extends type for any `T`. The probe is.
+ *
+ * @example
+ * ```ts
+ * function useHotkey<const T extends RegisterableHotkey>(
+ *   hotkey: IfTypeParameter<T, RegisterableHotkey, KnownHotkey<T>>,
+ * ): void
+ *
+ * // Compiles: `T` is a type parameter here.
+ * function useShortcut<T extends Hotkey>(hotkey: T) {
+ *   useHotkey(hotkey)
+ * }
+ * ```
+ */
+export type IfTypeParameter<T, TThen, TElse> = [TypeParameterProbe] extends [
+  HotkeyPartsOf<T> | StepsOf<HotkeyPartsOf<T>>,
+]
+  ? TThen
+  : TElse
+
+// A hotkey, its entries, its alternates, and the entries of its alternates.
+type HotkeyPartsOf<T> =
+  | T
+  | EntriesOf<T>
+  | AlternatesOf<T>
+  | EntriesOf<AlternatesOf<T>>
+
+// The steps of a sequence.
+type StepsOf<T> = [T] extends [string]
+  ? never
+  : T extends ReadonlyArray<infer TStep>
+    ? TStep
+    : never
 
 /**
  * The hotkeys `resolvePlatformHotkey` can return: every entry of a

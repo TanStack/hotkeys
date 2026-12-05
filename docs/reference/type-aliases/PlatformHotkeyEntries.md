@@ -27,7 +27,7 @@ type PlatformHotkeyEntries<T> = [T] extends [string | ReadonlyArray<unknown>] ? 
 } ? TAlternate : OwnPlatformEntries<TAlternate> : never;
 ```
 
-Defined in: [hotkey.types.ts:382](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L382)
+Defined in: [hotkey.types.ts:412](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L412)
 
 The hotkeys a registerable hotkey can resolve to: every entry of a
 `PlatformHotkeys` object that isn't `null`, including the entries of its

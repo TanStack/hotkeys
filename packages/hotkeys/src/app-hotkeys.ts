@@ -364,7 +364,10 @@ type ValidatedAppHotkeyInputs<T> = {
           hotkey: InvalidHotkeyFallback<THotkey>
         } & AppHotkeyDeclarationDocs &
           ValidatedOptions<T[K], THotkey>
-    : never
+    : // Reached only on TypeScript before 6.0, which can't infer a declaration
+      // with more than a `hotkey` through this type. The message names the
+      // cause, where `never` gave "not assignable to type 'never'".
+      'defineAppHotkeys needs TypeScript 6.0 or later'
 }
 
 /**

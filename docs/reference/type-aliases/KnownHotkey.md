@@ -8,17 +8,19 @@ title: KnownHotkey
 ```ts
 type KnownHotkey<T, TParam> = [
   | UnknownHotkeyKeys<T>
+  | UnknownStepKeys<T>
   | UnknownEntryKeys<T>
-  | UnknownAlternateKeys<T>] extends [never] ? TParam : [T] extends [infer THotkey] ? THotkey & { [K in UnknownHotkeyKeys<THotkey>]: never } & [UnknownEntryKeys<THotkey>] extends [never] ? unknown : KnownEntries<THotkey> & [UnknownAlternateKeys<THotkey>] extends [never] ? unknown : object : never;
+  | UnknownAlternateKeys<T>] extends [never] ? TParam : [T] extends [infer THotkey] ? [THotkey] extends [ReadonlyArray<unknown>] ? KnownSteps<THotkey> : THotkey & { [K in UnknownHotkeyKeys<THotkey>]: never } & [UnknownEntryKeys<THotkey>] extends [never] ? unknown : KnownEntries<THotkey> & [UnknownAlternateKeys<THotkey>] extends [never] ? unknown : object : never;
 ```
 
-Defined in: [hotkey.types.ts:320](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L320)
+Defined in: [hotkey.types.ts:321](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L321)
 
 The parameter type for a function that infers its hotkey's type `T`. It is
 `TParam`, unless the hotkey is an object with a key that no hotkey object
 has, such as a misspelled platform (`macos`) or modifier (`shfit`). That
-key is then an error, at the top level, in the chord object of a platform
-entry, and in an alternate. A type parameter alone accepts extra keys.
+key is then an error, at the top level, in a step of a sequence, in the
+chord object of a platform entry, and in an alternate. A type parameter
+alone accepts extra keys.
 
 ## Type Parameters
 

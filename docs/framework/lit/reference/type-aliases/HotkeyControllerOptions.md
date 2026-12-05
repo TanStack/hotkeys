@@ -9,6 +9,6 @@ title: HotkeyControllerOptions
 type HotkeyControllerOptions = AdapterHotkeyOptions<HotkeyControllerTarget>;
 ```
 
-Defined in: [controllers/hotkey.ts:32](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey.ts#L32)
+Defined in: [controllers/hotkey.ts:37](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey.ts#L37)
 
 Options shared by chords and sequences.

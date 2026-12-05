@@ -5,6 +5,7 @@ import type {
   HeldModifierOptions,
   Hotkey,
   HotkeyCallback,
+  HotkeyCallbackContext,
   HotkeyChord,
   HotkeyChordRecorderOptions,
   HotkeyPlatform,
@@ -14,12 +15,12 @@ import type {
   HotkeyRegistrationsResult,
   HotkeyScopesState,
   HotkeySequenceRecorderOptions,
+  IfTypeParameter,
   IndividualKey,
   KeyboardLayoutMap,
   KnownHotkey,
   LockKey,
   MaybeGetter,
-  RegisterableHotkey,
   RegisteredAppHotkeyListItem,
   RegisteredAppHotkeys,
   Target,
@@ -34,7 +35,6 @@ import type {
   AdapterHotkeyInput,
   AdapterHotkeyOptions,
   AdapterOptionsFor,
-  AdapterWrapperHotkey,
   HotkeyRecorderDefaults,
 } from '@tanstack/hotkeys/adapter'
 
@@ -75,24 +75,23 @@ export interface AlpineCustomHotkeys extends CustomHotkeyActions {
 /** Registers a hotkey: a chord, a sequence, or an app hotkey. */
 export interface AlpineCreateHotkey {
   <const T extends AdapterHotkeyInput>(
-    hotkey: KnownHotkey<T, MaybeGetter<T | null | undefined>>,
-    callback: HotkeyCallback<AdapterCallbackContextFor<T>>,
-    options?: MaybeGetter<
-      [T] extends [AppHotkey]
-        ? AlpineAppHotkeyOptions<Extract<T, AppHotkey>>
-        : AlpineHotkeyOptionsFor<T>
+    hotkey: IfTypeParameter<
+      T,
+      MaybeGetter<T | null | undefined>,
+      KnownHotkey<T, MaybeGetter<T | null | undefined>>
     >,
-  ): void
-  // For a hotkey whose type is a type parameter, as in a wrapper. The
-  // signature above can't check one. This one takes the options every kind
-  // shares. A getter can't return a hotkey object here, because an object a
-  // getter returns is not checked for unknown keys.
-  (
-    hotkey: AdapterWrapperHotkey<
-      MaybeGetter<Hotkey | AppHotkey | null | undefined>
+    callback: HotkeyCallback<
+      IfTypeParameter<T, HotkeyCallbackContext, AdapterCallbackContextFor<T>>
     >,
-    callback: HotkeyCallback,
-    options?: MaybeGetter<AdapterHotkeyOptions<AlpineHotkeyTarget>>,
+    options?: IfTypeParameter<
+      T,
+      MaybeGetter<AdapterHotkeyOptions<AlpineHotkeyTarget>>,
+      MaybeGetter<
+        [T] extends [AppHotkey]
+          ? AlpineAppHotkeyOptions<Extract<T, AppHotkey>>
+          : AlpineHotkeyOptionsFor<T>
+      >
+    >,
   ): void
 }
 
@@ -169,8 +168,12 @@ export interface AlpineHotkeys {
    * Read whether held modifiers reveal a hotkey through `.value`. No hotkey
    * (`undefined`, `null`, or `''`) is never visible.
    */
-  createHotkeyHint: (
-    hotkey: MaybeGetter<RegisterableHotkey | AppHotkey | null | undefined>,
+  createHotkeyHint: <const T extends AdapterHotkeyInput>(
+    hotkey: IfTypeParameter<
+      T,
+      MaybeGetter<T | null | undefined>,
+      KnownHotkey<T, MaybeGetter<T | null | undefined>>
+    >,
     options?: MaybeGetter<HeldModifierOptions>,
   ) => AlpineHotkeyState<boolean>
   /** Read live registrations, including disabled entries. */

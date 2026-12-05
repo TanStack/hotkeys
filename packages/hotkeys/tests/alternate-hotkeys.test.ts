@@ -25,11 +25,13 @@ import {
 import type {
   Hotkey,
   HotkeyCallbackContext,
+  HotkeyChord,
   HotkeyChordCallbackContext,
   HotkeyPlatform,
   HotkeySequenceCallbackContext,
   PlatformHotkeys,
   RegisterableHotkey,
+  RegisterableHotkeyChord,
 } from '../src'
 
 function press(key: string, init: KeyboardEventInit = {}) {
@@ -747,8 +749,94 @@ describe('types of a hotkey with alternates', () => {
     function wrapHotkey<T extends Hotkey>(hotkey: T) {
       return HotkeyManager.getInstance().register(hotkey, () => {})
     }
+    // A hotkey built around a type parameter.
+    function wrapEntry<T extends HotkeyChord>(hotkey: T) {
+      const manager = HotkeyManager.getInstance()
+      manager.register({ default: hotkey, mac: 'Mod+K' }, () => {})
+      manager.register({ default: 'X', alternates: [hotkey] }, () => {})
+      manager.register(
+        // @ts-expect-error macos is not a platform
+        { default: hotkey, macos: 'Mod+K' },
+        () => {},
+      )
+      // @ts-expect-error a wrapper takes only the options every kind shares
+      manager.register(hotkey, () => {}, { requireReset: true })
+    }
     expect(wrap).toBeTypeOf('function')
     expect(wrapHotkey).toBeTypeOf('function')
+    expect(wrapEntry).toBeTypeOf('function')
+  })
+
+  it('rejects a misspelled modifier in a step of a sequence', () => {
+    const check = () => {
+      const manager = HotkeyManager.getInstance()
+      manager.register(
+        [
+          'G',
+          // @ts-expect-error shfit is not a modifier
+          { key: 'H', shfit: true },
+        ],
+        () => {},
+      )
+      manager.register(
+        {
+          default: [
+            'G',
+            // @ts-expect-error shfit is not a modifier
+            { key: 'H', shfit: true },
+          ],
+        },
+        () => {},
+      )
+      manager.register(
+        {
+          default: 'X',
+          alternates: [
+            [
+              'G',
+              // @ts-expect-error shfit is not a modifier
+              { key: 'H', shfit: true },
+            ],
+          ],
+        },
+        () => {},
+      )
+      manager.register(
+        ['G', { key: 'H', shift: true }],
+        (_event, context) => {
+          expectTypeOf(context).toEqualTypeOf<HotkeySequenceCallbackContext>()
+        },
+        { timeout: 500 },
+      )
+      const steps: Array<RegisterableHotkeyChord> = ['G', { key: 'H' }]
+      manager.register(steps, () => {})
+      const typed: Hotkey = ['G', 'H']
+      manager.register(typed, () => {})
+    }
+    expect(check).toBeTypeOf('function')
+  })
+
+  it('rejects an unknown key on a hotkey held in a variable', () => {
+    const check = () => {
+      const manager = HotkeyManager.getInstance()
+      const bad = { default: 'Mod+Y', macos: 'Mod+J' } as const
+      // @ts-expect-error macos is not a platform
+      manager.register(bad, () => {})
+      // @ts-expect-error macos is not a platform
+      manager.register(bad, () => {}, { requireReset: true })
+      const badAlternate = {
+        default: 'X',
+        alternates: [{ default: 'K', macos: 'J' }],
+      } as const
+      // @ts-expect-error macos is not a platform
+      manager.register(badAlternate, () => {})
+      const badChord = { key: 'S', shfit: true } as const
+      // @ts-expect-error shfit is not a modifier
+      manager.register(badChord, () => {})
+      const good = { default: 'Mod+Y', mac: 'Mod+Shift+Z' } as const
+      manager.register(good, () => {}, { requireReset: true })
+    }
+    expect(check).toBeTypeOf('function')
   })
 
   it('checks an optional list of alternates in defineAppHotkeys', () => {

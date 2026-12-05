@@ -9,6 +9,6 @@ title: RegisteredAppHotkeys
 type RegisteredAppHotkeys = Register extends object ? T : AppHotkeys;
 ```
 
-Defined in: [app-hotkeys.ts:449](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L449)
+Defined in: [app-hotkeys.ts:452](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L452)
 
 The app hotkeys type from `Register`, or a generic map when none is registered.

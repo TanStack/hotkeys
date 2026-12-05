@@ -9,7 +9,7 @@ title: getHotkeyRegistrationViews
 function getHotkeyRegistrationViews(registrations?): HotkeyRegistrationView[];
 ```
 
-Defined in: [adapter.ts:652](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L652)
+Defined in: [adapter.ts:644](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L644)
 
 Views of every registration, chords and sequences, for registration lists.
 

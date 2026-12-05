@@ -4,8 +4,9 @@ import {
 } from './createHotkeys.svelte.js'
 import type {
   AppHotkey,
-  Hotkey,
   HotkeyCallback,
+  HotkeyCallbackContext,
+  IfTypeParameter,
   KnownHotkey,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
@@ -18,7 +19,6 @@ import type {
   AdapterHotkeyOptions,
   AdapterOptionsFor,
   AdapterSequenceOptions,
-  AdapterWrapperHotkey,
 } from '@tanstack/hotkeys/adapter'
 import type { Attachment } from 'svelte/attachments'
 import type { MaybeGetter } from './internal.svelte.js'
@@ -68,24 +68,23 @@ export type CreateAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
  * ```
  */
 export function createHotkey<const T extends AdapterHotkeyInput>(
-  hotkey: KnownHotkey<T, MaybeGetter<T | null | undefined>>,
-  callback: HotkeyCallback<AdapterCallbackContextFor<T>>,
-  options?: MaybeGetter<
-    [T] extends [AppHotkey]
-      ? CreateAppHotkeyOptions<Extract<T, AppHotkey>>
-      : CreateHotkeyOptionsFor<T>
+  hotkey: IfTypeParameter<
+    T,
+    MaybeGetter<T | null | undefined>,
+    KnownHotkey<T, MaybeGetter<T | null | undefined>>
   >,
-): void
-// For a hotkey whose type is a type parameter, as in a wrapper. The signature
-// above can't check one. This one takes the options every kind shares. A
-// getter can't return a hotkey object here, because an object a getter returns
-// is not checked for unknown keys.
-export function createHotkey(
-  hotkey: AdapterWrapperHotkey<
-    MaybeGetter<Hotkey | AppHotkey | null | undefined>
+  callback: HotkeyCallback<
+    IfTypeParameter<T, HotkeyCallbackContext, AdapterCallbackContextFor<T>>
   >,
-  callback: HotkeyCallback,
-  options?: MaybeGetter<CreateHotkeyOptions>,
+  options?: IfTypeParameter<
+    T,
+    MaybeGetter<CreateHotkeyOptions>,
+    MaybeGetter<
+      [T] extends [AppHotkey]
+        ? CreateAppHotkeyOptions<Extract<T, AppHotkey>>
+        : CreateHotkeyOptionsFor<T>
+    >
+  >,
 ): void
 export function createHotkey(
   hotkey: MaybeGetter<RegisterableHotkey | AppHotkey | null | undefined>,
@@ -110,24 +109,23 @@ export function createHotkey(
  * ```
  */
 export function createHotkeyAttachment<const T extends AdapterHotkeyInput>(
-  hotkey: KnownHotkey<T, MaybeGetter<T | null | undefined>>,
-  callback: HotkeyCallback<AdapterCallbackContextFor<T>>,
-  options?: MaybeGetter<
-    [T] extends [AppHotkey]
-      ? CreateAppHotkeyOptions<Extract<T, AppHotkey>>
-      : CreateHotkeyOptionsFor<T>
+  hotkey: IfTypeParameter<
+    T,
+    MaybeGetter<T | null | undefined>,
+    KnownHotkey<T, MaybeGetter<T | null | undefined>>
   >,
-): Attachment<HTMLElement>
-// For a hotkey whose type is a type parameter, as in a wrapper. The signature
-// above can't check one. This one takes the options every kind shares. A
-// getter can't return a hotkey object here, because an object a getter returns
-// is not checked for unknown keys.
-export function createHotkeyAttachment(
-  hotkey: AdapterWrapperHotkey<
-    MaybeGetter<Hotkey | AppHotkey | null | undefined>
+  callback: HotkeyCallback<
+    IfTypeParameter<T, HotkeyCallbackContext, AdapterCallbackContextFor<T>>
   >,
-  callback: HotkeyCallback,
-  options?: MaybeGetter<CreateHotkeyOptions>,
+  options?: IfTypeParameter<
+    T,
+    MaybeGetter<CreateHotkeyOptions>,
+    MaybeGetter<
+      [T] extends [AppHotkey]
+        ? CreateAppHotkeyOptions<Extract<T, AppHotkey>>
+        : CreateHotkeyOptionsFor<T>
+    >
+  >,
 ): Attachment<HTMLElement>
 export function createHotkeyAttachment(
   hotkey: MaybeGetter<RegisterableHotkey | AppHotkey | null | undefined>,

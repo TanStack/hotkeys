@@ -9,8 +9,6 @@ Defined in: [types.ts:76](https://github.com/TanStack/hotkeys/blob/main/packages
 
 Registers a hotkey: a chord, a sequence, or an app hotkey.
 
-## Call Signature
-
 ```ts
 AlpineCreateHotkey<T>(
    hotkey, 
@@ -23,58 +21,26 @@ Defined in: [types.ts:77](https://github.com/TanStack/hotkeys/blob/main/packages
 
 Registers a hotkey: a chord, a sequence, or an app hotkey.
 
-### Type Parameters
+## Type Parameters
 
-#### T
+### T
 
 `T` *extends* `AdapterHotkeyInput`
 
-### Parameters
+## Parameters
 
-#### hotkey
+### hotkey
 
-`KnownHotkey`\<`T`, `MaybeGetter`\<`T` \| `null` \| `undefined`\>\>
+`IfTypeParameter`\<`T`, `MaybeGetter`\<`T` \| `null` \| `undefined`\>, `KnownHotkey`\<`T`, `MaybeGetter`\<`T` \| `null` \| `undefined`\>\>\>
 
-#### callback
+### callback
 
-`HotkeyCallback`\<`AdapterCallbackContextFor`\<`T`\>\>
+`HotkeyCallback`\<`IfTypeParameter`\<`T`, `HotkeyCallbackContext`, `AdapterCallbackContextFor`\<`T`\>\>\>
 
-#### options?
+### options?
 
-`MaybeGetter`\<\[`T`\] *extends* \[`AppHotkey`\<`string`, `AppHotkeyBinding`\>\] ? `AdapterAppHotkeyOptions`\<`Extract`\<`T`, `AppHotkey`\<`string`, `AppHotkeyBinding`\>\>, [`AlpineHotkeyTarget`](../type-aliases/AlpineHotkeyTarget.md)\> : `AdapterOptionsFor`\<`T`, [`AlpineHotkeyTarget`](../type-aliases/AlpineHotkeyTarget.md)\>\>
+`IfTypeParameter`\<`T`, `MaybeGetter`\<`AdapterHotkeyOptions`\<[`AlpineHotkeyTarget`](../type-aliases/AlpineHotkeyTarget.md)\>\>, `MaybeGetter`\<\[`T`\] *extends* \[`AppHotkey`\<`string`, `AppHotkeyBinding`\>\] ? `AdapterAppHotkeyOptions`\<`Extract`\<`T`, `AppHotkey`\<`string`, `AppHotkeyBinding`\>\>, [`AlpineHotkeyTarget`](../type-aliases/AlpineHotkeyTarget.md)\> : `AdapterOptionsFor`\<`T`, [`AlpineHotkeyTarget`](../type-aliases/AlpineHotkeyTarget.md)\>\>\>
 
-### Returns
-
-`void`
-
-## Call Signature
-
-```ts
-AlpineCreateHotkey(
-   hotkey, 
-   callback, 
-   options?
-): void;
-```
-
-Defined in: [types.ts:90](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L90)
-
-Registers a hotkey: a chord, a sequence, or an app hotkey.
-
-### Parameters
-
-#### hotkey
-
-`AdapterWrapperHotkey`\<`MaybeGetter`\<`Hotkey` \| `AppHotkey`\<`string`, `AppHotkeyBinding`\> \| `null` \| `undefined`\>\>
-
-#### callback
-
-`HotkeyCallback`
-
-#### options?
-
-`MaybeGetter`\<`AdapterHotkeyOptions`\<[`AlpineHotkeyTarget`](../type-aliases/AlpineHotkeyTarget.md)\>\>
-
-### Returns
+## Returns
 
 `void`

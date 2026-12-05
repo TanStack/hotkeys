@@ -11,9 +11,12 @@ import { select, trackPublishedAppHotkeys } from './utils'
 import type {
   AppHotkey,
   HeldModifierOptions,
+  IfTypeParameter,
+  KnownHotkey,
   MaybeGetter,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
+import type { AdapterHotkeyInput } from '@tanstack/hotkeys/adapter'
 import type { EmberHotkeyState } from './types'
 
 /**
@@ -24,6 +27,15 @@ import type { EmberHotkeyState } from './types'
  * effective hotkey (false while unbound). No hotkey (`undefined`, `null`, or
  * `''`) returns false. A hotkey on an element counts only while focus is inside it.
  */
+export function useHotkeyHint<const T extends AdapterHotkeyInput>(
+  owner: object,
+  hotkey: IfTypeParameter<
+    T,
+    MaybeGetter<T | null | undefined>,
+    KnownHotkey<T, MaybeGetter<T | null | undefined>>
+  >,
+  options?: MaybeGetter<HeldModifierOptions>,
+): EmberHotkeyState<boolean>
 export function useHotkeyHint(
   owner: object,
   hotkey: MaybeGetter<RegisterableHotkey | AppHotkey | null | undefined>,

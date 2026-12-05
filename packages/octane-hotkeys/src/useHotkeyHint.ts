@@ -5,8 +5,11 @@ import { select, splitSlot, subSlot, useAppHotkeysStore } from './internal'
 import type {
   AppHotkey,
   HeldModifierOptions,
+  IfTypeParameter,
+  KnownHotkey,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
+import type { AdapterHotkeyInput } from '@tanstack/hotkeys/adapter'
 
 /**
  * Reports whether held modifiers reveal a shortcut hint. The hint shows only
@@ -16,8 +19,12 @@ import type {
  * while unbound). No hotkey (`undefined`, `null`, or `''`) returns false. A
  * hotkey on an element counts only while focus is inside it.
  */
-export function useHotkeyHint(
-  hotkey: RegisterableHotkey | AppHotkey | null | undefined,
+export function useHotkeyHint<const T extends AdapterHotkeyInput>(
+  hotkey: IfTypeParameter<
+    T,
+    RegisterableHotkey | AppHotkey | null | undefined,
+    KnownHotkey<T, T | null | undefined>
+  >,
   options?: HeldModifierOptions,
 ): boolean
 export function useHotkeyHint(

@@ -2,6 +2,8 @@ import { useHotkeys } from './useHotkeys'
 import type {
   AppHotkey,
   HotkeyCallback,
+  HotkeyCallbackContext,
+  IfTypeParameter,
   KnownHotkey,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
@@ -93,18 +95,21 @@ export type UseAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
  * ```
  */
 export function useHotkey<const T extends AdapterHotkeyInput>(
-  hotkey: KnownHotkey<T, T | null | undefined>,
-  callback: HotkeyCallback<AdapterCallbackContextFor<T>>,
-  options?: [T] extends [AppHotkey]
-    ? UseAppHotkeyOptions<Extract<T, AppHotkey>>
-    : UseHotkeyOptionsFor<T>,
-): void
-// For a hotkey whose type is a type parameter, as in a wrapper. The signature
-// above can't check one. This one takes the options every kind shares.
-export function useHotkey(
-  hotkey: RegisterableHotkey | AppHotkey | null | undefined,
-  callback: HotkeyCallback,
-  options?: UseHotkeyOptions,
+  hotkey: IfTypeParameter<
+    T,
+    RegisterableHotkey | AppHotkey | null | undefined,
+    KnownHotkey<T, T | null | undefined>
+  >,
+  callback: HotkeyCallback<
+    IfTypeParameter<T, HotkeyCallbackContext, AdapterCallbackContextFor<T>>
+  >,
+  options?: IfTypeParameter<
+    T,
+    UseHotkeyOptions,
+    [T] extends [AppHotkey]
+      ? UseAppHotkeyOptions<Extract<T, AppHotkey>>
+      : UseHotkeyOptionsFor<T>
+  >,
 ): void
 export function useHotkey(
   hotkey: RegisterableHotkey | AppHotkey | null | undefined,

@@ -9,7 +9,7 @@ title: UseHotkeyTarget
 type UseHotkeyTarget = RefTarget<RefObject<HTMLElement | null | undefined>>;
 ```
 
-Defined in: [useHotkey.ts:25](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useHotkey.ts#L25)
+Defined in: [useHotkey.ts:27](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useHotkey.ts#L27)
 
 A Preact ref, element, document, or window to listen on. A `null` or
 `undefined` target, or a ref that is still unset, waits for the element.

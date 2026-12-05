@@ -9,7 +9,7 @@ title: HotkeyOptionsFor
 type HotkeyOptionsFor<T> = [PlatformHotkeyEntries<T>] extends [never] ? HotkeyCommonOptions : PlatformHotkeyEntries<T> extends infer TEntry ? TEntry extends readonly [RegisterableHotkeyChord] ? HotkeyChordOptions : TEntry extends RegisterableHotkeySequence ? HotkeySequenceOptions : HotkeyChordOptions : never;
 ```
 
-Defined in: [hotkey-manager.ts:211](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L211)
+Defined in: [hotkey-manager.ts:212](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L212)
 
 The options type for a hotkey: chord options for chords (including one-step
 tuples), sequence options for sequences. A hotkey per platform takes the

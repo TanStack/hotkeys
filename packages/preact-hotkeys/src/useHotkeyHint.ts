@@ -10,8 +10,11 @@ import { useSelector } from './_useSelector'
 import type {
   AppHotkey,
   HeldModifierOptions,
+  IfTypeParameter,
+  KnownHotkey,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
+import type { AdapterHotkeyInput } from '@tanstack/hotkeys/adapter'
 
 /**
  * Returns a boolean indicating whether held modifiers reveal this shortcut.
@@ -23,6 +26,14 @@ import type {
  * requires every modifier. A sequence reveals its hint from its first step.
  * Only visibility changes cause a rerender. This helper does not register a shortcut. A hotkey on an element counts only while focus is inside it.
  */
+export function useHotkeyHint<const T extends AdapterHotkeyInput>(
+  hotkey: IfTypeParameter<
+    T,
+    RegisterableHotkey | AppHotkey | null | undefined,
+    KnownHotkey<T, T | null | undefined>
+  >,
+  options?: HeldModifierOptions,
+): boolean
 export function useHotkeyHint(
   hotkey: RegisterableHotkey | AppHotkey | null | undefined,
   options: HeldModifierOptions = {},

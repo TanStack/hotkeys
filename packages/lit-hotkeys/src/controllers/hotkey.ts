@@ -8,14 +8,19 @@ import { isServer } from './_server'
 import type {
   AppHotkey,
   HotkeyCallback,
+  HotkeyCallbackContext,
+  IfTypeParameter,
+  KnownHotkey,
   MaybeGetter,
   RegisterableHotkey,
   Target,
 } from '@tanstack/hotkeys'
 import type {
   AdapterAppHotkeyOptions,
+  AdapterCallbackContextFor,
   AdapterChordOptions,
   AdapterCommonOptions,
+  AdapterHotkeyInput,
   AdapterHotkeyOptions,
   AdapterOptionsFor,
   AdapterSequenceOptions,
@@ -72,7 +77,9 @@ export type AppHotkeyControllerOptions<T extends AppHotkey = AppHotkey> =
  * }
  * ```
  */
-export class HotkeyController implements ReactiveController {
+export class HotkeyController<
+  const T extends AdapterHotkeyInput = AdapterHotkeyInput,
+> implements ReactiveController {
   private _bindings = createHotkeyBindings()
   private _connected = false
   private _boundCallback: HotkeyCallback
@@ -84,9 +91,26 @@ export class HotkeyController implements ReactiveController {
    * @param callback - Called with the host as `this`.
    * @param options - Options or a getter. Property getters are read on connection and after host updates.
    */
-  // One signature, so a type error is reported on the hotkey, not on the
-  // call. A constructor can't infer the hotkey's kind, so it takes the
-  // options of both kinds.
+  constructor(
+    host: ReactiveControllerHost,
+    hotkey: IfTypeParameter<
+      T,
+      MaybeGetter<T | null | undefined>,
+      KnownHotkey<T, MaybeGetter<T | null | undefined>>
+    >,
+    callback: HotkeyCallback<
+      IfTypeParameter<T, HotkeyCallbackContext, AdapterCallbackContextFor<T>>
+    >,
+    options?: IfTypeParameter<
+      T,
+      MaybeGetter<HotkeyControllerOptions>,
+      MaybeGetter<
+        [T] extends [AppHotkey]
+          ? AppHotkeyControllerOptions<Extract<T, AppHotkey>>
+          : HotkeyControllerOptionsFor<T>
+      >
+    >,
+  )
   constructor(
     private _host: ReactiveControllerHost,
     private _hotkey: MaybeGetter<

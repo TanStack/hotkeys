@@ -232,24 +232,16 @@ export type AdapterOptionsFor<T, TTarget> = [PlatformHotkeyEntries<T>] extends [
     : never
 
 /**
- * The constraint for the checked signature of a function that takes a hotkey
- * or an app hotkey. Checking both in one signature puts a type error on the
- * hotkey that caused it; with an overload per kind, TypeScript reports the
- * error on the call. The app hotkey is named by its brand alone, so editors
- * don't suggest its fields inside a hotkey object.
+ * The constraint for a function that takes a hotkey or an app hotkey in one
+ * signature. One signature puts a type error on the hotkey that caused it;
+ * with an overload per kind, TypeScript reports the error on the call. The
+ * app hotkey is named by its brand alone, so editors don't suggest its fields
+ * inside a hotkey object. Pair it with `IfTypeParameter`, so a wrapper whose
+ * hotkey is a type parameter still compiles.
  */
 export type AdapterHotkeyInput =
   | RegisterableHotkey
   | { readonly '~appHotkey': true }
-
-/**
- * The hotkey that a hotkey function with getters takes in its second
- * signature, for a hotkey whose type is a type parameter: any hotkey passed
- * directly, or `TReactive`, the framework's getter or ref of a chord string,
- * a sequence of chord strings, or an app hotkey. A named type keeps the
- * generated reference from listing every chord.
- */
-export type AdapterWrapperHotkey<TReactive> = RegisterableHotkey | TReactive
 
 /** The callback context for an `AdapterHotkeyInput`. An app hotkey's kind can change, so it takes either. */
 export type AdapterCallbackContextFor<T> = [T] extends [AppHotkey]
