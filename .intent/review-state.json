@@ -4403,15 +4403,15 @@
       "evidence": [".gitignore"]
     },
     "source:docs/framework/angular/guides/app-hotkeys.md": {
-      "fingerprint": "5467b2326be1ce8c216b4f38095bede13a288363eaf011bf8d7be2da50a7178e",
+      "fingerprint": "96710987d47844696e85b5240b2f30a8ab965f56eb42e737b171c49215876525",
       "snapshot": {
-        "docs/framework/angular/guides/app-hotkeys.md": "e57b503d42e3f89ea63b7fd1b5373701c8f2fe2710a4911c6c7512a3b736a3a2"
+        "docs/framework/angular/guides/app-hotkeys.md": "cee2eead8b9aaad7c1b26c302245a7aa478278863aa93f3b48744e045dc6758a"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Only the closing 'see the example' sentences in the accessibility and app-hotkeys guides changed, to describe what each example shows. No API or guidance changed, and no skill references examples.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/app-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/angular/guides/app-hotkeys.md at a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753"
       ]
     },
     "source:docs/framework/angular/reference/functions/injectDefaultHotkeysOptions.md": {
@@ -4503,15 +4503,15 @@
       "evidence": ["packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md"]
     },
     "source:docs/framework/octane/guides/app-hotkeys.md": {
-      "fingerprint": "49a8c2ccb198ee771c8413df4c65fadcee67bb072b272fbb085fa93a4e72316b",
+      "fingerprint": "d9fe03c606fe3d1e1a3cd33460b745a125ba7cfab439844bb058baea11b24597",
       "snapshot": {
-        "docs/framework/octane/guides/app-hotkeys.md": "a9b0d2cd43a22bb9c97a81e84ce63bd41e64353a5c2f5355bfdab1398c47d819"
+        "docs/framework/octane/guides/app-hotkeys.md": "b5db91f4fc142bbfbbce33b03732c12f4dd3d960ffdf03dbcd623f8aba7d7933"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Only the closing 'see the example' sentences in the accessibility and app-hotkeys guides changed, to describe what each example shows. No API or guidance changed, and no skill references examples.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/app-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/octane/guides/app-hotkeys.md at a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753"
       ]
     },
     "source:docs/framework/octane/reference/functions/HotkeysProvider.md": {
@@ -4587,15 +4587,15 @@
       ]
     },
     "source:docs/framework/preact/guides/app-hotkeys.md": {
-      "fingerprint": "a067463663e61dfad3bc841583d5bb33e8a411b6b5c5e6d64621fbd9c11bc1b5",
+      "fingerprint": "efa219345c330774aa57a428e727ff75ea12275a083ca47a4d0ed9af9b510ce5",
       "snapshot": {
-        "docs/framework/preact/guides/app-hotkeys.md": "cec87d38c40b20c885b1dc87327f7fdeb5d7ca6cf30f0ed7b7936ebb2ab925a2"
+        "docs/framework/preact/guides/app-hotkeys.md": "8cd79dd854dad6a5007975d9612ab76ba6fc282eb18092097db0f7741115b73d"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Only the closing 'see the example' sentences in the accessibility and app-hotkeys guides changed, to describe what each example shows. No API or guidance changed, and no skill references examples.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/app-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/preact/guides/app-hotkeys.md at a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753"
       ]
     },
     "source:docs/framework/preact/reference/functions/HotkeysProvider.md": {
@@ -4675,15 +4675,15 @@
       ]
     },
     "source:docs/framework/solid/guides/app-hotkeys.md": {
-      "fingerprint": "1a6c57a913192f9c220e8702bc67f62046f7c63c704354fcbecfddd1d92bfad8",
+      "fingerprint": "e4b6842f1599e1a59a22803971700b92c2f8eeaaab6538798e20ced62dda41ed",
       "snapshot": {
-        "docs/framework/solid/guides/app-hotkeys.md": "a8d6fa3b76f63019e9587ee241642619b9bc4f1d2338e87ebb8908850987f2e1"
+        "docs/framework/solid/guides/app-hotkeys.md": "d7a62e8909ab28ad45b3dd9b565f7e231e8aeb7ab9dcf4b336db4b9dfe1b481a"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Only the closing 'see the example' sentences in the accessibility and app-hotkeys guides changed, to describe what each example shows. No API or guidance changed, and no skill references examples.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/app-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/solid/guides/app-hotkeys.md at a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753"
       ]
     },
     "source:docs/framework/solid/reference/functions/createHeldKeyCodes.md": {
@@ -4775,15 +4775,15 @@
       ]
     },
     "source:docs/framework/svelte/guides/app-hotkeys.md": {
-      "fingerprint": "8fba243b09926396fe6d376593d4f520e0f645f5a14e33469574a88d1a971af5",
+      "fingerprint": "137b88906c608f6cb9222aa4651392cef7e318f685a021a23bc08ff384865b5a",
       "snapshot": {
-        "docs/framework/svelte/guides/app-hotkeys.md": "5a0b970215cf9add9c853db306f20c42dc0bc5163eaffe9c10bce6effc5a2cf3"
+        "docs/framework/svelte/guides/app-hotkeys.md": "c90694eb9c695fdc75039fbb1915fd49875db99d4b1b2d534c40f680a8221db0"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Only the closing 'see the example' sentences in the accessibility and app-hotkeys guides changed, to describe what each example shows. No API or guidance changed, and no skill references examples.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/app-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/svelte/guides/app-hotkeys.md at a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753"
       ]
     },
     "source:docs/framework/svelte/reference/functions/getDefaultHotkeysOptions.md": {
@@ -4871,15 +4871,15 @@
       ]
     },
     "source:docs/framework/vue/guides/app-hotkeys.md": {
-      "fingerprint": "d2273af7090dc4f4c2a5ba13aab828f3e468c8905e104d387a507fe7dede548c",
+      "fingerprint": "f8be2655909f4db7bf0b6142a378f5d28033eadeb3454258bff779e7e0081da4",
       "snapshot": {
-        "docs/framework/vue/guides/app-hotkeys.md": "4dd6ae240dcdcfdc5537da77cf1eeceb0a2e85733a00a34592bbfe322180645f"
+        "docs/framework/vue/guides/app-hotkeys.md": "19dea530e05006aa6686573c791a05405cb00a5389a18a692563601f659a792b"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Only the closing 'see the example' sentences in the accessibility and app-hotkeys guides changed, to describe what each example shows. No API or guidance changed, and no skill references examples.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/app-hotkeys.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/vue/guides/app-hotkeys.md at a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753"
       ]
     },
     "source:docs/framework/vue/reference/functions/useHeldKeys.md": {
@@ -24091,15 +24091,15 @@
       "evidence": ["packages/ember-hotkeys/src/tracked.ts"]
     },
     "source:docs/framework/alpine/guides/accessibility.md": {
-      "fingerprint": "8f7e39c41725add5c227bd3544e6e5f734974851cbe163df36db44f21e1ee222",
+      "fingerprint": "c4d65bc639eaf7445465b78ac871976a2cb75518a4f5d6ad43fa2288168bb751",
       "snapshot": {
-        "docs/framework/alpine/guides/accessibility.md": "c04358ca338a6c0c7be2ec7b0f947ca2e9a83333780cfe6a3e0ed03d698ec418"
+        "docs/framework/alpine/guides/accessibility.md": "11f9851d9c2c000959769f49ae42ceea3458689db0e6811e82ba6b6e7b955de5"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Only the closing 'see the example' sentences in the accessibility and app-hotkeys guides changed, to describe what each example shows. No API or guidance changed, and no skill references examples.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/accessibility.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/alpine/guides/accessibility.md at a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753"
       ]
     },
     "source:docs/framework/alpine/reference/variables/formatForAria.md": {
@@ -24113,15 +24113,15 @@
       "evidence": ["packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md"]
     },
     "source:docs/framework/angular/guides/accessibility.md": {
-      "fingerprint": "e9351694356ae7933ebe89382bde45ba691811c1bf4bcbbee2b0d9daffc9c5c8",
+      "fingerprint": "61fd241b42e4992d31497dd6d93d41b1b95ee5615ed1b92263e466ff8d5e1a0e",
       "snapshot": {
-        "docs/framework/angular/guides/accessibility.md": "809b4fd6ed7950de29e3e3259d63f42adbcc9af0984cc89a92fd29c6e33baceb"
+        "docs/framework/angular/guides/accessibility.md": "fa4cbe0f0ff9766ee03a91bbe651a06d6e0ae7cfb94032a1faa219ec88cd9499"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Only the closing 'see the example' sentences in the accessibility and app-hotkeys guides changed, to describe what each example shows. No API or guidance changed, and no skill references examples.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/accessibility.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/angular/guides/accessibility.md at a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753"
       ]
     },
     "source:docs/framework/angular/reference/functions/injectFormatForAria.md": {
@@ -24147,15 +24147,15 @@
       "evidence": ["packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md"]
     },
     "source:docs/framework/ember/guides/accessibility.md": {
-      "fingerprint": "ea920d9bf1f235a4c2c71f60e2565cf0cb6282936d794b2206bb70fc0049f373",
+      "fingerprint": "8aa02c8c7618f38f7f11868e07f495129e8f11c9fd8fd269b0f1a2db71a200d8",
       "snapshot": {
-        "docs/framework/ember/guides/accessibility.md": "c6058a3937af96d361854094ef5b3438f1ccac931fdc34057197fb3562ac3956"
+        "docs/framework/ember/guides/accessibility.md": "60743d10ec2f1b6969d27d22ac7e2ae29dc41aae1befb9073f01f5aafb5026ee"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Only the closing 'see the example' sentences in the accessibility and app-hotkeys guides changed, to describe what each example shows. No API or guidance changed, and no skill references examples.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/accessibility.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/ember/guides/accessibility.md at a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753"
       ]
     },
     "source:docs/framework/ember/reference/functions/useFormatForAria.md": {
@@ -24181,15 +24181,15 @@
       "evidence": ["docs/framework/ember/reference/variables/formatForAria.md"]
     },
     "source:docs/framework/lit/guides/accessibility.md": {
-      "fingerprint": "89b7e07d3ff6f771202cd2e7b9c2c8aae3d646f562ca32dae8563caf7b53bd29",
+      "fingerprint": "5e2df317ffa997b2a2c4d27d96338b880baf3332fb9d3901beaf2d98b8cff0d3",
       "snapshot": {
-        "docs/framework/lit/guides/accessibility.md": "bdbae6271c1d154bc397f2d951d7c6e32b58b0d7de9e59528a7980d09520e6ff"
+        "docs/framework/lit/guides/accessibility.md": "4aca34ae64079917cf141bb15d63a18fa6ec15d255dc65fe2edfb7ba4285f2de"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Only the closing 'see the example' sentences in the accessibility and app-hotkeys guides changed, to describe what each example shows. No API or guidance changed, and no skill references examples.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/accessibility.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/lit/guides/accessibility.md at a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753"
       ]
     },
     "source:docs/framework/lit/reference/classes/FormatForAriaController.md": {
@@ -24225,15 +24225,15 @@
       "evidence": ["packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md"]
     },
     "source:docs/framework/octane/guides/accessibility.md": {
-      "fingerprint": "c3bcd92486ebfa1e76bb14ef67e40c1e77797bd208b526db564e2593d756dba8",
+      "fingerprint": "7a2ddc32ee65f29fe42c9795436205c4a9a0973e73e5d6e91760113af8556da6",
       "snapshot": {
-        "docs/framework/octane/guides/accessibility.md": "acba2c0259a782860ca33e004b0a45065ee8610787df44677a63016145406dd0"
+        "docs/framework/octane/guides/accessibility.md": "7e58b17af138cca508fbd00f55a4d2c32358946a66724afc49551efbbf0f89bd"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Only the closing 'see the example' sentences in the accessibility and app-hotkeys guides changed, to describe what each example shows. No API or guidance changed, and no skill references examples.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/accessibility.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/octane/guides/accessibility.md at a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753"
       ]
     },
     "source:docs/framework/octane/reference/functions/useFormatForAria.md": {
@@ -24259,15 +24259,15 @@
       "evidence": ["packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md"]
     },
     "source:docs/framework/preact/guides/accessibility.md": {
-      "fingerprint": "cec6a5f6f60f165f7b204cce56e53ba5f9de8e67584ebdeb89689dd79b8a847b",
+      "fingerprint": "5c3878c4cfbc9bbba5e5bbc1df9e662a8c4d4497e3f3fc31a4ee236e1da45b50",
       "snapshot": {
-        "docs/framework/preact/guides/accessibility.md": "f7add8a81c7ebdddd552e97eb2c04b7f6a32f2eaccbda20568a22fbfa243a50d"
+        "docs/framework/preact/guides/accessibility.md": "5e794c2c3e830f6deae5c33aecc7d7009565b519ac246d150076309694ce4da3"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Only the closing 'see the example' sentences in the accessibility and app-hotkeys guides changed, to describe what each example shows. No API or guidance changed, and no skill references examples.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/accessibility.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/preact/guides/accessibility.md at a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753"
       ]
     },
     "source:docs/framework/preact/reference/functions/useFormatForAria.md": {
@@ -24293,15 +24293,15 @@
       "evidence": ["packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md"]
     },
     "source:docs/framework/react/guides/accessibility.md": {
-      "fingerprint": "1750afb2e6c097e53b92644ce1e11e280b6c92bd5de9ea92a29b74c45031ff4b",
+      "fingerprint": "2f9cb46c5c79c4da07af52c2199330505328a7c0cb7a9642bd8ad423ed8e2182",
       "snapshot": {
-        "docs/framework/react/guides/accessibility.md": "a07be6651d2414c029129a54ecc656805ce0de3fd4d1258b7175c803036d65bc"
+        "docs/framework/react/guides/accessibility.md": "e0526d30932a999227d45b7a9036065305186762a0af0b6cec4c51c04d1359f2"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Only the closing 'see the example' sentences in the accessibility and app-hotkeys guides changed, to describe what each example shows. No API or guidance changed, and no skill references examples.",
       "evidence": [
-        "Changed: docs/framework/react/guides/accessibility.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/react/guides/accessibility.md at a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753"
       ]
     },
     "source:docs/framework/react/reference/functions/useFormatForAria.md": {
@@ -24327,15 +24327,15 @@
       "evidence": ["packages/react-hotkeys/skills/react-hotkeys/SKILL.md"]
     },
     "source:docs/framework/solid/guides/accessibility.md": {
-      "fingerprint": "57fe2865a298a4ae0d8de02943ad5a941c111df0487fa432bcf281ad7e380069",
+      "fingerprint": "c7daf9fc2caf1942504f7eb1ecd357730988153b7079fd1d8cb3184671ed3c55",
       "snapshot": {
-        "docs/framework/solid/guides/accessibility.md": "5b35d3cfbf1146d6c448a61abf2b2d3a586f5692e3d0d9eb212e81318cbe3403"
+        "docs/framework/solid/guides/accessibility.md": "eddd39aab98efb7241623e3b95444c06872712265ad2a2110e15cab8b0939af1"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Only the closing 'see the example' sentences in the accessibility and app-hotkeys guides changed, to describe what each example shows. No API or guidance changed, and no skill references examples.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/accessibility.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/solid/guides/accessibility.md at a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753"
       ]
     },
     "source:docs/framework/solid/reference/functions/createFormatForAria.md": {
@@ -24361,15 +24361,15 @@
       "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
     },
     "source:docs/framework/svelte/guides/accessibility.md": {
-      "fingerprint": "01e0575625fc46ca7348e988f99fb2acdcc0bf434e01cd708da98c8d6f920c45",
+      "fingerprint": "94d28c6b50cd9ce58f8dae225ba5cc686b17b4728b94689f80fd5b04bb897b5b",
       "snapshot": {
-        "docs/framework/svelte/guides/accessibility.md": "b87f6d0aef7f9a5cf167f60690e5a63887989557751ff7d96e4d67449f7675ff"
+        "docs/framework/svelte/guides/accessibility.md": "63d5c13a8fd213f4edcc55e9aca45fe6847dc9326e099509449a8dfa3f926565"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Only the closing 'see the example' sentences in the accessibility and app-hotkeys guides changed, to describe what each example shows. No API or guidance changed, and no skill references examples.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/accessibility.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/svelte/guides/accessibility.md at a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753"
       ]
     },
     "source:docs/framework/svelte/reference/functions/getFormatForAria.md": {
@@ -24395,15 +24395,15 @@
       "evidence": ["docs/framework/svelte/reference/variables/formatForAria.md"]
     },
     "source:docs/framework/vue/guides/accessibility.md": {
-      "fingerprint": "4e0db46810983f441df406b3e795726210c7782e1aa2027643ad30b3e65112e1",
+      "fingerprint": "7a1a16ff409f3d34dfb8a76a2974761fa974559efeeedf622f43075cef8ca5a2",
       "snapshot": {
-        "docs/framework/vue/guides/accessibility.md": "c5bed72897efe62e279f91e8b520b8f502ff82664271691722515923d1ace332"
+        "docs/framework/vue/guides/accessibility.md": "1177addfa7575b0e5f31170606699a3ca221023325fe8d26979d239f2d90e412"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Only the closing 'see the example' sentences in the accessibility and app-hotkeys guides changed, to describe what each example shows. No API or guidance changed, and no skill references examples.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/accessibility.md at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: docs/framework/vue/guides/accessibility.md at a6239d6e74c5cfdfa9e7c24f8104e7a26ecd1753"
       ]
     },
     "source:docs/framework/vue/reference/functions/useFormatForAria.md": {
