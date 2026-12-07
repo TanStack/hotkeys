@@ -5924,26 +5924,28 @@
       ]
     },
     "source:docs/framework/ember/reference/classes/useHotkey.md": {
-      "fingerprint": "cd1f35fe319dc222a0a0c2d5e661fc41cb02e011e9f46b314156c822c122222d",
+      "fingerprint": "61ba1052915eae38c68d7aa0dad0e0a01f91f7e6b24d36101d81dc4fe7fd6efb",
       "snapshot": {
-        "docs/framework/ember/reference/classes/useHotkey.md": "281b0d4f078793f4dea2eac6c99a918e8c10285c1d6600663153e4ce9c536c13"
+        "docs/framework/ember/reference/classes/useHotkey.md": "aaa8767ee93da48fa2ae96b1dea520a1a8447735c958c23f30dab49056eba600"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Changed: docs/framework/ember/reference/classes/useHotkey.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
       ]
     },
     "source:docs/framework/ember/reference/classes/useHotkeys.md": {
-      "fingerprint": "80b57856a54b6e58595872939a4837481aa8b0bcc342ef87e2cdef27b9dcb5ae",
+      "fingerprint": "dbb6ca34a8b423299a6eea6ac2daf2e5c6a4936d6486031ee2697863173a8ff4",
       "snapshot": {
-        "docs/framework/ember/reference/classes/useHotkeys.md": "7ec477e4076912b6dfd111e40daaf0766b3c6cd13a878ebc3c33e46aad8a7ee8"
+        "docs/framework/ember/reference/classes/useHotkeys.md": "1b946167daf3caeeea5bfe833138949a364064f793d57726ff5654849a198e30"
       },
-      "head": "26de2dac2e72cec969405f8f76b72dc94a9fc928",
-      "outcome": "out-of-scope",
-      "reason": "Generated API reference pages; CI regenerated their source links",
-      "evidence": ["docs/framework/ember/reference/classes/useHotkeys.md"]
+      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "outcome": "no-change",
+      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
+      "evidence": [
+        "Changed: docs/framework/ember/reference/classes/useHotkeys.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
+      ]
     },
     "source:docs/reference/functions/assertValidHotkey.md": {
       "fingerprint": "6bba59302cab1aff80e5160f74a8a77765665dc0e51957e5647b5ed4ec1c7c6f",
@@ -6825,15 +6827,15 @@
       "evidence": ["Core 2,001 tests, adapter suites, e2e"]
     },
     "source:docs/framework/ember/reference/classes/onHotkey.md": {
-      "fingerprint": "e0c8c405d25e979e8365f8324ecc221908c35e8f6a0ac673995a580f5f820939",
+      "fingerprint": "2e545cb63d8b8bad079cef2343859bc3730d834e4e9491770c9200478bb2deac",
       "snapshot": {
-        "docs/framework/ember/reference/classes/onHotkey.md": "a05d9cc931c2b20cb72f3c7c7b1b9b7037ee26ee42d094d9b2312cde7bb150d0"
+        "docs/framework/ember/reference/classes/onHotkey.md": "21cc071a6fac09c145045dac2c72b767c5694edec62e75575a0f4a5de8c5ece8"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "Changed: docs/framework/ember/reference/classes/onHotkey.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
       ]
     },
     "source:docs/framework/ember/reference/functions/createHotkeysScope.md": {
@@ -12348,14 +12350,16 @@
       ]
     },
     "source:docs/framework/ember/reference/classes/onHotkeys.md": {
-      "fingerprint": "0c4236483267bd9b2b1e87d95084f5d47dfdfdca95091eda4c6aef90a09928fa",
+      "fingerprint": "c372442fab0f778cc8c472215454020d9cd60228d1614137a04ee611efc7f178",
       "snapshot": {
-        "docs/framework/ember/reference/classes/onHotkeys.md": "b695e9b5988f29257f5a8ea43b338535f5e4ad2fb3a3f4bbbcbcd7b7324f75d9"
+        "docs/framework/ember/reference/classes/onHotkeys.md": "aab56a0854e648f383e62e7b61c765cae50832975f8f1e0f181f7a3fa1f9db68"
       },
-      "head": "26de2dac2e72cec969405f8f76b72dc94a9fc928",
-      "outcome": "out-of-scope",
-      "reason": "Generated API reference pages; CI regenerated their source links",
-      "evidence": ["docs/framework/ember/reference/classes/onHotkeys.md"]
+      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "outcome": "no-change",
+      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
+      "evidence": [
+        "Changed: docs/framework/ember/reference/classes/onHotkeys.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
+      ]
     },
     "source:docs/framework/ember/reference/functions/useHeldKeyCodes.md": {
       "fingerprint": "1382137d6047d5e06943504ebd2d35c9ba9d266333577c4335cad9740577c6c6",
@@ -13012,24 +13016,28 @@
       ]
     },
     "source:docs/framework/svelte/reference/type-aliases/HotkeysProvider.md": {
-      "fingerprint": "66ad44978cd36d89324adfb2b5eb53ac792b8ab93b4d5a291d399577c1c3907b",
+      "fingerprint": "6bb2af9031772af12be75d2e92e422353560433fe861be2b3058829532c54b68",
       "snapshot": {
-        "docs/framework/svelte/reference/type-aliases/HotkeysProvider.md": "6a895020386f972dab12eef92658179b1fbc34c7209f4d531bbcf2135ecbf071"
+        "docs/framework/svelte/reference/type-aliases/HotkeysProvider.md": "4046d7de05254949893b148b9bb7cf710ffec5faf9ec97e43f8c9f6073dffbe9"
       },
-      "head": "ceb3d5f93b2439d373096ae80c354df1f77b3f3a",
+      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
       "outcome": "no-change",
-      "reason": "Regenerated TypeDoc page: @tanstack/typedoc-config 0.3.5 adds the DO NOT EDIT header, and Defined-in links follow source line shifts from formatting.",
-      "evidence": ["pnpm generate-docs"]
+      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
+      "evidence": [
+        "Changed: docs/framework/svelte/reference/type-aliases/HotkeysProvider.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
+      ]
     },
     "source:docs/framework/svelte/reference/variables/HotkeysProvider.md": {
-      "fingerprint": "a3aeecd22991c947d46c8c8af1a690da22511ea9a4faa00b4b56378dfa3d7d10",
+      "fingerprint": "d3113c5f6c670ff9c049af0fea2e6dc730b0cdd3d23d58ada03c5a5e6f901dd4",
       "snapshot": {
-        "docs/framework/svelte/reference/variables/HotkeysProvider.md": "926fc386060c02a2277846c1d5f800c7ca034c9691376500ad514e542aea1871"
+        "docs/framework/svelte/reference/variables/HotkeysProvider.md": "e256d41e86b550fd4ada335ad81b2dd39ef18f4c843636fde7eb687dbe6c8502"
       },
-      "head": "ceb3d5f93b2439d373096ae80c354df1f77b3f3a",
+      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
       "outcome": "no-change",
-      "reason": "Regenerated TypeDoc page: @tanstack/typedoc-config 0.3.5 adds the DO NOT EDIT header, and Defined-in links follow source line shifts from formatting.",
-      "evidence": ["pnpm generate-docs"]
+      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
+      "evidence": [
+        "Changed: docs/framework/svelte/reference/variables/HotkeysProvider.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
+      ]
     },
     "source:docs/framework/vue/reference/functions/useHeldKeyCodes.md": {
       "fingerprint": "51f43c3d5093e7c8046711b02cb71cff972c6d689de9f76b3e02bac838bc7c2d",
@@ -13162,15 +13170,15 @@
       ]
     },
     "source:docs/reference/interfaces/HotkeyChordCallbackContext.md": {
-      "fingerprint": "b5ee1dc2d2a035f71b358b817c3490131d0cf7af1410cf606bedef515ff2e902",
+      "fingerprint": "c11819dbe493d77196baea066729af7038d1ee27f863d0a8de7b7eecc715336e",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyChordCallbackContext.md": "de742af47889a0fc459393fa991e19cbad5e20e6d13c20312d1094c7944c9e0b"
+        "docs/reference/interfaces/HotkeyChordCallbackContext.md": "54eacf0c63d4039db6ca5f9b7072c596c99dd60abc1f8a278d8566d4ade9ad1b"
       },
-      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "outcome": "no-change",
+      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
       "evidence": [
-        "Changed files: docs/reference/interfaces/HotkeyChordCallbackContext.md"
+        "Changed: docs/reference/interfaces/HotkeyChordCallbackContext.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
       ]
     },
     "source:docs/reference/interfaces/HotkeyConflict.md": {
@@ -13186,25 +13194,27 @@
       ]
     },
     "source:docs/reference/interfaces/HotkeyMeta.md": {
-      "fingerprint": "e2f4b61479838d97a47a4afee9bc02f236bca0654a6ecfb7a33cc34e91881307",
+      "fingerprint": "1a4be9f2810f7506280832a21ffaf2c6ed9f917a2596bb9d888aa9bd70177885",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyMeta.md": "cf372cfb9cdb836f0307be440d5167a64b0d1c70e67effaf7ded13d325683b58"
+        "docs/reference/interfaces/HotkeyMeta.md": "7583cf31eec7c85bd9713ab15eb84c5f9802bd1ef750d6081ed9ca8e35d3c8a2"
       },
-      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
-      "evidence": ["Changed files: docs/reference/interfaces/HotkeyMeta.md"]
+      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "outcome": "no-change",
+      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
+      "evidence": [
+        "Changed: docs/reference/interfaces/HotkeyMeta.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
+      ]
     },
     "source:docs/reference/interfaces/HotkeySequenceCallbackContext.md": {
-      "fingerprint": "ac798377d40587377a872d3dd1575c15b441b0c0eda901585fa1c52b0b5e7ce6",
+      "fingerprint": "7a6726edb43a2f44a90d0fbc56312952b24f8c6369bfc6631f10b281c57acc62",
       "snapshot": {
-        "docs/reference/interfaces/HotkeySequenceCallbackContext.md": "4e7c7d283b72f654ee280e98d0f3e81622ed0b8a25d6589fc651dc7e3d542d78"
+        "docs/reference/interfaces/HotkeySequenceCallbackContext.md": "9a2c4616ee5ce210233e6a4c401e968d72dbda75362788992bf1364601c5873d"
       },
-      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "outcome": "no-change",
+      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
       "evidence": [
-        "Changed files: docs/reference/interfaces/HotkeySequenceCallbackContext.md"
+        "Changed: docs/reference/interfaces/HotkeySequenceCallbackContext.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
       ]
     },
     "source:docs/reference/interfaces/NormalizedKeyboardEvent.md": {
@@ -13256,15 +13266,15 @@
       ]
     },
     "source:docs/reference/type-aliases/ConflictBehavior.md": {
-      "fingerprint": "666bcb0ab1f39112a90e46d026918107ae85d4725b35e9bbadc4594f7e44461e",
+      "fingerprint": "45e78d8218db8415258e6d7083dc2401ac5940095a42799ab2db04d49c9db0c4",
       "snapshot": {
-        "docs/reference/type-aliases/ConflictBehavior.md": "d4e773311b2ba886783105d2d9a98bbf7e12d6d0169f0cbee84cfeb6f92af5a9"
+        "docs/reference/type-aliases/ConflictBehavior.md": "2fa948628fc66ee18af7af4dcf08c83e4c274a94890e656f5a2b6c79f64d36c4"
       },
-      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "outcome": "no-change",
+      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
       "evidence": [
-        "Changed files: docs/reference/type-aliases/ConflictBehavior.md"
+        "Changed: docs/reference/type-aliases/ConflictBehavior.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
       ]
     },
     "source:docs/reference/type-aliases/EditingKey.md": {
@@ -13316,39 +13326,39 @@
       ]
     },
     "source:docs/reference/type-aliases/HotkeyCallback.md": {
-      "fingerprint": "9e75878fdb92010a90519261dfc85af2d57407a664a242c6569a74063d5b9d56",
+      "fingerprint": "f86e1421210b176f981b8afba9fe7e144dde8f4281b40718d169a8b048831b87",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyCallback.md": "d363ece6aa364db9e2b3f4077af0a49994f26fb5d09df081beae12f549eb4dc3"
+        "docs/reference/type-aliases/HotkeyCallback.md": "93fe6b12440f101c2e81fcdc84456874fd90f3ce7147729ea3b28a136663eb20"
       },
-      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "outcome": "no-change",
+      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
       "evidence": [
-        "Changed files: docs/reference/type-aliases/HotkeyCallback.md"
+        "Changed: docs/reference/type-aliases/HotkeyCallback.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
       ]
     },
     "source:docs/reference/type-aliases/HotkeyCallbackContext.md": {
-      "fingerprint": "4c92a9626635dfe497cbd49c32eae393cb51c5f309dd90507879474f60479ca9",
+      "fingerprint": "15069d475a6d0372fb10b171e59b14595817dd2e35c415b6bc8de765a09f860f",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyCallbackContext.md": "c423dc9ae70563474bda18026f70f773cb08e676847926482822f22d5a3a0226"
+        "docs/reference/type-aliases/HotkeyCallbackContext.md": "354f8de0bc06369e9d61710d5b48cc3adac2e4eec23ef9b159e419558aa2dd03"
       },
-      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "outcome": "no-change",
+      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
       "evidence": [
-        "Changed files: docs/reference/type-aliases/HotkeyCallbackContext.md"
+        "Changed: docs/reference/type-aliases/HotkeyCallbackContext.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
       ]
     },
     "source:docs/reference/type-aliases/HotkeyCallbackContextFor.md": {
-      "fingerprint": "2e2841e65d0f0e6b26a1e6742a97501d7cc6e6b8adfda34de26f33d2b9c1d611",
+      "fingerprint": "59107735996c79e5983491bea479a3c5820f9ab44ac296cb80c59acb139a6070",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyCallbackContextFor.md": "da55a9563e1d7fe67eaae07d221215ff63481208b9434d69ccc292c58bdb73f7"
+        "docs/reference/type-aliases/HotkeyCallbackContextFor.md": "e92a041f048bf0a4b35973f5f76c93dc6cadc9f24ea815812ba5769f27be1d69"
       },
-      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "outcome": "no-change",
+      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
       "evidence": [
-        "Changed files: docs/reference/type-aliases/HotkeyCallbackContextFor.md"
+        "Changed: docs/reference/type-aliases/HotkeyCallbackContextFor.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
       ]
     },
     "source:docs/reference/type-aliases/HotkeyChord.md": {
@@ -21334,14 +21344,16 @@
       ]
     },
     "source:docs/reference/type-aliases/MaybeGetter.md": {
-      "fingerprint": "23921ff73a4d551d26015915952874db6c9725d928a164897f1e24039bf23319",
+      "fingerprint": "5fe4cdab04e64c3861348f3a59f5ccac354e776fb0f0f7d6ce1d2d3631d5094c",
       "snapshot": {
-        "docs/reference/type-aliases/MaybeGetter.md": "12bba985a9224bf07247e9bea1fc7eba40d93785d1a8b2b270281dede6665462"
+        "docs/reference/type-aliases/MaybeGetter.md": "ff54e4e2ebeaca2ce8417a531ff0df2196e9a319aabb021c1eadcc6f027ea6b2"
       },
-      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
-      "evidence": ["Changed files: docs/reference/type-aliases/MaybeGetter.md"]
+      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "outcome": "no-change",
+      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
+      "evidence": [
+        "Changed: docs/reference/type-aliases/MaybeGetter.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
+      ]
     },
     "source:docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": {
       "fingerprint": "7fd132ad02d72fb286d2377d5848078ffd8f6a5a85f52a7b6f6dd8b9e8f4dd2b",
@@ -26430,15 +26442,15 @@
       ]
     },
     "source:docs/reference/type-aliases/PlatformHotkeyEntries.md": {
-      "fingerprint": "c066f75d628cd4e597cf3051bbdb4239d6b4bdc30ba82db70c7101f8f6faa094",
+      "fingerprint": "7b6dece8b5a60ff8ce5fff5eaad5c3b1de31f4dd8784ef5f56fc3fd68a4620a7",
       "snapshot": {
-        "docs/reference/type-aliases/PlatformHotkeyEntries.md": "3660d781d80e65825b833ca7ad593163acb45ff54b5804d0a858997c252bcb31"
+        "docs/reference/type-aliases/PlatformHotkeyEntries.md": "a196e67653a5f41b867300345c98d616dfd058a9f3a3982a91e867e3fa71f233"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "outcome": "no-change",
+      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
       "evidence": [
-        "Changed files: docs/reference/type-aliases/PlatformHotkeyEntries.md"
+        "Changed: docs/reference/type-aliases/PlatformHotkeyEntries.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
       ]
     },
     "source:docs/reference/type-aliases/PlatformHotkeys.md": {
@@ -27344,27 +27356,27 @@
       ]
     },
     "source:docs/reference/type-aliases/PlatformHotkeyEntry.md": {
-      "fingerprint": "90007467a338eadf178e7d5a83cb919fa7d93dd3418ff558a8f16b4d0579c798",
+      "fingerprint": "1811b3cf37be6b2bf04f54e0a2183a53314b7c141e30a1976a82c25222691fd0",
       "snapshot": {
-        "docs/reference/type-aliases/PlatformHotkeyEntry.md": "3fbf3c6e373ece00d6a00e79ffe651c114fc26c4a726882b345f8e64dc29a179"
+        "docs/reference/type-aliases/PlatformHotkeyEntry.md": "7e45338b481e85f5eabbd44d4eaeaecb20adbf5122f2694fd2444c051271d3cd"
       },
-      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "outcome": "no-change",
+      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
       "evidence": [
-        "Changed files: docs/reference/type-aliases/PlatformHotkeyEntry.md"
+        "Changed: docs/reference/type-aliases/PlatformHotkeyEntry.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
       ]
     },
     "source:docs/reference/type-aliases/IfTypeParameter.md": {
-      "fingerprint": "a5e157defe0d13ad487b3e5a4b0473365789e8fc3f9d827b7483be1be6717e35",
+      "fingerprint": "ed0ff42bf88f50971ebfdfee0976c39bd77362883ba47254d5dc012432101036",
       "snapshot": {
-        "docs/reference/type-aliases/IfTypeParameter.md": "c4ebb04022e0f25abc2edee33a0278860241e7d013b4a42346ae4859fd99506b"
+        "docs/reference/type-aliases/IfTypeParameter.md": "cc400c17a327f03a7fe4b8b8ed4cb9923c76ad47bc26fe73ca36da6a49848c2a"
       },
-      "head": "6c477befb6c33bf6c55fb1a477c8c274fe8787ec",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "outcome": "no-change",
+      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
       "evidence": [
-        "Changed files: docs/reference/type-aliases/IfTypeParameter.md"
+        "Changed: docs/reference/type-aliases/IfTypeParameter.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
       ]
     },
     "source:docs/reference/adapter/functions/canHintedHotkeyFire.md": {
