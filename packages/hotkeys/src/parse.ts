@@ -284,10 +284,17 @@ export function parseHotkey(
  * normalizeHotkey(parseKeyboardEvent(event)) // The chord the event pressed
  * ```
  */
-// One signature, not overloads: when no overload matches, TypeScript unions
-// the overloads' return types to report the error, and the union of
-// `HotkeyChord` and `Hotkey` fails with "too complex to represent" (TS2590)
-// instead of naming the argument that is wrong.
+// A string overload, then one signature for every chord and sequence. The
+// string overload lets a generic `T extends string` through, which the
+// unknown-key check of `KnownChords` can't resolve. Don't give the second
+// signature a fixed `Hotkey` return beside the first's `HotkeyChord`: when no
+// overload matches, TypeScript unions their return types to report the error,
+// and that union fails with "too complex to represent" (TS2590) instead of
+// naming the argument that is wrong.
+export function normalizeHotkey<T extends string>(
+  hotkey: T,
+  platform?: HotkeyPlatform,
+): HotkeyChord
 export function normalizeHotkey<
   const T extends AnyChord | ReadonlyArray<AnyChord>,
 >(

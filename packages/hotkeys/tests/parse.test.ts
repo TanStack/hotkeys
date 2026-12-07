@@ -225,6 +225,10 @@ describe('normalizeHotkey', () => {
       'G',
       'S',
     ])
+    // A generic string, as a wrapper forwards it, is a chord too.
+    const forward = <T extends string>(value: T): HotkeyChord =>
+      normalizeHotkey(value, 'mac')
+    expect(forward('mod+s')).toBe('Mod+S')
     // A parsed chord, with its `modifiers` list, is a chord too.
     const parsed: HotkeyChord = normalizeHotkey(
       parseHotkey('Mod+S', 'mac'),
