@@ -36,6 +36,7 @@ export const appConfig: ApplicationConfig = {
 
 - **`hotkey`:** sets defaults for every `injectHotkey` and `injectHotkeys` below the provider (`requireReset` applies to chords, `timeout` applies to sequences). Call-site options always override provider defaults.
 - **`hotkeyRecorder`:** sets defaults for every `injectHotkeyRecorder` below the provider.
+- **`formatForDisplay`:** sets defaults, such as `useSymbols`, `keyLabels`, or `alternatesSeparator`, for every label from `injectFormatForDisplay` below the provider (see [Formatting & Display](./formatting-display#customize-symbols-separators-and-key-labels)).
 - **`keyboardLayout: false`:** stops display formatters from querying the browser's keyboard layout map (see [Formatting & Display](./formatting-display#label-physical-keys-for-the-users-keyboard)).
 
 Nested `provideHotkeys` entries in a component's `providers` merge their `defaultOptions` on top of their parent's, so a feature subtree can customize one setting without replacing the root configuration.

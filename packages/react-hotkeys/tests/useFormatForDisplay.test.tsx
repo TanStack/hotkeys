@@ -96,6 +96,29 @@ describe('useFormatForDisplay', () => {
     expect(result.current).toBe(first)
   })
 
+  it('keeps the function while the provider formatForDisplay defaults are equal', () => {
+    let keyLabels: Record<string, string> = { Escape: 'Close', Enter: 'Return' }
+    const { result, rerender } = renderHook(() => useFormatForDisplay(), {
+      wrapper: ({ children }) => (
+        <HotkeysProvider
+          defaultOptions={{ platform: 'mac', formatForDisplay: { keyLabels } }}
+        >
+          {children}
+        </HotkeysProvider>
+      ),
+    })
+    const first = result.current
+    expect(first('Escape')).toBe('Close')
+    // Equal defaults in another key order keep the same function.
+    keyLabels = { Enter: 'Return', Escape: 'Close' }
+    rerender()
+    expect(result.current).toBe(first)
+    keyLabels = { Escape: 'Exit' }
+    rerender()
+    expect(result.current).not.toBe(first)
+    expect(result.current('Escape')).toBe('Exit')
+  })
+
   it('hydrates without a mismatch, then shows the client platform', () => {
     vi.stubGlobal('navigator', SERVER)
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})

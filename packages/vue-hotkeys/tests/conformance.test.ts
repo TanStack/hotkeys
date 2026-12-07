@@ -61,10 +61,13 @@ function withProvider(
   children: () => VNodeChild,
 ): VNodeChild {
   if (!provider) return children()
-  const { hotkey, platform, ...props } = provider
+  const { hotkey, platform, formatForDisplay, ...props } = provider
   return h(
     HotkeysProvider,
-    { ...props, defaultOptions: { hotkey, platform } } as never,
+    {
+      ...props,
+      defaultOptions: { hotkey, platform, formatForDisplay },
+    } as never,
     { default: children },
   )
 }
@@ -236,7 +239,7 @@ const harness: ConformanceHarness = {
     }
   },
 
-  async mountFormat({ platform }) {
+  async mountFormat({ platform, formatForDisplay: displayDefaults }) {
     let format!: typeof formatForDisplay
     let formatAria!: typeof formatForAria
     const Format = defineComponent({
@@ -248,7 +251,12 @@ const harness: ConformanceHarness = {
     })
     const view = await render(
       () => () =>
-        withProvider(platform ? { platform } : undefined, () => h(Format)),
+        withProvider(
+          platform || displayDefaults
+            ? { platform, formatForDisplay: displayDefaults }
+            : undefined,
+          () => h(Format),
+        ),
     )
     return {
       format: (hotkey, formatOptions) => format(hotkey, formatOptions ?? {}),

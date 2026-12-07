@@ -17,11 +17,15 @@ function useFormatForDisplay(): {
 };
 ```
 
-Defined in: [useFormatForDisplay.ts:36](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useFormatForDisplay.ts#L36)
+Defined in: [useFormatForDisplay.ts:44](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useFormatForDisplay.ts#L44)
 
 Returns `formatForDisplay` with the platform from `HotkeysProvider`, or the
 detected platform without one. A `platform` passed to the returned function
 wins.
+
+The provider's `formatForDisplay` defaults, such as `useSymbols` or
+`keyLabels`, apply to every label. Options passed to the returned
+function win, and its `keyLabels` merge over the defaults.
 
 Physical bindings such as `[KeyQ]` are labeled with the character the key
 types for this user in Chromium browsers, once the keyboard layout has

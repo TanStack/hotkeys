@@ -1,13 +1,21 @@
-import { createFormatForDisplay } from '@tanstack/hotkeys/adapter'
+import {
+  createFormatForDisplay,
+  getFormatDisplayDefaultsKey,
+} from '@tanstack/hotkeys/adapter'
 import { useMemo } from 'preact/hooks'
 import { useDefaultHotkeysOptions } from './HotkeysProvider'
 import { useKeyboardLayout } from './useKeyboardLayout'
 import type { formatForDisplay } from '@tanstack/hotkeys'
+import type { FormatDisplayDefaults } from '@tanstack/hotkeys/adapter'
 
 /**
  * Returns `formatForDisplay` with the platform from `HotkeysProvider`, or the
  * detected platform without one. A `platform` passed to the returned function
  * wins.
+ *
+ * The provider's `formatForDisplay` defaults, such as `useSymbols` or
+ * `keyLabels`, apply to every label. Options passed to the returned
+ * function win, and its `keyLabels` merge over the defaults.
  *
  * Physical bindings such as `[KeyQ]` are labeled with the character the key
  * types for this user in Chromium browsers, once the keyboard layout has
@@ -35,14 +43,17 @@ import type { formatForDisplay } from '@tanstack/hotkeys'
  */
 export function useFormatForDisplay(): typeof formatForDisplay {
   // Without a provider platform, formatForDisplay detects it.
-  const platform = useDefaultHotkeysOptions().platform
+  const { platform, formatForDisplay: displayDefaults } =
+    useDefaultHotkeysOptions()
   const layoutMap = useKeyboardLayout()
-  return useMemo(
-    () =>
-      createFormatForDisplay(
-        () => platform,
-        () => layoutMap,
-      ),
-    [platform, layoutMap],
-  )
+  // Compared by value, so inline provider defaults keep the function stable.
+  const defaultsKey = getFormatDisplayDefaultsKey(displayDefaults)
+  return useMemo(() => {
+    const defaults = JSON.parse(defaultsKey) as FormatDisplayDefaults
+    return createFormatForDisplay(
+      () => platform,
+      () => layoutMap,
+      () => defaults,
+    )
+  }, [platform, layoutMap, defaultsKey])
 }

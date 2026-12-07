@@ -130,7 +130,7 @@
         "react",
         "react-dom"
       ],
-      "limit": "12.45 KB"
+      "limit": "12.5 KB"
     },
     {
       "name": "Preact useHotkey",
@@ -198,7 +198,7 @@
       "ignore": [
         "alpinejs"
       ],
-      "limit": "13.65 KB"
+      "limit": "13.8 KB"
     },
     {
       "name": "Alpine hotkeyDirective",

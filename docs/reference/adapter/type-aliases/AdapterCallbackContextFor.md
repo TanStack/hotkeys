@@ -9,7 +9,7 @@ title: AdapterCallbackContextFor
 type AdapterCallbackContextFor<T> = [T] extends [AppHotkey] ? HotkeyCallbackContext : HotkeyCallbackContextFor<T>;
 ```
 
-Defined in: [adapter.ts:263](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L263)
+Defined in: [adapter.ts:267](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L267)
 
 The callback context for an `AdapterHotkeyInput`. An app hotkey's kind can change, so it takes either.
 

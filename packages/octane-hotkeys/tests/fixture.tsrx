@@ -237,6 +237,20 @@ export function FormatLabel({ platform }: { platform?: HotkeyPlatform }) @{
   <kbd>{formatForDisplay('Mod+S', { platform })}</kbd>
 }
 
+export const formatDefaultsCapture: { formats: Array<unknown> } = { formats: [] };
+
+export function FormatDefaultsFixture({ keyLabels }: { keyLabels: Record<string, string> }) @{
+  <HotkeysProvider defaultOptions={{ platform: 'mac', formatForDisplay: { keyLabels } }}>
+    <FormatDefaultsLabel />
+  </HotkeysProvider>
+}
+
+function FormatDefaultsLabel() @{
+  const formatForDisplay = useFormatForDisplay();
+  formatDefaultsCapture.formats.push(formatForDisplay);
+  <kbd>{formatForDisplay('Escape')}</kbd>
+}
+
 export function PlatformFixture({ platform, label, hotkey }: {
   platform?: HotkeyPlatform;
   label?: HotkeyPlatform;

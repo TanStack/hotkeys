@@ -353,6 +353,15 @@ describe('formatting a hotkey with alternates', () => {
     ).toBe('⇧ ⌘ Z')
   })
 
+  it('formats the first hotkey with a null alternates separator', () => {
+    expect(
+      formatForDisplay(search, {
+        platform: 'windows',
+        alternatesSeparator: null,
+      }),
+    ).toBe('Ctrl+K')
+  })
+
   it('ignores the separator for a hotkey without alternates', () => {
     const options = {
       platform: 'windows',

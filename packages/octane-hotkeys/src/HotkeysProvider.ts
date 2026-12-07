@@ -20,6 +20,7 @@ import type {
   HotkeyPlatform,
 } from '@tanstack/hotkeys'
 import type {
+  FormatDisplayDefaults,
   HotkeyRecorderDefaults,
   HotkeysContextValue,
   HotkeysProviderScopeProps,
@@ -49,6 +50,12 @@ export interface DefaultHotkeysOptions {
   hotkey?: UseHotkeyCommonOptions
   /** Defaults for every `useHotkeyRecorder`. */
   hotkeyRecorder?: HotkeyRecorderDefaults
+  /**
+   * Defaults for every label from `useFormatForDisplay`, such as
+   * `useSymbols`, `keyLabels`, or `alternatesSeparator`. Options passed to
+   * the formatter win, and its `keyLabels` merge over these key by key.
+   */
+  formatForDisplay?: FormatDisplayDefaults
 }
 
 const HotkeysContext =

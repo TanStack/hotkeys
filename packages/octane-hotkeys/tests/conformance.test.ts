@@ -138,11 +138,14 @@ const harness: ConformanceHarness = {
     }
   },
 
-  mountFormat({ platform }) {
+  mountFormat({ platform, formatForDisplay: displayDefaults }) {
     let format!: typeof formatForDisplay
     let formatAria!: typeof formatForAria
     const view = render(FormatView, {
-      provider: platform ? { platform } : undefined,
+      provider:
+        platform || displayDefaults
+          ? { platform, formatForDisplay: displayDefaults }
+          : undefined,
       ready: (value: typeof formatForDisplay, aria: typeof formatForAria) => {
         format = value
         formatAria = aria

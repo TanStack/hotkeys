@@ -2,8 +2,17 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { keydown, keyup } from '@tanstack/hotkeys-test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createHotkeyBindings } from '../src/adapter'
+import {
+  createFormatForDisplay,
+  createHotkeyBindings,
+  getFormatDisplayDefaultsKey,
+  mergeHotkeysProviderDefaults,
+} from '../src/adapter'
 import { HotkeyManager, getHotkeyManager } from '../src/hotkey-manager'
+import type {
+  FormatDisplayDefaults,
+  HotkeysDefaultOptions,
+} from '../src/adapter'
 
 function press(
   key: string,
@@ -239,5 +248,86 @@ describe('adapter entry', () => {
       './_server',
       './_store',
     ])
+  })
+})
+
+describe('provider formatForDisplay defaults', () => {
+  it('merges a nested provider over its parent, key by key for keyLabels', () => {
+    const parent = mergeHotkeysProviderDefaults<HotkeysDefaultOptions>(
+      undefined,
+      {
+        formatForDisplay: {
+          useSymbols: false,
+          sequenceSeparator: ' then ',
+          keyLabels: { Escape: 'Esc', Backspace: 'Delete' },
+        },
+      },
+      undefined,
+    )
+    const child = mergeHotkeysProviderDefaults<HotkeysDefaultOptions>(
+      parent,
+      {
+        formatForDisplay: {
+          useSymbols: undefined,
+          alternatesSeparator: ' or ',
+          keyLabels: { Escape: 'Close' },
+        },
+      },
+      undefined,
+    )
+    expect(child.formatForDisplay).toEqual({
+      useSymbols: false,
+      sequenceSeparator: ' then ',
+      alternatesSeparator: ' or ',
+      keyLabels: { Escape: 'Close', Backspace: 'Delete' },
+    })
+  })
+
+  it('keys equal defaults the same in any key order', () => {
+    expect(
+      getFormatDisplayDefaultsKey({
+        useSymbols: { keys: false, modifiers: true },
+        keyLabels: { Escape: 'Close', Enter: 'Return' },
+      }),
+    ).toBe(
+      getFormatDisplayDefaultsKey({
+        keyLabels: { Enter: 'Return', Escape: 'Close' },
+        useSymbols: { modifiers: true, keys: false },
+      }),
+    )
+    expect(getFormatDisplayDefaultsKey(undefined)).toBe(
+      getFormatDisplayDefaultsKey({}),
+    )
+    expect(getFormatDisplayDefaultsKey({ useSymbols: false })).not.toBe(
+      getFormatDisplayDefaultsKey({ useSymbols: true }),
+    )
+  })
+
+  it('formats with the defaults, and lets each call override them', () => {
+    let defaults: FormatDisplayDefaults = {
+      useSymbols: false,
+      keyLabels: { Escape: 'Exit' },
+    }
+    const format = createFormatForDisplay(
+      () => 'mac',
+      () => null,
+      () => defaults,
+    )
+    expect(format('Mod+Escape')).toBe('Cmd+Exit')
+    expect(format('Mod+Escape', { useSymbols: true })).toBe('⌘ Exit')
+    expect(
+      format(['Mod+Escape', 'Backspace'], { keyLabels: { Backspace: 'Del' } }),
+    ).toBe('Cmd+Exit Del')
+    expect(format('Mod+Escape', { keyLabels: { Escape: 'Close' } })).toBe(
+      'Cmd+Close',
+    )
+    // `null` turns off a default alternates separator for one call.
+    const undo = { default: 'Mod+Z', alternates: ['Mod+Backspace'] } as const
+    defaults = { alternatesSeparator: ' or ' }
+    expect(format(undo)).toBe('⌘ Z or ⌘ ⌫')
+    expect(format(undo, { alternatesSeparator: null })).toBe('⌘ Z')
+    // Read on every call, so a provider change applies to the next label.
+    defaults = { separatorToken: ' - ' }
+    expect(format('Mod+S')).toBe('⌘ - S')
   })
 })

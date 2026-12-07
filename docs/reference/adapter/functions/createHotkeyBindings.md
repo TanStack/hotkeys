@@ -9,7 +9,7 @@ title: createHotkeyBindings
 function createHotkeyBindings(adapterOptions?): object;
 ```
 
-Defined in: [adapter.ts:110](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L110)
+Defined in: [adapter.ts:114](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L114)
 
 Reconciles adapter registrations while retaining handles for option updates.
 Adapters for frameworks that delegate key events, such as React, pass

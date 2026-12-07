@@ -107,6 +107,32 @@ describe('useFormatForDisplay', () => {
     expect(formats).toHaveLength(2)
     expect(formats[1]).toBe(formats[0])
   })
+
+  it('keeps the function while the provider formatForDisplay defaults are equal', () => {
+    const formats: Array<typeof coreFormatForDisplay> = []
+    function Capture() {
+      const formatForDisplay = useFormatForDisplay()
+      formats.push(formatForDisplay)
+      return <kbd>{formatForDisplay('Escape')}</kbd>
+    }
+    const view = (keyLabels: Record<string, string>) => (
+      <HotkeysProvider
+        defaultOptions={{ platform: 'mac', formatForDisplay: { keyLabels } }}
+      >
+        <Capture />
+      </HotkeysProvider>
+    )
+    const { container, rerender } = render(
+      view({ Escape: 'Close', Enter: 'Return' }),
+    )
+    expect(container.textContent).toBe('Close')
+    // Equal defaults in another key order keep the same function.
+    rerender(view({ Enter: 'Return', Escape: 'Close' }))
+    expect(formats.at(-1)).toBe(formats[0])
+    rerender(view({ Escape: 'Exit' }))
+    expect(formats.at(-1)).not.toBe(formats[0])
+    expect(container.textContent).toBe('Exit')
+  })
 })
 
 describe('provider platform', () => {

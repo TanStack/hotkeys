@@ -54,6 +54,7 @@ function withProvider(
       defaultOptions={{
         platform: provider()?.platform,
         hotkey: provider()?.hotkey,
+        formatForDisplay: provider()?.formatForDisplay,
       }}
     >
       {children()}
@@ -229,12 +230,15 @@ const harness: ConformanceHarness = {
     }
   },
 
-  mountFormat({ platform }) {
+  mountFormat({ platform, formatForDisplay: displayDefaults }) {
     let format!: typeof formatForDisplay
     let formatAria!: typeof formatForAria
     const view = render(() =>
       withProvider(
-        () => (platform ? { platform } : undefined),
+        () =>
+          platform || displayDefaults
+            ? { platform, formatForDisplay: displayDefaults }
+            : undefined,
         () => {
           format = createFormatForDisplay()
           formatAria = createFormatForAria()

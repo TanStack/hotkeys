@@ -11,6 +11,7 @@ import type {
 import type {
   AdapterCommonOptions,
   AdapterHotkeyDefinition,
+  FormatDisplayDefaults,
   HotkeyRecorderDefaults,
 } from '@tanstack/hotkeys/adapter'
 
@@ -67,4 +68,10 @@ export interface DefaultHotkeysOptions {
   hotkey?: EmberHotkeyCommonOptions
   /** Defaults for every recorder. */
   hotkeyRecorder?: HotkeyRecorderDefaults
+  /**
+   * Defaults for every label from `useFormatForDisplay`, such as
+   * `useSymbols`, `keyLabels`, or `alternatesSeparator`. Options passed to
+   * the formatter win, and its `keyLabels` merge over these key by key.
+   */
+  formatForDisplay?: FormatDisplayDefaults
 }

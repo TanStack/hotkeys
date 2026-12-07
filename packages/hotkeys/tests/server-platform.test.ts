@@ -158,6 +158,7 @@ describe('mergeHotkeysProviderDefaults', () => {
       platform: 'mac',
       hotkey: { platform: 'mac' },
       hotkeyRecorder: { platform: 'mac' },
+      formatForDisplay: {},
     })
   })
 
@@ -173,6 +174,7 @@ describe('mergeHotkeysProviderDefaults', () => {
         platform: 'windows',
         hotkey: { platform: 'linux', scope: 'child' },
         hotkeyRecorder: { platform: 'windows' },
+        formatForDisplay: {},
       },
     )
     // A child's platform wins over the parent's `hotkey.platform`.
@@ -186,6 +188,7 @@ describe('mergeHotkeysProviderDefaults', () => {
       platform: 'mac',
       hotkey: { platform: 'mac' },
       hotkeyRecorder: { platform: 'mac' },
+      formatForDisplay: {},
     })
   })
 
@@ -196,6 +199,7 @@ describe('mergeHotkeysProviderDefaults', () => {
     ).toEqual({
       hotkey: {},
       hotkeyRecorder: {},
+      formatForDisplay: {},
     })
   })
 })

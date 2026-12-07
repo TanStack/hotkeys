@@ -203,7 +203,7 @@ export function formatForDisplay(
       options.platform ?? detectDisplayPlatform(),
     ) as Array<Exclude<DisplayHotkey, PlatformHotkeys>>
     const separator = options.alternatesSeparator
-    if (options.parts || separator === undefined || hotkeys.length < 2) {
+    if (options.parts || separator == null || hotkeys.length < 2) {
       // The first hotkey, or the first alternate where the platform has
       // only alternates. A platform without a hotkey has no label.
       return hotkeys[0]
@@ -390,10 +390,11 @@ export interface FormatDisplayOptions {
   /**
    * Separator between the hotkeys of a hotkey object with `alternates`, such
    * as `' or '`. With it, the label lists every hotkey for the platform.
-   * Without it, the label shows the first one. Has no effect with
+   * Without it, or with `null`, the label shows the first one. Pass `null` to
+   * turn off a separator from a provider's defaults. Has no effect with
    * `parts: true`.
    */
-  alternatesSeparator?: string
+  alternatesSeparator?: string | null
   /**
    * Wrap the label in the invisible Unicode characters U+2066 and U+2069,
    * which keep its keys in left-to-right order inside right-to-left text.

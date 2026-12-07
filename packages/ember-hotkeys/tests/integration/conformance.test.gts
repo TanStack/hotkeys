@@ -49,7 +49,13 @@ const settle = async (change: () => unknown) => {
 
 /** Ember scopes take defaults, including `platform`, but no hotkey scope. */
 function defaultsFor(provider: ConformanceProvider | undefined): DefaultHotkeysOptions {
-  return provider ? { platform: provider.platform, hotkey: provider.hotkey } : {}
+  return provider
+    ? {
+        platform: provider.platform,
+        hotkey: provider.hotkey,
+        formatForDisplay: provider.formatForDisplay,
+      }
+    : {}
 }
 
 /** Options without `target`, which the `onHotkey` modifier replaces. */
@@ -286,8 +292,11 @@ const harness: ConformanceHarness = {
     }
   },
 
-  mountFormat({ platform }) {
-    const scope = platform ? createHotkeysScope({ platform }) : undefined
+  mountFormat({ platform, formatForDisplay: displayDefaults }) {
+    const scope =
+      platform || displayDefaults
+        ? createHotkeysScope({ platform, formatForDisplay: displayDefaults })
+        : undefined
     const format = useFormatForDisplay(scope)
     const formatAria = useFormatForAria(scope)
     return {

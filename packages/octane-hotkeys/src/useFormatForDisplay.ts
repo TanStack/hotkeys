@@ -1,11 +1,22 @@
 import { formatForDisplay } from '@tanstack/hotkeys'
+import {
+  getFormatDisplayDefaultsKey,
+  withFormatDisplayDefaults,
+} from '@tanstack/hotkeys/adapter'
+import { useCallback } from 'octane'
+import { useDefaultHotkeysOptions } from './HotkeysProvider'
 import { useFormatter } from './_useFormatter'
+import { subSlot } from './internal'
 
 /**
  * Returns `formatForDisplay` with the platform from `HotkeysProvider`, or the
  * detected platform without one. A `platform` passed to the returned function
  * wins. Without a provider platform, server rendering and hydration use
  * 'linux', then the client re-renders with the detected platform.
+ *
+ * The provider's `formatForDisplay` defaults, such as `useSymbols` or
+ * `keyLabels`, apply to every label. Options passed to the returned
+ * function win, and its `keyLabels` merge over the defaults.
  *
  * Physical bindings such as `[KeyQ]` are labeled with the character the key
  * types for this user in Chromium browsers, once the keyboard layout has
@@ -32,5 +43,12 @@ import { useFormatter } from './_useFormatter'
 export function useFormatForDisplay(): typeof formatForDisplay
 export function useFormatForDisplay(slot?: symbol): typeof formatForDisplay {
   // Display tags stay unprefixed, as they were before the ARIA formatter.
-  return useFormatter(formatForDisplay, '', slot)
+  const format = useFormatter(formatForDisplay, '', slot)
+  const defaults = useDefaultHotkeysOptions().formatForDisplay
+  // Compared by value, so inline provider defaults keep the function stable.
+  return useCallback(
+    withFormatDisplayDefaults(format, () => defaults),
+    [format, getFormatDisplayDefaultsKey(defaults)],
+    subSlot(slot, 'defaults'),
+  )
 }

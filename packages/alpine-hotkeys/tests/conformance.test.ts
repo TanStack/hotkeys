@@ -50,7 +50,11 @@ function defaultsFor(
   provider: ConformanceProvider | undefined,
 ): DefaultHotkeysOptions {
   if (!provider) return {}
-  return { platform: provider.platform, hotkey: provider.hotkey }
+  return {
+    platform: provider.platform,
+    hotkey: provider.hotkey,
+    formatForDisplay: provider.formatForDisplay,
+  }
 }
 
 /** Passes `target` only when the spec sets it, so other hotkeys use the document. */
@@ -259,8 +263,11 @@ const harness: ConformanceHarness = {
     }
   },
 
-  async mountFormat({ platform }) {
-    const { hotkeys, unmount } = owner(() => ({ platform }))
+  async mountFormat({ platform, formatForDisplay: displayDefaults }) {
+    const { hotkeys, unmount } = owner(() => ({
+      platform,
+      formatForDisplay: displayDefaults,
+    }))
     const formatForDisplay = hotkeys.createFormatForDisplay()
     const formatForAria = hotkeys.createFormatForAria()
     await settle()
