@@ -217,6 +217,22 @@ describe('normalizeHotkey', () => {
     expect([fromSequence, fromHotkey]).toEqual([['G', 'H'], 'Mod+S'])
   })
 
+  it('rejects an unknown key in a chord object, such as a misspelled modifier', () => {
+    // @ts-expect-error `shfit` is not a modifier
+    expect(normalizeHotkey({ key: 'S', shfit: true })).toBe('S')
+    // @ts-expect-error `shfit` is not a modifier
+    expect(normalizeHotkey(['G', { key: 'S', shfit: true }])).toEqual([
+      'G',
+      'S',
+    ])
+    // A parsed chord, with its `modifiers` list, is a chord too.
+    const parsed: HotkeyChord = normalizeHotkey(
+      parseHotkey('Mod+S', 'mac'),
+      'mac',
+    )
+    expect(parsed).toBe('Mod+S')
+  })
+
   it('rejects a per-platform hotkey object, which resolveHotkeys reads', () => {
     const registerable = {
       default: 'Mod+Y',

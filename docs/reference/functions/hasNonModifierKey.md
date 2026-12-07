@@ -9,7 +9,7 @@ title: hasNonModifierKey
 function hasNonModifierKey(chord, platform?): boolean;
 ```
 
-Defined in: [parse.ts:341](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L341)
+Defined in: [parse.ts:381](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L381)
 
 Checks if a chord contains at least one non-modifier key.
 

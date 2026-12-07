@@ -6735,16 +6735,14 @@
       ]
     },
     "source:packages/hotkeys/tests/parse.test.ts": {
-      "fingerprint": "a3ae52533abce84c3e1066f4d5496eadfd58b44210ebd4bfe7c21ee304db34b8",
+      "fingerprint": "829b1ffa753697254cdcd96aa621967611e67b2a05bac367c8b3abac20f0d69e",
       "snapshot": {
-        "packages/hotkeys/tests/parse.test.ts": "d2868b7b70f4b4945d7e1b7504d91d1d9680d65142460a9b81bfbc1d73eaef93"
+        "packages/hotkeys/tests/parse.test.ts": "6c8560ab9283ebe99062f9a6d5d0ef243c6048df7b6a63c3f520db78b0efc49d"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "27f34e852588cfd6ad9a79bd0d1affddbb1ccd0c",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
-      "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
-      ]
+      "reason": "normalizeHotkey parameter typing, its tests, or generated reference line numbers. No agent guidance depends on them.",
+      "evidence": ["packages/hotkeys/tests/parse.test.ts"]
     },
     "source:packages/hotkeys/tests/typed-behavior.test.ts": {
       "fingerprint": "673a6f5599c8ee88e68edb0b8e8b77a9e3b69564a77d9a9ab7d101f40527e4d9",
@@ -11791,88 +11789,74 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:docs/reference/functions/hasNonModifierKey.md": {
-      "fingerprint": "e0d1c65424b18b9baa9821b1975bd892e4cdebe8b0ec5c55ad1421cd7c0dcf94",
+      "fingerprint": "82d0e9e2d8ecabc9f192b9a6c014dc5e2da9c6f3ead190f331aa597bb0fcf6ae",
       "snapshot": {
-        "docs/reference/functions/hasNonModifierKey.md": "d6fd4e4e2690ee56d02f504bb552731904296d9b8b8a068e5420487582f27038"
+        "docs/reference/functions/hasNonModifierKey.md": "234453fdfb34ef39d1aebdce8c00b57b658d49307f2b039a976ae143be63bbe2"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "27f34e852588cfd6ad9a79bd0d1affddbb1ccd0c",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
-      "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
-      ]
+      "reason": "normalizeHotkey parameter typing, its tests, or generated reference line numbers. No agent guidance depends on them.",
+      "evidence": ["packages/hotkeys/tests/parse.test.ts"]
     },
     "source:docs/reference/functions/isHotkeySequence.md": {
-      "fingerprint": "312877deb949f65ae06f244b0651c5e55cb110d60837cb53d498558aad3d3eb3",
+      "fingerprint": "1ae97d1737f4a3a089f8d683124b410dfa0f7c89a7fea5cf1aac961f7d94a045",
       "snapshot": {
-        "docs/reference/functions/isHotkeySequence.md": "89fb1b48458de3e29e56cf2ff121a1d0e0c1f4afa202c8c6677b60c9477f4b64"
+        "docs/reference/functions/isHotkeySequence.md": "a326d5e9d0968ab066cc11edf059a7086f97ad4d4b76216bb330ae23e6f75852"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27f34e852588cfd6ad9a79bd0d1affddbb1ccd0c",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
-      "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
-      ]
+      "reason": "normalizeHotkey parameter typing, its tests, or generated reference line numbers. No agent guidance depends on them.",
+      "evidence": ["packages/hotkeys/tests/parse.test.ts"]
     },
     "source:docs/reference/functions/isModifierKey.md": {
-      "fingerprint": "aeebbeb3589aea82be63b4e3a4600a875bca298863e81f60e29f9a5c72b4af9c",
+      "fingerprint": "272b8ada758ae8d0aa32ba60384421206cb381b13c28d3dbdfca30d2a9d2c831",
       "snapshot": {
-        "docs/reference/functions/isModifierKey.md": "a482c44efa4da3c01b3f5a1f4a8686f8048066cb866cb11cf3079459498e0dfd"
+        "docs/reference/functions/isModifierKey.md": "641446d540cf2c62830d5721bc4cc495d777c7365bf21e4f9761164950f82b8d"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "27f34e852588cfd6ad9a79bd0d1affddbb1ccd0c",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
-      "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
-      ]
+      "reason": "normalizeHotkey parameter typing, its tests, or generated reference line numbers. No agent guidance depends on them.",
+      "evidence": ["packages/hotkeys/tests/parse.test.ts"]
     },
     "source:docs/reference/functions/normalizeHotkey.md": {
-      "fingerprint": "dfd4abe96b47d5852094a46b6cd3451de5bcbaa336a4577d4e2e1dac5aa2318e",
+      "fingerprint": "b162b5c4733d69dc0b206209ebb9355998d13829ceb6828824bb3d5d101aa190",
       "snapshot": {
-        "docs/reference/functions/normalizeHotkey.md": "8ffaae94882af62282f8691f0da9984b7cba109073be9982a1bbdb81a528720a"
+        "docs/reference/functions/normalizeHotkey.md": "040d2ba23031510897f5344b26b0327a500096ef35a4e4195e7866576269ed29"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "27f34e852588cfd6ad9a79bd0d1affddbb1ccd0c",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
-      "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
-      ]
+      "reason": "normalizeHotkey parameter typing, its tests, or generated reference line numbers. No agent guidance depends on them.",
+      "evidence": ["packages/hotkeys/tests/parse.test.ts"]
     },
     "source:docs/reference/functions/parseHotkey.md": {
-      "fingerprint": "295cebdb50659c385eb7473927eeb8d160a2d6f809a94ad43ce9e79212a39fe0",
+      "fingerprint": "c0e023c8707ac464d0fd0ead71e30516fe2f0a26aabb88099cc98563fcef3088",
       "snapshot": {
-        "docs/reference/functions/parseHotkey.md": "62abf7e2cc4b3fb11aac73027bd50ddc412ee6d30cc97f098b2daefa1ec8f268"
+        "docs/reference/functions/parseHotkey.md": "c706349589f041e5fcb58de69cc574e71138f37bc8f423cb0167fc6755f7af56"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27f34e852588cfd6ad9a79bd0d1affddbb1ccd0c",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
-      "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
-      ]
+      "reason": "normalizeHotkey parameter typing, its tests, or generated reference line numbers. No agent guidance depends on them.",
+      "evidence": ["packages/hotkeys/tests/parse.test.ts"]
     },
     "source:docs/reference/functions/parseKeyboardEvent.md": {
-      "fingerprint": "c0f76ddaeee36983b5513819f6ac29f774563b638e516f61dab40d41105a663a",
+      "fingerprint": "6bd868261b570ffcf93bc67a696b34cc10ebb76cfda8751ca14d65e80f0575d6",
       "snapshot": {
-        "docs/reference/functions/parseKeyboardEvent.md": "d8f46a7ccc1394e20bbac750e7e99544eba372ce33267f0b4365e4ff986f19c0"
+        "docs/reference/functions/parseKeyboardEvent.md": "050651731ceee5ff87564b31ac57c8ac7653571c8a4295418284479a8826008a"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "27f34e852588cfd6ad9a79bd0d1affddbb1ccd0c",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
-      "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
-      ]
+      "reason": "normalizeHotkey parameter typing, its tests, or generated reference line numbers. No agent guidance depends on them.",
+      "evidence": ["packages/hotkeys/tests/parse.test.ts"]
     },
     "source:docs/reference/functions/simplifyHotkey.md": {
-      "fingerprint": "ee977b1341b81ff0ba1c9c11d9bb1b4513dc9c8d471f0d013d60272e774af3eb",
+      "fingerprint": "90bda80030a05d7c9175a96f4183d3fbf8a609cec226c36bc01c763d8e7795ca",
       "snapshot": {
-        "docs/reference/functions/simplifyHotkey.md": "85c55a3f8f18da9867c089b21b1c86a595eaee5a66933c54afd7da21736986a9"
+        "docs/reference/functions/simplifyHotkey.md": "07ac65248098e4a93e502c540df2eac38977984edd4d4fe4cc8d8e2566b7e41f"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "27f34e852588cfd6ad9a79bd0d1affddbb1ccd0c",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
-      "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
-      ]
+      "reason": "normalizeHotkey parameter typing, its tests, or generated reference line numbers. No agent guidance depends on them.",
+      "evidence": ["packages/hotkeys/tests/parse.test.ts"]
     },
     "source:docs/reference/type-aliases/PhysicalKeyCode.md": {
       "fingerprint": "c89cd40630fb76e4ea6d8bd761e455810efd9e146b78211ac2e726ad2213ccfe",
@@ -11899,16 +11883,14 @@
       ]
     },
     "source:packages/hotkeys/src/parse.ts": {
-      "fingerprint": "1488b0c06c1da098b26b952315fb3a09df94fe19d78391ab7ce3dce35cf566f6",
+      "fingerprint": "c73641a8053d0cc86234db23030a123706b6fac1c699b233ecb8a39b7b595cb8",
       "snapshot": {
-        "packages/hotkeys/src/parse.ts": "8d11f7272048d5a3b1762c1b9a178e42d42afb7e4c2ca2bb6a4b9cf656df29b4"
+        "packages/hotkeys/src/parse.ts": "bbdbb0650fa35c8b725ac46c294eb714dd5f02bdea7850b9734ed2dd60f383ed"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "27f34e852588cfd6ad9a79bd0d1affddbb1ccd0c",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
-      "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
-      ]
+      "reason": "normalizeHotkey parameter typing, its tests, or generated reference line numbers. No agent guidance depends on them.",
+      "evidence": ["packages/hotkeys/tests/parse.test.ts"]
     },
     "source:packages/hotkeys/tests/physical-key.test.ts": {
       "fingerprint": "af5f9c8e2f7025a8c2ad03103c6fabd8034deb1fa2b147d83a7a8f00b74630fb",

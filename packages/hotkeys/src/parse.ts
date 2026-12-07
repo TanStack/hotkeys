@@ -14,6 +14,7 @@ import type {
   HotkeySequence,
   ParsedHotkeyChord,
   RawHotkeyChord,
+  RawModifiers,
   RegisterableChordOrSequence,
   RegisterableHotkey,
   RegisterableHotkeyChord,
@@ -24,6 +25,45 @@ import type { HotkeyPlatform } from './platform'
 
 /** A chord in any form: a string, a chord object, or an already-parsed chord. */
 type AnyChord = RegisterableHotkeyChord | ParsedHotkeyChord | (string & {})
+
+/**
+ * Keys of a chord object other than those of a raw or parsed chord. Chord
+ * types name the keys of a hotkey object as `undefined`, so those are known.
+ */
+type UnknownChordKeys<T> = T extends string | ReadonlyArray<unknown>
+  ? never
+  : Exclude<
+      keyof T,
+      | 'key'
+      | 'code'
+      | 'modifiers'
+      | keyof RawModifiers
+      | HotkeyPlatform
+      | 'default'
+      | 'alternates'
+    >
+
+type UnknownStepKeys<T> =
+  T extends ReadonlyArray<infer TStep> ? UnknownChordKeys<TStep> : never
+
+/**
+ * `T`, unless a chord object in it has an unknown key, such as a misspelled
+ * modifier (`shfit`). That key is then an error. A type parameter alone
+ * accepts extra keys. `T` comes back as is otherwise, so a union of thousands
+ * of chords costs one check instead of one per member.
+ */
+type KnownChords<T> = [UnknownChordKeys<T> | UnknownStepKeys<T>] extends [never]
+  ? T
+  : // `infer` keeps `T` from being inferred from this branch.
+    [T] extends [infer THotkey]
+    ? THotkey extends ReadonlyArray<unknown>
+      ? {
+          [I in keyof THotkey]: THotkey[I] & {
+            [K in UnknownChordKeys<THotkey[I]>]: never
+          }
+        }
+      : THotkey & { [K in UnknownChordKeys<THotkey>]: never }
+    : never
 
 /** Builds a ParsedHotkeyChord, listing held modifiers in canonical order. */
 function toParsedChord(
@@ -251,7 +291,7 @@ export function parseHotkey(
 export function normalizeHotkey<
   const T extends AnyChord | ReadonlyArray<AnyChord>,
 >(
-  hotkey: T,
+  hotkey: KnownChords<T>,
   platform?: HotkeyPlatform,
 ): T extends ReadonlyArray<unknown> ? Hotkey : HotkeyChord
 export function normalizeHotkey(

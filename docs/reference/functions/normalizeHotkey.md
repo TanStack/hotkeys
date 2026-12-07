@@ -9,7 +9,7 @@ title: normalizeHotkey
 function normalizeHotkey<T>(hotkey, platform?): T extends readonly unknown[] ? Hotkey : HotkeyChord;
 ```
 
-Defined in: [parse.ts:251](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L251)
+Defined in: [parse.ts:291](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L291)
 
 Normalizes a hotkey to its canonical string form. Accepts a chord string, a
 chord object, a parsed chord, or a sequence of any of these. Each sequence
@@ -36,7 +36,7 @@ then normalize each one.
 
 ### hotkey
 
-`T`
+`KnownChords`\<`T`\>
 
 The hotkey to normalize
 

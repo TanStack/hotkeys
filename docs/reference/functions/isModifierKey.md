@@ -9,7 +9,7 @@ title: isModifierKey
 function isModifierKey(key): boolean;
 ```
 
-Defined in: [parse.ts:283](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L283)
+Defined in: [parse.ts:323](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L323)
 
 Checks if a string is a recognized modifier token (including aliases).
 
