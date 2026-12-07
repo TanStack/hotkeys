@@ -3,10 +3,10 @@
   "baseline": "ad56a4b0dbf3c34d8552eca2cc88c5c7000d520a",
   "items": {
     "skill:packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": {
-      "fingerprint": "a0ef6f17bd44a6411c4e03a712409255dde1e26a43aef9a3427d1a5882dd2763",
+      "fingerprint": "56b5f3c3193071beea9eee7354daa6bf72c58e2eee72c803c53d417b897f69c6",
       "snapshot": {
         "docs/framework/alpine/guides/app-hotkeys.md": "ebb41d3c4b3361221520f38cd1992e9ba483a9becb09fef36c5c48f3dee455a1",
-        "docs/framework/alpine/guides/custom-hotkeys.md": "92caa65957c70436b2e1fcf3effcd3696e555fbc8cdc78a7d878b37b5166f6c9",
+        "docs/framework/alpine/guides/custom-hotkeys.md": "6fbb391c15c78ce8de47182f614f86c512bab63c942febc793ac2fd69f14e6b2",
         "docs/framework/alpine/quick-start.md": "c391d34f2ddc1901348a6eb425b309809c1181f302ea4e1683f007f3db18bebb",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "e2c81686e13c2c6ef561aa2c3438f38702ea6e3b446626daa2b27c83227e4266",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "29777d04033b7031a070c8020dc483d137d21dbcc73b1de8427bfaf6d7941e47",
@@ -18,11 +18,11 @@
         "packages/alpine-hotkeys/src/hotkeysPlugin.ts": "35ffb8b772a178690d956f3b3a165b577c40d1723e186f5ffdef4a985f7be90b",
         "packages/alpine-hotkeys/src/scope.ts": "4521cc6c2abb1706bdd2b73e158e67b2eef7f5d325e22b1f50b65cf473b56905"
       },
-      "head": "0840fe3967df343a15b273979ccd4c73df12121b",
+      "head": "6ed3d5f849ebfa30a3f8b6675712c42e7179e831",
       "outcome": "no-change",
-      "reason": "Docs reword the account sign-out rule for custom hotkeys; the skill's sign-out note is still accurate.",
+      "reason": "Docs shorten the sign-out guidance for custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/custom-hotkeys.md at 0840fe3967df343a15b273979ccd4c73df12121b"
+        "Changed: docs/framework/alpine/guides/custom-hotkeys.md at 6ed3d5f849ebfa30a3f8b6675712c42e7179e831"
       ]
     },
     "skill:packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": {
@@ -46,10 +46,10 @@
       ]
     },
     "skill:packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": {
-      "fingerprint": "c44c60f008cbcc17cbc4997ca50ce8e153efe9df57ea204ffa8eabe66bb43165",
+      "fingerprint": "9d04982a15aac660ca2800619f1430fac5e3494ee55081c13b76764c87037da4",
       "snapshot": {
         "docs/framework/ember/guides/app-hotkeys.md": "80c2654ecf1d5f77e13fde564a1e862eb0e12fbf3801054d2c8570bef1814dc3",
-        "docs/framework/ember/guides/custom-hotkeys.md": "e1045b26bdec39518fd0f7d9efdd0874164142b46ef8004b531b18553764a4ea",
+        "docs/framework/ember/guides/custom-hotkeys.md": "df3496346a4fff33d7507ef7c905d715427556642afc5948fa9947c624a7da24",
         "docs/framework/ember/quick-start.md": "30c35e38de226119838e0fbfe20ed88a14d7d2ec6c65cec1101de16262431e6e",
         "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "c2b99898fdfc579a283f33db6b3cc385f21d272a0f541dbfef1c271782b4bcf8",
         "packages/ember-hotkeys/skills/ember-hotkeys/references/app-hotkeys.md": "c05e28c04a262a096adc28cf0fd3fdcc108d8e0c5740dda41a53a00f11f7e038",
@@ -61,20 +61,20 @@
         "packages/ember-hotkeys/src/useHotkeyRecorder.ts": "67e6ac60574e3d510f8d6199a5eb92303b6315051d1fb8a42decf75dcebc070b",
         "packages/ember-hotkeys/src/useHotkeys.ts": "963345b3720ddefec8677b9b9d9dfa2b6346e22b32f9f2034d406b43e5c5ccf8"
       },
-      "head": "0840fe3967df343a15b273979ccd4c73df12121b",
+      "head": "6ed3d5f849ebfa30a3f8b6675712c42e7179e831",
       "outcome": "no-change",
-      "reason": "Docs reword the account sign-out rule for custom hotkeys; the skill's sign-out note is still accurate.",
+      "reason": "Docs shorten the sign-out guidance for custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/custom-hotkeys.md at 0840fe3967df343a15b273979ccd4c73df12121b"
+        "Changed: docs/framework/ember/guides/custom-hotkeys.md at 6ed3d5f849ebfa30a3f8b6675712c42e7179e831"
       ]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "d86fbf6f8422c1d7c1de736de79f86e12a735e290185111a4acc6f0fc6f6907f",
+      "fingerprint": "4933c165101d064dc8cbddaf12993ed399a9f09c34c4c3dd55cbbf2b702ef5b0",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "475000f686c492f8c638ec27f205d98c5b2d6415bb4e9ec57fc7ee5e81e3baa2",
         "docs/framework/react/guides/custom-hotkey-recording.md": "0ced6b89d23230ec97fa8da0ba458b49707b877bd0a7e5cf0303709f3672ac01",
-        "docs/framework/react/guides/custom-hotkeys.md": "1588614221932fbe8ec10de88ac5424778c8e896fa272cdb588ef30352ccddcc",
+        "docs/framework/react/guides/custom-hotkeys.md": "d3626429ef5f092ba23afff98ce6955837f24538dbd705e04fa07348fd624ca7",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "0f3f584128de841a3379b299bf51f267c5fb8caee0d8e222c6588ed8527cf6ab",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "b77809c9b99f7b90917b57bc7b0baa999ad346ed82e6ad39d476438e504b40a1",
         "packages/hotkeys/src/app-hotkeys.ts": "c483bb3a44600cf8f6454b60a083107297f1f0a6c306eca9f2a9a62a1c58d4c3",
@@ -89,11 +89,11 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "9636e498df06958c9300167954d34bc10df955bb",
+      "head": "6ed3d5f849ebfa30a3f8b6675712c42e7179e831",
       "outcome": "no-change",
-      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
+      "reason": "Docs shorten the sign-out guidance for custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/react/guides/custom-hotkey-recording.md at 9636e498df06958c9300167954d34bc10df955bb"
+        "Changed: docs/framework/react/guides/custom-hotkeys.md at 6ed3d5f849ebfa30a3f8b6675712c42e7179e831"
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
@@ -126,10 +126,10 @@
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
-      "fingerprint": "52e5636c079f57eff32b2a46030c091f0726d09a6bf049e988853521a07e0dea",
+      "fingerprint": "ad17629d844bcb19b17b3df0c6b8768a45a0e9ba19a121a7bd21a4a6958c5075",
       "snapshot": {
         "docs/framework/lit/guides/app-hotkeys.md": "fabf73516f7ad85606a6366384a50f7ff2414346f55cab1febe8ccb3abd3fc1e",
-        "docs/framework/lit/guides/custom-hotkeys.md": "cda88b8e84a6d721c4695128f97d98c65eb20f0cf6495d2adfbd7d2b66a76d7a",
+        "docs/framework/lit/guides/custom-hotkeys.md": "856b00fb06808cddfaf842b82be62008ff3ebd1577903e8b2fab9d71b1582d8d",
         "docs/framework/lit/quick-start.md": "296baf5038d0143c4b8511b4c59e5a2856d345226511da1a5aab57846c39b9be",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "99df97af0605944f5ab786f5ca27791d31863fbaa6bc418bf7e0d9d5a0da6211",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "9bd9074479f713e49acf4352b173f8fdeda2fdfc4b26d4e8ce26969d56e6cc8c",
@@ -138,11 +138,11 @@
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "c61f0f728f1499ff2be3071d0a1a693de5d475031d76bc674d8ab6eb39a4ed8e",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "42dc8f8ba25660a07819fc7754589246f73d2fa05f4a4deadcde78b5541c13f5"
       },
-      "head": "0840fe3967df343a15b273979ccd4c73df12121b",
+      "head": "6ed3d5f849ebfa30a3f8b6675712c42e7179e831",
       "outcome": "no-change",
-      "reason": "Docs reword the account sign-out rule for custom hotkeys; the skill's sign-out note is still accurate.",
+      "reason": "Docs shorten the sign-out guidance for custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/custom-hotkeys.md at 0840fe3967df343a15b273979ccd4c73df12121b"
+        "Changed: docs/framework/lit/guides/custom-hotkeys.md at 6ed3d5f849ebfa30a3f8b6675712c42e7179e831"
       ]
     },
     "skill:packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": {
@@ -282,21 +282,21 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "4135fbd024d2c308b05325a0808bd6e49ab14fe3ee5d7d79ca13792f525c727b",
+      "fingerprint": "ce3ab69d561d4521e87d8293269389b4acdf3e23e8d968b76af703bfd9a0ad81",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a2a642e6d4870485210bda93518dd74564757b387afb9526fefaf43b5127fce8",
         "_artifacts/skill_spec.md": "fa4d4072fea3ba4de7aad126caae39ec88c659092ea1435da9c6bc279bfa628d",
         "_artifacts/skill_tree.yaml": "22555a8dd1cbb41e2b61907f43bf78f0c180bee2dfbe37eae2fb640bb6a71830",
         "docs/framework/alpine/guides/app-hotkeys.md": "ebb41d3c4b3361221520f38cd1992e9ba483a9becb09fef36c5c48f3dee455a1",
-        "docs/framework/alpine/guides/custom-hotkeys.md": "92caa65957c70436b2e1fcf3effcd3696e555fbc8cdc78a7d878b37b5166f6c9",
+        "docs/framework/alpine/guides/custom-hotkeys.md": "6fbb391c15c78ce8de47182f614f86c512bab63c942febc793ac2fd69f14e6b2",
         "docs/framework/alpine/quick-start.md": "c391d34f2ddc1901348a6eb425b309809c1181f302ea4e1683f007f3db18bebb",
         "docs/framework/angular/guides/provide-hotkeys-and-scopes.md": "0887b2cc3cba716853f1c11d3d4ecad81a57c53a14c4fdee7fa520b3fb94ebb6",
         "docs/framework/angular/quick-start.md": "73e7df201f9ade02edb29c912769b144aa00f13f09e041f8d887cc6d3edfbbc1",
         "docs/framework/ember/guides/app-hotkeys.md": "80c2654ecf1d5f77e13fde564a1e862eb0e12fbf3801054d2c8570bef1814dc3",
-        "docs/framework/ember/guides/custom-hotkeys.md": "e1045b26bdec39518fd0f7d9efdd0874164142b46ef8004b531b18553764a4ea",
+        "docs/framework/ember/guides/custom-hotkeys.md": "df3496346a4fff33d7507ef7c905d715427556642afc5948fa9947c624a7da24",
         "docs/framework/ember/quick-start.md": "30c35e38de226119838e0fbfe20ed88a14d7d2ec6c65cec1101de16262431e6e",
         "docs/framework/lit/guides/app-hotkeys.md": "fabf73516f7ad85606a6366384a50f7ff2414346f55cab1febe8ccb3abd3fc1e",
-        "docs/framework/lit/guides/custom-hotkeys.md": "cda88b8e84a6d721c4695128f97d98c65eb20f0cf6495d2adfbd7d2b66a76d7a",
+        "docs/framework/lit/guides/custom-hotkeys.md": "856b00fb06808cddfaf842b82be62008ff3ebd1577903e8b2fab9d71b1582d8d",
         "docs/framework/lit/quick-start.md": "296baf5038d0143c4b8511b4c59e5a2856d345226511da1a5aab57846c39b9be",
         "docs/framework/octane/guides/hotkeys-provider-and-scopes.md": "4e7c6ac0b11de07914ee0d9666128085f6881c1055c8b3c0631df14d825e5410",
         "docs/framework/octane/quick-start.md": "810790438dc82fd55458fc74b5ed514845a95ae71f0eca25de21d181c2479140",
@@ -305,7 +305,7 @@
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "475000f686c492f8c638ec27f205d98c5b2d6415bb4e9ec57fc7ee5e81e3baa2",
         "docs/framework/react/guides/custom-hotkey-recording.md": "0ced6b89d23230ec97fa8da0ba458b49707b877bd0a7e5cf0303709f3672ac01",
-        "docs/framework/react/guides/custom-hotkeys.md": "1588614221932fbe8ec10de88ac5424778c8e896fa272cdb588ef30352ccddcc",
+        "docs/framework/react/guides/custom-hotkeys.md": "d3626429ef5f092ba23afff98ce6955837f24538dbd705e04fa07348fd624ca7",
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "95fad981e56ee42b72f1d71e7860c8840682a8265c99ee0e88e71ad38f756353",
         "docs/framework/react/guides/hotkeys.md": "b22dbfa38a3fc756ac1660b1972dac7e7111715b8a62feaa424be4b49ba11cb5",
         "docs/framework/react/guides/sequences.md": "4e6ae444fc897aefc709f2068ff343435ef311d67bca9831f8adc78ee6c03652",
@@ -417,11 +417,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "a13098446c305723d0e7fc87ae5d905939bcd5a6710cdd89a1fcfc8acffa3063"
       },
-      "head": "9636e498df06958c9300167954d34bc10df955bb",
+      "head": "6ed3d5f849ebfa30a3f8b6675712c42e7179e831",
       "outcome": "no-change",
-      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
+      "reason": "Docs shorten the sign-out guidance for custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/react/guides/custom-hotkey-recording.md, docs/framework/react/guides/sequences.md at 9636e498df06958c9300167954d34bc10df955bb"
+        "Changed: docs/framework/alpine/guides/custom-hotkeys.md, docs/framework/ember/guides/custom-hotkeys.md, docs/framework/lit/guides/custom-hotkeys.md, docs/framework/react/guides/custom-hotkeys.md at 6ed3d5f849ebfa30a3f8b6675712c42e7179e831"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -30527,75 +30527,75 @@
       ]
     },
     "source:docs/framework/angular/guides/custom-hotkeys.md": {
-      "fingerprint": "e699da0e90ba7459a882eddd0340c840d8feba0ad28256cdd6d75db699d0f9df",
+      "fingerprint": "b16ed5017b1a31da5cb2c628d99c95e512d80cc848e65d155aa3ffa33c4b73c0",
       "snapshot": {
-        "docs/framework/angular/guides/custom-hotkeys.md": "e1c9cb6bbff76460070d648e14da994a4a0fd8442fac3565a58d717b8f66bf2e"
+        "docs/framework/angular/guides/custom-hotkeys.md": "cd2f3b17f6eb96a1cdd5a243e43914f4a1ad761c05b4a9e659e4c05eec84541c"
       },
-      "head": "0840fe3967df343a15b273979ccd4c73df12121b",
+      "head": "6ed3d5f849ebfa30a3f8b6675712c42e7179e831",
       "outcome": "no-change",
-      "reason": "Docs reword the account sign-out rule for custom hotkeys; the skill's sign-out note is still accurate.",
+      "reason": "Docs shorten the sign-out guidance for custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/custom-hotkeys.md at 0840fe3967df343a15b273979ccd4c73df12121b"
+        "Changed: docs/framework/angular/guides/custom-hotkeys.md at 6ed3d5f849ebfa30a3f8b6675712c42e7179e831"
       ]
     },
     "source:docs/framework/octane/guides/custom-hotkeys.md": {
-      "fingerprint": "925de8e4cd6c364efcfa329dee4b8dc2a944d25d30b8e7dbbf81deec4b6a219c",
+      "fingerprint": "86316092a8d04bdf0bd1a05645fe5662357f32ec43cb15e69f222e772d75ee58",
       "snapshot": {
-        "docs/framework/octane/guides/custom-hotkeys.md": "8bd11cdd0aaae4068ecd1c228d38a26ff8173e75780287a0b856f7b64a913ecd"
+        "docs/framework/octane/guides/custom-hotkeys.md": "b924e9dcd538fa30369f248a9cbb7ed5c2624b7fc976d972a4e5711b102c00e7"
       },
-      "head": "0840fe3967df343a15b273979ccd4c73df12121b",
+      "head": "6ed3d5f849ebfa30a3f8b6675712c42e7179e831",
       "outcome": "no-change",
-      "reason": "Docs reword the account sign-out rule for custom hotkeys; the skill's sign-out note is still accurate.",
+      "reason": "Docs shorten the sign-out guidance for custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/custom-hotkeys.md at 0840fe3967df343a15b273979ccd4c73df12121b"
+        "Changed: docs/framework/octane/guides/custom-hotkeys.md at 6ed3d5f849ebfa30a3f8b6675712c42e7179e831"
       ]
     },
     "source:docs/framework/preact/guides/custom-hotkeys.md": {
-      "fingerprint": "787ec3c7bf59414714114201955cc930b05d3d3b988d63cadcedc29f40c3b40f",
+      "fingerprint": "4c1f9d90c3a1e7e02416eb88f47fa9b876c71790d5cf807fca5f8e20865a88cc",
       "snapshot": {
-        "docs/framework/preact/guides/custom-hotkeys.md": "70f38dd20db11c5f6c3aa1aa9517b25cba9034908d59f498fe75703b4332b47c"
+        "docs/framework/preact/guides/custom-hotkeys.md": "061fc802e4c764faa04b0b4ff6ebeba0ecd59dcd17473f9d2029addeb241f101"
       },
-      "head": "0840fe3967df343a15b273979ccd4c73df12121b",
+      "head": "6ed3d5f849ebfa30a3f8b6675712c42e7179e831",
       "outcome": "no-change",
-      "reason": "Docs reword the account sign-out rule for custom hotkeys; the skill's sign-out note is still accurate.",
+      "reason": "Docs shorten the sign-out guidance for custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/custom-hotkeys.md at 0840fe3967df343a15b273979ccd4c73df12121b"
+        "Changed: docs/framework/preact/guides/custom-hotkeys.md at 6ed3d5f849ebfa30a3f8b6675712c42e7179e831"
       ]
     },
     "source:docs/framework/solid/guides/custom-hotkeys.md": {
-      "fingerprint": "80039fbb38213f35842e70969cfbf82c0fcd0cc306fc54d65811841b26de1181",
+      "fingerprint": "51c57ef13af3d43b98be920c8bb8a26caa5e7ea3996833617c186fe0fed697f3",
       "snapshot": {
-        "docs/framework/solid/guides/custom-hotkeys.md": "a8796deb827cf66138e0aaff36f92990379e4a31320d3506db25a147d112b447"
+        "docs/framework/solid/guides/custom-hotkeys.md": "3e2d67652d7ba830fa66f5582b12596bacb1fc301f23225fa7eba4b5747ff986"
       },
-      "head": "0840fe3967df343a15b273979ccd4c73df12121b",
+      "head": "6ed3d5f849ebfa30a3f8b6675712c42e7179e831",
       "outcome": "no-change",
-      "reason": "Docs reword the account sign-out rule for custom hotkeys; the skill's sign-out note is still accurate.",
+      "reason": "Docs shorten the sign-out guidance for custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/custom-hotkeys.md at 0840fe3967df343a15b273979ccd4c73df12121b"
+        "Changed: docs/framework/solid/guides/custom-hotkeys.md at 6ed3d5f849ebfa30a3f8b6675712c42e7179e831"
       ]
     },
     "source:docs/framework/svelte/guides/custom-hotkeys.md": {
-      "fingerprint": "b49ee3f35766a5acaf674ed8966504ab690a542b020ac830470e465921d38048",
+      "fingerprint": "9f1c2872f462d7ace484e30c39eda33cd9107caaa80f0f6a11f9df14e299f644",
       "snapshot": {
-        "docs/framework/svelte/guides/custom-hotkeys.md": "d20b62bf3de70d010771a544dea03a1743324acb51afc3a762c40bc73741b978"
+        "docs/framework/svelte/guides/custom-hotkeys.md": "285f5c68dc10a9f732792b780a390ead407b6a40a554da33666d441f0522d9c9"
       },
-      "head": "0840fe3967df343a15b273979ccd4c73df12121b",
+      "head": "6ed3d5f849ebfa30a3f8b6675712c42e7179e831",
       "outcome": "no-change",
-      "reason": "Docs reword the account sign-out rule for custom hotkeys; the skill's sign-out note is still accurate.",
+      "reason": "Docs shorten the sign-out guidance for custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/custom-hotkeys.md at 0840fe3967df343a15b273979ccd4c73df12121b"
+        "Changed: docs/framework/svelte/guides/custom-hotkeys.md at 6ed3d5f849ebfa30a3f8b6675712c42e7179e831"
       ]
     },
     "source:docs/framework/vue/guides/custom-hotkeys.md": {
-      "fingerprint": "9f13c3eb65c1b47e8d1dcb8071d9b0fb1e2e434dc2e43e8d172321595de85dd3",
+      "fingerprint": "bf4eb61a5b181c842670378e285d84966926d807f7afb7c6c8e5b7e71a3fa031",
       "snapshot": {
-        "docs/framework/vue/guides/custom-hotkeys.md": "bf6396801fde69c41a81db7ff39bf3f95f5a8735668a03a8c862779c5c8cb694"
+        "docs/framework/vue/guides/custom-hotkeys.md": "b5983956de10fc94d9c0736b4184a90f26bdb5647edfe288718e6577c356518e"
       },
-      "head": "0840fe3967df343a15b273979ccd4c73df12121b",
+      "head": "6ed3d5f849ebfa30a3f8b6675712c42e7179e831",
       "outcome": "no-change",
-      "reason": "Docs reword the account sign-out rule for custom hotkeys; the skill's sign-out note is still accurate.",
+      "reason": "Docs shorten the sign-out guidance for custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/custom-hotkeys.md at 0840fe3967df343a15b273979ccd4c73df12121b"
+        "Changed: docs/framework/vue/guides/custom-hotkeys.md at 6ed3d5f849ebfa30a3f8b6675712c42e7179e831"
       ]
     }
   }
