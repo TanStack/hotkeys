@@ -6,7 +6,7 @@
 
 library:
   name: '@tanstack/hotkeys'
-  version: 0.16.0
+  version: 0.46.0
   repository: https://github.com/TanStack/hotkeys
   description: Type-safe keyboard shortcuts with a framework-agnostic core and adapters for ten frameworks.
   primary_framework: framework-agnostic
@@ -45,11 +45,22 @@ skills:
       - 'Testing: platform, singleton resets, event dispatch'
     type: core
     reference_candidates:
-      - topic: scopes
-        reason: Precedence, exclusive, allow, stacking, and manager activation are needed only for grouped hotkeys
+      - topic: choosing-hotkeys
+        reason: Browser/OS reserved chords, Shift+symbol rules, macOS Mod+symbol quirks, AltGr, physical codes, platform/alternates, and Register.keys apply when choosing or debugging shortcuts
+      - topic: scopes-and-overlays
+        reason: Precedence, exclusive, allow, stacking, and Escape overlay coordination apply when using scopes or UI library overlays
+      - topic: display-and-accessibility
+        reason: Label formatters, aria-keyshortcuts, WCAG 2.1.4 suspendCharacterKeys, SSR platform, and RTL labels apply when rendering labels or accessibility controls
       - topic: testing
         reason: Event dispatch, platform, and singleton resets apply only when writing tests
     failure_modes:
+      - mistake: Disabling sensible defaults (preventDefault, stopPropagation, ignoreInputs) unnecessarily
+        mechanism: Turning off defaults causes browser dialogs to open, duplicate handlers to fire, or shortcuts to collide with typing and focused controls.
+        wrong_pattern: "useHotkey('Mod+S', save, { preventDefault: false, stopPropagation: false, ignoreInputs: false })"
+        correct_pattern: "useHotkey('Mod+S', save) // override defaults only for documented reasons"
+        source: docs/guides/sensible-defaults.md; docs/guides/inputs-and-browser-defaults.md; Maintainer report (2026-12-07)
+        priority: HIGH
+        status: active
       - mistake: Reading key events instead of registering hotkeys
         mechanism: A keydown listener with metaKey || ctrlKey saves on Control+S on macOS, misses Caps Lock and non-Latin layouts, and ignores scopes, recorders, and devtools.
         wrong_pattern: document.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 's') save() })
@@ -69,11 +80,11 @@ skills:
           - alpine-hotkeys
           - ember-hotkeys
           - octane-hotkeys
-      - mistake: Wrapping the library in a shortcut facade
-        mechanism: 'A useShortcut(keys: string) wrapper or shortcut registry casts strings to hotkeys, losing type checks, sequences, options, app hotkeys, and devtools listing.'
+      - mistake: Widening hotkeys to string in a wrapper facade and casting
+        mechanism: 'A useShortcut(keys: string) wrapper or parallel shortcut registry casts strings to hotkeys, losing type checks, sequences, options, app hotkeys, and devtools listing. Prefer calling library APIs directly (or preserve generic types in any small helper).'
         wrong_pattern: 'export function useShortcut(keys: string, fn: () => void) { useHotkey(keys as HotkeyChord, fn) }'
         correct_pattern: "useHotkey('Mod+S', save, { meta: { name: 'Save' } }) // or defineAppHotkeys for a catalog"
-        source: 'Maintainer report (2026-10-18): agents generate custom facades and wrappers around the library'
+        source: 'Maintainer report (2026-10-18, refined 2026-12-07): encourage direct API usage for type safety without banning small typed helpers'
         priority: HIGH
         status: active
         skills:
@@ -89,11 +100,11 @@ skills:
           - alpine-hotkeys
           - ember-hotkeys
           - octane-hotkeys
-      - mistake: Disabling a hotkey to skip its action
-        mechanism: A disabled hotkey ignores the key completely, so the browser Save Page dialog opens.
+      - mistake: "Disabling a hotkey without preventDefault: 'always' when the browser action should stay blocked"
+        mechanism: A disabled hotkey ignores the key completely, so the browser Save Page dialog opens. Leaving it enabled and returning early leaves it active in lists and hints.
         wrong_pattern: "register('Mod+S', save, { enabled: isDirty })"
-        correct_pattern: register('Mod+S', () => { if (!isDirty) return; save() })
-        source: docs/framework/react/guides/hotkeys.md#enable-and-disable-hotkeys
+        correct_pattern: "register('Mod+S', save, { enabled: isDirty, preventDefault: 'always' })"
+        source: docs/guides/inputs-and-browser-defaults.md#hotkeys-that-cannot-fire-leave-the-key-alone
         priority: HIGH
         status: active
       - mistake: Tracking the topmost dialog with enabled
@@ -265,12 +276,12 @@ skills:
           - ember-hotkeys
           - octane-hotkeys
       - mistake: Loading custom hotkeys after the provider is created
-        mechanism: Providers and provideAppHotkeys read customHotkeys once, so a later value is ignored and shortcuts revert to defaults.
-        wrong_pattern: <HotkeysProvider customHotkeys={query.data} ...> before the query resolves
-        correct_pattern: Render the provider after the data loads, or key it by user
-        source: src/app-hotkeys.ts (AppHotkeysStore); every adapter provider creates the store once
-        priority: HIGH
-        status: active
+        mechanism: Providers now apply changed customHotkeys props automatically; with provideAppHotkeys, pass late-loaded data to store.setOptions({ customHotkeys }) (undefined preserves existing data; null clears it).
+        wrong_pattern: Ignoring late-loaded customHotkeys after provideAppHotkeys
+        correct_pattern: store.setOptions({ customHotkeys }) for provideAppHotkeys, or update the provider customHotkeys prop
+        source: src/app-hotkeys.ts (AppHotkeysStore); HotkeysProvider updates customHotkeys reactively
+        priority: MEDIUM
+        status: fixed-but-legacy-risk
         skills:
           - app-hotkeys
           - react-hotkeys
@@ -596,19 +607,19 @@ skills:
           - alpine-hotkeys
           - ember-hotkeys
       - mistake: Not adding HotkeyController to the host
-        mechanism: HotkeyController does not add itself, so it never registers.
+        mechanism: HotkeyController now adds itself to host automatically in its constructor.
         wrong_pattern: private save = new HotkeyController(this, 'Mod+S', fn)
-        correct_pattern: this.addController(new HotkeyController(this, 'Mod+S', fn))
+        correct_pattern: private save = new HotkeyController(this, 'Mod+S', fn) // auto-adds to host
         source: src/controllers/hotkey.ts
         priority: HIGH
-        status: active
+        status: retired
       - mistake: Using @hotkey with standard decorators
-        mechanism: The decorator has the legacy signature and fails with TS1241 without experimentalDecorators.
+        mechanism: '@hotkey now supports both standard and legacy decorators without tsconfig changes.'
         wrong_pattern: '@hotkey("Mod+S") in a standard-decorator project'
-        correct_pattern: Enable experimentalDecorators or use HotkeyController
-        source: src/decorators/hotkey.ts; tsc probe on 2026-10-18
+        correct_pattern: '@hotkey("Mod+S") works in both standard and legacy decorator modes'
+        source: src/decorators/hotkey.ts
         priority: MEDIUM
-        status: active
+        status: retired
       - mistake: Reading instance state in decorator options
         mechanism: Decorator arguments are evaluated once, when the class is defined.
         wrong_pattern: "@hotkey('Mod+S', { enabled: this.dirty })"

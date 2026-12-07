@@ -5,9 +5,9 @@ import type { EditorProps } from './fixture'
 export function Editor(props: EditorProps) {
   const listRef = useRef<HTMLUListElement>(null)
 
-  useHotkey('Mod+S', () => {
-    if (!props.dirty) return
-    props.onSave()
+  useHotkey('Mod+S', () => props.onSave(), {
+    enabled: props.dirty,
+    preventDefault: 'always',
   })
   useHotkey('Delete', () => props.onDeleteSelected(), { target: listRef })
 
