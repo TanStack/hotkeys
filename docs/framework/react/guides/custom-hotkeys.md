@@ -120,6 +120,23 @@ Two app hotkeys conflict when both of these are true:
 
 Always pass the recorder's `context` argument into `findConflicts(id, hotkey, context)` and `setCustomHotkey(id, hotkey, context)`. That lets conflict detection compare underlying physical keypresses too, catching differently spelled bindings that fire on the same press (such as `Shift+[Slash]` recorded by code colliding with a declared `?`).
 
+### Check every declaration in a test
+
+`findConflicts` checks one hotkey on the current platform. To check all of them, on every platform, call `findAppHotkeyConflicts` in a unit test. It needs no DOM or provider, applies the same rules, and checks each platform's hotkey and its alternates:
+
+```ts
+import { findAppHotkeyConflicts } from '@tanstack/react-hotkeys'
+import { appHotkeys } from './app-hotkeys'
+
+it('declares no conflicting hotkeys', () => {
+  expect(findAppHotkeyConflicts(appHotkeys)).toEqual([])
+})
+```
+
+Each conflict names the platform, the two ids, and the hotkey of each that collides, such as `{ platform: 'mac', ids: ['edit.redo', 'view.zoom'], hotkeys: ['Mod+Shift+Z', 'Mod+Shift+Z'] }`. Pass `{ platforms: ['mac'] }` to check fewer platforms, or an [`AppHotkeysStore`](../../../reference/classes/AppHotkeysStore.md)'s `appHotkeys` to include saved custom hotkeys. For shortcuts you keep outside `defineAppHotkeys`, it accepts any record of `{ hotkey, scope }` objects whose `hotkey` is typed as a hotkey, such as `RegisterableHotkey`.
+
+It compares hotkeys as written, like `findConflicts` without a recorder's `context`. A declared `'?'` and `'Shift+[Slash]'` fire on the same press on a US keyboard, but it reports no conflict for them.
+
 ## Outside React
 
 To read or update custom overrides outside React components, use [`AppHotkeysStore`](../../../reference/classes/AppHotkeysStore.md) directly.

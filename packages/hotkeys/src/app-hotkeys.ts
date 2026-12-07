@@ -1,6 +1,6 @@
 import { resolveHotkeys } from './_alternates'
 import { setAppHotkeysStoreFactory } from './_app-hotkeys-factory'
-import { hotkeySteps } from './_chord'
+import { chordHasKey, hotkeySteps } from './_chord'
 import { GLOBAL_SCOPE } from './_constants'
 import { canWarn } from './_dev'
 import { ownValue } from './_keys'
@@ -8,7 +8,7 @@ import { stepsOverlap } from './_steps'
 import { createStore } from './_store'
 import { getHotkeyManager } from './hotkey-manager'
 import { areHotkeysEqual } from './match'
-import { simplifyHotkey } from './parse'
+import { normalizeHotkey, parseHotkey, simplifyHotkey } from './parse'
 import { detectPlatform, isPlatformHotkeys } from './platform'
 import { validateHotkey } from './validate'
 import type { Store } from './_store'
@@ -26,6 +26,8 @@ import type {
   KnownHotkey,
   PlatformHotkeyEntries,
   PlatformHotkeys,
+  RegisterableChordOrSequence,
+  RegisterableHotkey,
 } from './hotkey.types'
 import type { HotkeyPlatform } from './platform'
 import type { Register } from './register'
@@ -665,7 +667,10 @@ function sameSavedCustomHotkeys(left: unknown, right: unknown): boolean {
 }
 
 /** Whether two app hotkeys can apply at the same time. */
-function scopesOverlap(a: AppHotkey, b: AppHotkey): boolean {
+function scopesOverlap(
+  a: { readonly scope?: string },
+  b: { readonly scope?: string },
+): boolean {
   const left = a.scope ?? GLOBAL_SCOPE
   const right = b.scope ?? GLOBAL_SCOPE
   return left === GLOBAL_SCOPE || right === GLOBAL_SCOPE || left === right
@@ -699,6 +704,111 @@ function hotkeysOverlap(
     [platform, platform],
     events,
   )
+}
+
+/**
+ * A hotkey for `findAppHotkeyConflicts` to check. An app hotkey is one, and
+ * so is any object with a `hotkey` typed as a hotkey, such as
+ * `RegisterableHotkey`, and an optional `scope`.
+ */
+export interface AppHotkeyConflictInput {
+  /** A chord, a sequence, one of those per platform, or `null` for none. */
+  readonly hotkey: RegisterableHotkey | null
+  /** Scope it fires in, as for app hotkeys. Defaults to `'global'`. */
+  readonly scope?: string
+}
+
+/** Options for `findAppHotkeyConflicts`. */
+export interface FindAppHotkeyConflictsOptions {
+  /** Platforms to check. Defaults to `['mac', 'windows', 'linux']`. */
+  platforms?: ReadonlyArray<HotkeyPlatform>
+}
+
+/** Two hotkeys that collide on one platform. */
+export interface AppHotkeyConflict<TId extends string = string> {
+  /** The platform the two hotkeys collide on. */
+  platform: HotkeyPlatform
+  /** The two ids, in the order of the record's keys. */
+  ids: [TId, TId]
+  /**
+   * The hotkey of each that collides, normalized for the platform. It is the
+   * platform's hotkey or one of its alternates.
+   */
+  hotkeys: [Hotkey, Hotkey]
+}
+
+const ALL_PLATFORMS: ReadonlyArray<HotkeyPlatform> = ['mac', 'windows', 'linux']
+
+/**
+ * Finds every pair of hotkeys that collide, on each platform. Two hotkeys
+ * collide by the rules `setCustomHotkey` enforces: their scopes match or
+ * either is `'global'`, and their hotkeys are equal or one sequence starts
+ * with the other. Each platform's hotkey and its alternates are checked.
+ * It compares the hotkeys as written, as `findConflicts` does without a
+ * recorder's `context`, so `'?'` and `'Shift+[Slash]'` don't collide here.
+ *
+ * It reads no live registrations and needs no DOM, so it fits a unit test.
+ * Pass an `AppHotkeysStore`'s `appHotkeys` instead of the declarations to
+ * include the hotkeys users customized.
+ *
+ * @param appHotkeys - App hotkeys, or any record of `{ hotkey, scope }`
+ * @param options - The platforms to check
+ * @returns Each colliding pair once per platform, in the record's key order.
+ * When two hotkeys collide on several hotkeys or alternates, the first is
+ * reported.
+ *
+ * @example
+ * ```ts
+ * it('declares no conflicting hotkeys', () => {
+ *   expect(findAppHotkeyConflicts(appHotkeys)).toEqual([])
+ * })
+ * ```
+ */
+export function findAppHotkeyConflicts<TId extends string>(
+  appHotkeys: Readonly<Record<TId, AppHotkeyConflictInput>>,
+  options: FindAppHotkeyConflictsOptions = {},
+): Array<AppHotkeyConflict<TId>> {
+  const entries = Object.entries(appHotkeys) as Array<
+    [TId, AppHotkeyConflictInput]
+  >
+  const conflicts: Array<AppHotkeyConflict<TId>> = []
+  for (const platform of new Set(options.platforms ?? ALL_PLATFORMS)) {
+    const resolved = entries.map(([id, input]) => ({
+      id,
+      scope: input.scope,
+      hotkeys: resolveHotkeys(input.hotkey, platform)
+        .map((hotkey: RegisterableChordOrSequence) => ({
+          hotkey,
+          steps: hotkeySteps(hotkey),
+        }))
+        // A step without a key never registers, as with `'Foo+S'`.
+        .filter(({ steps }) =>
+          steps.every((step) => chordHasKey(parseHotkey(step, platform))),
+        ),
+    }))
+    resolved.forEach((left, index) => {
+      for (let next = index + 1; next < resolved.length; next++) {
+        const right = resolved[next]!
+        if (!scopesOverlap(left, right)) continue
+        for (const ours of left.hotkeys) {
+          const theirs = right.hotkeys.find((other) =>
+            stepsOverlap(ours.steps, other.steps, [platform, platform]),
+          )
+          if (!theirs) continue
+          conflicts.push({
+            platform,
+            ids: [left.id, right.id],
+            hotkeys: [
+              normalizeHotkey(ours.hotkey, platform),
+              normalizeHotkey(theirs.hotkey, platform),
+            ],
+          })
+          break
+        }
+      }
+    })
+  }
+  return conflicts
 }
 
 /**

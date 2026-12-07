@@ -9,7 +9,7 @@ title: CustomHotkeys
 type CustomHotkeys<T> = { -readonly [K in keyof T]?: Hotkey | null };
 ```
 
-Defined in: [app-hotkeys.ts:472](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L472)
+Defined in: [app-hotkeys.ts:474](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L474)
 
 The user's hotkeys that differ from the declared defaults, keyed by app
 hotkey id. This is the shape to save. `null` means the user unbound it.

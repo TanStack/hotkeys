@@ -9,6 +9,6 @@ title: AppHotkeyChordOptions
 type AppHotkeyChordOptions = Pick<HotkeyChordOptions, DeclaredOptionKeys | "requireReset">;
 ```
 
-Defined in: [app-hotkeys.ts:42](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L42)
+Defined in: [app-hotkeys.ts:44](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L44)
 
 Declared options for an app hotkey whose default is a chord.
