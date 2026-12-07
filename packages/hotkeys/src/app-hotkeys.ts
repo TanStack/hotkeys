@@ -6,6 +6,7 @@ import { canWarn } from './_dev'
 import { ownValue } from './_keys'
 import { stepsOverlap } from './_steps'
 import { createStore } from './_store'
+import { HOTKEY_PLATFORMS } from './constants'
 import { getHotkeyManager } from './hotkey-manager'
 import { areHotkeysEqual } from './match'
 import { normalizeHotkey, parseHotkey, simplifyHotkey } from './parse'
@@ -720,7 +721,7 @@ export interface AppHotkeyConflictInput {
 
 /** Options for `findAppHotkeyConflicts`. */
 export interface FindAppHotkeyConflictsOptions {
-  /** Platforms to check. Defaults to `['mac', 'windows', 'linux']`. */
+  /** Platforms to check. Defaults to every platform, `HOTKEY_PLATFORMS`. */
   platforms?: ReadonlyArray<HotkeyPlatform>
 }
 
@@ -736,8 +737,6 @@ export interface AppHotkeyConflict<TId extends string = string> {
    */
   hotkeys: [Hotkey, Hotkey]
 }
-
-const ALL_PLATFORMS: ReadonlyArray<HotkeyPlatform> = ['mac', 'windows', 'linux']
 
 /**
  * Finds every pair of hotkeys that collide, on each platform. Two hotkeys
@@ -772,7 +771,7 @@ export function findAppHotkeyConflicts<TId extends string>(
     [TId, AppHotkeyConflictInput]
   >
   const conflicts: Array<AppHotkeyConflict<TId>> = []
-  for (const platform of new Set(options.platforms ?? ALL_PLATFORMS)) {
+  for (const platform of new Set(options.platforms ?? HOTKEY_PLATFORMS)) {
     const resolved = entries.map(([id, input]) => ({
       id,
       scope: input.scope,

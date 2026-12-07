@@ -22,4 +22,4 @@ it('declares no conflicting hotkeys', () => {
 })
 ```
 
-Each conflict names the platform, the two ids, and the hotkey of each that collides. Pass `{ platforms }` to check fewer platforms, or an `AppHotkeysStore`'s `appHotkeys` to include saved custom hotkeys. It also accepts any record of `{ hotkey, scope }` objects whose `hotkey` is typed as a hotkey. Every adapter re-exports it. A loop over `findConflicts` checked only the platform the tests ran on.
+Each conflict names the platform, the two ids, and the hotkey of each that collides. Pass `{ platforms }` to check fewer platforms. The new `HOTKEY_PLATFORMS` constant lists all three, for code that loops over platforms itself. Pass an `AppHotkeysStore`'s `appHotkeys` to include saved custom hotkeys. It also accepts any record of `{ hotkey, scope }` objects whose `hotkey` is typed as a hotkey. Every adapter re-exports it. A loop over `findConflicts` checked only the platform the tests ran on.
