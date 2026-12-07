@@ -14,6 +14,7 @@ import type {
   HotkeySequence,
   ParsedHotkeyChord,
   RawHotkeyChord,
+  RawModifiers,
   RegisterableChordOrSequence,
   RegisterableHotkey,
   RegisterableHotkeyChord,
@@ -24,6 +25,45 @@ import type { HotkeyPlatform } from './platform'
 
 /** A chord in any form: a string, a chord object, or an already-parsed chord. */
 type AnyChord = RegisterableHotkeyChord | ParsedHotkeyChord | (string & {})
+
+/**
+ * Keys of a chord object other than those of a raw or parsed chord. Chord
+ * types name the keys of a hotkey object as `undefined`, so those are known.
+ */
+type UnknownChordKeys<T> = T extends string | ReadonlyArray<unknown>
+  ? never
+  : Exclude<
+      keyof T,
+      | 'key'
+      | 'code'
+      | 'modifiers'
+      | keyof RawModifiers
+      | HotkeyPlatform
+      | 'default'
+      | 'alternates'
+    >
+
+type UnknownStepKeys<T> =
+  T extends ReadonlyArray<infer TStep> ? UnknownChordKeys<TStep> : never
+
+/**
+ * `T`, unless a chord object in it has an unknown key, such as a misspelled
+ * modifier (`shfit`). That key is then an error. A type parameter alone
+ * accepts extra keys. `T` comes back as is otherwise, so a union of thousands
+ * of chords costs one check instead of one per member.
+ */
+type KnownChords<T> = [UnknownChordKeys<T> | UnknownStepKeys<T>] extends [never]
+  ? T
+  : // `infer` keeps `T` from being inferred from this branch.
+    [T] extends [infer THotkey]
+    ? THotkey extends ReadonlyArray<unknown>
+      ? {
+          [I in keyof THotkey]: THotkey[I] & {
+            [K in UnknownChordKeys<THotkey[I]>]: never
+          }
+        }
+      : THotkey & { [K in UnknownChordKeys<THotkey>]: never }
+    : never
 
 /** Builds a ParsedHotkeyChord, listing held modifiers in canonical order. */
 function toParsedChord(
@@ -228,6 +268,10 @@ export function parseHotkey(
  * - Resolves modifier aliases and uppercases single letters (e.g. `ctrl` → `Control`,
  *   `a` → `A`). Other key names are case-sensitive and stay as written.
  *
+ * A hotkey object with per-platform hotkeys or alternates has no single
+ * hotkey to normalize. Read its hotkeys for a platform with `resolveHotkeys`,
+ * then normalize each one.
+ *
  * @param hotkey - The hotkey to normalize
  * @param platform - The target platform for resolving `Mod` (defaults to auto-detection)
  *
@@ -240,14 +284,23 @@ export function parseHotkey(
  * normalizeHotkey(parseKeyboardEvent(event)) // The chord the event pressed
  * ```
  */
-export function normalizeHotkey(
-  hotkey: AnyChord,
+// A string overload, then one signature for every chord and sequence. The
+// string overload lets a generic `T extends string` through, which the
+// unknown-key check of `KnownChords` can't resolve. Don't give the second
+// signature a fixed `Hotkey` return beside the first's `HotkeyChord`: when no
+// overload matches, TypeScript unions their return types to report the error,
+// and that union fails with "too complex to represent" (TS2590) instead of
+// naming the argument that is wrong.
+export function normalizeHotkey<T extends string>(
+  hotkey: T,
   platform?: HotkeyPlatform,
 ): HotkeyChord
-export function normalizeHotkey(
-  hotkey: AnyChord | ReadonlyArray<AnyChord>,
+export function normalizeHotkey<
+  const T extends AnyChord | ReadonlyArray<AnyChord>,
+>(
+  hotkey: KnownChords<T>,
   platform?: HotkeyPlatform,
-): Hotkey
+): T extends ReadonlyArray<unknown> ? Hotkey : HotkeyChord
 export function normalizeHotkey(
   hotkey: AnyChord | ReadonlyArray<AnyChord>,
   platform: HotkeyPlatform = detectPlatform(),

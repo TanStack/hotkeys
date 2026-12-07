@@ -1,5 +1,9 @@
 import { isCodeName, isKeyNameShape, isModifierCode } from './_chord'
-import { US_SHIFTED, US_UNSHIFTED } from './_constants'
+import {
+  MAC_COMMAND_SHIFTED_SYMBOLS,
+  US_SHIFTED,
+  US_UNSHIFTED,
+} from './_constants'
 import {
   altGraphTypedCharacter,
   codeToLogicalKey,
@@ -40,14 +44,6 @@ export function hotkeyChordFromKeydown(
   const chord = chordFromKeydown(event, platform, recordBy)
   return chord && withoutShiftedSymbol(chord, event, platform)
 }
-
-/**
- * Symbols that macOS reports with Command only when Shift typed them, on every
- * macOS layout in tests/fixtures/layout-table.json. Command ignores Shift on
- * some keys and reports their unshifted character, as Swedish Cmd+Shift+<
- * reports `<`, so other symbols such as `<` and `+` aren't listed.
- */
-const MAC_COMMAND_SHIFTED_SYMBOLS = new Set('?:>_%&()!|^~{}')
 
 /**
  * Rewrites a chord with Shift and a symbol, which the types reject. The symbol

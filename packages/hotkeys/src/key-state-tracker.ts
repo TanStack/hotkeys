@@ -1,3 +1,4 @@
+import { LOCK_KEYS } from './_constants'
 import { createStore } from './_store'
 import { MODIFIER_KEYS, normalizeKeyName } from './constants'
 import { detectPlatform } from './platform'
@@ -28,8 +29,6 @@ export interface KeyStateTrackerState {
 
 /** A lock key that browsers report through `getModifierState()`. */
 export type LockKey = 'CapsLock' | 'NumLock' | 'ScrollLock'
-
-const LOCK_KEYS: Array<LockKey> = ['CapsLock', 'NumLock', 'ScrollLock']
 
 function unknownLocks(): Record<LockKey, boolean | null> {
   return { CapsLock: null, NumLock: null, ScrollLock: null }

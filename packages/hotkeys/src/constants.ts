@@ -1,4 +1,5 @@
 import type { CanonicalModifier, ResolvableModifier } from './key.types'
+import type { HotkeyPlatform } from './platform'
 
 /**
  * Canonical order for modifiers in normalized hotkey strings.
@@ -155,3 +156,13 @@ export function normalizeKeyName(key: string): string {
 
 /** Default timeout between sequence steps (in milliseconds). */
 export const DEFAULT_SEQUENCE_TIMEOUT = 1000
+
+/**
+ * Every platform that hotkeys resolve `Mod`, per-platform hotkeys, and labels
+ * for. `findAppHotkeyConflicts` checks these by default.
+ */
+export const HOTKEY_PLATFORMS: ReadonlyArray<HotkeyPlatform> = [
+  'mac',
+  'windows',
+  'linux',
+]

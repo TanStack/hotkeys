@@ -16,6 +16,8 @@ title: "@tanstack/hotkeys"
 
 - [ActivateHotkeyScopeOptions](interfaces/ActivateHotkeyScopeOptions.md)
 - [AppHotkey](interfaces/AppHotkey.md)
+- [AppHotkeyConflict](interfaces/AppHotkeyConflict.md)
+- [AppHotkeyConflictInput](interfaces/AppHotkeyConflictInput.md)
 - [AppHotkeyDeclaration](interfaces/AppHotkeyDeclaration.md)
 - [AppHotkeyInput](interfaces/AppHotkeyInput.md)
 - [AppHotkeyListItem](interfaces/AppHotkeyListItem.md)
@@ -23,6 +25,7 @@ title: "@tanstack/hotkeys"
 - [AppHotkeysStoreOptions](interfaces/AppHotkeysStoreOptions.md)
 - [CreateHotkeyChordHandlerOptions](interfaces/CreateHotkeyChordHandlerOptions.md)
 - [CustomHotkeyActions](interfaces/CustomHotkeyActions.md)
+- [FindAppHotkeyConflictsOptions](interfaces/FindAppHotkeyConflictsOptions.md)
 - [FormatAriaOptions](interfaces/FormatAriaOptions.md)
 - [FormatDisplayOptions](interfaces/FormatDisplayOptions.md)
 - [HeldModifierOptions](interfaces/HeldModifierOptions.md)
@@ -175,6 +178,7 @@ title: "@tanstack/hotkeys"
 ## Variables
 
 - [DEFAULT\_SEQUENCE\_TIMEOUT](variables/DEFAULT_SEQUENCE_TIMEOUT.md)
+- [HOTKEY\_PLATFORMS](variables/HOTKEY_PLATFORMS.md)
 - [KEY\_DISPLAY\_SYMBOLS](variables/KEY_DISPLAY_SYMBOLS.md)
 - [LINUX\_MODIFIER\_LABELS](variables/LINUX_MODIFIER_LABELS.md)
 - [MAC\_MODIFIER\_LABELS](variables/MAC_MODIFIER_LABELS.md)
@@ -197,6 +201,7 @@ title: "@tanstack/hotkeys"
 - [createSequenceMatcher](functions/createSequenceMatcher.md)
 - [defineAppHotkeys](functions/defineAppHotkeys.md)
 - [detectPlatform](functions/detectPlatform.md)
+- [findAppHotkeyConflicts](functions/findAppHotkeyConflicts.md)
 - [findHotkeyConflicts](functions/findHotkeyConflicts.md)
 - [formatForAria](functions/formatForAria.md)
 - [formatForDisplay](functions/formatForDisplay.md)

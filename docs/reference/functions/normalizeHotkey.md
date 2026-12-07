@@ -8,10 +8,10 @@ title: normalizeHotkey
 ## Call Signature
 
 ```ts
-function normalizeHotkey(hotkey, platform?): HotkeyChord;
+function normalizeHotkey<T>(hotkey, platform?): HotkeyChord;
 ```
 
-Defined in: [parse.ts:243](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L243)
+Defined in: [parse.ts:294](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L294)
 
 Normalizes a hotkey to its canonical string form. Accepts a chord string, a
 chord object, a parsed chord, or a sequence of any of these. Each sequence
@@ -24,11 +24,21 @@ step is normalized, and a one-step sequence becomes its chord.
 - Resolves modifier aliases and uppercases single letters (e.g. `ctrl` → `Control`,
   `a` → `A`). Other key names are case-sensitive and stay as written.
 
+A hotkey object with per-platform hotkeys or alternates has no single
+hotkey to normalize. Read its hotkeys for a platform with `resolveHotkeys`,
+then normalize each one.
+
+### Type Parameters
+
+#### T
+
+`T` *extends* `string`
+
 ### Parameters
 
 #### hotkey
 
-`AnyChord`
+`T`
 
 The hotkey to normalize
 
@@ -55,10 +65,10 @@ normalizeHotkey(parseKeyboardEvent(event)) // The chord the event pressed
 ## Call Signature
 
 ```ts
-function normalizeHotkey(hotkey, platform?): Hotkey;
+function normalizeHotkey<T>(hotkey, platform?): T extends readonly unknown[] ? Hotkey : HotkeyChord;
 ```
 
-Defined in: [parse.ts:247](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L247)
+Defined in: [parse.ts:298](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L298)
 
 Normalizes a hotkey to its canonical string form. Accepts a chord string, a
 chord object, a parsed chord, or a sequence of any of these. Each sequence
@@ -71,11 +81,21 @@ step is normalized, and a one-step sequence becomes its chord.
 - Resolves modifier aliases and uppercases single letters (e.g. `ctrl` → `Control`,
   `a` → `A`). Other key names are case-sensitive and stay as written.
 
+A hotkey object with per-platform hotkeys or alternates has no single
+hotkey to normalize. Read its hotkeys for a platform with `resolveHotkeys`,
+then normalize each one.
+
+### Type Parameters
+
+#### T
+
+`T` *extends* `AnyChord` \| readonly `AnyChord`[]
+
 ### Parameters
 
 #### hotkey
 
-`AnyChord` \| readonly `AnyChord`[]
+`KnownChords`\<`T`\>
 
 The hotkey to normalize
 
@@ -87,7 +107,7 @@ The target platform for resolving `Mod` (defaults to auto-detection)
 
 ### Returns
 
-[`Hotkey`](../type-aliases/Hotkey.md)
+`T` *extends* readonly `unknown`[] ? [`Hotkey`](../type-aliases/Hotkey.md) : [`HotkeyChord`](../type-aliases/HotkeyChord.md)
 
 ### Example
 

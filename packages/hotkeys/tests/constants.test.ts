@@ -1,5 +1,15 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  expectTypeOf,
+  it,
+  vi,
+} from 'vitest'
+import { HOTKEY_PLATFORMS } from '../src/constants'
 import { detectPlatform } from '../src/platform'
+import type { HotkeyPlatform } from '../src/platform'
 
 describe('detectPlatform', () => {
   const originalNavigator = globalThis.navigator
@@ -79,5 +89,20 @@ describe('detectPlatform', () => {
       })
       expect(detectPlatform()).toBe('linux')
     })
+  })
+})
+
+describe('HOTKEY_PLATFORMS', () => {
+  it('lists every platform once', () => {
+    // Fails to type-check when a platform is added to the type but not the list.
+    const all: Record<HotkeyPlatform, true> = {
+      mac: true,
+      windows: true,
+      linux: true,
+    }
+    expect([...HOTKEY_PLATFORMS].sort()).toEqual(Object.keys(all).sort())
+    expectTypeOf(HOTKEY_PLATFORMS).toEqualTypeOf<
+      ReadonlyArray<HotkeyPlatform>
+    >()
   })
 })

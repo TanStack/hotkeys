@@ -4,6 +4,7 @@
 
 import type { HotkeyRecorderState } from './hotkey-recorder'
 import type { ConflictBehavior } from './hotkey.types'
+import type { LockKey } from './key-state-tracker'
 
 // Scopes and registration defaults
 
@@ -92,6 +93,35 @@ export const US_UNSHIFTED = "`-=[]\\;',./"
  */
 export const NON_TYPING_KEY =
   /^(F([1-9]|1\d|2[0-4])$|Audio|Browser|Launch|Media)/
+
+/**
+ * Symbols that macOS reports with Command only when Shift typed them, on every
+ * macOS layout in tests/fixtures/layout-table.json. Command ignores Shift on
+ * some keys and reports their unshifted character, as Swedish Cmd+Shift+<
+ * reports `<`, so other symbols such as `<` and `+` aren't listed.
+ */
+export const MAC_COMMAND_SHIFTED_SYMBOLS = /* @__PURE__ */ new Set(
+  '?:>_%&()!|^~{}',
+)
+
+// Lock keys
+
+/** The lock keys that browsers report through `getModifierState()`. */
+export const LOCK_KEYS: ReadonlyArray<LockKey> = [
+  'CapsLock',
+  'NumLock',
+  'ScrollLock',
+]
+
+// Element targets
+
+/**
+ * When an element target checks whether it moved. Focus enters the element
+ * before a key press there, so the new window's listeners are in place before
+ * that press starts. `focus` covers a page that stops `focusin`, and key
+ * events cover presses dispatched without focus.
+ */
+export const FOLLOW_EVENTS = ['focus', 'focusin', 'keydown', 'keyup'] as const
 
 // Keys that focused controls use themselves
 

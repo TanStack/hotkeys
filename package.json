@@ -58,7 +58,7 @@
     {
       "name": "everything",
       "path": "packages/hotkeys/dist/index.js",
-      "limit": "16.35 KB"
+      "limit": "16.6 KB"
     },
     {
       "name": "HotkeyManager",
@@ -180,7 +180,7 @@
         "@angular/core",
         "@angular/common"
       ],
-      "limit": "10.6 KB"
+      "limit": "10.65 KB"
     },
     {
       "name": "Lit hotkey decorator",
@@ -221,7 +221,7 @@
         "ember-modifier",
         "ember-source"
       ],
-      "limit": "10.5 KB"
+      "limit": "10.55 KB"
     },
     {
       "name": "Octane useHotkey",

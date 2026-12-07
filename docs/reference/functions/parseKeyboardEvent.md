@@ -9,7 +9,7 @@ title: parseKeyboardEvent
 function parseKeyboardEvent(event, platform?): ParsedHotkeyChord;
 ```
 
-Defined in: [parse.ts:297](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L297)
+Defined in: [parse.ts:350](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L350)
 
 Parses a KeyboardEvent into the chord it pressed, in the same format as
 `parseHotkey()`. Pass the result to `normalizeHotkey` for its canonical string.

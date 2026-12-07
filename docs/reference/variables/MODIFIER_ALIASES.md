@@ -9,7 +9,7 @@ title: MODIFIER_ALIASES
 const MODIFIER_ALIASES: Record<string, ResolvableModifier>;
 ```
 
-Defined in: [constants.ts:52](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/constants.ts#L52)
+Defined in: [constants.ts:53](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/constants.ts#L53)
 
 Maps modifier key aliases to their canonical form or platform-adaptive 'Mod'.
 
