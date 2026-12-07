@@ -1,5 +1,28 @@
 # @tanstack/svelte-hotkeys
 
+## 0.32.0
+
+### Minor Changes
+
+- [#353](https://github.com/TanStack/hotkeys/pull/353) [`fe995a7`](https://github.com/TanStack/hotkeys/commit/fe995a7984dc5d26582b392318c97ffe3b58defe) - Add a `formatForDisplay` default option to every hotkeys provider and scope, so `useSymbols`, `keyLabels`, the separators, and `isolate` can be set once for every label instead of at each call:
+
+  ```tsx
+  <HotkeysProvider
+    defaultOptions={{
+      formatForDisplay: { useSymbols: false, alternatesSeparator: ' or ' },
+    }}
+  >
+    <App />
+  </HotkeysProvider>
+  ```
+
+  The adapter's display formatter, such as `useFormatForDisplay()`, applies these defaults. Options passed to a call replace the provider's value whole, including a `keyLabels` or `useSymbols` object. `alternatesSeparator` now also accepts `null`, which shows only the first hotkey, so one call can turn off a separator the provider sets. A nested provider's `formatForDisplay` options replace its parent's one at a time. Lit has no provider, so its formatter is unchanged.
+
+### Patch Changes
+
+- Updated dependencies [[`fe995a7`](https://github.com/TanStack/hotkeys/commit/fe995a7984dc5d26582b392318c97ffe3b58defe)]:
+  - @tanstack/hotkeys@0.46.0
+
 ## 0.31.0
 
 ### Minor Changes
