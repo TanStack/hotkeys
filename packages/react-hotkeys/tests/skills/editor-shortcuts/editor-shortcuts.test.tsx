@@ -29,7 +29,7 @@ describe('skill task: editor shortcuts', () => {
       'Command+S saved while the confirm dialog was open',
     ],
     [
-      'enabled instead of an early return',
+      'enabled without preventDefault: "always"',
       EnabledFlag,
       "Command+S with no unsaved changes didn't block the browser's Save dialog",
     ],

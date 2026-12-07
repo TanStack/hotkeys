@@ -14,40 +14,41 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
 
 ## Skill Inventory
 
-| Skill           | Type      | Domain             | What it covers                                                                                                     | Failure modes |
-| --------------- | --------- | ------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------- |
-| hotkeys-core    | core      | hotkeys            | Workaround → adapter API table, enabled/lifetime/scope/target, non-obvious pitfalls, scopes and testing references | 11            |
-| app-hotkeys     | core      | app-hotkeys        | Declarations, provider, registration, custom hotkeys, persistence, conflicts, recording reference                  | 8             |
-| react-hotkeys   | framework | framework-bindings | Hooks, refs, providers, dialog scopes, app hotkey wiring                                                           | 2 + shared    |
-| preact-hotkeys  | framework | framework-bindings | Same as React with Preact imports                                                                                  | 2 + shared    |
-| solid-hotkeys   | framework | framework-bindings | Primitives, accessor options, signal targets                                                                       | 2 + shared    |
-| vue-hotkeys     | framework | framework-bindings | Composables, refs and getters, component-ref targets, provideHotkeysContext, recorder refs                         | 4 + shared    |
-| svelte-hotkeys  | framework | framework-bindings | Getter options, attachments, setHotkeysContext, reactive getters                                                   | 3 + shared    |
-| angular-hotkeys | framework | framework-bindings | Inject functions, signal options, provideHotkeys scopes, per-instance scope tokens                                 | 4 + shared    |
-| lit-hotkeys     | framework | framework-bindings | Decorator, controllers, manager scopes, decorator mode                                                             | 4 + shared    |
-| alpine-hotkeys  | framework | framework-bindings | Owners, $hotkeys magic, getter options, manager scopes                                                             | 3 + shared    |
-| ember-hotkeys   | framework | framework-bindings | Template helpers, modifiers, owner-bound readers, manager scopes                                                   | 3 + shared    |
-| octane-hotkeys  | framework | framework-bindings | Hooks in .tsrx, ref and element-state targets, providers                                                           | 2 + shared    |
+| Skill           | Type      | Domain             | What it covers                                                                                                                                                       | Failure modes |
+| --------------- | --------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| hotkeys-core    | core      | hotkeys            | Direct-API guidance, sensible defaults & overrides, enabled/lifetime/scope/target, choosing-hotkeys/scopes-and-overlays/display-and-accessibility/testing references | 12            |
+| app-hotkeys     | core      | app-hotkeys        | Declarations, provider, registration, custom hotkeys, persistence, conflicts, recording reference                                                                    | 8             |
+| react-hotkeys   | framework | framework-bindings | Hooks, refs, providers, dialog scopes, app hotkey wiring                                                                                                             | 2 + shared    |
+| preact-hotkeys  | framework | framework-bindings | Same as React with Preact imports                                                                                                                                    | 2 + shared    |
+| solid-hotkeys   | framework | framework-bindings | Primitives, accessor options, signal targets                                                                                                                         | 2 + shared    |
+| vue-hotkeys     | framework | framework-bindings | Composables, refs and getters, component-ref targets, provideHotkeysContext, recorder refs                                                                           | 4 + shared    |
+| svelte-hotkeys  | framework | framework-bindings | Getter options, attachments, setHotkeysContext, reactive getters                                                                                                     | 3 + shared    |
+| angular-hotkeys | framework | framework-bindings | Inject functions, signal options, provideHotkeys scopes, per-instance scope tokens                                                                                   | 4 + shared    |
+| lit-hotkeys     | framework | framework-bindings | Decorator, controllers, manager scopes, decorator mode                                                                                                               | 4 + shared    |
+| alpine-hotkeys  | framework | framework-bindings | Owners, $hotkeys magic, getter options, manager scopes                                                                                                               | 3 + shared    |
+| ember-hotkeys   | framework | framework-bindings | Template helpers, modifiers, owner-bound readers, manager scopes                                                                                                     | 3 + shared    |
+| octane-hotkeys  | framework | framework-bindings | Hooks in .tsrx, ref and element-state targets, providers                                                                                                             | 2 + shared    |
 
 "Shared" failure modes are listed under hotkeys-core, app-hotkeys, and lit-hotkeys with a `skills` list in `domain_map.yaml`: hand-written listeners, facades, topmost-dialog tracking, reused exclusive scope names, registering an app hotkey's value, and loading custom hotkeys late.
 
 ## Failure Mode Inventory
 
-### hotkeys-core (11 failure modes)
+### hotkeys-core (12 failure modes)
 
-| #   | Mistake                                           | Priority | Source                              | Cross-skill?                      |
-| --- | ------------------------------------------------- | -------- | ----------------------------------- | --------------------------------- |
-| 1   | Reading key events instead of registering hotkeys | HIGH     | docs/guides/sensible-defaults.md    | all framework skills              |
-| 2   | Wrapping the library in a shortcut facade         | HIGH     | Maintainer report, 2026-10-18       | app-hotkeys, all framework skills |
-| 3   | Disabling a hotkey to skip its action             | HIGH     | react guides/hotkeys.md             | —                                 |
-| 5   | Tracking the topmost dialog with enabled          | HIGH     | issue #42                           | all framework skills              |
-| 6   | Reusing one exclusive scope name                  | HIGH     | src/hotkey-manager.ts               | all framework skills              |
-| 8   | Toggling without requireReset                     | MEDIUM   | sensible-defaults.md                | —                                 |
-| 9   | Letters for position-based controls               | MEDIUM   | sensible-defaults.md                | —                                 |
-| 10  | Expecting extra modifiers to match                | MEDIUM   | sensible-defaults.md, runtime probe | —                                 |
-| 11  | Non-focusable element target                      | MEDIUM   | sensible-defaults.md                | —                                 |
-| 12  | A second copy of @tanstack/hotkeys                | MEDIUM   | src/_manager-ref.ts                 | —                                 |
-| 13  | Testing without a fixed platform                  | MEDIUM   | src/platform.ts, runtime probe      | —                                 |
+| #   | Mistake                                                                              | Priority | Source                                                 | Cross-skill?                      |
+| --- | ------------------------------------------------------------------------------------ | -------- | ------------------------------------------------------ | --------------------------------- |
+| 1   | Reading key events instead of registering hotkeys                                    | HIGH     | docs/guides/sensible-defaults.md                       | all framework skills              |
+| 2   | Widening hotkeys to `string` in a wrapper facade and casting                         | HIGH     | Maintainer report, 2026-10-18 / 12-07                  | app-hotkeys, all framework skills |
+| 3   | Disabling sensible defaults (`preventDefault`, `stopPropagation`, `ignoreInputs`)    | HIGH     | docs/guides/inputs-and-browser-defaults.md; 2026-12-07 | —                                 |
+| 4   | Disabling a hotkey without `preventDefault: 'always'` when browser must stay blocked | HIGH     | docs/guides/inputs-and-browser-defaults.md             | —                                 |
+| 5   | Tracking the topmost dialog with enabled                                             | HIGH     | issue #42                                              | all framework skills              |
+| 6   | Reusing one exclusive scope name                                                     | HIGH     | src/hotkey-manager.ts                                  | all framework skills              |
+| 8   | Toggling without requireReset                                                        | MEDIUM   | sensible-defaults.md                                   | —                                 |
+| 9   | Letters for position-based controls                                                  | MEDIUM   | sensible-defaults.md                                   | —                                 |
+| 10  | Expecting extra modifiers to match                                                   | MEDIUM   | sensible-defaults.md, runtime probe                    | —                                 |
+| 11  | Non-focusable element target                                                         | MEDIUM   | sensible-defaults.md                                   | —                                 |
+| 12  | A second copy of @tanstack/hotkeys                                                   | MEDIUM   | src/_manager-ref.ts                                    | —                                 |
+| 13  | Testing without a fixed platform                                                     | MEDIUM   | src/platform.ts, runtime probe                         | —                                 |
 
 ### app-hotkeys (11 failure modes)
 
@@ -67,18 +68,18 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
 
 ### Framework skills
 
-| Skill           | Mistakes                                                                                                                                                                                                                                   |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| react-hotkeys   | ref.current as target (HIGH, task check); hotkey above its own provider (HIGH, task check)                                                                                                                                                 |
-| preact-hotkeys  | ref.current as target (HIGH); hotkey above its own provider (HIGH)                                                                                                                                                                         |
-| solid-hotkeys   | plain options object (HIGH); unassigned element variable as target (HIGH)                                                                                                                                                                  |
-| vue-hotkeys     | ref.value instead of the ref (HIGH); provider in the same component (HIGH); nested recorder refs in templates (MEDIUM); component ref without a single root (MEDIUM)                                                                       |
-| svelte-hotkeys  | plain options object (HIGH); destructuring reactive getters (HIGH); hotkeys before setHotkeysContext (HIGH)                                                                                                                                |
-| angular-hotkeys | @HostListener (HIGH); plain options object (HIGH); shared exclusive scope across instances (HIGH); outside an injection context (MEDIUM); plain fields in a root-service callback (MEDIUM); scope in Route.providers (MEDIUM)              |
-| lit-hotkeys     | unreleased manager scope (HIGH, also alpine and ember); HotkeyController not added to host (HIGH); @hotkey with standard decorators (MEDIUM); instance state in decorator options (MEDIUM); removeController instead of dispose() (MEDIUM) |
-| alpine-hotkeys  | owner never destroyed (HIGH); createHotkeysScope mistaken for a scope (HIGH); plain options object (HIGH)                                                                                                                                  |
-| ember-hotkeys   | unbound method callback (HIGH); string sequence in a template (MEDIUM); createHotkeysScope mistaken for a scope (HIGH)                                                                                                                     |
-| octane-hotkeys  | ref object for an element that mounts later (HIGH); hooks in loops (MEDIUM)                                                                                                                                                                |
+| Skill           | Mistakes                                                                                                                                                                                                                      |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| react-hotkeys   | ref.current as target (HIGH, task check); hotkey above its own provider (HIGH, task check)                                                                                                                                    |
+| preact-hotkeys  | ref.current as target (HIGH); hotkey above its own provider (HIGH)                                                                                                                                                            |
+| solid-hotkeys   | plain options object (HIGH); unassigned element variable as target (HIGH)                                                                                                                                                     |
+| vue-hotkeys     | ref.value instead of the ref (HIGH); provider in the same component (HIGH); nested recorder refs in templates (MEDIUM); component ref without a single root (MEDIUM)                                                          |
+| svelte-hotkeys  | plain options object (HIGH); destructuring reactive getters (HIGH); hotkeys before setHotkeysContext (HIGH)                                                                                                                   |
+| angular-hotkeys | @HostListener (HIGH); plain options object (HIGH); shared exclusive scope across instances (HIGH); outside an injection context (MEDIUM); plain fields in a root-service callback (MEDIUM); scope in Route.providers (MEDIUM) |
+| lit-hotkeys     | unreleased manager scope (HIGH, also alpine and ember); instance state in decorator options (MEDIUM); removeController instead of dispose() (MEDIUM) (HotkeyController auto-add and standard `@hotkey` retired)               |
+| alpine-hotkeys  | owner never destroyed (HIGH); createHotkeysScope mistaken for a scope (HIGH); plain options object (HIGH)                                                                                                                     |
+| ember-hotkeys   | unbound method callback (HIGH); string sequence in a template (MEDIUM); createHotkeysScope mistaken for a scope (HIGH)                                                                                                        |
+| octane-hotkeys  | ref object for an element that mounts later (HIGH); hooks in loops (MEDIUM)                                                                                                                                                   |
 
 ## Tensions
 
@@ -97,11 +98,11 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
 
 ## Subsystems & Reference Candidates
 
-| Skill                | Subsystems | Reference files                |
-| -------------------- | ---------- | ------------------------------ |
-| hotkeys-core         | —          | scopes, testing                |
-| app-hotkeys          | —          | recording                      |
-| each framework skill | —          | app-hotkeys (framework wiring) |
+| Skill                | Subsystems | Reference files                                                           |
+| -------------------- | ---------- | ------------------------------------------------------------------------- |
+| hotkeys-core         | —          | choosing-hotkeys, scopes-and-overlays, display-and-accessibility, testing |
+| app-hotkeys          | —          | recording                                                                 |
+| each framework skill | —          | app-hotkeys (framework wiring)                                            |
 
 ## Remaining Gaps
 
@@ -236,3 +237,20 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
 - **Source:** branch `feat-format-isolate-rtl` from `4a4ed455`. `formatForDisplay` gains an `isolate` option that wraps the label, and each step of a sequence, in U+2066 and U+2069. On a page with `dir="rtl"`, the browser displays a label that starts or ends with a symbol or punctuation in reverse order and mirrors brackets, so `Ctrl+[` displays as `]+Ctrl`. The option is off by default, so existing labels are unchanged.
 - **Changes:** `hotkeys-core` gains a pitfall: set `dir="ltr"` on a label's element, pass `isolate: true` where the label is part of a longer string, and don't use `<bdi>`. Every framework's `formatting-display.md` and `accessibility.md` guide gains a "Keep labels in order on right-to-left pages" section. `domain_map.yaml` records the failure mode. Framework skills and `skill_tree.yaml` are unchanged: the pitfall is the same in every framework, and the adapters pass the option through to the core function.
 - **Checks:** `packages/hotkeys/tests/format.test.ts` covers the option for chords, sequences, an empty sequence, and `parts: true`. Painted order of 28 labels read in Chromium, Firefox, and WebKit on a `dir="rtl"` page: 8 in written order as returned, 27 with `dir="ltr"` on the `<kbd>`, 28 with `isolate: true`, and 28 as `inline-block` keycaps in a `dir="ltr"` wrapper. `intent validate` passes. Not run: fresh-consumer sessions.
+
+### Batch 2 — 2026-12-07 — lean rewrite across core and all ten adapters
+
+- **Scope:** structural rewrite of `hotkeys-core`, `app-hotkeys`, and all ten framework adapter skills (`react`, `preact`, `solid`, `vue`, `svelte`, `angular`, `lit`, `alpine`, `ember`, `octane`).
+- **Maintainer decisions:**
+  - Keep framework-agnostic rules and hotkey-option consequences in `hotkeys-core`; keep adapter skills strictly focused on framework syntax, bindings, and framework-specific pitfalls (including adapter-specific `defineHotkey` and UI library `ignoreDefaultPrevented` notes).
+  - Encourage calling library APIs directly for the best TypeScript inference and type safety (noting built-in APIs like `defineAppHotkeys` replace older custom registries without banning small typed helpers), and keep sensible defaults (`preventDefault`, `stopPropagation`, `ignoreInputs`) unless a documented override condition applies.
+  - Replace all markdown tables with linear bulleted lists to eliminate whitespace padding and improve linear scanning.
+  - Disclose conditional detail into focused references: `choosing-hotkeys.md` (from the Choosing Valid Hotkeys guide), `scopes-and-overlays.md`, `display-and-accessibility.md`, and `testing.md`.
+- **Changes:**
+  - `hotkeys-core/SKILL.md`: cut from 16.4 KB (~4,100 tokens) to 7.7 KB (~1,928 tokens); removed the workaround table, adapter-specific method references, and review sediment; added constructive direct-API guidance plus explicit defaults and override triggers; split conditional topics into 4 references (`choosing-hotkeys.md`, `scopes-and-overlays.md`, `display-and-accessibility.md`, `testing.md`, replacing `scopes.md`).
+  - `app-hotkeys/SKILL.md` and `references/recording.md`: tightened prose (6.5 KB to 5.5 KB), removed adapter-specific module name, updated `library_version` to `0.46.0`.
+  - All 10 framework adapter `SKILL.md` files: cut combined size from 159.7 KB to 59.1 KB (-63%), replacing padded API tables with grouped bullets, keeping strictly framework-specific pitfalls and UI-library `ignoreDefaultPrevented` notes, removing duplicated core rules, and updating `library_version` to each package's current version. Total across all 12 `SKILL.md` files dropped from 182.6 KB (~45,650 tokens) to 72.3 KB (~18,073 tokens, -60%) with zero markdown tables.
+  - `packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx`: updated to use `{ enabled: props.dirty, preventDefault: 'always' }` so the task check matches the skill.
+  - Deliberately delegated to `.d.ts` JSDoc: shallow-equality `meta` array/object re-render nuance (documented in `hotkey-manager.d.ts`).
+- **Checks:** `intent maintainer sync`, `intent maintainer check`, `pnpm format:check`, and `pnpm run test:pr` (397 affected targets) pass across all 11 packages (12 skills); `@tanstack/react-hotkeys` task checks (`editor-shortcuts`, `shortcut-settings`) pass. Fresh-consumer sessions and description discovery evaluations not yet run (marked unverified).
+- **Remaining work:** task checks for the non-React adapters, description discovery checks for rewritten descriptions, and fresh-consumer evaluations.

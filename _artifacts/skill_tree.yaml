@@ -1,6 +1,6 @@
 library:
   name: '@tanstack/hotkeys'
-  version: 0.16.0
+  version: 0.46.0
   repository: https://github.com/TanStack/hotkeys
   description: Type-safe keyboard shortcuts with a framework-agnostic core and
     adapters for React, Preact, Solid, Vue, Svelte, Angular, Lit, Alpine, Ember,
@@ -23,23 +23,28 @@ skills:
     path: skills/hotkeys-core/SKILL.md
     description: "Use when adding, fixing, or reviewing keyboard shortcuts with
       TanStack Hotkeys: replacing keydown listeners or another shortcut library,
-      deciding when a hotkey works (enabled, scopes, targets), dialogs that own
-      the keyboard, sequences, or testing hotkeys. Load the framework adapter's
-      skill with it."
+      choosing hotkey options and defaults, deciding how hotkeys turn on and off
+      (enabled, scopes, targets), picking valid cross-platform hotkeys,
+      sequences, or testing hotkeys. Load the framework adapter's skill
+      alongside this when using a framework adapter."
     sources:
       - src/hotkey-manager.ts
       - src/match.ts
       - TanStack/hotkeys:docs/guides/sensible-defaults.md
-      - TanStack/hotkeys:docs/framework/react/guides/hotkeys.md
-      - TanStack/hotkeys:docs/framework/react/guides/sequences.md
-      - TanStack/hotkeys:docs/framework/react/guides/hotkeys-provider-and-scopes.md
+      - TanStack/hotkeys:docs/guides/inputs-and-browser-defaults.md
+      - TanStack/hotkeys:docs/guides/key-matching-and-layouts.md
+      - TanStack/hotkeys:docs/guides/ui-libraries-and-overlays.md
+      - TanStack/hotkeys:docs/framework/react/guides/choosing-valid-hotkeys.md
       - TanStack/hotkeys:packages/react-hotkeys/tests/skills/editor-shortcuts/**
     references:
-      - references/scopes.md
+      - references/choosing-hotkeys.md
+      - references/scopes-and-overlays.md
+      - references/display-and-accessibility.md
       - references/testing.md
-    purpose: "Framework-neutral rules for TanStack Hotkeys: the work the library
-      already does, how hotkeys turn on and off, and the pitfalls that don't
-      surface as errors."
+    purpose: 'Framework-neutral rules for TanStack Hotkeys: direct API usage,
+      keeping sensible defaults unless an override is warranted, how hotkeys
+      turn on and off, and progressive references for valid hotkeys, scopes,
+      display, and testing.'
     requires: []
   - name: app-hotkeys
     slug: app-hotkeys
@@ -74,16 +79,16 @@ skills:
     path: skills/react-hotkeys/SKILL.md
     description:
       'Use when adding or fixing keyboard shortcuts in a React app with
-      @tanstack/react-hotkeys: useHotkey and useHotkeys, refs as targets,
-      HotkeysProvider defaults and dialog scopes, app hotkey hooks, recorders,
-      held-key and hint hooks, or replacing useEffect keydown listeners and
-      other React shortcut libraries.'
+      @tanstack/react-hotkeys: useHotkey and useHotkeys, refs and callback-ref
+      state as targets, HotkeysProvider and AppHotkeysProvider, dialog scopes,
+      app hotkey hooks, recorders, held-key and hint hooks, or replacing
+      useEffect keydown listeners and react-hotkeys-hook.'
     sources:
       - src/useHotkey.ts
       - src/useHotkeys.ts
       - src/HotkeysProvider.tsx
-      - src/useAppHotkeys.ts
       - src/AppHotkeysProvider.tsx
+      - src/useAppHotkeys.ts
       - TanStack/hotkeys:docs/framework/react/quick-start.md
       - TanStack/hotkeys:docs/framework/react/guides/hotkeys-provider-and-scopes.md
       - tests/skills/editor-shortcuts/**
@@ -92,9 +97,8 @@ skills:
       - '@tanstack/hotkeys#hotkeys-core'
     references:
       - references/app-hotkeys.md
-    purpose:
-      'React bindings for TanStack Hotkeys: hooks, providers, refs, and the
-      React-specific mistakes to avoid.'
+    purpose: 'React bindings for TanStack Hotkeys: hooks, providers, refs, and
+      React-specific pitfalls to avoid.'
   - name: preact-hotkeys
     slug: preact-hotkeys
     domain: framework-bindings
@@ -102,9 +106,10 @@ skills:
     path: skills/preact-hotkeys/SKILL.md
     description:
       'Use when adding or fixing keyboard shortcuts in a Preact app with
-      @tanstack/preact-hotkeys: useHotkey and useHotkeys, refs as targets,
-      HotkeysProvider defaults and dialog scopes, app hotkey hooks, recorders,
-      held-key and hint hooks, or replacing useEffect keydown listeners.'
+      @tanstack/preact-hotkeys: useHotkey and useHotkeys, refs and callback-ref
+      state as targets, HotkeysProvider defaults and dialog scopes, app hotkey
+      hooks, recorders, held-key and hint hooks, or replacing useEffect keydown
+      listeners.'
     sources:
       - src/useHotkey.ts
       - src/useHotkeys.ts
@@ -116,9 +121,8 @@ skills:
       - '@tanstack/hotkeys#hotkeys-core'
     references:
       - references/app-hotkeys.md
-    purpose:
-      'Preact bindings for TanStack Hotkeys: hooks, providers, refs, and the
-      Preact-specific mistakes to avoid.'
+    purpose: 'Preact bindings for TanStack Hotkeys: hooks, providers, refs, and
+      Preact-specific pitfalls to avoid.'
   - name: solid-hotkeys
     slug: solid-hotkeys
     domain: framework-bindings
@@ -143,7 +147,7 @@ skills:
       - references/app-hotkeys.md
     purpose:
       'Solid bindings for TanStack Hotkeys: primitives, accessors, providers,
-      and the Solid-specific reactivity mistakes to avoid.'
+      and Solid-specific reactivity pitfalls to avoid.'
   - name: vue-hotkeys
     slug: vue-hotkeys
     domain: framework-bindings
@@ -170,7 +174,7 @@ skills:
     references:
       - references/app-hotkeys.md
     purpose: 'Vue bindings for TanStack Hotkeys: composables, reactive options,
-      providers, and the Vue-specific reactivity mistakes to avoid.'
+      providers, and Vue-specific reactivity pitfalls to avoid.'
   - name: svelte-hotkeys
     slug: svelte-hotkeys
     domain: framework-bindings
@@ -195,7 +199,7 @@ skills:
     references:
       - references/app-hotkeys.md
     purpose: 'Svelte 5 bindings for TanStack Hotkeys: getters, attachments,
-      providers, and the Svelte-specific reactivity mistakes to avoid.'
+      providers, and Svelte-specific reactivity pitfalls to avoid.'
   - name: angular-hotkeys
     slug: angular-hotkeys
     domain: framework-bindings
@@ -221,8 +225,7 @@ skills:
       - references/app-hotkeys.md
     purpose:
       'Angular bindings for TanStack Hotkeys: inject functions, signal-driven
-      options, provideHotkeys scopes, and the Angular-specific mistakes to
-      avoid.'
+      options, provideHotkeys scopes, and Angular-specific pitfalls to avoid.'
   - name: lit-hotkeys
     slug: lit-hotkeys
     domain: framework-bindings
@@ -247,7 +250,7 @@ skills:
     references:
       - references/app-hotkeys.md
     purpose: 'Lit bindings for TanStack Hotkeys: the decorator, reactive
-      controllers, manager-activated scopes, and the Lit-specific mistakes to
+      controllers, manager-activated scopes, and Lit-specific pitfalls to
       avoid.'
   - name: alpine-hotkeys
     slug: alpine-hotkeys
@@ -257,9 +260,9 @@ skills:
     description:
       'Use when adding or fixing keyboard shortcuts in an Alpine.js app
       with @tanstack/alpine-hotkeys: createHotkeysScope owners, the $hotkeys
-      magic and hotkeysPlugin, getter options, element targets with $refs,
-      scopes activated from the hotkey manager, app hotkeys, recorders, and held
-      keys, or replacing @keydown.window handlers.'
+      magic and hotkeysPlugin, x-hotkey directive, getter options, element
+      targets with $refs, scopes activated from the hotkey manager, app hotkeys,
+      recorders, and held keys, or replacing @keydown.window handlers.'
     sources:
       - src/createHotkeysScope.ts
       - src/hotkeysPlugin.ts
@@ -276,8 +279,8 @@ skills:
     references:
       - references/app-hotkeys.md
     purpose: 'Alpine bindings for TanStack Hotkeys: per-component owners, the
-      $hotkeys magic, getter options, manager-activated scopes, and the
-      Alpine-specific mistakes to avoid.'
+      $hotkeys magic, x-hotkey directive, getter options, manager-activated
+      scopes, and Alpine-specific pitfalls to avoid.'
   - name: ember-hotkeys
     slug: ember-hotkeys
     domain: framework-bindings
@@ -306,8 +309,8 @@ skills:
     references:
       - references/app-hotkeys.md
     purpose: 'Ember bindings for TanStack Hotkeys: template helpers, element
-      modifiers, owner-bound state readers, manager-activated scopes, and the
-      Ember-specific mistakes to avoid.'
+      modifiers, owner-bound state readers, manager-activated scopes, and
+      Ember-specific pitfalls to avoid.'
   - name: octane-hotkeys
     slug: octane-hotkeys
     domain: framework-bindings
@@ -332,5 +335,5 @@ skills:
       - references/app-hotkeys.md
     purpose:
       'Octane bindings for TanStack Hotkeys: hooks in compiler-enabled .tsrx
-      components, element targets, providers, and the Octane-specific mistakes
-      to avoid.'
+      components, element targets, providers, and Octane-specific pitfalls to
+      avoid.'

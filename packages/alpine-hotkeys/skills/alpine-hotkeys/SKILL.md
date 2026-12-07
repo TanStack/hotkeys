@@ -3,18 +3,18 @@ name: alpine-hotkeys
 description: >-
   Use when adding or fixing keyboard shortcuts in an Alpine.js app with
   @tanstack/alpine-hotkeys: createHotkeysScope owners, the $hotkeys magic and
-  hotkeysPlugin, getter options, element targets with $refs, scopes activated
-  from the hotkey manager, app hotkeys, recorders, and held keys, or replacing
-  @keydown.window handlers.
+  hotkeysPlugin, x-hotkey directive, getter options, element targets with $refs,
+  scopes activated from the hotkey manager, app hotkeys, recorders, and held
+  keys, or replacing @keydown.window handlers.
 metadata:
   purpose: >-
     Alpine bindings for TanStack Hotkeys: per-component owners, the $hotkeys
-    magic, getter options, manager-activated scopes, and the Alpine-specific
-    mistakes to avoid.
+    magic, x-hotkey directive, getter options, manager-activated scopes, and
+    Alpine-specific pitfalls to avoid.
   type: framework
   framework: alpine
   library: '@tanstack/alpine-hotkeys'
-  library_version: '0.4.0'
+  library_version: '0.22.0'
 sources:
   - src/createHotkeysScope.ts
   - src/hotkeysPlugin.ts
@@ -32,7 +32,9 @@ requires:
 
 # TanStack Hotkeys in Alpine
 
-Before starting, load the `@tanstack/hotkeys#hotkeys-core` skill (`npx @tanstack/intent@latest load @tanstack/hotkeys#hotkeys-core`).
+Before starting, load `@tanstack/hotkeys#hotkeys-core` (`npx @tanstack/intent@latest load @tanstack/hotkeys#hotkeys-core`) for direct-usage guidance, defaults (`preventDefault`, `stopPropagation`, `ignoreInputs`), valid hotkey rules, scopes, and testing.
+
+Prefer calling the Alpine owner methods or `x-hotkey` directly in each component for the best TypeScript inference and type safety. Import everything (including core helpers like `defineAppHotkeys`, `provideAppHotkeys`, `getHotkeyManager`, and `matchesKeyboardEvent`) from `@tanstack/alpine-hotkeys`.
 
 ```ts no-check
 import { createHotkeysScope, hotkeysPlugin } from '@tanstack/alpine-hotkeys'
@@ -61,58 +63,39 @@ Alpine.data('panel', () => ({
 }))
 ```
 
-Install `Alpine.plugin(hotkeysPlugin)` before `Alpine.start()`. It gives the adapter the app's Alpine instance; without it, the adapter falls back to `window.Alpine` and throws when neither exists. The plugin also adds the `$hotkeys` magic for markup-only components, which is destroyed with its element: `x-init="$hotkeys.createHotkey('Mod+S', () => save())"`.
+Install `Alpine.plugin(hotkeysPlugin)` before `Alpine.start()` (otherwise it falls back to `window.Alpine` and throws if absent). It also registers the `$hotkeys` magic for markup-only components (`x-init="$hotkeys.createHotkey('Mod+S', () => save())"`), destroyed automatically with its element.
 
-For a fixed hotkey in markup, import `hotkeyDirective` from `@tanstack/alpine-hotkeys`, install `Alpine.plugin(hotkeyDirective)`, and write `x-hotkey.mod.s="save()"`. Modifiers name the hotkey in lowercase, with dashes for multi-word keys (`x-hotkey.arrow-up`), and `x-hotkey.g.h` is a sequence. The expression gets `$event`. The directive uses the built-in options, and it lives as long as its attribute, so it follows Livewire and `Alpine.morph` updates.
+For static markup hotkeys, install `Alpine.plugin(hotkeyDirective)` and write `x-hotkey.mod.s="save()"` (lowercase modifiers, dashes for multi-word keys like `x-hotkey.arrow-up`, `x-hotkey.g.h` for sequences; `$event` is in scope).
 
-## API
+## Alpine API
 
-| API                                                 | What it's for                                                                                                                         |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `Alpine.plugin(hotkeysPlugin)`                      | Give the adapter the app's Alpine, and install the `$hotkeys` magic, an owner destroyed with its element.                             |
-| `createHotkeysScope(defaults?)`                     | Create an owner for one `Alpine.data` component, with optional default options.                                                       |
-| `createHotkeyRecorder(owner, options)`              | Record a chord or sequence the user presses, for a settings screen. The owner destroys it and supplies its `hotkeyRecorder` defaults. |
-| `Alpine.plugin(hotkeyDirective)`                    | Install `x-hotkey`, which registers the hotkey its modifiers name while the attribute exists.                                         |
-| `Alpine.plugin(hotkeyRecorderPlugin)`               | Install the `$hotkeyRecorder(options)` magic, which creates recorders destroyed with their element.                                   |
-| `provideAppHotkeys(appHotkeys, options?)`           | Declare app hotkeys and load the user's custom hotkeys once at startup, since Alpine has no provider.                                 |
-| `getHotkeyManager().activateScope(scope, options?)` | Turn on a scope, such as an exclusive one for a dialog; it returns the function that turns the scope off.                             |
+Top-level plugins and helpers:
 
-Each owner has these methods. Read their state through `.value`, or `.hotkeys` for registrations.
+- **Plugins:** `Alpine.plugin(hotkeysPlugin)` (registers Alpine + `$hotkeys` magic), `Alpine.plugin(hotkeyDirective)` (`x-hotkey`), `Alpine.plugin(hotkeyRecorderPlugin)` (`$hotkeyRecorder(options)` magic).
+- **Owners & helpers:** `createHotkeysScope(defaults?)` (per-component owner with optional default options), `createHotkeyRecorder(owner, options)` (standalone recorder function, not an owner method), `defineHotkey` (type-checks standalone items for `createHotkeys`).
+- **Scopes & app startup:** `getHotkeyManager().activateScope(scope, options?)` (returns release function), `provideAppHotkeys(appHotkeys, options?)` (call once at startup).
 
-| Method                                       | What it's for                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `createHotkey(hotkey, callback, options?)`   | Register one chord, sequence, or app hotkey until the owner is destroyed; options can be a getter.                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `createHotkeys(definitions, commonOptions?)` | Register several hotkeys, or a getter of a list built from data, in one call.                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `createFormatForDisplay()`                   | Get the function that formats a hotkey as a label, with the owner's default `platform` and the user's keyboard layout filled in. Set `formatForDisplay` in the owner's default options to apply options such as `useSymbols` or `keyLabels` to every label. Only Chromium browsers report a layout, so physical keys keep their US labels in Firefox and Safari. Use it for every label in a component: `const formatForDisplay = hotkeys.createFormatForDisplay()` once, then `formatForDisplay(hotkey)` in a getter or an `x-text` expression. |
-| `createFormatForAria()`                      | Get the function that formats a hotkey for `aria-keyshortcuts`, with the owner's default `platform` and the user's keyboard layout filled in. Returns `undefined` for a multi-step sequence, no hotkey, or a hotkey that can't fire right now, such as a disabled or suspended one, so the attribute is omitted. Set `aria-keyshortcuts` on every control that has a shortcut, next to the visible label.                                                                                                                                        |
-| `createAppHotkeys()`                         | Get the declared app hotkeys with the user's custom hotkeys applied.                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `createAppHotkeyList()`                      | List every app hotkey with its status, for a cheat sheet or settings screen.                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `createCustomHotkeys()`                      | Read, change, and reset the user's custom hotkeys, and check a new one for conflicts.                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `createHotkeyRegistrations()`                | List every registered hotkey with its options, `meta`, and `status` (whether it's enabled and in an active scope).                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `createHotkeyScopesState()`                  | Get the active scopes and the exclusive scope that owns the keyboard.                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `createHotkeyHint(hotkey, options?)`         | Get whether held modifiers should reveal a shortcut's hint. False unless a registration of the hotkey can fire: enabled, in an active scope, and with focus inside its element target.                                                                                                                                                                                                                                                                                                                                                           |
-| `createKeyHold(key)`                         | Get whether one key is held. Letters match in any case; other names, such as `Shift`, are case-sensitive.                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `createKeyLockState(key)`                    | Read `.value`, whether `'CapsLock'`, `'NumLock'`, or `'ScrollLock'` is on: `true`, `false`, or `null` until a key press, click, or mouse move reports it. Resets to `null` when the window loses focus. Num Lock and Scroll Lock are always `null` on macOS and iOS. Use it for lock state, not `createKeyHold`, which is true only while the key is down.                                                                                                                                                                                       |
-| `createHeldKeys()`                           | Get every key that's held right now.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `createHeldKeyCodes()`                       | Map each held key to its physical `event.code`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `destroy()`                                  | Release every hotkey, subscription, and recorder the owner created.                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+Owner methods (`this.hotkeys.*` or `$hotkeys.*`; read reactive state via `.value`, or `.hotkeys` for registrations):
 
-The package also re-exports `@tanstack/hotkeys`, such as `matchesKeyboardEvent` and `defineAppHotkeys`. Its plain `formatForDisplay` export is deprecated: use the owner's `createFormatForDisplay()` in components. Outside a component, call the plain function and pass `platform`. The plain `formatForAria` export is deprecated the same way, in favor of the owner's `createFormatForAria()`.
+- **Registration:** `createHotkey`, `createHotkeys`, `destroy`.
+- **Display & layout:** `createFormatForDisplay`, `createFormatForAria`, `createKeyboardLayout` (prefer these owner methods over the deprecated plain `formatForDisplay`/`formatForAria` exports in components).
+- **App catalog:** `createAppHotkeys`, `createAppHotkeyList`, `createCustomHotkeys`.
+- **Live inspection & key state:** `createHotkeyRegistrations`, `createHotkeyScopesState`, `createHotkeyHint`, `createKeyHold`, `createKeyLockState` (use for Caps/Num/Scroll Lock instead of `createKeyHold`), `createHeldKeys`, `createHeldKeyCodes`.
 
-## Pitfalls
+## Alpine-specific pitfalls
 
-- **Destroy each owner.** Owners aren't tied to Alpine's lifecycle, so without `this.hotkeys.destroy()` in `destroy()`, a removed component's hotkeys keep firing. Create one owner per component instance, inside the `Alpine.data` factory.
-- **`createHotkeysScope` isn't a hotkey scope.** It only owns registrations and sets defaults. For a dialog, activate a real scope in `init()` with `release = getHotkeyManager().activateScope(name, { exclusive: true })`, pass `{ scope: name }` to the dialog's hotkeys, and call `release()` in `destroy()`. Give each open dialog its own name.
-- **Pass options as a getter.** `{ enabled: this.dirty }` is read once. Use `() => ({ enabled: this.dirty })`.
-- **Use either `$hotkeys` or your own owner for a hotkey, not both.** Otherwise it registers twice.
-- **Use `x-hotkey` on pages that Livewire or `Alpine.morph` updates.** A morph that changes `x-init` runs it again, but `$hotkeys` keeps the old registration until its element is removed, so both hotkeys fire.
-- **Alpine's CSP build can't parse arrow functions in markup.** Put the callback in an `Alpine.data` method and name it: `x-hotkey.mod.s="save"`. A call such as `save()` needs `@alpinejs/csp` 3.15 or newer, or use the `init()` pattern.
-- **Call `create*` in `x-init` or `init()`, and read `.value` anywhere.** Calling `create*` inside a reactive expression such as `x-text="$hotkeys.createHeldKeys().value"` creates a new subscription on every evaluation.
-- **Owners have no `createHotkeyRecorder` method** since v0.10.0. Call `createHotkeyRecorder(this.hotkeys, options)`, so apps that don't record don't ship the recorder.
-- With server rendering, load the adapter only in the browser.
+- **Always call `destroy()` on `createHotkeysScope()` owners.** Owners are not tied to Alpine's lifecycle; create one per component inside the `Alpine.data` factory and call `this.hotkeys.destroy()` in `destroy()`.
+- **`createHotkeysScope` is an owner, not a hotkey scope.** For a dialog, activate a real exclusive scope in `init()` (`release = getHotkeyManager().activateScope(name, { exclusive: true })`), pass `{ scope: name }` on the dialog's hotkeys, and call `release()` in `destroy()`. Give each open dialog a unique name.
+- **Pass reactive options as a getter.** `{ enabled: this.dirty }` reads once; use `() => ({ enabled: this.dirty })`.
+- **Wrap external `createHotkeys` items in `defineHotkey`.** `createHotkeys` checks inline definitions; wrap external items in `defineHotkey({ hotkey, callback, options })`.
+- **Do not mix `$hotkeys` and your own owner for the same hotkey** (it registers twice).
+- **Call `create*` in `init()` or `x-init`, never inside reactive expressions.** Calling `$hotkeys.createHeldKeys().value` inside `x-text` creates a new subscription on every evaluation.
+- **Use `x-hotkey` with Livewire or `Alpine.morph`.** Morphing `x-init` re-runs it while `$hotkeys` keeps the previous registration until element removal; `x-hotkey` follows the attribute lifecycle cleanly.
+- **Alpine CSP build.** `@alpinejs/csp` cannot parse arrow functions in markup; reference an `Alpine.data` method (`x-hotkey.mod.s="save"`). Calling `save()` requires `@alpinejs/csp` 3.15+, or use `init()`.
+- **SSR:** load `@tanstack/alpine-hotkeys` only in the browser.
 
-When declaring app hotkeys, building a cheat sheet, or letting users rebind shortcuts, load `@tanstack/hotkeys#app-hotkeys` and read [app hotkeys in Alpine](references/app-hotkeys.md).
+## Further references and API discovery
 
-## API discovery and docs
-
-Signatures: `node_modules/@tanstack/alpine-hotkeys/dist/types.d.ts`. Guides: `https://tanstack.com/hotkeys/latest/docs/framework/alpine/guides/<page>.md`, such as `hotkeys` or `app-hotkeys`.
+- App hotkeys, cheat sheets, command palettes, and user rebinding in Alpine -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Alpine](references/app-hotkeys.md).
+- Exact signatures and option types -> `node_modules/@tanstack/alpine-hotkeys/dist/types.d.ts`.
+- Guides -> `https://tanstack.com/hotkeys/latest/docs/framework/alpine/guides/<page>.md` (`hotkeys`, `app-hotkeys`, `choosing-valid-hotkeys`).

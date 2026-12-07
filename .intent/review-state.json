@@ -3,12 +3,12 @@
   "baseline": "ad56a4b0dbf3c34d8552eca2cc88c5c7000d520a",
   "items": {
     "skill:packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": {
-      "fingerprint": "cb1e1231a1995e0bf5239bbc971cf79706071aa465df71775ec42cd672d33508",
+      "fingerprint": "cc80344d02c3837bd73734e34b5c7a548c5e9015c1cad6084972820113d81ed7",
       "snapshot": {
         "docs/framework/alpine/guides/app-hotkeys.md": "ebb41d3c4b3361221520f38cd1992e9ba483a9becb09fef36c5c48f3dee455a1",
         "docs/framework/alpine/guides/custom-hotkeys.md": "6fbb391c15c78ce8de47182f614f86c512bab63c942febc793ac2fd69f14e6b2",
         "docs/framework/alpine/quick-start.md": "c391d34f2ddc1901348a6eb425b309809c1181f302ea4e1683f007f3db18bebb",
-        "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "8eaf4d63e8f173cfe4cf6132f146752da241bc3aea949c890eb15eefabdb3714",
+        "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "2a968e5b498b31d5413fa5ac9157c0ed32267b3d7e4fc02f71ae4cb06deae099",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "29777d04033b7031a070c8020dc483d137d21dbcc73b1de8427bfaf6d7941e47",
         "packages/alpine-hotkeys/src/createAppHotkeys.ts": "4b3745b96bdbf7971347bd930b9525b740abfffbd72dfed556d36cc0cbfa6757",
         "packages/alpine-hotkeys/src/createHotkey.ts": "bd60563781632082d7a6be702d7761f0652e45afc36ac8aa1efae1106ae98556",
@@ -18,17 +18,21 @@
         "packages/alpine-hotkeys/src/hotkeysPlugin.ts": "35ffb8b772a178690d956f3b3a165b577c40d1723e186f5ffdef4a985f7be90b",
         "packages/alpine-hotkeys/src/scope.ts": "4521cc6c2abb1706bdd2b73e158e67b2eef7f5d325e22b1f50b65cf473b56905"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "7f04655f1ee3bde5ba72e36819ea97f421b58168",
       "outcome": "updated",
-      "reason": "The formatForDisplay row now says the provider or scope formatForDisplay defaults apply to every label.",
-      "evidence": ["packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md"]
+      "reason": "Rewrote alpine-hotkeys skill to remove markdown tables, keep strictly framework-specific APIs, reactivity, UI-library ignoreDefaultPrevented notes, and pitfalls, align direct-API guidance, and update library_version to the current package version.",
+      "evidence": [
+        "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md",
+        "intent maintainer validate passed",
+        "Structural validation passed; non-React task checks, fresh-consumer, and discovery checks unverified"
+      ]
     },
     "skill:packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": {
-      "fingerprint": "5c12c083040a341c2241532956367ac58631ba038b5d9692f10a7fc336cd4a19",
+      "fingerprint": "d679565383857fc5ea0ae9bd1cf44360821c5428075173e3484e39401c1ef813",
       "snapshot": {
         "docs/framework/angular/guides/provide-hotkeys-and-scopes.md": "b5e26e9e7c50a67b3c290ec07f2d007606014a653129f2ebfde3fe9c20540dd8",
         "docs/framework/angular/quick-start.md": "73e7df201f9ade02edb29c912769b144aa00f13f09e041f8d887cc6d3edfbbc1",
-        "packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": "85e5ecc419b4295f3348191e069beeaccf2e8f8095e43d7b558f706efca27fc8",
+        "packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": "94d0233d3241e00a48aff42383bd64eecfd08b427f6c2f5ad44459244f0b38c4",
         "packages/angular-hotkeys/skills/angular-hotkeys/references/app-hotkeys.md": "b8a27695961c59436d2ef0a270094d2ef110efabf37e1fb80878eec7ec80b353",
         "packages/angular-hotkeys/src/hotkeys-provider.ts": "64c4306f685fe4ed02c8e7d8a51652b8d74d190aaada4845b5da9f46f4931c9e",
         "packages/angular-hotkeys/src/injectAppHotkeys.ts": "4be08715cf59eeefc5c07d5dd77c2abfd60bdd5d9a4cab57d8c7fb39e632d257",
@@ -36,20 +40,22 @@
         "packages/angular-hotkeys/src/injectHotkeyRecorder.ts": "ae7602e6ba1b54bdb1029a703df1e286c699c0915e6001ae68863beefcb65636",
         "packages/angular-hotkeys/src/injectHotkeys.ts": "4d148891069c46da98490d3780f45cbd3cdb3e9465644f43c41a1c9e57aea34e"
       },
-      "head": "aef2be7d92527afb9db01145f4924fb703bad3b8",
-      "outcome": "no-change",
-      "reason": "Dependency updates, oxfmt 0.81 reformatting, and test setup for the new Octane, Svelte, and Angular versions. No public API or documented behavior changed, so agent guidance needs no update.",
+      "head": "7f04655f1ee3bde5ba72e36819ea97f421b58168",
+      "outcome": "updated",
+      "reason": "Rewrote angular-hotkeys skill to remove markdown tables, keep strictly framework-specific APIs, reactivity, UI-library ignoreDefaultPrevented notes, and pitfalls, align direct-API guidance, and update library_version to the current package version.",
       "evidence": [
-        "Changed: packages/angular-hotkeys/skills/angular-hotkeys/references/app-hotkeys.md at aef2be7d92527afb9db01145f4924fb703bad3b8"
+        "packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md",
+        "intent maintainer validate passed",
+        "Structural validation passed; non-React task checks, fresh-consumer, and discovery checks unverified"
       ]
     },
     "skill:packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": {
-      "fingerprint": "6a326e69046b7d7d844a474943a0cfba4ba95ace0dcab3f9ababd59f0bd18fe7",
+      "fingerprint": "ecc3fdbe20bf3a9c27456554c18434f03cf07e683d3fe585a5a255eb90d70125",
       "snapshot": {
         "docs/framework/ember/guides/app-hotkeys.md": "80c2654ecf1d5f77e13fde564a1e862eb0e12fbf3801054d2c8570bef1814dc3",
         "docs/framework/ember/guides/custom-hotkeys.md": "df3496346a4fff33d7507ef7c905d715427556642afc5948fa9947c624a7da24",
         "docs/framework/ember/quick-start.md": "30c35e38de226119838e0fbfe20ed88a14d7d2ec6c65cec1101de16262431e6e",
-        "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "80e0a8e2888b5318e37aefd12c803b340adabb85329c8d6fbb3d088ca8655cf2",
+        "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "e51b44568e340cdb2eb2d152aefac88f248ada36ece1e4e8ece326fe4f6eac21",
         "packages/ember-hotkeys/skills/ember-hotkeys/references/app-hotkeys.md": "c05e28c04a262a096adc28cf0fd3fdcc108d8e0c5740dda41a53a00f11f7e038",
         "packages/ember-hotkeys/src/createHotkeysScope.ts": "d7ff70b05c966c0cc62fa41254c8a0b40d4cb96cd081be5eb49878a3e148cbac",
         "packages/ember-hotkeys/src/onHotkey.ts": "0cd156d6a90b341d7f1006df47911b3033ba523a68758274c00df7c8cb9dfbff",
@@ -59,20 +65,22 @@
         "packages/ember-hotkeys/src/useHotkeyRecorder.ts": "67e6ac60574e3d510f8d6199a5eb92303b6315051d1fb8a42decf75dcebc070b",
         "packages/ember-hotkeys/src/useHotkeys.ts": "963345b3720ddefec8677b9b9d9dfa2b6346e22b32f9f2034d406b43e5c5ccf8"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
       "outcome": "updated",
-      "reason": "The formatForDisplay row now says the provider or scope formatForDisplay defaults apply to every label.",
-      "evidence": ["packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md"]
+      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
+      "evidence": [
+        "Changed: packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
+      ]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "4933c165101d064dc8cbddaf12993ed399a9f09c34c4c3dd55cbbf2b702ef5b0",
+      "fingerprint": "7268b4794b86db7dc3e13035969f07c86f45cc7fe278ca0f9aef581bfc8846f3",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "475000f686c492f8c638ec27f205d98c5b2d6415bb4e9ec57fc7ee5e81e3baa2",
         "docs/framework/react/guides/custom-hotkey-recording.md": "0ced6b89d23230ec97fa8da0ba458b49707b877bd0a7e5cf0303709f3672ac01",
         "docs/framework/react/guides/custom-hotkeys.md": "d3626429ef5f092ba23afff98ce6955837f24538dbd705e04fa07348fd624ca7",
-        "packages/hotkeys/skills/app-hotkeys/SKILL.md": "0f3f584128de841a3379b299bf51f267c5fb8caee0d8e222c6588ed8527cf6ab",
-        "packages/hotkeys/skills/app-hotkeys/references/recording.md": "b77809c9b99f7b90917b57bc7b0baa999ad346ed82e6ad39d476438e504b40a1",
+        "packages/hotkeys/skills/app-hotkeys/SKILL.md": "027403eddfc6f7f5fcc7f6e5fdfa269f32f5f019c41f4b5888f9371932dc428d",
+        "packages/hotkeys/skills/app-hotkeys/references/recording.md": "9faeef79a2f46a743c243ad9c42ed5a1afa4fb5c3860c2bd455552bea1544b08",
         "packages/hotkeys/src/app-hotkeys.ts": "c483bb3a44600cf8f6454b60a083107297f1f0a6c306eca9f2a9a62a1c58d4c3",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
         "packages/hotkeys/src/hotkey-recorder.ts": "55c0e764812a4dd3907c915939904613fc3b7b66d967e09e5bedb754b143056a",
@@ -85,115 +93,126 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "6ed3d5f849ebfa30a3f8b6675712c42e7179e831",
-      "outcome": "no-change",
-      "reason": "Docs shorten the sign-out guidance for custom hotkeys; the skill's sign-out note is still accurate.",
+      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
+      "outcome": "updated",
+      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
       "evidence": [
-        "Changed: docs/framework/react/guides/custom-hotkeys.md at 6ed3d5f849ebfa30a3f8b6675712c42e7179e831"
+        "Changed: packages/hotkeys/skills/app-hotkeys/SKILL.md, packages/hotkeys/skills/app-hotkeys/references/recording.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "a3ff7c7438ab633d0717d7bb327efb7a78678196420023b8d3f544aaeb6d5fa5",
+      "fingerprint": "f82e3bf7f180b058b2ca744b4e361c43ecd039a39bd27f8d08455cd3b5cd1853",
       "snapshot": {
-        "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "7a1f511c5c6e67ed1d40b050dcf333af3bee896bb297f58d3c90ce866908c53b",
-        "docs/framework/react/guides/hotkeys.md": "b22dbfa38a3fc756ac1660b1972dac7e7111715b8a62feaa424be4b49ba11cb5",
-        "docs/framework/react/guides/sequences.md": "4e6ae444fc897aefc709f2068ff343435ef311d67bca9831f8adc78ee6c03652",
+        "docs/framework/react/guides/choosing-valid-hotkeys.md": "b114f5b5c26cb38fb57b04f0026cbc47fbe1a80b8f1ad063ea6a868f45bb9fb0",
+        "docs/guides/inputs-and-browser-defaults.md": "b8e5506b2f0cf93f3641ce32960c688d5f3c6b6cdf6a9982479953d6b6903dde",
+        "docs/guides/key-matching-and-layouts.md": "155b1cb1bd5e61e64b9c8b2508a9df49c1a836b4a8f02f6e3b86ada26d659d50",
         "docs/guides/sensible-defaults.md": "2ca82a5115e6f2b917405ebe0d8fe44be0d3f8b1af4033e855b7785b3d11d565",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "f2073f77463ff779a62e9fb5a590be366bf4aaff50e1bc471799734d28b018f6",
-        "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1139da465c06e76ee1d489cb14fc3ce952011666b67f64855846805c241c2108",
-        "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
+        "docs/guides/ui-libraries-and-overlays.md": "9eab78fce1076257ce8f11d9c3107d92adc91f90ec930774d5c9130309f98edb",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "3b013d3781eac077d830b80d96e4b3ae7d716032f5867ee9481a52df5c4bad3f",
+        "packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md": "67d2dce81a07adcdaad8c85ad256ef063bfefe0bd81981959445fc8505182def",
+        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "a8daa47890fb4964ea92306f383870f304cc91734e8de95f10fed118b6684597",
+        "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "ee1674286ffb04e9799d57acf5bd5603eae58bc5646f37c2f9afb5dd1ee368c1",
+        "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
         "packages/hotkeys/src/hotkey-manager.ts": "eab1298037c60b90d58610f8123eeca2bca32533798952bd345c7ccc2fd6ee6b",
         "packages/hotkeys/src/match.ts": "eab4841eed7a205a2c775aaf2c58fe8671a60554333eaf8d2b1e4ad4070f8d06",
-        "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "73411ec7c25652244ed31ad4120880dfc08d6e10af959bef04d2df5360769fde",
+        "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "e02718b02322cfac6d9300f5e9c16f78e4e30fd025d0fd5c7fade00ae2fc019e",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx": "613a833bb6412b600925deb4009d16cfbfe7afa9a5dc0b82d1a39b8da8c0230b",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/grade.tsx": "abb8c54f80f8f64bc55dbf9082ac2275aea03d5626437c3366bd8393463cdb1c",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/mistakes/enabled-flag.tsx": "0ed6e42a61b6c86a794b203c7bbdefe5680a341f12e6bd464c5deb488ea7c134",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/mistakes/hotkey-above-provider.tsx": "fcd5bda30357be8c6c3e6ae4141aecce9de8f99f5e2d5ccb9e8c69b3ac770030",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/mistakes/keydown-listener.tsx": "27610ba9babe1f874b9c4c6982b6f2ec829a64f711180f824df4dd978059330d",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/mistakes/ref-current.tsx": "7202e9c6fbdb68dd61e67b3b4536348a163747169e9176c4f96d66d57c497555",
-        "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "ec81379bf0e3a9950222cf8525f82f8abefeb6b46339550fd3a8622e61bf4f0d",
-        "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "9610d80e7add59f0433cbf210562ff8c481dc2c14371ce31c00a329d9ff1fedf"
+        "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "f911ad74567511bb45696492320cc422f85d35ad58dd61c8b6a85339cd1f17e2",
+        "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "db4fef23ca72bab4e93a7210651923b99d8ef2f65eea8679a127bf800f547718"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
-      "outcome": "no-change",
-      "reason": "Provider defaults for formatForDisplay are an adapter option; the core skill documents formatForDisplay options per call, which are unchanged.",
-      "evidence": ["packages/hotkeys/src/format.ts"]
+      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
+      "outcome": "updated",
+      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
+      "evidence": [
+        "Changed: packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
+      ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
-      "fingerprint": "ad17629d844bcb19b17b3df0c6b8768a45a0e9ba19a121a7bd21a4a6958c5075",
+      "fingerprint": "d1c5f218ed15cf809ac6bfe6218acb055f6e58d386df264a2ecfd2b3b61a0b50",
       "snapshot": {
         "docs/framework/lit/guides/app-hotkeys.md": "fabf73516f7ad85606a6366384a50f7ff2414346f55cab1febe8ccb3abd3fc1e",
         "docs/framework/lit/guides/custom-hotkeys.md": "856b00fb06808cddfaf842b82be62008ff3ebd1577903e8b2fab9d71b1582d8d",
         "docs/framework/lit/quick-start.md": "296baf5038d0143c4b8511b4c59e5a2856d345226511da1a5aab57846c39b9be",
-        "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "99df97af0605944f5ab786f5ca27791d31863fbaa6bc418bf7e0d9d5a0da6211",
+        "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "c528592de160d99297da60429680bcf7b53fbd65174e4e040df41931fc650aca",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "9bd9074479f713e49acf4352b173f8fdeda2fdfc4b26d4e8ce26969d56e6cc8c",
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "b597a0682f4b4168794cef6a0f3f512649b01cd1796d059e220d73bee58968a4",
         "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "3ae6eb222ff71822af4d9c32a8b02797f227ce884320f4e528bcd35edb3d37c5",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "c61f0f728f1499ff2be3071d0a1a693de5d475031d76bc674d8ab6eb39a4ed8e",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "42dc8f8ba25660a07819fc7754589246f73d2fa05f4a4deadcde78b5541c13f5"
       },
-      "head": "6ed3d5f849ebfa30a3f8b6675712c42e7179e831",
-      "outcome": "no-change",
-      "reason": "Docs shorten the sign-out guidance for custom hotkeys; the skill's sign-out note is still accurate.",
+      "head": "7f04655f1ee3bde5ba72e36819ea97f421b58168",
+      "outcome": "updated",
+      "reason": "Rewrote lit-hotkeys skill to remove markdown tables, keep strictly framework-specific APIs, reactivity, UI-library ignoreDefaultPrevented notes, and pitfalls, align direct-API guidance, and update library_version to the current package version.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/custom-hotkeys.md at 6ed3d5f849ebfa30a3f8b6675712c42e7179e831"
+        "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md",
+        "intent maintainer validate passed",
+        "Structural validation passed; non-React task checks, fresh-consumer, and discovery checks unverified"
       ]
     },
     "skill:packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": {
-      "fingerprint": "4309aaea2278a210c516e8d384b9a27e5321faa807dd35738ea806a4bc7bbc61",
+      "fingerprint": "99eba717c568c2e0445484ce8c093b6fb596454c8c560cea4eb7813cbf543737",
       "snapshot": {
         "docs/framework/octane/guides/hotkeys-provider-and-scopes.md": "11523c680a3023f17678501c9731e0f00308866ad50714abaf1369b47c9376d5",
         "docs/framework/octane/quick-start.md": "810790438dc82fd55458fc74b5ed514845a95ae71f0eca25de21d181c2479140",
-        "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "052f70251a4f81361717498692d24e906e446f4ff3071227c9b76736775a1ac2",
+        "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "88014530970b816f1aeae042dd56a4d64f539517ff661bfef74f781a2e762638",
         "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "34b1019106db25bccb228a58c353354b4fcdb7b2b70b9ff31dbad964d5f1b290",
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "5a2085424a57e0391a58a2fe49e31540b904f1c36c6ae5b7023624932ebc60fa",
         "packages/octane-hotkeys/src/useAppHotkeys.ts": "e8b50b1c87560fd3d0169596405121326bd64b3f99108f83cf87c4d18802eed8",
         "packages/octane-hotkeys/src/useHotkey.ts": "485fe20b738f5bc4ae336d3c62d3c957a8d05ed626978b0f502cac858314a608",
         "packages/octane-hotkeys/src/useHotkeys.ts": "b7b984b8bce32325b037775d6dee6a0a44d9c174090f8a889709325950dab727"
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
-      "outcome": "no-change",
-      "reason": "The skills say provider formatForDisplay defaults apply to every label; how call options combine with them is in the guides.",
-      "evidence": ["packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md"]
+      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
+      "outcome": "updated",
+      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
+      "evidence": [
+        "Changed: packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
+      ]
     },
     "skill:packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": {
-      "fingerprint": "de3fcdc0cf8601fe72762a7f0f3cfbf7727a1beb8d49f072afacb975ccb47b6e",
+      "fingerprint": "1dcb1cdbb8af7b52f0986714c76ccd16d664ca4ca5ba063023bd1088479ab7c4",
       "snapshot": {
         "docs/framework/preact/guides/hotkeys-provider-and-scopes.md": "bd8e5a271f80ed7a90ea5efa432d2e9bdd314612374190b07013450a59652b41",
         "docs/framework/preact/quick-start.md": "ae2059f658645f4b8411207dccd31057943ee19a0506235d74a144b643f161c7",
-        "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "0a93a4ea7e3cb392f62e3a0c5b97bdda4150382e05b9afe3baf371957e7db1d3",
+        "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "0d8c6c796d54ea63301defe6cc68f7c75e42bde2c52c37adf4b335afe7a74f4b",
         "packages/preact-hotkeys/skills/preact-hotkeys/references/app-hotkeys.md": "5a085c1f20970900d432fa488a03562dd61f011304306aa6d4836b9ddff705d5",
         "packages/preact-hotkeys/src/HotkeysProvider.tsx": "e81c6379cbeec1816bd85c97f7697cbeb3d839e2cacb546a9f898adec7e97b9e",
         "packages/preact-hotkeys/src/useAppHotkeys.ts": "fbb458f908868598903c1bdaccfe07371a8059939d5e327699097ce92aec15a4",
         "packages/preact-hotkeys/src/useHotkey.ts": "c4ae3ccd3dae62c8efba3b20e64670acf637f45a699c34f8657c4c812713cf03",
         "packages/preact-hotkeys/src/useHotkeys.ts": "4183155a0fff6dec8429ea3e7384c816a38315ae87c307e57fe2d5426eace515"
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
-      "outcome": "no-change",
-      "reason": "The skills say provider formatForDisplay defaults apply to every label; how call options combine with them is in the guides.",
-      "evidence": ["packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md"]
+      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
+      "outcome": "updated",
+      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
+      "evidence": [
+        "Changed: packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
+      ]
     },
     "skill:packages/react-hotkeys/skills/react-hotkeys/SKILL.md": {
-      "fingerprint": "8bd74ae8b577df10bd5877e264540296e921da17166693a4341ca192da2f98b0",
+      "fingerprint": "dce4d590672677331e7b4e511a2d387371d41694fa2e820bc4fc70af0a9263f9",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "7a1f511c5c6e67ed1d40b050dcf333af3bee896bb297f58d3c90ce866908c53b",
         "docs/framework/react/quick-start.md": "45686c7c29713c498ba3df8f2e86e8681373048ed9a476b27a165864bb92194d",
-        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "212b19571abd8cefc4004847e6f8ff01dcfa3b00e8ff42a03315b6f98b370c62",
+        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "9a9eeed906909a25206e30252478ddbe4438eedfdfe6cd2889a76b7d703ef03e",
         "packages/react-hotkeys/skills/react-hotkeys/references/app-hotkeys.md": "4e446e9bfbdcf748bd4b221358506794c6479f9f7ee9ec240c9eae6e7e5a7601",
         "packages/react-hotkeys/src/AppHotkeysProvider.tsx": "b75dd646421fc7f5f5fa868607aa342aeb0b55c109c1adc666d78d968b1fad1a",
         "packages/react-hotkeys/src/HotkeysProvider.tsx": "b766f61739969c70f4f97c06f8af09f011ff95349eb28ca930791b5950b6ce24",
         "packages/react-hotkeys/src/useAppHotkeys.ts": "8d7efa7cc540e31fc1a36dc82cc87c710a71a0424bd49f09b9c09727f2dee307",
         "packages/react-hotkeys/src/useHotkey.ts": "ab5ca8ac9a5381b98618ac513100029d79d146829955bb8530d5bb4bbd5caa0d",
         "packages/react-hotkeys/src/useHotkeys.ts": "665ac8114b8e19a6e447d33e66825640ae9462b7d92e72d5f6791acdf83f665a",
-        "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "73411ec7c25652244ed31ad4120880dfc08d6e10af959bef04d2df5360769fde",
+        "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "e02718b02322cfac6d9300f5e9c16f78e4e30fd025d0fd5c7fade00ae2fc019e",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx": "613a833bb6412b600925deb4009d16cfbfe7afa9a5dc0b82d1a39b8da8c0230b",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/grade.tsx": "abb8c54f80f8f64bc55dbf9082ac2275aea03d5626437c3366bd8393463cdb1c",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/mistakes/enabled-flag.tsx": "0ed6e42a61b6c86a794b203c7bbdefe5680a341f12e6bd464c5deb488ea7c134",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/mistakes/hotkey-above-provider.tsx": "fcd5bda30357be8c6c3e6ae4141aecce9de8f99f5e2d5ccb9e8c69b3ac770030",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/mistakes/keydown-listener.tsx": "27610ba9babe1f874b9c4c6982b6f2ec829a64f711180f824df4dd978059330d",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/mistakes/ref-current.tsx": "7202e9c6fbdb68dd61e67b3b4536348a163747169e9176c4f96d66d57c497555",
-        "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "ec81379bf0e3a9950222cf8525f82f8abefeb6b46339550fd3a8622e61bf4f0d",
-        "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "9610d80e7add59f0433cbf210562ff8c481dc2c14371ce31c00a329d9ff1fedf",
+        "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "f911ad74567511bb45696492320cc422f85d35ad58dd61c8b6a85339cd1f17e2",
+        "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "db4fef23ca72bab4e93a7210651923b99d8ef2f65eea8679a127bf800f547718",
         "packages/react-hotkeys/tests/skills/shortcut-settings/fixture.tsx": "ecc6155241ebccca4ef4cd76e8925b3abeec73e9d88e6906bdf70e4c604788aa",
         "packages/react-hotkeys/tests/skills/shortcut-settings/grade.tsx": "c3538737712f00d52a4b6290d078a37f4c4d8881b9ce512f205f9e531b982f5e",
         "packages/react-hotkeys/tests/skills/shortcut-settings/mistakes/full-list-storage.tsx": "1d40680b6046115e8c7c71f474e3487fc953b82220e0f5809b01f39c0ca12206",
@@ -203,34 +222,40 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
-      "outcome": "no-change",
-      "reason": "The skills say provider formatForDisplay defaults apply to every label; how call options combine with them is in the guides.",
-      "evidence": ["packages/react-hotkeys/skills/react-hotkeys/SKILL.md"]
+      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
+      "outcome": "updated",
+      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/skills/react-hotkeys/SKILL.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
+      ]
     },
     "skill:packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": {
-      "fingerprint": "34d328124904fc26b0d2b446cbb1842e40cfe8a38645ac922e3f6dcb62036f25",
+      "fingerprint": "9fdac1b516bf2a8611978bbe44d4ba2050230eb980f93112b16c15f8c0e6519b",
       "snapshot": {
         "docs/framework/solid/guides/hotkeys-provider-and-scopes.md": "84f1250a80fe48db9fe66558897f55314f379bdf068a9745a28f70d5cff3fcdc",
         "docs/framework/solid/quick-start.md": "04ffcb24035cc2139f5ac053e2962944589f01043d3a5d9d8ff3ac8a224bb0b3",
-        "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "4265076c82bed05dca4fb16f4b03ff28e133ba867919b513fd973f293cb31662",
+        "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "1e740a6f18f0412b4303a7eeadd249af4546a7fac1fe5a6403ec39cb00de388c",
         "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "970eaffa4e0022ed1bf76d06502825f9599d8eb51c3a279eb631093156b2571c",
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "36e8d62aeec491df6e36151235a664ed978ce87041d21d59a6e8c85bdc828fcb",
         "packages/solid-hotkeys/src/appHotkeys.ts": "4494eabd3760ecc81a40936e03e34ea9a7ad26fb3998668b34d5f2c0cdd25136",
         "packages/solid-hotkeys/src/createHotkey.ts": "14a9bf4ffde4dab0f71fe9b954f6a036678f5bce61542c9cf1dd63dfcc66da99",
         "packages/solid-hotkeys/src/createHotkeys.ts": "6caeb2c97fdbd9efd7660141ef4a3f2385f561ac461a2fc7dce7e5e473621262"
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
-      "outcome": "no-change",
-      "reason": "The skills say provider formatForDisplay defaults apply to every label; how call options combine with them is in the guides.",
-      "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
+      "head": "7f04655f1ee3bde5ba72e36819ea97f421b58168",
+      "outcome": "updated",
+      "reason": "Rewrote solid-hotkeys skill to remove markdown tables, keep strictly framework-specific APIs, reactivity, UI-library ignoreDefaultPrevented notes, and pitfalls, align direct-API guidance, and update library_version to the current package version.",
+      "evidence": [
+        "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md",
+        "intent maintainer validate passed",
+        "Structural validation passed; non-React task checks, fresh-consumer, and discovery checks unverified"
+      ]
     },
     "skill:packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": {
-      "fingerprint": "7e99ca8d4a31af9996cd390914184cf4d27ef23ea4b80414ef738cdb608c15ec",
+      "fingerprint": "602f0857801cef679bf37c0b7153bffb89a7eeee85fb5eb5ac28b9cdb6bb12c7",
       "snapshot": {
         "docs/framework/svelte/guides/hotkeys-provider-and-scopes.md": "d8ab188a74c838ba04e166a971c9d3214f65ece0f6120b6a24368d1f4ceefcec",
         "docs/framework/svelte/quick-start.md": "f4e266816a868362653c6b74c525c28f360cc94ee8a65c24559b6f5af9ad69ec",
-        "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "9c2a1fb7ba04d3db9443e0621e9bc0856d737b9f14b37c9a53941fba3e365354",
+        "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "8a30bfa1704bce434008a3fa59ad65327e319db8077fdadcc66f548b32f89e97",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/references/app-hotkeys.md": "1405d5e8b8fa207c8c7a75c0e066523c6f7112a2b9773b35673d39f05ea1ac8a",
         "packages/svelte-hotkeys/src/HotkeysCtx.ts": "ea197318db2735f646baa152b93403d926d3b391c577239c8a38c098cf1e22b4",
         "packages/svelte-hotkeys/src/HotkeysProvider.svelte": "abd035cea0913fb80716bd04b710267118c83ec761081b5de97047a2f98f5ce0",
@@ -239,17 +264,19 @@
         "packages/svelte-hotkeys/src/createHotkeys.svelte.ts": "81bd45e05a0e5af4bda5ca777a3506ed07f3316bd20ce04f32efd956036c3435",
         "packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts": "5ec9bad56cc543b56d985c56324f5cb557e5fee624b209e8361a0002e4fd888e"
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
-      "outcome": "no-change",
-      "reason": "The skills say provider formatForDisplay defaults apply to every label; how call options combine with them is in the guides.",
-      "evidence": ["packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md"]
+      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
+      "outcome": "updated",
+      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
+      "evidence": [
+        "Changed: packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
+      ]
     },
     "skill:packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": {
-      "fingerprint": "a9677f11e20b103df1bfc065003af21380329adfe89e0652c40a32f378b61e09",
+      "fingerprint": "2cfa8bd691c5e315f11c96bc075379e775865faa9d9b97d038aa89f913fdb202",
       "snapshot": {
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "3dada2c50690ae2f6ab0343da6e1df6415a367007aa83ccebe99d321bbe4806e",
         "docs/framework/vue/quick-start.md": "db7dfaed2a234be065f14e4a2b118260bf5be63a3a20ca5a9b74ed49a12022b2",
-        "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "b10fa080e40e72ebc18d70c406f8418ba8a08db03e42d15e1b338a3120568a71",
+        "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "e3d70fcdb5390887066a4878867f159c3cdf4f637b83a6080b47fdcd55e4d748",
         "packages/vue-hotkeys/skills/vue-hotkeys/references/app-hotkeys.md": "ce819188202687967b789a1c6a4fc080fcc83780eafd5203706da3a5aa92035c",
         "packages/vue-hotkeys/src/HotkeysProvider.tsx": "c7b37b66dc4310be828619997ced75f1b6e4f6a8d7606bf3404c5f8abc5f2528",
         "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "2239f2835dadbaaf11c9514ac1390d70711dbd4dc8140a4c88e83c8e6c4ea3f9",
@@ -258,17 +285,19 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "a13098446c305723d0e7fc87ae5d905939bcd5a6710cdd89a1fcfc8acffa3063"
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
-      "outcome": "no-change",
-      "reason": "The skills say provider formatForDisplay defaults apply to every label; how call options combine with them is in the guides.",
-      "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
+      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
+      "outcome": "updated",
+      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
+      "evidence": [
+        "Changed: packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
+      ]
     },
     "planning:_artifacts": {
-      "fingerprint": "7ef87bc4c9f5440189c7cb3908ffebdaf5ecb2e8b32929dbaba0b31e86f78efb",
+      "fingerprint": "3dec8d900706c88c6f1add1527573c9126b54294a34a9f5d1b16ca20dd799a9f",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "a2a642e6d4870485210bda93518dd74564757b387afb9526fefaf43b5127fce8",
-        "_artifacts/skill_spec.md": "fa4d4072fea3ba4de7aad126caae39ec88c659092ea1435da9c6bc279bfa628d",
-        "_artifacts/skill_tree.yaml": "22555a8dd1cbb41e2b61907f43bf78f0c180bee2dfbe37eae2fb640bb6a71830",
+        "_artifacts/domain_map.yaml": "22fa671dde9a5af5702a892f5699f1888c95d46b1b63ce126a6d5da2bb10572e",
+        "_artifacts/skill_spec.md": "81ac44d448eceb1c40f5e42ecd59957c30214ca878a7a6b5116e0310e7cfa414",
+        "_artifacts/skill_tree.yaml": "3397f8b3678fd55f59af90a333bcc6939e4c348130710907063460e1f646ba49",
         "docs/framework/alpine/guides/app-hotkeys.md": "ebb41d3c4b3361221520f38cd1992e9ba483a9becb09fef36c5c48f3dee455a1",
         "docs/framework/alpine/guides/custom-hotkeys.md": "6fbb391c15c78ce8de47182f614f86c512bab63c942febc793ac2fd69f14e6b2",
         "docs/framework/alpine/quick-start.md": "c391d34f2ddc1901348a6eb425b309809c1181f302ea4e1683f007f3db18bebb",
@@ -286,11 +315,10 @@
         "docs/framework/preact/quick-start.md": "ae2059f658645f4b8411207dccd31057943ee19a0506235d74a144b643f161c7",
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "475000f686c492f8c638ec27f205d98c5b2d6415bb4e9ec57fc7ee5e81e3baa2",
+        "docs/framework/react/guides/choosing-valid-hotkeys.md": "b114f5b5c26cb38fb57b04f0026cbc47fbe1a80b8f1ad063ea6a868f45bb9fb0",
         "docs/framework/react/guides/custom-hotkey-recording.md": "0ced6b89d23230ec97fa8da0ba458b49707b877bd0a7e5cf0303709f3672ac01",
         "docs/framework/react/guides/custom-hotkeys.md": "d3626429ef5f092ba23afff98ce6955837f24538dbd705e04fa07348fd624ca7",
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "7a1f511c5c6e67ed1d40b050dcf333af3bee896bb297f58d3c90ce866908c53b",
-        "docs/framework/react/guides/hotkeys.md": "b22dbfa38a3fc756ac1660b1972dac7e7111715b8a62feaa424be4b49ba11cb5",
-        "docs/framework/react/guides/sequences.md": "4e6ae444fc897aefc709f2068ff343435ef311d67bca9831f8adc78ee6c03652",
         "docs/framework/react/quick-start.md": "45686c7c29713c498ba3df8f2e86e8681373048ed9a476b27a165864bb92194d",
         "docs/framework/solid/guides/hotkeys-provider-and-scopes.md": "84f1250a80fe48db9fe66558897f55314f379bdf068a9745a28f70d5cff3fcdc",
         "docs/framework/solid/quick-start.md": "04ffcb24035cc2139f5ac053e2962944589f01043d3a5d9d8ff3ac8a224bb0b3",
@@ -298,8 +326,11 @@
         "docs/framework/svelte/quick-start.md": "f4e266816a868362653c6b74c525c28f360cc94ee8a65c24559b6f5af9ad69ec",
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "3dada2c50690ae2f6ab0343da6e1df6415a367007aa83ccebe99d321bbe4806e",
         "docs/framework/vue/quick-start.md": "db7dfaed2a234be065f14e4a2b118260bf5be63a3a20ca5a9b74ed49a12022b2",
+        "docs/guides/inputs-and-browser-defaults.md": "b8e5506b2f0cf93f3641ce32960c688d5f3c6b6cdf6a9982479953d6b6903dde",
+        "docs/guides/key-matching-and-layouts.md": "155b1cb1bd5e61e64b9c8b2508a9df49c1a836b4a8f02f6e3b86ada26d659d50",
         "docs/guides/sensible-defaults.md": "2ca82a5115e6f2b917405ebe0d8fe44be0d3f8b1af4033e855b7785b3d11d565",
-        "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "8eaf4d63e8f173cfe4cf6132f146752da241bc3aea949c890eb15eefabdb3714",
+        "docs/guides/ui-libraries-and-overlays.md": "9eab78fce1076257ce8f11d9c3107d92adc91f90ec930774d5c9130309f98edb",
+        "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "2a968e5b498b31d5413fa5ac9157c0ed32267b3d7e4fc02f71ae4cb06deae099",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "29777d04033b7031a070c8020dc483d137d21dbcc73b1de8427bfaf6d7941e47",
         "packages/alpine-hotkeys/src/createAppHotkeys.ts": "4b3745b96bdbf7971347bd930b9525b740abfffbd72dfed556d36cc0cbfa6757",
         "packages/alpine-hotkeys/src/createHotkey.ts": "bd60563781632082d7a6be702d7761f0652e45afc36ac8aa1efae1106ae98556",
@@ -308,14 +339,14 @@
         "packages/alpine-hotkeys/src/hotkeyRecorderPlugin.ts": "8ff86447e513f47002c49ed9f60269d485b0cd65b87277bb52cf2d8286ddbd36",
         "packages/alpine-hotkeys/src/hotkeysPlugin.ts": "35ffb8b772a178690d956f3b3a165b577c40d1723e186f5ffdef4a985f7be90b",
         "packages/alpine-hotkeys/src/scope.ts": "4521cc6c2abb1706bdd2b73e158e67b2eef7f5d325e22b1f50b65cf473b56905",
-        "packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": "85e5ecc419b4295f3348191e069beeaccf2e8f8095e43d7b558f706efca27fc8",
+        "packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": "94d0233d3241e00a48aff42383bd64eecfd08b427f6c2f5ad44459244f0b38c4",
         "packages/angular-hotkeys/skills/angular-hotkeys/references/app-hotkeys.md": "b8a27695961c59436d2ef0a270094d2ef110efabf37e1fb80878eec7ec80b353",
         "packages/angular-hotkeys/src/hotkeys-provider.ts": "64c4306f685fe4ed02c8e7d8a51652b8d74d190aaada4845b5da9f46f4931c9e",
         "packages/angular-hotkeys/src/injectAppHotkeys.ts": "4be08715cf59eeefc5c07d5dd77c2abfd60bdd5d9a4cab57d8c7fb39e632d257",
         "packages/angular-hotkeys/src/injectHotkey.ts": "479a5669785dd8fef8707cc29c2cb4f92019ebd9542d6c4cf563057e4106ca4f",
         "packages/angular-hotkeys/src/injectHotkeyRecorder.ts": "ae7602e6ba1b54bdb1029a703df1e286c699c0915e6001ae68863beefcb65636",
         "packages/angular-hotkeys/src/injectHotkeys.ts": "4d148891069c46da98490d3780f45cbd3cdb3e9465644f43c41a1c9e57aea34e",
-        "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "80e0a8e2888b5318e37aefd12c803b340adabb85329c8d6fbb3d088ca8655cf2",
+        "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "e51b44568e340cdb2eb2d152aefac88f248ada36ece1e4e8ece326fe4f6eac21",
         "packages/ember-hotkeys/skills/ember-hotkeys/references/app-hotkeys.md": "c05e28c04a262a096adc28cf0fd3fdcc108d8e0c5740dda41a53a00f11f7e038",
         "packages/ember-hotkeys/src/createHotkeysScope.ts": "d7ff70b05c966c0cc62fa41254c8a0b40d4cb96cd081be5eb49878a3e148cbac",
         "packages/ember-hotkeys/src/onHotkey.ts": "0cd156d6a90b341d7f1006df47911b3033ba523a68758274c00df7c8cb9dfbff",
@@ -324,50 +355,52 @@
         "packages/ember-hotkeys/src/useHotkey.ts": "afddc8e2c34ec8bb6351d4162d38710c60927c60cbb0cc6695b5dfd751d32159",
         "packages/ember-hotkeys/src/useHotkeyRecorder.ts": "67e6ac60574e3d510f8d6199a5eb92303b6315051d1fb8a42decf75dcebc070b",
         "packages/ember-hotkeys/src/useHotkeys.ts": "963345b3720ddefec8677b9b9d9dfa2b6346e22b32f9f2034d406b43e5c5ccf8",
-        "packages/hotkeys/skills/app-hotkeys/SKILL.md": "0f3f584128de841a3379b299bf51f267c5fb8caee0d8e222c6588ed8527cf6ab",
-        "packages/hotkeys/skills/app-hotkeys/references/recording.md": "b77809c9b99f7b90917b57bc7b0baa999ad346ed82e6ad39d476438e504b40a1",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "f2073f77463ff779a62e9fb5a590be366bf4aaff50e1bc471799734d28b018f6",
-        "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1139da465c06e76ee1d489cb14fc3ce952011666b67f64855846805c241c2108",
-        "packages/hotkeys/skills/hotkeys-core/references/testing.md": "c2957eaac34ca431832069156504cf7434dcb96d5227bcb7cbb2129dc8e979bd",
+        "packages/hotkeys/skills/app-hotkeys/SKILL.md": "027403eddfc6f7f5fcc7f6e5fdfa269f32f5f019c41f4b5888f9371932dc428d",
+        "packages/hotkeys/skills/app-hotkeys/references/recording.md": "9faeef79a2f46a743c243ad9c42ed5a1afa4fb5c3860c2bd455552bea1544b08",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "3b013d3781eac077d830b80d96e4b3ae7d716032f5867ee9481a52df5c4bad3f",
+        "packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md": "67d2dce81a07adcdaad8c85ad256ef063bfefe0bd81981959445fc8505182def",
+        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "a8daa47890fb4964ea92306f383870f304cc91734e8de95f10fed118b6684597",
+        "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "ee1674286ffb04e9799d57acf5bd5603eae58bc5646f37c2f9afb5dd1ee368c1",
+        "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
         "packages/hotkeys/src/app-hotkeys.ts": "c483bb3a44600cf8f6454b60a083107297f1f0a6c306eca9f2a9a62a1c58d4c3",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
         "packages/hotkeys/src/hotkey-manager.ts": "eab1298037c60b90d58610f8123eeca2bca32533798952bd345c7ccc2fd6ee6b",
         "packages/hotkeys/src/hotkey-recorder.ts": "55c0e764812a4dd3907c915939904613fc3b7b66d967e09e5bedb754b143056a",
         "packages/hotkeys/src/match.ts": "eab4841eed7a205a2c775aaf2c58fe8671a60554333eaf8d2b1e4ad4070f8d06",
-        "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "99df97af0605944f5ab786f5ca27791d31863fbaa6bc418bf7e0d9d5a0da6211",
+        "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "c528592de160d99297da60429680bcf7b53fbd65174e4e040df41931fc650aca",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "9bd9074479f713e49acf4352b173f8fdeda2fdfc4b26d4e8ce26969d56e6cc8c",
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "b597a0682f4b4168794cef6a0f3f512649b01cd1796d059e220d73bee58968a4",
         "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "3ae6eb222ff71822af4d9c32a8b02797f227ce884320f4e528bcd35edb3d37c5",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "c61f0f728f1499ff2be3071d0a1a693de5d475031d76bc674d8ab6eb39a4ed8e",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "42dc8f8ba25660a07819fc7754589246f73d2fa05f4a4deadcde78b5541c13f5",
-        "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "052f70251a4f81361717498692d24e906e446f4ff3071227c9b76736775a1ac2",
+        "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "88014530970b816f1aeae042dd56a4d64f539517ff661bfef74f781a2e762638",
         "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "34b1019106db25bccb228a58c353354b4fcdb7b2b70b9ff31dbad964d5f1b290",
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "5a2085424a57e0391a58a2fe49e31540b904f1c36c6ae5b7023624932ebc60fa",
         "packages/octane-hotkeys/src/useAppHotkeys.ts": "e8b50b1c87560fd3d0169596405121326bd64b3f99108f83cf87c4d18802eed8",
         "packages/octane-hotkeys/src/useHotkey.ts": "485fe20b738f5bc4ae336d3c62d3c957a8d05ed626978b0f502cac858314a608",
         "packages/octane-hotkeys/src/useHotkeys.ts": "b7b984b8bce32325b037775d6dee6a0a44d9c174090f8a889709325950dab727",
-        "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "0a93a4ea7e3cb392f62e3a0c5b97bdda4150382e05b9afe3baf371957e7db1d3",
+        "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "0d8c6c796d54ea63301defe6cc68f7c75e42bde2c52c37adf4b335afe7a74f4b",
         "packages/preact-hotkeys/skills/preact-hotkeys/references/app-hotkeys.md": "5a085c1f20970900d432fa488a03562dd61f011304306aa6d4836b9ddff705d5",
         "packages/preact-hotkeys/src/HotkeysProvider.tsx": "e81c6379cbeec1816bd85c97f7697cbeb3d839e2cacb546a9f898adec7e97b9e",
         "packages/preact-hotkeys/src/useAppHotkeys.ts": "fbb458f908868598903c1bdaccfe07371a8059939d5e327699097ce92aec15a4",
         "packages/preact-hotkeys/src/useHotkey.ts": "c4ae3ccd3dae62c8efba3b20e64670acf637f45a699c34f8657c4c812713cf03",
         "packages/preact-hotkeys/src/useHotkeys.ts": "4183155a0fff6dec8429ea3e7384c816a38315ae87c307e57fe2d5426eace515",
-        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "212b19571abd8cefc4004847e6f8ff01dcfa3b00e8ff42a03315b6f98b370c62",
+        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "9a9eeed906909a25206e30252478ddbe4438eedfdfe6cd2889a76b7d703ef03e",
         "packages/react-hotkeys/skills/react-hotkeys/references/app-hotkeys.md": "4e446e9bfbdcf748bd4b221358506794c6479f9f7ee9ec240c9eae6e7e5a7601",
         "packages/react-hotkeys/src/AppHotkeysProvider.tsx": "b75dd646421fc7f5f5fa868607aa342aeb0b55c109c1adc666d78d968b1fad1a",
         "packages/react-hotkeys/src/HotkeysProvider.tsx": "b766f61739969c70f4f97c06f8af09f011ff95349eb28ca930791b5950b6ce24",
         "packages/react-hotkeys/src/useAppHotkeys.ts": "8d7efa7cc540e31fc1a36dc82cc87c710a71a0424bd49f09b9c09727f2dee307",
         "packages/react-hotkeys/src/useHotkey.ts": "ab5ca8ac9a5381b98618ac513100029d79d146829955bb8530d5bb4bbd5caa0d",
         "packages/react-hotkeys/src/useHotkeys.ts": "665ac8114b8e19a6e447d33e66825640ae9462b7d92e72d5f6791acdf83f665a",
-        "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "73411ec7c25652244ed31ad4120880dfc08d6e10af959bef04d2df5360769fde",
+        "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "e02718b02322cfac6d9300f5e9c16f78e4e30fd025d0fd5c7fade00ae2fc019e",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx": "613a833bb6412b600925deb4009d16cfbfe7afa9a5dc0b82d1a39b8da8c0230b",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/grade.tsx": "abb8c54f80f8f64bc55dbf9082ac2275aea03d5626437c3366bd8393463cdb1c",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/mistakes/enabled-flag.tsx": "0ed6e42a61b6c86a794b203c7bbdefe5680a341f12e6bd464c5deb488ea7c134",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/mistakes/hotkey-above-provider.tsx": "fcd5bda30357be8c6c3e6ae4141aecce9de8f99f5e2d5ccb9e8c69b3ac770030",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/mistakes/keydown-listener.tsx": "27610ba9babe1f874b9c4c6982b6f2ec829a64f711180f824df4dd978059330d",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/mistakes/ref-current.tsx": "7202e9c6fbdb68dd61e67b3b4536348a163747169e9176c4f96d66d57c497555",
-        "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "ec81379bf0e3a9950222cf8525f82f8abefeb6b46339550fd3a8622e61bf4f0d",
-        "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "9610d80e7add59f0433cbf210562ff8c481dc2c14371ce31c00a329d9ff1fedf",
+        "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "f911ad74567511bb45696492320cc422f85d35ad58dd61c8b6a85339cd1f17e2",
+        "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "db4fef23ca72bab4e93a7210651923b99d8ef2f65eea8679a127bf800f547718",
         "packages/react-hotkeys/tests/skills/shortcut-settings/fixture.tsx": "ecc6155241ebccca4ef4cd76e8925b3abeec73e9d88e6906bdf70e4c604788aa",
         "packages/react-hotkeys/tests/skills/shortcut-settings/grade.tsx": "c3538737712f00d52a4b6290d078a37f4c4d8881b9ce512f205f9e531b982f5e",
         "packages/react-hotkeys/tests/skills/shortcut-settings/mistakes/full-list-storage.tsx": "1d40680b6046115e8c7c71f474e3487fc953b82220e0f5809b01f39c0ca12206",
@@ -376,13 +409,13 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/shortcut-settings.test.tsx": "c6e0204269f0c8ef42ae6832f5b96eb6a3d2df552cc2c21511aa545e0ee4cd24",
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea",
-        "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "4265076c82bed05dca4fb16f4b03ff28e133ba867919b513fd973f293cb31662",
+        "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "1e740a6f18f0412b4303a7eeadd249af4546a7fac1fe5a6403ec39cb00de388c",
         "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "970eaffa4e0022ed1bf76d06502825f9599d8eb51c3a279eb631093156b2571c",
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "36e8d62aeec491df6e36151235a664ed978ce87041d21d59a6e8c85bdc828fcb",
         "packages/solid-hotkeys/src/appHotkeys.ts": "4494eabd3760ecc81a40936e03e34ea9a7ad26fb3998668b34d5f2c0cdd25136",
         "packages/solid-hotkeys/src/createHotkey.ts": "14a9bf4ffde4dab0f71fe9b954f6a036678f5bce61542c9cf1dd63dfcc66da99",
         "packages/solid-hotkeys/src/createHotkeys.ts": "6caeb2c97fdbd9efd7660141ef4a3f2385f561ac461a2fc7dce7e5e473621262",
-        "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "9c2a1fb7ba04d3db9443e0621e9bc0856d737b9f14b37c9a53941fba3e365354",
+        "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "8a30bfa1704bce434008a3fa59ad65327e319db8077fdadcc66f548b32f89e97",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/references/app-hotkeys.md": "1405d5e8b8fa207c8c7a75c0e066523c6f7112a2b9773b35673d39f05ea1ac8a",
         "packages/svelte-hotkeys/src/HotkeysCtx.ts": "ea197318db2735f646baa152b93403d926d3b391c577239c8a38c098cf1e22b4",
         "packages/svelte-hotkeys/src/HotkeysProvider.svelte": "abd035cea0913fb80716bd04b710267118c83ec761081b5de97047a2f98f5ce0",
@@ -390,7 +423,7 @@
         "packages/svelte-hotkeys/src/createHotkeyRecorder.svelte.ts": "78dc96dcc7127235a29ec03fb41920503bda7838b8e54b878cf5b7320d2c8f6b",
         "packages/svelte-hotkeys/src/createHotkeys.svelte.ts": "81bd45e05a0e5af4bda5ca777a3506ed07f3316bd20ce04f32efd956036c3435",
         "packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts": "5ec9bad56cc543b56d985c56324f5cb557e5fee624b209e8361a0002e4fd888e",
-        "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "b10fa080e40e72ebc18d70c406f8418ba8a08db03e42d15e1b338a3120568a71",
+        "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "e3d70fcdb5390887066a4878867f159c3cdf4f637b83a6080b47fdcd55e4d748",
         "packages/vue-hotkeys/skills/vue-hotkeys/references/app-hotkeys.md": "ce819188202687967b789a1c6a4fc080fcc83780eafd5203706da3a5aa92035c",
         "packages/vue-hotkeys/src/HotkeysProvider.tsx": "c7b37b66dc4310be828619997ced75f1b6e4f6a8d7606bf3404c5f8abc5f2528",
         "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "2239f2835dadbaaf11c9514ac1390d70711dbd4dc8140a4c88e83c8e6c4ea3f9",
@@ -399,11 +432,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "a13098446c305723d0e7fc87ae5d905939bcd5a6710cdd89a1fcfc8acffa3063"
       },
-      "head": "aef2be7d92527afb9db01145f4924fb703bad3b8",
-      "outcome": "no-change",
-      "reason": "Dependency updates, oxfmt 0.81 reformatting, and test setup for the new Octane, Svelte, and Angular versions. No public API or documented behavior changed, so agent guidance needs no update.",
+      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
+      "outcome": "updated",
+      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
       "evidence": [
-        "Changed: packages/angular-hotkeys/skills/angular-hotkeys/references/app-hotkeys.md at aef2be7d92527afb9db01145f4924fb703bad3b8"
+        "Changed: packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md, packages/hotkeys/skills/app-hotkeys/SKILL.md, packages/hotkeys/skills/app-hotkeys/references/recording.md, packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md, packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md, packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md, packages/react-hotkeys/skills/react-hotkeys/SKILL.md, packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md, packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -30631,6 +30664,48 @@
       "reason": "Review follow-ups: test harness changes for Octane and Svelte devtools, workspace policy comments, and formatting. No public API or documented behavior changed.",
       "evidence": [
         "Changed: packages/svelte-hotkeys-devtools/tests/PanelHarness.svelte at d971c90b762a5128ff55f3c75a40081741142f7d"
+      ]
+    },
+    "source:docs/framework/react/guides/hotkeys.md": {
+      "fingerprint": "bee6cc47e4be9671e5b460b26e8569ca2b3cc853db324687d3b0b6ae05b5d360",
+      "snapshot": {
+        "docs/framework/react/guides/hotkeys.md": "b22dbfa38a3fc756ac1660b1972dac7e7111715b8a62feaa424be4b49ba11cb5"
+      },
+      "head": "7f04655f1ee3bde5ba72e36819ea97f421b58168",
+      "outcome": "no-change",
+      "reason": "hotkeys-core now tracks the framework-neutral docs/guides/* files directly; React-specific registration and sequence guidance remains covered by hotkeys-core and react-hotkeys.",
+      "evidence": [
+        "docs/framework/react/guides/hotkeys.md",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
+        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md"
+      ]
+    },
+    "source:docs/framework/react/guides/sequences.md": {
+      "fingerprint": "cae4b2bfc9330da2991a470a6326a01753fcdf259ad0f7c6cf043f48253e2a10",
+      "snapshot": {
+        "docs/framework/react/guides/sequences.md": "4e6ae444fc897aefc709f2068ff343435ef311d67bca9831f8adc78ee6c03652"
+      },
+      "head": "7f04655f1ee3bde5ba72e36819ea97f421b58168",
+      "outcome": "no-change",
+      "reason": "hotkeys-core now tracks the framework-neutral docs/guides/* files directly; React-specific registration and sequence guidance remains covered by hotkeys-core and react-hotkeys.",
+      "evidence": [
+        "docs/framework/react/guides/sequences.md",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
+        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md"
+      ]
+    },
+    "source:packages/hotkeys/skills/hotkeys-core/references/scopes.md": {
+      "fingerprint": "484ee965bc4052db9c43e5c109d8e265bc7b6f9bbe2866213a8e90f8a7c28972",
+      "snapshot": {
+        "packages/hotkeys/skills/hotkeys-core/references/scopes.md": null
+      },
+      "head": "b1763eb9e957100468d17ee5dc569528091ddbc1",
+      "outcome": "updated",
+      "reason": "Replaced packages/hotkeys/skills/hotkeys-core/references/scopes.md with packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md, combining scope rules with overlay Escape and UI-library guidance.",
+      "evidence": [
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
+        "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md",
+        "_artifacts/skill_tree.yaml"
       ]
     }
   }
