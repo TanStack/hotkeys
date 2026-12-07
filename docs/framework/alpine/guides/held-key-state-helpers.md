@@ -1,18 +1,18 @@
 ---
 title: Track Held Keys and Modifier State in Alpine
 id: held-key-state-helpers
-description: Track which keys are held down in Alpine, tell left and right modifiers apart, and change your UI while a key is held.
+description: Track which keys are currently held down in Alpine, distinguish left and right modifiers, and read held key state inside event handlers without extra subscriptions.
 redirect_from:
   - framework/alpine/guides/key-state-tracking
 ---
 
-These functions report which keys the user is holding right now. They're optional helpers for your UI: show which modifiers are down, or change a button while Shift is held. Registering hotkeys doesn't depend on them. To show a button's shortcut while the user holds its modifiers, see [Hotkey Hints](./hotkey-hints).
+Held-key helpers let your UI react while the user holds keys down, such as swapping a button from "Move to trash" to "Delete permanently" while `Shift` is held, or rendering a live key display. To reveal shortcut badges while holding a modifier, see [Hotkey Hints](./hotkey-hints).
 
-Create them on an owner from `createHotkeysScope`. Each returns an object with a reactive `value`, so read `value` where you need it. Call `create*` in `x-init` or `init()`, and read `.value` anywhere. In a reactive expression such as `x-text`, each evaluation calls `create*` again and adds a new subscription.
+Create these helpers once on an owner from `createHotkeysScope` (inside `Alpine.data`, `x-init`, or `init()`, never inside a reactive expression like `x-text`) and read their reactive `.value` anywhere.
 
-## Show which keys are held
+## Show all held keys
 
-`createHeldKeys` holds the held keys in the order they were pressed, such as `['Control', 'Shift', 'A']`:
+`createHeldKeys()` exposes every currently held key in press order through `.value` (for example, `['Control', 'Shift', 'A']`):
 
 ```ts
 import Alpine from 'alpinejs'
@@ -24,7 +24,9 @@ Alpine.data('keyDisplay', () => {
 
   return {
     get label() {
-      return heldKeys.value.length > 0 ? `Held: ${heldKeys.value.join(' + ')}` : 'No keys held'
+      return heldKeys.value.length > 0
+        ? `Held: ${heldKeys.value.join(' + ')}`
+        : 'No keys held'
     },
     destroy() {
       hotkeys.destroy()
@@ -33,15 +35,15 @@ Alpine.data('keyDisplay', () => {
 })
 ```
 
-To label each held key the way hotkeys are labeled, pass it to the function from `createFormatForDisplay` as `{ key }`: `Shift` becomes `⇧` on macOS and `Escape` becomes `Esc`. Held keys come from the browser and can be outside the key types, which the `{ key }` form accepts.
-
 ```html
 <div x-data="keyDisplay" x-text="label"></div>
 ```
 
-## Check whether a key is held
+To format held keys with platform labels (`Shift` to `⇧` on macOS, `Escape` to `Esc`), wrap each raw key string as `{ key }` when passing it to `formatForDisplay`.
 
-`createKeyHold` tracks whether one key is held, and it accepts a getter for a key that changes. An effect that reads its value runs again whenever any key is pressed or released:
+## React to a single key
+
+When a component only cares about one key, call `createKeyHold(key)` (or pass a getter if the key can change) and read its boolean `.value`:
 
 ```ts
 Alpine.data('fileItem', (file: File) => {
@@ -63,16 +65,20 @@ Alpine.data('fileItem', (file: File) => {
 ```html
 <div x-data="fileItem(file)">
   <span x-text="file.name"></span>
-  <button x-show="isShiftHeld" @click="permanentlyDelete(file)">Delete permanently</button>
-  <button x-show="!isShiftHeld" @click="moveToTrash(file)">Move to trash</button>
+  <button type="button" x-show="isShiftHeld" @click="permanentlyDelete(file)">
+    Delete permanently
+  </button>
+  <button type="button" x-show="!isShiftHeld" @click="moveToTrash(file)">
+    Move to trash
+  </button>
 </div>
 ```
 
-Key names follow the same rule as hotkeys: letters match in any case, so `'a'` and `'A'` are the same key, and other names are case-sensitive. Write `'Shift'` and `'Escape'`, not `'shift'` or `'escape'`. Alpine expressions have no types to catch a misspelled name, so a wrong name is never held.
+Letters match case-insensitively (`'a'` and `'A'` are identical), while named keys are case-sensitive (`'Shift'`, `'Escape'`). Because HTML expressions are not type-checked by TypeScript, double-check key casing when calling `$hotkeys.createKeyHold()` in markup.
 
-## Tell left and right modifiers apart
+## Distinguish left and right modifiers
 
-`createHeldKeyCodes` maps each held key to the physical key that's down, from `event.code`:
+`createHeldKeyCodes()` maps each held key name to its physical `event.code`, letting you tell `ShiftLeft` apart from `ShiftRight`:
 
 ```ts
 Alpine.data('modifierSides', () => {
@@ -94,11 +100,12 @@ Alpine.data('modifierSides', () => {
 <p x-data="modifierSides" x-show="rightShift">Right Shift is held</p>
 ```
 
-## Read held keys in an event handler
+## Read held keys without reactive subscriptions
 
-To read the held keys in an event handler without tracking them, use the shared tracker from `getKeyStateTracker`:
+Inside click or canvas handlers where you only need to check key state at the moment of the event, read the shared tracker from `getKeyStateTracker()`:
 
 ```ts
+import Alpine from 'alpinejs'
 import { getKeyStateTracker } from '@tanstack/alpine-hotkeys'
 
 Alpine.data('canvas', () => {
@@ -118,26 +125,18 @@ Alpine.data('canvas', () => {
 <canvas x-data="canvas" @click="onClick()"></canvas>
 ```
 
-The tracker starts listening the first time you get it, so get it when the component is created, before the user presses the keys you care about. Call its methods inside the handler to read the state at that moment. It also has `getHeldKeys()` and `areAllKeysHeld(keys)`. Don't destroy the tracker when a component is destroyed, because every owner shares it.
+Call `getKeyStateTracker()` during component setup so it starts listening before the user holds a key. The tracker also provides `getHeldKeys()` and `areAllKeysHeld(keys)`. Never destroy the shared tracker on component `destroy()`, because all held-key helpers share the same instance. For simple modifier checks in mouse or wheel events, the native event's `shiftKey`, `altKey`, `metaKey`, and `ctrlKey` properties are already available.
 
-For a mouse or wheel event, `event.ctrlKey`, `shiftKey`, `altKey`, and `metaKey` already report the modifiers. Browsers also set `ctrlKey` for a trackpad pinch, so it doesn't always mean Control is held.
+## Automatic stuck-key protection
 
-Held keys clear when the window loses focus, so a key released after switching apps doesn't stay held. [Held keys reset when the window loses focus](../../../guides/sensible-defaults.md#held-keys-reset-when-the-window-loses-focus) covers the cases the tracker handles.
+Browsers frequently drop `keyup` events when focus leaves the page or when OS shortcuts run. TanStack Hotkeys guards against stuck held keys automatically:
 
-The [createHeldKeys example](../examples/createHeldKeys) shows held keys and their codes, and the [createKeyHold example](../examples/createKeyHold) shows modifier indicators.
+- **Focus loss and context menus:** switching apps (`Command+Tab`) or hiding the tab clears held state. Opening a native context menu releases every held key except modifiers that are still down. Custom context menus that call `preventDefault()` on `contextmenu` keep held state intact.
+- **macOS `Command` release:** releasing `Command` on macOS clears other held keys, because macOS swallows `keyup` events for keys released while `Command` is down.
+- **Swallowed modifier keyups:** OS shortcuts that steal a `keyup` without blurring the window (such as macOS `Cmd+Shift+4` screenshots) resync on the next keyboard or mouse event.
 
-## Lock keys
+## Need Caps Lock or Num Lock?
 
-Caps Lock, Num Lock, and Scroll Lock toggle instead of being held. The `value` of `createKeyHold('CapsLock')` is `true` only while the key is down, not while Caps Lock is on. To read whether a lock is on, use `createKeyLockState`:
+Lock keys toggle on and off rather than staying physically held, so `createKeyHold('CapsLock').value` is only `true` while the key is pressed down. To check whether Caps Lock, Num Lock, or Scroll Lock is active, see [Lock Keys](./key-lock-state).
 
-```ts
-const capsLock = hotkeys.createKeyLockState('CapsLock') // value: true, false, or null
-
-return { get capsLockOn() { return capsLock.value === true } }
-```
-
-```html
-<span x-show="capsLockOn" role="status">Caps Lock is on</span>
-```
-
-The value is `null` until the browser reports the lock. See [Read lock key state](./key-lock-state) for when that happens and which browsers report each lock.
+See the [createHeldKeys example](../examples/createHeldKeys) and [createKeyHold example](../examples/createKeyHold).

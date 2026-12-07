@@ -4,11 +4,11 @@ id: quick-start
 description: Add keyboard shortcuts to Alpine components with TanStack Hotkeys. Register hotkeys, show them in your UI, and group them into scopes.
 ---
 
-This guide adds keyboard shortcuts to Alpine components. If you haven't installed TanStack Hotkeys yet, see [Installation](../../installation).
+This guide walks through adding keyboard shortcuts to Alpine components. If you have not installed `@tanstack/alpine-hotkeys` yet, start with [Installation](../../installation).
 
-## Register a hotkey
+## Register your first hotkey
 
-Install `hotkeysPlugin` before `Alpine.start()`. Then, in each component, create an owner for its hotkeys with `createHotkeysScope`, register the hotkeys in `init()`, and destroy the owner in `destroy()`:
+Install `hotkeysPlugin` before `Alpine.start()`. Then create an owner for each component's hotkeys with `createHotkeysScope`, register hotkeys in `init()`, and destroy the owner in `destroy()`:
 
 ```ts
 import Alpine from 'alpinejs'
@@ -35,17 +35,15 @@ Alpine.start()
 </div>
 ```
 
-The plugin gives the adapter your Alpine instance, so it never loads its own copy. If Alpine comes from a script tag, install the plugin in an `alpine:init` listener. Without the plugin, the adapter uses `window.Alpine`.
+The plugin passes your Alpine instance to the adapter so it never loads a second copy. If Alpine comes from a script tag, install the plugin in an `alpine:init` listener (without the plugin, the adapter falls back to `window.Alpine`). The adapter runs only in the browser, so in server-rendered apps load it on the client.
 
-Destroying the owner unregisters every hotkey it created. The adapter runs in the browser, so with server rendering, load it only on the client.
+With no extra options, this single call handles the common edge cases for you. `Mod` resolves to Command on macOS and Control on Windows and Linux. Pressing `Mod+S` runs `saveDocument()`, blocks the browser's Save Page dialog, and still works while the user is typing inside the `<textarea>`. Destroying the owner in `destroy()` unregisters every hotkey it created.
 
-`Mod` is Command on macOS and Control on Windows and Linux, so `Mod+S` is the save shortcut each user already knows. The browser's Save dialog stays closed, and the shortcut still works while the user types in the textarea. [Sensible Defaults](../../guides/sensible-defaults) explains these defaults.
-
-That's all a hotkey needs. Shared defaults, scopes, and the other features later in this guide are optional, so add them as your app grows.
+See [Sensible Defaults](../../guides/sensible-defaults) for every built-in rule and how to change it.
 
 ### Use the `x-hotkey` directive
 
-To register a hotkey in markup, install `hotkeyDirective` and name the hotkey with modifiers. The expression runs when the hotkey fires, with `$event` set to the keyboard event:
+To register a fixed shortcut directly in markup, install the separate `hotkeyDirective` plugin and name the hotkey with modifiers. The expression runs with `$event` set to the `KeyboardEvent`:
 
 ```ts
 import Alpine from 'alpinejs'
@@ -61,15 +59,13 @@ Alpine.start()
 </div>
 ```
 
-HTML lowercases attribute names, so write each part in lowercase and multi-word keys with dashes: `x-hotkey.mod.shift.k`, `x-hotkey.escape`, `x-hotkey.arrow-up`, `x-hotkey.f2`. Write modifiers before their key. Each key ends a step, so `x-hotkey.g.h` is the sequence `['G', 'H']`, and `x-hotkey.s.mod`, with no key after `mod`, registers nothing.
+HTML lowercases attribute names, so write each part in lowercase and use dashes for multi-word keys: `x-hotkey.mod.shift.k`, `x-hotkey.escape`, `x-hotkey.arrow-up`, `x-hotkey.f2`. Write modifiers before their key. Each key ends a step, so `x-hotkey.g.h` registers the sequence `['G', 'H']`, and `x-hotkey.s.mod` (no key after `mod`) registers nothing.
 
-The hotkey uses the built-in defaults and lives as long as the attribute. Alpine removes it with its element, and when a morph changes or removes the attribute, as Livewire does on every update. For options, a hotkey that changes with state, or a key that can't be written in an attribute name, such as `?` or `[KeyW]`, use `$hotkeys` or an owner from `createHotkeysScope`.
-
-`hotkeyDirective` is a separate plugin from `hotkeysPlugin`. A page that only uses `x-hotkey` doesn't ship the owners and readers that `$hotkeys` holds.
+`x-hotkey` uses the built-in defaults and lives as long as the attribute, including when Livewire or `Alpine.morph` changes or removes it. For options, reactive bindings, or keys that cannot appear in an attribute name (such as `?` or `[KeyW]`), use `$hotkeys` or `createHotkeysScope`. Because `hotkeyDirective` is a separate plugin, pages that only use `x-hotkey` do not ship the owners and readers from `hotkeysPlugin`.
 
 ### Use the `$hotkeys` magic
 
-`hotkeysPlugin` also adds the `$hotkeys` magic, which takes the same arguments as an owner from `createHotkeysScope`:
+`hotkeysPlugin` also installs a `$hotkeys` magic on elements. It has the same methods as an owner from `createHotkeysScope` and is destroyed with its element:
 
 ```html
 <div x-data="{ count: 0 }" x-init="$hotkeys.createHotkey('Mod+S', () => count++)">
@@ -77,15 +73,14 @@ The hotkey uses the built-in defaults and lives as long as the attribute. Alpine
 </div>
 ```
 
-`$hotkeys` is an owner that the plugin destroys with its element. It uses the built-in defaults. Register each hotkey with either `$hotkeys` or your own owner, not both.
+`$hotkeys` uses built-in defaults. Register each shortcut with either `$hotkeys` or your own `createHotkeysScope` owner, not both. Call `$hotkeys.create*` in `x-init` or `init()`, and read `.value` anywhere (calling `create*` inside a reactive expression like `x-text` adds a new subscription on every evaluation).
 
-Call `$hotkeys.create*` in `x-init` or `init()`, and read `.value` anywhere. In a reactive expression such as `x-text`, each evaluation calls `create*` again and adds a new subscription.
-
-Alpine runs `x-init` again when a morph changes it, but `$hotkeys` keeps its registrations until its element is removed. On pages that Livewire or `Alpine.morph` updates, a changed `x-init` hotkey stays registered next to the new one. Use `x-hotkey`, or an `Alpine.data` component that destroys its owner in `destroy()`, on those pages.
+> [!NOTE]
+> On pages updated by Livewire or `Alpine.morph`, Alpine re-runs `x-init` when the attribute changes, but `$hotkeys` keeps its earlier registrations until the element is removed, so the old hotkey stays registered next to the new one. Use `x-hotkey`, or an `Alpine.data` component that destroys its owner in `destroy()`, on morphed pages.
 
 ### Alpine's CSP build
 
-The CSP build of Alpine, `@alpinejs/csp`, can't parse arrow functions, so `x-init="$hotkeys.createHotkey('Mod+S', () => save())"` registers nothing. Move the callback into an `Alpine.data` component, and name the method in `x-hotkey`:
+`@alpinejs/csp` cannot parse arrow functions in HTML expressions, so `x-init="$hotkeys.createHotkey('Mod+S', () => save())"` registers nothing. Move the callback into an `Alpine.data` component and reference the method name in `x-hotkey`:
 
 ```ts
 Alpine.data('editor', () => ({
@@ -99,11 +94,11 @@ Alpine.data('editor', () => ({
 <div x-data="editor" x-hotkey.mod.s="save"></div>
 ```
 
-A call such as `x-hotkey.mod.s="save()"` needs `@alpinejs/csp` 3.15 or newer, because older CSP builds only run a method by name. The `init()` pattern from [Register a hotkey](#register-a-hotkey) also works, because the callback lives in JavaScript, not in markup.
+Call syntax such as `x-hotkey.mod.s="save()"` requires `@alpinejs/csp` 3.15 or newer (older CSP builds only run a method by name). Registering inside `init()` with `createHotkeysScope` also works because callbacks live in JavaScript rather than markup.
 
-## Register several hotkeys
+## Register several hotkeys at once
 
-When a component has more than one hotkey, register them together with `createHotkeys`:
+When a component needs more than one shortcut, register them together with `createHotkeys`:
 
 ```ts
 init() {
@@ -115,19 +110,17 @@ init() {
 },
 ```
 
-`createHotkeys` also accepts a getter that returns the array, so the list can come from Alpine state and change length over time.
+Pass a getter (`() => [...]`) when the list comes from Alpine state and can change length over time.
 
-## Sequences
+## Register a sequence
 
-Pass an array of chords to register a sequence, pressed one after another:
+Pass an array of chords anywhere a hotkey is accepted to create a multi-step sequence, pressed one key after another:
 
 ```ts
 this.hotkeys.createHotkey(['G', 'G'], () => scrollToTop())
 ```
 
-Each step must follow the previous one within a second.
-
-`createHotkeys` accepts chords and sequences in the same array:
+By default, the user has 1 second between steps. `createHotkeys` accepts chords and sequences in the same array:
 
 ```ts
 this.hotkeys.createHotkeys([
@@ -137,9 +130,9 @@ this.hotkeys.createHotkeys([
 ])
 ```
 
-## Show the shortcut
+## Show shortcuts in your UI
 
-Label a button or menu item with `createFormatForDisplay`. Format the same value you register, so the label always matches the binding:
+Keep your UI labels in sync with your registered shortcuts by passing the same binding to `createFormatForDisplay`:
 
 ```ts
 import Alpine from 'alpinejs'
@@ -172,17 +165,17 @@ Alpine.data('saveButton', () => {
 </button>
 ```
 
-The label is `⌘ S` on macOS and `Ctrl+S` on Windows and Linux. `HotkeyChord` checks the string, so a typo in the binding is a type error. Use `Hotkey` for a value that can also be a sequence.
+This renders `⌘ S` on macOS and `Ctrl+S` on Windows and Linux. Typing the constant as `HotkeyChord` catches typos and invalid modifier order at compile time. Use `Hotkey` if the binding can also be a sequence.
 
-## Hotkeys follow your components
+## Control when hotkeys run
 
-A hotkey is registered in the component's `init()`, and unregistered when the component's `destroy()` destroys its owner. Put each hotkey in the component it belongs to, so it is active only while that component exists:
+Hotkeys follow component lifecycles. Put a shortcut inside the component it belongs to so it only exists while that UI is on screen:
 
 ```ts
 Alpine.data('settingsDialog', () => ({
   hotkeys: createHotkeysScope(),
   init() {
-    // Registered only while the dialog exists
+    // Active only while the dialog exists
     this.hotkeys.createHotkey('Escape', () => this.$dispatch('close'))
   },
   destroy() {
@@ -200,7 +193,7 @@ Alpine.data('settingsDialog', () => ({
 </div>
 ```
 
-For a condition that doesn't match a component, pass `enabled`. Pass options as a getter, so they follow Alpine state:
+When a component stays mounted but its shortcut should pause under certain conditions, pass `enabled` from an options getter so it tracks Alpine state:
 
 ```ts
 this.hotkeys.createHotkey('Mod+S', () => save(), () => ({
@@ -208,17 +201,15 @@ this.hotkeys.createHotkey('Mod+S', () => save(), () => ({
 }))
 ```
 
-When a group of hotkeys turns on and off together, put them in a scope instead. See [Add defaults and scopes](#add-defaults-and-scopes-optional).
+### Limit a hotkey to one element
 
-## Element hotkeys
-
-A hotkey's default `target` is `document`, so it works wherever focus is on the page. To limit it to one element, pass that element as `target`:
+Hotkeys listen on `document` by default so they work regardless of focus. To limit a shortcut to a single region of the page, pass that element as `target` from a getter:
 
 ```ts
 Alpine.data('panel', () => ({
   hotkeys: createHotkeysScope(),
   init() {
-    // Fires only while the panel, or something inside it, has focus
+    // Fires only while the panel or something inside it has focus
     this.hotkeys.createHotkey('Escape', () => closePanel(), () => ({
       target: this.$refs.panel,
     }))
@@ -235,13 +226,13 @@ Alpine.data('panel', () => ({
 </div>
 ```
 
-`$refs` holds elements that exist when `init()` runs. For an element that Alpine adds later, such as one inside `x-if`, keep the element in component state and return it from the getter. A `null` target waits until the element exists. The hotkey fires while focus is on the element or inside it. If nothing there can take focus, give the element a `tabindex`.
+An element only receives keyboard events while it or a descendant has focus, so add `tabindex="0"` if the container is not natively focusable. If the target mounts conditionally inside `x-if`, see [Elements that mount later](./guides/hotkeys#elements-that-mount-later).
 
 ## Add defaults and scopes (optional)
 
-So far, every hotkey uses the built-in defaults and belongs to the global scope, so it is active whenever its component exists.
+Everything above uses the built-in defaults and the `'global'` scope.
 
-Alpine has no provider, so pass default options to `createHotkeysScope`. Define them once and share them between components that need the same defaults:
+Because Alpine has no provider component, pass shared default options directly to `createHotkeysScope`:
 
 ```ts
 const hotkeyDefaults = { hotkey: { timeout: 1500 } }
@@ -252,9 +243,7 @@ Alpine.data('editor', () => ({
 }))
 ```
 
-Hotkeys can also be grouped into scopes. Every hotkey in a scope turns on and off with it. Make a scope `exclusive`, and while it is active, only its hotkeys work. Use one for dialogs and popups that should own the keyboard.
-
-Activate the scope from the hotkey manager in `init()`, release it in `destroy()`, and pass `scope` to the hotkeys that belong to it:
+To turn a group of shortcuts on and off together, assign them a `scope` and activate it through `getHotkeyManager().activateScope()` in `init()`, releasing it in `destroy()`. Passing `exclusive: true` suspends every other scope while active, which keeps modals and confirmation dialogs from triggering background shortcuts:
 
 ```ts
 import Alpine from 'alpinejs'
@@ -285,29 +274,39 @@ Alpine.data('confirmDialog', () => {
 })
 ```
 
-While the dialog exists, `Enter` and `Escape` confirm and cancel it, and every hotkey outside the dialog is suspended. When the dialog is destroyed, they work again.
+While `confirmDialog` is open, `Enter` and `Escape` belong exclusively to it, and background shortcuts resume automatically when `destroy()` calls `releaseScope()`.
 
-`activateScope` returns a function that releases the scope. A scope stays active until every activation of it is released. [Activate a scope](./guides/hotkey-manager#activate-a-scope) covers scopes for UI that Alpine doesn't render. Despite its name, `createHotkeysScope` only creates an owner for registrations. It doesn't create or activate a hotkey scope.
+> [!NOTE]
+> Despite its name, `createHotkeysScope` only creates an owner for registrations and reactive subscriptions. It does not create or activate a hotkey scope. Use `getHotkeyManager().activateScope()` to activate scopes (see [Activate a scope](./guides/hotkey-manager#activate-a-scope)).
 
-## Next steps
+## Where to go next
 
 Core guides:
 
-- [Hotkeys](./guides/hotkeys): chords and sequences, options, and element hotkeys
-- [Sequences](./guides/sequences): Vim-style multi-key shortcuts
-- [Sensible Defaults](../../guides/sensible-defaults): what hotkeys do without options, and keyboard layouts
-- [Formatting & Display](./guides/formatting-display): labels and keycaps for every platform
+- [Hotkeys](./guides/hotkeys): chords, options, dynamic lists, targets, platform overrides, and alternates
+- [Sequences](./guides/sequences): multi-key shortcuts, timeouts, and overlapping prefixes
+- [Choosing Valid Hotkeys](./guides/choosing-valid-hotkeys): why some strings are type errors and which keys browsers reserve
+
+Sensible defaults:
+
+- [Defaults Overview](../../guides/sensible-defaults): what works out of the box and how to override it
+- [Inputs & Browser Behavior](../../guides/inputs-and-browser-defaults): text fields, native controls, and `preventDefault`
+- [Key Matching & Layouts](../../guides/key-matching-and-layouts): `Mod`, exact modifiers, physical keys, and layout fallbacks
 
 App Hotkeys & UI:
 
-- [App Hotkeys](./guides/app-hotkeys): declare hotkeys in one place and let users change them
-- [Hotkey Recording](./guides/custom-hotkey-recording): record the shortcut a user presses
-- [Cheat Sheets](./guides/cheat-sheet-ui-helpers): list your shortcuts in a help dialog
-- [Hotkey Hints](./guides/hotkey-hints): show a button's shortcut while the user holds its modifiers
-- [Held Keys](./guides/held-key-state-helpers): show which keys are held
+- [App (Global) Hotkeys](./guides/app-hotkeys): declare shortcuts in one place across routes
+- [Custom (User) Hotkeys](./guides/custom-hotkeys): let users rebind, reset, and persist custom shortcuts
+- [Hotkey Recording](./guides/custom-hotkey-recording): let users record custom shortcuts by pressing keys
+- [Formatting & Display](./guides/formatting-display): platform labels, keycaps, RTL pages, and `aria-keyshortcuts`
+- [Cheat Sheets & Command Palettes](./guides/cheat-sheet-ui-helpers): list shortcuts and trigger actions from a palette
+- [Hotkey Hints](./guides/hotkey-hints): reveal shortcut badges while holding a modifier
+- [Held Keys](./guides/held-key-state-helpers) & [Lock Keys](./guides/key-lock-state): track live key and lock state
+- [Accessibility](./guides/accessibility): screen readers and WCAG 2.1.4 compliance
 
 Advanced & Integration:
 
 - [Keyboard Layouts](./guides/keyboard-layouts): type-check keys from international layouts
-- [Testing](./guides/testing): reset singleton state and fix the target platform in unit tests
-- [Hotkey Manager](./guides/hotkey-manager): register and inspect hotkeys outside components, and activate scopes
+- [Testing](./guides/testing): reset singletons, pin platforms, and test lock keys
+- [Hotkey Manager](./guides/hotkey-manager): register hotkeys, activate scopes, and use core utilities outside components
+- [UI Libraries & Overlays](../../guides/ui-libraries-and-overlays): coordinate with overlays, dialogs, and editors

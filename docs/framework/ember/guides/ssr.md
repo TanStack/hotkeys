@@ -1,27 +1,29 @@
 ---
 title: Server-Side Rendering and Hydration in Ember
 id: ssr
-description: Render platform-accurate shortcut labels in Ember apps rendered with FastBoot or Prember, so macOS and Windows users don't see a Linux label before the app boots.
+description: Render platform-accurate shortcut labels without mismatches in Ember apps rendered with FastBoot or prerendered with Prember.
 ---
 
-TanStack Hotkeys works in Ember apps rendered on the server with FastBoot and in pages prerendered with Prember. Use the setup that matches how your app renders:
+TanStack Hotkeys works in Ember apps rendered on the server with FastBoot and in pages prerendered with Prember. Pick the setup that matches how your app renders:
 
 | App setup | What to configure |
 | --- | --- |
 | Browser-only SPA | Nothing needed |
-| FastBoot, rendered per request | Pass `detectPlatform(userAgent)` as the `platform` of a `createHotkeysScope` scope, and pass the scope to `useFormatForDisplay` ([details](#format-labels-in-server-rendered-apps)) |
-| Prember static or prerendered pages | Nothing, or render labels only in the browser ([details](#static-and-prerendered-pages)) |
+| FastBoot rendered per request | Pass `detectPlatform(userAgent)` to `createHotkeysScope` and pass the scope to `useFormatForDisplay` ([details](#format-labels-in-server-rendered-apps)) |
+| Prember static or prerendered pages | Allow Linux fallback until boot, or gate labels on `fastboot.isFastBoot` ([details](#static-and-prerendered-pages)) |
 
-Ember has no provider, so the platform lives on a scope you create and pass to the components that format labels.
+Ember has no provider component, so the platform lives on a `createHotkeysScope` scope you pass down to components that format labels.
 
 ## Format labels in server-rendered apps
 
-The server doesn't know the user's platform. Without one, a label rendered in FastBoot uses `'linux'`, so a Mac user gets `Ctrl+S` in the server's HTML and `⌘ S` once the app boots in the browser. To render the right label from the start:
+Because a server has no `navigator`, server-rendered shortcut labels default to `'linux'` (`Ctrl+S`). Without a platform, FastBoot renders `Ctrl+S` in the server HTML, and macOS users see a brief flash before the app boots in the browser and switches to `⌘ S` (and a one-time development warning logs).
 
-1. Read the request's `User-Agent` header from the `fastboot` service, and pass `detectPlatform(userAgent)` as the `platform` of a `createHotkeysScope` scope.
-2. Format labels with `useFormatForDisplay(scope)`. It reads the scope, so it uses the platform from step 1.
+To render the right platform labels from the first byte:
 
-Create the scope in a component near the top of your app, such as the one your application template renders:
+1. Read the incoming `User-Agent` header from the `fastboot` service and pass `detectPlatform(userAgent)` to `createHotkeysScope`.
+2. Pass that scope to `useFormatForDisplay(scope)` (and `useFormatForAria(scope)`) inside your components.
+
+Create the scope near the top of your component tree (such as your application shell):
 
 ```gts
 // app/components/app-shell.gts
@@ -30,7 +32,7 @@ import { service } from '@ember/service'
 import { createHotkeysScope, detectPlatform } from '@tanstack/ember-hotkeys'
 import Toolbar from './toolbar'
 
-// ember-cli-fastboot doesn't ship types, so declare the part you use
+// ember-cli-fastboot does not ship types, so declare the subset you use
 interface FastBootService {
   request: { headers: { get(name: string): string | null } } | null
 }
@@ -71,25 +73,23 @@ export default class Toolbar extends Component<ToolbarSignature> {
   <template>
     <ul>
       {{#each commands as |command|}}
-        <li>{{command.name}} <kbd>{{this.formatForDisplay command.hotkey}}</kbd></li>
+        <li>
+          {{command.name}} <kbd>{{this.formatForDisplay command.hotkey}}</kbd>
+        </li>
       {{/each}}
     </ul>
   </template>
 }
 ```
 
-Call the utility once in a class field, then call the function anywhere, including in the template's loops and conditions. It reads the scope's `platform` each time it formats, so labels update when the scope's defaults change. A `platform` passed to the function wins over the scope's.
-
-- In the browser, `fastboot.request` is `null`, so `detectPlatform()` reads the browser's `navigator`. The server and the browser get the same platform for practically every user.
-- The scope's `platform` is also the default platform for the hotkeys and recorders that use the scope. Pass the scope to child components, such as `@hotkeys={{this.hotkeys}}`, so their labels use the same platform.
-- Without a scope `platform`, `useFormatForDisplay` renders `'linux'` labels in FastBoot. By default, the app replaces the server's HTML when it boots in the browser, so the labels then switch to the browser's platform. Mac users see `Ctrl+S` until the app boots.
+In the browser, `this.fastboot.request` is `null`, so `detectPlatform()` reads `navigator` automatically. The scope's `platform` also sets the default for hotkeys, recorders, and labels using that scope. Passing an explicit `platform` option to `formatForDisplay` overrides the scope's default.
 
 > [!NOTE]
-> **Caching.** Pages rendered this way depend on the request's `User-Agent` header. A CDN or another shared cache can serve one user's labels, and the platform that `Mod` resolves to, to other users. Keep these pages out of shared caches, or add the platform to the cache key. `Vary: User-Agent` also works, but it splits the cache into many small entries.
+> **CDN caching:** Do not share HTML personalized by `User-Agent` across users in a CDN cache unless you vary or key the cache on platform. `Vary: User-Agent` works, though keying directly on `'mac'`, `'windows'`, or `'linux'` avoids splitting cache entries by browser version.
 
-### Render a label only in the browser
+### Render labels only in the browser
 
-To leave a label out of the server's HTML instead, check the `fastboot` service's `isFastBoot`. A label that first renders in the browser gets the browser's platform from `useFormatForDisplay` at once:
+If you prefer to omit shortcut labels from server HTML instead of varying responses by `User-Agent`, gate them on `this.fastboot.isFastBoot`:
 
 ```gts
 import Component from '@glimmer/component'
@@ -102,7 +102,6 @@ interface FastBootService {
 
 export default class SaveShortcut extends Component {
   @service declare fastboot: FastBootService
-
   formatForDisplay = useFormatForDisplay()
 
   <template>
@@ -115,16 +114,17 @@ export default class SaveShortcut extends Component {
 }
 ```
 
-`isFastBoot` is `true` only while the app renders in FastBoot. A placeholder with the label's width keeps the layout from shifting.
+`isFastBoot` is `true` only while rendering on the server. Give the placeholder a fixed width to avoid layout shift when the app boots.
 
 ### Static and prerendered pages
 
-Prember renders pages with FastBoot at build time. A page rendered at build time has no request and no user, so `useFormatForDisplay` can't know the platform. The scope recipe above gets `'linux'` there, because the build sends no `User-Agent` header. Without a scope `platform`, `useFormatForDisplay` shows `'linux'` labels until the app boots, then switches. To show nothing until then, render the labels only in the browser, as above.
+Prember renders pages with FastBoot at build time without a live request or `User-Agent` header. By default, `useFormatForDisplay` renders `'linux'` labels until the app boots in the browser and then switches to the browser's platform. To avoid flashing `Ctrl+S` on macOS, gate shortcut labels on `this.fastboot.isFastBoot` as shown above.
 
-### Development warning
+In development, formatting a label during FastBoot without a `platform` logs a one-time warning so developers on Linux do not miss the mismatch for macOS and Windows visitors. The warning is stripped from production builds.
 
-In development, formatting a label in FastBoot without a platform logs a warning once. Without a platform, FastBoot renders `'linux'` labels, so users on macOS and Windows get a different label once the app boots. A developer on Linux never sees the problem, which is why the warning exists. The warning isn't included in production builds.
+## Held keys, hints, and listeners on the server
 
-## Held keys and hints
+FastBoot has no keyboard or DOM event loop:
 
-The server has no keyboard. In FastBoot, `useHeldKeys` and `useHeldKeyCodes` return no keys, `useKeyHold` returns `false`, and `useHotkeyHint` returns `false`. Hotkeys register nothing on the server, so they start working once the app boots in the browser.
+- `useHeldKeys` and `useHeldKeyCodes` return empty collections, `useKeyHold` and `useHotkeyHint` return `false`, and `useKeyLockState` returns `null`.
+- `useHotkey`, `useHotkeys`, `onHotkey`, `onHotkeys`, and `getHotkeyManager().register` are no-ops on the server and activate automatically once the app boots in the browser.

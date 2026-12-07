@@ -1,16 +1,16 @@
 ---
 title: Testing Hotkeys in React
 id: testing
-description: Write reliable unit and component tests for React hotkeys by resetting singleton managers and pinning the target platform.
+description: Write reliable unit and component tests for React hotkeys by resetting singleton managers, pinning the target platform, testing sequences and inputs, and mocking lock keys.
 ---
 
-Because TanStack Hotkeys uses page-level singletons for the [hotkey manager](./hotkey-manager) and held-key tracker, two practices keep component and hook tests deterministic across operating systems and test files: resetting those singletons after each test, and pinning `platform`.
+Because TanStack Hotkeys uses page-level singletons for the [hotkey manager](./hotkey-manager) and held-key tracker, two habits keep component and hook tests deterministic across operating systems and test files: resetting those singletons after each test, and pinning `platform`.
 
 ## Reset singletons between tests
 
-Unmounting a component cleans up its `useHotkey` registrations, but registrations added via `manager.register`, scopes from `activateScope`, and registrations left behind by failed tests stay in the singleton instances.
+Unmounting a component cleans up its `useHotkey` registrations, but imperative registrations (`manager.register`), manual scopes (`activateScope`), held-key state, and registrations left behind by failed tests remain in the singleton instances.
 
-Reset `HotkeyManager` in `afterEach` (and `KeyStateTracker` if testing held keys):
+Reset `HotkeyManager` and `KeyStateTracker` in `afterEach`:
 
 ```tsx
 import { afterEach, expect, it, vi } from 'vitest'
@@ -43,11 +43,11 @@ it('saves with Mod+S', () => {
 })
 ```
 
-`resetInstance()` removes all listeners and registrations so the next call creates a fresh manager.
+`resetInstance()` tears down all listeners and clears registrations so the next test starts fresh.
 
 ## Pin the platform
 
-Simulated DOMs don't always reflect your dev or CI operating system. For instance, `happy-dom` on macOS detects `'windows'`, which changes what `Mod` resolves to. Pass `platform: 'mac'` (or `'windows'` or `'linux'`) on the hook, or set it once for the entire test tree via [`HotkeysProvider`](./hotkeys-provider-and-scopes):
+Simulated DOM environments do not always match your dev machine or CI runner (for example, `happy-dom` on macOS detects `'windows'`), which changes what `Mod` resolves to. Pass `platform` on the hook or wrap your test tree in [`HotkeysProvider`](./hotkeys-provider-and-scopes):
 
 ```tsx
 <HotkeysProvider defaultOptions={{ platform: 'mac' }}>
@@ -55,9 +55,11 @@ Simulated DOMs don't always reflect your dev or CI operating system. For instanc
 </HotkeysProvider>
 ```
 
-## Dispatching keyboard events
+## Dispatch keyboard events
 
-- **Include `bubbles: true` and `cancelable: true`.** Listeners sit on `document` or target elements, and checking `event.defaultPrevented` requires `cancelable: true`.
+Keep four details in mind when creating synthetic `KeyboardEvent` instances:
+
+- **Set `bubbles: true` and `cancelable: true`.** Listeners attach to `document` or target elements, and asserting `event.defaultPrevented` requires `cancelable: true`.
 - **Include `code` for physical bindings.** Bindings like `[KeyS]` match `event.code`, not `event.key`:
 
 ```ts
@@ -72,12 +74,12 @@ document.dispatchEvent(event)
 expect(event.defaultPrevented).toBe(true)
 ```
 
-- **Dispatch `keydown` before `keyup`.** Hotkeys with `eventType: 'keyup'` fire only for the release of a matching press they observed.
-- **Simulate key repeat.** Pass `repeat: true` to test `requireReset: true` chords (repeats don't advance sequences). A non-repeat `keydown` counts as a fresh press even without an intervening `keyup`.
+- **Dispatch `keydown` before `keyup`.** Hotkeys with `eventType: 'keyup'` only fire on the release of a matching press they observed.
+- **Simulate key repeat.** Pass `repeat: true` to test `requireReset: true` chords (repeats never advance sequences). A non-repeat `keydown` counts as a fresh press even without an intervening `keyup`.
 
-## Testing sequences and timeouts
+## Test sequences and timeouts
 
-Dispatch each step in order, and use fake timers to verify the sequence `timeout` (`1000` ms by default):
+Dispatch each step in order and use fake timers to test the sequence `timeout` (`1000` ms by default):
 
 ```tsx
 vi.useFakeTimers()
@@ -91,9 +93,9 @@ try {
 }
 ```
 
-## Testing element targets and inputs
+## Test element targets and inputs
 
-For hotkeys scoped to an element `target`, or to verify `ignoreInputs` inside an `<input>` or `<textarea>`, focus the element first and dispatch the event directly on it with `bubbles: true`:
+To test element-scoped hotkeys or `ignoreInputs` inside an `<input>` or `<textarea>`, focus the element first and dispatch the event directly on it with `bubbles: true`:
 
 ```ts
 const input = screen.getByRole('textbox')
@@ -101,3 +103,47 @@ input.focus()
 input.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', bubbles: true }))
 expect(shortcutCallback).not.toHaveBeenCalled()
 ```
+
+## Test lock keys
+
+Simulated DOMs such as `happy-dom` ignore `modifierCapsLock` in `KeyboardEvent` init options, and the key state tracker only reads trusted events. To test components using [`useKeyLockState`](./key-lock-state), define `isTrusted` and `getModifierState` on the test event before dispatching:
+
+```tsx
+import { afterEach, expect, it } from 'vitest'
+import { act, render, screen } from '@testing-library/react'
+import { KeyStateTracker } from '@tanstack/react-hotkeys'
+import type { LockKey } from '@tanstack/react-hotkeys'
+import { PasswordField } from './PasswordField'
+
+afterEach(() => {
+  KeyStateTracker.resetInstance()
+})
+
+function withLocks<TEvent extends Event>(
+  event: TEvent,
+  locks: Partial<Record<LockKey, boolean>>,
+): TEvent {
+  Object.defineProperty(event, 'isTrusted', { value: true })
+  Object.defineProperty(event, 'getModifierState', {
+    value: (key: string) => locks[key as LockKey] === true,
+  })
+  return event
+}
+
+it('warns when Caps Lock is on', () => {
+  render(<PasswordField />)
+
+  act(() => {
+    document.dispatchEvent(
+      withLocks(
+        new KeyboardEvent('keydown', { key: 'A', code: 'KeyA', bubbles: true }),
+        { CapsLock: true },
+      ),
+    )
+  })
+
+  expect(screen.getByRole('status').textContent).toBe('Caps Lock is on')
+})
+```
+
+This helper works in `happy-dom`. Real browsers and `jsdom` do not let scripts redefine `isTrusted`.

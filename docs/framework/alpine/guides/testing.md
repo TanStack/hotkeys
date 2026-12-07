@@ -1,16 +1,16 @@
 ---
 title: Testing Hotkeys in Alpine
 id: testing
-description: Write reliable unit and component tests for Alpine hotkeys by resetting singleton managers and pinning the target platform.
+description: Write reliable unit and component tests for Alpine hotkeys by resetting singleton managers, pinning the target platform, testing sequences and inputs, and mocking lock keys.
 ---
 
-TanStack Hotkeys keeps page-level singletons for the [hotkey manager](./hotkey-manager) and the held-key tracker. Two practices keep component tests deterministic across operating systems and test files. Reset those singletons after each test, and pin `platform`.
+Because TanStack Hotkeys uses page-level singletons for the [hotkey manager](./hotkey-manager) and held-key tracker, two habits keep component and scope tests deterministic across operating systems and test files: resetting those singletons after each test, and pinning `platform`.
 
 ## Reset singletons between tests
 
-Destroying an owner from `createHotkeysScope` unregisters the hotkeys it created. Hotkeys registered with `manager.register`, scopes from `activateScope`, and registrations left behind by a failed test stay in the singletons.
+Destroying an owner from `createHotkeysScope` cleans up its `createHotkey` registrations, but imperative registrations (`manager.register`), manual scopes (`activateScope`), held-key state, and registrations left behind by failed tests remain in the singleton instances.
 
-Destroy every owner and reset `HotkeyManager` in `afterEach`. Reset `KeyStateTracker` too in tests that read held keys:
+Destroy every created scope and reset `HotkeyManager` and `KeyStateTracker` in `afterEach`:
 
 ```ts
 import Alpine from 'alpinejs'
@@ -47,25 +47,25 @@ it('saves with Mod+S', () => {
 })
 ```
 
-Register `hotkeysPlugin` with `Alpine.plugin(hotkeysPlugin)` before calling `createHotkeysScope()`, without needing mounted DOM markup unless a test uses `Alpine.data`. `resetInstance()` removes every listener and registration, and the next `getHotkeyManager()` call creates a fresh manager.
+Register `Alpine.plugin(hotkeysPlugin)` before calling `createHotkeysScope()`. Tests do not need mounted DOM markup unless they use `Alpine.data`. `resetInstance()` tears down all listeners and clears registrations so the next test starts fresh.
 
-To test a component that uses `Alpine.data`, install `hotkeysPlugin` first, as your app does before `Alpine.start()`. Mount the markup, call `Alpine.initTree(element)`, and call `Alpine.destroyTree(element)` before the next test.
+To test an `Alpine.data` component, install `hotkeysPlugin` first, mount the markup, call `Alpine.initTree(element)`, and call `Alpine.destroyTree(element)` during cleanup.
 
 ## Pin the platform
 
-Simulated DOMs don't always match your development or CI operating system. For example, `happy-dom` on macOS detects `'windows'`, which changes what `Mod` means. Pass `platform: 'mac'`, `'windows'`, or `'linux'` in the default options of `createHotkeysScope`, or as an option on one hotkey:
+Simulated DOM environments do not always match your dev machine or CI runner (for example, `happy-dom` on macOS detects `'windows'`), which changes what `Mod` resolves to. Pass `platform` to `createHotkeysScope` or on an individual hotkey:
 
 ```ts
 const hotkeys = createHotkeysScope({ platform: 'mac' }) // Hotkeys, recorders, and labels
 
-hotkeys.createHotkey('Mod+S', save, { platform: 'mac' }) // One hotkey
+hotkeys.createHotkey('Mod+S', save, { platform: 'mac' }) // Single hotkey
 ```
 
-The scope's `platform` is the default for every hotkey, recorder, and label function the owner creates. A `platform` on a single hotkey wins over it.
+## Dispatch keyboard events
 
-## Dispatching keyboard events
+Keep five details in mind when creating synthetic `KeyboardEvent` instances:
 
-- **Include `bubbles: true` and `cancelable: true`.** Listeners sit on `document` or target elements, and checking `event.defaultPrevented` requires `cancelable: true`.
+- **Set `bubbles: true` and `cancelable: true`.** Listeners attach to `document` or target elements, and asserting `event.defaultPrevented` requires `cancelable: true`.
 - **Include `code` for physical bindings.** Bindings like `[KeyS]` match `event.code`, not `event.key`:
 
 ```ts
@@ -80,13 +80,13 @@ document.dispatchEvent(event)
 expect(event.defaultPrevented).toBe(true)
 ```
 
-- **Dispatch `keydown` before `keyup`.** Hotkeys with `eventType: 'keyup'` fire only for the release of a matching press they observed.
-- **Simulate key repeat.** Pass `repeat: true` to test `requireReset: true` chords. Repeats don't advance sequences. A non-repeat `keydown` counts as a fresh press even without an intervening `keyup`.
-- **Wait for Alpine after a state change.** Reactive options and getters update in Alpine's next tick, so `await Alpine.nextTick()` before the next key press.
+- **Dispatch `keydown` before `keyup`.** Hotkeys with `eventType: 'keyup'` only fire on the release of a matching press they observed.
+- **Simulate key repeat.** Pass `repeat: true` to test `requireReset: true` chords (repeats never advance sequences). A non-repeat `keydown` counts as a fresh press even without an intervening `keyup`.
+- **Flush Alpine updates after state changes.** Reactive options and getters update on Alpine's next tick, so `await Alpine.nextTick()` before dispatching the next keypress.
 
-## Testing sequences and timeouts
+## Test sequences and timeouts
 
-Dispatch each step in order, and use fake timers to verify the sequence `timeout` (`1000` ms by default):
+Dispatch each step in order and use fake timers to test the sequence `timeout` (`1000` ms by default):
 
 ```ts
 vi.useFakeTimers()
@@ -100,9 +100,9 @@ try {
 }
 ```
 
-## Testing element targets and inputs
+## Test element targets and inputs
 
-For a hotkey with an element `target`, or to verify `ignoreInputs` inside an `<input>` or `<textarea>`, focus the element first and dispatch the event on it with `bubbles: true`:
+To test element-scoped hotkeys or `ignoreInputs` inside an `<input>` or `<textarea>`, focus the element first and dispatch the event directly on it with `bubbles: true`:
 
 ```ts
 const input = document.querySelector('input')!
@@ -111,4 +111,57 @@ input.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', bubbles: true }))
 expect(shortcutCallback).not.toHaveBeenCalled()
 ```
 
-A getter that returns the `target` runs when Alpine evaluates it, so call `Alpine.initTree` on the markup and `await Alpine.nextTick()` before dispatching an event on the target.
+When a `target` getter reads `$refs` or reactive state, call `Alpine.initTree(element)` and `await Alpine.nextTick()` before dispatching an event on the target.
+
+## Test lock keys
+
+Simulated DOMs such as `happy-dom` ignore `modifierCapsLock` in `KeyboardEvent` init options, and the key state tracker only reads trusted events. To test components using [`createKeyLockState`](./key-lock-state), define `isTrusted` and `getModifierState` on the test event before dispatching:
+
+```ts
+import Alpine from 'alpinejs'
+import { afterEach, expect, it } from 'vitest'
+import {
+  KeyStateTracker,
+  createHotkeysScope,
+  hotkeysPlugin,
+} from '@tanstack/alpine-hotkeys'
+import type { LockKey } from '@tanstack/alpine-hotkeys'
+
+Alpine.plugin(hotkeysPlugin)
+
+const scopes: Array<ReturnType<typeof createHotkeysScope>> = []
+
+afterEach(() => {
+  scopes.splice(0).forEach((scope) => scope.destroy())
+  KeyStateTracker.resetInstance()
+})
+
+function withLocks<TEvent extends Event>(
+  event: TEvent,
+  locks: Partial<Record<LockKey, boolean>>,
+): TEvent {
+  Object.defineProperty(event, 'isTrusted', { value: true })
+  Object.defineProperty(event, 'getModifierState', {
+    value: (key: string) => locks[key as LockKey] === true,
+  })
+  return event
+}
+
+it('reports Caps Lock from a trusted event', () => {
+  const hotkeys = createHotkeysScope()
+  scopes.push(hotkeys)
+  const capsLock = hotkeys.createKeyLockState('CapsLock')
+  expect(capsLock.value).toBe(null)
+
+  document.dispatchEvent(
+    withLocks(
+      new KeyboardEvent('keydown', { key: 'A', code: 'KeyA', bubbles: true }),
+      { CapsLock: true },
+    ),
+  )
+
+  expect(capsLock.value).toBe(true)
+})
+```
+
+This helper works in `happy-dom`. Real browsers and `jsdom` do not let scripts redefine `isTrusted`.

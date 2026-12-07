@@ -1,18 +1,18 @@
 ---
 title: Read Lock Key State in Ember
 id: key-lock-state
-description: Show whether Caps Lock, Num Lock, or Scroll Lock is on in Ember, handle the unknown state, and test UI that depends on it.
+description: Detect whether Caps Lock, Num Lock, or Scroll Lock is on in Ember with useKeyLockState, handle the unknown initial state, and read lock state in event handlers.
 ---
 
-`useKeyLockState` reports whether a lock key is on. Use it for a Caps Lock warning on a password field, or a Num Lock hint on a form that takes numpad input.
+`useKeyLockState` reports whether a lock key is turned on. Use it for a Caps Lock warning on a password field, or a Num Lock reminder on a numeric entry form.
 
 ## Read a lock's state
 
-`useKeyLockState(owner, key)` takes `'CapsLock'`, `'NumLock'`, or `'ScrollLock'` and returns an object whose tracked `value` holds one of these values:
+`useKeyLockState(this, key)` accepts `'CapsLock'`, `'NumLock'`, or `'ScrollLock'` (or a getter returning one) and returns an object whose tracked `value` is:
 
-- `true` when the lock is on.
-- `false` when the lock is off.
-- `null` when the browser hasn't reported the lock.
+- `true` when the lock is on
+- `false` when the lock is off
+- `null` when the browser has not reported the lock yet
 
 ```gts
 import Component from '@glimmer/component'
@@ -27,46 +27,41 @@ export default class CapsLockBadge extends Component {
   }
 
   <template>
-    {{#if this.label}}<span>{{this.label}}</span>{{/if}}
+    {{#if this.label}}
+      <span>{{this.label}}</span>
+    {{/if}}
   </template>
 }
 ```
 
-Pass the component as the owner. The subscription ends when the owner is destroyed. `value` changes only when the lock's value changes. To track a key that changes, pass a getter, such as `useKeyLockState(this, () => this.args.lock)`.
+Pass the component (`this`) as the owner so the subscription ends when the component is destroyed. `value` updates only when that lock's value changes.
 
-Lock keys toggle instead of being held. `useKeyHold(this, 'CapsLock')` answers a different question: its `value` is `true` only while the key is physically down, and it goes back to `false` when the user lets go, even though Caps Lock stays on. On macOS, Chrome and Safari send a keydown when Caps Lock turns on and a keyup when it turns off, so there `useKeyHold(this, 'CapsLock')` can look like lock state. Don't rely on that. Use `useKeyLockState` to read whether a lock is on. For keys the user holds, see [Track held keys and modifier state](./held-key-state-helpers).
+Lock keys toggle rather than stay held down, so `useKeyHold(this, 'CapsLock')` answers a different question: it tracks whether the key is physically pressed, not whether Caps Lock is active. (On macOS, Chrome and Safari emit `keydown` when Caps Lock turns on and `keyup` when it turns off, which can make `useKeyHold` look like lock state there, but it does not work reliably across platforms.) Always use `useKeyLockState` to read lock state, and see [Held Keys](./held-key-state-helpers) for physically held keys.
 
-## Why the value starts as `null`
+## Why the value starts as `null` and resets on blur
 
-Browsers have no API that reports lock state when the page loads. The state comes only with input events, through `event.getModifierState()`. The key state tracker reads it from keydown, keyup, mousedown, and mousemove events, so every lock is `null` until the user presses a key, clicks, or moves the mouse over the focused page. From then on, the value follows the user's input.
+Browsers provide no API to query lock state on page load. Lock state only arrives on real user input events (`keydown`, `keyup`, `mousedown`, and `mousemove`) via `event.getModifierState()`. Until the user presses a key, clicks, or moves the mouse over the focused page, every lock reports `null`. Synthetic events dispatched by page code are ignored because they always report locks as off.
 
-The tracker reads only trusted events, the ones the browser creates from real input. It ignores events dispatched by page code, such as `element.dispatchEvent(new KeyboardEvent('keydown'))`, because those report every lock as off.
+Treat `null` as **unknown**, not as **off**:
 
-Treat `null` as unknown, not as off. For a warning, show nothing until the value is `true`. The first key press in the field reports Caps Lock, so the warning appears as the user starts typing.
+- For a Caps Lock warning, show nothing until `this.capsLock.value === true`. The very first keystroke in the password field updates the value immediately.
+- For a Num Lock reminder, check `this.numLock.value === false` explicitly rather than `!this.numLock.value` so macOS users (where `NumLock` is always `null`) never see a false warning.
 
-Num Lock and Scroll Lock stay `null` on macOS and iOS. See [Browser and platform support](#browser-and-platform-support).
-
-## Why it resets when the window loses focus
-
-Every lock goes back to `null` when the window loses focus or the page is hidden, such as when the user switches to another tab or app. The user can toggle a lock in another app, so the last value the page saw may no longer be true. Once the window has focus again, the next key press, click, or mouse move over the page reports the lock again. The tracker ignores mouse events while the window doesn't have focus.
-
-Held keys reset at the same moments. See [Held keys reset when the window loses focus](../../../guides/sensible-defaults.md#held-keys-reset-when-the-window-loses-focus).
+Every lock also resets back to `null` when the window loses focus or the tab is hidden, because the user could toggle a lock in another app. Once the window regains focus, the next input event updates the value again. Held keys reset at the same moments (see [Automatic stuck-key protection](./held-key-state-helpers#automatic-stuck-key-protection)).
 
 ## Browser and platform support
 
-From the Chromium, Firefox, and WebKit source code, these browsers report each lock through `getModifierState()`:
+| Lock | Chromium (Chrome, Edge, Electron) | Firefox | Safari |
+| --- | --- | --- | --- |
+| Caps Lock | Yes | Yes | Yes |
+| Num Lock | Yes | Yes, except macOS | No |
+| Scroll Lock | Yes | Yes | No |
 
-| Lock        | Chromium (Chrome, Edge, Electron) | Firefox              | Safari |
-| ----------- | --------------------------------- | -------------------- | ------ |
-| Caps Lock   | Yes                               | Yes                  | Yes    |
-| Num Lock    | Yes                               | Yes, except on macOS | No     |
-| Scroll Lock | Yes                               | Yes                  | No     |
+Because Mac keyboards have no Num Lock or Scroll Lock keys (and Firefox on macOS repurposes the Num Lock flag for numpad keys), `NumLock` and `ScrollLock` always return `null` on macOS and iOS. Caps Lock works across every desktop browser and OS. Other spec keys such as `FnLock` and `SymbolLock` are not exposed by browsers.
 
-Mac keyboards have no Num Lock or Scroll Lock key. On macOS, Firefox sets its Num Lock flag for keys on the numpad, which isn't lock state. For these reasons, `NumLock` and `ScrollLock` are always `null` on macOS and iOS, in every browser. Caps Lock works on every platform.
+## Examples
 
-The [UI Events spec](https://www.w3.org/TR/uievents-key/#keys-modifier) also names `FnLock` and `SymbolLock`, but no browser engine reports them. Chromium doesn't map them, Firefox accepts the names but no platform backend sets them, and WebKit doesn't support them. Electron is no different: its renderer is Chromium, and its main-process [`before-input-event`](https://www.electronjs.org/docs/latest/api/web-contents#event-before-input-event) reports only `capslock` and `numlock`. The keyboard firmware handles Fn Lock, so a page has nothing to read.
-
-## Example: warn about Caps Lock on a password field
+### Warn about Caps Lock on a password field
 
 ```gts
 import Component from '@glimmer/component'
@@ -78,18 +73,16 @@ export default class PasswordField extends Component {
   <template>
     <label>
       Password
-      <input type='password' autocomplete='current-password' />
-      <span role='status'>{{if this.capsLock.value 'Caps Lock is on'}}</span>
+      <input type="password" autocomplete="current-password" />
+      <span role="status">{{if this.capsLock.value 'Caps Lock is on'}}</span>
     </label>
   </template>
 }
 ```
 
-The status element stays in the page and only its text changes, so screen readers can announce the warning when it appears. A `null` value hides the warning, the same as `false`.
+Keeping the `role="status"` element rendered and updating only its text ensures screen readers announce the warning when Caps Lock turns on.
 
-## Example: show Num Lock state on a numpad entry form
-
-A form for typing numbers on the numpad can tell the user when Num Lock is off. Check for `null` separately here: on macOS the value is always `null`, and "Num Lock is off" would be wrong for a keyboard that has no Num Lock key.
+### Show Num Lock state on a numeric form
 
 ```gts
 import Component from '@glimmer/component'
@@ -98,11 +91,11 @@ import { useKeyLockState } from '@tanstack/ember-hotkeys'
 export default class QuantityForm extends Component {
   numLock = useKeyLockState(this, 'NumLock')
 
-  get numLockOff() {
+  get isNumLockOff() {
     return this.numLock.value === false
   }
 
-  get numLockOn() {
+  get isNumLockOn() {
     return this.numLock.value === true
   }
 
@@ -110,11 +103,11 @@ export default class QuantityForm extends Component {
     <form>
       <label>
         Quantity
-        <input inputmode='numeric' />
+        <input inputmode="numeric" />
       </label>
-      {{#if this.numLockOff}}
+      {{#if this.isNumLockOff}}
         <p>Num Lock is off. Turn it on to type numbers on the numpad.</p>
-      {{else if this.numLockOn}}
+      {{else if this.isNumLockOn}}
         <p>Num Lock is on</p>
       {{/if}}
     </form>
@@ -124,56 +117,25 @@ export default class QuantityForm extends Component {
 
 ## Read lock state in an event handler
 
-To check a lock once inside a key or mouse handler, call `event.getModifierState()`. It reads no tracked state, so nothing re-renders:
+To inspect a lock once inside a key or mouse handler without tracking reactive state, call `event.getModifierState()` directly:
 
 ```gts
 import Component from '@glimmer/component'
 import { on } from '@ember/modifier'
 
 export default class PasswordInput extends Component {
-  onKeydown = (event: KeyboardEvent) => {
+  onKeyDown = (event: KeyboardEvent) => {
     if (event.key === 'Enter') {
       logSignInAttempt({ capsLock: event.getModifierState('CapsLock') })
     }
   }
 
   <template>
-    <input type='password' {{on 'keydown' this.onKeydown}} />
+    <input type="password" {{on 'keydown' this.onKeyDown}} />
   </template>
 }
 ```
 
-`getModifierState()` returns what the browser reports, without the tracker's rules. Events dispatched by page code report every lock as off. On macOS, Num Lock and Scroll Lock values aren't lock state: Chrome reports them off, and Firefox reports Num Lock for numpad keys.
+Keep in mind that `event.getModifierState()` returns raw browser values without the tracker's macOS or synthetic-event guards. When you need the tracked value outside a key or mouse event (such as in a submit handler or timer), call `getKeyStateTracker().getKeyLockState('CapsLock')`.
 
-When the handler has no key or mouse event, such as a timer or a form's submit handler, read the shared tracker instead. `getKeyStateTracker().getKeyLockState('CapsLock')` returns the same `true`, `false`, or `null` as `useKeyLockState`.
-
-## Test lock state
-
-Ember rendering tests run in a real browser, where `isTrusted` is read-only. A test can't mark a dispatched event as trusted, so the tracker ignores the lock state on every event a test sends. Test the unknown state, which needs no input:
-
-```gts
-import { module, test } from 'qunit'
-import { clearRender, find, render } from '@ember/test-helpers'
-import { setupRenderingTest } from 'ember-qunit'
-import { KeyStateTracker } from '@tanstack/ember-hotkeys'
-import PasswordField from 'my-app/components/password-field'
-
-module('Integration | password field', function (hooks) {
-  setupRenderingTest(hooks)
-
-  hooks.afterEach(async function () {
-    await clearRender()
-    KeyStateTracker.resetInstance()
-  })
-
-  test('hides the warning while Caps Lock is unknown', async function (assert) {
-    await render(<template><PasswordField /></template>)
-
-    assert.strictEqual(find('[role="status"]')?.textContent, '')
-  })
-})
-```
-
-To test the `true` and `false` branches, keep the logic that turns a lock state into UI in a plain function, and test that function with each value. Reset `KeyStateTracker` after each test so lock values don't carry over to the next one. See [Testing](./testing) for the rest of the test setup.
-
-See the [useKeyLockState example](../examples/useKeyLockState) for a Caps Lock warning on a password field and an indicator for each lock.
+To test lock keys in Ember rendering and unit tests, see [Test lock keys](./testing#test-lock-keys). Try lock indicators live in the [useKeyLockState example](../examples/useKeyLockState).

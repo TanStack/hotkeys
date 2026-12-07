@@ -4,7 +4,7 @@ id: ssr
 description: Render platform-accurate shortcut labels without hydration mismatches in TanStack Start, Next.js, React Router, and Astro, and pass app hotkeys from React Server Components.
 ---
 
-TanStack Hotkeys works in server-rendered and static React apps without hydration errors. Use the setup that matches how your app renders:
+TanStack Hotkeys works in server-rendered and static React apps without throwing hydration errors. Pick the setup that matches how your app renders:
 
 | App setup | What to configure |
 | --- | --- |
@@ -15,9 +15,9 @@ TanStack Hotkeys works in server-rendered and static React apps without hydratio
 
 ## Format labels in server-rendered apps
 
-Because a server has no `navigator`, server-rendered labels default to `'linux'` (`Ctrl+S`). Without telling the provider which operating system sent the request, macOS users see `Ctrl+S` in server HTML before switching to `⌘ S` on the client.
+Because a server has no `navigator`, server-rendered shortcut labels default to `'linux'` (`Ctrl+S`). If you do not tell the provider which operating system sent the request, `useFormatForDisplay` still avoids a hydration error by rendering `'linux'` during SSR and hydration, then switching to `⌘ S` on the client. That avoids a crash, but macOS users briefly see a flash of `Ctrl+S` (and a one-time development warning logs).
 
-To render the right labels from the first byte:
+To render the right platform labels from the first byte:
 
 1. Read the incoming `User-Agent` header on the server and pass `detectPlatform(userAgent)` to `HotkeysProvider`.
 2. Render shortcut labels with `useFormatForDisplay()` inside your components.
@@ -48,15 +48,14 @@ function Toolbar() {
 }
 ```
 
-- Calling `detectPlatform()` with no arguments in the browser reads `navigator` automatically. The provider's `platform` also sets the default for `useHotkey`, `useHotkeyRecorder`, and app hotkey conflict checks.
-- Without a provider `platform`, `useFormatForDisplay` won't throw a hydration mismatch. It outputs `'linux'` during SSR and hydration, then updates on the client, so Mac users briefly see `Ctrl+S` and a dev warning logs once.
+Calling `detectPlatform()` with no arguments in the browser reads `navigator` automatically. The provider's `platform` also sets the default for `useHotkey`, `useHotkeyRecorder`, and app hotkey conflict checks.
 
 > [!NOTE]
-> **Caching.** Pages personalized by `User-Agent` shouldn't be shared across users in a CDN cache unless you vary or key the cache on platform. `Vary: User-Agent` works, though keying directly by `'mac'`, `'windows'`, or `'linux'` avoids splitting cache entries by browser version.
+> **CDN caching:** Do not share HTML personalized by `User-Agent` across users in a CDN cache unless you vary or key the cache on platform. `Vary: User-Agent` works, though keying directly on `'mac'`, `'windows'`, or `'linux'` avoids splitting cache entries by browser version.
 
 ### TanStack Start
 
-`createIsomorphicFn` reads the request header on the server and `navigator` on the client, so no route loader is needed:
+`createIsomorphicFn` reads the request header on the server and `navigator` in the browser, so no route loader is needed:
 
 ```tsx
 // src/routes/__root.tsx
@@ -104,7 +103,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 }
 ```
 
-Call `useFormatForDisplay()` inside `'use client'` components. For Server Components, call `formatForDisplay` directly (see [Format outside a component](./formatting-display#format-outside-a-component)). Because calling `headers()` opts routes into dynamic rendering, see [Static and prerendered pages](#static-and-prerendered-pages) if a route must stay static.
+Call `useFormatForDisplay()` inside `'use client'` components. In Server Components, call `formatForDisplay` directly (see [Format outside a component](./formatting-display#format-outside-a-component)). Because calling `headers()` opts a route into dynamic rendering, see [Static and prerendered pages](#static-and-prerendered-pages) if a route must stay static.
 
 See the [Next.js example](../examples/useFormatForDisplay-nextjs).
 
@@ -166,9 +165,11 @@ export default function Shortcuts({ platform }: { platform: HotkeyPlatform }) {
 
 See the [Astro example](../examples/useFormatForDisplay-astro).
 
-### Render a label only in the browser
+### Static and prerendered pages
 
-To skip rendering labels during SSR, wrap the label component so it renders only after hydration:
+Pages built at compile time (prerendered TanStack Start or React Router routes, Next.js `output: 'export'`, and default static Astro pages) have no request headers. By default, `useFormatForDisplay` renders `'linux'` labels until hydration and then updates in the browser.
+
+If you prefer to hide labels until hydration instead of flashing `Ctrl+S` on macOS, wrap the label component in a client-only boundary:
 
 ```tsx
 'use client'
@@ -179,12 +180,18 @@ import type { Hotkey } from '@tanstack/react-hotkeys'
 
 const subscribe = () => () => {}
 
-function ClientOnly({ children, fallback = null }: { children: React.ReactNode; fallback?: React.ReactNode }) {
+function ClientOnly({
+  children,
+  fallback = null,
+}: {
+  children: React.ReactNode
+  fallback?: React.ReactNode
+}) {
   const hydrated = useSyncExternalStore(subscribe, () => true, () => false)
   return hydrated ? children : fallback
 }
 
-// Formats inside the client-only boundary rather than in the parent
+// Call useFormatForDisplay inside the child so it does not run during SSR
 function ShortcutLabel({ hotkey }: { hotkey: Hotkey }) {
   const formatForDisplay = useFormatForDisplay()
   return <kbd>{formatForDisplay(hotkey)}</kbd>
@@ -195,19 +202,11 @@ function ShortcutLabel({ hotkey }: { hotkey: Hotkey }) {
 </ClientOnly>
 ```
 
-Make sure `useFormatForDisplay()` runs *inside* the child component. Otherwise the parent already formatted it on the server. Built-in helpers like TanStack Router's `<ClientOnly>`, `next/dynamic` with `ssr: false`, and Astro's `client:only="react"` work the same way. Give the `fallback` a fixed width placeholder to prevent layout shift.
-
-### Static and prerendered pages
-
-Pages generated at build time, including prerendered TanStack Start or React Router routes, Next.js `output: 'export'`, and default static Astro pages, have no request headers. Without a `platform`, `useFormatForDisplay` shows `'linux'` labels until hydration and switches on the client. To hide labels until hydration, wrap them in a client-only component as shown above.
-
-### Development warning
-
-In development, formatting a label on the server without a `platform` logs a one-time warning so you catch the `'linux'` fallback even if you develop on Linux. The check is stripped from production builds.
+Make sure `useFormatForDisplay()` runs *inside* the child component rather than in the parent. Built-in helpers like TanStack Router's `<ClientOnly>`, `next/dynamic` with `ssr: false`, and Astro's `client:only="react"` work the same way. Give the `fallback` a fixed-width placeholder to avoid layout shift.
 
 ## App hotkeys with Server Components
 
-In React Server Component frameworks like the Next.js App Router, passing `appHotkeys` from a Server Component directly into `HotkeysProvider` won't initialize the client app-hotkeys store, because `defineAppHotkeys` only ran on the server.
+In React Server Component frameworks such as the Next.js App Router, passing `appHotkeys` from a Server Component directly into `HotkeysProvider` does not initialize the client app-hotkeys store because `defineAppHotkeys` only executed on the server.
 
 Render `AppHotkeysProvider` instead. It accepts the same props and initializes the client store automatically:
 
@@ -228,4 +227,4 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 }
 ```
 
-`AppHotkeysProvider` also accepts saved `customHotkeys` from cookies or a database. Because functions can't cross the server and client boundary, render the provider from a `'use client'` module that imports the declarations if you pass `onCustomHotkeysChange` or functions inside `meta`.
+`AppHotkeysProvider` also accepts saved `customHotkeys` loaded from cookies or a database. Because functions cannot cross the server/client boundary, render the provider from a `'use client'` module if you pass `onCustomHotkeysChange` or functions inside `meta`.

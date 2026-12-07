@@ -1,30 +1,85 @@
 ---
 title: Choosing Valid Hotkeys in Ember
 id: choosing-valid-hotkeys
-description: Why TanStack Hotkeys rejects some hotkey strings, such as Shift+/, what to write instead, and which shortcuts the browser or operating system takes before your Ember app sees them.
+description: How to pick keyboard shortcuts that work reliably across operating systems, browsers, and international keyboards in Ember, why TypeScript and Glint reject Shift with symbols, and which chords browsers reserve.
 ---
 
-You write a hotkey on your keyboard, and your users press it on theirs. Their keyboard can have another layout, another operating system, and another browser, and each of those can change what a key press means. A shortcut that works on your machine can fire on the wrong key for a German user, or never fire for someone on a Mac.
+You write a hotkey on your keyboard, and your users press it on theirs. Their keyboard can have a different layout, operating system, and browser, and each of those can change what a keypress produces. A shortcut that feels natural on your machine can trigger the wrong action for a German user, or fail to fire at all on a Mac.
 
-TanStack Hotkeys absorbs most of these differences at runtime. A few it can't, because the hotkey string itself means more than one thing. For those, the types reject the string while you write it, so you find out in your editor and not from a bug report. This guide explains why those strings are rejected and what to write instead. It also covers the shortcuts no string can fix, because the browser or the operating system handles them before your app does.
+TanStack Hotkeys absorbs most layout and platform differences at runtime. A few it cannot, either because the string itself is ambiguous across layouts or because the browser or OS claims the key before your app sees it. This guide covers how to choose reliable shortcuts and why TypeScript and Glint reject certain spellings.
+
+## Quick rules for reliable shortcuts
+
+When picking shortcuts for a new app, five habits avoid almost every cross-platform surprise:
+
+- **Use `Mod` with letters or digits for core actions.** Chords like `Mod+S`, `Mod+K`, `Mod+Shift+K`, and `Mod+1` work across Windows, macOS, Linux, and international layouts.
+- **Write the symbol directly instead of `Shift+symbol`.** Write `'?'` instead of `'Shift+/'`, and `'_'` instead of `'Shift+-'`.
+- **Use physical codes only when position matters.** Bindings like `[KeyW]` or `Shift+[Slash]` follow physical key placement for games and canvas tools, not printed characters.
+- **Stay clear of browser tab and OS shortcuts.** Chords like `Mod+W`, `Mod+T`, `Mod+N`, and `Control+Tab` belong to the browser in normal tabs.
+- **Use platform overrides and `alternates` when one binding cannot cover every OS or layout.** Give a platform its own shortcut or supply fallback `alternates` instead of forcing every user onto a lowest-common-denominator key. See [Platform-specific hotkeys and alternates](./hotkeys#platform-specific-hotkeys-and-alternates).
+
+## Shortcuts the browser or OS takes first
+
+Some chords never reach your web page. The browser or operating system intercepts them first, so your handler never runs and the user gets the built-in action instead.
+
+TypeScript deliberately still accepts these chords. The same shortcut that a browser tab reserves can be completely free in an installed PWA window, in fullscreen mode, or in Electron. The types cannot know where your app runs, so they leave the choice to you.
+
+### Browser tab shortcuts
+
+In a normal browser tab, avoid relying on tab and window management shortcuts. Chrome reserves all of these in regular tabs, and Firefox and Safari reserve most of them as well:
+
+| Chord | Browser action | Notes |
+| --- | --- | --- |
+| `Mod+W` | Close tab | Reserved across browsers |
+| `Mod+T` | New tab | Reserved across browsers |
+| `Mod+N` | New window | Reserved across browsers |
+| `Mod+Shift+W` | Close window | Reserved in Chrome and Firefox |
+| `Mod+Shift+T` | Reopen closed tab | Reserved in Chrome |
+| `Mod+Shift+N` | New private window | Reserved in Chrome |
+| `Control+Tab`, `Control+Shift+Tab` | Next and previous tab | Reserved across browsers |
+| `Control+PageUp`, `Control+PageDown` | Next and previous tab (Windows/Linux) | Reserved in Chrome |
+| `Mod+Q` | Quit app (macOS) | Reserved in Chrome and Safari on macOS |
+
+In an installed web app (PWA) window, Chrome releases these shortcuts, and in fullscreen mode it keeps only the keys that exit fullscreen. If your app runs in a normal browser tab, choose different chords.
+
+### Operating system shortcuts
+
+Each operating system also reserves a handful of chords globally:
+
+- **Windows:** `Control+Alt+Delete` and most shortcuts using the Windows key (`Meta`), such as `Windows+L`.
+- **macOS:** `Command+Tab`, `Command+Space`, and `Command+Option+Escape`.
+- **Linux:** `Control+Alt+F1` through `F12` (virtual terminals), plus desktop shortcuts on the Super key (such as in GNOME).
+
+Because users can customize system shortcuts, no list is exhaustive. Prefer `Mod`, `Shift`, and `Alt` chords over `Meta` chords, which Windows largely reserves. When a chord is only reserved on one OS (such as `Mod+Q` on macOS), or when operating systems expect different native shortcuts, pass a [platform hotkey object](./hotkeys#give-each-platform-its-own-hotkey) to give that OS its own binding:
+
+```hbs
+{{useHotkey (hash default='Mod+Q' mac='Control+Q') this.toggleQuickActions}}
+```
+
+### Combinations that cannot fire on some layouts
+
+Two modifier combinations collide with character input on certain platforms:
+
+- **macOS `Option` with a shifted symbol:** On a US Mac, `Option+Shift+/` types `¿` rather than `?`, so `Alt+?` and `Mod+Alt+?` never fire there. Use a physical code (`Alt+Shift+[Slash]`) or a letter instead.
+- **`Control+Alt` on Windows layouts with `AltGr`:** Windows treats `Control+Alt` as `AltGr`. On a German keyboard, `Control+Alt+Q` types `@`, so a `Control+Alt+Q` binding never fires while an `@` binding does.
 
 ## Why `Shift+/` is a type error
 
-Say you want `?` to open a help dialog. On a US keyboard you type `?` with Shift and the `/` key, so you write down what you press:
+Suppose you want `?` to open a help dialog. On a US keyboard you press Shift and `/`, so it is tempting to write:
 
 ```hbs
 {{! Type error }}
 {{useHotkey 'Shift+/' this.openHelp}}
 ```
 
-TypeScript rejects it. That can feel strict, since the string looks reasonable and would work on your keyboard. The problem shows up on other keyboards.
+TypeScript and Glint reject it. That can feel strict when the string looks obvious on a US keyboard, but the ambiguity shows up immediately on other layouts.
 
-A hotkey string names characters, and layouts put `/` and `?` on different keys. On a German keyboard, `/` is Shift+7 and `?` is Shift+ß. There, `Shift+/` can be read two ways:
+Hotkey strings name characters, and keyboards put `/` and `?` on different keys. On a German keyboard, `/` is `Shift+7` and `?` is `Shift+ß`. There, `'Shift+/'` has two competing meanings:
 
-- You meant `?`, the character that US Shift+/ types. The library reads it that way, so German Shift+ß fires it.
-- The string also says "Shift and `/`", and German Shift+7 is exactly that. So a German user who types a plain `/` fires it too.
+- You meant `?`, the character that US `Shift+/` produces (German `Shift+ß`).
+- You literally meant "Shift and `/`", which is what German `Shift+7` produces when a user types a plain `/`.
 
-If your app binds `/` to search as well, that German user gets your help dialog instead of search, because an exact Shift match ranks above `/`. The library can't tell which reading you meant. Only you know that, so the types ask you to say it.
+If your app also binds `/` to search, a German user typing `/` triggers your help dialog instead of search because an exact `Shift` match ranks above `/`. Only you know whether you wanted the character `?` or the physical key next to right Shift, so the types ask you to be explicit.
 
 When you mean the character, write the character:
 
@@ -38,109 +93,69 @@ export default class Help extends Component {
   }
 
   <template>
-    {{! Fires on whatever key types `?` on the user's layout }}
+    {{! Fires on whatever key types `?` on the user's keyboard }}
     {{useHotkey '?' this.openHelp}}
   </template>
 }
 ```
 
-`?` means the same thing on every layout. It fires on Shift+/ on a US keyboard and on Shift+ß on a German one, and the matcher takes care of the Shift the user needs to type it.
+`'?'` means the same thing everywhere: it fires on `Shift+/` on a US keyboard and `Shift+ß` on a German keyboard, and the matcher handles the `Shift` needed to type it.
 
-When you mean the key's position, name the physical key. `Shift+[Slash]` is Shift with the key that US keyboards label `/`, whatever that key types on the user's layout.
+When you mean the key's physical position instead, name the physical key: `Shift+[Slash]` always targets the key in the US `/` slot, whatever character it prints.
 
-### Why letters and digits keep Shift
+### Why letters and digits keep `Shift`
 
-Shift changes a letter's case, not which letter it is. `Shift+K` names the same key on every layout, so the types allow it. The Shift matters there too: `K` and `Shift+K` are two different shortcuts.
+`Shift` only changes a letter's case, never which letter it is, so `Shift+K` names the same key on every layout (`K` and `Shift+K` remain two distinct shortcuts).
 
-Digits are safe for another reason. The matcher reads the digit row by position, so `Shift+1` fires on the key that types `1` on every layout. That includes French AZERTY, where the key types `&` without Shift.
+Digits are safe because the matcher reads the digit row by position, so `Shift+1` always matches the `1` key even on French AZERTY (where that key types `&` unshifted).
 
-A symbol gets neither guarantee. Which symbol Shift adds to a key is up to the layout.
+Symbols have neither guarantee because every layout pairs different shifted symbols onto each punctuation key.
 
-### What can follow Shift
+### What can follow `Shift`
 
-After `Shift`, with or without other modifiers, a hotkey string takes a letter, a digit, a named key such as `Tab`, or a physical code such as `[Slash]`. A symbol after Shift is a type error:
+After `Shift` (with or without other modifiers), TypeScript allows a letter, a digit, a named key (`Tab`, `Enter`), or a physical code (`[Slash]`). Any symbol after `Shift` is a type error:
 
 ```hbs
-{{! Type error }}
-{{useHotkey 'Shift+/' this.openHelp}}
-
-{{! OK }}
-{{useHotkey '?' this.openHelp}}
-
-{{! OK, fires on Control+Shift+/ on a US keyboard }}
-{{useHotkey 'Control+?' this.openHelp}}
-
-{{! OK, the physical key }}
-{{useHotkey 'Shift+[Slash]' this.openHelp}}
-
-{{! Type error }}
-{{useHotkey 'Mod+Shift+/' this.openHelp}}
-
-{{! OK }}
-{{useHotkey 'Mod+?' this.openHelp}}
+{{useHotkey 'Shift+/' this.openHelp}} {{! Type error }}
+{{useHotkey '?' this.openHelp}} {{! OK }}
+{{useHotkey 'Control+?' this.openHelp}} {{! OK (Control+Shift+/ on US) }}
+{{useHotkey 'Shift+[Slash]' this.openHelp}} {{! OK (physical key) }}
+{{useHotkey 'Mod+Shift+/' this.openHelp}} {{! Type error }}
+{{useHotkey 'Mod+?' this.openHelp}} {{! OK }}
 ```
 
-The same rule covers letters from [registered keyboard layouts](./keyboard-layouts): `Shift+Ä` is allowed, and `Shift+§` is a type error.
+The same rule applies to letters from [registered keyboard layouts](./keyboard-layouts): `Shift+Ä` is valid, while `Shift+§` is a type error. Glint checks hotkeys inside templates too, so `ember-tsc` reports these errors in `.gts` files.
 
-The rule lives only in the types. A string from storage or user settings, such as a saved `'Shift+/'`, still matches as it did before, so shortcuts your users already saved keep working.
+This check lives purely in the types. Strings loaded from saved user preferences (such as an existing `'Shift+/'`) still match at runtime so saved user shortcuts do not break.
 
-Glint checks hotkeys in templates too, so `ember-tsc` reports these errors in `.gts` files.
+## Why `Mod` with a symbol misses some Macs
 
-## Mod with a symbol doesn't reach every Mac
+`Mod+?` represents `Control+Shift+/` on Windows and `Command+Shift+/` on macOS. On Windows and Linux it works across layouts, but macOS is less predictable.
 
-`Mod+?` is how you write Control+Shift+/ on Windows and Command+Shift+/ on macOS. On Windows and Linux it fires on every layout. macOS is less predictable.
+When `Command` is held, macOS browsers report a different character for some shifted punctuation keys than the one they normally type. `Command+Shift` on the key that types `?` reports `/` on German and Dvorak, `'` on Spanish, and `+` on Swedish. As a result, `Mod+?` works on US, UK, French, and Italian Macs, but not on German, Dvorak, Spanish, or Swedish Macs.
 
-With Command held, macOS reports a different character for some keys than the one they type. Command+Shift on the key that types `?` reports `/` on German and Dvorak, `'` on Spanish, and `+` on Swedish. So `Mod+?` doesn't fire on those Mac layouts, while it does on US, UK, French, and Italian Macs.
+No single symbol spelling covers every Mac layout under `Command`. You have three ways to handle this:
 
-No symbol spelling covers that press on every Mac layout. When a shortcut has to work for everyone, such as the one that opens your command palette, give it a letter or a digit, such as `Mod+Shift+K` or `Mod+Shift+1`. To bind a key by position, use its physical code, such as `Mod+Shift+[Slash]`.
+- **Use a letter, digit, or physical code everywhere** (such as `Mod+Shift+K`, `Mod+Shift+1`, or `Mod+Shift+[Slash]`) for critical shortcuts like opening a command palette.
+- **Give macOS its own override** with a [platform hotkey object](./hotkeys#give-each-platform-its-own-hotkey) while keeping `Mod+?` on Windows and Linux.
+- **Add fallback [`alternates`](./hotkeys#add-more-hotkeys-for-one-action)** so users on affected Mac layouts still have a working shortcut alongside the primary binding:
 
-[Keys match the character the user types](../../../guides/sensible-defaults.md#keys-match-the-character-the-user-types) has the details of how Command changes the reported key.
+```hbs
+{{! Keep Mod+? on Windows/Linux, and use a letter chord on macOS }}
+{{useHotkey (hash default='Mod+?' mac='Mod+Shift+H') this.openHelp}}
 
-## Replace a Shift string you already wrote
+{{! Or keep Mod+? primary and add alternates that work on every Mac layout }}
+{{useHotkey
+  (hash default='Mod+?' alternates=(array 'Mod+Shift+H' '?'))
+  this.openHelp
+}}
+```
 
-When existing code has `Shift+` with a symbol, the right replacement depends on the keyboard it was written on, because whoever wrote it wrote what their keyboard typed. `Shift+,` types `<` on a US keyboard, `;` on a German one, and `?` on a French one. Find the string in the first column, then take the replacement from the column for the layout it was written on:
+See [Key Matching & Layouts](../../../guides/key-matching-and-layouts.md#macos-cmdshiftsymbol-quirks) for the full mechanics.
 
-| Ambiguous | US QWERTY | German | French AZERTY |
-| --- | --- | --- | --- |
-| `` Shift+` `` | `~` | `` ` `` | `` ` `` |
-| `Shift+-` | `_` | `_` | `Shift+6` |
-| `Shift+=` | `+` | `=` | `+` |
-| `Shift+[` | `{` | `[` | `[` |
-| `Shift+]` | `}` | `]` | `]` |
-| `Shift+\` | `\|` | `\` | `\` |
-| `Shift+;` | `:` | `;` | `.` |
-| `Shift+'` | `"` | `'` | `Shift+4` |
-| `Shift+,` | `<` | `;` | `?` |
-| `Shift+.` | `>` | `:` | `.` |
-| `Shift+/` | `?` | `/` | `/` |
-| `Shift+_` | `_` | `_` | `Shift+8` |
-| `Shift++` | `+` | `*` | `+` |
-| `Shift+:` | `:` | `:` | `/` |
-| `Shift+"` | `"` | `"` | `Shift+3` |
-| `Shift+<` | `<` | `>` | `>` |
-| `Shift+!` | `!` | `!` | `§` |
-| `Shift+#` | `#` | `'` | `#` |
-| `Shift+$` | `$` | `$` | `£` |
-| `Shift+&` | `&` | `&` | `Shift+1` |
-| `Shift+*` | `*` | `*` | `Shift+[Backslash]` |
-| `Shift+(` | `(` | `(` | `Shift+5` |
-| `Shift+)` | `)` | `)` | `°` |
+## Physical codes name a physical key, not a character
 
-Each cell is what Shift and that key type on that layout. When the layout has no key that types the symbol without Shift, the replacement is the symbol itself. German `/` is Shift+7, so a German developer who wrote `Shift+/` meant `/`. Where Shift types a digit, as on the French digit row, the cell keeps Shift. A digit names its key by position, so `1` alone would also fire on the `&` that key types without Shift.
-
-A few more rules for reading the table:
-
-- The table leaves out strings whose replacement is the same symbol on all three layouts, such as `Shift+?` and `Shift+@`. Write the symbol: `?` or `@`.
-- With other modifiers, keep them and use the same replacement. On a US keyboard, `Control+Shift+/` becomes `Control+?`, and `Mod+Shift+/` becomes `Mod+?`.
-- Some replacements, such as French `§`, `£`, and `°`, aren't US symbols. To write them, register the layout's key set, as [Keyboard layouts](./keyboard-layouts) explains.
-- French `µ` isn't in `FrenchKeys`, so its cell names the key by position instead.
-- The German and French columns use the Windows layouts. The Mac layouts place some symbols differently.
-
-To keep a key's position instead of its character, use Shift with the key's physical code, such as `Shift+[Slash]`.
-
-## Physical codes name a key, not a character
-
-Use a physical code when the key's position matters more than its label, such as keys arranged in a row for a game or a drawing tool. The catch is the label. On other layouts the key types something else, so a hint that shows the US symbol can be wrong for those users. Shift and these codes type:
+Use a physical code when keyboard geometry matters more than key legends, such as WASD movement or a row of tool buttons. The trade-off is display labels: on another layout the same physical slot prints a different character.
 
 | Physical code | US QWERTY | US Dvorak | German |
 | --- | --- | --- | --- |
@@ -156,60 +171,17 @@ Use a physical code when the key's position matters more than its label, such as
 | `Shift+[Period]` | `>` | `V` | `:` |
 | `Shift+[Slash]` | `?` | `Z` | `_` |
 
-When you pass a layout map, [`formatForDisplay`](./formatting-display) labels a physical code with the key's character on the user's layout. On a German keyboard, `Shift+[Slash]` shows as `Shift+-`. Without a layout map, which only Chromium browsers provide, the label is the US character for that position.
-
-## Some shortcuts belong to the browser or the operating system
-
-Some chords never reach your page. The browser or the operating system handles them first, so your handler doesn't run, and the user gets the browser's action instead.
-
-The types still accept these chords, and that's deliberate. The same chord can be free in an installed web app, in fullscreen, or in Electron. The types can't know where your app runs, but you do.
-
-### Browser tab shortcuts
-
-In a normal browser tab, these chords open, close, or switch tabs and windows. Chrome reserves them. The Firefox and Safari columns come from their source and bug reports, so treat a blank cell as unconfirmed, not as free:
-
-| Chord | Action | Chrome | Firefox | Safari |
-| --- | --- | --- | --- | --- |
-| `Mod+W` | Close tab | Reserved | Reserved | Reported reserved |
-| `Mod+T` | New tab | Reserved | Reserved | Reported reserved |
-| `Mod+N` | New window | Reserved | Reserved | Reported reserved |
-| `Mod+Shift+W` | Close window | Reserved | Reserved | |
-| `Mod+Shift+T` | Reopen closed tab | Reserved | | |
-| `Mod+Shift+N` | New private window | Reserved | | |
-| `Control+Tab`, `Control+Shift+Tab` | Next and previous tab | Reserved | Reported reserved | Reported reserved |
-| `Control+PageUp`, `Control+PageDown` | Next and previous tab, Windows and Linux | Reserved | | |
-| `Mod+Q` | Quit, macOS | Reserved | Not reserved | Reported reserved |
-
-Chrome reserves none of these in an installed web app window, and in fullscreen it keeps only the keys that leave fullscreen. If your app runs in a browser tab, pick other chords for its own actions.
-
-### Operating system shortcuts
-
-Each operating system keeps a few chords for itself. A chord is lost only on the system that keeps it:
-
-- **Windows.** Control+Alt+Delete, and most chords with the Windows key (`Meta`), such as Windows+L.
-- **macOS.** Command+Tab, Command+Space, and Command+Option+Escape.
-- **Linux.** Control+Alt+F1 through F12 switch to another virtual terminal. Desktops such as GNOME also take many chords with the Super key.
-
-Users can change many of these, so no list is complete. Prefer `Mod`, `Shift`, and `Alt` chords over `Meta` chords, which Windows mostly keeps.
-
-### Chords that can't fire on some layouts
-
-A few chords type a character the hotkey doesn't name, so they never fire on some layouts:
-
-- **Option with a shifted symbol on a US Mac.** Option+Shift+/ types `¿`, not `?`, so `Alt+?` and `Mod+Alt+?` never fire on a US Mac. Use the physical code instead, such as `Alt+Shift+[Slash]`.
-- **Control+Alt on layouts with AltGr.** Windows treats Control+Alt as AltGr. On a German keyboard, Control+Alt+Q types `@`, so `Control+Alt+Q` never fires, and an `@` binding does.
+In Chromium browsers (or when you pass a `layoutMap`), [`useFormatForDisplay`](./formatting-display) translates physical codes into the character printed on the user's keyboard (so `Shift+[Slash]` displays as `Shift+-` on a German keyboard). Firefox and Safari fall back to the US label.
 
 ## Let users choose their own shortcuts
 
-The most reliable shortcut is often the one a user picks on their own keyboard. The [hotkey recorder](./custom-hotkey-recording) follows the rules in this guide for you:
+Often the most reliable shortcut is the one a user chooses on their own keyboard. The [hotkey recorder](./custom-hotkey-recording) follows all of the rules in this guide automatically:
 
-- It records only presses that reach the page, so in a browser tab it never records the browser and operating system chords above.
-- It never writes Shift with a symbol. By default, Shift+/ records `?`, and German Shift+7 records `/`. With `recordBy: 'code'`, it records the physical key instead, such as `Shift+[Slash]`.
-- On a Mac with Command held, off the key's US position, the browser may not report the symbol the user typed. There the recorder records the key's physical code: Dvorak Command+Shift+/ records `Mod+Shift+[BracketLeft]`. Where macOS reports a symbol only when Shift typed it, such as `?`, the recorder keeps the symbol: French Command+Shift on the `?` key records `Mod+?`.
+- It only captures presses that actually reach the page, so browser-reserved chords are skipped naturally in browser tabs.
+- It never outputs `Shift` with a symbol (`Shift+/` records as `?`, German `Shift+7` records as `/`, or physical codes under `recordBy: 'code'`).
+- On macOS, when `Command+Shift` on a non-US layout hides the shifted symbol, the recorder falls back to the physical code so the binding still fires when pressed again.
 
-A recorded hotkey can still fail on another machine. `Alt+F4` recorded on a Mac closes the window on Windows. See [Save hotkeys that work on another platform](./custom-hotkey-recording#save-hotkeys-that-work-on-another-platform) to keep synced hotkeys portable.
-
-To reject chords you don't want, such as the browser tab shortcuts in an Electron app that also ships to the web, return an error from `validate`:
+If your app syncs custom shortcuts across machines, see [Keep recorded shortcuts portable across platforms](./custom-hotkey-recording#keep-recorded-shortcuts-portable-across-platforms). You can also reject specific chords (such as browser tab shortcuts in an Electron app that also ships on the web) with `validate`:
 
 ```gts
 import Component from '@glimmer/component'
@@ -237,9 +209,47 @@ export default class ShortcutInput extends Component<ShortcutInputSignature> {
   })
 
   <template>
-    <button type='button' {{on 'click' this.recorder.startRecording}}>
+    <button type="button" {{on 'click' this.recorder.startRecording}}>
       Record a shortcut
     </button>
   </template>
 }
 ```
+
+## Appendix: Migrating existing `Shift+symbol` strings
+
+If you are updating existing code that wrote `Shift+` with a symbol, the right replacement depends on the layout the author used when writing it. For instance, `Shift+,` types `<` on US QWERTY, `;` on German, and `?` on French AZERTY. Look up the old string in the first column and pick the replacement from the layout it was authored on:
+
+| Ambiguous | US QWERTY | German (Windows) | French AZERTY (Windows) |
+| --- | --- | --- | --- |
+| `` Shift+` `` | `~` | `` ` `` | `` ` `` |
+| `Shift+-` | `_` | `_` | `Shift+6` |
+| `Shift+=` | `+` | `=` | `+` |
+| `Shift+[` | `{` | `[` | `[` |
+| `Shift+]` | `}` | `]` | `]` |
+| `Shift+\` | `\|` | `\` | `\` |
+| `Shift+;` | `:` | `;` | `.` |
+| `Shift+'` | `"` | `'` | `Shift+4` |
+| `Shift+,` | `<` | `;` | `?` |
+| `Shift+.` | `>` | `:` | `.` |
+| `Shift+/` | `?` | `/` | `/` |
+| `Shift+_` | `_` | `_` | `Shift+8` |
+| `Shift++` | `+` | `*` | `+` |
+| `Shift+:` | `:` | `:` | `/` |
+| `Shift+"` | `"` | `"` | `Shift+3` |
+| `Shift+<` | `<` | `>` | `>` |
+| `Shift+!` | `!` | `!` | `§` |
+| `Shift+#` | `#` | `'` | `#` |
+| `Shift+$` | `$` | `$` | `£` |
+| `Shift+&` | `&` | `&` | `Shift+1` |
+| `Shift+*` | `*` | `*` | `Shift+[Backslash]` |
+| `Shift+(` | `(` | `(` | `Shift+5` |
+| `Shift+)` | `)` | `)` | `°` |
+
+Reading the table:
+
+- Strings whose replacement is identical on all three layouts (such as `Shift+?` or `Shift+@`) are omitted. Write the symbol directly (`?` or `@`).
+- Keep any additional modifiers: on US QWERTY, `Mod+Shift+/` becomes `Mod+?`.
+- Where `Shift` types a digit (such as on the French AZERTY digit row), keep `Shift` so `1` does not also fire on `&`.
+- Non-US symbols like `§`, `£`, and `°` require registering the corresponding layout set in [Keyboard Layouts](./keyboard-layouts). (On French AZERTY, `Shift+*` types `µ`, which is mapped by physical position `Shift+[Backslash]`.)
+- If you meant the physical key position rather than the character, use `Shift` with the physical code (such as `Shift+[Slash]`).

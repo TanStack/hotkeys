@@ -25,6 +25,7 @@ sources:
   - src/createAppHotkeys.ts
   - TanStack/hotkeys:docs/framework/alpine/quick-start.md
   - TanStack/hotkeys:docs/framework/alpine/guides/app-hotkeys.md
+  - TanStack/hotkeys:docs/framework/alpine/guides/custom-hotkeys.md
 requires:
   - '@tanstack/hotkeys#hotkeys-core'
 ---

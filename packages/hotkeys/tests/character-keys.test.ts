@@ -106,6 +106,38 @@ describe('suspendCharacterKeys', () => {
     expect(k).toHaveBeenCalledTimes(1)
   })
 
+  it('stops Shift chords and shifted symbols, which still type a character', () => {
+    const manager = HotkeyManager.getInstance()
+    const shiftK = vi.fn()
+    const help = vi.fn()
+    manager.register('Shift+K', shiftK, options)
+    manager.register('?', help, options)
+
+    const release = manager.suspendCharacterKeys()
+    press('K', 'KeyK', { shiftKey: true })
+    press('?', 'Slash', { shiftKey: true })
+    expect([shiftK.mock.calls.length, help.mock.calls.length]).toEqual([0, 0])
+
+    // The same presses fire once character keys resume.
+    release()
+    press('K', 'KeyK', { shiftKey: true })
+    press('?', 'Slash', { shiftKey: true })
+    expect([shiftK.mock.calls.length, help.mock.calls.length]).toEqual([1, 1])
+  })
+
+  it('keeps Shift chords on keys that type nothing', () => {
+    const manager = HotkeyManager.getInstance()
+    const menu = vi.fn()
+    const handle = manager.register('Shift+F10', menu, options)
+    manager.suspendCharacterKeys()
+    press('F10', 'F10', { shiftKey: true })
+    expect(menu).toHaveBeenCalledTimes(1)
+    expect(
+      toHotkeyRegistrationView(manager.registrations.state.get(handle.id)!)
+        .status,
+    ).toBe('active')
+  })
+
   it('reports suspended character-key hotkeys as suspended', () => {
     const manager = HotkeyManager.getInstance()
     const handle = manager.register('K', () => {}, options)

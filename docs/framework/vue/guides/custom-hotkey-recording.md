@@ -1,14 +1,14 @@
 ---
 title: Record Custom Hotkeys with useHotkeyRecorder in Vue
 id: custom-hotkey-recording
-description: Let users choose their own keyboard shortcuts in Vue by pressing the keys they want, with validation, conflict checks, and sequences.
+description: Let users choose their own keyboard shortcuts in Vue by pressing the keys they want, with validation, conflict checks, and multi-step sequences.
 redirect_from:
   - framework/vue/guides/hotkey-recording
 ---
 
-`useHotkeyRecorder` lets users customize a shortcut by pressing the keys directly, like the shortcut settings in an IDE or an operating system. It's only needed when users can rebind shortcuts. Pair it with [App Hotkeys](./app-hotkeys) to validate, persist, and list customized bindings app-wide.
+`useHotkeyRecorder` lets users customize a shortcut by pressing keys directly, just like an IDE or operating system settings panel. You only need it when your app supports user-customizable shortcuts. Pair it with [App (Global) Hotkeys](./app-hotkeys) and [Custom (User) Hotkeys](./custom-hotkeys) to validate, persist, and display customized bindings across your entire app.
 
-While any recorder is listening, registered hotkeys pause automatically so pressing `Mod+S` to record it doesn't also trigger Save.
+While a recorder is listening, registered hotkeys pause automatically so pressing `Mod+S` to bind it does not also trigger Save. Components cached by `<KeepAlive>` also stop recording automatically while deactivated.
 
 ## Record a chord
 
@@ -39,37 +39,40 @@ const { isRecording, recordedHotkey, startRecording, cancelRecording } =
 </template>
 ```
 
-With the default `recordBy: 'auto'`, the recorder outputs portable strings, written like a hand-typed string. Command+S on macOS and Control+S on Windows and Linux both record `Mod+S`. It records what the press typed, such as `?` for Shift+/ and `Mod+1` for AZERTY Ctrl+&. For the few presses whose character the browser reports differently by platform, it falls back to physical bracketed codes, such as `Alt+[Slash]` for macOS Option+/. A recorded character such as `@` fires wherever the layout types it, which can be a different key. See [Recording captures what the user pressed](../../../guides/sensible-defaults.md#recording-captures-what-the-user-pressed) for the full rules. Set `recordBy: 'code'` to always record the physical key, or `recordBy: 'key'` to record the typed character. Pass the result straight to `useHotkey`, and label it with `useFormatForDisplay`.
+With the default `recordBy: 'auto'`, the recorder outputs portable hotkey strings just like you write by hand: `Mod+S` for Command+S on macOS or Control+S on Windows and Linux, `?` for `Shift+/`, and `Mod+1` for AZERTY `Ctrl+&`. When a browser reports characters inconsistently across platforms (such as macOS `Option+/` or non-Latin layouts), it falls back to physical bracketed codes (`Alt+[Slash]`) so the saved shortcut still fires reliably.
 
-The composable returns the recorder's state and controls. State members are readonly refs, so destructure them at the top level of `<script setup>` for templates to unwrap them, or read `.value`:
+You can switch modes when your app needs different behavior: pass `recordBy: 'code'` to always record physical positions (ideal for games) or `recordBy: 'key'` to always record typed characters.
 
-| Member | Description |
+State members (`isRecording`, `steps`, `recordedHotkey`) are readonly refs, so destructure them at the top level of `<script setup>` for templates to unwrap them automatically, or access `.value` in script:
+
+| Property or method | Description |
 | --- | --- |
-| `isRecording` | Whether the recorder is currently listening |
-| `steps` | Chords captured so far during a sequence recording |
-| `recordedHotkey` | Last committed hotkey, or `null` after cancel or clear |
+| `isRecording` | Readonly ref indicating whether the recorder is currently listening |
+| `steps` | Readonly ref of chords captured so far while recording a sequence |
+| `recordedHotkey` | Readonly ref of last committed hotkey. It is `null` while recording, after a stop or clear, and after a cancelled recording |
 | `startRecording()` | Starts listening |
-| `stopRecording()` | Stops listening without triggering `onRecord` or `onCancel` |
+| `stopRecording()` | Stops listening without calling `onRecord` or `onCancel` |
 | `cancelRecording()` | Stops listening and calls `onCancel` |
 | `commitRecording()` | Commits the current `steps` immediately |
 
 ## Record a sequence
 
-Set `maxSteps: Infinity` to capture multi-step sequences. Each chord appends a step, and the recording commits when the user presses `Enter` or, when `idleTimeoutMs` is configured, stops typing for that duration:
+Set `maxSteps: Infinity` to capture multi-step sequences. Each chord appends to `steps`, and the recording commits when the user presses `Enter` (or stops typing for `idleTimeoutMs`, if configured):
 
 ```vue
 <script setup lang="ts">
 import { useFormatForDisplay, useHotkeyRecorder } from '@tanstack/vue-hotkeys'
 
 const formatForDisplay = useFormatForDisplay()
-const { isRecording, steps, recordedHotkey, startRecording } = useHotkeyRecorder({
-  maxSteps: Infinity,
-  onRecord: (hotkey) => console.log('Recorded:', hotkey), // 'Mod+S' or ['G', 'G']
-})
+const { isRecording, steps, recordedHotkey, startRecording, cancelRecording } =
+  useHotkeyRecorder({
+    maxSteps: Infinity,
+    onRecord: (hotkey) => console.log('Recorded:', hotkey), // 'Mod+S' or ['G', 'G']
+  })
 </script>
 
 <template>
-  <button @click="startRecording">
+  <button @click="isRecording ? cancelRecording() : startRecording()">
     {{
       isRecording
         ? formatForDisplay(steps) || 'Press chords, then Enter...'
@@ -81,71 +84,42 @@ const { isRecording, steps, recordedHotkey, startRecording } = useHotkeyRecorder
 </template>
 ```
 
-If the user commits after a single chord, `useHotkeyRecorder` simplifies it to a chord string instead of a one-element array, so the result can always go straight to `useHotkey`. With `maxSteps: Infinity`, `onRecord` and `validate` receive a `Hotkey`, which is a chord or a sequence. See [Sequences](./sequences) for how sequences match.
-
-Options can also be a ref or getter, such as `useHotkeyRecorder(() => ({ maxSteps: Infinity, recordBy: mode.value, onRecord }))`, so the recorder follows reactive state.
+If the user commits after a single chord, the recorder simplifies it to a chord string rather than a one-element array. With `maxSteps: Infinity`, `onRecord` and `validate` receive a `Hotkey` (`HotkeyChord | HotkeySequence`). Options also accept a ref or getter (such as `useHotkeyRecorder(() => ({ maxSteps: Infinity, recordBy: mode.value, onRecord }))`) so the recorder follows reactive state.
 
 ## Keys the recorder handles
 
 | Key | Behavior while recording |
 | --- | --- |
-| Standalone modifier, such as `Shift` or `Control` | Waits for a non-modifier key |
-| Key press, with or without modifiers | Captures a chord such as `Mod+S` or `F1` |
+| Standalone modifier (`Shift`, `Control`, `Alt`, `Meta`) | Waits for a non-modifier key |
+| Key press (with or without modifiers) | Captures a chord (`Mod+S`, `F1`) |
 | `Enter` | Commits a sequence. With `maxSteps: 1` or `commitKeys: 'none'`, records `Enter` instead. |
-| `Escape` | Cancels recording and calls `onCancel`. Escape with a modifier, such as `Shift+Escape`, is recorded instead, except in a text field with the default `ignoreInputs` |
-| `Tab` or `Shift+Tab` without `Control`, `Alt`, or `Meta` | Cancels and lets focus move normally, so keyboard users never get stuck on the recorder ([WCAG 2.1.2](https://www.w3.org/WAI/WCAG21/Understanding/no-keyboard-trap.html)). In a text field, `Tab` moves focus without cancelling. Set `recordTab: true` to record `Tab` instead, and show "Press Escape to cancel". |
-| `Backspace` or `Delete` without modifiers | Removes the last sequence step, or stops and calls `onClear` when empty |
+| `Escape` | Cancels recording and calls `onCancel`. Modified Escape (such as `Shift+Escape`) records as a shortcut. |
+| `Tab` or `Shift+Tab` (without `Control`, `Alt`, or `Meta`) | Cancels and moves focus normally so keyboard users are never trapped. In a text field, `Tab` moves focus without cancelling. Set `recordTab: true` to record `Tab` instead (and tell users to press Escape to cancel). |
+| `Backspace` or `Delete` (no modifiers) | Removes the last sequence step, or stops and calls `onClear` when empty |
 
-The recorder also cancels and calls `onCancel` when the window loses focus, such as when the user switches apps or tabs, opens browser devtools, or clicks into an iframe. Set `cancelOnBlur: false` to keep recording. While debugging with devtools open, Chrome's **Rendering > Emulate a focused page** setting keeps the page focused.
+A few built-in safeguards keep recording predictable:
 
-To record in another window, such as a Picture-in-Picture window that holds the recorder's button, pass that window or its document as `target`. The recorder reads `target` when recording starts, listens only in that window, and cancels when that window loses focus or closes. A closed window doesn't start recording.
-
-A click elsewhere on the page doesn't cancel, because the recorder doesn't know which element is your recorder. To cancel on a click outside it, listen for `pointerdown` while recording. Don't rely on the button's `blur` event: Safari and Firefox on macOS don't focus a button when it is clicked.
-
-```ts
-const button = ref<HTMLButtonElement | null>(null)
-const { isRecording, startRecording, cancelRecording } = useHotkeyRecorder({
-  onRecord,
-})
-
-watchEffect((onCleanup) => {
-  if (!isRecording.value) return
-  const onPointerDown = (event: PointerEvent) => {
-    if (!button.value?.contains(event.target as Node)) cancelRecording()
-  }
-  // The button's document, which can be a Picture-in-Picture window
-  const doc = button.value?.ownerDocument ?? document
-  doc.addEventListener('pointerdown', onPointerDown, true)
-  onCleanup(() => doc.removeEventListener('pointerdown', onPointerDown, true))
-})
-```
-
-```vue
-<button ref="button" @click="startRecording">
-  {{ isRecording ? 'Press keys...' : 'Record' }}
-</button>
-```
-
-Shortcuts that the browser or the operating system keeps, such as `Mod+T`, `Mod+N`, and `Mod+W` in Chrome or most `Win` shortcuts on Windows, never reach the page. The recorder can't see them, so it can't reject them either.
-
-Key auto-repeats and IME compositions never add steps. Typing inside other text fields passes through while recording, and `Escape` alone still cancels. Pass `ignoreInputs: false` to record inside inputs. `onClear` doesn't delete anything on its own, so decide in your callback whether clearing unbinds the shortcut or resets its default.
+- **Window blur cancels.** Switching apps or tabs, clicking into an iframe, or triggering an OS shortcut cancels recording and calls `onCancel` so the first key pressed upon returning is not captured by mistake. Set `cancelOnBlur: false` to keep recording across focus changes.
+- **Auto-repeat, IME, and text fields.** Key repeats and IME compositions never add steps. Typing inside other text inputs passes through while recording (`Escape` alone still cancels), unless you pass `ignoreInputs: false`.
+- **Browser and OS chords.** Shortcuts intercepted before they reach the page (such as `Mod+W`, `Mod+T`, `Mod+N`, or `Command+Tab`) never reach the recorder, so consider noting them next to your shortcut input.
+- **Clearing is up to you.** `onClear` does not delete state on its own; decide in your callback whether clearing unbinds the shortcut (`null`) or restores the default.
 
 ## Validate and check conflicts
 
-### Reject hotkeys you don't want
+### Custom validation
 
-Return `true` from `validate` to accept a recording, or `false` or an error string to reject it:
+Return `true` from `validate` to accept a recording, or `false` or an error message string to reject it:
 
 ```ts
 useHotkeyRecorder({
   validate: (_hotkey, { parsedChord }) =>
     parsedChord.modifiers.length > 0 || 'Include a modifier.',
-  onReject: ({ message }) => setError(message ?? 'Try another shortcut.'),
+  onReject: ({ message }) => (error.value = message ?? 'Try another shortcut.'),
   onRecord: (hotkey) => saveHotkey(hotkey),
 })
 ```
 
-The second argument holds the `event` that recorded the chord and `parsedChord`, with `Mod` resolved. A sequence context holds `events` and `parsedSequence`. With `maxSteps: Infinity`, check `context.kind` first. `onRecord` receives the same `context`:
+With `maxSteps: Infinity`, check `context.kind` before reading `parsedChord` or `parsedSequence` (both `validate` and `onRecord` receive the same `context`):
 
 ```ts
 useHotkeyRecorder({
@@ -158,16 +132,57 @@ useHotkeyRecorder({
 })
 ```
 
-Rejected recordings keep the recorder active, and rejected sequences keep their captured `steps` so users can edit them with `Backspace`.
+Rejected recordings keep the recorder active, and rejected sequences preserve their captured `steps` so users can edit with `Backspace`.
 
-### Save hotkeys that work on another platform
+### Live conflict detection
 
-A recorded hotkey's modifiers mean the same keys on every platform when they are `Mod`, `Shift`, and `Alt`. A recorded character such as `@` follows the layout, so it can sit on a different key, while a bracketed code such as `[Slash]` stays on the same physical key. The recorder writes Command on macOS and Control elsewhere as `Mod`. The other two modifiers stay platform-specific: Control+S recorded on a Mac is `Control+S`, which on Windows is the same press as `Mod+S`, and the Windows key recorded on Windows is `Meta`, which on a Mac is Command.
+Pass `detectConflicts: true` to reject shortcuts already registered on the page:
 
-If your app syncs hotkeys between machines, pick one rule:
+```ts
+useHotkeyRecorder({
+  detectConflicts: true,
+  onReject: ({ reason }) => {
+    if (reason === 'conflict') error.value = 'That shortcut is already in use.'
+  },
+  onRecord: (hotkey) => saveHotkey(hotkey),
+})
+```
 
-- Store each hotkey with the platform it was recorded on, and use it only there. `context.platform` names it.
-- Reject the platform-specific modifiers, so every saved hotkey's modifiers work on every platform:
+By default, `detectConflicts` checks every enabled `keydown` registration across all scopes, catching both exact matches and sequence prefix overlaps (`G` vs. `['G', 'H']`, while `['G', 'H']` and `['G', 'S']` coexist). It also compares underlying keypresses so `Shift+[Slash]` catches `?`. Pass an options object to scope the check:
+
+```ts
+detectConflicts: {
+  excludeIds: [registration.id], // Ignore the registration being edited
+  target: panelElement, // Check only overlapping targets (or pass scope: 'all' for every target)
+  eventType: 'keyup',
+  includeDisabled: true,
+  exclude: (registration) => registration.options.scope === 'vim',
+}
+```
+
+> [!NOTE]
+> `detectConflicts` inspects only mounted registrations. If you use [Custom (User) Hotkeys](./custom-hotkeys#app-wide-conflict-detection), call `findConflicts` inside `validate` so shortcuts on unmounted routes are checked too.
+
+`onReject` provides a machine-readable `reason` (along with optional `hotkey`, `conflicts`, and `message`) so you can render your own localized error text:
+
+| `reason` | When it happens |
+| --- | --- |
+| `'conflict'` | Collides with an active registration (`conflicts` lists the matches) |
+| `'validation'` | Rejected by your `validate` callback (`message` holds your return string) |
+| `'whitespace'` | User pressed a whitespace character that cannot be recorded |
+| `'missing-code'` | Key event lacked a physical `code` when needed |
+| `'alt-graph'` | `AltGr` combination that typed no character (or any `AltGr` character under `recordBy: 'code'`) |
+
+To run the same conflict check outside a recording, call `findHotkeyConflicts(hotkey, options)`.
+
+## Keep recorded shortcuts portable across platforms
+
+`Mod`, `Shift`, and `Alt` travel cleanly between macOS, Windows, and Linux because the recorder normalizes Command on macOS and Control elsewhere to `Mod`. Two modifiers remain platform-specific: `Control` recorded on a Mac (`Control+S`) collides with `Mod+S` on Windows, and the Windows key (`Meta`) becomes Command on macOS.
+
+If your app syncs user shortcuts across devices, pick one approach:
+
+- Store `context.platform` alongside each saved shortcut and apply it only on that OS.
+- Reject platform-specific modifiers in `validate` so every saved binding works everywhere:
 
 ```ts
 useHotkeyRecorder({
@@ -178,52 +193,11 @@ useHotkeyRecorder({
 })
 ```
 
-### Check for conflicts
-
-Pass `detectConflicts: true` to reject bindings already registered on the page:
-
-```ts
-useHotkeyRecorder({
-  detectConflicts: true,
-  onReject: ({ reason }) => {
-    if (reason === 'conflict') setError('That shortcut is already in use.')
-  },
-  onRecord: (hotkey) => saveHotkey(hotkey),
-})
-```
-
-By default, `detectConflicts` checks every enabled `keydown` registration across all [scopes](./hotkeys-provider-and-scopes). It treats chords and sequences that share a prefix as colliding, and compares the underlying key presses, so `Shift+[Slash]`, recorded by code, catches a registered `?`. Pass an options object to narrow the check:
-
-```ts
-detectConflicts: {
-  excludeIds: [registration.id], // Skip the hotkey being changed
-  target: panelElement, // Only hotkeys on this element, inside it, or around it (pass scope: 'all' instead to check every element)
-  eventType: 'keyup', // Check keyup hotkeys instead
-  includeDisabled: true, // Include disabled hotkeys
-  exclude: (registration) => registration.options.scope === 'vim', // Skip one hotkey scope
-}
-```
-
-> [!NOTE]
-> Live conflict checks inspect only registered hotkeys. With [App Hotkeys](./app-hotkeys#change-hotkeys), call `findConflicts` inside `validate` so shortcuts on routes that haven't rendered are checked too.
-
-`onReject` doesn't generate user-facing copy. Map `reason`, along with the optional `hotkey`, `conflicts`, and `message`, to your own UI strings:
-
-| `reason` | When it happens |
-| --- | --- |
-| `'conflict'` | Collides with a registered hotkey (`conflicts` lists the matches) |
-| `'validation'` | Rejected by your `validate` callback (`message` holds your return value) |
-| `'whitespace'` | The user pressed a whitespace character, which can't be recorded |
-| `'missing-code'` | The key press had no physical `code` when one was needed |
-| `'alt-graph'` | An `AltGr` combination that typed no character to record, or, with `recordBy: 'code'`, any other `AltGr` combination. On Windows, the recorder treats `AltGr` with a key it doesn't change, such as `Home`, as Control+Alt, so no mode rejects that press: it records `Mod+Alt+Home`, or `Mod+Alt+[Home]` with `recordBy: 'code'` |
-
-`findHotkeyConflicts(hotkey, options)` runs the same conflict check outside a recording and returns `HotkeyConflict` objects (`{ registration }`) wrapping matching [registration views](./cheat-sheet-ui-helpers#list-the-hotkeys-on-screen).
-
 ## Build a shortcut settings screen
 
-For app-wide settings, pair [App Hotkeys](./app-hotkeys#change-hotkeys) with `setCustomHotkey` so cheat sheets, persistence, and conflict checks for unmounted routes stay in one place.
+For app-wide settings screens that persist overrides to `localStorage` or a backend and check conflicts across unmounted routes, pair `useHotkeyRecorder` with [Custom (User) Hotkeys](./custom-hotkeys#edit-and-reset-bindings-with-usecustomhotkeys).
 
-For a few hotkeys in one component, refs are enough:
+For shortcuts that live in one component and are not saved, Vue refs are enough:
 
 ```vue
 <script setup lang="ts">
@@ -249,13 +223,14 @@ const editing = ref<Action | null>(null)
 const { isRecording, startRecording } = useHotkeyRecorder({
   maxSteps: Infinity,
   onRecord: (hotkey) => {
-    if (editing.value) shortcuts.value = { ...shortcuts.value, [editing.value]: hotkey }
+    if (editing.value) {
+      shortcuts.value = { ...shortcuts.value, [editing.value]: hotkey }
+    }
     editing.value = null
   },
   onCancel: () => (editing.value = null),
 })
 
-// Register each action with its current hotkey
 useHotkeys(() =>
   Object.entries(shortcuts.value).map(([action, hotkey]) => ({
     hotkey,
@@ -271,34 +246,84 @@ function edit(action: Action) {
 
 <template>
   <div>
-    <button v-for="(hotkey, action) in shortcuts" :key="action" @click="edit(action)">
+    <button
+      v-for="(hotkey, action) in shortcuts"
+      :key="action"
+      @click="edit(action)"
+    >
       {{ action }}:
-      {{ editing === action && isRecording ? 'Press keys...' : formatForDisplay(hotkey) }}
+      {{
+        editing === action && isRecording
+          ? 'Press keys...'
+          : formatForDisplay(hotkey)
+      }}
     </button>
   </div>
 </template>
 ```
 
+## Edge cases
+
+### Cancel when clicking outside the recorder
+
+Clicking elsewhere on the same page does not cancel automatically because the recorder does not know which DOM element represents your UI. Listen for `pointerdown` while recording instead of relying on button `blur` (Safari and Firefox on macOS do not focus buttons on click):
+
+```vue
+<script setup lang="ts">
+import { ref, watchEffect } from 'vue'
+import { useHotkeyRecorder } from '@tanstack/vue-hotkeys'
+
+const button = ref<HTMLButtonElement | null>(null)
+const { isRecording, startRecording, cancelRecording } = useHotkeyRecorder({
+  onRecord,
+})
+
+watchEffect((onCleanup) => {
+  if (!isRecording.value) return
+  const onPointerDown = (event: PointerEvent) => {
+    if (!button.value?.contains(event.target as Node)) cancelRecording()
+  }
+  const doc = button.value?.ownerDocument ?? document
+  doc.addEventListener('pointerdown', onPointerDown, true)
+  onCleanup(() => doc.removeEventListener('pointerdown', onPointerDown, true))
+})
+</script>
+
+<template>
+  <button ref="button" @click="startRecording">
+    {{ isRecording ? 'Press keys...' : 'Record' }}
+  </button>
+</template>
+```
+
+### Show held modifiers while recording
+
+To preview modifiers as the user holds them before pressing the final key, filter held modifier keys from [Held Keys](./held-key-state-helpers), join them with `+`, and pass `parseHotkey(joined)` to `formatForDisplay`. `parseHotkey` accepts any string, and the formatter lists the modifiers in canonical order (`⌃ ⌥ ⇧ ⌘` on macOS, `Ctrl+Alt+Shift+Win` on Windows, `Ctrl+Alt+Shift+Super` on Linux).
+
+### Record inside another window
+
+To record inside a secondary window (such as a popup or Picture-in-Picture window), pass that `window` or its `document` as `target`. The recorder reads `target` when recording starts and cancels if that window loses focus or closes.
+
 ## Recorder options
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `onRecord` | Required | Called with the recorded `hotkey` and `context` when a recording commits |
-| `onCancel` | None | Called on `Escape`, `Tab`, `Shift+Tab`, the window losing focus, or `cancelRecording()` |
-| `cancelOnBlur` | `true` | Cancels when the window loses focus. Set `false` to keep recording |
-| `target` | `window` | The window, or its document, to record in, such as a Picture-in-Picture window |
+| `onRecord` | Required | Called with `(hotkey, context)` when committed |
+| `onCancel` | None | Called on `Escape`, `Tab`, `Shift+Tab`, window blur, or `cancelRecording()` |
+| `cancelOnBlur` | `true` | Cancels when the window loses focus |
+| `target` | `window` | Window or document to listen on |
 | `onClear` | None | Called when `Backspace` or `Delete` is pressed with no recorded steps |
 | `maxSteps` | `1` | `1` for chords, `Infinity` for sequences |
-| `commitKeys` | `'enter'` | With `maxSteps: Infinity`, whether `Enter` commits (`'enter'`) or records as a step (`'none'`) |
-| `idleTimeoutMs` | None | With `maxSteps: Infinity`, commits after this many milliseconds without a new step, counted from the first chord |
-| `recordBy` | `'auto'` | `'auto'` (portable names with physical fallbacks), `'code'` (physical), or `'key'` (typed character) |
+| `commitKeys` | `'enter'` | With `maxSteps: Infinity`, whether `Enter` commits (`'enter'`) or records (`'none'`) |
+| `idleTimeoutMs` | None | With `maxSteps: Infinity`, auto-commits after idle ms following the first chord |
+| `recordBy` | `'auto'` | `'auto'` (portable names with physical fallbacks), `'code'` (physical), or `'key'` (typed char) |
 | `ignoreInputs` | `true` | Lets typing in text fields pass through while recording |
-| `recordTab` | `false` | Records `Tab` and `Shift+Tab` instead of cancelling and moving focus |
-| `validate` | None | Custom validator returning `true`, `false`, or an error message. See [Reject hotkeys you don't want](#reject-hotkeys-you-dont-want). |
-| `detectConflicts` | `false` | Rejects recordings that collide with registered hotkeys. See [Check for conflicts](#check-for-conflicts). |
-| `onReject` | None | Called with `{ reason, hotkey?, conflicts?, message? }` when a recording is rejected |
+| `recordTab` | `false` | Records `Tab` and `Shift+Tab` instead of cancelling |
+| `validate` | None | Custom validator returning `true`, `false`, or an error message |
+| `detectConflicts` | `false` | Rejects conflicts with mounted registrations |
+| `onReject` | None | Called with `{ reason, hotkey?, conflicts?, message? }` when rejected |
 | `platform` | Detected | Override `'mac'`, `'windows'`, or `'linux'` for `Mod` output |
 
-Set defaults for all recorders with `hotkeyRecorder` in the `defaultOptions` of `HotkeysProvider`. See [Set default options](./hotkeys-provider-and-scopes#set-default-options) and the [`useHotkeyRecorder` reference](../reference/functions/useHotkeyRecorder.md).
+Set defaults for all recorders via `HotkeysProvider` using `defaultOptions.hotkeyRecorder`. See [Set default options](./hotkeys-provider-and-scopes#set-default-options) and [`useHotkeyRecorder`](../reference/functions/useHotkeyRecorder.md).
 
-Try the [useHotkeyRecorder example](../examples/useHotkeyRecorder) or the [sequences recorder example](../examples/useHotkeyRecorder-sequences).
+Try the [useHotkeyRecorder example](../examples/useHotkeyRecorder) or [sequences recorder example](../examples/useHotkeyRecorder-sequences).

@@ -1,14 +1,14 @@
 ---
 title: Quick Start
 id: quick-start
-description: Add keyboard shortcuts to Ember components with TanStack Hotkeys. Register hotkeys with template helpers, show them in your UI, and group them into scopes.
+description: Add keyboard shortcuts to an Ember app with TanStack Hotkeys. Register hotkeys with template helpers, show them in your UI, and group them into scopes.
 ---
 
-This guide adds keyboard shortcuts to Ember components. If you haven't installed TanStack Hotkeys yet, see [Installation](../../installation).
+This guide walks through adding keyboard shortcuts to an Ember app. If you have not installed `@tanstack/ember-hotkeys` yet, start with [Installation](../../installation).
 
-## Register a hotkey
+## Register your first hotkey
 
-TanStack Hotkeys needs no special setup. To register a keyboard shortcut, import the `useHotkey` helper into a strict-mode `.gts` component and invoke it in the template:
+You do not need a provider or global setup to start. Import the `useHotkey` helper into a strict-mode `.gts` component and invoke it in the template:
 
 ```gts
 import Component from '@glimmer/component'
@@ -24,15 +24,13 @@ export default class Editor extends Component {
 }
 ```
 
-`useHotkey` is a template helper, not a JavaScript function you call. It registers the hotkey while the helper is rendered.
+`useHotkey` is a template helper, not a JavaScript function you call. With no extra options, this single helper handles the common edge cases for you. `Mod` resolves to Command on macOS and Control on Windows and Linux. Pressing `Mod+S` runs `saveDocument()`, blocks the browser's Save Page dialog, and still works while the user is typing inside the `<textarea>`. When the helper is removed from the template, the listener cleans itself up.
 
-`Mod` is Command on macOS and Control on Windows and Linux, so `Mod+S` is the save shortcut each user already knows. The browser's Save dialog stays closed, and the shortcut still works while the user types in the textarea. [Sensible Defaults](../../guides/sensible-defaults) explains these defaults.
+See [Sensible Defaults](../../guides/sensible-defaults) for every built-in rule and how to change it.
 
-That's all a hotkey needs. Shared defaults, scopes, and the other features later in this guide are optional, so add them as your app grows.
+## Register several hotkeys at once
 
-## Register several hotkeys
-
-When a component has more than one hotkey, register them together with the `useHotkeys` helper:
+When a component needs more than one shortcut, register them together with the `useHotkeys` helper:
 
 ```gts
 import Component from '@glimmer/component'
@@ -53,19 +51,17 @@ export default class Editor extends Component {
 }
 ```
 
-For a list that changes, use a tracked array or a getter, and the helper updates its registrations.
+Because `useHotkeys` takes an array, you can also drive shortcuts from a tracked array or getter whose length changes as state updates.
 
-## Sequences
+## Register a sequence
 
-Pass an array of chords to register a sequence, pressed one after another. In a template, build the array with the `array` helper from `@ember/helper`:
+Pass an array of chords anywhere a hotkey is accepted to create a multi-step sequence, pressed one key after another. In a template, build the array with the `array` helper from `@ember/helper`:
 
 ```hbs
 {{useHotkey (array 'G' 'G') this.scrollToTop}}
 ```
 
-Each step must follow the previous one within a second.
-
-`useHotkeys` accepts chords and sequences in the same array:
+By default, the user has 1 second between steps. `useHotkeys` accepts chords and sequences in the same array:
 
 ```ts
 shortcuts: Array<EmberHotkeyDefinition> = [
@@ -75,9 +71,9 @@ shortcuts: Array<EmberHotkeyDefinition> = [
 ]
 ```
 
-## Show the shortcut
+## Show shortcuts in your UI
 
-Label a button or menu item with `useFormatForDisplay`. Format the same value you register, so the label always matches the binding:
+Keep your UI labels in sync with your registered shortcuts by passing the same binding to `useFormatForDisplay`:
 
 ```gts
 import Component from '@glimmer/component'
@@ -100,13 +96,13 @@ export default class SaveButton extends Component {
 }
 ```
 
-The label is `⌘ S` on macOS and `Ctrl+S` on Windows and Linux. `HotkeyChord` checks the string, so a typo in the binding is a type error. Use `Hotkey` for a value that can also be a sequence.
+This renders `⌘ S` on macOS and `Ctrl+S` on Windows and Linux. Typing the constant as `HotkeyChord` catches typos and invalid modifier order at compile time. Use `Hotkey` if the binding can also be a sequence.
 
-If your app renders on the server with FastBoot, pass `useFormatForDisplay` a scope whose `platform` is set from the request, so the server's HTML shows the user's labels, as shown in [SSR & Hydration](./guides/ssr).
+With FastBoot, pass `useFormatForDisplay` a scope from `createHotkeysScope` whose `platform` is set from the request, so server HTML matches the browser on the first paint. Prember builds pages ahead of time with no request, so render labels in the browser instead. See [SSR & Hydration](./guides/ssr).
 
-## Hotkeys follow your components
+## Control when hotkeys run
 
-A hotkey is registered when its helper renders, and unregistered when the helper is removed from the template. Put each hotkey in the component it belongs to, so it is active only while that component is rendered:
+Hotkeys follow component lifecycles. Put a shortcut inside the component it belongs to so it only exists while that UI is rendered:
 
 ```gts
 // settings-dialog.gts
@@ -119,7 +115,7 @@ interface SettingsDialogSignature {
 
 export default class SettingsDialog extends Component<SettingsDialogSignature> {
   <template>
-    {{! Registered only while the dialog is rendered }}
+    {{! Active only while the dialog is rendered }}
     {{useHotkey 'Escape' @onClose}}
     <div role="dialog">...</div>
   </template>
@@ -147,17 +143,15 @@ export default class SettingsButton extends Component {
 }
 ```
 
-For a condition that doesn't match a component, pass `enabled`. Named arguments are options, and tracked values keep them current:
+When a component stays rendered but its shortcut should pause under certain conditions, pass `enabled`:
 
 ```hbs
 {{useHotkey 'Mod+S' this.save enabled=this.hasUnsavedChanges}}
 ```
 
-When a group of hotkeys turns on and off together, put them in a scope instead. See [Add defaults and scopes](#add-defaults-and-scopes-optional).
+### Limit a hotkey to one element
 
-## Element hotkeys
-
-A hotkey's default `target` is `document`, so it works wherever focus is on the page. To limit it to one element, attach the `onHotkey` modifier to that element:
+Hotkeys listen on `document` by default so they work regardless of focus. To limit a shortcut to a single region of the page, attach the `onHotkey` modifier to that element:
 
 ```gts
 import Component from '@glimmer/component'
@@ -167,19 +161,17 @@ export default class Panel extends Component {
   close = () => closePanel()
 
   <template>
-    {{! Fires only while the panel, or something inside it, has focus }}
+    {{! Fires only while the panel or something inside it has focus }}
     <div tabindex="0" {{onHotkey 'Escape' this.close}}>...</div>
   </template>
 }
 ```
 
-`onHotkeys` does the same for an array of hotkeys. The hotkey fires while focus is on the element or inside it. If nothing there can take focus, give the element a `tabindex`.
+`onHotkeys` does the same for an array of hotkeys. An element only receives keyboard events while it or a descendant has focus, so add `tabindex="0"` if the container is not natively focusable.
 
 ## Add defaults and scopes (optional)
 
-So far, every hotkey uses the built-in defaults and belongs to the global scope, so it is active whenever its helper is rendered.
-
-Ember has no provider, so pass default options to `createHotkeysScope`, and use the helpers and modifiers it returns:
+Everything above works without shared configuration. When you want to change default options across a group of components, pass defaults to `createHotkeysScope` and use the helpers and modifiers it returns:
 
 ```gts
 import Component from '@glimmer/component'
@@ -196,11 +188,9 @@ export default class Editor extends Component {
 }
 ```
 
-Pass it to child components, such as `@hotkeys={{this.hotkeys}}`, so they share the same defaults.
+Pass the scope to child components (for example `@hotkeys={{this.hotkeys}}`) so they share the same defaults.
 
-Hotkeys can also be grouped into scopes. Every hotkey in a scope turns on and off with it. Make a scope `exclusive`, and while it is active, only its hotkeys work. Use one for dialogs and popups that should own the keyboard.
-
-Activate the scope from the hotkey manager when the component is created, release it when the component is destroyed, and pass `scope` to the hotkeys that belong to it:
+To turn a group of shortcuts on and off together, assign them a `scope` and activate it through `getHotkeyManager().activateScope`. Passing `exclusive: true` suspends every other scope while that scope is active, which keeps modals and confirmation dialogs from triggering background shortcuts:
 
 ```gts
 import Component from '@glimmer/component'
@@ -234,30 +224,43 @@ export default class ConfirmDialog extends Component<ConfirmDialogSignature> {
 }
 ```
 
-While the dialog is rendered, `Enter` and `Escape` confirm and cancel it, and every hotkey outside the dialog is suspended. When the dialog is removed, they work again.
+While `ConfirmDialog` is rendered, `Enter` and `Escape` belong exclusively to it, and background shortcuts resume automatically when the component is destroyed and `releaseScope` runs.
 
-`activateScope` returns a function that releases the scope. A scope stays active until every activation of it is released. [Activate a scope](./guides/hotkey-manager#activate-a-scope) covers scopes for UI that Ember doesn't render. Despite its name, `createHotkeysScope` only sets defaults for the helpers it returns. It doesn't create or activate a hotkey scope.
+> [!NOTE]
+> Despite its name, `createHotkeysScope` only sets shared defaults for the helpers and modifiers it returns. It does not create or activate a hotkey scope. Use `getHotkeyManager().activateScope` to manage runtime scopes.
 
-## Next steps
+See [Activate a scope](./guides/hotkey-manager#activate-a-scope) for scope activation, reference counting, and reading active scopes with `useHotkeyScopesState`.
+
+## Where to go next
 
 Core guides:
 
-- [Hotkeys](./guides/hotkeys): chords and sequences, options, and element hotkeys
-- [Sequences](./guides/sequences): Vim-style multi-key shortcuts
-- [Sensible Defaults](../../guides/sensible-defaults): what hotkeys do without options, and keyboard layouts
-- [Formatting & Display](./guides/formatting-display): labels and keycaps for every platform
+- [Hotkeys](./guides/hotkeys): chords, options, dynamic lists, targets, platform overrides, and alternates
+- [Sequences](./guides/sequences): multi-key shortcuts, timeouts, and overlapping prefixes
+- [Choosing Valid Hotkeys](./guides/choosing-valid-hotkeys): why some strings are type errors and which keys browsers reserve
+
+Sensible defaults:
+
+- [Defaults Overview](../../guides/sensible-defaults): what works out of the box and how to override it
+- [Inputs & Browser Behavior](../../guides/inputs-and-browser-defaults): text fields, native controls, and `preventDefault`
+- [Key Matching & Layouts](../../guides/key-matching-and-layouts): `Mod`, exact modifiers, physical keys, and layout fallbacks
 
 App Hotkeys & UI:
 
-- [App Hotkeys](./guides/app-hotkeys): declare hotkeys in one place and let users change them
-- [Hotkey Recording](./guides/custom-hotkey-recording): record the shortcut a user presses
-- [Cheat Sheets](./guides/cheat-sheet-ui-helpers): list your shortcuts in a help dialog
-- [Hotkey Hints](./guides/hotkey-hints): show a button's shortcut while the user holds its modifiers
-- [Held Keys](./guides/held-key-state-helpers): show which keys are held
+- [App (Global) Hotkeys](./guides/app-hotkeys): declare shortcuts in one place across routes
+- [Custom (User) Hotkeys](./guides/custom-hotkeys): let users rebind, reset, and persist custom shortcuts
+- [Hotkey Recording](./guides/custom-hotkey-recording): let users record custom shortcuts by pressing keys
+- [Formatting & Display](./guides/formatting-display): platform labels, keycaps, RTL pages, and `aria-keyshortcuts`
+- [Cheat Sheets & Command Palettes](./guides/cheat-sheet-ui-helpers): list shortcuts and trigger actions from a palette
+- [Hotkey Hints](./guides/hotkey-hints): reveal shortcut badges while holding a modifier
+- [Held Keys](./guides/held-key-state-helpers) & [Lock Keys](./guides/key-lock-state): track live key and lock state
+- [Accessibility](./guides/accessibility): screen readers and WCAG 2.1.4 compliance
 
 Advanced & Integration:
 
 - [SSR & Hydration](./guides/ssr): server-render platform labels with FastBoot and Prember
 - [Keyboard Layouts](./guides/keyboard-layouts): type-check keys from international layouts
-- [Testing](./guides/testing): reset singleton state and fix the target platform in unit tests
-- [Hotkey Manager](./guides/hotkey-manager): register and inspect hotkeys outside components, and activate scopes
+- [Testing](./guides/testing): reset singletons, pin platforms, and test lock keys
+- [Hotkey Manager](./guides/hotkey-manager): register hotkeys, activate scopes, and use core utilities outside Ember components
+- [UI Libraries & Overlays](../../guides/ui-libraries-and-overlays): coordinate with dialog libraries and editors
+- [Devtools](../../devtools): inspect registered hotkeys, scopes, and held keys live

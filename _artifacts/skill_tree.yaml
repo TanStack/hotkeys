@@ -56,6 +56,7 @@ skills:
       - src/hotkey-recorder.ts
       - src/conflicts.ts
       - TanStack/hotkeys:docs/framework/react/guides/app-hotkeys.md
+      - TanStack/hotkeys:docs/framework/react/guides/custom-hotkeys.md
       - TanStack/hotkeys:docs/framework/react/guides/cheat-sheet-ui-helpers.md
       - TanStack/hotkeys:docs/framework/react/guides/custom-hotkey-recording.md
       - TanStack/hotkeys:packages/react-hotkeys/tests/skills/shortcut-settings/**
@@ -240,6 +241,7 @@ skills:
       - src/controllers/hotkey-recorder.ts
       - TanStack/hotkeys:docs/framework/lit/quick-start.md
       - TanStack/hotkeys:docs/framework/lit/guides/app-hotkeys.md
+      - TanStack/hotkeys:docs/framework/lit/guides/custom-hotkeys.md
     requires:
       - '@tanstack/hotkeys#hotkeys-core'
     references:
@@ -268,6 +270,7 @@ skills:
       - src/createAppHotkeys.ts
       - TanStack/hotkeys:docs/framework/alpine/quick-start.md
       - TanStack/hotkeys:docs/framework/alpine/guides/app-hotkeys.md
+      - TanStack/hotkeys:docs/framework/alpine/guides/custom-hotkeys.md
     requires:
       - '@tanstack/hotkeys#hotkeys-core'
     references:
@@ -297,6 +300,7 @@ skills:
       - src/useAppHotkeys.ts
       - TanStack/hotkeys:docs/framework/ember/quick-start.md
       - TanStack/hotkeys:docs/framework/ember/guides/app-hotkeys.md
+      - TanStack/hotkeys:docs/framework/ember/guides/custom-hotkeys.md
     requires:
       - '@tanstack/hotkeys#hotkeys-core'
     references:

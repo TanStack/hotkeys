@@ -1,16 +1,16 @@
 ---
 title: Testing Hotkeys in Ember
 id: testing
-description: Write reliable rendering tests for Ember hotkeys by resetting singleton managers and pinning the target platform.
+description: Write reliable rendering and unit tests for Ember hotkeys by resetting singleton managers, pinning the target platform, testing sequences and inputs, and testing lock keys.
 ---
 
-TanStack Hotkeys keeps page-level singletons for the [hotkey manager](./hotkey-manager) and the held-key tracker. Two practices keep rendering tests deterministic across operating systems and test files. Reset those singletons after each test, and pin `platform`.
+Because TanStack Hotkeys uses page-level singletons for the [hotkey manager](./hotkey-manager) and held-key tracker, two habits keep rendering and unit tests deterministic across operating systems and test files: resetting those singletons after each test, and pinning `platform`.
 
 ## Reset singletons between tests
 
-Removing a helper or modifier from the template unregisters its hotkeys. Hotkeys registered with `manager.register`, scopes from `activateScope`, and registrations left behind by a failed test stay in the singletons.
+Removing a helper or modifier from a template cleans up its registrations, but imperative registrations (`manager.register`), manual scopes (`activateScope`), held-key state, and registrations left behind by failed tests remain in the singleton instances.
 
-Clear the rendered template and reset `HotkeyManager` in `afterEach`. Reset `KeyStateTracker` too in tests that read held keys:
+Clear the rendered template and reset `HotkeyManager` and `KeyStateTracker` in `afterEach`:
 
 ```gts
 import { module, test } from 'qunit'
@@ -35,7 +35,9 @@ module('Integration | editor hotkeys', function (hooks) {
     let saves = 0
     const save = () => saves++
 
-    await render(<template>{{useHotkey 'Mod+S' save platform='mac'}}</template>)
+    await render(
+      <template>{{useHotkey 'Mod+S' save platform='mac'}}</template>,
+    )
     document.dispatchEvent(
       new KeyboardEvent('keydown', { key: 's', metaKey: true, bubbles: true }),
     )
@@ -46,11 +48,11 @@ module('Integration | editor hotkeys', function (hooks) {
 })
 ```
 
-`resetInstance()` removes every listener and registration, and the next `getHotkeyManager()` call creates a fresh manager.
+`resetInstance()` tears down all listeners and clears registrations so the next test starts fresh.
 
 ## Pin the platform
 
-Simulated DOMs don't always match your development or CI operating system. A test that runs in a real browser still depends on the machine's platform, which changes what `Mod` means. Pass `platform='mac'`, `'windows'`, or `'linux'` as a named argument on the helper or modifier, or set it once for a group of hotkeys with `createHotkeysScope`:
+Simulated DOM environments and CI runners do not always match your development OS, which changes what `Mod` resolves to. Pass `platform='mac'`, `'windows'`, or `'linux'` as a named argument on `useHotkey`/`onHotkey`, or set it once for a group of helpers, modifiers, recorders, and formatters with `createHotkeysScope`:
 
 ```gts
 import Component from '@glimmer/component'
@@ -66,11 +68,13 @@ class Editor extends Component {
 }
 ```
 
-The scope's `platform` is the default for the helpers, modifiers, recorders, and labels that use it. Pass the scope to `useFormatForDisplay(scope)` so labels in the same test use the same platform. A `platform` on a single helper wins over the scope's.
+Pass the scope to `useFormatForDisplay(scope)` so labels in the same test use the same platform. A `platform` argument on a single helper wins over the scope's default.
 
-## Dispatching keyboard events
+## Dispatch keyboard events
 
-- **Include `bubbles: true` and `cancelable: true`.** Listeners sit on `document` or target elements, and checking `event.defaultPrevented` requires `cancelable: true`.
+Keep five details in mind when creating synthetic `KeyboardEvent` instances in Ember tests:
+
+- **Set `bubbles: true` and `cancelable: true`.** Listeners attach to `document` or target elements, and asserting `event.defaultPrevented` requires `cancelable: true`.
 - **Include `code` for physical bindings.** Bindings like `[KeyS]` match `event.code`, not `event.key`:
 
 ```ts
@@ -85,22 +89,26 @@ document.dispatchEvent(event)
 assert.true(event.defaultPrevented)
 ```
 
-- **Dispatch `keydown` before `keyup`.** Hotkeys with `eventType: 'keyup'` fire only for the release of a matching press they observed.
-- **Simulate key repeat.** Pass `repeat: true` to test `requireReset=true` chords. Repeats don't advance sequences. A non-repeat `keydown` counts as a fresh press even without an intervening `keyup`.
-- **Await `settled()` after each event.** Tracked options and arguments update after rendering, so wait before the next key press.
+- **Dispatch `keydown` before `keyup`.** Hotkeys with `eventType='keyup'` only fire on the release of a matching press they observed.
+- **Simulate key repeat.** Pass `repeat: true` to test `requireReset=true` chords (repeats never advance sequences). A non-repeat `keydown` counts as a fresh press even without an intervening `keyup`.
+- **Await `settled()` after events that update tracked state.** Wait before dispatching the next event when options or arguments depend on tracked changes.
 
-## Testing sequences and timeouts
+## Test sequences and timeouts
 
-Dispatch each step in order. QUnit has no fake timers, so use a library such as `sinon` to verify the sequence `timeout` (`1000` ms by default). Fake the clock only around the key presses, and restore it before awaiting `settled()`:
+Dispatch each step in order. QUnit does not include built-in fake timers, so use a library such as `sinon` to test the sequence `timeout` (`1000` ms by default). Restore the fake clock before awaiting `settled()`:
 
 ```ts
 import sinon from 'sinon'
 
 const clock = sinon.useFakeTimers()
 try {
-  document.dispatchEvent(new KeyboardEvent('keydown', { key: 'g', bubbles: true }))
+  document.dispatchEvent(
+    new KeyboardEvent('keydown', { key: 'g', bubbles: true }),
+  )
   clock.tick(500)
-  document.dispatchEvent(new KeyboardEvent('keydown', { key: 'h', bubbles: true }))
+  document.dispatchEvent(
+    new KeyboardEvent('keydown', { key: 'h', bubbles: true }),
+  )
 } finally {
   clock.restore()
 }
@@ -108,9 +116,9 @@ try {
 assert.strictEqual(goHomeCount, 1)
 ```
 
-## Testing element targets and inputs
+## Test element targets and inputs
 
-For a hotkey from the `onHotkey` or `onHotkeys` modifier, or to verify `ignoreInputs` inside an `<input>` or `<textarea>`, focus the element first and dispatch the event on it with `bubbles: true`:
+For hotkeys registered with `onHotkey` or `onHotkeys`, or to test `ignoreInputs` inside an `<input>` or `<textarea>`, `await render(...)` first, focus the element, and dispatch the event directly on it with `bubbles: true`:
 
 ```ts
 import { find, settled } from '@ember/test-helpers'
@@ -123,4 +131,33 @@ await settled()
 assert.strictEqual(shortcutCount, 0)
 ```
 
-A modifier registers its hotkey when the element renders, so `await render(...)` before dispatching an event on the element.
+## Test lock keys
+
+Ember rendering tests run in a real browser where `event.isTrusted` is read-only. Because the key state tracker ignores untrusted synthetic events (which always report locks as off), a browser test cannot spoof `isTrusted` on a dispatched `KeyboardEvent`.
+
+Verify the initial unknown (`null`) state in rendering tests, and reset `KeyStateTracker` after each test:
+
+```gts
+import { module, test } from 'qunit'
+import { clearRender, find, render } from '@ember/test-helpers'
+import { setupRenderingTest } from 'ember-qunit'
+import { KeyStateTracker } from '@tanstack/ember-hotkeys'
+import PasswordField from 'my-app/components/password-field'
+
+module('Integration | password field', function (hooks) {
+  setupRenderingTest(hooks)
+
+  hooks.afterEach(async function () {
+    await clearRender()
+    KeyStateTracker.resetInstance()
+  })
+
+  test('hides the warning while Caps Lock is unknown', async function (assert) {
+    await render(<template><PasswordField /></template>)
+
+    assert.strictEqual(find('[role="status"]')?.textContent, '')
+  })
+})
+```
+
+To test the `true` and `false` branches of UI built on [`useKeyLockState`](./key-lock-state), extract the display mapping into a plain helper function and unit-test each value (`true`, `false`, `null`). If you run unit tests in a simulated DOM (such as Vitest with `happy-dom`), you can also redefine `isTrusted` and `getModifierState` on synthetic events via `Object.defineProperty` before dispatching them.

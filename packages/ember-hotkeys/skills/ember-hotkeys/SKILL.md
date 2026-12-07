@@ -25,6 +25,7 @@ sources:
   - src/useAppHotkeys.ts
   - TanStack/hotkeys:docs/framework/ember/quick-start.md
   - TanStack/hotkeys:docs/framework/ember/guides/app-hotkeys.md
+  - TanStack/hotkeys:docs/framework/ember/guides/custom-hotkeys.md
 requires:
   - '@tanstack/hotkeys#hotkeys-core'
 ---

@@ -1,12 +1,12 @@
 ---
 title: Show Keyboard Shortcut Hints While a Modifier Is Held in Alpine
 id: hotkey-hints
-description: Reveal keyboard shortcut hints next to buttons in Alpine while the user holds a modifier, with createHotkeyHint.
+description: Reveal keyboard shortcut hints next to buttons in Alpine while the user holds a modifier key, using createHotkeyHint.
 ---
 
-Some apps hide shortcut badges until the user holds a modifier key, keeping buttons clean while still making shortcuts discoverable on demand.
+Showing `<kbd>` badges on every button can clutter a toolbar. `createHotkeyHint` lets you keep buttons clean by default and reveal each shortcut badge only while the user holds one of its modifier keys.
 
-`createHotkeyHint` returns an object whose `value` is `true` while the user holds modifiers belonging to an active hotkey. It's an optional display helper and doesn't register a shortcut itself, so pair it with `createHotkey`.
+`createHotkeyHint` is a display helper only; it does not register a shortcut on its own, so pair it with `createHotkey` or `createHotkeys`.
 
 ## Show a hint next to a button
 
@@ -38,42 +38,36 @@ Alpine.data('saveButton', () => {
 ```
 
 ```html
-<button x-data="saveButton" @click="save()">
+<button x-data="saveButton" type="button" @click="save()">
   Save <kbd x-show="showHint" x-text="label"></kbd>
 </button>
 ```
 
-Holding `Command` on macOS or `Control` elsewhere reveals `Save ⌘ S` or `Save Ctrl+S`. See [Formatting & Display](./formatting-display) for formatting options.
+Holding `Command` on macOS or `Control` on Windows and Linux reveals `Save ⌘ S` or `Save Ctrl+S`, and releasing the modifier (or leaving the window) hides it again. On right-to-left pages, add `dir="ltr"` to the `<kbd>` element so symbols stay in order (see [Formatting & Display](./formatting-display#keep-labels-in-order-on-right-to-left-pages)).
 
-## When a hint shows
+## How hints decide when to appear
 
-- **Any matching modifier shows the hint.** For `Alt+Shift+[KeyK]`, holding `Alt`, `Shift`, or both shows it. Pass `{ exact: true }` to require every modifier instead:
+By default, holding **any** modifier belonging to a shortcut shows its hint. For `'Alt+Shift+[KeyK]'`, holding `Alt`, `Shift`, or both shows the hint, while holding an extra modifier (such as `Control+Alt`) hides it so only matching combinations stay visible.
+
+Pass `{ exact: true }` when you want the hint to appear only when *every* required modifier is held at once:
 
 ```ts
 const hint = hotkeys.createHotkeyHint('Alt+Shift+[KeyK]', { exact: true }) // Requires Alt AND Shift
 ```
 
-- **Extra modifiers hide it.** Holding `Control` + `Alt` shows hints only for shortcuts using both.
-- **Releases and blur hide it.** Releasing all modifiers or leaving the window hides hints cleanly.
-- **Non-modifier and `AltGr` keys.** Other held keys are ignored, and `AltGr` never triggers hints since it types characters.
-- **Modifier-only requirement.** Unmodified shortcuts such as `Escape` or `G` never show hints.
-- **Only active registrations count.** The hotkey must have at least one enabled registration in an active [scope](./hotkey-manager#activate-a-scope). This checks across all mounted registrations, so if two components register `Mod+S` and one is enabled, both hints appear.
-- **Targets follow focus.** An element-targeted hotkey shows its hint only while focus is inside that element. `document` and `window` hotkeys show regardless of focus.
-- **Custom platforms and getters.** If the hotkey overrides `platform`, pass the same `platform` to `createHotkeyHint`. Both the hotkey and the options can also be getters.
+A few built-in rules keep hints accurate to what can actually fire:
 
-## Hints for sequences
+- **Modifier shortcuts only:** unmodified hotkeys like `Escape` or `G` never show hints, and `AltGr` never triggers hints since it types characters.
+- **Sequences check the first step:** `hotkeys.createHotkeyHint(['Mod+K', 'Mod+C'])` sets `.value` to `true` while `Mod` is held.
+- **Active registrations only:** the hotkey must have at least one enabled registration in an active [scope](./hotkey-manager#activate-a-scope) (and, for element-targeted hotkeys, focus must be inside that element). If a hotkey overrides `platform`, pass the same `platform` to `createHotkeyHint`. Both the hotkey and options also accept getters.
 
-Sequences reveal their hint while the user holds the modifiers of their first step:
+## Hints for App (Global) Hotkeys
+
+Pass an [App (Global) Hotkey](./app-hotkeys) via a getter so hints stay in sync whenever users rebind or unbind shortcuts. A small shared `hint` component keeps toolbars tidy:
 
 ```ts
-const hint = hotkeys.createHotkeyHint(['Mod+K', 'Mod+C']) // hint.value is true while Mod is held
-```
-
-## Hints for app hotkeys
-
-Pass an [app hotkey](./app-hotkeys) directly so hints stay synchronized even when users rebind shortcuts. Unassigned app hotkeys never show a hint. A small shared component keeps buttons tidy:
-
-```ts
+import Alpine from 'alpinejs'
+import { createHotkeysScope } from '@tanstack/alpine-hotkeys'
 import type { AppHotkeyId } from '@tanstack/alpine-hotkeys'
 
 Alpine.data('hint', (id: AppHotkeyId) => {
@@ -92,9 +86,7 @@ Alpine.data('hint', (id: AppHotkeyId) => {
     },
   }
 })
-```
 
-```ts
 Alpine.data('toolbar', () => {
   const hotkeys = createHotkeysScope()
   const appHotkeys = hotkeys.createAppHotkeys()
@@ -114,19 +106,15 @@ Alpine.data('toolbar', () => {
 
 ```html
 <div x-data="toolbar">
-  <button @click="save()">
+  <button type="button" @click="save()">
     Save <kbd x-data="hint('doc.save')" x-show="label" x-text="label"></kbd>
   </button>
 </div>
 ```
 
-## Hints on right-to-left pages
+## Check held modifiers outside Alpine components
 
-On a page with `dir="rtl"`, the browser displays many hint labels in reverse order, so `Ctrl+/` displays as `/+Ctrl`. Set `dir="ltr"` on the `<kbd>` that holds the hint. See [Keep labels in order on right-to-left pages](./formatting-display#keep-labels-in-order-on-right-to-left-pages).
-
-## Check held modifiers without the helper
-
-Outside Alpine components, such as canvas draw loops, combine `matchesHeldModifiers` with `getKeyStateTracker()` and `getHotkeyManager().hasActiveRegistration()`:
+Outside Alpine components (such as canvas draw loops), combine `matchesHeldModifiers` with `getKeyStateTracker()` and `getHotkeyManager().hasActiveRegistration()`:
 
 ```ts
 import {
@@ -137,13 +125,9 @@ import {
 
 const tracker = getKeyStateTracker()
 
-matchesHeldModifiers('Mod+S', tracker.getHeldKeys()) // true while Mod is held
-
 const showHint =
   matchesHeldModifiers('Mod+S', tracker.getHeldKeys()) &&
-  getHotkeyManager().hasActiveRegistration('Mod+S') // Same check as the helper
+  getHotkeyManager().hasActiveRegistration('Mod+S')
 ```
 
-See [Held Keys](./held-key-state-helpers) for more on `getKeyStateTracker`, and check the [Kitchen Sink example](../examples/kitchen-sink) to see hints on live buttons.
-
-The [createHeldKeys example](../examples/createHeldKeys) shows hints next to the held-key state.
+See [Held Keys](./held-key-state-helpers) for more on `getKeyStateTracker`, and explore live hints in the [Kitchen Sink example](../examples/kitchen-sink) and [createHeldKeys example](../examples/createHeldKeys).

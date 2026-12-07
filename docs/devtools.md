@@ -4,7 +4,7 @@ id: devtools
 description: Inspect registered hotkeys, scopes, app hotkeys, held keys, and sequence progress with the TanStack Hotkeys devtools panel.
 ---
 
-TanStack Hotkeys ships a devtools panel inside the [TanStack Devtools](https://tanstack.com/devtools) multi-panel UI so you can inspect shortcuts, scopes, and key state live while developing.
+TanStack Hotkeys ships a panel for [TanStack Devtools](https://tanstack.com/devtools) so you can inspect active shortcuts, scopes, and key state live while developing.
 
 > [!NOTE]
 > Devtools exports are automatic no-ops outside development mode. To embed the panel in production, see [Production builds](#production-builds).
@@ -13,15 +13,12 @@ TanStack Hotkeys ships a devtools panel inside the [TanStack Devtools](https://t
 
 Use the Hotkeys panel to:
 
-- Inspect every registered chord and sequence along with its options and status (`active`, `suspended`, `disabled`)
+- Inspect every registered chord and sequence along with its options, target, event type, conflict behavior, and status (`active`, `suspended`, `disabled`)
 - Watch multi-step sequence progress live as keys are pressed
-- See declared [app hotkeys](./overview#app-hotkeys) before their components mount, including user-customized bindings
-- Compare the keys of each platform for a [hotkey per platform](./framework/react/guides/hotkeys#give-each-platform-its-own-hotkey). Its row has a **per platform** badge, and its details list the macOS, Windows, and Linux entries
-- See every hotkey of an action with [alternates](./framework/react/guides/hotkeys#add-more-hotkeys-for-one-action). Each hotkey has its own row, the rows after the first have an **alternate** badge, and the details list the alternates of each platform after `also`
-- Monitor held keys in real time
-- Check whether Caps Lock, Num Lock, and Scroll Lock are on, off, or unknown (`?`) in the **Locks** group of the top bar. Num Lock and Scroll Lock show `n/a` on macOS and iOS, where browsers don't report them
-- Trigger hotkey callbacks from the UI without pressing physical keys
-- Inspect each registration's target, event type, and conflict behavior
+- View declared [app hotkeys](./overview#app-global-hotkeys-cheat-sheets-and-command-palettes) before their components mount, including custom user overrides
+- Inspect platform-specific bindings and alternate hotkeys on each registration
+- Monitor held keys and lock key states (Caps Lock, Num Lock, and Scroll Lock) in real time
+- Trigger hotkey callbacks directly from the panel without pressing physical keys
 
 ## Installation
 
@@ -232,7 +229,7 @@ Both `theme` and `devtoolsOpen` are optional. `theme` defaults to `'dark'`, and 
 
 # Preact
 
-`HotkeysDevtoolsPanel` renders the panel without the TanStack Devtools dock:
+`HotkeysDevtoolsPanel` renders the panel directly without the TanStack Devtools dock:
 
 ```tsx
 import { HotkeysDevtoolsPanel } from '@tanstack/preact-hotkeys-devtools'
@@ -246,7 +243,7 @@ Both props are optional: `theme` defaults to `'dark'` and `devtoolsOpen` default
 
 # Solid
 
-`HotkeysDevtoolsPanel` renders the panel without the TanStack Devtools dock:
+`HotkeysDevtoolsPanel` renders the panel directly without the TanStack Devtools dock:
 
 ```tsx
 import { HotkeysDevtoolsPanel } from '@tanstack/solid-hotkeys-devtools'
@@ -279,7 +276,7 @@ The `HotkeysDevtoolsPanel` component in the setup above is the standalone panel.
 
 # Svelte
 
-`HotkeysDevtoolsPanel` renders the panel without the TanStack Devtools dock:
+`HotkeysDevtoolsPanel` renders the panel directly without the TanStack Devtools dock:
 
 ```svelte
 <script lang="ts">
