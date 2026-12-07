@@ -97,7 +97,7 @@ function DialogBody({
 - **UI libraries and rich-text editors that call `preventDefault()`.** With Radix UI, shadcn/ui (`cmdk`, `vaul`), Chakra/Ark UI, `react-select`, Tiptap, ProseMirror, CodeMirror, or Lexical, set `<HotkeysProvider defaultOptions={{ hotkey: { ignoreDefaultPrevented: true } }}>`.
 - **React Server Components.** Call hooks in `'use client'` components. `<HotkeysProvider>` is a client component and renders directly in server layouts, except when passing `appHotkeys`: use `<AppHotkeysProvider>` from a server component (`HotkeysProvider` throws there). Callback props like `onCustomHotkeysChange` still need a client component.
 - **Migrating from `react-hotkeys-hook`.** `useHotkeys` and `HotkeysProvider` share names, not signatures (no dependency array, `preventDefault` defaults to `true`, sequences are arrays). Remove `react-hotkeys-hook` so both libraries do not handle the same keys.
-- **Tests and SSR platform.** Set `<HotkeysProvider defaultOptions={{ platform: 'mac' }}>` in tests (or `detectPlatform(userAgent)` in SSR layouts) so hotkeys, labels, recorders, and conflict checks share one platform.
+- **Tests and SSR platform.** Set `<HotkeysProvider defaultOptions={{ platform: 'mac' }}>` in tests (or `detectPlatform(userAgent)` in SSR layouts) so hotkeys, labels, recorders, and app hotkey conflict checks share one platform.
 
 ## Further references and API discovery
 

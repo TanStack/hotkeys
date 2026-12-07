@@ -9,7 +9,7 @@
 ## `aria-keyshortcuts`
 
 - **Use your adapter's ARIA formatter** on interactive controls that have a shortcut, alongside the visible label.
-- It follows the platform, keyboard layout, and custom hotkeys, lists all chord alternates, and returns `undefined` for multi-step sequences or hotkeys that cannot currently fire (disabled or suspended) so the attribute is omitted automatically.
+- It follows the platform and keyboard layout (pass the reactive app hotkey value when formatting custom hotkeys), lists all chord alternates, and returns `undefined` for multi-step sequences or hotkeys that cannot currently fire (disabled or suspended) so the attribute is omitted automatically.
 
 ## Single-character shortcuts (WCAG 2.1.4)
 
@@ -19,7 +19,7 @@
 ## Server-rendered apps (SSR)
 
 - On a server, `detectPlatform()` has no `navigator` and defaults to `'linux'`, causing hydration mismatches or wrong labels for macOS and Windows users.
-- Read the request's `User-Agent` header, pass `detectPlatform(userAgent)` as `defaultOptions.platform` on the provider (or scope), and render labels with the adapter's formatter.
+- Read the request's `User-Agent` header, pass `detectPlatform(userAgent)` as `defaultOptions.platform` on the provider (or scope) for both server rendering and initial hydration, and render labels with the adapter's formatter.
 - Keep user-agent-dependent responses out of shared caches, or include the detected platform in the cache key.
 
 ## Right-to-left (RTL) pages

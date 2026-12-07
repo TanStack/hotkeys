@@ -74,7 +74,7 @@ No provider is required for basic registration. Reactive readers return objects 
 - **Wrap external `createHotkeys` items in `defineHotkey`.** `createHotkeys` checks inline array items; wrap external items in `defineHotkey({ hotkey, callback, options })` so callback context and options stay type-checked.
 - **Read `$state` and props inside the callback.** Callbacks are not tracked at initialization.
 - **UI libraries and overlays.** With Skeleton or Ark UI, set `ignoreDefaultPrevented: true` in `<HotkeysProvider defaultOptions={{ hotkey: { ignoreDefaultPrevented: true } }}>`. For Bits UI `Popover` (which renders without an ARIA role), guard global `Escape` with `enabled` or an `exclusive` scope.
-- **Tests and SSR platform.** Pass `defaultOptions.platform` as `'mac'` in tests (or `detectPlatform(userAgent)` in SSR layouts) so hotkeys, labels, recorders, and conflict checks share one platform.
+- **Tests and SSR platform.** Pass `defaultOptions.platform` as `'mac'` in tests (or `detectPlatform(userAgent)` in SSR layouts) so hotkeys, labels, recorders, and app hotkey conflict checks share one platform.
 
 ## Further references and API discovery
 

@@ -34,7 +34,7 @@ requires:
 
 Before starting, load `@tanstack/hotkeys#hotkeys-core` (`npx @tanstack/intent@latest load @tanstack/hotkeys#hotkeys-core`) for direct-usage guidance, defaults (`preventDefault`, `stopPropagation`, `ignoreInputs`), valid hotkey rules, scopes, and testing.
 
-Requires Ember 4.12+ and strict-mode `.gts` components. Prefer using the template helpers and modifiers directly in each component for the best TypeScript inference and type safety. Import everything (including core helpers like `defineAppHotkeys`, `provideAppHotkeys`, `getHotkeyManager`, and `matchesKeyboardEvent`) from `@tanstack/ember-hotkeys`.
+Requires Ember 4.12+ (examples use strict-mode `.gts` components). Prefer using the template helpers and modifiers directly in each component for the best TypeScript inference and type safety. Import everything (including core helpers like `defineAppHotkeys`, `provideAppHotkeys`, `getHotkeyManager`, and `matchesKeyboardEvent`) from `@tanstack/ember-hotkeys`.
 
 ```gts
 import Component from '@glimmer/component'

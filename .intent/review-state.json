@@ -50,12 +50,12 @@
       ]
     },
     "skill:packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": {
-      "fingerprint": "7e63fc6a688c494b0c3af9d7128872d02f7d338d7da579c6bdeaf12d7d8106b8",
+      "fingerprint": "ecc3fdbe20bf3a9c27456554c18434f03cf07e683d3fe585a5a255eb90d70125",
       "snapshot": {
         "docs/framework/ember/guides/app-hotkeys.md": "80c2654ecf1d5f77e13fde564a1e862eb0e12fbf3801054d2c8570bef1814dc3",
         "docs/framework/ember/guides/custom-hotkeys.md": "df3496346a4fff33d7507ef7c905d715427556642afc5948fa9947c624a7da24",
         "docs/framework/ember/quick-start.md": "30c35e38de226119838e0fbfe20ed88a14d7d2ec6c65cec1101de16262431e6e",
-        "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "c25b45939f725505b0255aa6f24dcd0a02bf83626fb613dc77437bef2b5ef271",
+        "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "e51b44568e340cdb2eb2d152aefac88f248ada36ece1e4e8ece326fe4f6eac21",
         "packages/ember-hotkeys/skills/ember-hotkeys/references/app-hotkeys.md": "c05e28c04a262a096adc28cf0fd3fdcc108d8e0c5740dda41a53a00f11f7e038",
         "packages/ember-hotkeys/src/createHotkeysScope.ts": "d7ff70b05c966c0cc62fa41254c8a0b40d4cb96cd081be5eb49878a3e148cbac",
         "packages/ember-hotkeys/src/onHotkey.ts": "0cd156d6a90b341d7f1006df47911b3033ba523a68758274c00df7c8cb9dfbff",
@@ -65,24 +65,22 @@
         "packages/ember-hotkeys/src/useHotkeyRecorder.ts": "67e6ac60574e3d510f8d6199a5eb92303b6315051d1fb8a42decf75dcebc070b",
         "packages/ember-hotkeys/src/useHotkeys.ts": "963345b3720ddefec8677b9b9d9dfa2b6346e22b32f9f2034d406b43e5c5ccf8"
       },
-      "head": "7f04655f1ee3bde5ba72e36819ea97f421b58168",
+      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
       "outcome": "updated",
-      "reason": "Rewrote ember-hotkeys skill to remove markdown tables, keep strictly framework-specific APIs, reactivity, UI-library ignoreDefaultPrevented notes, and pitfalls, align direct-API guidance, and update library_version to the current package version.",
+      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
       "evidence": [
-        "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md",
-        "intent maintainer validate passed",
-        "Structural validation passed; non-React task checks, fresh-consumer, and discovery checks unverified"
+        "Changed: packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
       ]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "269bc72f5b6a8a574199b30e89bf6736ebec952282310911ccae9bc8f893a27e",
+      "fingerprint": "7268b4794b86db7dc3e13035969f07c86f45cc7fe278ca0f9aef581bfc8846f3",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "475000f686c492f8c638ec27f205d98c5b2d6415bb4e9ec57fc7ee5e81e3baa2",
         "docs/framework/react/guides/custom-hotkey-recording.md": "0ced6b89d23230ec97fa8da0ba458b49707b877bd0a7e5cf0303709f3672ac01",
         "docs/framework/react/guides/custom-hotkeys.md": "d3626429ef5f092ba23afff98ce6955837f24538dbd705e04fa07348fd624ca7",
-        "packages/hotkeys/skills/app-hotkeys/SKILL.md": "7b550062ba556f3877b577a7e1fb7f7fba95cc1f2d07d64654dc290f3e816755",
-        "packages/hotkeys/skills/app-hotkeys/references/recording.md": "68df14e2c05f5175c0a7eacf12ae2a324e667b694d1d52c4e0a89fe37f0e5fe8",
+        "packages/hotkeys/skills/app-hotkeys/SKILL.md": "027403eddfc6f7f5fcc7f6e5fdfa269f32f5f019c41f4b5888f9371932dc428d",
+        "packages/hotkeys/skills/app-hotkeys/references/recording.md": "9faeef79a2f46a743c243ad9c42ed5a1afa4fb5c3860c2bd455552bea1544b08",
         "packages/hotkeys/src/app-hotkeys.ts": "c483bb3a44600cf8f6454b60a083107297f1f0a6c306eca9f2a9a62a1c58d4c3",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
         "packages/hotkeys/src/hotkey-recorder.ts": "55c0e764812a4dd3907c915939904613fc3b7b66d967e09e5bedb754b143056a",
@@ -95,18 +93,15 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "7f04655f1ee3bde5ba72e36819ea97f421b58168",
+      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
       "outcome": "updated",
-      "reason": "Tightened app-hotkeys and references/recording.md, removed React-specific module hardcoding, kept resolveHotkeys guidance for platform objects, and updated library_version to 0.46.0.",
+      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
       "evidence": [
-        "packages/hotkeys/skills/app-hotkeys/SKILL.md",
-        "packages/hotkeys/skills/app-hotkeys/references/recording.md",
-        "intent maintainer validate passed",
-        "React shortcut-settings task check passed; fresh-consumer and discovery checks unverified"
+        "Changed: packages/hotkeys/skills/app-hotkeys/SKILL.md, packages/hotkeys/skills/app-hotkeys/references/recording.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "4e78bfb270df99d3116b3090a0947656988be8a678217090603d5340de822ff0",
+      "fingerprint": "f82e3bf7f180b058b2ca744b4e361c43ecd039a39bd27f8d08455cd3b5cd1853",
       "snapshot": {
         "docs/framework/react/guides/choosing-valid-hotkeys.md": "b114f5b5c26cb38fb57b04f0026cbc47fbe1a80b8f1ad063ea6a868f45bb9fb0",
         "docs/guides/inputs-and-browser-defaults.md": "b8e5506b2f0cf93f3641ce32960c688d5f3c6b6cdf6a9982479953d6b6903dde",
@@ -115,9 +110,8 @@
         "docs/guides/ui-libraries-and-overlays.md": "9eab78fce1076257ce8f11d9c3107d92adc91f90ec930774d5c9130309f98edb",
         "packages/hotkeys/skills/hotkeys-core/SKILL.md": "3b013d3781eac077d830b80d96e4b3ae7d716032f5867ee9481a52df5c4bad3f",
         "packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md": "67d2dce81a07adcdaad8c85ad256ef063bfefe0bd81981959445fc8505182def",
-        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "5d768c76cc5b6952619414f4d3cb2e17c9931d2ab6166419842c14e1be411a8b",
+        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "a8daa47890fb4964ea92306f383870f304cc91734e8de95f10fed118b6684597",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "ee1674286ffb04e9799d57acf5bd5603eae58bc5646f37c2f9afb5dd1ee368c1",
-        "packages/hotkeys/skills/hotkeys-core/references/scopes.md": null,
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
         "packages/hotkeys/src/hotkey-manager.ts": "eab1298037c60b90d58610f8123eeca2bca32533798952bd345c7ccc2fd6ee6b",
         "packages/hotkeys/src/match.ts": "eab4841eed7a205a2c775aaf2c58fe8671a60554333eaf8d2b1e4ad4070f8d06",
@@ -131,28 +125,11 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "f911ad74567511bb45696492320cc422f85d35ad58dd61c8b6a85339cd1f17e2",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "db4fef23ca72bab4e93a7210651923b99d8ef2f65eea8679a127bf800f547718"
       },
-      "head": "7f04655f1ee3bde5ba72e36819ea97f421b58168",
+      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
       "outcome": "updated",
-      "reason": "Rewrote hotkeys-core to be leaner and table-free: centered direct-API guidance, explicit defaults (preventDefault, stopPropagation, ignoreInputs) and override triggers, removed adapter-specific method references, updated library_version to 0.46.0, and split conditional topics into choosing-hotkeys, scopes-and-overlays, display-and-accessibility, and testing references.",
+      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
       "evidence": [
-        "docs/framework/react/guides/choosing-valid-hotkeys.md",
-        "docs/framework/react/guides/hotkeys-provider-and-scopes.md",
-        "docs/framework/react/guides/hotkeys.md",
-        "docs/framework/react/guides/sequences.md",
-        "docs/guides/inputs-and-browser-defaults.md",
-        "docs/guides/key-matching-and-layouts.md",
-        "docs/guides/ui-libraries-and-overlays.md",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
-        "packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md",
-        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md",
-        "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md",
-        "packages/hotkeys/skills/hotkeys-core/references/scopes.md",
-        "packages/hotkeys/skills/hotkeys-core/references/testing.md",
-        "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx",
-        "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx",
-        "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md",
-        "intent maintainer validate passed",
-        "React editor-shortcuts task check passed; fresh-consumer and discovery checks unverified"
+        "Changed: packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
@@ -178,53 +155,49 @@
       ]
     },
     "skill:packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": {
-      "fingerprint": "d1deddb68768ca7de249a997d0713dc53819ede6f8275d53822c45801c8c7fab",
+      "fingerprint": "99eba717c568c2e0445484ce8c093b6fb596454c8c560cea4eb7813cbf543737",
       "snapshot": {
         "docs/framework/octane/guides/hotkeys-provider-and-scopes.md": "11523c680a3023f17678501c9731e0f00308866ad50714abaf1369b47c9376d5",
         "docs/framework/octane/quick-start.md": "810790438dc82fd55458fc74b5ed514845a95ae71f0eca25de21d181c2479140",
-        "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "b77beef952384a1b56da10028254b3cf16eb4961d976fca7ef3c0ceaa21cec5d",
+        "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "88014530970b816f1aeae042dd56a4d64f539517ff661bfef74f781a2e762638",
         "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "34b1019106db25bccb228a58c353354b4fcdb7b2b70b9ff31dbad964d5f1b290",
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "5a2085424a57e0391a58a2fe49e31540b904f1c36c6ae5b7023624932ebc60fa",
         "packages/octane-hotkeys/src/useAppHotkeys.ts": "e8b50b1c87560fd3d0169596405121326bd64b3f99108f83cf87c4d18802eed8",
         "packages/octane-hotkeys/src/useHotkey.ts": "485fe20b738f5bc4ae336d3c62d3c957a8d05ed626978b0f502cac858314a608",
         "packages/octane-hotkeys/src/useHotkeys.ts": "b7b984b8bce32325b037775d6dee6a0a44d9c174090f8a889709325950dab727"
       },
-      "head": "7f04655f1ee3bde5ba72e36819ea97f421b58168",
+      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
       "outcome": "updated",
-      "reason": "Rewrote octane-hotkeys skill to remove markdown tables, keep strictly framework-specific APIs, reactivity, UI-library ignoreDefaultPrevented notes, and pitfalls, align direct-API guidance, and update library_version to the current package version.",
+      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
       "evidence": [
-        "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md",
-        "intent maintainer validate passed",
-        "Structural validation passed; non-React task checks, fresh-consumer, and discovery checks unverified"
+        "Changed: packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
       ]
     },
     "skill:packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": {
-      "fingerprint": "70009138b73a076cf45e3e2d8382088bb82ef9a611388d31897898147b4889ab",
+      "fingerprint": "1dcb1cdbb8af7b52f0986714c76ccd16d664ca4ca5ba063023bd1088479ab7c4",
       "snapshot": {
         "docs/framework/preact/guides/hotkeys-provider-and-scopes.md": "bd8e5a271f80ed7a90ea5efa432d2e9bdd314612374190b07013450a59652b41",
         "docs/framework/preact/quick-start.md": "ae2059f658645f4b8411207dccd31057943ee19a0506235d74a144b643f161c7",
-        "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "0265fbabc02aa72900a4fbeb497addc8913d9831a6839637412ee09e2d423e6a",
+        "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "0d8c6c796d54ea63301defe6cc68f7c75e42bde2c52c37adf4b335afe7a74f4b",
         "packages/preact-hotkeys/skills/preact-hotkeys/references/app-hotkeys.md": "5a085c1f20970900d432fa488a03562dd61f011304306aa6d4836b9ddff705d5",
         "packages/preact-hotkeys/src/HotkeysProvider.tsx": "e81c6379cbeec1816bd85c97f7697cbeb3d839e2cacb546a9f898adec7e97b9e",
         "packages/preact-hotkeys/src/useAppHotkeys.ts": "fbb458f908868598903c1bdaccfe07371a8059939d5e327699097ce92aec15a4",
         "packages/preact-hotkeys/src/useHotkey.ts": "c4ae3ccd3dae62c8efba3b20e64670acf637f45a699c34f8657c4c812713cf03",
         "packages/preact-hotkeys/src/useHotkeys.ts": "4183155a0fff6dec8429ea3e7384c816a38315ae87c307e57fe2d5426eace515"
       },
-      "head": "7f04655f1ee3bde5ba72e36819ea97f421b58168",
+      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
       "outcome": "updated",
-      "reason": "Rewrote preact-hotkeys skill to remove markdown tables, keep strictly framework-specific APIs, reactivity, UI-library ignoreDefaultPrevented notes, and pitfalls, align direct-API guidance, and update library_version to the current package version.",
+      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
       "evidence": [
-        "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md",
-        "intent maintainer validate passed",
-        "Structural validation passed; non-React task checks, fresh-consumer, and discovery checks unverified"
+        "Changed: packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
       ]
     },
     "skill:packages/react-hotkeys/skills/react-hotkeys/SKILL.md": {
-      "fingerprint": "1ffa30e7360f3ce50dfef6022d81de560455ff243adef57c555379415d978e5b",
+      "fingerprint": "dce4d590672677331e7b4e511a2d387371d41694fa2e820bc4fc70af0a9263f9",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "7a1f511c5c6e67ed1d40b050dcf333af3bee896bb297f58d3c90ce866908c53b",
         "docs/framework/react/quick-start.md": "45686c7c29713c498ba3df8f2e86e8681373048ed9a476b27a165864bb92194d",
-        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "52c747b2a2d6b97e61083ab649962cd650d10654d4f2187842b39dfb3c0dcda0",
+        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "9a9eeed906909a25206e30252478ddbe4438eedfdfe6cd2889a76b7d703ef03e",
         "packages/react-hotkeys/skills/react-hotkeys/references/app-hotkeys.md": "4e446e9bfbdcf748bd4b221358506794c6479f9f7ee9ec240c9eae6e7e5a7601",
         "packages/react-hotkeys/src/AppHotkeysProvider.tsx": "b75dd646421fc7f5f5fa868607aa342aeb0b55c109c1adc666d78d968b1fad1a",
         "packages/react-hotkeys/src/HotkeysProvider.tsx": "b766f61739969c70f4f97c06f8af09f011ff95349eb28ca930791b5950b6ce24",
@@ -249,16 +222,11 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "7f04655f1ee3bde5ba72e36819ea97f421b58168",
+      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
       "outcome": "updated",
-      "reason": "Rewrote react-hotkeys skill to remove markdown tables, keep strictly framework-specific APIs, reactivity, UI-library ignoreDefaultPrevented notes, and pitfalls, align direct-API guidance, and update library_version to the current package version.",
+      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
       "evidence": [
-        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md",
-        "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx",
-        "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx",
-        "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md",
-        "intent maintainer validate passed",
-        "React editor-shortcuts and shortcut-settings task checks passed; fresh-consumer and discovery checks unverified"
+        "Changed: packages/react-hotkeys/skills/react-hotkeys/SKILL.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
       ]
     },
     "skill:packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": {
@@ -283,11 +251,11 @@
       ]
     },
     "skill:packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": {
-      "fingerprint": "56474515905386c11c43290071bdc1195ec93aa833559b8700304356fec8e83f",
+      "fingerprint": "602f0857801cef679bf37c0b7153bffb89a7eeee85fb5eb5ac28b9cdb6bb12c7",
       "snapshot": {
         "docs/framework/svelte/guides/hotkeys-provider-and-scopes.md": "d8ab188a74c838ba04e166a971c9d3214f65ece0f6120b6a24368d1f4ceefcec",
         "docs/framework/svelte/quick-start.md": "f4e266816a868362653c6b74c525c28f360cc94ee8a65c24559b6f5af9ad69ec",
-        "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "dff36cbd194b5b15da92aeb6b12e382fed7a06d37e8c9a023c1266694d46c54d",
+        "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "8a30bfa1704bce434008a3fa59ad65327e319db8077fdadcc66f548b32f89e97",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/references/app-hotkeys.md": "1405d5e8b8fa207c8c7a75c0e066523c6f7112a2b9773b35673d39f05ea1ac8a",
         "packages/svelte-hotkeys/src/HotkeysCtx.ts": "ea197318db2735f646baa152b93403d926d3b391c577239c8a38c098cf1e22b4",
         "packages/svelte-hotkeys/src/HotkeysProvider.svelte": "abd035cea0913fb80716bd04b710267118c83ec761081b5de97047a2f98f5ce0",
@@ -296,21 +264,19 @@
         "packages/svelte-hotkeys/src/createHotkeys.svelte.ts": "81bd45e05a0e5af4bda5ca777a3506ed07f3316bd20ce04f32efd956036c3435",
         "packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts": "5ec9bad56cc543b56d985c56324f5cb557e5fee624b209e8361a0002e4fd888e"
       },
-      "head": "7f04655f1ee3bde5ba72e36819ea97f421b58168",
+      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
       "outcome": "updated",
-      "reason": "Rewrote svelte-hotkeys skill to remove markdown tables, keep strictly framework-specific APIs, reactivity, UI-library ignoreDefaultPrevented notes, and pitfalls, align direct-API guidance, and update library_version to the current package version.",
+      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
       "evidence": [
-        "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md",
-        "intent maintainer validate passed",
-        "Structural validation passed; non-React task checks, fresh-consumer, and discovery checks unverified"
+        "Changed: packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
       ]
     },
     "skill:packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": {
-      "fingerprint": "b1391ca46ce07b979a517fe565df2ef6c6e6266b928eac0ae07365075f64ff6f",
+      "fingerprint": "2cfa8bd691c5e315f11c96bc075379e775865faa9d9b97d038aa89f913fdb202",
       "snapshot": {
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "3dada2c50690ae2f6ab0343da6e1df6415a367007aa83ccebe99d321bbe4806e",
         "docs/framework/vue/quick-start.md": "db7dfaed2a234be065f14e4a2b118260bf5be63a3a20ca5a9b74ed49a12022b2",
-        "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "ee5a4e326ad03ef9d8816d0169f2b5b6a71496322ceedd509b87bbccf477abef",
+        "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "e3d70fcdb5390887066a4878867f159c3cdf4f637b83a6080b47fdcd55e4d748",
         "packages/vue-hotkeys/skills/vue-hotkeys/references/app-hotkeys.md": "ce819188202687967b789a1c6a4fc080fcc83780eafd5203706da3a5aa92035c",
         "packages/vue-hotkeys/src/HotkeysProvider.tsx": "c7b37b66dc4310be828619997ced75f1b6e4f6a8d7606bf3404c5f8abc5f2528",
         "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "2239f2835dadbaaf11c9514ac1390d70711dbd4dc8140a4c88e83c8e6c4ea3f9",
@@ -319,17 +285,15 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "a13098446c305723d0e7fc87ae5d905939bcd5a6710cdd89a1fcfc8acffa3063"
       },
-      "head": "7f04655f1ee3bde5ba72e36819ea97f421b58168",
+      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
       "outcome": "updated",
-      "reason": "Rewrote vue-hotkeys skill to remove markdown tables, keep strictly framework-specific APIs, reactivity, UI-library ignoreDefaultPrevented notes, and pitfalls, align direct-API guidance, and update library_version to the current package version.",
+      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
       "evidence": [
-        "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md",
-        "intent maintainer validate passed",
-        "Structural validation passed; non-React task checks, fresh-consumer, and discovery checks unverified"
+        "Changed: packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "2b8ecfdca9a915fddee2fa94a686737944c1c929d7c2fd429849651308ff703b",
+      "fingerprint": "3dec8d900706c88c6f1add1527573c9126b54294a34a9f5d1b16ca20dd799a9f",
       "snapshot": {
         "_artifacts/domain_map.yaml": "22fa671dde9a5af5702a892f5699f1888c95d46b1b63ce126a6d5da2bb10572e",
         "_artifacts/skill_spec.md": "81ac44d448eceb1c40f5e42ecd59957c30214ca878a7a6b5116e0310e7cfa414",
@@ -382,7 +346,7 @@
         "packages/angular-hotkeys/src/injectHotkey.ts": "479a5669785dd8fef8707cc29c2cb4f92019ebd9542d6c4cf563057e4106ca4f",
         "packages/angular-hotkeys/src/injectHotkeyRecorder.ts": "ae7602e6ba1b54bdb1029a703df1e286c699c0915e6001ae68863beefcb65636",
         "packages/angular-hotkeys/src/injectHotkeys.ts": "4d148891069c46da98490d3780f45cbd3cdb3e9465644f43c41a1c9e57aea34e",
-        "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "c25b45939f725505b0255aa6f24dcd0a02bf83626fb613dc77437bef2b5ef271",
+        "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "e51b44568e340cdb2eb2d152aefac88f248ada36ece1e4e8ece326fe4f6eac21",
         "packages/ember-hotkeys/skills/ember-hotkeys/references/app-hotkeys.md": "c05e28c04a262a096adc28cf0fd3fdcc108d8e0c5740dda41a53a00f11f7e038",
         "packages/ember-hotkeys/src/createHotkeysScope.ts": "d7ff70b05c966c0cc62fa41254c8a0b40d4cb96cd081be5eb49878a3e148cbac",
         "packages/ember-hotkeys/src/onHotkey.ts": "0cd156d6a90b341d7f1006df47911b3033ba523a68758274c00df7c8cb9dfbff",
@@ -391,13 +355,12 @@
         "packages/ember-hotkeys/src/useHotkey.ts": "afddc8e2c34ec8bb6351d4162d38710c60927c60cbb0cc6695b5dfd751d32159",
         "packages/ember-hotkeys/src/useHotkeyRecorder.ts": "67e6ac60574e3d510f8d6199a5eb92303b6315051d1fb8a42decf75dcebc070b",
         "packages/ember-hotkeys/src/useHotkeys.ts": "963345b3720ddefec8677b9b9d9dfa2b6346e22b32f9f2034d406b43e5c5ccf8",
-        "packages/hotkeys/skills/app-hotkeys/SKILL.md": "7b550062ba556f3877b577a7e1fb7f7fba95cc1f2d07d64654dc290f3e816755",
-        "packages/hotkeys/skills/app-hotkeys/references/recording.md": "68df14e2c05f5175c0a7eacf12ae2a324e667b694d1d52c4e0a89fe37f0e5fe8",
+        "packages/hotkeys/skills/app-hotkeys/SKILL.md": "027403eddfc6f7f5fcc7f6e5fdfa269f32f5f019c41f4b5888f9371932dc428d",
+        "packages/hotkeys/skills/app-hotkeys/references/recording.md": "9faeef79a2f46a743c243ad9c42ed5a1afa4fb5c3860c2bd455552bea1544b08",
         "packages/hotkeys/skills/hotkeys-core/SKILL.md": "3b013d3781eac077d830b80d96e4b3ae7d716032f5867ee9481a52df5c4bad3f",
         "packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md": "67d2dce81a07adcdaad8c85ad256ef063bfefe0bd81981959445fc8505182def",
-        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "5d768c76cc5b6952619414f4d3cb2e17c9931d2ab6166419842c14e1be411a8b",
+        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "a8daa47890fb4964ea92306f383870f304cc91734e8de95f10fed118b6684597",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "ee1674286ffb04e9799d57acf5bd5603eae58bc5646f37c2f9afb5dd1ee368c1",
-        "packages/hotkeys/skills/hotkeys-core/references/scopes.md": null,
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
         "packages/hotkeys/src/app-hotkeys.ts": "c483bb3a44600cf8f6454b60a083107297f1f0a6c306eca9f2a9a62a1c58d4c3",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
@@ -410,19 +373,19 @@
         "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "3ae6eb222ff71822af4d9c32a8b02797f227ce884320f4e528bcd35edb3d37c5",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "c61f0f728f1499ff2be3071d0a1a693de5d475031d76bc674d8ab6eb39a4ed8e",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "42dc8f8ba25660a07819fc7754589246f73d2fa05f4a4deadcde78b5541c13f5",
-        "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "b77beef952384a1b56da10028254b3cf16eb4961d976fca7ef3c0ceaa21cec5d",
+        "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "88014530970b816f1aeae042dd56a4d64f539517ff661bfef74f781a2e762638",
         "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "34b1019106db25bccb228a58c353354b4fcdb7b2b70b9ff31dbad964d5f1b290",
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "5a2085424a57e0391a58a2fe49e31540b904f1c36c6ae5b7023624932ebc60fa",
         "packages/octane-hotkeys/src/useAppHotkeys.ts": "e8b50b1c87560fd3d0169596405121326bd64b3f99108f83cf87c4d18802eed8",
         "packages/octane-hotkeys/src/useHotkey.ts": "485fe20b738f5bc4ae336d3c62d3c957a8d05ed626978b0f502cac858314a608",
         "packages/octane-hotkeys/src/useHotkeys.ts": "b7b984b8bce32325b037775d6dee6a0a44d9c174090f8a889709325950dab727",
-        "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "0265fbabc02aa72900a4fbeb497addc8913d9831a6839637412ee09e2d423e6a",
+        "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "0d8c6c796d54ea63301defe6cc68f7c75e42bde2c52c37adf4b335afe7a74f4b",
         "packages/preact-hotkeys/skills/preact-hotkeys/references/app-hotkeys.md": "5a085c1f20970900d432fa488a03562dd61f011304306aa6d4836b9ddff705d5",
         "packages/preact-hotkeys/src/HotkeysProvider.tsx": "e81c6379cbeec1816bd85c97f7697cbeb3d839e2cacb546a9f898adec7e97b9e",
         "packages/preact-hotkeys/src/useAppHotkeys.ts": "fbb458f908868598903c1bdaccfe07371a8059939d5e327699097ce92aec15a4",
         "packages/preact-hotkeys/src/useHotkey.ts": "c4ae3ccd3dae62c8efba3b20e64670acf637f45a699c34f8657c4c812713cf03",
         "packages/preact-hotkeys/src/useHotkeys.ts": "4183155a0fff6dec8429ea3e7384c816a38315ae87c307e57fe2d5426eace515",
-        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "52c747b2a2d6b97e61083ab649962cd650d10654d4f2187842b39dfb3c0dcda0",
+        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "9a9eeed906909a25206e30252478ddbe4438eedfdfe6cd2889a76b7d703ef03e",
         "packages/react-hotkeys/skills/react-hotkeys/references/app-hotkeys.md": "4e446e9bfbdcf748bd4b221358506794c6479f9f7ee9ec240c9eae6e7e5a7601",
         "packages/react-hotkeys/src/AppHotkeysProvider.tsx": "b75dd646421fc7f5f5fa868607aa342aeb0b55c109c1adc666d78d968b1fad1a",
         "packages/react-hotkeys/src/HotkeysProvider.tsx": "b766f61739969c70f4f97c06f8af09f011ff95349eb28ca930791b5950b6ce24",
@@ -452,7 +415,7 @@
         "packages/solid-hotkeys/src/appHotkeys.ts": "4494eabd3760ecc81a40936e03e34ea9a7ad26fb3998668b34d5f2c0cdd25136",
         "packages/solid-hotkeys/src/createHotkey.ts": "14a9bf4ffde4dab0f71fe9b954f6a036678f5bce61542c9cf1dd63dfcc66da99",
         "packages/solid-hotkeys/src/createHotkeys.ts": "6caeb2c97fdbd9efd7660141ef4a3f2385f561ac461a2fc7dce7e5e473621262",
-        "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "dff36cbd194b5b15da92aeb6b12e382fed7a06d37e8c9a023c1266694d46c54d",
+        "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "8a30bfa1704bce434008a3fa59ad65327e319db8077fdadcc66f548b32f89e97",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/references/app-hotkeys.md": "1405d5e8b8fa207c8c7a75c0e066523c6f7112a2b9773b35673d39f05ea1ac8a",
         "packages/svelte-hotkeys/src/HotkeysCtx.ts": "ea197318db2735f646baa152b93403d926d3b391c577239c8a38c098cf1e22b4",
         "packages/svelte-hotkeys/src/HotkeysProvider.svelte": "abd035cea0913fb80716bd04b710267118c83ec761081b5de97047a2f98f5ce0",
@@ -460,7 +423,7 @@
         "packages/svelte-hotkeys/src/createHotkeyRecorder.svelte.ts": "78dc96dcc7127235a29ec03fb41920503bda7838b8e54b878cf5b7320d2c8f6b",
         "packages/svelte-hotkeys/src/createHotkeys.svelte.ts": "81bd45e05a0e5af4bda5ca777a3506ed07f3316bd20ce04f32efd956036c3435",
         "packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts": "5ec9bad56cc543b56d985c56324f5cb557e5fee624b209e8361a0002e4fd888e",
-        "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "ee5a4e326ad03ef9d8816d0169f2b5b6a71496322ceedd509b87bbccf477abef",
+        "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "e3d70fcdb5390887066a4878867f159c3cdf4f637b83a6080b47fdcd55e4d748",
         "packages/vue-hotkeys/skills/vue-hotkeys/references/app-hotkeys.md": "ce819188202687967b789a1c6a4fc080fcc83780eafd5203706da3a5aa92035c",
         "packages/vue-hotkeys/src/HotkeysProvider.tsx": "c7b37b66dc4310be828619997ced75f1b6e4f6a8d7606bf3404c5f8abc5f2528",
         "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "2239f2835dadbaaf11c9514ac1390d70711dbd4dc8140a4c88e83c8e6c4ea3f9",
@@ -469,14 +432,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "a13098446c305723d0e7fc87ae5d905939bcd5a6710cdd89a1fcfc8acffa3063"
       },
-      "head": "7f04655f1ee3bde5ba72e36819ea97f421b58168",
+      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
       "outcome": "updated",
-      "reason": "Reconciled domain_map.yaml, skill_spec.md, and skill_tree.yaml for Batch 2 rewrite across core and all ten adapters, updated failure-mode statuses, core reference list, library versions, and explicitly noted unverified discovery/fresh-consumer checks.",
+      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
       "evidence": [
-        "_artifacts/domain_map.yaml",
-        "_artifacts/skill_spec.md",
-        "_artifacts/skill_tree.yaml",
-        "intent maintainer sync and validate passed across all 12 skills"
+        "Changed: packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md, packages/hotkeys/skills/app-hotkeys/SKILL.md, packages/hotkeys/skills/app-hotkeys/references/recording.md, packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md, packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md, packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md, packages/react-hotkeys/skills/react-hotkeys/SKILL.md, packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md, packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
       ]
     },
     "source:.changeset/intent-skills.md": {

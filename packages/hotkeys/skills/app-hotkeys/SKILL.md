@@ -51,14 +51,14 @@ Augment `Register` in the adapter module you import from (`declare module '@tans
 
 ## Custom hotkeys and persistence
 
-- **Save only `onCustomHotkeysChange` deltas.** It passes only the shortcuts the user modified, so users keep receiving updated defaults for untouched actions. Saving every effective hotkey freezes today's defaults into user storage.
+- **Save the snapshot `onCustomHotkeysChange` receives (replace, do not merge).** It passes the complete map of user-modified shortcuts (excluding untouched defaults), so replacing stored overrides keeps resets accurate and lets untouched actions pick up new defaults. Saving every effective hotkey freezes today's defaults into user storage.
 - **Treat IDs as a storage contract.** Saved customizations are keyed by ID and unknown IDs are silently ignored, so renaming an ID drops users' bindings.
 - **Handle async loading and sign-out via `customHotkeys`.** Passing `undefined` leaves current customizations untouched while data loads; passing `null` clears them (for example, on sign-out). Providers apply updated `customHotkeys` props automatically; with `provideAppHotkeys`, call `store.setOptions({ customHotkeys })` on the returned store.
 
 ## Pitfalls
 
 - **Register the app hotkey object, never `.hotkey`.** Pass `appHotkeys['doc.save']` to the register API. Passing `.hotkey` registers the static default, ignores user rebindings, and leaves the shortcut `'inactive'` in app hotkey lists.
-- **Check conflicts returned by `setCustomHotkey`.** On conflict it changes nothing and returns the conflicts array; inspect the result before showing success, or reject earlier via `findConflicts` in the recorder's `validate`. Pass `null` to unbind.
+- **Check conflicts returned by `setCustomHotkey`.** On conflict it changes nothing and returns the conflicts array; inspect the result before showing success, or reject earlier via `findConflicts` in the recorder's `validate`. Invalid hotkey strings such as `''` are also rejected while returning `[]`. Pass `null` to unbind.
 - **Pass the recorder's `context` to conflict checks.** Two differently spelled hotkeys (such as recorded `Shift+[Slash]` and declared `'?'`) can fire on the same press. Pass the `context` argument from `validate` / `onRecord` to `findConflicts(id, hotkey, context)` and `setCustomHotkey(id, hotkey, context)`.
 - **Declare `scope` on app hotkeys that share keys.** Unscoped or `'global'` app hotkeys conflict with every other app hotkey using the same keys, blocking rebinding.
 - **Run command palette actions via `view.trigger()`, not a parallel action map.** App hotkey declarations hold no callbacks. Read mounted views from the adapter's registrations list and call `view.trigger()` on the chosen item (it checks `enabled` and runs even while the palette's exclusive scope suspends the hotkey).
