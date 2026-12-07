@@ -40,6 +40,8 @@ useHotkeys([
 To add custom fields such as `icon`, augment `HotkeyMeta`:
 
 ```ts
+export {} // Makes this file a module, so it extends the package instead of replacing it
+
 declare module '@tanstack/preact-hotkeys' {
   interface HotkeyMeta {
     icon?: string
@@ -248,7 +250,7 @@ function PaletteCommands() {
 }
 ```
 
-Notice the filter uses `status !== 'disabled'` instead of `status === 'active'`. A command palette usually opens in its own `exclusive` scope, which marks page hotkeys as `'suspended'`. `trigger()` checks only `enabled` so suspended page actions can still run when chosen from the palette, returns whether the callback ran, increments `triggerCount`, and clears any partial sequence progress.
+Notice the filter uses `status !== 'disabled'` instead of `status === 'active'`. A command palette usually opens in its own `exclusive` scope, which marks page hotkeys as `'suspended'`. `trigger()` checks only `enabled` so suspended page actions can still run when chosen from the palette, returns whether the callback ran, increments `triggerCount`, and, for a sequence, ends its attempt in progress.
 
 By default, `trigger()` passes a synthetic `KeyboardEvent` (with `target: null`) and does not call `preventDefault` or `stopPropagation`. Pass your own event (`reg.trigger(event)`) if your callback inspects it.
 

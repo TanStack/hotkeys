@@ -14,7 +14,7 @@ Three accessibility safeguards run out of the box:
 
 - **Text inputs and ARIA widgets stay usable.** Under `ignoreInputs: 'auto'`, single keys and `Shift`/`Alt` chords stay quiet in text fields, `<select>`, and `contenteditable` elements, while buttons, links, menus, listboxes, tabs, and grids keep their own navigation keys. See [Inputs & Browser Behavior](../../../guides/inputs-and-browser-defaults.md).
 - **`AltGr` types characters, not shortcuts.** Typing `@` or `€` with `AltGr` never triggers `Control+Alt` bindings.
-- **Open overlays keep `Escape`.** Native `<dialog>`, light-dismiss `popover`, and ARIA dialogs or menus automatically receive `Escape` before outer hotkeys run. See [UI Libraries & Overlays](../../../guides/ui-libraries-and-overlays.md).
+- **Open overlays keep `Escape`.** While a native `<dialog>`, light-dismiss `popover`, or ARIA dialog or menu is open, outer `Escape` hotkeys skip the key so the overlay closes first. See [UI Libraries & Overlays](../../../guides/ui-libraries-and-overlays.md).
 
 ## Announce shortcuts to screen readers
 

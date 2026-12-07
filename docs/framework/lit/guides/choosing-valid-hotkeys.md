@@ -53,7 +53,7 @@ Each operating system also reserves a handful of chords globally:
 Because users can customize system shortcuts, no list is exhaustive. Prefer `Mod`, `Shift`, and `Alt` chords over `Meta` chords, which Windows largely reserves. When a chord is only reserved on one OS (such as `Mod+Q` on macOS), or when operating systems expect different native shortcuts, pass a [platform hotkey object](./hotkeys#give-each-platform-its-own-hotkey) to give that OS its own binding:
 
 ```ts
-@hotkey({ default: 'Mod+Q', mac: 'Mod+Shift+Q' })
+@hotkey({ default: 'Mod+Q', mac: 'Control+Q' })
 toggleQuickActions() {}
 ```
 

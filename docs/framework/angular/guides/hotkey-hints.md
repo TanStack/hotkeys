@@ -61,7 +61,7 @@ readonly showHint = injectHotkeyHint('Alt+Shift+[KeyK]', { exact: true }) // Req
 A few built-in rules keep hints accurate to what can actually fire:
 
 - **Modifier shortcuts only:** unmodified hotkeys like `Escape` or `G` never show hints, and `AltGr` never triggers hints since it types characters.
-- **Sequences check the first step:** `injectHotkeyHint(['Mod+K', 'Mod+C'])` returns `true` while `Mod` is held.
+- **Sequences check the first step:** the signal from `injectHotkeyHint(['Mod+K', 'Mod+C'])` is `true` while `Mod` is held.
 - **Active registrations only:** the hotkey must have at least one enabled registration in an active [scope](./provide-hotkeys-and-scopes) (and, for element-targeted hotkeys, focus must be inside that element). If a hotkey overrides `platform`, pass the same `platform` to `injectHotkeyHint`. Both the hotkey and options accept getter functions to track signals.
 
 ## Hints for App (Global) Hotkeys

@@ -31,6 +31,8 @@ goHome() {}
 To add custom fields such as `icon`, augment `HotkeyMeta`:
 
 ```ts
+export {} // Makes this file a module, so it extends the package instead of replacing it
+
 declare module '@tanstack/lit-hotkeys' {
   interface HotkeyMeta {
     icon?: string
@@ -90,7 +92,8 @@ When a hotkey declares [alternates](./hotkeys#add-more-hotkeys-for-one-action), 
 
 ```ts
 const seen = new Set<string>()
-const unique = this.registrations.hotkeys.filter((reg) => {
+const active = this.registrations.hotkeys.filter((reg) => reg.status === 'active')
+const unique = active.filter((reg) => {
   const groupId = reg.alternateOf ?? reg.id
   if (seen.has(groupId)) return false
   seen.add(groupId)
@@ -291,7 +294,7 @@ class PaletteCommands extends LitElement {
 }
 ```
 
-Notice the filter uses `status !== 'disabled'` instead of `status === 'active'`. A command palette usually opens in its own `exclusive` scope, which marks page hotkeys as `'suspended'`. `trigger()` checks only `enabled` so suspended page actions can still run when chosen from the palette, returns whether the callback ran, increments `triggerCount`, and clears any partial sequence progress.
+Notice the filter uses `status !== 'disabled'` instead of `status === 'active'`. A command palette usually opens in its own `exclusive` scope, which marks page hotkeys as `'suspended'`. `trigger()` checks only `enabled` so suspended page actions can still run when chosen from the palette, returns whether the callback ran, increments `triggerCount`, and, for a sequence, ends its attempt in progress.
 
 By default, `trigger()` passes a synthetic `KeyboardEvent` (with `target: null`) and does not call `preventDefault` or `stopPropagation`. Pass your own event (`reg.trigger(event)`) if your callback inspects it.
 

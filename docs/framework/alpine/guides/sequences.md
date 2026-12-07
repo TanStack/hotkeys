@@ -75,7 +75,7 @@ this.hotkeys.createHotkey(['G', 'G'], () => scrollToTop(), { timeout: 2000 }) //
 const hotkeys = createHotkeysScope({ hotkey: { timeout: 1500 } })
 ```
 
-Standalone modifiers, lock keys, dead keys, and key auto-repeat do not interrupt or advance a sequence, and pressing a mismatched key that starts the sequence immediately begins a fresh attempt (`G X G G` still fires `['G', 'G']`). See [Sequences allow 1 second between steps](../../../guides/sensible-defaults.md#sequences-allow-1-second-between-steps) for the full timing rules.
+Standalone modifiers, lock keys, and dead keys do not interrupt a sequence unless they match a step of some sequence, and key auto-repeat never advances one. Pressing a mismatched key that starts the sequence immediately begins a fresh attempt (`G X G G` still fires `['G', 'G']`). See [Sequences allow 1 second between steps](../../../guides/sensible-defaults.md#sequences-allow-1-second-between-steps) for the full timing rules.
 
 ## Sequence-specific option behavior
 
@@ -135,7 +135,7 @@ this.hotkeys.createHotkeys([
 ])
 ```
 
-Timed-out, disabled, or input-ignored sequences never claim keys. Note that [Custom (User) Hotkeys](./custom-hotkeys#app-wide-conflict-detection) and [Hotkey Recording](./custom-hotkey-recording) check conflicts more strictly and flag `G` against `['G', 'H']`.
+Timed-out, disabled, or input-ignored sequences never claim keys. Note that [Custom (User) Hotkeys](./custom-hotkeys#app-wide-conflict-detection) and [Hotkey Recording](./custom-hotkey-recording) with `detectConflicts` check conflicts more strictly and flag `G` against `['G', 'H']`.
 
 ## Show sequences and pending keys in your UI
 
@@ -218,6 +218,6 @@ this.hotkeys.createHotkey(
 ```
 
 > [!NOTE]
-> Sequences made only of letters, numbers, or symbols (such as `['G', 'H']`) count as character-key shortcuts under WCAG 2.1.4 and need an off switch or remapping option. See [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts).
+> Sequences made only of letters, numbers, or symbols (such as `['G', 'H']`) count as character-key shortcuts under WCAG 2.1.4. They need an off switch, a way to remap them, or a target so they fire only while one widget has focus. See [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts).
 
 To let users record sequences in settings, see [Hotkey Recording](./custom-hotkey-recording). To match a sequence outside `HotkeyManager`, see [Match a sequence on your own](./hotkey-manager#match-a-sequence-on-your-own).

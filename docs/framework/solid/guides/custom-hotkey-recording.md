@@ -50,7 +50,7 @@ You can switch modes when your app needs different behavior: pass `recordBy: 'co
 | --- | --- |
 | `isRecording()` | Accessor returning whether the recorder is currently listening |
 | `steps()` | Accessor returning chords captured so far while recording a sequence |
-| `recordedHotkey()` | Accessor returning last committed hotkey, or `null` after cancel or clear |
+| `recordedHotkey()` | Accessor returning last committed hotkey. It is `null` while recording and after a stop, cancel, or clear |
 | `startRecording()` | Starts listening |
 | `stopRecording()` | Stops listening without calling `onRecord` or `onCancel` |
 | `cancelRecording()` | Stops listening and calls `onCancel` |
@@ -96,7 +96,7 @@ If the user commits after a single chord, the recorder simplifies it to a chord 
 | Key press (with or without modifiers) | Captures a chord (`Mod+S`, `F1`) |
 | `Enter` | Commits a sequence. With `maxSteps: 1` or `commitKeys: 'none'`, records `Enter` instead. |
 | `Escape` | Cancels recording and calls `onCancel`. Modified Escape (such as `Shift+Escape`) records as a shortcut. |
-| `Tab` or `Shift+Tab` | Cancels and moves focus normally so keyboard users are never trapped. Set `recordTab: true` to record `Tab` instead (and tell users to press Escape to cancel). |
+| `Tab` or `Shift+Tab` (without `Control`, `Alt`, or `Meta`) | Cancels and moves focus normally so keyboard users are never trapped. In a text field, `Tab` moves focus without cancelling. Set `recordTab: true` to record `Tab` instead (and tell users to press Escape to cancel). |
 | `Backspace` or `Delete` (no modifiers) | Removes the last sequence step, or stops and calls `onClear` when empty |
 
 A few built-in safeguards keep recording predictable:
@@ -199,7 +199,7 @@ createHotkeyRecorder({
 
 For app-wide settings screens that persist overrides to `localStorage` or a backend and check conflicts across unmounted routes, pair `createHotkeyRecorder` with [Custom (User) Hotkeys](./custom-hotkeys#edit-and-reset-bindings-with-usecustomhotkeys).
 
-For local shortcuts scoped to a single component without persistence, Solid signals are enough:
+For shortcuts that live in one component and are not saved, Solid signals are enough:
 
 ```tsx
 import { For, createSignal } from 'solid-js'
@@ -285,7 +285,7 @@ createEffect(recorder.isRecording, (recording) => {
 
 ### Show held modifiers while recording
 
-To preview modifiers as the user holds them before pressing the final key, filter held modifier keys from [Held Keys](./held-key-state-helpers), join them with `+`, and pass them to `formatForDisplay`. It formats them in canonical order (`⌃ ⌥ ⇧ ⌘` on macOS, `Ctrl+Alt+Shift+Win` on Windows, `Ctrl+Alt+Shift+Super` on Linux).
+To preview modifiers as the user holds them before pressing the final key, filter held modifier keys from [Held Keys](./held-key-state-helpers), join them with `+`, and pass `parseHotkey(joined)` to `formatForDisplay`. `parseHotkey` accepts any string, and the formatter lists the modifiers in canonical order (`⌃ ⌥ ⇧ ⌘` on macOS, `Ctrl+Alt+Shift+Win` on Windows, `Ctrl+Alt+Shift+Super` on Linux).
 
 ### Record inside another window
 

@@ -41,7 +41,7 @@ Pass `customHotkeys` as a getter function (such as `() => inject(UserSettingsSer
 - Assigning a custom chord or sequence replaces the entire default for that ID, including any platform overrides or alternates.
 - Unknown IDs or invalid saved strings are ignored safely so old user data never breaks after an app upgrade.
 
-Because the [hotkey recorder](./custom-hotkey-recording) emits `Mod` instead of OS-specific `Meta` or `Control`, overrides saved on macOS sync cleanly to Windows and Linux as well. See [Keep recorded shortcuts portable across platforms](./custom-hotkey-recording#keep-recorded-shortcuts-portable-across-platforms) if you sync settings across operating systems.
+Because the [hotkey recorder](./custom-hotkey-recording) writes the platform's primary modifier as `Mod`, most overrides saved on macOS work on Windows and Linux too. See [Keep recorded shortcuts portable across platforms](./custom-hotkey-recording#keep-recorded-shortcuts-portable-across-platforms) for the ones that don't, such as a recorded `Control` chord.
 
 ### Loading async settings and handling sign-out
 
@@ -50,7 +50,7 @@ Incoming updates to the `customHotkeys` option follow predictable rules so async
 - **New data (async fetch finishes, or the user switches accounts):** replaces current overrides without firing `onCustomHotkeysChange`.
 - **Deeply equal data on update:** ignored, so re-parsing `localStorage` does not wipe in-memory edits.
 - **`undefined`:** leaves current overrides untouched while async settings are still loading.
-- **`null` or `{}`:** clears overrides without firing `onCustomHotkeysChange` when it differs from the last value you passed. `{}` counts as equal to passing nothing, so use `null` on sign-out. For user-initiated resets that *should* persist to storage, call `resetCustomHotkeys()` instead.
+- **`null` or `{}`:** clears overrides without firing `onCustomHotkeysChange` when it differs from the last value you passed. Edits the user makes don't change that last value, so pass `null` whenever no one is signed in and `{}` for an account with no saved hotkeys. Each sign-in and sign-out then passes a new value and starts clean. For user-initiated resets that *should* persist to storage, call `resetCustomHotkeys()` instead.
 
 ## Edit and reset bindings with `injectCustomHotkeys`
 

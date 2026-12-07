@@ -91,7 +91,7 @@ Call `getKeyStateTracker()` during render or setup so it starts listening before
 
 Browsers frequently drop `keyup` events when focus leaves the page or when OS shortcuts run. TanStack Hotkeys guards against stuck held keys automatically:
 
-- **Focus loss and context menus:** switching apps (`Command+Tab`), hiding the tab, or opening a native context menu clears held state. Custom context menus that call `preventDefault()` on `contextmenu` keep held state intact.
+- **Focus loss and context menus:** switching apps (`Command+Tab`) or hiding the tab clears held state. Opening a native context menu releases every held key except modifiers that are still down. Custom context menus that call `preventDefault()` on `contextmenu` keep held state intact.
 - **macOS `Command` release:** releasing `Command` on macOS clears other held keys, because macOS swallows `keyup` events for keys released while `Command` is down.
 - **Swallowed modifier keyups:** OS shortcuts that steal a `keyup` without blurring the window (such as macOS `Cmd+Shift+4` screenshots) resync on the next keyboard or mouse event.
 

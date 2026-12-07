@@ -164,4 +164,4 @@ it('reports Caps Lock from a trusted event', () => {
 })
 ```
 
-Real browsers do not let scripts redefine `isTrusted`, so this helper is for simulated DOM unit tests only.
+This helper works in `happy-dom`. Real browsers and `jsdom` do not let scripts redefine `isTrusted`.

@@ -98,7 +98,7 @@ export default class SaveButton extends Component {
 
 This renders `⌘ S` on macOS and `Ctrl+S` on Windows and Linux. Typing the constant as `HotkeyChord` catches typos and invalid modifier order at compile time. Use `Hotkey` if the binding can also be a sequence.
 
-In server-rendered apps using FastBoot or Prember, pass `useFormatForDisplay` a scope from `createHotkeysScope` whose `platform` is set from the request so server HTML matches the browser on the first paint. See [SSR & Hydration](./guides/ssr).
+With FastBoot, pass `useFormatForDisplay` a scope from `createHotkeysScope` whose `platform` is set from the request, so server HTML matches the browser on the first paint. Prember builds pages ahead of time with no request, so render labels in the browser instead. See [SSR & Hydration](./guides/ssr).
 
 ## Control when hotkeys run
 

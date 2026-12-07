@@ -86,12 +86,12 @@ See the [TanStack Start example](../examples/createFormatForDisplay-tanstack-sta
 > [!NOTE]
 > SolidStart and Astro's Solid integration do not support Solid 2 yet. This section and its example use Solid 1 with `@tanstack/solid-hotkeys` 0.25, the last release for Solid 1.
 
-`getRequestEvent()` from `@solidjs/web` returns the current request on the server and `undefined` in the browser, so the same code works on both sides:
+`getRequestEvent()` from `solid-js/web` returns the current request on the server and `undefined` in the browser, so the same code works on both sides:
 
 ```tsx
 // src/app.tsx
 import { Suspense } from 'solid-js'
-import { getRequestEvent } from '@solidjs/web'
+import { getRequestEvent } from 'solid-js/web'
 import { Router } from '@solidjs/router'
 import { FileRoutes } from '@solidjs/start/router'
 import { HotkeysProvider, detectPlatform } from '@tanstack/solid-hotkeys'

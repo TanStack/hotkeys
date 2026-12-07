@@ -416,6 +416,8 @@ The main power of `meta` is adding your own strongly typed fields via TypeScript
 
 ```ts
 // hotkeys-meta.d.ts (or any TypeScript file in your project)
+export {} // Makes this file a module, so it extends the package instead of replacing it
+
 declare module '@tanstack/svelte-hotkeys' {
   interface HotkeyMeta {
     icon?: string

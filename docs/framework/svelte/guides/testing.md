@@ -177,4 +177,4 @@ it('warns when Caps Lock is on', () => {
 })
 ```
 
-Real browsers do not let scripts redefine `isTrusted`, so this helper is for simulated DOM unit tests only.
+This helper works in `happy-dom`. Real browsers and `jsdom` do not let scripts redefine `isTrusted`.

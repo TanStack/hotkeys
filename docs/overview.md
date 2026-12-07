@@ -204,7 +204,7 @@ Here is what TanStack Hotkeys handles for you under the hood:
 14. **WCAG 2.1.4 accessibility compliance:** provides a single `suspendCharacterKeys` switch so speech-input users and people with motor tremors can disable single-key shortcuts without breaking `Mod` shortcuts.
 15. **Screen reader announcements:** formats valid `aria-keyshortcuts` attributes that appear only while a shortcut can actually fire.
 16. **Platform and layout-aware display labels:** renders `⌘ S` on macOS and `Ctrl+S` elsewhere, translates physical codes like `[KeyW]` to the user's real layout in Chromium, and prevents label reversal on right-to-left (`dir="rtl"`) pages.
-17. **SSR and hydration safety:** detects the request's platform on the server so server-rendered shortcut labels match the browser without hydration warnings or layout flashes.
+17. **SSR and hydration safety:** pass `detectPlatform(userAgent)` from the request on the server, and server-rendered shortcut labels match the browser without hydration warnings or layout flashes.
 18. **Single shared DOM listeners and fresh closures:** attaches at most one `keydown` and `keyup` listener per target regardless of how many shortcuts you register, and always calls your latest framework callback without dependency arrays.
 19. **App-wide registries and user rebinding:** keeps cheat sheets, command palettes, and conflict checks accurate even for shortcuts on routes that have not mounted yet.
 
@@ -1327,6 +1327,7 @@ Let users customize shortcuts in a settings screen by pressing keys directly. Th
 
 ```tsx
 import { useFormatForDisplay, useHotkeyRecorder } from '@tanstack/react-hotkeys'
+import type { Hotkey } from '@tanstack/react-hotkeys'
 
 function ShortcutInput({ onSave }: { onSave: (hotkey: Hotkey) => void }) {
   const formatForDisplay = useFormatForDisplay()
@@ -1354,6 +1355,7 @@ See [Hotkey Recording](./framework/react/guides/custom-hotkey-recording).
 
 ```tsx
 import { useFormatForDisplay, useHotkeyRecorder } from '@tanstack/preact-hotkeys'
+import type { Hotkey } from '@tanstack/preact-hotkeys'
 
 function ShortcutInput({ onSave }: { onSave: (hotkey: Hotkey) => void }) {
   const formatForDisplay = useFormatForDisplay()
@@ -1381,6 +1383,7 @@ See [Hotkey Recording](./framework/preact/guides/custom-hotkey-recording).
 
 ```tsx
 import { createFormatForDisplay, createHotkeyRecorder } from '@tanstack/solid-hotkeys'
+import type { Hotkey } from '@tanstack/solid-hotkeys'
 
 function ShortcutInput(props: { onSave: (hotkey: Hotkey) => void }) {
   const formatForDisplay = createFormatForDisplay()
@@ -1462,6 +1465,7 @@ See [Hotkey Recording](./framework/vue/guides/custom-hotkey-recording).
 ```svelte
 <script lang="ts">
   import { createHotkeyRecorder, getFormatForDisplay } from '@tanstack/svelte-hotkeys'
+  import type { Hotkey } from '@tanstack/svelte-hotkeys'
 
   let { onSave }: { onSave: (hotkey: Hotkey) => void } = $props()
   const formatForDisplay = getFormatForDisplay()
@@ -1561,6 +1565,7 @@ See [Hotkey Recording](./framework/ember/guides/custom-hotkey-recording).
 
 ```tsx
 import { useFormatForDisplay, useHotkeyRecorder } from '@tanstack/octane-hotkeys'
+import type { Hotkey } from '@tanstack/octane-hotkeys'
 
 function ShortcutInput({ onSave }: { onSave: (hotkey: Hotkey) => void }) @{
   const formatForDisplay = useFormatForDisplay()

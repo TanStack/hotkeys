@@ -3,10 +3,10 @@
   "baseline": "ad56a4b0dbf3c34d8552eca2cc88c5c7000d520a",
   "items": {
     "skill:packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": {
-      "fingerprint": "b861f07cc1a32b4a48c050921995bf6391d384a54cfc873e91791f6324a5fde3",
+      "fingerprint": "12893e6b362a6fd6777dd9a334c55b198d56c3a601748ae24d671c72f114bb4e",
       "snapshot": {
         "docs/framework/alpine/guides/app-hotkeys.md": "ebb41d3c4b3361221520f38cd1992e9ba483a9becb09fef36c5c48f3dee455a1",
-        "docs/framework/alpine/guides/custom-hotkeys.md": "9094f4165fc54906963f72447495d8ba6e2018bc02d3b22d590359029c4c0977",
+        "docs/framework/alpine/guides/custom-hotkeys.md": "98edc23eaa3b7ef1c93d25d8e01252b2922273de7546c171c0f0d0247390b3a3",
         "docs/framework/alpine/quick-start.md": "c391d34f2ddc1901348a6eb425b309809c1181f302ea4e1683f007f3db18bebb",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "e2c81686e13c2c6ef561aa2c3438f38702ea6e3b446626daa2b27c83227e4266",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "29777d04033b7031a070c8020dc483d137d21dbcc73b1de8427bfaf6d7941e47",
@@ -18,11 +18,11 @@
         "packages/alpine-hotkeys/src/hotkeysPlugin.ts": "35ffb8b772a178690d956f3b3a165b577c40d1723e186f5ffdef4a985f7be90b",
         "packages/alpine-hotkeys/src/scope.ts": "4521cc6c2abb1706bdd2b73e158e67b2eef7f5d325e22b1f50b65cf473b56905"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/app-hotkeys.md, docs/framework/alpine/guides/custom-hotkeys.md, docs/framework/alpine/quick-start.md, packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/alpine/guides/custom-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "skill:packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": {
@@ -46,11 +46,11 @@
       ]
     },
     "skill:packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": {
-      "fingerprint": "b1c49f3c8512541a76a74fa6a09d6c631eb081a0deeec4349635a85693ccd9d6",
+      "fingerprint": "e3993fb61e6a97c25b8098ddc5374ca727d4e1267b9bbac647f0bb246d9e3e43",
       "snapshot": {
         "docs/framework/ember/guides/app-hotkeys.md": "80c2654ecf1d5f77e13fde564a1e862eb0e12fbf3801054d2c8570bef1814dc3",
-        "docs/framework/ember/guides/custom-hotkeys.md": "1b5ec43d8de4e2295e8e3f666f722a1d80b50b48e527f0b2b605ad3494123e5f",
-        "docs/framework/ember/quick-start.md": "6b43298436adde01c3db65c1555dff20663f8be0d3bff2b62f46e514a242ccd4",
+        "docs/framework/ember/guides/custom-hotkeys.md": "892f2c9116fad3a024e60bb0c0ace66f9c8c5fe3583e43d72427876a7be6ecbf",
+        "docs/framework/ember/quick-start.md": "30c35e38de226119838e0fbfe20ed88a14d7d2ec6c65cec1101de16262431e6e",
         "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "c2b99898fdfc579a283f33db6b3cc385f21d272a0f541dbfef1c271782b4bcf8",
         "packages/ember-hotkeys/skills/ember-hotkeys/references/app-hotkeys.md": "c05e28c04a262a096adc28cf0fd3fdcc108d8e0c5740dda41a53a00f11f7e038",
         "packages/ember-hotkeys/src/createHotkeysScope.ts": "d7ff70b05c966c0cc62fa41254c8a0b40d4cb96cd081be5eb49878a3e148cbac",
@@ -61,20 +61,20 @@
         "packages/ember-hotkeys/src/useHotkeyRecorder.ts": "67e6ac60574e3d510f8d6199a5eb92303b6315051d1fb8a42decf75dcebc070b",
         "packages/ember-hotkeys/src/useHotkeys.ts": "963345b3720ddefec8677b9b9d9dfa2b6346e22b32f9f2034d406b43e5c5ccf8"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/app-hotkeys.md, docs/framework/ember/guides/custom-hotkeys.md, docs/framework/ember/quick-start.md, packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/ember/guides/custom-hotkeys.md, docs/framework/ember/quick-start.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "3772bd5e15545aa8ae19ca0327596793b7bf28242546e49d02c887f252d73775",
+      "fingerprint": "d9f295a5769984697be021617a96283c854b9a5254c7a285a7f3e1275f986072",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
-        "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "3eb1c147bd2738e737da76ca7255dca88ced83a0a0e741d1e28e85d01da56ef4",
-        "docs/framework/react/guides/custom-hotkey-recording.md": "716817f0bc181690666514313dae72ca38e54cdd691b677eebc94a7c19eb4b30",
-        "docs/framework/react/guides/custom-hotkeys.md": "185444ce7a87e7550b62bb10df10a70ce3d223e6f13c1dd669f8b1d1a355ce1a",
+        "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "475000f686c492f8c638ec27f205d98c5b2d6415bb4e9ec57fc7ee5e81e3baa2",
+        "docs/framework/react/guides/custom-hotkey-recording.md": "11f9da6b28d133394cded20dd997b7eb0dcba3c6da6e7cb04e5d623fffa5d29a",
+        "docs/framework/react/guides/custom-hotkeys.md": "4cadd4d0347929f85ce80eb6798ee0e4bb9cd8eed98a54e906c14c7f14dd943c",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "0f3f584128de841a3379b299bf51f267c5fb8caee0d8e222c6588ed8527cf6ab",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "b77809c9b99f7b90917b57bc7b0baa999ad346ed82e6ad39d476438e504b40a1",
         "packages/hotkeys/src/app-hotkeys.ts": "c483bb3a44600cf8f6454b60a083107297f1f0a6c306eca9f2a9a62a1c58d4c3",
@@ -89,19 +89,19 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/react/guides/app-hotkeys.md, docs/framework/react/guides/custom-hotkey-recording.md, docs/framework/react/guides/custom-hotkeys.md, packages/hotkeys/skills/app-hotkeys/SKILL.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/react/guides/cheat-sheet-ui-helpers.md, docs/framework/react/guides/custom-hotkey-recording.md, docs/framework/react/guides/custom-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "f8d221293548a11585971960298b580b7f203b4a0d1b44f803151c3ec340e2fc",
+      "fingerprint": "3872f9fd962f44c07041492c50a825baf35225f53b861ab002a1dfcc481a5d4a",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "95fad981e56ee42b72f1d71e7860c8840682a8265c99ee0e88e71ad38f756353",
-        "docs/framework/react/guides/hotkeys.md": "fd5bf6d8488fa32f82f040f515b5e27bdf6dd6920d6afc487056c74956c9392c",
-        "docs/framework/react/guides/sequences.md": "faeb17c729d6b123bd7e2973f451ae42aa45b38bb783b403caba1525af010c6f",
+        "docs/framework/react/guides/hotkeys.md": "b22dbfa38a3fc756ac1660b1972dac7e7111715b8a62feaa424be4b49ba11cb5",
+        "docs/framework/react/guides/sequences.md": "a2e9b5f3260d67bde0845fe9657adb941594c4d8a71b95cfa79f2e966f359641",
         "docs/guides/sensible-defaults.md": "2ca82a5115e6f2b917405ebe0d8fe44be0d3f8b1af4033e855b7785b3d11d565",
         "packages/hotkeys/skills/hotkeys-core/SKILL.md": "f2073f77463ff779a62e9fb5a590be366bf4aaff50e1bc471799734d28b018f6",
         "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1139da465c06e76ee1d489cb14fc3ce952011666b67f64855846805c241c2108",
@@ -118,18 +118,18 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "ec81379bf0e3a9950222cf8525f82f8abefeb6b46339550fd3a8622e61bf4f0d",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "9610d80e7add59f0433cbf210562ff8c481dc2c14371ce31c00a329d9ff1fedf"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/guides/sensible-defaults.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/react/guides/hotkeys.md, docs/framework/react/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
-      "fingerprint": "53ab36cfd01a2dbbe4150a099c6d3de20a3d1e68667397cfa9e046258217386d",
+      "fingerprint": "7b6dffcb945016929762a560222e8a6c2dba4f916375baee6d4cb1f8c8fa3b33",
       "snapshot": {
         "docs/framework/lit/guides/app-hotkeys.md": "fabf73516f7ad85606a6366384a50f7ff2414346f55cab1febe8ccb3abd3fc1e",
-        "docs/framework/lit/guides/custom-hotkeys.md": "a0bfd6e90a00d6a7f1eeb2826449fb485d73cb9075a2f7f847dfc79430dbbeb5",
+        "docs/framework/lit/guides/custom-hotkeys.md": "3f7dbcb9ed8f08c320cca6b563f6c75ca104f8ce8f4c8952120f718ede5e2be3",
         "docs/framework/lit/quick-start.md": "296baf5038d0143c4b8511b4c59e5a2856d345226511da1a5aab57846c39b9be",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "99df97af0605944f5ab786f5ca27791d31863fbaa6bc418bf7e0d9d5a0da6211",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "9bd9074479f713e49acf4352b173f8fdeda2fdfc4b26d4e8ce26969d56e6cc8c",
@@ -138,11 +138,11 @@
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "c61f0f728f1499ff2be3071d0a1a693de5d475031d76bc674d8ab6eb39a4ed8e",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "42dc8f8ba25660a07819fc7754589246f73d2fa05f4a4deadcde78b5541c13f5"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/app-hotkeys.md, docs/framework/lit/guides/custom-hotkeys.md, docs/framework/lit/quick-start.md, packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/lit/guides/custom-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "skill:packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": {
@@ -282,33 +282,33 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "7ce1e97d723d0524409836ac055f4647c87d0180f3cf1e4360ca7a7fab9c7809",
+      "fingerprint": "a85f44b38472727017383a18d30af734207edba4716173581f5ecc134d5dc7ad",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a2a642e6d4870485210bda93518dd74564757b387afb9526fefaf43b5127fce8",
         "_artifacts/skill_spec.md": "fa4d4072fea3ba4de7aad126caae39ec88c659092ea1435da9c6bc279bfa628d",
         "_artifacts/skill_tree.yaml": "22555a8dd1cbb41e2b61907f43bf78f0c180bee2dfbe37eae2fb640bb6a71830",
         "docs/framework/alpine/guides/app-hotkeys.md": "ebb41d3c4b3361221520f38cd1992e9ba483a9becb09fef36c5c48f3dee455a1",
-        "docs/framework/alpine/guides/custom-hotkeys.md": "9094f4165fc54906963f72447495d8ba6e2018bc02d3b22d590359029c4c0977",
+        "docs/framework/alpine/guides/custom-hotkeys.md": "98edc23eaa3b7ef1c93d25d8e01252b2922273de7546c171c0f0d0247390b3a3",
         "docs/framework/alpine/quick-start.md": "c391d34f2ddc1901348a6eb425b309809c1181f302ea4e1683f007f3db18bebb",
         "docs/framework/angular/guides/provide-hotkeys-and-scopes.md": "0887b2cc3cba716853f1c11d3d4ecad81a57c53a14c4fdee7fa520b3fb94ebb6",
         "docs/framework/angular/quick-start.md": "73e7df201f9ade02edb29c912769b144aa00f13f09e041f8d887cc6d3edfbbc1",
         "docs/framework/ember/guides/app-hotkeys.md": "80c2654ecf1d5f77e13fde564a1e862eb0e12fbf3801054d2c8570bef1814dc3",
-        "docs/framework/ember/guides/custom-hotkeys.md": "1b5ec43d8de4e2295e8e3f666f722a1d80b50b48e527f0b2b605ad3494123e5f",
-        "docs/framework/ember/quick-start.md": "6b43298436adde01c3db65c1555dff20663f8be0d3bff2b62f46e514a242ccd4",
+        "docs/framework/ember/guides/custom-hotkeys.md": "892f2c9116fad3a024e60bb0c0ace66f9c8c5fe3583e43d72427876a7be6ecbf",
+        "docs/framework/ember/quick-start.md": "30c35e38de226119838e0fbfe20ed88a14d7d2ec6c65cec1101de16262431e6e",
         "docs/framework/lit/guides/app-hotkeys.md": "fabf73516f7ad85606a6366384a50f7ff2414346f55cab1febe8ccb3abd3fc1e",
-        "docs/framework/lit/guides/custom-hotkeys.md": "a0bfd6e90a00d6a7f1eeb2826449fb485d73cb9075a2f7f847dfc79430dbbeb5",
+        "docs/framework/lit/guides/custom-hotkeys.md": "3f7dbcb9ed8f08c320cca6b563f6c75ca104f8ce8f4c8952120f718ede5e2be3",
         "docs/framework/lit/quick-start.md": "296baf5038d0143c4b8511b4c59e5a2856d345226511da1a5aab57846c39b9be",
         "docs/framework/octane/guides/hotkeys-provider-and-scopes.md": "4e7c6ac0b11de07914ee0d9666128085f6881c1055c8b3c0631df14d825e5410",
         "docs/framework/octane/quick-start.md": "810790438dc82fd55458fc74b5ed514845a95ae71f0eca25de21d181c2479140",
         "docs/framework/preact/guides/hotkeys-provider-and-scopes.md": "642553ad26995e048fa5afba1f831b8bfee071632d1d4c2866a0d88595725a64",
         "docs/framework/preact/quick-start.md": "ae2059f658645f4b8411207dccd31057943ee19a0506235d74a144b643f161c7",
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
-        "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "3eb1c147bd2738e737da76ca7255dca88ced83a0a0e741d1e28e85d01da56ef4",
-        "docs/framework/react/guides/custom-hotkey-recording.md": "716817f0bc181690666514313dae72ca38e54cdd691b677eebc94a7c19eb4b30",
-        "docs/framework/react/guides/custom-hotkeys.md": "185444ce7a87e7550b62bb10df10a70ce3d223e6f13c1dd669f8b1d1a355ce1a",
+        "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "475000f686c492f8c638ec27f205d98c5b2d6415bb4e9ec57fc7ee5e81e3baa2",
+        "docs/framework/react/guides/custom-hotkey-recording.md": "11f9da6b28d133394cded20dd997b7eb0dcba3c6da6e7cb04e5d623fffa5d29a",
+        "docs/framework/react/guides/custom-hotkeys.md": "4cadd4d0347929f85ce80eb6798ee0e4bb9cd8eed98a54e906c14c7f14dd943c",
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "95fad981e56ee42b72f1d71e7860c8840682a8265c99ee0e88e71ad38f756353",
-        "docs/framework/react/guides/hotkeys.md": "fd5bf6d8488fa32f82f040f515b5e27bdf6dd6920d6afc487056c74956c9392c",
-        "docs/framework/react/guides/sequences.md": "faeb17c729d6b123bd7e2973f451ae42aa45b38bb783b403caba1525af010c6f",
+        "docs/framework/react/guides/hotkeys.md": "b22dbfa38a3fc756ac1660b1972dac7e7111715b8a62feaa424be4b49ba11cb5",
+        "docs/framework/react/guides/sequences.md": "a2e9b5f3260d67bde0845fe9657adb941594c4d8a71b95cfa79f2e966f359641",
         "docs/framework/react/quick-start.md": "45686c7c29713c498ba3df8f2e86e8681373048ed9a476b27a165864bb92194d",
         "docs/framework/solid/guides/hotkeys-provider-and-scopes.md": "b6ac9a07d73a2248e2dfa6f2bc923cfcffde0c1691c9ce0cc4c61fe1ea1e2f57",
         "docs/framework/solid/quick-start.md": "04ffcb24035cc2139f5ac053e2962944589f01043d3a5d9d8ff3ac8a224bb0b3",
@@ -417,11 +417,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "a13098446c305723d0e7fc87ae5d905939bcd5a6710cdd89a1fcfc8acffa3063"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "skill_tree.yaml lists custom-hotkeys.md as a source for the app-hotkeys, Lit, Alpine, and Ember skills.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: _artifacts/skill_tree.yaml at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/alpine/guides/custom-hotkeys.md, docs/framework/ember/guides/custom-hotkeys.md, docs/framework/ember/quick-start.md, docs/framework/lit/guides/custom-hotkeys.md, docs/framework/react/guides/cheat-sheet-ui-helpers.md, docs/framework/react/guides/custom-hotkey-recording.md, docs/framework/react/guides/custom-hotkeys.md, docs/framework/react/guides/hotkeys.md, docs/framework/react/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -457,15 +457,15 @@
       ]
     },
     "source:docs/framework/angular/guides/hotkey-hints.md": {
-      "fingerprint": "59dce3c1884ed3f096694750ca9fd9f72175d1f792e6c386d1a7abf582422928",
+      "fingerprint": "d30f946dc31f683ae3e662e79a8c5c0ebbac7f3ca0977738895c8719809112f0",
       "snapshot": {
-        "docs/framework/angular/guides/hotkey-hints.md": "6534878e64ea8773e4e23e6b9a5b8ca5472f22f66e9321b4c1250bbe0dfbd17f"
+        "docs/framework/angular/guides/hotkey-hints.md": "4fd1daad386875db41d633150a12b5e05f8ea20048c81cd8dd87f2690da082d5"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/hotkey-hints.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/angular/guides/hotkey-hints.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/angular/reference/functions/injectHotkeyHint.md": {
@@ -1142,111 +1142,111 @@
       ]
     },
     "source:docs/framework/alpine/guides/hotkeys.md": {
-      "fingerprint": "7dd179f5026cb1d196c560ced16b03b2746d95b94d025874d1f0c145570ce01d",
+      "fingerprint": "5a2621eb99ec31703d32055626b3c266a2c0f1dba37ea192d8df253f5ffe14aa",
       "snapshot": {
-        "docs/framework/alpine/guides/hotkeys.md": "24aa44db290a33c73ac5a2b123a041c9727c179e1afa97ab46097aeb94af5dba"
+        "docs/framework/alpine/guides/hotkeys.md": "d3b54c84b17f53e301dd00c922b08123bbcb2cb8dda6c00ec2b86095f9b882ad"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/alpine/guides/hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/angular/guides/hotkeys.md": {
-      "fingerprint": "f35f9fe933345816aa8de6fe5c0deedc2f81fbb595512da0d03331d8bb013337",
+      "fingerprint": "839f6f43c5d7c3a0f6c7779c99a58330c7f88f57895caa72416ecc2309ddc5a8",
       "snapshot": {
-        "docs/framework/angular/guides/hotkeys.md": "10a771ed883d0db98fcc9e38d78efe7f700c1a748a99f72963ea3653a66d86cd"
+        "docs/framework/angular/guides/hotkeys.md": "b7eef4cbac88a0d812b276ffd8fe835818c54b082f5592d5a6a38a265ac64024"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/angular/guides/hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/ember/guides/hotkeys.md": {
-      "fingerprint": "d9ff075da732b2953b9b9df09368e5f6b54af651f841367461c84b9018a85cde",
+      "fingerprint": "16032c0993865d3a5a70041144a26886b335e643dc1396fb4966881e66fed65a",
       "snapshot": {
-        "docs/framework/ember/guides/hotkeys.md": "33b6c4ad6433f6821b4fab0eed1a76fa18ef1dc442057ce9bfde4f7c60244fe6"
+        "docs/framework/ember/guides/hotkeys.md": "958075e5137cf88d448f6495b1ca7019287827120295a9b3de2ffe21fc4d897a"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/ember/guides/hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/lit/guides/hotkeys.md": {
-      "fingerprint": "5eb8bfd956a5deeed4c77faa94051e393e1e8f0d46c208588437503f7e86a93e",
+      "fingerprint": "74989196cff7a1f7c2fc68f281756caca46809ba014fba32855fa54089fde23e",
       "snapshot": {
-        "docs/framework/lit/guides/hotkeys.md": "a99b0a6c9a03157d19b40666b87140b0c8a35944fc8e3afd7751a5ec700a0f8f"
+        "docs/framework/lit/guides/hotkeys.md": "2c292012ba2ae3b144ac31a2de2d9716e00379928128226b4314f2d90120c035"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/lit/guides/hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/octane/guides/hotkeys.md": {
-      "fingerprint": "b81f8634c0a628aa1e40209811543a160c1b31bb84db18dd60c6ca5a8476623d",
+      "fingerprint": "14e2ccce068998f9c8c8e7414a2437af4eb607c448b52058685eb718fd2ca0f8",
       "snapshot": {
-        "docs/framework/octane/guides/hotkeys.md": "a01b8ef75911aef645d879a6021675c8a3d1aef3b345abef0606d4e935209faf"
+        "docs/framework/octane/guides/hotkeys.md": "8ec728d60a6eeddd150d8d794c95958f56efce8ec31b61ec0818079c33a5ee62"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/octane/guides/hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/preact/guides/hotkeys.md": {
-      "fingerprint": "0575963e10f201a351f9b0973ca258cfd8c69083a883e8180e010c232ad6e955",
+      "fingerprint": "d7bd2d2c5e487c1a32caf9e88c62410a20b356be5fc224588f9f740af2a577d9",
       "snapshot": {
-        "docs/framework/preact/guides/hotkeys.md": "fd4a0af211e1a24ccd3af8784a1221dd1f16aaad503fbc3d12f535755f3e9d58"
+        "docs/framework/preact/guides/hotkeys.md": "340c20a3dacc6a26d36fd26e588ee7ac54c460312a1674d00dfac75204defc28"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/preact/guides/hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/solid/guides/hotkeys.md": {
-      "fingerprint": "3fcfcb83272a5b12381491b3e9b555f19b0b3a9180a43f5acd93e586806eaab7",
+      "fingerprint": "661712583f9498dbd1accc2c03d9af0ab0cdda3ec73931f69ac094a542a47b9d",
       "snapshot": {
-        "docs/framework/solid/guides/hotkeys.md": "543cb7307be7187c02ae4fc97174f2d248d988ae26f6cdd0e794fb3a61212856"
+        "docs/framework/solid/guides/hotkeys.md": "42f041838eb2f5a06dedc93da399ce39b165cd90ba5aa1e90cc5caada66d580b"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/solid/guides/hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/svelte/guides/hotkeys.md": {
-      "fingerprint": "43b86e86b41574e66b396b1b8963ce604700f3fcf23bd7f7859f050c7e2b1f64",
+      "fingerprint": "9107d343f21cf7da3a8879da393bc79f5d347e8cf80060744549cc091c2c936c",
       "snapshot": {
-        "docs/framework/svelte/guides/hotkeys.md": "9c4ca0cdc75cf1d05190704df02ad58146bac97e2ebc4f15dd3a1a72df7cf628"
+        "docs/framework/svelte/guides/hotkeys.md": "13f02e81c8acc25c7acc9764e201625f503b3111d03b846d1e66ea00b2a7c497"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/svelte/guides/hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/vue/guides/hotkeys.md": {
-      "fingerprint": "62ae6b022bb6d05c91524ff5907bc60e728f0080b2dac3281247f7a2876ded98",
+      "fingerprint": "aeb1a62f47ef33224496040230107fbf5a9fc274526d06fed95fc7b73647349b",
       "snapshot": {
-        "docs/framework/vue/guides/hotkeys.md": "48dc31513389cfbcf23be29aa06229e12dc4c74ac154fa003e569b4d8ed97f2d"
+        "docs/framework/vue/guides/hotkeys.md": "d04dee9aa103acf61898b9f81c5ceef7fc560e3337e97d92f2b9bcacf75cac44"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/vue/guides/hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/reference/functions/toHotkeyRegistrationView.md": {
@@ -1438,15 +1438,15 @@
       "evidence": ["Core, adapter and e2e suites; battery 159/159"]
     },
     "source:docs/framework/alpine/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "7155ebb7d40ad0187910bb4b56407893e2cbfc955df7516091632af0f9bf0e73",
+      "fingerprint": "7b634e42cbed0dac3d295b20dfa7e0450056d006cc73c92e3ddaffd9c92229da",
       "snapshot": {
-        "docs/framework/alpine/guides/cheat-sheet-ui-helpers.md": "e6796b2cc2d6bab5021b35bccc59be1577aeee5c87cb9d838d375ed826718d69"
+        "docs/framework/alpine/guides/cheat-sheet-ui-helpers.md": "a94a5d9df55b71d076e953a90a476829611b338d153bdb5f1b101ee08e8624e4"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/cheat-sheet-ui-helpers.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/alpine/guides/cheat-sheet-ui-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/alpine/guides/hotkey-manager.md": {
@@ -1642,15 +1642,15 @@
       ]
     },
     "source:docs/framework/angular/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "b5964f11f943c4199238e4de973ef5b17d73a92fc523905dd4918d31e467e304",
+      "fingerprint": "dc1449601aa09e048dccd5b923be2414da6b1c0336c29217719107275fd0deef",
       "snapshot": {
-        "docs/framework/angular/guides/cheat-sheet-ui-helpers.md": "8542c08285c24c387bbb656a3dfaee09e9e01b128d6cb994e74ffa38ba391599"
+        "docs/framework/angular/guides/cheat-sheet-ui-helpers.md": "236ef9094ebca55936ac330faab5d62d01499510c97fc4208cd0aa2d98861025"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/cheat-sheet-ui-helpers.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/angular/guides/cheat-sheet-ui-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/angular/guides/hotkey-manager.md": {
@@ -1686,15 +1686,15 @@
       "evidence": ["Changed files: docs/framework/angular/reference/index.md"]
     },
     "source:docs/framework/ember/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "35a7c916bfd130d9b73768f957615d398145abbcb7770f310311d402fe476afa",
+      "fingerprint": "d3dbb411b9ec6f0e8e044493ddb3f47882bda47d0db321d8aa2aed3c942214c7",
       "snapshot": {
-        "docs/framework/ember/guides/cheat-sheet-ui-helpers.md": "ed3162214077764efddafe1fb9398c4e86f9376dea51fc3827106e0472745688"
+        "docs/framework/ember/guides/cheat-sheet-ui-helpers.md": "1be4c70449924978b31ba9cb667603c127b54c5eaeb751ea383a8c51091c4ea3"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/cheat-sheet-ui-helpers.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/ember/guides/cheat-sheet-ui-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/ember/guides/hotkey-manager.md": {
@@ -1732,15 +1732,15 @@
       "evidence": ["Changed files: docs/framework/ember/reference/index.md"]
     },
     "source:docs/framework/lit/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "6410f054543fde002270b8e03a1db995dc6915091fd41bc50bfe5b46a3a30462",
+      "fingerprint": "c7c9c7ea6eab7bde1c50bfe3bd95721cde94817c944d0cb7c1be9a08cfb79fe0",
       "snapshot": {
-        "docs/framework/lit/guides/cheat-sheet-ui-helpers.md": "24c610271c79a1fd0f33c5e13e381fefd0e8aa8a22e4665a3c57b08b81f755b9"
+        "docs/framework/lit/guides/cheat-sheet-ui-helpers.md": "65f18b3e28a42548a5c8e5091c169c209c5faea7400acd41780edf47f10f37ba"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/cheat-sheet-ui-helpers.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/lit/guides/cheat-sheet-ui-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/lit/guides/hotkey-manager.md": {
@@ -1778,15 +1778,15 @@
       "evidence": ["docs/framework/lit/reference/index.md"]
     },
     "source:docs/framework/octane/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "7b0263d26e494b3d8b002b6816a6e1f9385e3f26756b8a857f442d67c19b6a7e",
+      "fingerprint": "ce289c228aa859b7a1067e1261e66b8eb44d8d7a676a51370552c37b12699cba",
       "snapshot": {
-        "docs/framework/octane/guides/cheat-sheet-ui-helpers.md": "28d8333e046aeee2cae94409255341be3184df91ec7c385d7ac2bd78f87ed407"
+        "docs/framework/octane/guides/cheat-sheet-ui-helpers.md": "db08ef7b1d445f33e8b5eaf3a8dcd61b46fd541d6abd8bcb5716c775d4f67ee9"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/cheat-sheet-ui-helpers.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/octane/guides/cheat-sheet-ui-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/octane/guides/hotkey-manager.md": {
@@ -1822,15 +1822,15 @@
       "evidence": ["Changed files: docs/framework/octane/reference/index.md"]
     },
     "source:docs/framework/preact/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "a70f4cf70b3712bf7dae066525513cb56f1f578f03124595b8e138aa49ff46c3",
+      "fingerprint": "f12865cde8a6e34bab1c04ba0799b5016e3a2053c8c365f08138af68bedc1d9c",
       "snapshot": {
-        "docs/framework/preact/guides/cheat-sheet-ui-helpers.md": "e7f01e81daa897874072e6e10627abe8c1d477a78588c033ce55937dded936f7"
+        "docs/framework/preact/guides/cheat-sheet-ui-helpers.md": "2a5f7520997afa6ef25e15451f2a03d450e2951a0a87df845d526b144df77dcb"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/cheat-sheet-ui-helpers.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/preact/guides/cheat-sheet-ui-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/preact/guides/hotkey-manager.md": {
@@ -1898,15 +1898,15 @@
       "evidence": ["Changed files: docs/framework/react/reference/index.md"]
     },
     "source:docs/framework/solid/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "e294f0d0f36e57c830483fb0b7c5f3576366c0ae61e69981c99b8cf799bdecc2",
+      "fingerprint": "33ca6d247e8bcba50ecf28c88041de59e2b74523e5b1618e464bc643d8b6caf3",
       "snapshot": {
-        "docs/framework/solid/guides/cheat-sheet-ui-helpers.md": "926be8ad437b4992785d8870083aa6e6fa2eb511aafe3671fc83f1c4d815abcc"
+        "docs/framework/solid/guides/cheat-sheet-ui-helpers.md": "2da681de1fd15eb34a48174b4af0711b1365ae609eaded4589ca797826594736"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/cheat-sheet-ui-helpers.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/solid/guides/cheat-sheet-ui-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/solid/guides/hotkey-manager.md": {
@@ -1942,15 +1942,15 @@
       "evidence": ["Changed files: docs/framework/solid/reference/index.md"]
     },
     "source:docs/framework/svelte/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "7abeacee2f69e995e9a2eac1179ac416e5c71c0b7ddd2a5767a0dfe701c1eca6",
+      "fingerprint": "e5d3bdc7cde3f89cb547730c088889896615a0c526c928f67c9029125f4f5463",
       "snapshot": {
-        "docs/framework/svelte/guides/cheat-sheet-ui-helpers.md": "f692fef11f418352958ba9549e07cc3b3e4614215b9e5be71b3d16e5e54e7540"
+        "docs/framework/svelte/guides/cheat-sheet-ui-helpers.md": "30ad570da98cfda2af995ebd39b765ed83caec1b13db161b2a0dc9cafb0fa378"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/cheat-sheet-ui-helpers.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/svelte/guides/cheat-sheet-ui-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/svelte/guides/hotkey-manager.md": {
@@ -2000,15 +2000,15 @@
       ]
     },
     "source:docs/framework/vue/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "7a38505730895a189d5c0622d8582f04aef5bc996a2465e9ae5eb0c2c3fda0af",
+      "fingerprint": "b62519b8c654edb33186fb87388aa733c96ee09e77d8fd53f07faeca4a459dfe",
       "snapshot": {
-        "docs/framework/vue/guides/cheat-sheet-ui-helpers.md": "728ee5b45717ec009155bd14f6fdca44a434a5d8615b480b62100d792be4bdac"
+        "docs/framework/vue/guides/cheat-sheet-ui-helpers.md": "aa6fa264a695d4abc16511d538188131d7a604b257d216d55b43d5f6c8c5c382"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/cheat-sheet-ui-helpers.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/vue/guides/cheat-sheet-ui-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/vue/guides/hotkey-manager.md": {
@@ -3961,15 +3961,15 @@
       "evidence": ["packages/vue-hotkeys/tests/useKeyHold.test.ts"]
     },
     "source:docs/framework/lit/guides/held-key-state-helpers.md": {
-      "fingerprint": "5967216ae6455aa1b3b94308aac747c36e5b93160fdf8d1e654820447f7abfdf",
+      "fingerprint": "a24e06516c5307baf3610915e40f207c0dc8ee5ad86dd3816214149b28d0ff7a",
       "snapshot": {
-        "docs/framework/lit/guides/held-key-state-helpers.md": "4cf73fc3c1185ca6f1c2eb2dcba1d24c384a9cf9ed3004c88580c804ecaa9555"
+        "docs/framework/lit/guides/held-key-state-helpers.md": "63b0ef628a0cc4ea5f88cfd9a2edf8e28f88e0ddd317d1600d9c1ef4fa65ef4f"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/held-key-state-helpers.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/lit/guides/held-key-state-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/lit/reference/classes/AppHotkeysController.md": {
@@ -6140,231 +6140,231 @@
       ]
     },
     "source:docs/framework/alpine/guides/formatting-display.md": {
-      "fingerprint": "4dcecb19eabe48ee22fe89b57d4892a74d826470b909f938186b7c4886933a94",
+      "fingerprint": "26dce35b6d435e7806e28afda323482bf058995feaf951bdda615a245eaa4ca8",
       "snapshot": {
-        "docs/framework/alpine/guides/formatting-display.md": "b3f23a7a9f608d63c1e4a8ca44495bc451fa17d1591c46f451a02bdd5d3d9fea"
+        "docs/framework/alpine/guides/formatting-display.md": "f2c9cf9c23139a9203d72f2c6e18ea2970d806d2bc8ac5e662922833feaa0019"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/formatting-display.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/alpine/guides/formatting-display.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/alpine/guides/held-key-state-helpers.md": {
-      "fingerprint": "6933acb1a1d1eadbc45e7f233117080b8cdaca40174300903d31cdd187963ef8",
+      "fingerprint": "21b6719b0ed67e6643786898644b6df1af125bb6f9ad4a43081bca0839c5c218",
       "snapshot": {
-        "docs/framework/alpine/guides/held-key-state-helpers.md": "e1a24188c42d2a28e6cac9d68ac845f5f4d595b2d4510f3149cb628fcfad1fc4"
+        "docs/framework/alpine/guides/held-key-state-helpers.md": "751ebd49cac4af7bc0badbf70f9ed94da4fac47beed74745bb0acfeea6810868"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/held-key-state-helpers.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/alpine/guides/held-key-state-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/angular/guides/formatting-display.md": {
-      "fingerprint": "0d28882f4af6f16c4f61c3419829ea4f2f0d59517b2b6921e9caa7c938dd820e",
+      "fingerprint": "fc9b4392b6ec39c4a45b1529ffbebe1cc9a1df889c838a744f58313fdb07c5a5",
       "snapshot": {
-        "docs/framework/angular/guides/formatting-display.md": "c53cb6cbcb235f3f4ac089e3ef7262bf838a74e853fdccb24c82988511856ed9"
+        "docs/framework/angular/guides/formatting-display.md": "5a4d28f5ca0e2828fd27d3cc0c66b39a65dc6447b656c0d6fe7b86ba4de35526"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/formatting-display.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/angular/guides/formatting-display.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/angular/guides/held-key-state-helpers.md": {
-      "fingerprint": "8d247947219847d8159bb3138b1341eec80101bf3aa21b2178adc5bde481efc6",
+      "fingerprint": "79457ed1ead5820f5ded88ba4b3e3323d41fb6e627e0620f1b8a03c562c8ecb9",
       "snapshot": {
-        "docs/framework/angular/guides/held-key-state-helpers.md": "d71bb65e03d0962bf57ed7071ab3c625dbe70e78f2d9f62dadd85760880665c9"
+        "docs/framework/angular/guides/held-key-state-helpers.md": "ec05eb6ad75f5810baf4badb3c94d185869aba0f7620eb475cba8f63d5c48f55"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/held-key-state-helpers.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/angular/guides/held-key-state-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/ember/guides/formatting-display.md": {
-      "fingerprint": "10cd9080f5d7433ebab45c7ad24703f4fa233541c3fdf5d4fca9d6290ed84d0e",
+      "fingerprint": "3d21dfcb963a2ed1aecece52dcedf17101a90383d3b0310a77fb5523fb30b044",
       "snapshot": {
-        "docs/framework/ember/guides/formatting-display.md": "c0b1f13a06aab52f182bdc410fe3331b8ed959d3ab2bc0eecc2463a3d0450b6f"
+        "docs/framework/ember/guides/formatting-display.md": "1c2049c034c9258a81e20184072e6d357540624508198c67f91cc0efd9c2ef38"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/formatting-display.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/ember/guides/formatting-display.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/ember/guides/held-key-state-helpers.md": {
-      "fingerprint": "4a6c6dba576984f16aceb91d767b44d510d7254c9f9d939755cbf7830e9d98d9",
+      "fingerprint": "ccdd8b04e8d2e05c661739223a53e4498aefc22c2ec534bef9b30eac4f859ade",
       "snapshot": {
-        "docs/framework/ember/guides/held-key-state-helpers.md": "4f8165c6dddd9f82be4e8816e1fdd77ead2a4f7d47d9ef73fa18c2acbd3a8b7b"
+        "docs/framework/ember/guides/held-key-state-helpers.md": "1f492964a5249f67fa7e876cdf0c550f0e964cb87cf88e1089ffd45b0f13c30f"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/held-key-state-helpers.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/ember/guides/held-key-state-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/lit/guides/formatting-display.md": {
-      "fingerprint": "db49a0906ed60318d440afde00198d4427c333d352e748d2465f17f8c57cd493",
+      "fingerprint": "0011dadc1298486fe7cd0c55c68662c4f751f5b6b99fa38d91fd63290b61742b",
       "snapshot": {
-        "docs/framework/lit/guides/formatting-display.md": "c703fc1874e2628b64ee96854f4334f6099cad8a01c825443250b850e9d71994"
+        "docs/framework/lit/guides/formatting-display.md": "7aeec0f771cc62e5a5978779180252db20e179ae4e975be8123ca98f3a4511c3"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/formatting-display.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/lit/guides/formatting-display.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/octane/guides/formatting-display.md": {
-      "fingerprint": "fb80db60cac31554e21da39cbbc836d9c390847328a7a5f13422b4b27e6c6785",
+      "fingerprint": "642ef60b0a633e3499f9ea30e1bc3fab0f8904f1c91c7d7ce357ac663bf2387b",
       "snapshot": {
-        "docs/framework/octane/guides/formatting-display.md": "3eb8cccba8ad4b727bea82adba0ff4949e52be1879b5d8fc53349c2513ad9313"
+        "docs/framework/octane/guides/formatting-display.md": "e3733ca9b5e8d0cc0e18f51ccc48c3abe9feafa70b609241c14e3ea29f17aa27"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/formatting-display.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/octane/guides/formatting-display.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/octane/guides/held-key-state-helpers.md": {
-      "fingerprint": "b540b83413a8d609014ab0217442851166f564abd2d73060f7b6dfdacc57fae8",
+      "fingerprint": "27c1d170df28ea15e53bbe9e60ea24d7d5f36acf9595eea373d88b07ae5d5057",
       "snapshot": {
-        "docs/framework/octane/guides/held-key-state-helpers.md": "9bc737c3f2599dc237705eef00e1b0de7f09b7bda3eade6c5f81e71daa10c153"
+        "docs/framework/octane/guides/held-key-state-helpers.md": "462ac3080916f3587e780fa2f214ee8818d5c882e2be6a732d1cfdef821c5ee1"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/held-key-state-helpers.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/octane/guides/held-key-state-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/preact/guides/formatting-display.md": {
-      "fingerprint": "b3b565f3c1d7d705170e527fbd35cdce61294aeac5e2b7bfa5b619daa4922147",
+      "fingerprint": "9eb7202af238ac7004c6f471f03ddfe904a5c771e3071ff8ebe455f68f7d5be8",
       "snapshot": {
-        "docs/framework/preact/guides/formatting-display.md": "0852de44c4402bf7cc90839937a524cba06408a46da62efd683c3f56eab07824"
+        "docs/framework/preact/guides/formatting-display.md": "b9918ae5690373759e0f5823012e73c0f3024c1f67379eaacc88fa6bb2f1062a"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/formatting-display.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/preact/guides/formatting-display.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/preact/guides/held-key-state-helpers.md": {
-      "fingerprint": "1fa763cb6b428dbc24c8513ed31577af11ea20c17ddaa1ee41256023a4e8d5f7",
+      "fingerprint": "36185303be1cb71168dcb288890d9444f7b2f21dd0c9fbd203850a434c224143",
       "snapshot": {
-        "docs/framework/preact/guides/held-key-state-helpers.md": "ac7293c63a9d50156a141c9db8773ccbb2105a8261aafcc92b06d241320eba8e"
+        "docs/framework/preact/guides/held-key-state-helpers.md": "50b2d032e06d83138761207204cd4853759294c09f2ba6071486044d355aba56"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/held-key-state-helpers.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/preact/guides/held-key-state-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/react/guides/formatting-display.md": {
-      "fingerprint": "1344e69543455dc1185768a136890e4be11bba10c8a6e7058321e35e561c5d95",
+      "fingerprint": "b4d18d809f3b5ddac09797f7eafaf6c46dba11f7cfa87f2b03c2b6961699982c",
       "snapshot": {
-        "docs/framework/react/guides/formatting-display.md": "3d3815c1efec1aeb9612bbdf7a6d53055b5df9100befb6b4a181c7717385b8ae"
+        "docs/framework/react/guides/formatting-display.md": "7816d612a7e3cda538e6ec382c1cc40cc577d13090f3ed05ac691746b4dcc65f"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
       "outcome": "no-change",
-      "reason": "Documentation prose rewrite and guide reorganization only; no library API, runtime behavior, or recommended coding pattern changed.",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/react/guides/formatting-display.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/react/guides/formatting-display.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/react/guides/held-key-state-helpers.md": {
-      "fingerprint": "b828f799d90793ecb7f4b4b899eb1c91ee0e53bd1deee9d4407d221f0ecd2cd0",
+      "fingerprint": "4d72f75264f4c0157598601aaf0ed6731611a51fd41c889b60887067a8e872d2",
       "snapshot": {
-        "docs/framework/react/guides/held-key-state-helpers.md": "e5fc03b680091df8b2162422789a34284b45df1110f3355977d7e101818d8b3c"
+        "docs/framework/react/guides/held-key-state-helpers.md": "a0dbd3fc7f9d84bdfd52e7fb9668fc21ed379b529543afee0514e3f1109f6aa0"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
       "outcome": "no-change",
-      "reason": "Documentation prose rewrite and guide reorganization only; no library API, runtime behavior, or recommended coding pattern changed.",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/react/guides/held-key-state-helpers.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/react/guides/held-key-state-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/solid/guides/formatting-display.md": {
-      "fingerprint": "14daa14a214ec58570534374b6ab6aa5966a743c1882aaa224de4e9ea698eda8",
+      "fingerprint": "28db2c55f6342657da0ad1dcfc95bd04f718d2b0690e869d3208720e902bc7e7",
       "snapshot": {
-        "docs/framework/solid/guides/formatting-display.md": "49ff20795b6e9e47edb3475b2e65e8ac045d5e707e533fd8e61b0a7657576ad9"
+        "docs/framework/solid/guides/formatting-display.md": "1c0718367f7100e3004aeb1c42973a1f3c959c762eef34da26abffc7799c1a6f"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/formatting-display.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/solid/guides/formatting-display.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/solid/guides/held-key-state-helpers.md": {
-      "fingerprint": "162a385c65d7262329082deee0d16415b228b9f778a1d6bbdaff5613f99ce0db",
+      "fingerprint": "de382ec0bdb0eaeaadaff175a7b13f7f2f80ac305b1ebda2eae48a4f2a7e73d6",
       "snapshot": {
-        "docs/framework/solid/guides/held-key-state-helpers.md": "993f6a70886af7254f3da08e98fc86ace2666cf21ff49f1be8aa60dc528cd1f3"
+        "docs/framework/solid/guides/held-key-state-helpers.md": "6cb5d37893be2930a2c8e6be5120e4bada1c66c8d2238abacb7132c0c13b577f"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/held-key-state-helpers.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/solid/guides/held-key-state-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/svelte/guides/formatting-display.md": {
-      "fingerprint": "6f97c8f481d3a6e6b788ec4077324080dcb81214eca6230571c2912d2c7915e0",
+      "fingerprint": "5c0d21222fff07ffa554fa5ed03d27735aabe01aeb1b6e8a0302ec5b05d3865c",
       "snapshot": {
-        "docs/framework/svelte/guides/formatting-display.md": "42af207a1feec56f4c4635a4800b7d1296e33088047d1a66d350a88e6174f8f3"
+        "docs/framework/svelte/guides/formatting-display.md": "394a6ae54592fc37717db03043574f3c08ed17c0b246719a906b1cc97349c5af"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/formatting-display.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/svelte/guides/formatting-display.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/svelte/guides/held-key-state-helpers.md": {
-      "fingerprint": "a4d60dead7ed0b31c6f3634cdc979eacbb3205f1de9043770d38bb93d98a53b1",
+      "fingerprint": "45305d599777669fc926c79b8945e3ab7a9d27081b1835f2ff6a79b24f816241",
       "snapshot": {
-        "docs/framework/svelte/guides/held-key-state-helpers.md": "178c14efb207b9085e8667198a0916e13518e023e8c89da123ff2e74b357f8f0"
+        "docs/framework/svelte/guides/held-key-state-helpers.md": "b02e5e94b4405f8503c1add688e919a3b25c8d54a46e54569600417e893abcb6"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/held-key-state-helpers.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/svelte/guides/held-key-state-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/vue/guides/formatting-display.md": {
-      "fingerprint": "1eb5b2394a65777b96de6c3f1b8f483693386fbc479c30763fa76e11f23c3c4a",
+      "fingerprint": "33cb618c6037423f953c957a2d047e6582fa58703733674582c7b529524b075e",
       "snapshot": {
-        "docs/framework/vue/guides/formatting-display.md": "c4f9687ae0939d1d34f7a3563d67b070d5b4ebc374d0c02ba32bb8887211de69"
+        "docs/framework/vue/guides/formatting-display.md": "b55eebb16735871427d35b5d2802ef0c2490e2788940282562dd5e3bef148dc9"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/formatting-display.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/vue/guides/formatting-display.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/vue/guides/held-key-state-helpers.md": {
-      "fingerprint": "473b9872c4986c9cfd044686937870a1d4b8856c3c5b4f911bdb7ccd21deee60",
+      "fingerprint": "0d7979dd175faaa74d8e86364952e71fe075a063526d80fdc4e48ae698749816",
       "snapshot": {
-        "docs/framework/vue/guides/held-key-state-helpers.md": "05348bc40d4458e2e9954928286b507dfba17b60bf0cfd849c4c05589d3d18a7"
+        "docs/framework/vue/guides/held-key-state-helpers.md": "3641acab9d01755a2c0764cf10214cc0c5390549abb3b0838682711125e32000"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/held-key-state-helpers.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/vue/guides/held-key-state-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/reference/functions/formatForDisplay.md": {
@@ -7447,27 +7447,27 @@
       "evidence": ["packages/hotkeys/tests/key-state-tracker.test.ts"]
     },
     "source:docs/framework/alpine/guides/custom-hotkey-recording.md": {
-      "fingerprint": "4dd42599f139842b62a1705cdfdaf03cddc4c7701f10428594f5bde9a77866dc",
+      "fingerprint": "dd476ee3e62503a4ff4b8fab947b28b6e48d2405e91abedb42d962f2477c65d6",
       "snapshot": {
-        "docs/framework/alpine/guides/custom-hotkey-recording.md": "e857dff8499e6646197b5a0e8888f32c1e54d362f2d813feab70ef7f72408c2a"
+        "docs/framework/alpine/guides/custom-hotkey-recording.md": "b8aac1b424e4aee93da9dc34cb68d55a2bd1d50fb75394812ba932165f1f8520"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/custom-hotkey-recording.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/alpine/guides/custom-hotkey-recording.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/alpine/guides/sequences.md": {
-      "fingerprint": "1dff99f51573da4040cd589d118fbe7fa05893b5149bb3d739ef456ceadedf62",
+      "fingerprint": "7da0b1dd335cd8cd70e8d6eee69bfe58efb87956171f6634f0143598ad62f3c1",
       "snapshot": {
-        "docs/framework/alpine/guides/sequences.md": "8aa15371f78c3623f0daf4ba0dabe646e8270004dfd2fd2e3e9c6c9e95f6c093"
+        "docs/framework/alpine/guides/sequences.md": "e5b7872df355961fb612ac0d870c1e233c1d537a2f06e647e870a3975ca7eaf1"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/sequences.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/alpine/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/alpine/reference/functions/createHotkeyRecorder.md": {
@@ -7643,15 +7643,15 @@
       ]
     },
     "source:docs/framework/ember/guides/custom-hotkey-recording.md": {
-      "fingerprint": "1c4b62fe83734971fe5c3c84dd61a51a6e159ec78aebb0e0e5ed6d1b00d07e96",
+      "fingerprint": "e8d3bd55fab632bd8449e21753de047dd2ba40d7b6ef7f8a3f4164d3a289c327",
       "snapshot": {
-        "docs/framework/ember/guides/custom-hotkey-recording.md": "0d4559aaebb3c85cf900604fb2ed9da66baf536b858ac3059188bd1c7b00a75d"
+        "docs/framework/ember/guides/custom-hotkey-recording.md": "2bec98ed6e8e92944f5af22d9c8e8010e7809fa909244b24d8513456530d51be"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/custom-hotkey-recording.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/ember/guides/custom-hotkey-recording.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/ember/reference/functions/useHotkeyRecorder.md": {
@@ -7679,15 +7679,15 @@
       ]
     },
     "source:docs/framework/lit/guides/custom-hotkey-recording.md": {
-      "fingerprint": "1c2713f60e05e27dbd2c2733ab3190f86afacee1174621bf40a5f3fe865fa1b0",
+      "fingerprint": "1a0ebef46e9009ebf626d8596fccff2555f6e1ff5e1c4781f639b814d3f16f5b",
       "snapshot": {
-        "docs/framework/lit/guides/custom-hotkey-recording.md": "60893f06571b96279f3282db82a4ee51a145df503f9d1dfd5a429bd63f8fce12"
+        "docs/framework/lit/guides/custom-hotkey-recording.md": "d1fb55794e2569c04c8d80a310d6a854ed5a5e79d8d0116b4a26e7700d246b06"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/custom-hotkey-recording.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/lit/guides/custom-hotkey-recording.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/lit/reference/functions/hotkey.md": {
@@ -11639,99 +11639,99 @@
       ]
     },
     "source:docs/framework/angular/guides/sequences.md": {
-      "fingerprint": "8f2118b28316666e8480237795545c28beaeb416b2486d1491b829553376ed31",
+      "fingerprint": "7b094cc379ee0d401d17414a0153308e08f57a685facc6d1226dd0c2e7345ca7",
       "snapshot": {
-        "docs/framework/angular/guides/sequences.md": "ca5c06d20240777bb8dc23da856c23bb4d24e378420191df1848649cfc10e382"
+        "docs/framework/angular/guides/sequences.md": "07a262db0e86b139db159c412d07a0c3f9c4b59eaa1c355ff189f3d25acad45c"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/sequences.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/angular/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/ember/guides/sequences.md": {
-      "fingerprint": "5404ebe6efb71359ea96128ca5183f50052f18f81b00417d99a3db3304541384",
+      "fingerprint": "a1ec4952eee5d0d6e3e4a4c7fc6c384947073a85ff59c70e83532ebe6afcc205",
       "snapshot": {
-        "docs/framework/ember/guides/sequences.md": "0f938bedde34e0095daa513db3e39ea0ce1e0c97cf669d8bb5c97d9882ed3641"
+        "docs/framework/ember/guides/sequences.md": "350f06214ebd893cf587f576995535f3570a91651f747b8d32609247a33dee24"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/sequences.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/ember/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/lit/guides/sequences.md": {
-      "fingerprint": "e4538350315325980661a48769b771ad4e81ed1da2d6f5081dd1fd0fd37aeb7e",
+      "fingerprint": "6c8ce594258ea89eead9ce645e50080f271e048d6f71c7090b58c6cf89346fe2",
       "snapshot": {
-        "docs/framework/lit/guides/sequences.md": "505b8b39158d7c547d3c560e0d2e6f4e2ea95d13c3adc933e9c809af5a8cb7ca"
+        "docs/framework/lit/guides/sequences.md": "0a36766e055bce709e57f82a9a1fe58fb9661cc9c5b11f73d45fdc4081261e56"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/sequences.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/lit/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/octane/guides/sequences.md": {
-      "fingerprint": "4fc4d0ea9049d16dd6dd22683615bfbe494f8cd5773577844dd52d1215a57918",
+      "fingerprint": "9c109ca633713fd7055dce839e8ce07699c928d2cadb7e1132d144af642929c5",
       "snapshot": {
-        "docs/framework/octane/guides/sequences.md": "bb4b38054da48c74a9b4bff2fba2af43be8c696992e4224cc33d4328fdb0880d"
+        "docs/framework/octane/guides/sequences.md": "a8d9beea77b7ea05a34c9e00f8bd1f21eff3f5b5a79443357d0fdb0ab53261a6"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/sequences.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/octane/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/preact/guides/sequences.md": {
-      "fingerprint": "26eff4f302e7fe9d90cc8505c1a9f1e45ff38ed4ca21fd760205a892471f9180",
+      "fingerprint": "dced8162aedf37bf716b0ba87b14bedbf16af9b807c55365217d7e0bc49bbc10",
       "snapshot": {
-        "docs/framework/preact/guides/sequences.md": "568c452bf79c98882d17d02474bdc9ee0cc9020b4bfff2caa31afddc1afd3d9e"
+        "docs/framework/preact/guides/sequences.md": "401b5111a313ad7e41d23a333870893893adaecc3dd3ce853b858c66cba2f208"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/sequences.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/preact/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/solid/guides/sequences.md": {
-      "fingerprint": "bce4da813688839ac1b26b0466ed0d27cb6db82a7f4e93031911d01e25e5d65b",
+      "fingerprint": "61acfc7bd7bbe56915b4de495271c03b04a8926264aba2549ea483315e325843",
       "snapshot": {
-        "docs/framework/solid/guides/sequences.md": "2c3924998938b12339502d1ccb2c8ee2fdb735c2ece4181a011c35c80d7c38c6"
+        "docs/framework/solid/guides/sequences.md": "19460949b5cedb0ec65032a86280242819c929389d18ff63bcc33536fe2df5d6"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/sequences.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/solid/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/svelte/guides/sequences.md": {
-      "fingerprint": "d5f7d09ab60f9dc89360d787691136137cbb8022333e07d02d7ea08a3802f83c",
+      "fingerprint": "2f46eadf9744b7b2a41c14a4d80f66a67476a0e89f83edf83d20666866abee7e",
       "snapshot": {
-        "docs/framework/svelte/guides/sequences.md": "f00bbcb070779a551766ce1dca4bf4219addbe60b82affe8a44133504bcedee5"
+        "docs/framework/svelte/guides/sequences.md": "792332bad028c09b785b15576804b8b5cb6cf94fcccb09fa941e2bbfad2ecff4"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/sequences.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/svelte/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/vue/guides/sequences.md": {
-      "fingerprint": "555bf78c5814735d4f320a8f21dc3cee72aab34f2879e65c85b7a3ed5c3dd178",
+      "fingerprint": "88cdd5992963c43d5aace19b1d93781a64bd72004db55309985209fbde81cb2a",
       "snapshot": {
-        "docs/framework/vue/guides/sequences.md": "3d6c4f5bc6825e992b04d3576a3a8eaa40a15473678cd875cb661905ba94ef6d"
+        "docs/framework/vue/guides/sequences.md": "2bb2ac002c09d681b8254eb3aefbab01ee138c0a0887981f5969967150ea37ca"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/sequences.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/vue/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:e2e/browser/chords.spec.ts": {
@@ -11897,15 +11897,15 @@
       "evidence": ["packages/hotkeys/tests/physical-key.test.ts"]
     },
     "source:docs/framework/angular/guides/custom-hotkey-recording.md": {
-      "fingerprint": "9cb0e4ea76e286af4adebbdf10b7f8f0dac8a58924f50c3dcc016d90ccb457e7",
+      "fingerprint": "3369b8ee657d105c9ce28a6d9605a0f0e9718950b4c6a760a7dbd1dde33b1e53",
       "snapshot": {
-        "docs/framework/angular/guides/custom-hotkey-recording.md": "12cefb5d5566be4d8b8368111f7b65157545cb07677821525f675ef537d15e7b"
+        "docs/framework/angular/guides/custom-hotkey-recording.md": "7735fefc019f7f9b320af2a5a9b78c7f3e129e112036cb06455fee52beb7caab"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/custom-hotkey-recording.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/angular/guides/custom-hotkey-recording.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/ember/reference/functions/useAppHotkeyList.md": {
@@ -11945,15 +11945,15 @@
       ]
     },
     "source:docs/framework/octane/guides/custom-hotkey-recording.md": {
-      "fingerprint": "9fc6fd34e00c5f22e806a93395a2da820465548ca20e60143d94eae7e5a0f954",
+      "fingerprint": "b2ac8bb3a2be34f5e4b1e72f5132c156eee002bcbd119da89b683dab82ef022b",
       "snapshot": {
-        "docs/framework/octane/guides/custom-hotkey-recording.md": "f5bb79a132b40d5f18da1466103b1a208f95e783d95cc793d3cea6c42013d79b"
+        "docs/framework/octane/guides/custom-hotkey-recording.md": "8aa4ecfc7d515dfc2978c6170aa2c46e138a4fda1cc7113750050b5ce2ec6cd7"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/custom-hotkey-recording.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/octane/guides/custom-hotkey-recording.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/octane/reference/functions/useAppHotkeyList.md": {
@@ -11993,39 +11993,39 @@
       ]
     },
     "source:docs/framework/preact/guides/custom-hotkey-recording.md": {
-      "fingerprint": "284c1aecb6c18685a379ef1a538728d9b4f51f770fcb3a094fdd440853ea814e",
+      "fingerprint": "3898e41b4d65d80b7d329257590cc399475be43eec41c78ac0686f64b5294f81",
       "snapshot": {
-        "docs/framework/preact/guides/custom-hotkey-recording.md": "ba3299a82aa2dd0dc83e6888ca5eacdc4329c31f5d67871d43c0b364a3d3cc70"
+        "docs/framework/preact/guides/custom-hotkey-recording.md": "79964dcfb933b42cd7c6666336081b590563f49646dae8d6ad83f6e0cf217612"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/custom-hotkey-recording.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/preact/guides/custom-hotkey-recording.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/solid/guides/custom-hotkey-recording.md": {
-      "fingerprint": "b08a35bb76eafd639d214d954c14735bf50a14e365e8d5bff8e18ca952c363cd",
+      "fingerprint": "eca4e6c3b1261cda99b1fca2eb5e4f9126a15415d5478ea7aeb9f01f9b862e63",
       "snapshot": {
-        "docs/framework/solid/guides/custom-hotkey-recording.md": "dc4d4c67cfd9b61d44bd8b555a07586a92bf168e37e671350b9f654baabdf899"
+        "docs/framework/solid/guides/custom-hotkey-recording.md": "5b1d0e6543978aab5408c9f5b2be92db870b14d95edf73985965b93c3208f900"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/custom-hotkey-recording.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/solid/guides/custom-hotkey-recording.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/svelte/guides/custom-hotkey-recording.md": {
-      "fingerprint": "4f7958886432c5747e18bc17537e43d3be33acd869a40fb4c4f0ea3c79af866f",
+      "fingerprint": "3122681c92bf8c8ccca149708b5b1fbfc8a076603aca30af99afeb33927ebee0",
       "snapshot": {
-        "docs/framework/svelte/guides/custom-hotkey-recording.md": "60b5be0701a079ed78517a5ee38ced88996709b37d717d811fba0fbb8f3596c4"
+        "docs/framework/svelte/guides/custom-hotkey-recording.md": "66d902112d7ae8e72caa2f1472ce6ff8f4a09afa51d2d09110152702102eed31"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/custom-hotkey-recording.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/svelte/guides/custom-hotkey-recording.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/svelte/reference/functions/getAppHotkeyList.md": {
@@ -12099,15 +12099,15 @@
       ]
     },
     "source:docs/framework/vue/guides/custom-hotkey-recording.md": {
-      "fingerprint": "52a75e0b04f6a8ebf854007f542a3985dfd8501c970b4c83492e33ca888f995b",
+      "fingerprint": "d43b7035f675433aca9588f943e980dbbc5935ab1a2a2fb5d6c08a330d8d3d31",
       "snapshot": {
-        "docs/framework/vue/guides/custom-hotkey-recording.md": "ed20697364e3124ce06b840078189acd66ed22777e49aab270bb2c1459be0390"
+        "docs/framework/vue/guides/custom-hotkey-recording.md": "6531b720f042b2ab7178f716b5948f29b7706173dfd3d6225230b4729398632d"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/custom-hotkey-recording.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/vue/guides/custom-hotkey-recording.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/vue/reference/functions/useAppHotkeyList.md": {
@@ -23531,15 +23531,15 @@
       "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
     },
     "source:docs/framework/alpine/guides/testing.md": {
-      "fingerprint": "f136e5891d33739a9a0cb8f5c0a533af9844ca627f30bf7b893bd2eb7a34540f",
+      "fingerprint": "56c5f4c32eb17445c11a938890d8a720208d02c8f0e926eed866c61601de9fcf",
       "snapshot": {
-        "docs/framework/alpine/guides/testing.md": "0b5058a70a1a059db7850ba275e82d98b7a107befb1212656f6186a81acc18d1"
+        "docs/framework/alpine/guides/testing.md": "42118833c5305eeda172a1020d97e3d66b74d752d1bcc6235c95301a820cc4d5"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/testing.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/alpine/guides/testing.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/angular/guides/ssr.md": {
@@ -23555,15 +23555,15 @@
       ]
     },
     "source:docs/framework/angular/guides/testing.md": {
-      "fingerprint": "8b7f59a01cc1fb9dd68a6d1d02d1f0c84d0886492b4f738a09101877703e0476",
+      "fingerprint": "f5094f3d3bb125e804990f9b0c0278908c0209340533d8931fa16a094968734d",
       "snapshot": {
-        "docs/framework/angular/guides/testing.md": "fb53b246223ea6d7aae1864056830d80446dfd3ed16f89e381313c88085370dd"
+        "docs/framework/angular/guides/testing.md": "c0957b252e1c2b329583b1e581e6d8ef63127f75922b88156d5e8406190bd8d4"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/testing.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/angular/guides/testing.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/ember/guides/ssr.md": {
@@ -23603,15 +23603,15 @@
       ]
     },
     "source:docs/framework/lit/guides/testing.md": {
-      "fingerprint": "0672478ce0e1c46a395dcb293b03581e10ccee1a300abda1eb5bb1cb482e9e4d",
+      "fingerprint": "366c3bfc3678bd4ac2de9ff730cd0086ba3c1e35cd1c98e11614472d19a2536c",
       "snapshot": {
-        "docs/framework/lit/guides/testing.md": "75423c6993a3198d5b13165b8563dab1e363bee4051ce0c42ad2e8e451338772"
+        "docs/framework/lit/guides/testing.md": "bec79b7b9a1086d8d9e33b28006e555e08547791a9f81d33b598efa8a9995639"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/testing.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/lit/guides/testing.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/octane/guides/ssr.md": {
@@ -23627,15 +23627,15 @@
       ]
     },
     "source:docs/framework/octane/guides/testing.md": {
-      "fingerprint": "96f09b7746a4210019a5a84ec7f3d1f936634d4c93d1b56654503e7124026722",
+      "fingerprint": "0398488727824c99407b8a18f0ae5cfcb5e393533a9ff7fde5bde0bff052e26e",
       "snapshot": {
-        "docs/framework/octane/guides/testing.md": "2bba22101e70b8f9004d997fe2448e2c4e732d3d35f270b812ee0586297fd078"
+        "docs/framework/octane/guides/testing.md": "d84ecc80f3b194ab6b2051a3910b19545d0cd74370269d3feb6705b9661b0de8"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/testing.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/octane/guides/testing.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/preact/guides/ssr.md": {
@@ -23651,15 +23651,15 @@
       ]
     },
     "source:docs/framework/preact/guides/testing.md": {
-      "fingerprint": "f13d612f2b0b98c24f56685272457d1e9e881d34d7baacdb839962af597d7cca",
+      "fingerprint": "8152634a92787c2ee877cb4835c8db64cd835daf0d05d3707de3b69a126ca4c7",
       "snapshot": {
-        "docs/framework/preact/guides/testing.md": "4bbfe7208bcdf214747009e1be5e36bb3b3cd49e67693f22feaf662a784c00fb"
+        "docs/framework/preact/guides/testing.md": "2892596a2d7a071cc9a01f39c7b6c077498c452c358b634f450d8893b6068d1a"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/testing.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/preact/guides/testing.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/react/guides/ssr.md": {
@@ -23675,39 +23675,39 @@
       ]
     },
     "source:docs/framework/react/guides/testing.md": {
-      "fingerprint": "395fcd1d83840c576a87ae83a6c875b806c9e80defa40f68343063f854331361",
+      "fingerprint": "b4baef706569b6b8866e22a978e9fa607f1b6598108b2db37843de6746a72687",
       "snapshot": {
-        "docs/framework/react/guides/testing.md": "97eb0a705dc8c2e59cac9e3bf088ad492f46ce47828741e79b13006fc3b7b8c9"
+        "docs/framework/react/guides/testing.md": "0d4b92cfb4f692f291c06f6a12fee520202064177c74a548c4bf8e279adc1211"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
       "outcome": "no-change",
-      "reason": "Documentation prose rewrite and guide reorganization only; no library API, runtime behavior, or recommended coding pattern changed.",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/react/guides/testing.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/react/guides/testing.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/solid/guides/ssr.md": {
-      "fingerprint": "b398c0c6cea6042d7899ba59e07faf565a88ec977761ff6b1700479defa9c793",
+      "fingerprint": "4cd58ee5209769f518c5de524d8c58f04fd597a7cb56041385e2f72345cc98dc",
       "snapshot": {
-        "docs/framework/solid/guides/ssr.md": "7e1246587f760d8829258d6a7c570bc1d283ed305c61572948656b8f71bc8a1b"
+        "docs/framework/solid/guides/ssr.md": "98274ed228640dc1b073284552faab09c931230548f9d0cc739af782681f352f"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/ssr.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/solid/guides/ssr.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/solid/guides/testing.md": {
-      "fingerprint": "ae292a4c285d45e5471df777d6485d915b96ac1ad682ef6b95a0572e7c074ca7",
+      "fingerprint": "bd1724b973cc27e2526a61f79b5ca9a0951e2690f7b2509d71a938992cf4b470",
       "snapshot": {
-        "docs/framework/solid/guides/testing.md": "36a6876159c5d78eceb16a0e9acda424d94ba654903e39d231bf4563cf89e4c6"
+        "docs/framework/solid/guides/testing.md": "4a88f37b99a75174cde49a23a0c3a711d563a6f29534da63559b555897d70f96"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/testing.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/solid/guides/testing.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/svelte/guides/ssr.md": {
@@ -23723,15 +23723,15 @@
       ]
     },
     "source:docs/framework/svelte/guides/testing.md": {
-      "fingerprint": "338d0ac71226ea5074f8c143f344facc1c73ef3167882622b96ca5602f21feac",
+      "fingerprint": "efb712127cf2fcdcc7c9055bd3a838794d615880882bf377f76be8859dbbb402",
       "snapshot": {
-        "docs/framework/svelte/guides/testing.md": "861ab340fc0d45f88935061857219f38d127db21a41ed4fdfd6c514d2a1e5074"
+        "docs/framework/svelte/guides/testing.md": "9835d2ec2f9ee1035641be39e43807572ee343ccc7edd4852172476c51608131"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/testing.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/svelte/guides/testing.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/vue/guides/ssr.md": {
@@ -23747,27 +23747,27 @@
       ]
     },
     "source:docs/framework/vue/guides/testing.md": {
-      "fingerprint": "c2608146ff2c09a17bcc0168412f7120ee061adfed70b927397a2885be731567",
+      "fingerprint": "3f8418f306feec9d60c0b77150eb96782e6ac5a098de376b6fa4f7bb1ab9bf16",
       "snapshot": {
-        "docs/framework/vue/guides/testing.md": "5e1d462791881b9d40188951bbf71a70f657aa424ffec47d239092c9fb44153f"
+        "docs/framework/vue/guides/testing.md": "241c213de6b4f913ed62cf1cb599b5934fda2dbf15bcf819826700c89a5ed521"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/testing.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/vue/guides/testing.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/overview.md": {
-      "fingerprint": "0a7f1abc0e9a794c452f4d9a37803b2f1549523bf34dfbe0e01756254ff39664",
+      "fingerprint": "e6505f9715e5d15cad3a69a9add7dc8011c2b000070356217392657f3bc82869",
       "snapshot": {
-        "docs/overview.md": "c29f5ef962f5f94affb8b342bc2ce78eaed6ea3ed4c8a43e871082c23eede033"
+        "docs/overview.md": "e1bd221a0f587779d516ef9e30078d5a718290ff65519b9472d83abff0835a9c"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/overview.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/overview.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:packages/angular-hotkeys-devtools/src/noop.ts": {
@@ -24129,15 +24129,15 @@
       "evidence": ["packages/ember-hotkeys/src/tracked.ts"]
     },
     "source:docs/framework/alpine/guides/accessibility.md": {
-      "fingerprint": "19e0d1ba275552ee086f30027a503e728ae91a70cfb3814926493bc171c91cff",
+      "fingerprint": "8139fd95ff2ec6108169938a4c421b9e2bd7d1c4dd08c2339641486c5b11e730",
       "snapshot": {
-        "docs/framework/alpine/guides/accessibility.md": "4466eb138f12db02ed683fe809e8491ffae921b3c02e72d995bcc103cf9cb97a"
+        "docs/framework/alpine/guides/accessibility.md": "d8467e648644043fb859e272bc25a4f753dc3a29e62147c0e91bc9841d1fdecd"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/accessibility.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/alpine/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/alpine/reference/variables/formatForAria.md": {
@@ -24151,15 +24151,15 @@
       "evidence": ["packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md"]
     },
     "source:docs/framework/angular/guides/accessibility.md": {
-      "fingerprint": "6a13a2c9e2526526e5f24deee71498dc7fdf086900367f830eb1df6f4670bfb8",
+      "fingerprint": "a46d9e53ab1bf9aaea4a7107ee0395662e2ea46e8c4eba66db901330ecd111cb",
       "snapshot": {
-        "docs/framework/angular/guides/accessibility.md": "864dc5ba5242ad545f9584a642f9a6da7e23831474ddbdac1fa79cc3b889fb11"
+        "docs/framework/angular/guides/accessibility.md": "05ba30c5bcb777ffa1d63c76be75869331de8918cdbbe32a60486408a3388892"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/accessibility.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/angular/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/angular/reference/functions/injectFormatForAria.md": {
@@ -24185,15 +24185,15 @@
       "evidence": ["packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md"]
     },
     "source:docs/framework/ember/guides/accessibility.md": {
-      "fingerprint": "49b5f6717b5dccc53894aecd92c09c9f373d68d36f3d6e3bf3b60bd04e0eddf0",
+      "fingerprint": "accc68b2da7e7ac06c05105bf0d8b6e86469338fdf066398c1fb6577ad99bc08",
       "snapshot": {
-        "docs/framework/ember/guides/accessibility.md": "0436ee4a7de6eb8ff79a2912587f735db73766b6809760e0b4bc1e455c035728"
+        "docs/framework/ember/guides/accessibility.md": "b2e496767b80f41f48df5c3cbf188681f266a248fcb6c49c244499eab3f3ec84"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/accessibility.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/ember/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/ember/reference/functions/useFormatForAria.md": {
@@ -24219,15 +24219,15 @@
       "evidence": ["docs/framework/ember/reference/variables/formatForAria.md"]
     },
     "source:docs/framework/lit/guides/accessibility.md": {
-      "fingerprint": "5f83433d4e265a97d461ce9abfa02ffe116ff05c8e0a9778a7e658a830138b80",
+      "fingerprint": "8987fe448614c8c153509a37582c06da99c3977a207f56470b31973f5f73c2cf",
       "snapshot": {
-        "docs/framework/lit/guides/accessibility.md": "a3993b4e8f2695ab1a59dd41feacfc683b9c421513a9b6323e925975fbc5cede"
+        "docs/framework/lit/guides/accessibility.md": "65ac0b82c8616df7004c77d379a92ca1bc7eb4796dacaade75be8560b8508328"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/accessibility.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/lit/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/lit/reference/classes/FormatForAriaController.md": {
@@ -24263,15 +24263,15 @@
       "evidence": ["packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md"]
     },
     "source:docs/framework/octane/guides/accessibility.md": {
-      "fingerprint": "0294f70326f40752d5355cbac705bde54d1aa51400ea7ce554f378b7722898f1",
+      "fingerprint": "5b6256ba6fa574f68e2aa2fdfb5274631f1c1bfb4fd7f72f8a551bea4f102819",
       "snapshot": {
-        "docs/framework/octane/guides/accessibility.md": "b4f753da5576a4c46af6b42abb5a7154bc9563c63fc30b9bc6bef82b44e8fab0"
+        "docs/framework/octane/guides/accessibility.md": "388bf152f75c87f5aaf3ea0375dda83642d27ab056de7ec155d3a0fd2234c86a"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/accessibility.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/octane/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/octane/reference/functions/useFormatForAria.md": {
@@ -24297,15 +24297,15 @@
       "evidence": ["packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md"]
     },
     "source:docs/framework/preact/guides/accessibility.md": {
-      "fingerprint": "ec7e6b89e91c954bd51f0c8ff82fb49c8020981bf4cefde65b91f577bd8ffc25",
+      "fingerprint": "ae9d341e802ca9270fec49ac12d1dcda5b64eb8b5f3a9fcfac7c9716c545f5da",
       "snapshot": {
-        "docs/framework/preact/guides/accessibility.md": "f11fa57ebb1bcbf2188496732fc76165426e8207afda7ac54cd5e16a3bf00fb8"
+        "docs/framework/preact/guides/accessibility.md": "5648c26b3c3c9bc6bd4c10646dd443bb67a31ad9244315f7c3e196b57dadf00e"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/accessibility.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/preact/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/preact/reference/functions/useFormatForAria.md": {
@@ -24331,15 +24331,15 @@
       "evidence": ["packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md"]
     },
     "source:docs/framework/react/guides/accessibility.md": {
-      "fingerprint": "7bd022fb5942b875eea978fe109ece9dc2938e0fe978017e2e428dfe04d0451d",
+      "fingerprint": "0c4f18a00915957f61c7f213a9213d4ead11d42fb63450e147cc6004e48df1e1",
       "snapshot": {
-        "docs/framework/react/guides/accessibility.md": "09a77629025c48295e76f3a962423011888002763e46c0e92af351be60c2f81a"
+        "docs/framework/react/guides/accessibility.md": "d3f3036760ebb6db3bc063f2b3dcb4d8e570c240a4aeba5e0fe8fcce202c7b06"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
       "outcome": "no-change",
-      "reason": "Updated custom-hotkeys links in React guides and added ::start:framework guide link blocks in overview.md; no library API, behavior, or skill change.",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/react/guides/accessibility.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/react/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/react/reference/functions/useFormatForAria.md": {
@@ -24365,15 +24365,15 @@
       "evidence": ["packages/react-hotkeys/skills/react-hotkeys/SKILL.md"]
     },
     "source:docs/framework/solid/guides/accessibility.md": {
-      "fingerprint": "a1058549d259746bc90b9e88b4ea780dd63067e11308afea2079d04129785745",
+      "fingerprint": "a6e53ed0fc5d56c826833435734e4d96b4ca2c8bfc9d1bd78ea4f78c253e352c",
       "snapshot": {
-        "docs/framework/solid/guides/accessibility.md": "31598eea1a9e9cf3adf4469378abe7232796ecdde5583bd68989d1a52fecf31b"
+        "docs/framework/solid/guides/accessibility.md": "e57946238718cfda32b62a2770313bb2bf5aed24442debf8f2851bddfdd0dad6"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/accessibility.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/solid/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/solid/reference/functions/createFormatForAria.md": {
@@ -24399,15 +24399,15 @@
       "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
     },
     "source:docs/framework/svelte/guides/accessibility.md": {
-      "fingerprint": "a869701fdd6a5dacd13b8c10ff8373b3c3932f0db4a946c3bac0953f500014ed",
+      "fingerprint": "66b7e1fe1bae2550797553292a8008067db904ba0cc06c95a3e5779a92d14e33",
       "snapshot": {
-        "docs/framework/svelte/guides/accessibility.md": "914f83a45b8e53ff7a95ebd7c83569f3d4008af7c72b26769510c22c1b84e529"
+        "docs/framework/svelte/guides/accessibility.md": "fdd299c98c1c0369c35d31bf4b38ec0d2201fd2892159be95b079f64b4e4b4bf"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/accessibility.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/svelte/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/svelte/reference/functions/getFormatForAria.md": {
@@ -24433,15 +24433,15 @@
       "evidence": ["docs/framework/svelte/reference/variables/formatForAria.md"]
     },
     "source:docs/framework/vue/guides/accessibility.md": {
-      "fingerprint": "95bdc2b8874d98f8386ce5a02f5681aa124df5246d6f6e8c7858536c4eaa6b38",
+      "fingerprint": "3aa591c02dfee8e9ae48151bfd722292f29a74237635776fe4202be1af4437e4",
       "snapshot": {
-        "docs/framework/vue/guides/accessibility.md": "07b90a920270690039ea23d3376662ea8e1aea722685d2b45209f35436735918"
+        "docs/framework/vue/guides/accessibility.md": "f8e7a80f3027ef544fec7dbe93f751f26fb02ff18c0d263c99746661b2629c38"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/accessibility.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/vue/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/vue/reference/functions/useFormatForAria.md": {
@@ -26269,123 +26269,123 @@
       ]
     },
     "source:docs/framework/react/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "73647c047d022f0423476ff9f87ddba8ea5310a93c087c20385ae0d104278ab5",
+      "fingerprint": "f8f0639b55b93e62e91ea9077f5876ab940e9839ac1a6c477aee7805d9dc08c8",
       "snapshot": {
-        "docs/framework/react/guides/choosing-valid-hotkeys.md": "cd58151484c02bc1afe181691c641c0d8c32fdf43d513413d13a30a41359e737"
+        "docs/framework/react/guides/choosing-valid-hotkeys.md": "b114f5b5c26cb38fb57b04f0026cbc47fbe1a80b8f1ad063ea6a868f45bb9fb0"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
       "outcome": "no-change",
-      "reason": "Highlighted platform overrides and alternates and clarified physical key heading in choosing-valid-hotkeys.md; no library API, behavior, or skill change.",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/react/guides/choosing-valid-hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/react/guides/choosing-valid-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/alpine/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "81921567a32a0e6601f05c497a8686552a8e64693a84ac8fd9871a0551ebc146",
+      "fingerprint": "5a2aea0af313e5f17b39fc6771656a86064cc732fe3465c66bc19dd0793af881",
       "snapshot": {
-        "docs/framework/alpine/guides/choosing-valid-hotkeys.md": "028b4a77b30d9e007a474fc497ebe39a877a6231a8117d028d3d19b3bdf456a3"
+        "docs/framework/alpine/guides/choosing-valid-hotkeys.md": "46bd225ebea408803ea5591e55f5d7587d034e97924d68ce4b3a624eb6b53a36"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/choosing-valid-hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/alpine/guides/choosing-valid-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/angular/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "4ece7f9f56201a5df89dd7ec9078d61ae2b34afbe391a32706ba7874a28b5f13",
+      "fingerprint": "02fa5c8de4d176dd9f80450140e3151ddca120524231fbe128a66e5bdba44ed4",
       "snapshot": {
-        "docs/framework/angular/guides/choosing-valid-hotkeys.md": "23d0da1149efdd4c4bfa205a0c01fcdfb99659271fff5cc908869537331ba55a"
+        "docs/framework/angular/guides/choosing-valid-hotkeys.md": "fb29b2de4d04a5ca19b561fd99aae4ad8c0ff86f97a24a1f4fe0ad4d98d1cdef"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/choosing-valid-hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/angular/guides/choosing-valid-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/ember/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "d5d617d4add231a765f19b4b5ff839ef6f3af5a4b2705b2ca9a7f0ca0d693719",
+      "fingerprint": "4169a50a08be551eb7e650802e6b0e0274800e335cc878452cdf7e0bad7b6156",
       "snapshot": {
-        "docs/framework/ember/guides/choosing-valid-hotkeys.md": "64459503aeb552a36bcfdedccc3da48a149855a87280c24785698aaca44f4fad"
+        "docs/framework/ember/guides/choosing-valid-hotkeys.md": "640cdb56eea47f7cdc9f9baa1957bb8fea52e73f5baa0860ca75f3a603658a40"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/choosing-valid-hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/ember/guides/choosing-valid-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/lit/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "edb238970944c98dcf7ff11751d2d4d66db4c9d72ae178972375f02f3a87995b",
+      "fingerprint": "081e45d6deefebc14b4d5a0e051737f51113351c0a239b7b780e88e0850665c3",
       "snapshot": {
-        "docs/framework/lit/guides/choosing-valid-hotkeys.md": "42e3272cd86b282dcc06185e44cbc3eeb0b9c2d551dfbc2a45c0af7ce4467274"
+        "docs/framework/lit/guides/choosing-valid-hotkeys.md": "b1d4b26c11ea204c524401a7a644befd610e9a641476874d483ce08c340d6024"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/choosing-valid-hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/lit/guides/choosing-valid-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/octane/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "e14ad48867881cbfd0e42fce7a5f947f402f0e9c19c25587cc08c28c1b9307f5",
+      "fingerprint": "ae713ad2f737bc0be6351dc5cc53c3f13caa36d09d3c42e818c6e8f1efd937cf",
       "snapshot": {
-        "docs/framework/octane/guides/choosing-valid-hotkeys.md": "afafe41829520f9f2db9d1507fd4e3dda7b92bfd93da2eb091e7a0da9baec5f5"
+        "docs/framework/octane/guides/choosing-valid-hotkeys.md": "179f826da098df80bc487c244f2e3045f470293cc7bb1c0056b08296caf99fae"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/choosing-valid-hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/octane/guides/choosing-valid-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/preact/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "444bec338e3cb0c445dfbd26e861b652216d2c2de7299adf6862398b88b2a497",
+      "fingerprint": "6f9a1b9d1d4049a0ba6555fd8a57dd6ec4498d631d18625f8b341952eba13a71",
       "snapshot": {
-        "docs/framework/preact/guides/choosing-valid-hotkeys.md": "67b1a83b20f39f2af6c5d645180f9f0780991962cf3c85717c2edbe9a967aab8"
+        "docs/framework/preact/guides/choosing-valid-hotkeys.md": "fede7f85f373c0df4afbf2847692e81d02436b4f327cc7ec2dd0cc01a7bc88ca"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/choosing-valid-hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/preact/guides/choosing-valid-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/solid/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "c5486912feba96631f6fe52716844eb408e4b16762e9295c7f85b56105d857f1",
+      "fingerprint": "b97b4d95521c31394dd3f3fe0a5913e8b75b5812881be23d6b68249c2880f074",
       "snapshot": {
-        "docs/framework/solid/guides/choosing-valid-hotkeys.md": "726948167d35a3f29a2f1d54ac2b884b016a157a67cefaf27fbf3b969d4303ac"
+        "docs/framework/solid/guides/choosing-valid-hotkeys.md": "7b1525ca0bbfae0b9c6d6298502e9212fdae8d1a0bca76a55e457d37847cf87f"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/choosing-valid-hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/solid/guides/choosing-valid-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/svelte/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "72c5e1b759564d0671e119af780373941606cac63479ef5eb40304488ce4fc67",
+      "fingerprint": "1cf2f30b3560f1a36b47fe1abb3c8b880987cb0750a26ca5516a15469ad38212",
       "snapshot": {
-        "docs/framework/svelte/guides/choosing-valid-hotkeys.md": "95e3619e27b0a14dd0b3173e56e0b25abfa595931e05d8fb48b8e8adaec2501f"
+        "docs/framework/svelte/guides/choosing-valid-hotkeys.md": "2dbd786c46857632f493b1b82194e29287a114425c97637c269953400337f528"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/choosing-valid-hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/svelte/guides/choosing-valid-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/vue/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "e5658a54cf2dd5ecea8bda9a7104755bf5a8e7510441f347c2d07f82e6802045",
+      "fingerprint": "cc96ad48350e6a8d443efdfe05dfb72a2b4d998f98af60b9a756658e001cf0fd",
       "snapshot": {
-        "docs/framework/vue/guides/choosing-valid-hotkeys.md": "66e62f4d29e324c604645eb2f1f47b4652b390dfe8836adb7c74cb6679b6eadb"
+        "docs/framework/vue/guides/choosing-valid-hotkeys.md": "450c48a3162b031dc2d92517de3a1b034e3d8205e3d9eeb953076e09b3795b58"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/choosing-valid-hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/vue/guides/choosing-valid-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:packages/hotkeys/src/key-sets/_all.ts": {
@@ -30527,75 +30527,75 @@
       ]
     },
     "source:docs/framework/angular/guides/custom-hotkeys.md": {
-      "fingerprint": "b7ecde5bb3f4fb832285f4068b13c0ee462675b5e5460f3d24169b73badf7987",
+      "fingerprint": "ec5c9bb1af4a858e9e0a2eef68b57967cef0bc04146e8bc733a82189e95c61bf",
       "snapshot": {
-        "docs/framework/angular/guides/custom-hotkeys.md": "6ea0d7bcd885910cbaed101beb1ff992d2b49aa625500995c43cfe0d504a1307"
+        "docs/framework/angular/guides/custom-hotkeys.md": "bbfda68458d24e57a0ba0779c8538e82bceebcc45c16007d5d6df154eeb97f07"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/custom-hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/angular/guides/custom-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/octane/guides/custom-hotkeys.md": {
-      "fingerprint": "f153cf8edec15ac7a0a5d1653c744890af68c4908288696a09fbe006c7e5d0ef",
+      "fingerprint": "a693dbd3aa6aca97a84ab374e0e4211a1327e64fdf4e844c8427720247cb945d",
       "snapshot": {
-        "docs/framework/octane/guides/custom-hotkeys.md": "773cbf8c1cd5acf5e6bb53ec098eff46bba80e09655ea07d19e86a7bc28d0cc4"
+        "docs/framework/octane/guides/custom-hotkeys.md": "6e1ac702c2748bc2c6668a479eae59dd505b2e3c13f714d3da7532c346b2bbff"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/custom-hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/octane/guides/custom-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/preact/guides/custom-hotkeys.md": {
-      "fingerprint": "c9ee9c436a6a5841889b989d0243294fe880c5b796a81bb2829f4d6f6d90e610",
+      "fingerprint": "2a354b61893a641e4a4cbf7920ddc2a8d5436fc5178e70034a0c7728d3bbd734",
       "snapshot": {
-        "docs/framework/preact/guides/custom-hotkeys.md": "ac1cd7974bcefdd1328d8320013dc67e0603acbe79065d5f4a6c7eab9e0cad78"
+        "docs/framework/preact/guides/custom-hotkeys.md": "f7f9b94fdfb7aecef6a5ca5c46debc9c9edc849fd17d26c616c88ff1f054e85f"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/custom-hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/preact/guides/custom-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/solid/guides/custom-hotkeys.md": {
-      "fingerprint": "14a49e519d394d6f276acd45c543bf2128c2c322b2392244abe48507e5829c9f",
+      "fingerprint": "576af2ee1268a969600bef58ace0ec22d076d120689dd1875f5b1e24e3f7a306",
       "snapshot": {
-        "docs/framework/solid/guides/custom-hotkeys.md": "243a03e96e0e184c29250863bd36cdf083e3cf114b8164bcff1a19152f0ff232"
+        "docs/framework/solid/guides/custom-hotkeys.md": "da3f263f83969e5a402b1066b1b7ac4aece7b07d6b4bc9901649d859f6824c77"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/custom-hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/solid/guides/custom-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/svelte/guides/custom-hotkeys.md": {
-      "fingerprint": "de4858b67b463e90f685007b4f0847e512d69fbfbd8be37df35323626d128d10",
+      "fingerprint": "989a2f913f71f477ca4327c1c5661767e70d7005505c2622468a668822773ecf",
       "snapshot": {
-        "docs/framework/svelte/guides/custom-hotkeys.md": "db59955cecf473ef663f1db2d978a9c0847827c5f3ff96c37cc2818ef12e9e91"
+        "docs/framework/svelte/guides/custom-hotkeys.md": "49308a7edf176ab75b6244fee929cfec207dabae06d6559533797ddb32921a7a"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/custom-hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/svelte/guides/custom-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     },
     "source:docs/framework/vue/guides/custom-hotkeys.md": {
-      "fingerprint": "9544d6f962cd4322aa5cd9b357392de0ab1b2a5d53e1a006eda6f4d1a6b88640",
+      "fingerprint": "d7f30e6066f0178ac9dac3d823a33a130ab8c06590d9888ceee36a742dc266b6",
       "snapshot": {
-        "docs/framework/vue/guides/custom-hotkeys.md": "e7ab09ce8e0eb663cae455204d18fa9224bc7657360397e871694cd47d98ca39"
+        "docs/framework/vue/guides/custom-hotkeys.md": "ac478532cc849e20ea7d266f57ba6f1ebc38c1cdee8ba6f2401e292ec698f5e5"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "outcome": "no-change",
+      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/custom-hotkeys.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/framework/vue/guides/custom-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
       ]
     }
   }

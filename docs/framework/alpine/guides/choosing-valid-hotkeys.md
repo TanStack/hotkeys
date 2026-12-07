@@ -54,7 +54,7 @@ Because users can customize system shortcuts, no list is exhaustive. Prefer `Mod
 
 ```ts
 this.hotkeys.createHotkey(
-  { default: 'Mod+Q', mac: 'Mod+Shift+Q' },
+  { default: 'Mod+Q', mac: 'Control+Q' },
   () => toggleQuickActions(),
 )
 ```
