@@ -1,5 +1,13 @@
 # @tanstack/hotkeys-devtools
 
+## 1.14.4
+
+### Patch Changes
+
+- [#355](https://github.com/TanStack/hotkeys/pull/355) [`7f04655`](https://github.com/TanStack/hotkeys/commit/7f04655f1ee3bde5ba72e36819ea97f421b58168) - Require `solid-js` and `@solidjs/web` 2.0.4, `goober` 2.2.0, and `match-sorter` 8.3.2 or newer.
+- Updated dependencies [[`2bff06b`](https://github.com/TanStack/hotkeys/commit/2bff06b253aecdac3918cbdff157b53ea6636d27)]:
+  - @tanstack/hotkeys@0.46.1
+
 ## 1.14.3
 
 ### Patch Changes

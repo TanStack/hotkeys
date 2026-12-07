@@ -1,5 +1,13 @@
 # @tanstack/react-hotkeys
 
+## 0.34.1
+
+### Patch Changes
+
+- [#358](https://github.com/TanStack/hotkeys/pull/358) [`2bff06b`](https://github.com/TanStack/hotkeys/commit/2bff06b253aecdac3918cbdff157b53ea6636d27) - Rewrite the packaged TanStack Intent skills to be leaner and easier for coding agents to follow: remove markdown tables, highlight sensible defaults (`preventDefault`, `stopPropagation`, `ignoreInputs`) and when overriding them is warranted, keep adapter skills focused on framework-specific bindings and pitfalls, and add progressive references for choosing valid hotkeys and display/accessibility.
+- Updated dependencies [[`2bff06b`](https://github.com/TanStack/hotkeys/commit/2bff06b253aecdac3918cbdff157b53ea6636d27)]:
+  - @tanstack/hotkeys@0.46.1
+
 ## 0.34.0
 
 ### Minor Changes

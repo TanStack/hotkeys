@@ -11,12 +11,12 @@
     "test:types": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "@tanstack/vue-hotkeys": "^0.32.0",
+    "@tanstack/vue-hotkeys": "^0.32.1",
     "vue": "^3.5.47"
   },
   "devDependencies": {
     "@tanstack/vue-devtools": "^0.2.29",
-    "@tanstack/vue-hotkeys-devtools": "^0.13.34",
+    "@tanstack/vue-hotkeys-devtools": "^0.13.35",
     "@vitejs/plugin-vue": "^6.1.1",
     "typescript": "6.0.3",
     "vite": "^8.4.1",

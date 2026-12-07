@@ -1,5 +1,12 @@
 # @tanstack/angular-hotkeys-devtools
 
+## 0.5.35
+
+### Patch Changes
+
+- Updated dependencies [[`7f04655`](https://github.com/TanStack/hotkeys/commit/7f04655f1ee3bde5ba72e36819ea97f421b58168)]:
+  - @tanstack/hotkeys-devtools@1.14.4
+
 ## 0.5.34
 
 ### Patch Changes
