@@ -96,7 +96,7 @@ describe('useFormatForDisplay', () => {
     expect(result.current).toBe(first)
   })
 
-  it('keeps the function while the provider formatForDisplay defaults are equal', () => {
+  it('keeps the function when the provider formatForDisplay defaults change', () => {
     let keyLabels: Record<string, string> = { Escape: 'Close', Enter: 'Return' }
     const { result, rerender } = renderHook(() => useFormatForDisplay(), {
       wrapper: ({ children }) => (
@@ -109,13 +109,10 @@ describe('useFormatForDisplay', () => {
     })
     const first = result.current
     expect(first('Escape')).toBe('Close')
-    // Equal defaults in another key order keep the same function.
-    keyLabels = { Enter: 'Return', Escape: 'Close' }
-    rerender()
-    expect(result.current).toBe(first)
+    // The function reads the latest defaults when called.
     keyLabels = { Escape: 'Exit' }
     rerender()
-    expect(result.current).not.toBe(first)
+    expect(result.current).toBe(first)
     expect(result.current('Escape')).toBe('Exit')
   })
 

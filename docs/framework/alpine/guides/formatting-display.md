@@ -124,7 +124,7 @@ formatForDisplay('Mod+[KeyQ]', {
 
 `useSymbols` accepts a boolean or `{ modifiers?, keys? }` (omitted fields default to `true`; `modifiers` affects macOS only). `keyLabels` matches physical codes or logical key names and overrides both browser layout maps and built-in labels for non-modifier keys.
 
-To use the same options for every label, set them once in the scope's `formatForDisplay` default option. Every formatter from `hotkeys.createFormatForDisplay()` applies them. Options passed to a call win, and a call's `keyLabels` merge over the scope's. Other options replace the scope's value whole, including a `useSymbols` object. To show only the first hotkey in one call when the scope sets `alternatesSeparator`, pass `alternatesSeparator: null`.
+To use the same options for every label, set them once in the scope's `formatForDisplay` default option. Every formatter from `hotkeys.createFormatForDisplay()` applies them. Options passed to a call replace the scope's value whole, including a `keyLabels` or `useSymbols` object. To show only the first hotkey in one call when the scope sets `alternatesSeparator`, pass `alternatesSeparator: null`.
 
 ```ts
 const hotkeys = createHotkeysScope({

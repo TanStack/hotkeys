@@ -19,8 +19,8 @@ Merges a provider's default options over its parent's. A provider with a
 `scope` sets `hotkey.scope`, so hotkeys registered inside it use that scope.
 A provider's `platform` is inherited, and is the default platform for its
 hotkeys and recorders; `hotkey.platform` and `hotkeyRecorder.platform` win.
-`keyboardLayout` is inherited too. `formatForDisplay` options merge one by
-one, and `keyLabels` merge key by key.
+`keyboardLayout` is inherited too, and `formatForDisplay` options merge one
+by one.
 
 ## Type Parameters
 

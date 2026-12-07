@@ -24,21 +24,21 @@
       "evidence": ["packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md"]
     },
     "skill:packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": {
-      "fingerprint": "a3469fe73c13c02258a7b92c6862c81093dca52dbd645ea774f1efedede24234",
+      "fingerprint": "1070728e44d5548d77faea7da01b468ebbc6dd7f444af5188a637e591de9c607",
       "snapshot": {
         "docs/framework/angular/guides/provide-hotkeys-and-scopes.md": "b5e26e9e7c50a67b3c290ec07f2d007606014a653129f2ebfde3fe9c20540dd8",
         "docs/framework/angular/quick-start.md": "73e7df201f9ade02edb29c912769b144aa00f13f09e041f8d887cc6d3edfbbc1",
         "packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": "85e5ecc419b4295f3348191e069beeaccf2e8f8095e43d7b558f706efca27fc8",
         "packages/angular-hotkeys/skills/angular-hotkeys/references/app-hotkeys.md": "f19e94a8fecc06d7c97a5062423368102dd841a7703018903129133a0b92d365",
-        "packages/angular-hotkeys/src/hotkeys-provider.ts": "dc961fd76d95e1d441b2969c18f0dabc01e18a68c7f61fbef48caae8309a8390",
+        "packages/angular-hotkeys/src/hotkeys-provider.ts": "64c4306f685fe4ed02c8e7d8a51652b8d74d190aaada4845b5da9f46f4931c9e",
         "packages/angular-hotkeys/src/injectAppHotkeys.ts": "4be08715cf59eeefc5c07d5dd77c2abfd60bdd5d9a4cab57d8c7fb39e632d257",
         "packages/angular-hotkeys/src/injectHotkey.ts": "479a5669785dd8fef8707cc29c2cb4f92019ebd9542d6c4cf563057e4106ca4f",
         "packages/angular-hotkeys/src/injectHotkeyRecorder.ts": "ae7602e6ba1b54bdb1029a703df1e286c699c0915e6001ae68863beefcb65636",
         "packages/angular-hotkeys/src/injectHotkeys.ts": "4d148891069c46da98490d3780f45cbd3cdb3e9465644f43c41a1c9e57aea34e"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
-      "outcome": "updated",
-      "reason": "The formatForDisplay row now says the provider or scope formatForDisplay defaults apply to every label.",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
+      "outcome": "no-change",
+      "reason": "The skills say provider formatForDisplay defaults apply to every label; how call options combine with them is in the guides.",
       "evidence": ["packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md"]
     },
     "skill:packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": {
@@ -138,48 +138,48 @@
       ]
     },
     "skill:packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": {
-      "fingerprint": "6dbde20fac8a3eb06a5b74ba8fceb96e49557f4e0522e0216299245e78b72175",
+      "fingerprint": "4309aaea2278a210c516e8d384b9a27e5321faa807dd35738ea806a4bc7bbc61",
       "snapshot": {
         "docs/framework/octane/guides/hotkeys-provider-and-scopes.md": "11523c680a3023f17678501c9731e0f00308866ad50714abaf1369b47c9376d5",
         "docs/framework/octane/quick-start.md": "810790438dc82fd55458fc74b5ed514845a95ae71f0eca25de21d181c2479140",
         "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "052f70251a4f81361717498692d24e906e446f4ff3071227c9b76736775a1ac2",
         "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "34b1019106db25bccb228a58c353354b4fcdb7b2b70b9ff31dbad964d5f1b290",
-        "packages/octane-hotkeys/src/HotkeysProvider.ts": "106d97ee6abdfa9559117009414a72ce188ce775828f2685226d846acd920475",
+        "packages/octane-hotkeys/src/HotkeysProvider.ts": "5a2085424a57e0391a58a2fe49e31540b904f1c36c6ae5b7023624932ebc60fa",
         "packages/octane-hotkeys/src/useAppHotkeys.ts": "e8b50b1c87560fd3d0169596405121326bd64b3f99108f83cf87c4d18802eed8",
         "packages/octane-hotkeys/src/useHotkey.ts": "485fe20b738f5bc4ae336d3c62d3c957a8d05ed626978b0f502cac858314a608",
         "packages/octane-hotkeys/src/useHotkeys.ts": "b7b984b8bce32325b037775d6dee6a0a44d9c174090f8a889709325950dab727"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
-      "outcome": "updated",
-      "reason": "The formatForDisplay row now says the provider or scope formatForDisplay defaults apply to every label.",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
+      "outcome": "no-change",
+      "reason": "The skills say provider formatForDisplay defaults apply to every label; how call options combine with them is in the guides.",
       "evidence": ["packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md"]
     },
     "skill:packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": {
-      "fingerprint": "4032809b1f22930e7b269fd270bdf1e67d8bfab0ee77d3ce70621f192ee0a190",
+      "fingerprint": "de3fcdc0cf8601fe72762a7f0f3cfbf7727a1beb8d49f072afacb975ccb47b6e",
       "snapshot": {
         "docs/framework/preact/guides/hotkeys-provider-and-scopes.md": "bd8e5a271f80ed7a90ea5efa432d2e9bdd314612374190b07013450a59652b41",
         "docs/framework/preact/quick-start.md": "ae2059f658645f4b8411207dccd31057943ee19a0506235d74a144b643f161c7",
         "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "0a93a4ea7e3cb392f62e3a0c5b97bdda4150382e05b9afe3baf371957e7db1d3",
         "packages/preact-hotkeys/skills/preact-hotkeys/references/app-hotkeys.md": "5a085c1f20970900d432fa488a03562dd61f011304306aa6d4836b9ddff705d5",
-        "packages/preact-hotkeys/src/HotkeysProvider.tsx": "33aa3c5b0029a06c2806cfd5060afde162ca1e0621c051b22c23a2e965a7b178",
+        "packages/preact-hotkeys/src/HotkeysProvider.tsx": "e81c6379cbeec1816bd85c97f7697cbeb3d839e2cacb546a9f898adec7e97b9e",
         "packages/preact-hotkeys/src/useAppHotkeys.ts": "fbb458f908868598903c1bdaccfe07371a8059939d5e327699097ce92aec15a4",
         "packages/preact-hotkeys/src/useHotkey.ts": "c4ae3ccd3dae62c8efba3b20e64670acf637f45a699c34f8657c4c812713cf03",
         "packages/preact-hotkeys/src/useHotkeys.ts": "4183155a0fff6dec8429ea3e7384c816a38315ae87c307e57fe2d5426eace515"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
-      "outcome": "updated",
-      "reason": "The formatForDisplay row now says the provider or scope formatForDisplay defaults apply to every label.",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
+      "outcome": "no-change",
+      "reason": "The skills say provider formatForDisplay defaults apply to every label; how call options combine with them is in the guides.",
       "evidence": ["packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md"]
     },
     "skill:packages/react-hotkeys/skills/react-hotkeys/SKILL.md": {
-      "fingerprint": "01d121700e86e2f84cba5d8b4b7c7f926d60777c54ac06fc20a2fb15768e4972",
+      "fingerprint": "8bd74ae8b577df10bd5877e264540296e921da17166693a4341ca192da2f98b0",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "7a1f511c5c6e67ed1d40b050dcf333af3bee896bb297f58d3c90ce866908c53b",
         "docs/framework/react/quick-start.md": "45686c7c29713c498ba3df8f2e86e8681373048ed9a476b27a165864bb92194d",
         "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "212b19571abd8cefc4004847e6f8ff01dcfa3b00e8ff42a03315b6f98b370c62",
         "packages/react-hotkeys/skills/react-hotkeys/references/app-hotkeys.md": "4e446e9bfbdcf748bd4b221358506794c6479f9f7ee9ec240c9eae6e7e5a7601",
         "packages/react-hotkeys/src/AppHotkeysProvider.tsx": "b75dd646421fc7f5f5fa868607aa342aeb0b55c109c1adc666d78d968b1fad1a",
-        "packages/react-hotkeys/src/HotkeysProvider.tsx": "4849d50ddf43698b47c6a00ddfbdcdd485e8242e9da87e4b9eea2a9a83535f4a",
+        "packages/react-hotkeys/src/HotkeysProvider.tsx": "b766f61739969c70f4f97c06f8af09f011ff95349eb28ca930791b5950b6ce24",
         "packages/react-hotkeys/src/useAppHotkeys.ts": "8d7efa7cc540e31fc1a36dc82cc87c710a71a0424bd49f09b9c09727f2dee307",
         "packages/react-hotkeys/src/useHotkey.ts": "ab5ca8ac9a5381b98618ac513100029d79d146829955bb8530d5bb4bbd5caa0d",
         "packages/react-hotkeys/src/useHotkeys.ts": "665ac8114b8e19a6e447d33e66825640ae9462b7d92e72d5f6791acdf83f665a",
@@ -201,68 +201,68 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
-      "outcome": "updated",
-      "reason": "The formatForDisplay row now says the provider or scope formatForDisplay defaults apply to every label.",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
+      "outcome": "no-change",
+      "reason": "The skills say provider formatForDisplay defaults apply to every label; how call options combine with them is in the guides.",
       "evidence": ["packages/react-hotkeys/skills/react-hotkeys/SKILL.md"]
     },
     "skill:packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": {
-      "fingerprint": "7b44167cfaee1e06dddc629e045b6c09710bd7db003e5d79dd8916231deb6c67",
+      "fingerprint": "34d328124904fc26b0d2b446cbb1842e40cfe8a38645ac922e3f6dcb62036f25",
       "snapshot": {
         "docs/framework/solid/guides/hotkeys-provider-and-scopes.md": "84f1250a80fe48db9fe66558897f55314f379bdf068a9745a28f70d5cff3fcdc",
         "docs/framework/solid/quick-start.md": "04ffcb24035cc2139f5ac053e2962944589f01043d3a5d9d8ff3ac8a224bb0b3",
         "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "4265076c82bed05dca4fb16f4b03ff28e133ba867919b513fd973f293cb31662",
         "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "970eaffa4e0022ed1bf76d06502825f9599d8eb51c3a279eb631093156b2571c",
-        "packages/solid-hotkeys/src/HotkeysProvider.tsx": "30ed899aa4cb709175044c09263ba7d5c0189a9fc4bdb87448477839b878fc72",
+        "packages/solid-hotkeys/src/HotkeysProvider.tsx": "36e8d62aeec491df6e36151235a664ed978ce87041d21d59a6e8c85bdc828fcb",
         "packages/solid-hotkeys/src/appHotkeys.ts": "4494eabd3760ecc81a40936e03e34ea9a7ad26fb3998668b34d5f2c0cdd25136",
         "packages/solid-hotkeys/src/createHotkey.ts": "14a9bf4ffde4dab0f71fe9b954f6a036678f5bce61542c9cf1dd63dfcc66da99",
         "packages/solid-hotkeys/src/createHotkeys.ts": "6caeb2c97fdbd9efd7660141ef4a3f2385f561ac461a2fc7dce7e5e473621262"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
-      "outcome": "updated",
-      "reason": "The formatForDisplay row now says the provider or scope formatForDisplay defaults apply to every label.",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
+      "outcome": "no-change",
+      "reason": "The skills say provider formatForDisplay defaults apply to every label; how call options combine with them is in the guides.",
       "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
     },
     "skill:packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": {
-      "fingerprint": "3ba996ec760d0497b044fcf725b926e55d5aab1072738ebb482bcd48fb621b8f",
+      "fingerprint": "7e99ca8d4a31af9996cd390914184cf4d27ef23ea4b80414ef738cdb608c15ec",
       "snapshot": {
         "docs/framework/svelte/guides/hotkeys-provider-and-scopes.md": "d8ab188a74c838ba04e166a971c9d3214f65ece0f6120b6a24368d1f4ceefcec",
         "docs/framework/svelte/quick-start.md": "f4e266816a868362653c6b74c525c28f360cc94ee8a65c24559b6f5af9ad69ec",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "9c2a1fb7ba04d3db9443e0621e9bc0856d737b9f14b37c9a53941fba3e365354",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/references/app-hotkeys.md": "1405d5e8b8fa207c8c7a75c0e066523c6f7112a2b9773b35673d39f05ea1ac8a",
-        "packages/svelte-hotkeys/src/HotkeysCtx.ts": "8ae0d07618ac195beb6e1d357689a450968178f1b81069a771e0ee9753ce9150",
+        "packages/svelte-hotkeys/src/HotkeysCtx.ts": "ea197318db2735f646baa152b93403d926d3b391c577239c8a38c098cf1e22b4",
         "packages/svelte-hotkeys/src/HotkeysProvider.svelte": "abd035cea0913fb80716bd04b710267118c83ec761081b5de97047a2f98f5ce0",
         "packages/svelte-hotkeys/src/createHotkey.svelte.ts": "3b62e72788f26ffef6f084f2316714512b53a8be739d9a067be5b328e18c10ed",
         "packages/svelte-hotkeys/src/createHotkeyRecorder.svelte.ts": "78dc96dcc7127235a29ec03fb41920503bda7838b8e54b878cf5b7320d2c8f6b",
         "packages/svelte-hotkeys/src/createHotkeys.svelte.ts": "81bd45e05a0e5af4bda5ca777a3506ed07f3316bd20ce04f32efd956036c3435",
         "packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts": "5ec9bad56cc543b56d985c56324f5cb557e5fee624b209e8361a0002e4fd888e"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
-      "outcome": "updated",
-      "reason": "The formatForDisplay row now says the provider or scope formatForDisplay defaults apply to every label.",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
+      "outcome": "no-change",
+      "reason": "The skills say provider formatForDisplay defaults apply to every label; how call options combine with them is in the guides.",
       "evidence": ["packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md"]
     },
     "skill:packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": {
-      "fingerprint": "c2699c19f72cf790ecef949ab11a9511299e771ce9a6568eed00224982b11157",
+      "fingerprint": "a9677f11e20b103df1bfc065003af21380329adfe89e0652c40a32f378b61e09",
       "snapshot": {
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "3dada2c50690ae2f6ab0343da6e1df6415a367007aa83ccebe99d321bbe4806e",
         "docs/framework/vue/quick-start.md": "db7dfaed2a234be065f14e4a2b118260bf5be63a3a20ca5a9b74ed49a12022b2",
         "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "b10fa080e40e72ebc18d70c406f8418ba8a08db03e42d15e1b338a3120568a71",
         "packages/vue-hotkeys/skills/vue-hotkeys/references/app-hotkeys.md": "ce819188202687967b789a1c6a4fc080fcc83780eafd5203706da3a5aa92035c",
         "packages/vue-hotkeys/src/HotkeysProvider.tsx": "c7b37b66dc4310be828619997ced75f1b6e4f6a8d7606bf3404c5f8abc5f2528",
-        "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "4ac450ac100acf189223f24798786c08ac2458afabebb3f6f920e9caae6b1e9d",
+        "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "2239f2835dadbaaf11c9514ac1390d70711dbd4dc8140a4c88e83c8e6c4ea3f9",
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "b89d4a02c1b08fb51999e1b28bec8b911267375eca5cf39c73e04955511a5f17",
         "packages/vue-hotkeys/src/useHotkey.ts": "770587241ffd3c75eb5ac9fcfd71a7ada6a7b25f6e1789e54ebfa13336536f95",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "a13098446c305723d0e7fc87ae5d905939bcd5a6710cdd89a1fcfc8acffa3063"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
-      "outcome": "updated",
-      "reason": "The formatForDisplay row now says the provider or scope formatForDisplay defaults apply to every label.",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
+      "outcome": "no-change",
+      "reason": "The skills say provider formatForDisplay defaults apply to every label; how call options combine with them is in the guides.",
       "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
     },
     "planning:_artifacts": {
-      "fingerprint": "408930d3d092dd1b239d671bd44ae33761e79e0adb6ae2d4998c7522db006694",
+      "fingerprint": "707c5f9dae560900eeb05288c4b3d82f83afd8c9c1483348244da65eaf69e4f7",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a2a642e6d4870485210bda93518dd74564757b387afb9526fefaf43b5127fce8",
         "_artifacts/skill_spec.md": "fa4d4072fea3ba4de7aad126caae39ec88c659092ea1435da9c6bc279bfa628d",
@@ -308,7 +308,7 @@
         "packages/alpine-hotkeys/src/scope.ts": "4521cc6c2abb1706bdd2b73e158e67b2eef7f5d325e22b1f50b65cf473b56905",
         "packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": "85e5ecc419b4295f3348191e069beeaccf2e8f8095e43d7b558f706efca27fc8",
         "packages/angular-hotkeys/skills/angular-hotkeys/references/app-hotkeys.md": "f19e94a8fecc06d7c97a5062423368102dd841a7703018903129133a0b92d365",
-        "packages/angular-hotkeys/src/hotkeys-provider.ts": "dc961fd76d95e1d441b2969c18f0dabc01e18a68c7f61fbef48caae8309a8390",
+        "packages/angular-hotkeys/src/hotkeys-provider.ts": "64c4306f685fe4ed02c8e7d8a51652b8d74d190aaada4845b5da9f46f4931c9e",
         "packages/angular-hotkeys/src/injectAppHotkeys.ts": "4be08715cf59eeefc5c07d5dd77c2abfd60bdd5d9a4cab57d8c7fb39e632d257",
         "packages/angular-hotkeys/src/injectHotkey.ts": "479a5669785dd8fef8707cc29c2cb4f92019ebd9542d6c4cf563057e4106ca4f",
         "packages/angular-hotkeys/src/injectHotkeyRecorder.ts": "ae7602e6ba1b54bdb1029a703df1e286c699c0915e6001ae68863beefcb65636",
@@ -340,20 +340,20 @@
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "42dc8f8ba25660a07819fc7754589246f73d2fa05f4a4deadcde78b5541c13f5",
         "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "052f70251a4f81361717498692d24e906e446f4ff3071227c9b76736775a1ac2",
         "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "34b1019106db25bccb228a58c353354b4fcdb7b2b70b9ff31dbad964d5f1b290",
-        "packages/octane-hotkeys/src/HotkeysProvider.ts": "106d97ee6abdfa9559117009414a72ce188ce775828f2685226d846acd920475",
+        "packages/octane-hotkeys/src/HotkeysProvider.ts": "5a2085424a57e0391a58a2fe49e31540b904f1c36c6ae5b7023624932ebc60fa",
         "packages/octane-hotkeys/src/useAppHotkeys.ts": "e8b50b1c87560fd3d0169596405121326bd64b3f99108f83cf87c4d18802eed8",
         "packages/octane-hotkeys/src/useHotkey.ts": "485fe20b738f5bc4ae336d3c62d3c957a8d05ed626978b0f502cac858314a608",
         "packages/octane-hotkeys/src/useHotkeys.ts": "b7b984b8bce32325b037775d6dee6a0a44d9c174090f8a889709325950dab727",
         "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "0a93a4ea7e3cb392f62e3a0c5b97bdda4150382e05b9afe3baf371957e7db1d3",
         "packages/preact-hotkeys/skills/preact-hotkeys/references/app-hotkeys.md": "5a085c1f20970900d432fa488a03562dd61f011304306aa6d4836b9ddff705d5",
-        "packages/preact-hotkeys/src/HotkeysProvider.tsx": "33aa3c5b0029a06c2806cfd5060afde162ca1e0621c051b22c23a2e965a7b178",
+        "packages/preact-hotkeys/src/HotkeysProvider.tsx": "e81c6379cbeec1816bd85c97f7697cbeb3d839e2cacb546a9f898adec7e97b9e",
         "packages/preact-hotkeys/src/useAppHotkeys.ts": "fbb458f908868598903c1bdaccfe07371a8059939d5e327699097ce92aec15a4",
         "packages/preact-hotkeys/src/useHotkey.ts": "c4ae3ccd3dae62c8efba3b20e64670acf637f45a699c34f8657c4c812713cf03",
         "packages/preact-hotkeys/src/useHotkeys.ts": "4183155a0fff6dec8429ea3e7384c816a38315ae87c307e57fe2d5426eace515",
         "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "212b19571abd8cefc4004847e6f8ff01dcfa3b00e8ff42a03315b6f98b370c62",
         "packages/react-hotkeys/skills/react-hotkeys/references/app-hotkeys.md": "4e446e9bfbdcf748bd4b221358506794c6479f9f7ee9ec240c9eae6e7e5a7601",
         "packages/react-hotkeys/src/AppHotkeysProvider.tsx": "b75dd646421fc7f5f5fa868607aa342aeb0b55c109c1adc666d78d968b1fad1a",
-        "packages/react-hotkeys/src/HotkeysProvider.tsx": "4849d50ddf43698b47c6a00ddfbdcdd485e8242e9da87e4b9eea2a9a83535f4a",
+        "packages/react-hotkeys/src/HotkeysProvider.tsx": "b766f61739969c70f4f97c06f8af09f011ff95349eb28ca930791b5950b6ce24",
         "packages/react-hotkeys/src/useAppHotkeys.ts": "8d7efa7cc540e31fc1a36dc82cc87c710a71a0424bd49f09b9c09727f2dee307",
         "packages/react-hotkeys/src/useHotkey.ts": "ab5ca8ac9a5381b98618ac513100029d79d146829955bb8530d5bb4bbd5caa0d",
         "packages/react-hotkeys/src/useHotkeys.ts": "665ac8114b8e19a6e447d33e66825640ae9462b7d92e72d5f6791acdf83f665a",
@@ -376,13 +376,13 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea",
         "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "4265076c82bed05dca4fb16f4b03ff28e133ba867919b513fd973f293cb31662",
         "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "970eaffa4e0022ed1bf76d06502825f9599d8eb51c3a279eb631093156b2571c",
-        "packages/solid-hotkeys/src/HotkeysProvider.tsx": "30ed899aa4cb709175044c09263ba7d5c0189a9fc4bdb87448477839b878fc72",
+        "packages/solid-hotkeys/src/HotkeysProvider.tsx": "36e8d62aeec491df6e36151235a664ed978ce87041d21d59a6e8c85bdc828fcb",
         "packages/solid-hotkeys/src/appHotkeys.ts": "4494eabd3760ecc81a40936e03e34ea9a7ad26fb3998668b34d5f2c0cdd25136",
         "packages/solid-hotkeys/src/createHotkey.ts": "14a9bf4ffde4dab0f71fe9b954f6a036678f5bce61542c9cf1dd63dfcc66da99",
         "packages/solid-hotkeys/src/createHotkeys.ts": "6caeb2c97fdbd9efd7660141ef4a3f2385f561ac461a2fc7dce7e5e473621262",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "9c2a1fb7ba04d3db9443e0621e9bc0856d737b9f14b37c9a53941fba3e365354",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/references/app-hotkeys.md": "1405d5e8b8fa207c8c7a75c0e066523c6f7112a2b9773b35673d39f05ea1ac8a",
-        "packages/svelte-hotkeys/src/HotkeysCtx.ts": "8ae0d07618ac195beb6e1d357689a450968178f1b81069a771e0ee9753ce9150",
+        "packages/svelte-hotkeys/src/HotkeysCtx.ts": "ea197318db2735f646baa152b93403d926d3b391c577239c8a38c098cf1e22b4",
         "packages/svelte-hotkeys/src/HotkeysProvider.svelte": "abd035cea0913fb80716bd04b710267118c83ec761081b5de97047a2f98f5ce0",
         "packages/svelte-hotkeys/src/createHotkey.svelte.ts": "3b62e72788f26ffef6f084f2316714512b53a8be739d9a067be5b328e18c10ed",
         "packages/svelte-hotkeys/src/createHotkeyRecorder.svelte.ts": "78dc96dcc7127235a29ec03fb41920503bda7838b8e54b878cf5b7320d2c8f6b",
@@ -391,15 +391,15 @@
         "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "b10fa080e40e72ebc18d70c406f8418ba8a08db03e42d15e1b338a3120568a71",
         "packages/vue-hotkeys/skills/vue-hotkeys/references/app-hotkeys.md": "ce819188202687967b789a1c6a4fc080fcc83780eafd5203706da3a5aa92035c",
         "packages/vue-hotkeys/src/HotkeysProvider.tsx": "c7b37b66dc4310be828619997ced75f1b6e4f6a8d7606bf3404c5f8abc5f2528",
-        "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "4ac450ac100acf189223f24798786c08ac2458afabebb3f6f920e9caae6b1e9d",
+        "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "2239f2835dadbaaf11c9514ac1390d70711dbd4dc8140a4c88e83c8e6c4ea3f9",
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "b89d4a02c1b08fb51999e1b28bec8b911267375eca5cf39c73e04955511a5f17",
         "packages/vue-hotkeys/src/useHotkey.ts": "770587241ffd3c75eb5ac9fcfd71a7ada6a7b25f6e1789e54ebfa13336536f95",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "a13098446c305723d0e7fc87ae5d905939bcd5a6710cdd89a1fcfc8acffa3063"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
-      "reason": "Adds one provider option to existing skills; no new skill or domain.",
+      "reason": "No new skill or domain.",
       "evidence": ["packages/hotkeys/src/adapter.ts"]
     },
     "source:.changeset/intent-skills.md": {
@@ -1512,11 +1512,11 @@
       ]
     },
     "source:docs/framework/alpine/reference/interfaces/AlpineHotkeys.md": {
-      "fingerprint": "0a6a785587ed4b34a7ef5ced0020f5d96c1cf9fb55469c808d52a3b59cc650ec",
+      "fingerprint": "76416d7f5e63f08e263b7b945f526cdf202afc4eb5896929bb1cde16541ccf57",
       "snapshot": {
-        "docs/framework/alpine/reference/interfaces/AlpineHotkeys.md": "59ac40ca1b8a6440b5f7cb6eb32de87a803022028237486cc945e45a211c73d8"
+        "docs/framework/alpine/reference/interfaces/AlpineHotkeys.md": "62153bbace377c9d213f9a6135c3d30581da7f84a6a2c339da28c89b6fdad137"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -1524,11 +1524,11 @@
       ]
     },
     "source:docs/framework/alpine/reference/interfaces/DefaultHotkeysOptions.md": {
-      "fingerprint": "c35ef2f49da0a77ae0ca46c7e46142adf9b2dbb3db7f6b4e253f15739cdc6360",
+      "fingerprint": "ca5573775b11ab15cd964aa6a0cc0d6303fc6990c6579ce86ca21c1cb838f362",
       "snapshot": {
-        "docs/framework/alpine/reference/interfaces/DefaultHotkeysOptions.md": "7ae95b20c236d993a4578d98c54e84e257d1c9ad580e6bd9feb8871c75381fad"
+        "docs/framework/alpine/reference/interfaces/DefaultHotkeysOptions.md": "9ac7bd225d2ede31e923e0abd2d6731b6ae703268bb4b491bb5a589561099b44"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -2056,11 +2056,11 @@
       "evidence": ["packages/alpine-hotkeys/src/createHotkeyScopesState.ts"]
     },
     "source:packages/alpine-hotkeys/src/types.ts": {
-      "fingerprint": "b40d3dc302c9dc7929f69275287ad1a1048e9e6607b80b0c9a796d012ad33b57",
+      "fingerprint": "2eb612d2d130cc311f87fa11e519277f4f6e91ebf7119b4c694e859676690d8e",
       "snapshot": {
-        "packages/alpine-hotkeys/src/types.ts": "5d03dddcfdc90a186a31fd6003d1438ab029fa024b0c83ee24aaa422e99c2509"
+        "packages/alpine-hotkeys/src/types.ts": "3700d90938df24e896bfb1ab7622fdd1cf392274d37966e6d2a4b8a3f8e17f37"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["packages/alpine-hotkeys/src/types.ts"]
@@ -2993,11 +2993,11 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/framework/react/reference/interfaces/HotkeysProviderOptions.md": {
-      "fingerprint": "fb8ba789874515642473a27e6697e120fc41640faf4777777e46030657be82e2",
+      "fingerprint": "77c6558f9e108322d7ac3e48af5454f10896f153bab9e2390069d3083ece30ea",
       "snapshot": {
-        "docs/framework/react/reference/interfaces/HotkeysProviderOptions.md": "40b65e413850dfd883b882ba810d8ebcbd23943c44a9b47a439c0d380d364a40"
+        "docs/framework/react/reference/interfaces/HotkeysProviderOptions.md": "d98365080619c86307b26ccb27c66fbbb6cb7f70c56c32be1c665669d764c4c8"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -3818,11 +3818,11 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/framework/vue/reference/interfaces/HotkeysProviderOptions.md": {
-      "fingerprint": "59acad21470447928f7ea45cbc1148b3fb6186f2fab7b7d943c32df06538719e",
+      "fingerprint": "21c2011340e008912da7b0bb36c1fbe56da3cb5a24ddfaaee5366253d8221432",
       "snapshot": {
-        "docs/framework/vue/reference/interfaces/HotkeysProviderOptions.md": "29c382c2d8896342aa55fbc3edfd342d383a9e5979aa1fc23311a20835b393ef"
+        "docs/framework/vue/reference/interfaces/HotkeysProviderOptions.md": "096fddcd3fa32c2021f6f4561dfd676d76bf83f5c45f378e25a9b0d7bfd596c7"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -4484,11 +4484,11 @@
       ]
     },
     "source:docs/framework/angular/reference/interfaces/HotkeysProviderOptions.md": {
-      "fingerprint": "096af1bb204c93ebf3ae626a4448f265700133b103c10d7edc865841156fa576",
+      "fingerprint": "8aede419cf1668142935af1a09fd34bec81d22aa1d59b18cc06008168c4ad89e",
       "snapshot": {
-        "docs/framework/angular/reference/interfaces/HotkeysProviderOptions.md": "b3c4e5dc5814440c2416fc8d52ad2c03fc5f844ca8104328584693de44e8f01c"
+        "docs/framework/angular/reference/interfaces/HotkeysProviderOptions.md": "136f0234b0ee0af29d7d809ffc3f1bda8e493b9535665d319e291e998c559f06"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -4580,11 +4580,11 @@
       ]
     },
     "source:docs/framework/octane/reference/interfaces/DefaultHotkeysOptions.md": {
-      "fingerprint": "f4e0261078c9ca762b9e8ee334fc9b81a7ce59b6dfe6c9ba53dcd5d0958889d2",
+      "fingerprint": "6f2af6187def555043bdc5c255f270875924bef0c45ced82064bcf36b4138079",
       "snapshot": {
-        "docs/framework/octane/reference/interfaces/DefaultHotkeysOptions.md": "a6c4fcbc4267fef92a019ecd0c20d427f4ea03ed4f0735219a642db0bf924036"
+        "docs/framework/octane/reference/interfaces/DefaultHotkeysOptions.md": "1e11c4029980b9e4e893fbd5e94b3500a249535b9a3c695892ec5296770df319"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -4684,11 +4684,11 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/framework/preact/reference/interfaces/HotkeysProviderOptions.md": {
-      "fingerprint": "242336bc48896bab15025656ab9dd9b87e01fee907c2bb97098ad1e509e1cb97",
+      "fingerprint": "c7aa22e050c4d28a259508a77fe4b09d19ef1e0b69b736b5c5643393dcb9efd0",
       "snapshot": {
-        "docs/framework/preact/reference/interfaces/HotkeysProviderOptions.md": "98b942367955b78b141f338dad78aef5822f9d70020ba5d18ec53b67ab7bc6c7"
+        "docs/framework/preact/reference/interfaces/HotkeysProviderOptions.md": "74e4b094f483e4ed2b89d27e2ab4c37f610b7fae9b397bec9faceaa8b9a04a2d"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -4776,11 +4776,11 @@
       ]
     },
     "source:docs/framework/solid/reference/interfaces/HotkeysProviderOptions.md": {
-      "fingerprint": "44ca4e94698d29a3682739787ca74f190e187a5a2eff487d0ab2a0451d1d547d",
+      "fingerprint": "66d0f2dba46d8d31771902dd44b00eb248b2e6c50405b2d3ae5e120ab5ced53f",
       "snapshot": {
-        "docs/framework/solid/reference/interfaces/HotkeysProviderOptions.md": "eab7a0c40a26b30d9bedd5d7c1ad31bfdb6c2c1aaf80aedea38877199c290c38"
+        "docs/framework/solid/reference/interfaces/HotkeysProviderOptions.md": "fce3df0004f08bb84586955edbcb1da601f7740c3d2313b95dbe19ef5b0032c3"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -4872,11 +4872,11 @@
       ]
     },
     "source:docs/framework/svelte/reference/interfaces/HotkeysProviderOptions.md": {
-      "fingerprint": "5c8527fb7bf921a846fd27e29b42959d2095c4674154c528910ca3edf4d62f38",
+      "fingerprint": "e9d01d1e5d62ae404510a45fd7e46487716a5f5c192f43b213cad925377e17f1",
       "snapshot": {
-        "docs/framework/svelte/reference/interfaces/HotkeysProviderOptions.md": "a70ffcfbf2c60a7b7c89d417ea67123e5e5a20c151fe3d90cd7f07aa0059cca9"
+        "docs/framework/svelte/reference/interfaces/HotkeysProviderOptions.md": "10fcebe2b0596fc9ba48e67996f8d4124e2854a0c72365749e8f348dffc16db7"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -4930,11 +4930,11 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/reference/adapter/functions/activateHotkeysProviderScope.md": {
-      "fingerprint": "57436f6757098db85b3f77c78460f6875e64d03da62bb9b4c89c87a7726ce7cb",
+      "fingerprint": "da7c3457d2f4348f038016ca9f45aaf93392fb1ffb24835cc8864c9e3e79d714",
       "snapshot": {
-        "docs/reference/adapter/functions/activateHotkeysProviderScope.md": "5e944c714f0f9163018daa2df4356ef02081306134cbb44d5ba7a80e25aa90a2"
+        "docs/reference/adapter/functions/activateHotkeysProviderScope.md": "53d7004105574e4df4aa576deaf72c30920b627bfa38b096e2262135a388d31e"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -4974,11 +4974,11 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/reference/adapter/functions/getHotkeysProviderScopeKey.md": {
-      "fingerprint": "f397e376ed75b8c5589ff98708e7097f276696c0c4dbfe13aec4a4e431f7924f",
+      "fingerprint": "5d5c39c21965bb22758c10c4966746c80b71eaf2a4bc5800fe103d01f21c5f0c",
       "snapshot": {
-        "docs/reference/adapter/functions/getHotkeysProviderScopeKey.md": "da003f04ea8ec077aeccddb20f6f11213c2114e8927124772ec2a742b0676c3d"
+        "docs/reference/adapter/functions/getHotkeysProviderScopeKey.md": "b32472d03b59019f9ed1034721296586d014a98dafe7d1163a395247819c6319"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -4986,11 +4986,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/mergeHotkeysProviderDefaults.md": {
-      "fingerprint": "3f28951dd8c8f45152123d7def6d8a20af2311c8d532a8c60d1284db1a49f479",
+      "fingerprint": "b9c315d8e9e17f345cc85bf6ff5db881662167a64566d62184d92603e75b841a",
       "snapshot": {
-        "docs/reference/adapter/functions/mergeHotkeysProviderDefaults.md": "167b21ea641631339368a20506ab21042473a0cb671c6a84f4c4e9f03826352e"
+        "docs/reference/adapter/functions/mergeHotkeysProviderDefaults.md": "f43fcc3dabf0e26be6210b21cafffa5a05f4fd685684d37753dbd23aad692af9"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -5022,11 +5022,11 @@
       ]
     },
     "source:docs/reference/adapter/index.md": {
-      "fingerprint": "e808775de82a13ade0c3d71d436ebe840b797ef15a5068ca0da0d75e6e0d6253",
+      "fingerprint": "9c2e77f2b0a4aff3ba3deb50527947063d8ce2247295df17845cc9bbf4d33488",
       "snapshot": {
-        "docs/reference/adapter/index.md": "ee43e48f882e0c25ae43ef1811879d0386e5394af3f1e744a8797e04aa443851"
+        "docs/reference/adapter/index.md": "080af275bb3446dfd9ff07e0f7de5b9a49ab82e9f06477bb63eec8e3a2c195de"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/reference/adapter/index.md"]
@@ -5487,11 +5487,11 @@
       ]
     },
     "source:packages/hotkeys/src/adapter.ts": {
-      "fingerprint": "4c831a473028065321e5dc62892bcb9b65ff7b1c6a3879a0215573fb8b7661c2",
+      "fingerprint": "8ca957693cb91904479a7c15073bd7f0242ee709050a179990a4a1d3132330af",
       "snapshot": {
-        "packages/hotkeys/src/adapter.ts": "71d73fd8c649976457972e2961dcf45c28fadb7888bb2dcc9ee30d3fa410f734"
+        "packages/hotkeys/src/adapter.ts": "f493306ad2da14af5760c2349fca0405017b040fae548238bd64e288f1b5d857"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["packages/hotkeys/src/adapter.ts"]
@@ -5517,11 +5517,11 @@
       "evidence": ["packages/hotkeys/src/validate.ts"]
     },
     "source:packages/hotkeys/tests/adapter.test.ts": {
-      "fingerprint": "eb7444f78e6da7f3d1e6957635f9c8a50ddf3ecbdf46b515191b9155050edea2",
+      "fingerprint": "b0638c8a80a4158cf13ee80d2f511d0a97bfd1de9abe87c112e93c9a1269d70d",
       "snapshot": {
-        "packages/hotkeys/tests/adapter.test.ts": "40708810b7e1747b8167da470f3759c741b314a1b09fd652a1218bce67ac4af3"
+        "packages/hotkeys/tests/adapter.test.ts": "3e91949c3391f24f9334d75b6e1918ac80a938749eb227651aad540e0f803dde"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["packages/hotkeys/tests/adapter.test.ts"]
@@ -6134,11 +6134,11 @@
       ]
     },
     "source:docs/framework/alpine/guides/formatting-display.md": {
-      "fingerprint": "3af9716e82fc87f2d3b52822dc7849071698fc9790bb112a0a2689d18ac82516",
+      "fingerprint": "30677fefa70156a8fdaaefbce4861d7e6afcf884eeff89c6a29aab87b39414ce",
       "snapshot": {
-        "docs/framework/alpine/guides/formatting-display.md": "43ec478402b2a4a0a3b47555a73ad58cbc771afe11c6a6dcbdc0f548780ff033"
+        "docs/framework/alpine/guides/formatting-display.md": "f8d5a55e930642b4d398313cd7b6122a5dbb72b4605fac837bfd22f65ef305cf"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/framework/alpine/guides/formatting-display.md"]
@@ -6156,11 +6156,11 @@
       ]
     },
     "source:docs/framework/angular/guides/formatting-display.md": {
-      "fingerprint": "96588f99463f2ea860f8e9e1868027c29b0ab8b859e57cd929166f216e36de48",
+      "fingerprint": "aa40f40a3a47f842df13b7822efb2e530fe3e2ea04b332188ffffc9f4d71dc29",
       "snapshot": {
-        "docs/framework/angular/guides/formatting-display.md": "c3c4c12b0135cbd4cefefa0f74520b32323a22f6e23eea91987a85313eece24c"
+        "docs/framework/angular/guides/formatting-display.md": "ddbc9286a231aa259a41bf968b4e6352cd2bf3b8efb9f568f900e5cd4db6fb17"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "3423d6b65d7de40c966af9f8d4916809af36e77b",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/framework/angular/guides/formatting-display.md"]
@@ -6178,11 +6178,11 @@
       ]
     },
     "source:docs/framework/ember/guides/formatting-display.md": {
-      "fingerprint": "fa38ec63e049a70dc260c2293d9ad6fbd85008adb4cdb996f0e0b34591b3c4e6",
+      "fingerprint": "56734b9367ac7660eb7a5c48e504807c117aaaebae9247017803eb6f0b9b2aaa",
       "snapshot": {
-        "docs/framework/ember/guides/formatting-display.md": "536c04bac957c477c26f2322cb2aa0f3efd0f4413c8931b765a1554df7c73c64"
+        "docs/framework/ember/guides/formatting-display.md": "6157b385d2c94c54b915edbcfccb231071e2389a2202702ff96f9f2662f827e7"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/framework/ember/guides/formatting-display.md"]
@@ -6212,11 +6212,11 @@
       ]
     },
     "source:docs/framework/octane/guides/formatting-display.md": {
-      "fingerprint": "afab590736c3565e8aef1c699146860160598c6a6e6bd5de6859f9c88a5302ae",
+      "fingerprint": "618ba8eb246673ebaaf06eaa681729433bea081b35f10ebe2ac843bd0757ea59",
       "snapshot": {
-        "docs/framework/octane/guides/formatting-display.md": "41c56e6291a48c2435bd27cdb90280b2553e6d15704e06b19c2c497b6149e557"
+        "docs/framework/octane/guides/formatting-display.md": "ce7aaa476cc6f72edf5de0643a27d7a9dc56ce88df61bf40514b73b4602358a5"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "3423d6b65d7de40c966af9f8d4916809af36e77b",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/framework/octane/guides/formatting-display.md"]
@@ -6234,11 +6234,11 @@
       ]
     },
     "source:docs/framework/preact/guides/formatting-display.md": {
-      "fingerprint": "4a9d7efe14bd1ccae40f1727b79e2795c272d8a1b5ae9b080ed6ceb4f479f1e5",
+      "fingerprint": "c0f58e756da76296fa169b5df0bbe61231d1d1ba8757a31a5a760c6db344bf5d",
       "snapshot": {
-        "docs/framework/preact/guides/formatting-display.md": "a807f940d2e719c1694b4dab709bd67be938ca6e944fd509e5649eddcba7aaf9"
+        "docs/framework/preact/guides/formatting-display.md": "0dfa6e03f1bb745aa8a7a0c5d99a89b50b8a9fc1e483a20328a9412e859e142c"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "3423d6b65d7de40c966af9f8d4916809af36e77b",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/framework/preact/guides/formatting-display.md"]
@@ -6256,11 +6256,11 @@
       ]
     },
     "source:docs/framework/react/guides/formatting-display.md": {
-      "fingerprint": "1d29af151b945d38a52d6ad5ad13144efa43f166887c27a195ab2f8690b97a1c",
+      "fingerprint": "bd1b1c422b634c0effd7fa4252c389f1792e876b5e6c143e0bef15ef5ea09089",
       "snapshot": {
-        "docs/framework/react/guides/formatting-display.md": "a011971980716297fb2e16cb0f59b1429d4607874d3e89824b18fdab90f7588c"
+        "docs/framework/react/guides/formatting-display.md": "3b534a72d9c4f939a40b1c60b55370629b5f2cc4f504fb07203f978eea08eb52"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "3423d6b65d7de40c966af9f8d4916809af36e77b",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/framework/react/guides/formatting-display.md"]
@@ -6278,11 +6278,11 @@
       ]
     },
     "source:docs/framework/solid/guides/formatting-display.md": {
-      "fingerprint": "72ebd74c423702401a895b5236236387de10f282d90c9322636bd5783a8158e6",
+      "fingerprint": "9f33d89473023f4145415cfc81b6911fb15f9f3e646a2aaac22e42940edb64cb",
       "snapshot": {
-        "docs/framework/solid/guides/formatting-display.md": "8c8021d1de14970f4e95abc0b129fb5386770d7de0d63a0f1a78d04cb61a229f"
+        "docs/framework/solid/guides/formatting-display.md": "6c060a1057d2dda1e18fca4034d9970b3d7ea71f68f0dfadb7471863ac48c3a7"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "3423d6b65d7de40c966af9f8d4916809af36e77b",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/framework/solid/guides/formatting-display.md"]
@@ -6300,11 +6300,11 @@
       ]
     },
     "source:docs/framework/svelte/guides/formatting-display.md": {
-      "fingerprint": "62800daab652cd0bfc7569de2b9b16e7e7cad812fcf43ea7f7dd441f634efb22",
+      "fingerprint": "d173c6bf8e97674ace9a28b1d65d10393e3f8356f72fcdc31710df7fa0b25f44",
       "snapshot": {
-        "docs/framework/svelte/guides/formatting-display.md": "8ad69b6b201033927dc104a4f879342acc781365cb4e73160e3f31afefc7d32b"
+        "docs/framework/svelte/guides/formatting-display.md": "8cff78782fa29bae3092ac56d95f56da18bcf75ce04e91cec84d0fc107527ad2"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "3423d6b65d7de40c966af9f8d4916809af36e77b",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/framework/svelte/guides/formatting-display.md"]
@@ -6322,11 +6322,11 @@
       ]
     },
     "source:docs/framework/vue/guides/formatting-display.md": {
-      "fingerprint": "50125d0bd855384bce082f7458f14e4e74692d1fddce0dc6b8f5eb221aeb74fc",
+      "fingerprint": "c20c83d014d5baa724a3939ca0dd33db850512463765ff974822feeb87b50fb9",
       "snapshot": {
-        "docs/framework/vue/guides/formatting-display.md": "e19b596e3ae0beb88169cd5c1b28be19eb6d111e01ddf5fea7e585bbc6e692c1"
+        "docs/framework/vue/guides/formatting-display.md": "2bc5d2e13c95d16bf6a9b2c579149fc1958e635a0284c28a72f08786fb4caf97"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "3423d6b65d7de40c966af9f8d4916809af36e77b",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/framework/vue/guides/formatting-display.md"]
@@ -8017,11 +8017,11 @@
       ]
     },
     "source:docs/framework/angular/reference/functions/injectFormatForDisplay.md": {
-      "fingerprint": "f23baf2ef284e1d1f6ff5735edf899f57678c7ad5087d304740e9fc6cc494ee3",
+      "fingerprint": "a3d379b3e11834404c73f4d624f89c5be6ad63087e62257fba5275aaa6073353",
       "snapshot": {
-        "docs/framework/angular/reference/functions/injectFormatForDisplay.md": "102ecf6c102eb698098cf2b7ecc8171382bcbd2f45a36560d7c57e1f4ede6834"
+        "docs/framework/angular/reference/functions/injectFormatForDisplay.md": "61a6091fb581cea3c7795d042472485394cfa93718623b20975bfa21cc8fae1c"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -8029,11 +8029,11 @@
       ]
     },
     "source:docs/framework/ember/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "fe43721f592969c5bac02c47f51facee579f8c0f6bcf0921584668a51f7e6c64",
+      "fingerprint": "880de6ac4983bece6e89417686a81501e21d8f567a5d2220cd05a2f6b6b55263",
       "snapshot": {
-        "docs/framework/ember/reference/functions/useFormatForDisplay.md": "e1f06f8b64ea70af0bd38c9ba1d9f13abcf6478ccd574c8fe43c36649a79546f"
+        "docs/framework/ember/reference/functions/useFormatForDisplay.md": "4f7a28b85169e0d4cc8d6db7e617803be0a666385d64a5152d7fac216568426e"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -8041,11 +8041,11 @@
       ]
     },
     "source:docs/framework/ember/reference/interfaces/DefaultHotkeysOptions.md": {
-      "fingerprint": "22cf934bf58329f466471048f74f9dc1f67b9d3e7fb83ba0ff52817945b047a1",
+      "fingerprint": "583a5c836f67fa73004278cc766323a30c179a438d7c50a1dd1e4406cfdc55a5",
       "snapshot": {
-        "docs/framework/ember/reference/interfaces/DefaultHotkeysOptions.md": "59f6093b2bfcfeb16d65a7da044d26fb0a8930a2af186daea74d672d590d7658"
+        "docs/framework/ember/reference/interfaces/DefaultHotkeysOptions.md": "ab93aba1973dd3ae2c9848f9823381bc363afca88adfbc033dc4e620f251809e"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -8053,11 +8053,11 @@
       ]
     },
     "source:docs/framework/octane/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "d041bfe487dcd5a91ddbe211e50136e4cd3b368d587f0ba72915de7a15765965",
+      "fingerprint": "c616e9e384c7df15f0e69bae938cf82cccbdbb9ab2be390118c45f76a1a9d9d3",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useFormatForDisplay.md": "7a4deb8037d986f2a343d43611b281e083edd4fb4646b5c65ae8d1357d2a5338"
+        "docs/framework/octane/reference/functions/useFormatForDisplay.md": "3e88740c80cef9fdf15d172412ca8b96b03e8cd3c0803f7d4a6a1c54eaf63245"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -8065,11 +8065,11 @@
       ]
     },
     "source:docs/framework/preact/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "ce4390a1025bf59c92618ae2e9d2e3ac78771f26d66b6fd5b9c9175d7860648c",
+      "fingerprint": "c46276100708229c80f6ed6824c748bc1956b8209fb1405363e88bfbe044aae9",
       "snapshot": {
-        "docs/framework/preact/reference/functions/useFormatForDisplay.md": "882fa87cd44799550dc5cb022191951b31e5c3abe6daa44358035569826f6c41"
+        "docs/framework/preact/reference/functions/useFormatForDisplay.md": "273b58213067628b9907a4b48d4a222d79d832932c001c28e3d207039efc8cb3"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -8077,11 +8077,11 @@
       ]
     },
     "source:docs/framework/react/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "3055e6d0ebeacd53a53aeef828df6bd8b674aa5e9853f7dd5f0761ab2b7d876d",
+      "fingerprint": "d0e3319a1cea000bbb7789ff648b7a3337b90e2e36ca6dd162e445c51e12ed7a",
       "snapshot": {
-        "docs/framework/react/reference/functions/useFormatForDisplay.md": "8ea7d04cc46fbb99c80322c88d1ec78d9c31334c11f4f5ef2b036bda8784db91"
+        "docs/framework/react/reference/functions/useFormatForDisplay.md": "a4e73fae39ade1e7a42531fde03d9187e9ad30ca91a16bd2dff674618574b2db"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -8089,11 +8089,11 @@
       ]
     },
     "source:docs/framework/solid/reference/functions/createFormatForDisplay.md": {
-      "fingerprint": "a3737755fd1f7a1e0a6aad3f00ed47bc961babe60bf03b8f0d545a43bf8f5cba",
+      "fingerprint": "3ba71e772076e2872b3f96c616af3707a25a0cee77ab179625b32a930c7984d7",
       "snapshot": {
-        "docs/framework/solid/reference/functions/createFormatForDisplay.md": "ceac24663a3cf9ae096106448639939f786873190acf1f887adef2c4b0e07942"
+        "docs/framework/solid/reference/functions/createFormatForDisplay.md": "1c8a1f9d8541d96865e93b716704a52600b28fa7c882ecd664f06ec3cb39929e"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -8101,11 +8101,11 @@
       ]
     },
     "source:docs/framework/svelte/reference/functions/getFormatForDisplay.md": {
-      "fingerprint": "ca94929b47ed61efe94c109b80a948b12064ede5c6e69ed01f2f907d721705e5",
+      "fingerprint": "3c385b1b64424cfbbf599741a480f8d4001fc0fc3a9c8d8b417de0123f00d3d5",
       "snapshot": {
-        "docs/framework/svelte/reference/functions/getFormatForDisplay.md": "6ba87f1fa5d0d08c4ba2776e5fe529f12791a14ea14b3b22547e6ffb7774c6e2"
+        "docs/framework/svelte/reference/functions/getFormatForDisplay.md": "01eacff45c6c663b6a4f108a11d8087b73210c6f918be79f57f25a9ff7de0bbd"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -8113,11 +8113,11 @@
       ]
     },
     "source:docs/framework/vue/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "0e68a304e7634074499e9e8e0b89e0ccd90e28ce83541508d93ab3b984240aeb",
+      "fingerprint": "25b045c23376760aa79982e015232220a3d1dd0049198e3a809d79fd8a48ffd9",
       "snapshot": {
-        "docs/framework/vue/reference/functions/useFormatForDisplay.md": "73cc0551fddfac155787c3a7a3d34a35eca990f162fc38a9d4eaf9b3e82f91e0"
+        "docs/framework/vue/reference/functions/useFormatForDisplay.md": "35169f33d609eea1975a0f00a93675f644b66918e278004062cbeb1c6571c7ac"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -8125,11 +8125,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/getServerPlatformSnapshot.md": {
-      "fingerprint": "7259e5533039b6c6f65c9074e50c01ff0272a9dc4f663aa1e550f7ee3ee972fd",
+      "fingerprint": "28e5ee25463a5b40bb531c45a83b27759f37265a9c7e43311b618e7e4ed3add3",
       "snapshot": {
-        "docs/reference/adapter/functions/getServerPlatformSnapshot.md": "512da4695e06c6d98806a9323b385572e03392d28edc996e05840380a6c2da83"
+        "docs/reference/adapter/functions/getServerPlatformSnapshot.md": "19fa19843292b78358b1a8e5cd54c3f5bcc2115c25dda4cc87957af1f17dca17"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -8183,11 +8183,11 @@
       ]
     },
     "source:packages/angular-hotkeys/src/injectFormatForDisplay.ts": {
-      "fingerprint": "55b9069df0726b796760b9a855852cc32a49565fba4f5afa91afcc57b2a57276",
+      "fingerprint": "201c3a56093cd88f8234a53e7628f2e566a1ddc2007a8e5e3635b48717462a05",
       "snapshot": {
-        "packages/angular-hotkeys/src/injectFormatForDisplay.ts": "2b1d66901b2cb19da0d9ee620c1d32823b81fd696b9b5371bfdd4c9f665c7c0f"
+        "packages/angular-hotkeys/src/injectFormatForDisplay.ts": "de2d30a79a586ea4071aeddd79ac405f69239306537bcba8a751cb9a738304f5"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["packages/angular-hotkeys/src/injectFormatForDisplay.ts"]
@@ -8203,21 +8203,21 @@
       "evidence": ["packages/angular-hotkeys/tests/platform.test.ts"]
     },
     "source:packages/ember-hotkeys/src/types.ts": {
-      "fingerprint": "50f60fc4aefca84cfa23574b8db1b440b5704fd7dabcf2b2a724b56b2780510f",
+      "fingerprint": "ea93f8befce3e3b583bf9335e314f3cc5e1431b6c0add2a226aa5a192a1c9cb4",
       "snapshot": {
-        "packages/ember-hotkeys/src/types.ts": "25b7768f2f97fb19c293ad0699796b829212d0a9dade9be09d1b3d7ef7c873ab"
+        "packages/ember-hotkeys/src/types.ts": "35add20cd58bccf212da16677d40253882883c628e27a2193348441d2abda466"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["packages/ember-hotkeys/src/types.ts"]
     },
     "source:packages/ember-hotkeys/src/useFormatForDisplay.ts": {
-      "fingerprint": "ccb143e074ad719408cbc76429bd7694260838909759e675b8df07f004522bfe",
+      "fingerprint": "0a41e7e3fbe2d3e4b941dab4a98aefa3277faa169e48998e433417403d4b4880",
       "snapshot": {
-        "packages/ember-hotkeys/src/useFormatForDisplay.ts": "1f5dbf715bacf3c18da2bb1939376eccbb3c6b9c11cf5b2841ca998397043eab"
+        "packages/ember-hotkeys/src/useFormatForDisplay.ts": "ce4daf28ed8d08dde4958cd9e4844f707be584298485387491497a675b02270a"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["packages/ember-hotkeys/src/useFormatForDisplay.ts"]
@@ -8263,11 +8263,11 @@
       "evidence": ["packages/hotkeys/tests/server-platform.test.ts"]
     },
     "source:packages/octane-hotkeys/src/useFormatForDisplay.ts": {
-      "fingerprint": "d111a1418cb0e1dfde15c6659dae6f69564bf669f63db620ff358e1bbd5f59d8",
+      "fingerprint": "d8dac4bc2418194bc8d6e34dabbfde8f5b0673ed0d0ca1639ccdc5530de0582e",
       "snapshot": {
-        "packages/octane-hotkeys/src/useFormatForDisplay.ts": "9284c9b5511b891c3aa9919b82c440e237071e9ae8b8ebf4e06729e76a5e2a39"
+        "packages/octane-hotkeys/src/useFormatForDisplay.ts": "489f6d582db3337141558a0c0cfd0c5cb0582deba7e06a2b9d7778860c5d910b"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["packages/octane-hotkeys/src/useFormatForDisplay.ts"]
@@ -8286,31 +8286,31 @@
       ]
     },
     "source:packages/octane-hotkeys/tests/useFormatForDisplay.test.ts": {
-      "fingerprint": "01e2c2752c627dc2bedd27ad055089bd82d0102a958e2c5b3c656b47036f4979",
+      "fingerprint": "dc0a25986de4238696bca0918a4fe2a083370d786dd2553de504b6c8fdddf4b2",
       "snapshot": {
-        "packages/octane-hotkeys/tests/useFormatForDisplay.test.ts": "1eb78282939bcec9ee307d7c680a0301037231372be9eab2398365086878e88d"
+        "packages/octane-hotkeys/tests/useFormatForDisplay.test.ts": "ceedb741df1b2a63abedb676b9fb1c6c4f5904cd2f3af3b47d414b8744afbc93"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["packages/octane-hotkeys/tests/useFormatForDisplay.test.ts"]
     },
     "source:packages/preact-hotkeys/src/useFormatForDisplay.ts": {
-      "fingerprint": "860ab78b74f03bb0e713e39851687200f8390018af565020a41f2c7f713fe3f1",
+      "fingerprint": "e4e385bdd7590cea61f603f90c80df9d5b01f4153b02ebf145521f418dbc5fbf",
       "snapshot": {
-        "packages/preact-hotkeys/src/useFormatForDisplay.ts": "0ae8b1fe585cfadcbe7dbe0174791d68aef3a264f541fc82b31e3abb04952be7"
+        "packages/preact-hotkeys/src/useFormatForDisplay.ts": "416d4d720f6e4f431a7c665860b88738898ca668ea6a20ef3360346243323d77"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["packages/preact-hotkeys/src/useFormatForDisplay.ts"]
     },
     "source:packages/preact-hotkeys/tests/useFormatForDisplay.test.tsx": {
-      "fingerprint": "6a009bf96e8506c72e55ef6a1854eb860fff44ab8f7617e9fc5d4ad6251c983c",
+      "fingerprint": "1f6dc95227db8756000065710808afe0f68ff4e84c0001536f9a45808590af1b",
       "snapshot": {
-        "packages/preact-hotkeys/tests/useFormatForDisplay.test.tsx": "6eeb25dae9a1af4ebffbbbbd0ad03d6e5a45a5cb870ee1691e0a48799ddac6a0"
+        "packages/preact-hotkeys/tests/useFormatForDisplay.test.tsx": "7053f6f9de66c366bac16f2fbc7bf880b49895466d619533b3566a64194e0d13"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["packages/preact-hotkeys/tests/useFormatForDisplay.test.tsx"]
@@ -8329,31 +8329,31 @@
       ]
     },
     "source:packages/react-hotkeys/src/useFormatForDisplay.ts": {
-      "fingerprint": "e97eca4acf5f1a13558ae170e3595d493f0fbb6af8507aef9bfd77713bff00bb",
+      "fingerprint": "3c29fa5d5550d5d9e72e09e3effe0cdc383bd0f82c8f32ea8c63a9df89fe1bae",
       "snapshot": {
-        "packages/react-hotkeys/src/useFormatForDisplay.ts": "56e2fc2a36d682c2692ef042d7fbd1ad4bbe7ddeb3558bf193926da48009052a"
+        "packages/react-hotkeys/src/useFormatForDisplay.ts": "8daab79d9920bc17facb1ff39468d234385187ec6ce5944894152361687c3392"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["packages/react-hotkeys/src/useFormatForDisplay.ts"]
     },
     "source:packages/react-hotkeys/tests/useFormatForDisplay.test.tsx": {
-      "fingerprint": "60f9772e1b50ae96f0ddf0490dc49d9eba1559fc44dfa2d94faa953c16d4d38d",
+      "fingerprint": "b3c31866f102217098cd4d74cf6cc1d4a36fd8c7276bd7dc9c2aa9e45ca2d11d",
       "snapshot": {
-        "packages/react-hotkeys/tests/useFormatForDisplay.test.tsx": "2701a49ea049d3e316768f84adaf6a6c8475c1866652b473ed833a102eaa79d0"
+        "packages/react-hotkeys/tests/useFormatForDisplay.test.tsx": "698fef9f167be70654095e9d9f995785f0d4f756bc49b1e7008882a117b02a32"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["packages/react-hotkeys/tests/useFormatForDisplay.test.tsx"]
     },
     "source:packages/solid-hotkeys/src/createFormatForDisplay.ts": {
-      "fingerprint": "8c547c9c9fbe6d9c854e9f17b8ccce6c5830a88447cc12ff4fbce750c4720475",
+      "fingerprint": "bc3c1e3c634bca2d83819aa369a75d5cf1b4544cc3a55a0605ce8e03ce5ff520",
       "snapshot": {
-        "packages/solid-hotkeys/src/createFormatForDisplay.ts": "c8c341c55adc71d599452bce11c20ff4871caa647ad184dc58a02d5561bcc982"
+        "packages/solid-hotkeys/src/createFormatForDisplay.ts": "27cf7c2bb01b5b1f1cfb03ac3cbcd7128cfd955a03addafd0699482d24cd8035"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["packages/solid-hotkeys/src/createFormatForDisplay.ts"]
@@ -8389,11 +8389,11 @@
       "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
     },
     "source:packages/svelte-hotkeys/src/getFormatForDisplay.ts": {
-      "fingerprint": "6a6da2ca5b359f6b12f1fde3025592287d74e1b89b80ff4f7646873df3516ceb",
+      "fingerprint": "3a6e6af4942bfb01f382b3a09f5676832dea5a8968b2748a163dcc6c1bca97b5",
       "snapshot": {
-        "packages/svelte-hotkeys/src/getFormatForDisplay.ts": "c4d34f97c4745c7c0ee2ab09786aded667066417a0ae5d3e54b9c43e3ea70489"
+        "packages/svelte-hotkeys/src/getFormatForDisplay.ts": "58502072488ef3a55faefb4bd3996565d6d833a5b2ba315976f304c7459e7aa1"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["packages/svelte-hotkeys/src/getFormatForDisplay.ts"]
@@ -8465,11 +8465,11 @@
       "evidence": ["packages/svelte-hotkeys/tests/platform.test.ts"]
     },
     "source:packages/vue-hotkeys/src/useFormatForDisplay.ts": {
-      "fingerprint": "b2e6f4d435176976130915c8fa82ff785ed1d346e895ac36c72240dfafb653ac",
+      "fingerprint": "8b3d15f6a9442f6b919b235122a32bf989a4d697a7580e52384fe47c884d4f12",
       "snapshot": {
-        "packages/vue-hotkeys/src/useFormatForDisplay.ts": "09449185bebe02197d1fba66f6a287f1896fac3b0eb967f6571673e7c00528d0"
+        "packages/vue-hotkeys/src/useFormatForDisplay.ts": "a50136b766a33b8c332716ac46f949a642b49dbffd4be72e6912cb42b93e1439"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["packages/vue-hotkeys/src/useFormatForDisplay.ts"]
@@ -19548,11 +19548,11 @@
       "evidence": ["test-utils/src/conformance/cases/provider.ts"]
     },
     "source:test-utils/src/conformance/cases/recorder-hint-format.ts": {
-      "fingerprint": "361119b37ffc4915982ec316e011cc0479f17824cb2352cd1418f3595ea2028d",
+      "fingerprint": "b5503385d7d04b5d04b77675f85c218a1185b0425719c284b1a4b11822c3f661",
       "snapshot": {
-        "test-utils/src/conformance/cases/recorder-hint-format.ts": "666d5c498ef031635f2e5ce719b72bdec12614b2bb8ff85864c4199721efd898"
+        "test-utils/src/conformance/cases/recorder-hint-format.ts": "84a92bc2b73d83d7d030db7b9b4885466e6cc98e52fc3f82560eee076f3f6a6d"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["test-utils/src/conformance/cases/recorder-hint-format.ts"]
@@ -20068,11 +20068,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/namesPhysicalKey.md": {
-      "fingerprint": "20f860e21a2ca42d3af6376bb021b83315af054ded9eaeec134b97ee8b6c8f5d",
+      "fingerprint": "ff88d198360ba7ed416e3960d18e874fcc250ad2c9077e855f57a1b524d1e70b",
       "snapshot": {
-        "docs/reference/adapter/functions/namesPhysicalKey.md": "78de69c73c0b345db0ebfaf3d8da16b3d308e39599e67561d172799f0068ae11"
+        "docs/reference/adapter/functions/namesPhysicalKey.md": "1f48fb6c1120db28dcd0225df6faa6a4dfe16195920b6fc32ca70049a1c8beca"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/reference/adapter/functions/namesPhysicalKey.md"]
@@ -21111,11 +21111,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/bindCustomHotkeyActions.md": {
-      "fingerprint": "c4d347abac6e32be70fb3ce4ac40f37aa95aaf37009fbdfa8783eeb85ddfb338",
+      "fingerprint": "198d634decfb42b9d48891347a5909bdbedbbe142d091f61f7702d8cfe18c127",
       "snapshot": {
-        "docs/reference/adapter/functions/bindCustomHotkeyActions.md": "066209a9c32c72b13be89ec24de9a5d89a77fa14dbb26fa44082cde86d07a6cf"
+        "docs/reference/adapter/functions/bindCustomHotkeyActions.md": "8729e3e64e9acef4643b5381799ed8da430b22dd258a163b9b968b2320efd715"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -21123,31 +21123,31 @@
       ]
     },
     "source:docs/reference/adapter/functions/createFormatForDisplay.md": {
-      "fingerprint": "ecca2354a20db3fbae2215aba12dd9376332f073fce42c53d9a3ae91892c8b89",
+      "fingerprint": "b0c7ecd17e87784b3dc9c948ec95b865959d3b307f409f565677f00dcda44f7f",
       "snapshot": {
-        "docs/reference/adapter/functions/createFormatForDisplay.md": "2d53d9c53586bc0928311fdd83aeba5d5068ea312fe23c709bfa630ba61072c1"
+        "docs/reference/adapter/functions/createFormatForDisplay.md": "e69460d4c07edf6e2fd10eb4e72725b6db891bb83fee0ab9ab9c3d9539d8040c"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/reference/adapter/functions/createFormatForDisplay.md"]
     },
     "source:docs/reference/adapter/functions/followKeyboardLayout.md": {
-      "fingerprint": "732e90393dd170d472c1dd563e68324c51f561bd4b1fb7ea5650dd11433506b3",
+      "fingerprint": "38cd91c30e946283428784b115a347a4f859e5711dcb44776f6c3cc8236fb02c",
       "snapshot": {
-        "docs/reference/adapter/functions/followKeyboardLayout.md": "77f0cf68295623b7592ad1e6d48b59f9a6b0269e247f5d1f0afe1e01c8198780"
+        "docs/reference/adapter/functions/followKeyboardLayout.md": "ed46b422c36e8816543737429493e1848367213b30cc2f7d8d1b73f296f6f478"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/reference/adapter/functions/followKeyboardLayout.md"]
     },
     "source:docs/reference/adapter/functions/getHotkeyRegistrationViews.md": {
-      "fingerprint": "ad2227d73c3c7396a639bd3e664ac409f0c6d617f0e14287e79fb5fd5b811863",
+      "fingerprint": "2936877255ebcc02cc1bcf4fe0cbe5781471de98a5164da9f80f28f1549a54f3",
       "snapshot": {
-        "docs/reference/adapter/functions/getHotkeyRegistrationViews.md": "9ce6ad3c7800514e14611e7c8abfc2a1790462813dd6625bfbc3a149a93935e3"
+        "docs/reference/adapter/functions/getHotkeyRegistrationViews.md": "6da083eaa16acd1bb5c8fd1ae89ccbbeb094946433fc5bbba47ca536249da23d"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -21155,11 +21155,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/getPublishedAppHotkeysStore.md": {
-      "fingerprint": "27698758af7947b32ddc92e58df47ad1d794a4b889f3a25e636533538dee4ed0",
+      "fingerprint": "93c4c2f0f072f5cb6c3c4b5408d606c626abba264e137bb8efb6f117907f00f0",
       "snapshot": {
-        "docs/reference/adapter/functions/getPublishedAppHotkeysStore.md": "eb73f4ffae2cfbcc87c90f173c2c5aed441b0b0189408658a851c40ca1333e2b"
+        "docs/reference/adapter/functions/getPublishedAppHotkeysStore.md": "0fe0fa758c2790df178422780d5be844efe327c2e683ad6a59ee200ce8b33105"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [
@@ -21167,21 +21167,21 @@
       ]
     },
     "source:docs/reference/adapter/functions/isHotkeyHintVisible.md": {
-      "fingerprint": "7d06db7c8793a065efbd6fa9a94c6d495f970bf436991fb87ced6a44a5751e10",
+      "fingerprint": "7f82dcd9f90ef8bf2ce18cbfdb7f7f1e29145de0618606db033b7c35f3ef700b",
       "snapshot": {
-        "docs/reference/adapter/functions/isHotkeyHintVisible.md": "37bb8f27366f1fcffc6e02cd161139eee8b8c0782014bd2195dbe3fbae83afd5"
+        "docs/reference/adapter/functions/isHotkeyHintVisible.md": "ca59bf85aa4d0a91e9ab4b2236663696b40ac3676f0fa27c2b883faa1909017b"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/reference/adapter/functions/isHotkeyHintVisible.md"]
     },
     "source:docs/reference/adapter/functions/requireAppHotkeysStore.md": {
-      "fingerprint": "be4acd3b4292b11bfae01746f2b8b68a77d444aa2604eff9544573dea42b2400",
+      "fingerprint": "156e2daf2392727666e24723d82fcff5aca54aef5e1579e5ab8a3cff58e761a6",
       "snapshot": {
-        "docs/reference/adapter/functions/requireAppHotkeysStore.md": "97ed42f121eb3f906b6d0d90569078587ac3c9dc8c8602b9376e5a66b759da9c"
+        "docs/reference/adapter/functions/requireAppHotkeysStore.md": "61dcf047ecf363890d973ccab4cb6d8889da369711449a410d983a811798e96d"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/reference/adapter/functions/requireAppHotkeysStore.md"]
@@ -21199,11 +21199,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/resolveRefTarget.md": {
-      "fingerprint": "8838fdd5f33ddd493e3db5e56ee9cea2bad5c805f49b97c77f58fd519054d590",
+      "fingerprint": "383263c8cea6e66197a4820b7abad015f95963dc451bab233dd4971b32543d4f",
       "snapshot": {
-        "docs/reference/adapter/functions/resolveRefTarget.md": "445957f7aac97c56620dcddccb3e96686fd8c26c46b8ed77a3e47b14881d06a2"
+        "docs/reference/adapter/functions/resolveRefTarget.md": "c0b9f5e4a80b43c9b1e176fe7b62b62d7d66d156e1f5b5f01773dada049a6a95"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/reference/adapter/functions/resolveRefTarget.md"]
@@ -21241,11 +21241,11 @@
       ]
     },
     "source:docs/reference/adapter/type-aliases/RefTarget.md": {
-      "fingerprint": "6d08041697e1e2a0f580c5973e922efffb9329af6db5fbbe5e0a39dfd59e3068",
+      "fingerprint": "cbb74e144bc535ae89bc079262e156ccd23670dd4d3699d3c6a75f5d2d20d79d",
       "snapshot": {
-        "docs/reference/adapter/type-aliases/RefTarget.md": "bab7f31611307bcb6c661a74f277eb559e43586f613e02260bc2d013ffa80de5"
+        "docs/reference/adapter/type-aliases/RefTarget.md": "34300819492f0069b3f8d409cc49c63da8d0820fb82190c7cb6a08fe0170c80d"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/reference/adapter/type-aliases/RefTarget.md"]
@@ -23885,11 +23885,11 @@
       "evidence": ["Internal file, not exported"]
     },
     "source:docs/reference/adapter/functions/syncRecorderOptions.md": {
-      "fingerprint": "2c318c225d534a72d4db7083c0c11002d88a6086dd10667d54f58e381ababb86",
+      "fingerprint": "d0d789d3809bbdf36bf3f87a62ba200f87eaea2759eb48e781a7ad48c08a15f3",
       "snapshot": {
-        "docs/reference/adapter/functions/syncRecorderOptions.md": "8a5dc6a0351d83085308d46b6dd0888599d739cff8597dbd5f31f25de9b721ad"
+        "docs/reference/adapter/functions/syncRecorderOptions.md": "f494ab2509b55a84562f248348a8ddcee679ebc5c07f6c8abbb54e5f0b9bcfaa"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/reference/adapter/functions/syncRecorderOptions.md"]
@@ -24403,11 +24403,11 @@
       "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
     },
     "source:docs/reference/adapter/functions/createFormatter.md": {
-      "fingerprint": "181e4a674dd58d96833fee6e4d7a6b3f60063729d2ead7acaf6eb11c7da0963b",
+      "fingerprint": "f435c16e2a0299be2cb9d7ee365e3e157a475d050d40958a4dc36669c35b6b82",
       "snapshot": {
-        "docs/reference/adapter/functions/createFormatter.md": "96f00c13a4a6bdb56e178583eeacc0e27438b53b85bd12f17b106ba0dbcf63e4"
+        "docs/reference/adapter/functions/createFormatter.md": "f39370615e0141e4c911aeaeeb6b86c018797ed96dc097cce75155143b60b988"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/reference/adapter/functions/createFormatter.md"]
@@ -24707,11 +24707,11 @@
       "evidence": ["packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md"]
     },
     "source:docs/reference/adapter/functions/announceLiveHotkeys.md": {
-      "fingerprint": "5d49c218ffaad07aa460903073ef5d852f96f54888bf70f3af3f1540570fabb0",
+      "fingerprint": "2901c4497ed009199f1602287686a152bb523fda3f0ba761f690691b9996e1a6",
       "snapshot": {
-        "docs/reference/adapter/functions/announceLiveHotkeys.md": "9f27890b33a82d9f0d205455e481207111cb04a9656a45118e95e618c1d79e19"
+        "docs/reference/adapter/functions/announceLiveHotkeys.md": "22facc4b17a4c685188b3754613947fcbae6d5041b2c02d053c0bdcef812e153"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/reference/adapter/functions/announceLiveHotkeys.md"]
@@ -27353,11 +27353,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/canHintedHotkeyFire.md": {
-      "fingerprint": "558526f6588587f30f30844d49cea063a7ebe13a47529ddf7ab2ccf9d4aa1f99",
+      "fingerprint": "9610b628ae0e061cccae2463012de55bab135100b273e408beb5ebb09f12dfc5",
       "snapshot": {
-        "docs/reference/adapter/functions/canHintedHotkeyFire.md": "fb5c40a320f1a71fc4d61a255eddbd6e1c551d06893a9d8d579a042db620bd75"
+        "docs/reference/adapter/functions/canHintedHotkeyFire.md": "8cb976e8868b869928928b884fdcb1603c4b9f06f0909c18f56846852b5985a2"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": ["docs/reference/adapter/functions/canHintedHotkeyFire.md"]
@@ -30523,11 +30523,11 @@
       ]
     },
     "source:docs/reference/adapter/functions/withFormatDisplayDefaults.md": {
-      "fingerprint": "b807996d86d3fd39a0170882675b725b7e66712f280a8852699c5b46851fda8e",
+      "fingerprint": "2836ed1c8b3a99ac5cc374ec64fd6c62d57966a125b4f0b02678e60854b68d46",
       "snapshot": {
-        "docs/reference/adapter/functions/withFormatDisplayDefaults.md": "c7df31d128e76b71e1db8f38bdcb1f4e547ee96e779de4d81174fdb8edffcf0b"
+        "docs/reference/adapter/functions/withFormatDisplayDefaults.md": "1f1e421991f8ee32b3507c2aa8d2fed223f002b022f64cf73ccc5b03460abc10"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
       "outcome": "no-change",
       "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
       "evidence": [

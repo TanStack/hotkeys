@@ -19,7 +19,7 @@ Defined in: [packages/svelte-hotkeys/src/HotkeysCtx.ts:54](https://github.com/Ta
 
 Defaults for every label from `getFormatForDisplay`, such as
 `useSymbols`, `keyLabels`, or `alternatesSeparator`. Options passed to
-the formatter win, and its `keyLabels` merge over these key by key.
+the formatter win.
 
 ***
 

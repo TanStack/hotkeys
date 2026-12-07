@@ -17,12 +17,11 @@ function withFormatDisplayDefaults(format, getDefaults): {
 };
 ```
 
-Defined in: [adapter.ts:901](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L901)
+Defined in: [adapter.ts:866](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L866)
 
 Wraps a display formatter so it uses a provider's `formatForDisplay`
-defaults when the call doesn't pass them. Options passed to a call win, and
-its `keyLabels` merge over the default ones key by key. Read `getDefaults`
-reactively, so labels update when the defaults change.
+defaults when the call doesn't pass them. Options passed to a call win.
+`getDefaults` is read on each call.
 
 ## Parameters
 

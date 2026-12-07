@@ -565,8 +565,8 @@ export interface HotkeysContextValue<TDefaults> {
  * `scope` sets `hotkey.scope`, so hotkeys registered inside it use that scope.
  * A provider's `platform` is inherited, and is the default platform for its
  * hotkeys and recorders; `hotkey.platform` and `hotkeyRecorder.platform` win.
- * `keyboardLayout` is inherited too. `formatForDisplay` options merge one by
- * one, and `keyLabels` merge key by key.
+ * `keyboardLayout` is inherited too, and `formatForDisplay` options merge one
+ * by one.
  */
 export function mergeHotkeysProviderDefaults<
   T extends HotkeysDefaultOptions<object, object>,
@@ -594,27 +594,11 @@ export function mergeHotkeysProviderDefaults<
       ownPlatform,
       own?.hotkeyRecorder,
     ),
-    formatForDisplay: mergeFormatDisplayDefaults(
+    formatForDisplay: definedOptions(
       parent?.formatForDisplay,
       own?.formatForDisplay,
     ),
   }
-}
-
-/**
- * Merges `formatForDisplay` options over earlier ones. Unset options keep the
- * earlier value, and `keyLabels` merge key by key, so a later layer can
- * relabel one key without dropping the rest.
- */
-function mergeFormatDisplayDefaults<T extends FormatDisplayDefaults>(
-  base: T | undefined,
-  over: T | undefined,
-): T {
-  const merged = definedOptions<T>(base, over)
-  if (base?.keyLabels && over?.keyLabels) {
-    merged.keyLabels = { ...base.keyLabels, ...over.keyLabels }
-  }
-  return merged
 }
 
 /**
@@ -863,8 +847,7 @@ export function announceLiveHotkeys(
 /**
  * A `formatForDisplay` that uses a provider's platform, keyboard layout, and
  * `formatForDisplay` defaults when the call doesn't pass them. Options passed
- * to a call win, and its `keyLabels` merge over the default ones key by key.
- * Read `getDefaults` reactively, so labels update when the defaults change.
+ * to a call win. `getDefaults` is read on each call.
  */
 export function createFormatForDisplay(
   getPlatform: () => HotkeyPlatform | undefined,
@@ -876,27 +859,9 @@ export function createFormatForDisplay(
 }
 
 /**
- * A string that is equal for equal `formatForDisplay` defaults, in any key
- * order. Adapters compare it to keep a formatter while the defaults are
- * unchanged, such as when they come from an inline object on every render.
- */
-export function getFormatDisplayDefaultsKey(
-  defaults: FormatDisplayDefaults | undefined,
-): string {
-  return JSON.stringify(defaults ?? {}, (_key, value: unknown) =>
-    value && typeof value === 'object'
-      ? Object.fromEntries(
-          Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1)),
-        )
-      : value,
-  )
-}
-
-/**
  * Wraps a display formatter so it uses a provider's `formatForDisplay`
- * defaults when the call doesn't pass them. Options passed to a call win, and
- * its `keyLabels` merge over the default ones key by key. Read `getDefaults`
- * reactively, so labels update when the defaults change.
+ * defaults when the call doesn't pass them. Options passed to a call win.
+ * `getDefaults` is read on each call.
  */
 export function withFormatDisplayDefaults(
   format: typeof formatForDisplay,
@@ -905,7 +870,7 @@ export function withFormatDisplayDefaults(
   return ((hotkey: DisplayHotkey, options?: FormatDisplayOptions) =>
     format(
       hotkey,
-      mergeFormatDisplayDefaults<FormatDisplayOptions>(getDefaults(), options),
+      definedOptions<FormatDisplayOptions>(getDefaults(), options),
     )) as typeof formatForDisplay
 }
 

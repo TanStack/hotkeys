@@ -115,7 +115,7 @@ formatForDisplay('Mod+[KeyQ]', {
 
 `useSymbols` accepts a boolean or `{ modifiers?, keys? }` (omitted fields default to `true`; `modifiers` affects macOS only). `keyLabels` matches physical codes or logical key names, works during SSR, and overrides both browser layout maps and built-in labels for non-modifier keys.
 
-To use the same options for every label, set them once in the provider's `defaultOptions.formatForDisplay`. Every formatter from `useFormatForDisplay()` applies them. Options passed to a call win, and a call's `keyLabels` merge over the provider's. Other options replace the provider's value whole, including a `useSymbols` object. To show only the first hotkey in one call when the provider sets `alternatesSeparator`, pass `alternatesSeparator: null`. Nested providers merge these defaults over their parent's, `keyLabels` key by key.
+To use the same options for every label, set them once in the provider's `defaultOptions.formatForDisplay`. Every formatter from `useFormatForDisplay()` applies them. Options passed to a call replace the provider's value whole, including a `keyLabels` or `useSymbols` object. To show only the first hotkey in one call when the provider sets `alternatesSeparator`, pass `alternatesSeparator: null`. A nested provider's options replace its parent's one at a time.
 
 ```tsx
 <HotkeysProvider

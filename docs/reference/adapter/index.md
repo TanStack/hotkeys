@@ -46,7 +46,6 @@ title: "@tanstack/hotkeys"
 - [createStore](functions/createStore.md)
 - [definedOptions](functions/definedOptions.md)
 - [followKeyboardLayout](functions/followKeyboardLayout.md)
-- [getFormatDisplayDefaultsKey](functions/getFormatDisplayDefaultsKey.md)
 - [getHotkeyRegistrationViews](functions/getHotkeyRegistrationViews.md)
 - [getHotkeysProviderScopeKey](functions/getHotkeysProviderScopeKey.md)
 - [getPublishedAppHotkeysStore](functions/getPublishedAppHotkeysStore.md)

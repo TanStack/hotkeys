@@ -19,7 +19,7 @@ Defined in: [HotkeysProviderContext.ts:60](https://github.com/TanStack/hotkeys/b
 
 Defaults for every label from `useFormatForDisplay`, such as
 `useSymbols`, `keyLabels`, or `alternatesSeparator`. Options passed to
-the formatter win, and its `keyLabels` merge over these key by key.
+the formatter win.
 
 ***
 

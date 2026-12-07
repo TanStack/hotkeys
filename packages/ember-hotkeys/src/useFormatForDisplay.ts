@@ -12,7 +12,7 @@ import type { EmberHotkeysScope } from './createHotkeysScope'
  *
  * The scope's `formatForDisplay` defaults, such as `useSymbols` or
  * `keyLabels`, apply to every label. Options passed to the returned
- * function win, and its `keyLabels` merge over the defaults.
+ * function win.
  *
  * Physical bindings such as `[KeyQ]` are labeled with the character the key
  * types for this user in Chromium browsers, once the keyboard layout has

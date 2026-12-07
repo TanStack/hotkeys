@@ -68,27 +68,20 @@ afterEach(() => {
 })
 
 describe('useFormatForDisplay', () => {
-  it('keeps the function while the provider formatForDisplay defaults are equal', () => {
+  it('keeps the function when the provider formatForDisplay defaults change', () => {
     const { formats } = formatDefaultsCapture
     mount(FormatDefaultsFixture, {
       keyLabels: { Escape: 'Close', Enter: 'Return' },
     })
     expect(container.textContent).toBe('Close')
     const first = formats.at(-1)
-    // Equal defaults in another key order keep the same function.
-    flushSync(() =>
-      root!.render(FormatDefaultsFixture, {
-        keyLabels: { Enter: 'Return', Escape: 'Close' },
-      }),
-    )
-    flush()
-    expect(formats.length).toBeGreaterThan(1)
-    expect(formats.at(-1)).toBe(first)
+    // The function reads the latest defaults when called.
     flushSync(() =>
       root!.render(FormatDefaultsFixture, { keyLabels: { Escape: 'Exit' } }),
     )
     flush()
-    expect(formats.at(-1)).not.toBe(first)
+    expect(formats.length).toBeGreaterThan(1)
+    expect(formats.at(-1)).toBe(first)
     expect(container.textContent).toBe('Exit')
   })
 

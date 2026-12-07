@@ -5,7 +5,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   createFormatForDisplay,
   createHotkeyBindings,
-  getFormatDisplayDefaultsKey,
   mergeHotkeysProviderDefaults,
 } from '../src/adapter'
 import { HotkeyManager, getHotkeyManager } from '../src/hotkey-manager'
@@ -252,7 +251,7 @@ describe('adapter entry', () => {
 })
 
 describe('provider formatForDisplay defaults', () => {
-  it('merges a nested provider over its parent, key by key for keyLabels', () => {
+  it('merges a nested provider over its parent, one option at a time', () => {
     const parent = mergeHotkeysProviderDefaults<HotkeysDefaultOptions>(
       undefined,
       {
@@ -279,28 +278,8 @@ describe('provider formatForDisplay defaults', () => {
       useSymbols: false,
       sequenceSeparator: ' then ',
       alternatesSeparator: ' or ',
-      keyLabels: { Escape: 'Close', Backspace: 'Delete' },
+      keyLabels: { Escape: 'Close' },
     })
-  })
-
-  it('keys equal defaults the same in any key order', () => {
-    expect(
-      getFormatDisplayDefaultsKey({
-        useSymbols: { keys: false, modifiers: true },
-        keyLabels: { Escape: 'Close', Enter: 'Return' },
-      }),
-    ).toBe(
-      getFormatDisplayDefaultsKey({
-        keyLabels: { Enter: 'Return', Escape: 'Close' },
-        useSymbols: { modifiers: true, keys: false },
-      }),
-    )
-    expect(getFormatDisplayDefaultsKey(undefined)).toBe(
-      getFormatDisplayDefaultsKey({}),
-    )
-    expect(getFormatDisplayDefaultsKey({ useSymbols: false })).not.toBe(
-      getFormatDisplayDefaultsKey({ useSymbols: true }),
-    )
   })
 
   it('formats with the defaults, and lets each call override them', () => {
@@ -315,9 +294,10 @@ describe('provider formatForDisplay defaults', () => {
     )
     expect(format('Mod+Escape')).toBe('Cmd+Exit')
     expect(format('Mod+Escape', { useSymbols: true })).toBe('⌘ Exit')
+    // A call's keyLabels replace the default ones.
     expect(
       format(['Mod+Escape', 'Backspace'], { keyLabels: { Backspace: 'Del' } }),
-    ).toBe('Cmd+Exit Del')
+    ).toBe('Cmd+Escape Del')
     expect(format('Mod+Escape', { keyLabels: { Escape: 'Close' } })).toBe(
       'Cmd+Close',
     )

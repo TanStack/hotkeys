@@ -21,7 +21,7 @@ Defined in: [types.ts:328](https://github.com/TanStack/hotkeys/blob/main/package
 
 Defaults for every label from `createFormatForDisplay`, such as
 `useSymbols`, `keyLabels`, or `alternatesSeparator`. Options passed to
-the formatter win, and its `keyLabels` merge over these key by key.
+the formatter win.
 
 ***
 

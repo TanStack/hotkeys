@@ -188,7 +188,7 @@ export interface AlpineHotkeys {
    *
    * The scope's `formatForDisplay` defaults, such as `useSymbols` or
    * `keyLabels`, apply to every label. Options passed to the returned
-   * function win, and its `keyLabels` merge over the defaults.
+   * function win.
    *
    * Physical bindings such as `[KeyQ]` are labeled with the character the key
    * types for this user in Chromium browsers, once the keyboard layout has
@@ -323,7 +323,7 @@ export interface DefaultHotkeysOptions {
   /**
    * Defaults for every label from `createFormatForDisplay`, such as
    * `useSymbols`, `keyLabels`, or `alternatesSeparator`. Options passed to
-   * the formatter win, and its `keyLabels` merge over these key by key.
+   * the formatter win.
    */
   formatForDisplay?: FormatDisplayDefaults
 }

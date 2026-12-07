@@ -108,7 +108,7 @@ describe('useFormatForDisplay', () => {
     expect(formats[1]).toBe(formats[0])
   })
 
-  it('keeps the function while the provider formatForDisplay defaults are equal', () => {
+  it('keeps the function when the provider formatForDisplay defaults change', () => {
     const formats: Array<typeof coreFormatForDisplay> = []
     function Capture() {
       const formatForDisplay = useFormatForDisplay()
@@ -126,11 +126,9 @@ describe('useFormatForDisplay', () => {
       view({ Escape: 'Close', Enter: 'Return' }),
     )
     expect(container.textContent).toBe('Close')
-    // Equal defaults in another key order keep the same function.
-    rerender(view({ Enter: 'Return', Escape: 'Close' }))
-    expect(formats.at(-1)).toBe(formats[0])
+    // The function reads the latest defaults when called.
     rerender(view({ Escape: 'Exit' }))
-    expect(formats.at(-1)).not.toBe(formats[0])
+    expect(formats.at(-1)).toBe(formats[0])
     expect(container.textContent).toBe('Exit')
   })
 })

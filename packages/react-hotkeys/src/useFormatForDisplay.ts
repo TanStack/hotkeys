@@ -1,10 +1,7 @@
 'use client'
 
-import {
-  createFormatForDisplay,
-  getFormatDisplayDefaultsKey,
-} from '@tanstack/hotkeys/adapter'
-import { useMemo } from 'react'
+import { createFormatForDisplay } from '@tanstack/hotkeys/adapter'
+import { useMemo, useRef } from 'react'
 import { useDefaultHotkeysOptions } from './HotkeysProvider'
 import { usePlatform } from './_usePlatform'
 import { useKeyboardLayout } from './useKeyboardLayout'
@@ -18,7 +15,7 @@ import type { FormatDisplayDefaults } from '@tanstack/hotkeys/adapter'
  *
  * The provider's `formatForDisplay` defaults, such as `useSymbols` or
  * `keyLabels`, apply to every label. Options passed to the returned
- * function win, and its `keyLabels` merge over the defaults.
+ * function win.
  *
  * Physical bindings such as `[KeyQ]` are labeled with the character the key
  * types for this user in Chromium browsers, once the keyboard layout has
@@ -47,16 +44,17 @@ import type { FormatDisplayDefaults } from '@tanstack/hotkeys/adapter'
 export function useFormatForDisplay(): typeof formatForDisplay {
   const platform = usePlatform()
   const layoutMap = useKeyboardLayout()
-  // Compared by value, so inline provider defaults keep the function stable.
-  const defaultsKey = getFormatDisplayDefaultsKey(
-    useDefaultHotkeysOptions().formatForDisplay,
+  // The latest defaults, read when the function is called, so an inline
+  // `defaultOptions` object doesn't replace the function on every render.
+  const defaults = useRef<FormatDisplayDefaults | undefined>(undefined)
+  defaults.current = useDefaultHotkeysOptions().formatForDisplay
+  return useMemo(
+    () =>
+      createFormatForDisplay(
+        () => platform,
+        () => layoutMap,
+        () => defaults.current,
+      ),
+    [platform, layoutMap],
   )
-  return useMemo(() => {
-    const defaults = JSON.parse(defaultsKey) as FormatDisplayDefaults
-    return createFormatForDisplay(
-      () => platform,
-      () => layoutMap,
-      () => defaults,
-    )
-  }, [platform, layoutMap, defaultsKey])
 }

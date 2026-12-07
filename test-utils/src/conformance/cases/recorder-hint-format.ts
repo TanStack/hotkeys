@@ -343,10 +343,10 @@ defineGroup({
         })
         expect(view.format('Mod+Escape')).toBe('Cmd+Exit')
         expect(view.format('Mod+Escape', { useSymbols: true })).toBe('⌘ Exit')
-        // A call's key labels merge over the provider's.
+        // A call's key labels replace the provider's.
         expect(
           view.format(['Mod+Escape', 'K'], { keyLabels: { K: 'Kay' } }),
-        ).toBe('Cmd+Exit Kay')
+        ).toBe('Cmd+Escape Kay')
       },
     },
     {
