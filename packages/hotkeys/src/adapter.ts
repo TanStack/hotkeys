@@ -25,7 +25,11 @@ import type {
   CustomHotkeyActions,
   RegisteredAppHotkeys,
 } from './app-hotkeys'
-import type { DisplayHotkey, formatForAria } from './format'
+import type {
+  DisplayHotkey,
+  FormatDisplayOptions,
+  formatForAria,
+} from './format'
 import type { HeldModifierOptions } from './hint'
 import type {
   ActivateHotkeyScopeOptions,
@@ -523,6 +527,16 @@ export type HotkeyRecorderDefaults = Partial<
 >
 
 /**
+ * Provider defaults for every label from an adapter's `formatForDisplay`.
+ * The provider sets `platform` and the keyboard layout itself, and each call
+ * sets its own `parts`.
+ */
+export type FormatDisplayDefaults = Omit<
+  FormatDisplayOptions,
+  'platform' | 'layoutMap' | 'parts'
+>
+
+/**
  * The shape of a provider's default options. Adapters declare their own
  * interface, documented with their API names, that satisfies this one.
  */
@@ -534,6 +548,7 @@ export interface HotkeysDefaultOptions<
   keyboardLayout?: boolean
   hotkey?: THotkeyOptions
   hotkeyRecorder?: TRecorderOptions
+  formatForDisplay?: FormatDisplayDefaults
 }
 
 /** The value a framework provider passes down to its hotkeys and labels. */
@@ -550,7 +565,8 @@ export interface HotkeysContextValue<TDefaults> {
  * `scope` sets `hotkey.scope`, so hotkeys registered inside it use that scope.
  * A provider's `platform` is inherited, and is the default platform for its
  * hotkeys and recorders; `hotkey.platform` and `hotkeyRecorder.platform` win.
- * `keyboardLayout` is inherited too.
+ * `keyboardLayout` is inherited too, and `formatForDisplay` options merge one
+ * by one.
  */
 export function mergeHotkeysProviderDefaults<
   T extends HotkeysDefaultOptions<object, object>,
@@ -577,6 +593,10 @@ export function mergeHotkeysProviderDefaults<
       parent?.hotkeyRecorder,
       ownPlatform,
       own?.hotkeyRecorder,
+    ),
+    formatForDisplay: definedOptions(
+      parent?.formatForDisplay,
+      own?.formatForDisplay,
     ),
   }
 }
@@ -825,15 +845,33 @@ export function announceLiveHotkeys(
 }
 
 /**
- * A `formatForDisplay` that uses a provider's platform and keyboard layout
- * when the call doesn't pass them. Same as
- * `createFormatter(formatForDisplay, getPlatform, getLayoutMap)`.
+ * A `formatForDisplay` that uses a provider's platform, keyboard layout, and
+ * `formatForDisplay` defaults when the call doesn't pass them. Options passed
+ * to a call win. `getDefaults` is read on each call.
  */
 export function createFormatForDisplay(
   getPlatform: () => HotkeyPlatform | undefined,
   getLayoutMap: () => KeyboardLayoutMap | null | undefined,
+  getDefaults?: () => FormatDisplayDefaults | undefined,
 ): typeof formatForDisplay {
-  return createFormatter(formatForDisplay, getPlatform, getLayoutMap)
+  const format = createFormatter(formatForDisplay, getPlatform, getLayoutMap)
+  return getDefaults ? withFormatDisplayDefaults(format, getDefaults) : format
+}
+
+/**
+ * Wraps a display formatter so it uses a provider's `formatForDisplay`
+ * defaults when the call doesn't pass them. Options passed to a call win.
+ * `getDefaults` is read on each call.
+ */
+export function withFormatDisplayDefaults(
+  format: typeof formatForDisplay,
+  getDefaults: () => FormatDisplayDefaults | undefined,
+): typeof formatForDisplay {
+  return ((hotkey: DisplayHotkey, options?: FormatDisplayOptions) =>
+    format(
+      hotkey,
+      definedOptions<FormatDisplayOptions>(getDefaults(), options),
+    )) as typeof formatForDisplay
 }
 
 /**

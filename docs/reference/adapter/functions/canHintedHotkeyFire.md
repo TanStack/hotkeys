@@ -13,7 +13,7 @@ function canHintedHotkeyFire(
 ): boolean;
 ```
 
-Defined in: [adapter.ts:725](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L725)
+Defined in: [adapter.ts:745](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L745)
 
 Whether the hotkey that a hint belongs to can fire: the hotkey its label
 shows, not just an alternate of it. For an app hotkey, one of its own

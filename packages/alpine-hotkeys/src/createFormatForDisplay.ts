@@ -12,5 +12,6 @@ export function createFormatForDisplay(
   return createFormat(
     () => scope.defaultOptions().platform,
     () => layout.value,
+    () => scope.defaultOptions().formatForDisplay,
   )
 }

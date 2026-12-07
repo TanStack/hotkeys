@@ -35,6 +35,7 @@ import type {
   AdapterHotkeyInput,
   AdapterHotkeyOptions,
   AdapterOptionsFor,
+  FormatDisplayDefaults,
   HotkeyRecorderDefaults,
 } from '@tanstack/hotkeys/adapter'
 
@@ -185,6 +186,10 @@ export interface AlpineHotkeys {
    * the detected platform without one. A `platform` passed to the returned
    * function wins.
    *
+   * The scope's `formatForDisplay` defaults, such as `useSymbols` or
+   * `keyLabels`, apply to every label. Options passed to the returned
+   * function win.
+   *
    * Physical bindings such as `[KeyQ]` are labeled with the character the key
    * types for this user in Chromium browsers, once the keyboard layout has
    * loaded. A getter or an `x-text` expression that calls the function runs
@@ -315,4 +320,10 @@ export interface DefaultHotkeysOptions {
   hotkey?: AlpineHotkeyCommonOptions
   /** Defaults for every recorder. */
   hotkeyRecorder?: HotkeyRecorderDefaults
+  /**
+   * Defaults for every label from `createFormatForDisplay`, such as
+   * `useSymbols`, `keyLabels`, or `alternatesSeparator`. Options passed to
+   * the formatter win.
+   */
+  formatForDisplay?: FormatDisplayDefaults
 }

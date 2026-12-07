@@ -96,6 +96,26 @@ describe('useFormatForDisplay', () => {
     expect(result.current).toBe(first)
   })
 
+  it('keeps the function when the provider formatForDisplay defaults change', () => {
+    let keyLabels: Record<string, string> = { Escape: 'Close', Enter: 'Return' }
+    const { result, rerender } = renderHook(() => useFormatForDisplay(), {
+      wrapper: ({ children }) => (
+        <HotkeysProvider
+          defaultOptions={{ platform: 'mac', formatForDisplay: { keyLabels } }}
+        >
+          {children}
+        </HotkeysProvider>
+      ),
+    })
+    const first = result.current
+    expect(first('Escape')).toBe('Close')
+    // The function reads the latest defaults when called.
+    keyLabels = { Escape: 'Exit' }
+    rerender()
+    expect(result.current).toBe(first)
+    expect(result.current('Escape')).toBe('Exit')
+  })
+
   it('hydrates without a mismatch, then shows the client platform', () => {
     vi.stubGlobal('navigator', SERVER)
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})

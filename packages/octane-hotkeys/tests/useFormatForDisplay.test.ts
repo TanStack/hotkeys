@@ -6,7 +6,13 @@ import {
 import { createRoot, flushSync, hydrateRoot } from 'octane'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as adapter from '../src'
-import { FormatLabel, PlatformFixture, platformCapture } from './fixture.tsrx'
+import {
+  FormatDefaultsFixture,
+  FormatLabel,
+  PlatformFixture,
+  formatDefaultsCapture,
+  platformCapture,
+} from './fixture.tsrx'
 import { flush } from './utils'
 import type { Root } from 'octane'
 
@@ -25,7 +31,13 @@ let root: Root | undefined
 // A test that mounts nothing still reaches the cleanup below
 let container = document.createElement('div')
 
-function mount(body: typeof PlatformFixture | typeof FormatLabel, props = {}) {
+function mount(
+  body:
+    | typeof PlatformFixture
+    | typeof FormatLabel
+    | typeof FormatDefaultsFixture,
+  props = {},
+) {
   container = document.createElement('div')
   document.body.append(container)
   root = createRoot(container)
@@ -52,9 +64,27 @@ afterEach(() => {
   HotkeyManager.resetInstance()
   platformCapture.fired = 0
   platformCapture.records = []
+  formatDefaultsCapture.formats = []
 })
 
 describe('useFormatForDisplay', () => {
+  it('keeps the function when the provider formatForDisplay defaults change', () => {
+    const { formats } = formatDefaultsCapture
+    mount(FormatDefaultsFixture, {
+      keyLabels: { Escape: 'Close', Enter: 'Return' },
+    })
+    expect(container.textContent).toBe('Close')
+    const first = formats.at(-1)
+    // The function reads the latest defaults when called.
+    flushSync(() =>
+      root!.render(FormatDefaultsFixture, { keyLabels: { Escape: 'Exit' } }),
+    )
+    flush()
+    expect(formats.length).toBeGreaterThan(1)
+    expect(formats.at(-1)).toBe(first)
+    expect(container.textContent).toBe('Exit')
+  })
+
   it('lets a platform passed to format win over the provider', () => {
     mount(PlatformFixture, { platform: 'mac', label: 'windows' })
     expect(container.textContent).toBe('Ctrl+S')

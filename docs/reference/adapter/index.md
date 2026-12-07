@@ -25,6 +25,7 @@ title: "@tanstack/hotkeys"
 - [AdapterOptionsFor](type-aliases/AdapterOptionsFor.md)
 - [AdapterSequenceOptions](type-aliases/AdapterSequenceOptions.md)
 - [AdapterWrapperHotkey](type-aliases/AdapterWrapperHotkey.md)
+- [FormatDisplayDefaults](type-aliases/FormatDisplayDefaults.md)
 - [HotkeyBindingsCommonOptions](type-aliases/HotkeyBindingsCommonOptions.md)
 - [HotkeyDefinition](type-aliases/HotkeyDefinition.md)
 - [HotkeyRecorderDefaults](type-aliases/HotkeyRecorderDefaults.md)
@@ -60,3 +61,4 @@ title: "@tanstack/hotkeys"
 - [subscribePublishedAppHotkeys](functions/subscribePublishedAppHotkeys.md)
 - [syncRecorderOptions](functions/syncRecorderOptions.md)
 - [withDefaults](functions/withDefaults.md)
+- [withFormatDisplayDefaults](functions/withFormatDisplayDefaults.md)

@@ -17,12 +17,16 @@ function useFormatForDisplay(scope?): {
 };
 ```
 
-Defined in: [packages/ember-hotkeys/src/useFormatForDisplay.ts:35](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useFormatForDisplay.ts#L35)
+Defined in: [packages/ember-hotkeys/src/useFormatForDisplay.ts:41](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useFormatForDisplay.ts#L41)
 
 Returns `formatForDisplay` with the scope's `platform` as the default, so
 labels match the user's platform. The returned function works anywhere,
 including templates, and reads the scope's defaults when called, so
 templates update when they change. An explicit `platform` option wins.
+
+The scope's `formatForDisplay` defaults, such as `useSymbols` or
+`keyLabels`, apply to every label. Options passed to the returned
+function win.
 
 Physical bindings such as `[KeyQ]` are labeled with the character the key
 types for this user in Chromium browsers, once the keyboard layout has

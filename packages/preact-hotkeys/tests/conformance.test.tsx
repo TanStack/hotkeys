@@ -42,9 +42,12 @@ function Provider({
   children: ComponentChildren
 }) {
   if (!provider) return <>{children}</>
-  const { hotkey, platform, ...props } = provider
+  const { hotkey, platform, formatForDisplay, ...props } = provider
   return (
-    <HotkeysProvider {...props} defaultOptions={{ hotkey, platform }}>
+    <HotkeysProvider
+      {...props}
+      defaultOptions={{ hotkey, platform, formatForDisplay }}
+    >
       {children}
     </HotkeysProvider>
   )
@@ -241,7 +244,7 @@ const harness: ConformanceHarness = {
     }
   },
 
-  mountFormat({ platform }) {
+  mountFormat({ platform, formatForDisplay: displayDefaults }) {
     let format!: typeof formatForDisplay
     let formatAria!: typeof formatForAria
     function FormatView() {
@@ -250,7 +253,13 @@ const harness: ConformanceHarness = {
       return null
     }
     const view = render(
-      <Provider provider={platform ? { platform } : undefined}>
+      <Provider
+        provider={
+          platform || displayDefaults
+            ? { platform, formatForDisplay: displayDefaults }
+            : undefined
+        }
+      >
         <FormatView />
       </Provider>,
     )

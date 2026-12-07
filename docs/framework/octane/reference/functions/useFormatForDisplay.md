@@ -17,12 +17,16 @@ function useFormatForDisplay(): {
 };
 ```
 
-Defined in: [useFormatForDisplay.ts:32](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useFormatForDisplay.ts#L32)
+Defined in: [useFormatForDisplay.ts:40](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useFormatForDisplay.ts#L40)
 
 Returns `formatForDisplay` with the platform from `HotkeysProvider`, or the
 detected platform without one. A `platform` passed to the returned function
 wins. Without a provider platform, server rendering and hydration use
 'linux', then the client re-renders with the detected platform.
+
+The provider's `formatForDisplay` defaults, such as `useSymbols` or
+`keyLabels`, apply to every label. Options passed to the returned
+function win.
 
 Physical bindings such as `[KeyQ]` are labeled with the character the key
 types for this user in Chromium browsers, once the keyboard layout has

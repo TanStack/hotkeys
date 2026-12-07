@@ -22,6 +22,7 @@ import type {
   HotkeyPlatform,
 } from '@tanstack/hotkeys'
 import type {
+  FormatDisplayDefaults,
   HotkeyRecorderDefaults,
   HotkeysContextValue,
   HotkeysProviderScopeProps,
@@ -51,6 +52,12 @@ export interface HotkeysProviderOptions {
   hotkey?: UseHotkeyCommonOptions
   /** Defaults for every `useHotkeyRecorder`. */
   hotkeyRecorder?: HotkeyRecorderDefaults
+  /**
+   * Defaults for every label from `useFormatForDisplay`, such as
+   * `useSymbols`, `keyLabels`, or `alternatesSeparator`. Options passed to
+   * the formatter win.
+   */
+  formatForDisplay?: FormatDisplayDefaults
 }
 
 type VueHotkeysContextValue = HotkeysContextValue<HotkeysProviderOptions>

@@ -9,6 +9,10 @@ import type { formatForDisplay } from '@tanstack/hotkeys'
  * as a field initializer; the returned function works anywhere, including
  * templates. An explicit `platform` option wins.
  *
+ * The provider's `formatForDisplay` defaults, such as `useSymbols` or
+ * `keyLabels`, apply to every label. Options passed to the returned
+ * function win.
+ *
  * Physical bindings such as `[KeyQ]` are labeled with the character the key
  * types for this user in Chromium browsers, once the keyboard layout has
  * loaded, and templates update when it arrives. See `injectKeyboardLayout`. A
@@ -33,12 +37,13 @@ import type { formatForDisplay } from '@tanstack/hotkeys'
 export function injectFormatForDisplay(): typeof formatForDisplay {
   const context = injectHotkeysContext()
   const layoutMap = injectKeyboardLayout()
-  // Read when called, so templates track changes to the provider's platform
-  // and to the layout.
+  // Read when called, so templates track changes to the provider's platform,
+  // its formatForDisplay defaults, and the layout.
   // Only a position's label reads the layout, so other labels don't render
   // again when it loads.
   return createFormatForDisplay(
     () => context.defaultOptions.platform,
     () => layoutMap(),
+    () => context.defaultOptions.formatForDisplay,
   )
 }

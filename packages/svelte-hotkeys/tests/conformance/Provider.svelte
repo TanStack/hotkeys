@@ -17,7 +17,11 @@
     suspendCharacterKeys={provider.suspendCharacterKeys}
     appHotkeys={provider.appHotkeys}
     customHotkeys={provider.customHotkeys as never}
-    defaultOptions={{ platform: provider.platform, hotkey: provider.hotkey }}
+    defaultOptions={{
+      platform: provider.platform,
+      hotkey: provider.hotkey,
+      formatForDisplay: provider.formatForDisplay,
+    }}
   >
     {@render children()}
   </HotkeysProvider>

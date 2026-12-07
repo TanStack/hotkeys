@@ -109,6 +109,7 @@ function hotkeysProvider(
       defaultOptions: () => ({
         platform: provider()?.platform,
         hotkey: provider()?.hotkey,
+        formatForDisplay: provider()?.formatForDisplay,
       }),
     }),
   ]
@@ -318,12 +319,15 @@ const harness: ConformanceHarness = {
     }
   },
 
-  mountFormat({ platform }) {
+  mountFormat({ platform, formatForDisplay: displayDefaults }) {
     class FormatView {
       readonly format: typeof formatForDisplay = injectFormatForDisplay()
       readonly formatAria: typeof formatForAria = injectFormatForAria()
     }
-    const provider = platform ? { platform } : undefined
+    const provider =
+      platform || displayDefaults
+        ? { platform, formatForDisplay: displayDefaults }
+        : undefined
     const fixture = create(FormatView, {
       template: '',
       providers: hotkeysProvider(provider, () => provider),

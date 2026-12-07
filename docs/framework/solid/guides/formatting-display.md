@@ -117,6 +117,22 @@ formatForDisplay('Mod+[KeyQ]', {
 
 `useSymbols` accepts a boolean or `{ modifiers?, keys? }` (omitted fields default to `true`; `modifiers` affects macOS only). `keyLabels` matches physical codes or logical key names, works during SSR, and overrides both browser layout maps and built-in labels for non-modifier keys.
 
+To use the same options for every label, set them once in the provider's `defaultOptions.formatForDisplay`. Every formatter from `createFormatForDisplay()` applies them. Options passed to a call replace the provider's value whole, including a `keyLabels` or `useSymbols` object. To show only the first hotkey in one call when the provider sets `alternatesSeparator`, pass `alternatesSeparator: null`. A nested provider's options replace its parent's one at a time.
+
+```tsx
+<HotkeysProvider
+  defaultOptions={{
+    formatForDisplay: {
+      useSymbols: false,
+      alternatesSeparator: ' or ',
+      keyLabels: { Enter: 'Return' },
+    },
+  }}
+>
+  <App />
+</HotkeysProvider>
+```
+
 ## Label physical keys for the user's keyboard
 
 Physical bindings follow key position (`[KeyW]` is always the US W slot, which prints `Z` on a French AZERTY keyboard). `createFormatForDisplay()` automatically swaps physical codes to the character printed on the user's keyboard where supported:

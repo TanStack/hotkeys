@@ -9,7 +9,7 @@ title: AlpineAppHotkeyOptions
 type AlpineAppHotkeyOptions<T> = AdapterAppHotkeyOptions<T, AlpineHotkeyTarget>;
 ```
 
-Defined in: [types.ts:62](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L62)
+Defined in: [types.ts:63](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L63)
 
 Call-site options for an app hotkey, typed by its declared default kind.
 

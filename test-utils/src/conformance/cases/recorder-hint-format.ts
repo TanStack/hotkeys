@@ -330,6 +330,26 @@ defineGroup({
       },
     },
     {
+      title:
+        'formats with the provider defaults, and lets a call override them',
+      requires: ['provider-defaults'],
+      async run({ harness, expect }) {
+        const view = await harness.mountFormat!({
+          platform: 'mac',
+          formatForDisplay: {
+            useSymbols: false,
+            keyLabels: { Escape: 'Exit' },
+          },
+        })
+        expect(view.format('Mod+Escape')).toBe('Cmd+Exit')
+        expect(view.format('Mod+Escape', { useSymbols: true })).toBe('⌘ Exit')
+        // A call's key labels replace the provider's.
+        expect(
+          view.format(['Mod+Escape', 'K'], { keyLabels: { K: 'Kay' } }),
+        ).toBe('Cmd+Escape Kay')
+      },
+    },
+    {
       title: 'uses the detected platform without a provider',
       async run({ harness, expect }) {
         const view = await harness.mountFormat!({})

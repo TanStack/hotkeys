@@ -9,6 +9,10 @@ import type { formatForDisplay } from '@tanstack/hotkeys'
  * works anywhere, and templates update when the provider's platform changes.
  * An explicit `platform` option wins.
  *
+ * The provider's `formatForDisplay` defaults, such as `useSymbols` or
+ * `keyLabels`, apply to every label. Options passed to the returned
+ * function win.
+ *
  * Physical bindings such as `[KeyQ]` are labeled with the character the key
  * types for this user in Chromium browsers, once the keyboard layout has
  * loaded, and templates update when it arrives. See `useKeyboardLayout`. A
@@ -37,5 +41,6 @@ export function useFormatForDisplay(): typeof formatForDisplay {
   return createFormatForDisplay(
     () => defaultOptions().platform,
     () => layoutMap.value,
+    () => defaultOptions().formatForDisplay,
   )
 }

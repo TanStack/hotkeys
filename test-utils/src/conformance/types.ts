@@ -119,6 +119,8 @@ export interface ConformanceProvider {
   platform?: HotkeyPlatform
   /** Provider defaults for every hotkey. */
   hotkey?: Omit<ConformanceHotkeyOptions, 'target'>
+  /** Provider defaults for every `formatForDisplay` label. */
+  formatForDisplay?: FormatSpec['formatForDisplay']
 }
 
 export interface HotkeysSpec {
@@ -199,8 +201,13 @@ export interface HintHandle {
 }
 
 export interface FormatSpec {
-  /** The provider platform. Omit for no provider. */
+  /** The provider platform. Omit, with `formatForDisplay`, for no provider. */
   platform?: HotkeyPlatform
+  /** The provider's `formatForDisplay` default options. */
+  formatForDisplay?: Omit<
+    FormatDisplayOptions,
+    'platform' | 'layoutMap' | 'parts'
+  >
 }
 
 export interface FormatHandle {

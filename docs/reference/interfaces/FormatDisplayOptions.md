@@ -14,14 +14,15 @@ Options for formatting hotkeys for display.
 ### alternatesSeparator?
 
 ```ts
-optional alternatesSeparator?: string;
+optional alternatesSeparator?: string | null;
 ```
 
-Defined in: [format.ts:396](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L396)
+Defined in: [format.ts:397](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L397)
 
 Separator between the hotkeys of a hotkey object with `alternates`, such
 as `' or '`. With it, the label lists every hotkey for the platform.
-Without it, the label shows the first one. Has no effect with
+Without it, or with `null`, the label shows the first one. Pass `null` to
+turn off a separator from a provider's defaults. Has no effect with
 `parts: true`.
 
 ***
@@ -32,7 +33,7 @@ Without it, the label shows the first one. Has no effect with
 optional isolate?: boolean;
 ```
 
-Defined in: [format.ts:407](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L407)
+Defined in: [format.ts:408](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L408)
 
 Wrap the label in the invisible Unicode characters U+2066 and U+2069,
 which keep its keys in left-to-right order inside right-to-left text.

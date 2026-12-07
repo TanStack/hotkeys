@@ -53,7 +53,7 @@ function Provider({ provider, children }: { provider: ConformanceProvider; child
     suspendCharacterKeys={provider.suspendCharacterKeys}
     appHotkeys={provider.appHotkeys}
     customHotkeys={provider.customHotkeys as never}
-    defaultOptions={{ platform: provider.platform, hotkey: provider.hotkey }}
+    defaultOptions={{ platform: provider.platform, hotkey: provider.hotkey, formatForDisplay: provider.formatForDisplay }}
   >
     {children as never}
   </HotkeysProvider>
