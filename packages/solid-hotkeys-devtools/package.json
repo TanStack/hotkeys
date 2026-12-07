@@ -1,6 +1,6 @@
 {
   "name": "@tanstack/solid-hotkeys-devtools",
-  "version": "0.14.20",
+  "version": "0.14.21",
   "description": "SolidJS devtools for TanStack Hotkeys",
   "author": "Tanner Linsley",
   "license": "MIT",
