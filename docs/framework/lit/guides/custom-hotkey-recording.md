@@ -59,7 +59,7 @@ Options can also be passed as a getter function (for example `() => ({ recordBy:
 | --- | --- |
 | `isRecording` | Whether the recorder is currently listening |
 | `steps` | Chords captured so far while recording a sequence |
-| `recordedHotkey` | Last committed hotkey. It is `null` while recording and after a stop, cancel, or clear |
+| `recordedHotkey` | Last committed hotkey. It is `null` while recording, after a stop or clear, and after a cancelled recording |
 | `startRecording()` | Starts listening |
 | `stopRecording()` | Stops listening without calling `onRecord` or `onCancel` |
 | `cancelRecording()` | Stops listening and calls `onCancel` |

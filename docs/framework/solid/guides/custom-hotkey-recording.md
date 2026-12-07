@@ -50,7 +50,7 @@ You can switch modes when your app needs different behavior: pass `recordBy: 'co
 | --- | --- |
 | `isRecording()` | Accessor returning whether the recorder is currently listening |
 | `steps()` | Accessor returning chords captured so far while recording a sequence |
-| `recordedHotkey()` | Accessor returning last committed hotkey. It is `null` while recording and after a stop, cancel, or clear |
+| `recordedHotkey()` | Accessor returning last committed hotkey. It is `null` while recording, after a stop or clear, and after a cancelled recording |
 | `startRecording()` | Starts listening |
 | `stopRecording()` | Stops listening without calling `onRecord` or `onCancel` |
 | `cancelRecording()` | Stops listening and calls `onCancel` |

@@ -69,11 +69,11 @@
       ]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "105f8c21f4bafd86ce6567324e399dab10292c492c27e4852c41333a960abaaf",
+      "fingerprint": "d86fbf6f8422c1d7c1de736de79f86e12a735e290185111a4acc6f0fc6f6907f",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "475000f686c492f8c638ec27f205d98c5b2d6415bb4e9ec57fc7ee5e81e3baa2",
-        "docs/framework/react/guides/custom-hotkey-recording.md": "11f9da6b28d133394cded20dd997b7eb0dcba3c6da6e7cb04e5d623fffa5d29a",
+        "docs/framework/react/guides/custom-hotkey-recording.md": "0ced6b89d23230ec97fa8da0ba458b49707b877bd0a7e5cf0303709f3672ac01",
         "docs/framework/react/guides/custom-hotkeys.md": "1588614221932fbe8ec10de88ac5424778c8e896fa272cdb588ef30352ccddcc",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "0f3f584128de841a3379b299bf51f267c5fb8caee0d8e222c6588ed8527cf6ab",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "b77809c9b99f7b90917b57bc7b0baa999ad346ed82e6ad39d476438e504b40a1",
@@ -89,19 +89,19 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "0840fe3967df343a15b273979ccd4c73df12121b",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs reword the account sign-out rule for custom hotkeys; the skill's sign-out note is still accurate.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/react/guides/custom-hotkeys.md at 0840fe3967df343a15b273979ccd4c73df12121b"
+        "Changed: docs/framework/react/guides/custom-hotkey-recording.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "3872f9fd962f44c07041492c50a825baf35225f53b861ab002a1dfcc481a5d4a",
+      "fingerprint": "e0c73ef86ad46a5c154fcd500e094de0207e6230fd353866abe3f47012382873",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "95fad981e56ee42b72f1d71e7860c8840682a8265c99ee0e88e71ad38f756353",
         "docs/framework/react/guides/hotkeys.md": "b22dbfa38a3fc756ac1660b1972dac7e7111715b8a62feaa424be4b49ba11cb5",
-        "docs/framework/react/guides/sequences.md": "a2e9b5f3260d67bde0845fe9657adb941594c4d8a71b95cfa79f2e966f359641",
+        "docs/framework/react/guides/sequences.md": "4e6ae444fc897aefc709f2068ff343435ef311d67bca9831f8adc78ee6c03652",
         "docs/guides/sensible-defaults.md": "2ca82a5115e6f2b917405ebe0d8fe44be0d3f8b1af4033e855b7785b3d11d565",
         "packages/hotkeys/skills/hotkeys-core/SKILL.md": "f2073f77463ff779a62e9fb5a590be366bf4aaff50e1bc471799734d28b018f6",
         "packages/hotkeys/skills/hotkeys-core/references/scopes.md": "1139da465c06e76ee1d489cb14fc3ce952011666b67f64855846805c241c2108",
@@ -118,11 +118,11 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "ec81379bf0e3a9950222cf8525f82f8abefeb6b46339550fd3a8622e61bf4f0d",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "9610d80e7add59f0433cbf210562ff8c481dc2c14371ce31c00a329d9ff1fedf"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/react/guides/hotkeys.md, docs/framework/react/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/react/guides/sequences.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
@@ -282,7 +282,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "3cefe57702eeb9dcd269d72fa5a69414756d119eee8cbfe6ca6ce22e756eed16",
+      "fingerprint": "4135fbd024d2c308b05325a0808bd6e49ab14fe3ee5d7d79ca13792f525c727b",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a2a642e6d4870485210bda93518dd74564757b387afb9526fefaf43b5127fce8",
         "_artifacts/skill_spec.md": "fa4d4072fea3ba4de7aad126caae39ec88c659092ea1435da9c6bc279bfa628d",
@@ -304,11 +304,11 @@
         "docs/framework/preact/quick-start.md": "ae2059f658645f4b8411207dccd31057943ee19a0506235d74a144b643f161c7",
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "475000f686c492f8c638ec27f205d98c5b2d6415bb4e9ec57fc7ee5e81e3baa2",
-        "docs/framework/react/guides/custom-hotkey-recording.md": "11f9da6b28d133394cded20dd997b7eb0dcba3c6da6e7cb04e5d623fffa5d29a",
+        "docs/framework/react/guides/custom-hotkey-recording.md": "0ced6b89d23230ec97fa8da0ba458b49707b877bd0a7e5cf0303709f3672ac01",
         "docs/framework/react/guides/custom-hotkeys.md": "1588614221932fbe8ec10de88ac5424778c8e896fa272cdb588ef30352ccddcc",
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "95fad981e56ee42b72f1d71e7860c8840682a8265c99ee0e88e71ad38f756353",
         "docs/framework/react/guides/hotkeys.md": "b22dbfa38a3fc756ac1660b1972dac7e7111715b8a62feaa424be4b49ba11cb5",
-        "docs/framework/react/guides/sequences.md": "a2e9b5f3260d67bde0845fe9657adb941594c4d8a71b95cfa79f2e966f359641",
+        "docs/framework/react/guides/sequences.md": "4e6ae444fc897aefc709f2068ff343435ef311d67bca9831f8adc78ee6c03652",
         "docs/framework/react/quick-start.md": "45686c7c29713c498ba3df8f2e86e8681373048ed9a476b27a165864bb92194d",
         "docs/framework/solid/guides/hotkeys-provider-and-scopes.md": "b6ac9a07d73a2248e2dfa6f2bc923cfcffde0c1691c9ce0cc4c61fe1ea1e2f57",
         "docs/framework/solid/quick-start.md": "04ffcb24035cc2139f5ac053e2962944589f01043d3a5d9d8ff3ac8a224bb0b3",
@@ -417,11 +417,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "a13098446c305723d0e7fc87ae5d905939bcd5a6710cdd89a1fcfc8acffa3063"
       },
-      "head": "0840fe3967df343a15b273979ccd4c73df12121b",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs reword the account sign-out rule for custom hotkeys; the skill's sign-out note is still accurate.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/custom-hotkeys.md, docs/framework/ember/guides/custom-hotkeys.md, docs/framework/lit/guides/custom-hotkeys.md, docs/framework/react/guides/custom-hotkeys.md at 0840fe3967df343a15b273979ccd4c73df12121b"
+        "Changed: docs/framework/react/guides/custom-hotkey-recording.md, docs/framework/react/guides/sequences.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -7447,27 +7447,27 @@
       "evidence": ["packages/hotkeys/tests/key-state-tracker.test.ts"]
     },
     "source:docs/framework/alpine/guides/custom-hotkey-recording.md": {
-      "fingerprint": "dd476ee3e62503a4ff4b8fab947b28b6e48d2405e91abedb42d962f2477c65d6",
+      "fingerprint": "c0546ffbcfd9216c5a49200b2ab55aa11b070fcad15af31ecae24977dcb4a22b",
       "snapshot": {
-        "docs/framework/alpine/guides/custom-hotkey-recording.md": "b8aac1b424e4aee93da9dc34cb68d55a2bd1d50fb75394812ba932165f1f8520"
+        "docs/framework/alpine/guides/custom-hotkey-recording.md": "51e768bb8b77bb3d2da5de35b6f12c22949e3d1dcf747c64eb75c0c4a67c9d9a"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/custom-hotkey-recording.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/alpine/guides/custom-hotkey-recording.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/alpine/guides/sequences.md": {
-      "fingerprint": "7da0b1dd335cd8cd70e8d6eee69bfe58efb87956171f6634f0143598ad62f3c1",
+      "fingerprint": "2e0975d97e5502b1f2d8d0eb8f8070984f8f6b8d8446747e5f078de4bae8779a",
       "snapshot": {
-        "docs/framework/alpine/guides/sequences.md": "e5b7872df355961fb612ac0d870c1e233c1d537a2f06e647e870a3975ca7eaf1"
+        "docs/framework/alpine/guides/sequences.md": "997da39a4bee7325fe198b385bd09b8d6ce4c01b9be5dd701342f39e895a372f"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/alpine/guides/sequences.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/alpine/reference/functions/createHotkeyRecorder.md": {
@@ -7643,15 +7643,15 @@
       ]
     },
     "source:docs/framework/ember/guides/custom-hotkey-recording.md": {
-      "fingerprint": "e8d3bd55fab632bd8449e21753de047dd2ba40d7b6ef7f8a3f4164d3a289c327",
+      "fingerprint": "1811a751aeffb119073bccc56cd760a44d7822f4545ac370feb409c4148cbc81",
       "snapshot": {
-        "docs/framework/ember/guides/custom-hotkey-recording.md": "2bec98ed6e8e92944f5af22d9c8e8010e7809fa909244b24d8513456530d51be"
+        "docs/framework/ember/guides/custom-hotkey-recording.md": "ab3035e4c781ccb948b612a06198ee5173de27faf5371ba84464c9d138bc6b74"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/custom-hotkey-recording.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/ember/guides/custom-hotkey-recording.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/ember/reference/functions/useHotkeyRecorder.md": {
@@ -7679,15 +7679,15 @@
       ]
     },
     "source:docs/framework/lit/guides/custom-hotkey-recording.md": {
-      "fingerprint": "1a0ebef46e9009ebf626d8596fccff2555f6e1ff5e1c4781f639b814d3f16f5b",
+      "fingerprint": "6db9fa431d0e125e640cece92b2d3cc05ae237bf4c7216068df87f9472fb5a7d",
       "snapshot": {
-        "docs/framework/lit/guides/custom-hotkey-recording.md": "d1fb55794e2569c04c8d80a310d6a854ed5a5e79d8d0116b4a26e7700d246b06"
+        "docs/framework/lit/guides/custom-hotkey-recording.md": "ff811e21c27f14e761eb7f8823c2cb48c6b5ed2af98a240ccd03eb3a3c631be7"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/custom-hotkey-recording.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/lit/guides/custom-hotkey-recording.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/lit/reference/functions/hotkey.md": {
@@ -11639,99 +11639,99 @@
       ]
     },
     "source:docs/framework/angular/guides/sequences.md": {
-      "fingerprint": "7b094cc379ee0d401d17414a0153308e08f57a685facc6d1226dd0c2e7345ca7",
+      "fingerprint": "8325956f10dad0d80114d42e3dbe0f7b33fbbae5660c739782f18db5fc5fea72",
       "snapshot": {
-        "docs/framework/angular/guides/sequences.md": "07a262db0e86b139db159c412d07a0c3f9c4b59eaa1c355ff189f3d25acad45c"
+        "docs/framework/angular/guides/sequences.md": "a4b75654d993d7788dc7e38328ab087f9ddf93344e05a729140e0fe1f2af90a6"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/angular/guides/sequences.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/ember/guides/sequences.md": {
-      "fingerprint": "a1ec4952eee5d0d6e3e4a4c7fc6c384947073a85ff59c70e83532ebe6afcc205",
+      "fingerprint": "8eff920cb3fbc2b3cb9f78a067554113990ecf1eeeb9cadb6dde077fa0e8d72f",
       "snapshot": {
-        "docs/framework/ember/guides/sequences.md": "350f06214ebd893cf587f576995535f3570a91651f747b8d32609247a33dee24"
+        "docs/framework/ember/guides/sequences.md": "d7e75fde017df6653db69fd80d40230d076c326fd8510ea2ecfc91378034bc91"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/ember/guides/sequences.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/lit/guides/sequences.md": {
-      "fingerprint": "6c8ce594258ea89eead9ce645e50080f271e048d6f71c7090b58c6cf89346fe2",
+      "fingerprint": "fe30db7a4b5d82d3b60c48b5fe98a1ad33a9446d992e5c4614a0abd40e01acfd",
       "snapshot": {
-        "docs/framework/lit/guides/sequences.md": "0a36766e055bce709e57f82a9a1fe58fb9661cc9c5b11f73d45fdc4081261e56"
+        "docs/framework/lit/guides/sequences.md": "8852340fc3d0aaae1c17cd92c319ed448f144ed5cdc8c992a0faf1c2807e2ee0"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/lit/guides/sequences.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/octane/guides/sequences.md": {
-      "fingerprint": "9c109ca633713fd7055dce839e8ce07699c928d2cadb7e1132d144af642929c5",
+      "fingerprint": "6e63c084b7b2a1d4f499e2dd66be87f35e3ddbb42e690eadc0d3234f728bd481",
       "snapshot": {
-        "docs/framework/octane/guides/sequences.md": "a8d9beea77b7ea05a34c9e00f8bd1f21eff3f5b5a79443357d0fdb0ab53261a6"
+        "docs/framework/octane/guides/sequences.md": "a991d09cd6dd80b564ca2ccdeed7eba169739e5de01a7564fcec54288f9aeeb0"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/octane/guides/sequences.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/preact/guides/sequences.md": {
-      "fingerprint": "dced8162aedf37bf716b0ba87b14bedbf16af9b807c55365217d7e0bc49bbc10",
+      "fingerprint": "481746a61e72b097ac4e3a92cede073a2317d16d0ca3935e22caf43438152b5b",
       "snapshot": {
-        "docs/framework/preact/guides/sequences.md": "401b5111a313ad7e41d23a333870893893adaecc3dd3ce853b858c66cba2f208"
+        "docs/framework/preact/guides/sequences.md": "8810aa668361cf49d45b74645917085161b4f4d2962b426127cf24112f0ecf85"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/preact/guides/sequences.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/solid/guides/sequences.md": {
-      "fingerprint": "61acfc7bd7bbe56915b4de495271c03b04a8926264aba2549ea483315e325843",
+      "fingerprint": "857ec9f9969ec2acac9690a911e133c2a6f457e16a0162a03f0e3f8b4492090b",
       "snapshot": {
-        "docs/framework/solid/guides/sequences.md": "19460949b5cedb0ec65032a86280242819c929389d18ff63bcc33536fe2df5d6"
+        "docs/framework/solid/guides/sequences.md": "8ecb7e059ca48afe3d3f9ac6acfca96610e30d8514ddc4b55cf66e272bbef9c0"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/solid/guides/sequences.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/svelte/guides/sequences.md": {
-      "fingerprint": "2f46eadf9744b7b2a41c14a4d80f66a67476a0e89f83edf83d20666866abee7e",
+      "fingerprint": "30e308aa35e1237b393603f6ddf282f7a5f94712dadc2f47332e128349542a11",
       "snapshot": {
-        "docs/framework/svelte/guides/sequences.md": "792332bad028c09b785b15576804b8b5cb6cf94fcccb09fa941e2bbfad2ecff4"
+        "docs/framework/svelte/guides/sequences.md": "7782b50f8e9bb2022a9cc9f94de807db817d40bfe0518a24ac0599459ae061c2"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/svelte/guides/sequences.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/vue/guides/sequences.md": {
-      "fingerprint": "88cdd5992963c43d5aace19b1d93781a64bd72004db55309985209fbde81cb2a",
+      "fingerprint": "261174227fc85d5fd9a146d696c3ee32e8b649806d38987b88841abc5741073f",
       "snapshot": {
-        "docs/framework/vue/guides/sequences.md": "2bb2ac002c09d681b8254eb3aefbab01ee138c0a0887981f5969967150ea37ca"
+        "docs/framework/vue/guides/sequences.md": "e44630eccc41ff0c462944f0ceba275e7feba89936e3a055d6effe7a12eb3708"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/vue/guides/sequences.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:e2e/browser/chords.spec.ts": {
@@ -11897,15 +11897,15 @@
       "evidence": ["packages/hotkeys/tests/physical-key.test.ts"]
     },
     "source:docs/framework/angular/guides/custom-hotkey-recording.md": {
-      "fingerprint": "3369b8ee657d105c9ce28a6d9605a0f0e9718950b4c6a760a7dbd1dde33b1e53",
+      "fingerprint": "87fbbbdbb1d266ecc6e731e6deb95fffb709b26a72dee54d1b48d24f64cda101",
       "snapshot": {
-        "docs/framework/angular/guides/custom-hotkey-recording.md": "7735fefc019f7f9b320af2a5a9b78c7f3e129e112036cb06455fee52beb7caab"
+        "docs/framework/angular/guides/custom-hotkey-recording.md": "6dc6f80427d07a6d4dd640ea937bb643ebe09a2f03f775a3ed699cb69448fa86"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/custom-hotkey-recording.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/angular/guides/custom-hotkey-recording.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/ember/reference/functions/useAppHotkeyList.md": {
@@ -11945,15 +11945,15 @@
       ]
     },
     "source:docs/framework/octane/guides/custom-hotkey-recording.md": {
-      "fingerprint": "b2ac8bb3a2be34f5e4b1e72f5132c156eee002bcbd119da89b683dab82ef022b",
+      "fingerprint": "2383b00f871a2dd0cea8840ad1e7a5c21046f46acbc602d8b8d70869d3f31f87",
       "snapshot": {
-        "docs/framework/octane/guides/custom-hotkey-recording.md": "8aa4ecfc7d515dfc2978c6170aa2c46e138a4fda1cc7113750050b5ce2ec6cd7"
+        "docs/framework/octane/guides/custom-hotkey-recording.md": "be8224e48f1f00e2eb1db14e7458506cce66b503b032ba40a26d09b955e221b4"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/custom-hotkey-recording.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/octane/guides/custom-hotkey-recording.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/octane/reference/functions/useAppHotkeyList.md": {
@@ -11993,39 +11993,39 @@
       ]
     },
     "source:docs/framework/preact/guides/custom-hotkey-recording.md": {
-      "fingerprint": "3898e41b4d65d80b7d329257590cc399475be43eec41c78ac0686f64b5294f81",
+      "fingerprint": "028f9532b48be47f19a70a227dabe15a02a5f1ebf0e3539d66db4b077bc6ad12",
       "snapshot": {
-        "docs/framework/preact/guides/custom-hotkey-recording.md": "79964dcfb933b42cd7c6666336081b590563f49646dae8d6ad83f6e0cf217612"
+        "docs/framework/preact/guides/custom-hotkey-recording.md": "bdea61a993b5509467c207c75e13cff504b36869fd823cbfa1c619e5942b1c02"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/custom-hotkey-recording.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/preact/guides/custom-hotkey-recording.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/solid/guides/custom-hotkey-recording.md": {
-      "fingerprint": "eca4e6c3b1261cda99b1fca2eb5e4f9126a15415d5478ea7aeb9f01f9b862e63",
+      "fingerprint": "8ca9a277468593ba3965060f8b0ba42a333a049f891aff2a8dfdc53c8ae40114",
       "snapshot": {
-        "docs/framework/solid/guides/custom-hotkey-recording.md": "5b1d0e6543978aab5408c9f5b2be92db870b14d95edf73985965b93c3208f900"
+        "docs/framework/solid/guides/custom-hotkey-recording.md": "18ad620f83f3d86b1bef50223d48e47809b4be30fae72aab4b57993428ff1ecb"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/custom-hotkey-recording.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/solid/guides/custom-hotkey-recording.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/svelte/guides/custom-hotkey-recording.md": {
-      "fingerprint": "3122681c92bf8c8ccca149708b5b1fbfc8a076603aca30af99afeb33927ebee0",
+      "fingerprint": "4b1625cce0b15895925f4a82cc9f4f0806055c54c4d75795fc448df86f79831f",
       "snapshot": {
-        "docs/framework/svelte/guides/custom-hotkey-recording.md": "66d902112d7ae8e72caa2f1472ce6ff8f4a09afa51d2d09110152702102eed31"
+        "docs/framework/svelte/guides/custom-hotkey-recording.md": "51841c6da254d536c85f2ed39c665d48ef61f0603ae95bbc86bd4dbad576baf2"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/custom-hotkey-recording.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/svelte/guides/custom-hotkey-recording.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/svelte/reference/functions/getAppHotkeyList.md": {
@@ -12099,15 +12099,15 @@
       ]
     },
     "source:docs/framework/vue/guides/custom-hotkey-recording.md": {
-      "fingerprint": "d43b7035f675433aca9588f943e980dbbc5935ab1a2a2fb5d6c08a330d8d3d31",
+      "fingerprint": "c34b1d23c83d57ee4e8e05ade45db931b461922ef5bfcf7f38db89716b9ee890",
       "snapshot": {
-        "docs/framework/vue/guides/custom-hotkey-recording.md": "6531b720f042b2ab7178f716b5948f29b7706173dfd3d6225230b4729398632d"
+        "docs/framework/vue/guides/custom-hotkey-recording.md": "f41120c21a7084d43b139d44ff2d846a4afb9623627d4c94d9c149fda8e43e77"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/custom-hotkey-recording.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/vue/guides/custom-hotkey-recording.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/vue/reference/functions/useAppHotkeyList.md": {
@@ -24129,15 +24129,15 @@
       "evidence": ["packages/ember-hotkeys/src/tracked.ts"]
     },
     "source:docs/framework/alpine/guides/accessibility.md": {
-      "fingerprint": "8139fd95ff2ec6108169938a4c421b9e2bd7d1c4dd08c2339641486c5b11e730",
+      "fingerprint": "1fb9cb0b6484ac27195cd87ce4b19c980916de727f585ad0cf4c7bde268ce992",
       "snapshot": {
-        "docs/framework/alpine/guides/accessibility.md": "d8467e648644043fb859e272bc25a4f753dc3a29e62147c0e91bc9841d1fdecd"
+        "docs/framework/alpine/guides/accessibility.md": "85b4fd1344b0773be31a69d0c6af6f84051db6e3fa6b6e69fdfdf134142fc23b"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/alpine/guides/accessibility.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/alpine/reference/variables/formatForAria.md": {
@@ -24151,15 +24151,15 @@
       "evidence": ["packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md"]
     },
     "source:docs/framework/angular/guides/accessibility.md": {
-      "fingerprint": "a46d9e53ab1bf9aaea4a7107ee0395662e2ea46e8c4eba66db901330ecd111cb",
+      "fingerprint": "cac8903efb963af32d065c9bbfdc752c09306cb94536ec8f2367b4bd8ca29061",
       "snapshot": {
-        "docs/framework/angular/guides/accessibility.md": "05ba30c5bcb777ffa1d63c76be75869331de8918cdbbe32a60486408a3388892"
+        "docs/framework/angular/guides/accessibility.md": "1f5ed2cf670c270c0635166495d39680b6f057d9933b0295fcf46c444cb0e3c6"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/angular/guides/accessibility.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/angular/reference/functions/injectFormatForAria.md": {
@@ -24185,15 +24185,15 @@
       "evidence": ["packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md"]
     },
     "source:docs/framework/ember/guides/accessibility.md": {
-      "fingerprint": "accc68b2da7e7ac06c05105bf0d8b6e86469338fdf066398c1fb6577ad99bc08",
+      "fingerprint": "23db587f35e99784a4599f4dc4ae746d8ebc86e7762f5e4ee35fe3ef48a29a7a",
       "snapshot": {
-        "docs/framework/ember/guides/accessibility.md": "b2e496767b80f41f48df5c3cbf188681f266a248fcb6c49c244499eab3f3ec84"
+        "docs/framework/ember/guides/accessibility.md": "24f81ccd3eb6ec977e1aebb99cbe9c7c0c067c9c7586ad996f2a018494c76511"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/ember/guides/accessibility.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/ember/reference/functions/useFormatForAria.md": {
@@ -24219,15 +24219,15 @@
       "evidence": ["docs/framework/ember/reference/variables/formatForAria.md"]
     },
     "source:docs/framework/lit/guides/accessibility.md": {
-      "fingerprint": "8987fe448614c8c153509a37582c06da99c3977a207f56470b31973f5f73c2cf",
+      "fingerprint": "4a5c0f7d78dc2a65c64e08b2102772d3425352f4a094f85412104035fc9b45ae",
       "snapshot": {
-        "docs/framework/lit/guides/accessibility.md": "65ac0b82c8616df7004c77d379a92ca1bc7eb4796dacaade75be8560b8508328"
+        "docs/framework/lit/guides/accessibility.md": "cbe15eac6c1c498b57b43607e51cb5f736acd11c05b31944963b317c15d1652e"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/lit/guides/accessibility.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/lit/reference/classes/FormatForAriaController.md": {
@@ -24263,15 +24263,15 @@
       "evidence": ["packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md"]
     },
     "source:docs/framework/octane/guides/accessibility.md": {
-      "fingerprint": "5b6256ba6fa574f68e2aa2fdfb5274631f1c1bfb4fd7f72f8a551bea4f102819",
+      "fingerprint": "14c2eac4c88b1179597595e965ac4549b96e43be26ddffd1281c1d1a19c9f9d2",
       "snapshot": {
-        "docs/framework/octane/guides/accessibility.md": "388bf152f75c87f5aaf3ea0375dda83642d27ab056de7ec155d3a0fd2234c86a"
+        "docs/framework/octane/guides/accessibility.md": "1771d748ecb3e6641201794a44446a70913b7ce7cfb05f0d7de7ffb12cf4472a"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/octane/guides/accessibility.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/octane/reference/functions/useFormatForAria.md": {
@@ -24297,15 +24297,15 @@
       "evidence": ["packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md"]
     },
     "source:docs/framework/preact/guides/accessibility.md": {
-      "fingerprint": "ae9d341e802ca9270fec49ac12d1dcda5b64eb8b5f3a9fcfac7c9716c545f5da",
+      "fingerprint": "2f9be705e13eeeab227d04157386bb5b2d7791d1505d250c77ef2362b56d46e6",
       "snapshot": {
-        "docs/framework/preact/guides/accessibility.md": "5648c26b3c3c9bc6bd4c10646dd443bb67a31ad9244315f7c3e196b57dadf00e"
+        "docs/framework/preact/guides/accessibility.md": "5520e3dd6e9389f74a0cc6f779e37b74d5f0378abc93ee54930525f3d1410038"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/preact/guides/accessibility.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/preact/reference/functions/useFormatForAria.md": {
@@ -24331,15 +24331,15 @@
       "evidence": ["packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md"]
     },
     "source:docs/framework/react/guides/accessibility.md": {
-      "fingerprint": "0c4f18a00915957f61c7f213a9213d4ead11d42fb63450e147cc6004e48df1e1",
+      "fingerprint": "f1446f13d2bba3911e1f01e83e7a4de5c39adc4970afc066a8b48d2dd40517da",
       "snapshot": {
-        "docs/framework/react/guides/accessibility.md": "d3f3036760ebb6db3bc063f2b3dcb4d8e570c240a4aeba5e0fe8fcce202c7b06"
+        "docs/framework/react/guides/accessibility.md": "0a31c293ee4c4c37b3466e00e2c3d00c8d676bb6b20364f68a4e829c8f5aada6"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/react/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/react/guides/accessibility.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/react/reference/functions/useFormatForAria.md": {
@@ -24365,15 +24365,15 @@
       "evidence": ["packages/react-hotkeys/skills/react-hotkeys/SKILL.md"]
     },
     "source:docs/framework/solid/guides/accessibility.md": {
-      "fingerprint": "a6e53ed0fc5d56c826833435734e4d96b4ca2c8bfc9d1bd78ea4f78c253e352c",
+      "fingerprint": "5e981fad6449c54a9f9c0e91b9b119d864bbfd19c0c598de2e6dbfc3a475211d",
       "snapshot": {
-        "docs/framework/solid/guides/accessibility.md": "e57946238718cfda32b62a2770313bb2bf5aed24442debf8f2851bddfdd0dad6"
+        "docs/framework/solid/guides/accessibility.md": "7ec3ee347b2e0181c514d1e6c58803e8436e4f2915a91c96507dc32ba5e60989"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/solid/guides/accessibility.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/solid/reference/functions/createFormatForAria.md": {
@@ -24399,15 +24399,15 @@
       "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
     },
     "source:docs/framework/svelte/guides/accessibility.md": {
-      "fingerprint": "66b7e1fe1bae2550797553292a8008067db904ba0cc06c95a3e5779a92d14e33",
+      "fingerprint": "712572fd1a1c9b144e3c84d56c480649eef7c714061c8845e0fdafbde33ab674",
       "snapshot": {
-        "docs/framework/svelte/guides/accessibility.md": "fdd299c98c1c0369c35d31bf4b38ec0d2201fd2892159be95b079f64b4e4b4bf"
+        "docs/framework/svelte/guides/accessibility.md": "184bbeacf348b808a04a2254126c5f77ba0272ee5045319116c66cf0cc5b0427"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/svelte/guides/accessibility.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/svelte/reference/functions/getFormatForAria.md": {
@@ -24433,15 +24433,15 @@
       "evidence": ["docs/framework/svelte/reference/variables/formatForAria.md"]
     },
     "source:docs/framework/vue/guides/accessibility.md": {
-      "fingerprint": "3aa591c02dfee8e9ae48151bfd722292f29a74237635776fe4202be1af4437e4",
+      "fingerprint": "63cba1331a81dbe1427be0e7073f8739f4793e9be470fde58b2df2bad3f905f1",
       "snapshot": {
-        "docs/framework/vue/guides/accessibility.md": "f8e7a80f3027ef544fec7dbe93f751f26fb02ff18c0d263c99746661b2629c38"
+        "docs/framework/vue/guides/accessibility.md": "06751afa921ed22f67814b8384158375ceeed5c0a732e9739ca1763655cb1871"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "9636e498df06958c9300167954d34bc10df955bb",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/accessibility.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/vue/guides/accessibility.md at 9636e498df06958c9300167954d34bc10df955bb"
       ]
     },
     "source:docs/framework/vue/reference/functions/useFormatForAria.md": {
