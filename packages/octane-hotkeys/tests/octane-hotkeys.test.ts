@@ -3,7 +3,9 @@ import {
   KeyStateTracker,
   getHotkeyManager,
 } from '@tanstack/hotkeys'
-import { createRoot, delegateEvents, flushSync } from 'octane'
+import { createRoot, flushSync } from 'octane'
+// Octane 0.31 moved these test helpers out of the public entry
+import { delegateEvents } from 'octane/internal/client'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import {
   AppHotkeysFixture,

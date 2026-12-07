@@ -68,8 +68,8 @@
     "@tanstack/hotkeys-test-utils": "workspace:*",
     "@tanstack/react-devtools": "0.10.15",
     "@tanstack/react-hotkeys": "workspace:*",
-    "@types/react": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
+    "@types/react": "^19.3.3",
+    "@vitejs/plugin-react": "^6.3.1",
     "react": "^19.3.1"
   }
 }

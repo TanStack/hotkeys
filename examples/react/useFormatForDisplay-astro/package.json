@@ -20,16 +20,16 @@
     }
   },
   "dependencies": {
-    "@astrojs/node": "^11.1.11",
-    "@astrojs/react": "^7.1.4",
+    "@astrojs/node": "^11.1.15",
+    "@astrojs/react": "^7.1.9",
     "@tanstack/react-hotkeys": "^0.34.0",
-    "astro": "^7.4.7",
+    "astro": "^7.4.14",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "typescript": "6.0.3"
   }

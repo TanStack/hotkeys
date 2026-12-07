@@ -84,7 +84,7 @@ See the [TanStack Start example](../examples/createFormatForDisplay-tanstack-sta
 ### SolidStart
 
 > [!NOTE]
-> SolidStart and Astro's Solid integration do not support Solid 2 yet. This section and its example use Solid 1 with `@tanstack/solid-hotkeys` 0.25, the last release for Solid 1.
+> SolidStart does not support Solid 2 yet. This section and its example use Solid 1 with `@tanstack/solid-hotkeys` 0.25, the last release for Solid 1.
 
 `getRequestEvent()` from `solid-js/web` returns the current request on the server and `undefined` in the browser, so the same code works on both sides:
 
@@ -112,9 +112,6 @@ export default function App() {
 See the [SolidStart example](../examples/createFormatForDisplay-solid-start).
 
 ### Astro
-
-> [!NOTE]
-> SolidStart and Astro's Solid integration do not support Solid 2 yet. This section and its example use Solid 1 with `@tanstack/solid-hotkeys` 0.25, the last release for Solid 1.
 
 Each Solid island is a separate Solid root, so render `HotkeysProvider` inside the island and pass `platform` from an on-demand page (`prerender = false` or `output: 'server'`):
 
@@ -182,4 +179,4 @@ function ShortcutLabel(props: { hotkey: Hotkey }) {
 </ClientOnly>
 ```
 
-Make sure `createFormatForDisplay()` runs *inside* the child component rather than in the parent. `onSettled` runs only in the browser after hydration; on Solid 1 (`@tanstack/solid-hotkeys@0.25`, used with SolidStart and Astro), import `onMount` and `type { JSX }` from `'solid-js'` instead. Built-in helpers like TanStack Router's `<ClientOnly>`, SolidStart's `clientOnly()`, and Astro's `client:only="solid-js"` work the same way. Give the `fallback` a fixed-width placeholder to avoid layout shift, and avoid `<NoHydration>` or `isServer` checks (which either keep the server's label or break hydration).
+Make sure `createFormatForDisplay()` runs *inside* the child component rather than in the parent. `onSettled` runs only in the browser after hydration; on Solid 1 (`@tanstack/solid-hotkeys@0.25`, used with SolidStart), import `onMount` and `type { JSX }` from `'solid-js'` instead. Built-in helpers like TanStack Router's `<ClientOnly>`, SolidStart's `clientOnly()`, and Astro's `client:only="solid-js"` work the same way. Give the `fallback` a fixed-width placeholder to avoid layout shift, and avoid `<NoHydration>` or `isServer` checks (which either keep the server's label or break hydration).

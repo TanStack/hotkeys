@@ -99,10 +99,10 @@ export class CommentBox {
       <h2>Nested scopes</h2>
       <p>
         The document and its comment box both register
-        <kbd>{{ formatForDisplay('Mod+S') }}</kbd
-        >. The <code>comments</code> scope is nested in <code>document</code>,
-        so it wins while it's mounted. Hide the comment box and the document
-        saves again.
+        <kbd>{{ formatForDisplay('Mod+S') }}</kbd>. The
+        <code>comments</code> scope is nested in <code>document</code>, so it
+        wins while it's mounted. Hide the comment box and the document saves
+        again.
       </p>
       <label>
         <input
@@ -182,13 +182,11 @@ export class Folder {
       <h2>Enabled scopes</h2>
       <p>
         All three folders stay mounted and register
-        <kbd>{{ formatForDisplay('Alt+[KeyN]') }}</kbd
-        >. Only the selected folder's provider is <code>enabled</code>, so the
-        key adds to that one. Select with
-        <kbd>{{ formatForDisplay('Alt+[KeyI]') }}</kbd
-        >, <kbd>{{ formatForDisplay('Alt+[KeyA]') }}</kbd
-        >, and <kbd>{{ formatForDisplay('Alt+[KeyS]') }}</kbd
-        >.
+        <kbd>{{ formatForDisplay('Alt+[KeyN]') }}</kbd>. Only the selected
+        folder's provider is <code>enabled</code>, so the key adds to that one.
+        Select with <kbd>{{ formatForDisplay('Alt+[KeyI]') }}</kbd>,
+        <kbd>{{ formatForDisplay('Alt+[KeyA]') }}</kbd>, and
+        <kbd>{{ formatForDisplay('Alt+[KeyS]') }}</kbd>.
       </p>
       <div class="folders">
         <app-folder

@@ -1,10 +1,7 @@
 import { HotkeyManager } from '@tanstack/hotkeys'
-import {
-  createRoot,
-  delegateEvents,
-  drainPassiveEffects,
-  flushSync,
-} from 'octane'
+import { createRoot, flushSync } from 'octane'
+// Octane 0.31 moved these test helpers out of the public entry
+import { delegateEvents, drainPassiveEffects } from 'octane/internal/client'
 import { afterEach, expect, it } from 'vitest'
 import { ElementOrderFixture, elementOrderLog } from './element-order.tsrx'
 import type { Root } from 'octane'

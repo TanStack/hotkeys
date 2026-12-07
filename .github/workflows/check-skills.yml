@@ -16,7 +16,7 @@
 #
 # Template variables (replaced by `intent setup`):
 #   @tanstack/hotkeys — e.g. @tanstack/query or my-workspace workspace
-#   b9f205d69ba2bec93954508ff76281ae2178062c # v0.5.6 — the immutable commit packaged with this Intent release
+#   ecfcc5a541873c5b0dd95413967cf4ead8f4167c # v0.5.7 — the immutable commit packaged with this Intent release
 
 name: Check Skills
 
@@ -33,7 +33,7 @@ jobs:
     if: github.event_name == 'pull_request'
     permissions:
       contents: read
-    uses: TanStack/intent/.github/workflows/check-skills.yml@b9f205d69ba2bec93954508ff76281ae2178062c # v0.5.6
+    uses: TanStack/intent/.github/workflows/check-skills.yml@ecfcc5a541873c5b0dd95413967cf4ead8f4167c # v0.5.7
     with:
       artifacts: '_artifacts'
       repair: true
@@ -42,7 +42,7 @@ jobs:
     if: github.event_name != 'pull_request'
     permissions:
       contents: read
-    uses: TanStack/intent/.github/workflows/review-skills.yml@b9f205d69ba2bec93954508ff76281ae2178062c # v0.5.6
+    uses: TanStack/intent/.github/workflows/review-skills.yml@ecfcc5a541873c5b0dd95413967cf4ead8f4167c # v0.5.7
     with:
       package-label: '@tanstack/hotkeys'
 
@@ -52,4 +52,4 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: TanStack/intent/.github/workflows/publish-skill-review.yml@b9f205d69ba2bec93954508ff76281ae2178062c # v0.5.6
+    uses: TanStack/intent/.github/workflows/publish-skill-review.yml@ecfcc5a541873c5b0dd95413967cf4ead8f4167c # v0.5.7

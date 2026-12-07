@@ -12,14 +12,14 @@
   },
   "dependencies": {
     "@tanstack/vue-hotkeys": "^0.32.0",
-    "vue": "^3.5.45"
+    "vue": "^3.5.47"
   },
   "devDependencies": {
     "@tanstack/vue-devtools": "^0.2.29",
     "@tanstack/vue-hotkeys-devtools": "^0.13.34",
-    "@vitejs/plugin-vue": "^6.0.10",
+    "@vitejs/plugin-vue": "^6.1.1",
     "typescript": "6.0.3",
-    "vite": "^8.3.7",
-    "vue-tsc": "^3.3.14"
+    "vite": "^8.4.1",
+    "vue-tsc": "^3.4.0"
   }
 }

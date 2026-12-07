@@ -44,9 +44,9 @@
     <section class="demo-section">
       <h2>Max steps</h2>
       <p>
-        Press <kbd>{{ formatForDisplay('G') }}</kbd
-        >, then <kbd>{{ formatForDisplay('H') }}</kbd
-        >. Recording ends at the second chord without Enter.
+        Press <kbd>{{ formatForDisplay('G') }}</kbd>, then
+        <kbd>{{ formatForDisplay('H') }}</kbd>. Recording ends at the second
+        chord without Enter.
       </p>
       <div class="buttons">
         <button
@@ -64,9 +64,9 @@
     <section class="demo-section">
       <h2>Commit keys</h2>
       <p>
-        Press <kbd>{{ formatForDisplay('G') }}</kbd
-        >, then <kbd>{{ formatForDisplay('Enter') }}</kbd> with each button.
-        With commitKeys: 'none', click Done to save.
+        Press <kbd>{{ formatForDisplay('G') }}</kbd>, then
+        <kbd>{{ formatForDisplay('Enter') }}</kbd> with each button. With
+        commitKeys: 'none', click Done to save.
       </p>
       <div class="buttons">
         <button
@@ -90,9 +90,7 @@
         </button>
       </div>
       @if (enterRecords.steps().length > 0) {
-        <p>
-          Steps: <kbd>{{ formatForDisplay(enterRecords.steps()) }}</kbd>
-        </p>
+        <p>Steps: <kbd>{{ formatForDisplay(enterRecords.steps()) }}</kbd></p>
       }
       <p role="status" class="status">{{ commitStatus() }}</p>
     </section>
@@ -100,9 +98,8 @@
     <section class="demo-section">
       <h2>Idle timeout</h2>
       <p>
-        Press <kbd>{{ formatForDisplay('G') }}</kbd
-        >, then <kbd>{{ formatForDisplay('H') }}</kbd
-        >, and wait one second.
+        Press <kbd>{{ formatForDisplay('G') }}</kbd>, then
+        <kbd>{{ formatForDisplay('H') }}</kbd>, and wait one second.
       </p>
       <div class="buttons">
         <button
@@ -113,9 +110,7 @@
         </button>
       </div>
       @if (idleRecorder.steps().length > 0) {
-        <p>
-          Steps: <kbd>{{ formatForDisplay(idleRecorder.steps()) }}</kbd>
-        </p>
+        <p>Steps: <kbd>{{ formatForDisplay(idleRecorder.steps()) }}</kbd></p>
       }
       <p role="status" class="status">{{ idleStatus() }}</p>
     </section>
@@ -123,11 +118,10 @@
     <section class="demo-section">
       <h2>Validation</h2>
       <p>
-        Press <kbd>{{ formatForDisplay('G') }}</kbd
-        >, then <kbd>{{ formatForDisplay('Enter') }}</kbd> to see the rejection.
-        Then press <kbd>{{ formatForDisplay('H') }}</kbd> and
-        <kbd>{{ formatForDisplay('Enter') }}</kbd
-        >.
+        Press <kbd>{{ formatForDisplay('G') }}</kbd>, then
+        <kbd>{{ formatForDisplay('Enter') }}</kbd> to see the rejection. Then
+        press <kbd>{{ formatForDisplay('H') }}</kbd> and
+        <kbd>{{ formatForDisplay('Enter') }}</kbd>.
       </p>
       <div class="buttons">
         <button
@@ -152,10 +146,8 @@
       <h2>Conflicts</h2>
       <p>
         Record <kbd>{{ formatForDisplay('G') }}</kbd> alone, or
-        <kbd>{{ formatForDisplay(['G', 'I']) }}</kbd
-        >, to conflict with the list above. Then record
-        <kbd>{{ formatForDisplay(['G', 'H']) }}</kbd
-        >.
+        <kbd>{{ formatForDisplay(['G', 'I']) }}</kbd>, to conflict with the list
+        above. Then record <kbd>{{ formatForDisplay(['G', 'H']) }}</kbd>.
       </p>
       <div class="buttons">
         <button

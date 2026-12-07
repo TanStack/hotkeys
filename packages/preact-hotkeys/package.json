@@ -53,7 +53,7 @@
     "@preact/preset-vite": "^2.10.6",
     "@tanstack/hotkeys-test-utils": "workspace:*",
     "@testing-library/preact": "^3.2.6",
-    "preact": "^11.2.0"
+    "preact": "^11.3.0"
   },
   "peerDependencies": {
     "preact": ">=10.5.2"

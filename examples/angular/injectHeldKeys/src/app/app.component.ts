@@ -57,8 +57,8 @@ import {
         <section class="demo-section">
           <h2>Hotkey hints</h2>
           <p>
-            Hold <kbd>{{ formatForDisplay('Mod') }}</kbd
-            >, <kbd>Shift</kbd>, or both to see which shortcuts they lead to.
+            Hold <kbd>{{ formatForDisplay('Mod') }}</kbd>, <kbd>Shift</kbd>, or
+            both to see which shortcuts they lead to.
           </p>
           <div class="toolbar">
             <button (click)="lastAction.set('Save')">

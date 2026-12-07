@@ -1,4 +1,7 @@
 import { mount, tick, unmount } from 'svelte'
+// An app's own components import this, which sets up Svelte's DOM operations.
+// The devtools-utils panel is precompiled without it, so nothing else here would.
+import 'svelte/internal/init-operations'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { HotkeysDevtoolsPanel } from '../src/SvelteHotkeysDevtools'
 import {
@@ -110,6 +113,7 @@ it('keeps the explicit production entry functional in production', async () => {
   vi.stubEnv('NODE_ENV', 'production')
   // resetModules reloads Svelte too; mount with the same runtime as this entry.
   const runtime = await import('svelte')
+  await import('svelte/internal/init-operations')
   const entry = await import('../src/production')
   const productionPanel = runtime.mount(
     entry.hotkeysDevtoolsPlugin().component,

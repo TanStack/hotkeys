@@ -12,15 +12,9 @@
     <section class="demo-section">
       <h2>Register multiple hotkeys</h2>
       <div class="hotkey-grid">
-        <div>
-          <kbd>{{ formatForDisplay('Shift+S') }}</kbd> Save
-        </div>
-        <div>
-          <kbd>{{ formatForDisplay('Shift+U') }}</kbd> Undo
-        </div>
-        <div>
-          <kbd>{{ formatForDisplay('Shift+R') }}</kbd> Redo
-        </div>
+        <div><kbd>{{ formatForDisplay('Shift+S') }}</kbd> Save</div>
+        <div><kbd>{{ formatForDisplay('Shift+U') }}</kbd> Undo</div>
+        <div><kbd>{{ formatForDisplay('Shift+R') }}</kbd> Redo</div>
       </div>
       <p role="status">
         Save: {{ counts().save }}, Undo: {{ counts().undo }}, Redo:
@@ -52,12 +46,8 @@
         Enable shared hotkeys
       </label>
       <div class="hotkey-grid">
-        <div>
-          <kbd>{{ formatForDisplay('Alt+[KeyJ]') }}</kbd> Action A
-        </div>
-        <div>
-          <kbd>{{ formatForDisplay('Alt+[KeyK]') }}</kbd> Action B
-        </div>
+        <div><kbd>{{ formatForDisplay('Alt+[KeyJ]') }}</kbd> Action A</div>
+        <div><kbd>{{ formatForDisplay('Alt+[KeyK]') }}</kbd> Action B</div>
         <div>
           <kbd>{{ formatForDisplay('Alt+[KeyL]') }}</kbd> Action C (always on)
         </div>

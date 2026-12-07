@@ -8,14 +8,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@solidjs/web": "^2.0.3",
+    "@solidjs/web": "^2.0.4",
     "@tanstack/solid-devtools": "0.9.0",
     "@tanstack/solid-hotkeys": "^0.33.0",
     "@tanstack/solid-hotkeys-devtools": "^0.14.19",
-    "solid-js": "^2.0.3"
+    "solid-js": "^2.0.4"
   },
   "devDependencies": {
     "@solidjs/vite-plugin": "^3.0.1",
-    "vite": "^8.3.7"
+    "vite": "^8.4.1"
   }
 }

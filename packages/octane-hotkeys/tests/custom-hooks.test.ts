@@ -1,5 +1,7 @@
 import { HotkeyManager } from '@tanstack/hotkeys'
-import { createRoot, drainPassiveEffects, flushSync } from 'octane'
+import { createRoot, flushSync } from 'octane'
+// Octane 0.31 moved these test helpers out of the public entry
+import { drainPassiveEffects } from 'octane/internal/client'
 import { afterEach, expect, it } from 'vitest'
 import { CustomHooksFixture, customHookLog } from './custom-hooks/fixture.tsrx'
 

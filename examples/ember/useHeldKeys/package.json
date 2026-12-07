@@ -23,29 +23,29 @@
   },
   "dependencies": {
     "@embroider/macros": "1.21.4",
-    "@embroider/router": "3.0.6",
+    "@embroider/router": "4.0.1",
     "@glimmer/component": "2.2.1",
     "@tanstack/ember-hotkeys": "workspace:*",
     "decorator-transforms": "2.4.0",
     "ember-modifier": "^4.2.2",
-    "ember-source": "7.4.0",
-    "ember-strict-application-resolver": "0.1.1"
+    "ember-source": "7.4.2",
+    "ember-strict-application-resolver": "0.2.0"
   },
   "devDependencies": {
-    "@babel/core": "7.29.13",
-    "@babel/plugin-transform-runtime": "7.29.7",
-    "@babel/plugin-transform-typescript": "7.29.9",
-    "@babel/runtime": "7.29.13",
+    "@babel/core": "7.29.17",
+    "@babel/plugin-transform-runtime": "7.29.17",
+    "@babel/plugin-transform-typescript": "7.29.17",
+    "@babel/runtime": "7.29.17",
     "@ember/app-tsconfig": "2.1.0",
-    "@embroider/core": "4.6.10",
-    "@glint/ember-tsc": "1.14.3",
-    "@glint/template": "1.11.1",
-    "@glint/tsserver-plugin": "2.7.16",
-    "@nullvoxpopuli/ember-vite": "1.4.0",
-    "@rollup/plugin-babel": "7.1.0",
-    "babel-plugin-ember-template-compilation": "4.0.1",
+    "@embroider/core": "4.6.11",
+    "@glint/ember-tsc": "1.14.5",
+    "@glint/template": "1.11.2",
+    "@glint/tsserver-plugin": "2.7.18",
+    "@nullvoxpopuli/ember-vite": "2.3.0",
+    "@rollup/plugin-babel": "7.2.0",
+    "babel-plugin-ember-template-compilation": "4.0.2",
     "typescript": "6.0.3",
-    "vite": "^8.3.7"
+    "vite": "^8.4.1"
   },
   "engines": {
     "node": ">= 24"

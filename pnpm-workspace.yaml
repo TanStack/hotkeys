@@ -10,13 +10,6 @@ trustPolicyExclude:
   - 'semver@6.3.1' # Socket score 100; popular npm-maintained latest-6 release.
   - 'ua-parser-js@0.7.41' # Socket score 100; popular, healthy cadence.
 minimumReleaseAge: 1440
-minimumReleaseAgeExclude:
-  # TanStack Start for Solid 2 with the start-server-core import fix: published
-  # less than 24 hours ago
-  - '@tanstack/solid-router@2.0.0-rc.12'
-  - '@tanstack/solid-start@2.0.0-rc.12'
-  - '@tanstack/solid-start-client@2.0.0-rc.12'
-  - '@tanstack/solid-start-server@2.0.0-rc.12'
 packages:
   - 'e2e'
   - 'e2e/adapters/apps/*'
@@ -26,9 +19,8 @@ packages:
   - '!examples/**/.output/**'
   - 'packages/*'
   - 'test-utils'
-  # No Solid 2 release of Astro's Solid integration or SolidStart yet, so these
-  # stay on Solid 1 and the last Solid 1 release of @tanstack/solid-hotkeys.
-  - '!examples/solid/createFormatForDisplay-astro'
+  # No Solid 2 release of SolidStart yet, so this example stays on Solid 1 and
+  # the last Solid 1 release of @tanstack/solid-hotkeys.
   - '!examples/solid/createFormatForDisplay-solid-start'
 packageExtensions:
   # @analogjs/vite-plugin-nitro imports h3 v1 without declaring it, so it
@@ -36,6 +28,12 @@ packageExtensions:
   '@analogjs/vite-plugin-nitro':
     dependencies:
       h3: ^1.15.11
+  # @nullvoxpopuli/ember-vite 2 ships TypeScript source that imports types from
+  # @babel/core. Babel 7 has no bundled types, so `ember-tsc` in the Ember
+  # examples fails without these.
+  '@nullvoxpopuli/ember-vite':
+    dependencies:
+      '@types/babel__core': ^7.20.5
 onlyBuiltDependencies:
   - esbuild
 
@@ -59,8 +57,8 @@ overrides:
   '@emnapi/core': ^1.11.3
   '@emnapi/runtime': ^1.11.3
   # Ember's transforms require Babel 7; these tools also allow Babel 8.
-  '@nullvoxpopuli/ember-build-tooling-utils>@babel/core': '^7.29.13'
-  '@nullvoxpopuli/ember-vite>@babel/core': '^7.29.13'
+  '@nullvoxpopuli/ember-build-tooling-utils>@babel/core': '^7.29.17'
+  '@nullvoxpopuli/ember-vite>@babel/core': '^7.29.17'
   '@tanstack/alpine-hotkeys': 'workspace:*'
   '@tanstack/angular-hotkeys': 'workspace:*'
   '@tanstack/angular-hotkeys-devtools': 'workspace:*'

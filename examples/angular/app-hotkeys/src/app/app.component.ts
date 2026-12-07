@@ -142,8 +142,8 @@ export class Actions {
       @let publish = appHotkeys()['doc.publish'].hotkey;
       <p>
         Type a note, then press
-        <kbd>{{ (publish && formatForDisplay(publish)) || 'Unassigned' }}</kbd
-        >. Publish does nothing while the note is empty.
+        <kbd>{{ (publish && formatForDisplay(publish)) || 'Unassigned' }}</kbd>.
+        Publish does nothing while the note is empty.
       </p>
       <label>
         Note
