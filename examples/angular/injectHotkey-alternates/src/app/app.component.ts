@@ -150,7 +150,7 @@ export class PlatformSetting {
                 <td>
                   <kbd>{{
                     formatForDisplay({ default: 'Alt+Enter', mac: null }) ||
-                      'None'
+                    'None'
                   }}</kbd>
                 </td>
                 <td class="source">
@@ -421,7 +421,7 @@ export class PlatformSetting {
                   <kbd>{{
                     (helpHotkey.hotkey &&
                       formatForDisplay(helpHotkey.hotkey)) ||
-                      'Unassigned'
+                    'Unassigned'
                   }}</kbd>
                 </td>
                 <td>

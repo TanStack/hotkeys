@@ -7,10 +7,10 @@
   },
   "dependencies": {
     "@tanstack/octane-hotkeys": "workspace:*",
-    "octane": "0.16.7"
+    "octane": "0.31.0"
   },
   "devDependencies": {
-    "@tsrx/oxc": "0.23.0",
-    "vite": "^8.3.7"
+    "@tsrx/oxc": "0.24.0",
+    "vite": "^8.4.1"
   }
 }

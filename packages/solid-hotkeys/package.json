@@ -55,10 +55,10 @@
   "devDependencies": {
     "@solidjs/testing-library": "^1.0.0-rc.2",
     "@solidjs/vite-plugin": "^3.0.1",
-    "@solidjs/web": "^2.0.3",
+    "@solidjs/web": "^2.0.4",
     "@tanstack/hotkeys-test-utils": "workspace:*",
-    "@testing-library/jest-dom": "^7.0.1",
-    "solid-js": "^2.0.3"
+    "@testing-library/jest-dom": "^8.0.0",
+    "solid-js": "^2.0.4"
   },
   "peerDependencies": {
     "solid-js": "^2.0.0"

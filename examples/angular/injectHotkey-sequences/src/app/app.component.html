@@ -82,10 +82,7 @@
         />
         Enable the hello sequence
       </label>
-      <p>
-        Type <kbd>{{ formatForDisplay(['H', 'E', 'L', 'L', 'O']) }}</kbd
-        >.
-      </p>
+      <p>Type <kbd>{{ formatForDisplay(['H', 'E', 'L', 'L', 'O']) }}</kbd>.</p>
       <p role="status">Hello: {{ helloCount() }}</p>
     </section>
 
@@ -93,8 +90,8 @@
       <h2>Show and reset progress</h2>
       <p>
         Press <kbd>{{ formatForDisplay('Z') }}</kbd> once, then reset before the
-        second <kbd>{{ formatForDisplay('Z') }}</kbd
-        >. Any other sequence in progress shows here too.
+        second <kbd>{{ formatForDisplay('Z') }}</kbd>. Any other sequence in
+        progress shows here too.
       </p>
       <button type="button" (click)="resetProgress()">Reset progress</button>
       <p role="status">
@@ -117,8 +114,8 @@
       <h2>Hold Shift between steps</h2>
       <p>
         Press
-        <kbd>{{ formatForDisplay(['Shift+[KeyR]', 'Shift+[KeyT]']) }}</kbd
-        >. Shift can stay down between the two keys.
+        <kbd>{{ formatForDisplay(['Shift+[KeyR]', 'Shift+[KeyT]']) }}</kbd>.
+        Shift can stay down between the two keys.
       </p>
       <p role="status">Run tests: {{ runTestsCount() }}</p>
     </section>

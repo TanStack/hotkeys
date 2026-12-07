@@ -55,13 +55,13 @@
     "@tanstack/hotkeys": "workspace:*"
   },
   "devDependencies": {
-    "@sveltejs/package": "^3.0.2",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@sveltejs/package": "^3.0.3",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tanstack/hotkeys-test-utils": "workspace:*",
-    "@typescript-eslint/parser": "^8.72.1",
-    "eslint": "^10.14.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^10.16.0",
     "eslint-plugin-svelte": "^3.24.1",
-    "svelte": "^5.57.3"
+    "svelte": "^5.60.2"
   },
   "peerDependencies": {
     "svelte": "^5.40.0"

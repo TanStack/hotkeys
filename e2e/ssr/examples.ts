@@ -69,6 +69,7 @@ export const examples: Array<SsrExample> = [
     port: 4314,
     command: 'pnpm preview --port 4314 --strictPort',
   },
+  { folder: 'solid/createFormatForDisplay-astro', port: 4315, command: astro },
   {
     folder: 'svelte/getFormatForDisplay-sveltekit',
     port: 4316,

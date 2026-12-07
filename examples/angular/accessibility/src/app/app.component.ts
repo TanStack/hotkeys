@@ -225,9 +225,8 @@ export class HintSection {
       <h2>Keep labels in order on right-to-left pages</h2>
       <p>
         Each row shows "Previous page" in Hebrew with the shortcut
-        <kbd>{{ formatForDisplay('Alt+[BracketLeft]') }}</kbd
-        >. Without a fix, the browser reverses the label and mirrors the
-        bracket.
+        <kbd>{{ formatForDisplay('Alt+[BracketLeft]') }}</kbd>. Without a fix,
+        the browser reverses the label and mirrors the bracket.
       </p>
       <div class="hotkey-list">
         <div class="hotkey-row">
@@ -261,7 +260,7 @@ export class HintSection {
           <span class="caption">String with isolate</span>
           <span dir="rtl" lang="he">{{
             'הדף הקודם ' +
-              formatForDisplay('Alt+[BracketLeft]', { isolate: true })
+            formatForDisplay('Alt+[BracketLeft]', { isolate: true })
           }}</span>
         </div>
       </div>

@@ -66,6 +66,6 @@
     "@tanstack/hotkeys-test-utils": "workspace:*",
     "@tanstack/preact-devtools": "0.10.16",
     "@tanstack/preact-hotkeys": "workspace:*",
-    "preact": "^11.2.0"
+    "preact": "^11.3.0"
   }
 }

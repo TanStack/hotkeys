@@ -27,7 +27,7 @@ Attach a reactive list of hotkeys directly to an element.
 new onHotkeys(owner, args): OnHotkeys;
 ```
 
-Defined in: node\_modules/.pnpm/ember-modifier@4.2.2\_@babel+core@7.29.13\_supports-color@8.1.1\_\_supports-color@8.1.1/node\_modules/ember-modifier/declarations/-private/class-based/modifier.d.ts:26
+Defined in: node\_modules/.pnpm/ember-modifier@4.2.2\_@babel+core@7.29.17\_supports-color@8.1.1\_\_supports-color@8.1.1/node\_modules/ember-modifier/declarations/-private/class-based/modifier.d.ts:26
 
 #### Parameters
 
@@ -73,7 +73,7 @@ Modifier<{
 [Invoke]: (element, ...args) => ModifierReturn;
 ```
 
-Defined in: node\_modules/.pnpm/@glint+template@1.11.1/node\_modules/@glint/template/-private/integration.d.ts:22
+Defined in: node\_modules/.pnpm/@glint+template@1.11.2/node\_modules/@glint/template/-private/integration.d.ts:22
 
 #### Parameters
 

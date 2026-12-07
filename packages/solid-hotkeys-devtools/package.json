@@ -65,9 +65,9 @@
   },
   "devDependencies": {
     "@solidjs/vite-plugin": "^3.0.1",
-    "@solidjs/web": "^2.0.3",
+    "@solidjs/web": "^2.0.4",
     "@tanstack/hotkeys-test-utils": "workspace:*",
     "@tanstack/solid-hotkeys": "workspace:*",
-    "solid-js": "^2.0.3"
+    "solid-js": "^2.0.4"
   }
 }

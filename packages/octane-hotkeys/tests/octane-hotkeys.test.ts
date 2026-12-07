@@ -3,7 +3,7 @@ import {
   KeyStateTracker,
   getHotkeyManager,
 } from '@tanstack/hotkeys'
-import { createRoot, delegateEvents, flushSync } from 'octane'
+import { createRoot, flushSync } from 'octane'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import {
   AppHotkeysFixture,
@@ -24,7 +24,6 @@ import {
 import { flush } from './utils'
 import type { Root } from 'octane'
 
-delegateEvents(['click'])
 let root: Root
 let container: HTMLDivElement
 function key(key: string, type = 'keydown', options: KeyboardEventInit = {}) {

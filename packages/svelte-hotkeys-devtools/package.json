@@ -70,11 +70,11 @@
     "@tanstack/hotkeys-devtools": "workspace:*"
   },
   "devDependencies": {
-    "@sveltejs/package": "^3.0.2",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@sveltejs/package": "^3.0.3",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tanstack/hotkeys-test-utils": "workspace:*",
     "@tanstack/svelte-hotkeys": "workspace:*",
-    "svelte": "^5.57.3"
+    "svelte": "^5.60.2"
   },
   "module": "dist/index.js",
   "svelte": "./dist/index.js"

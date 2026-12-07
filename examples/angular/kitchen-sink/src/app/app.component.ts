@@ -241,8 +241,8 @@ export class EditorPane {
       >
       <p>
         Focus this area and press
-        <kbd>{{ formatForDisplay('Alt+[KeyB]') }}</kbd
-        >. Activity shows whether the document handler also receives the event.
+        <kbd>{{ formatForDisplay('Alt+[KeyB]') }}</kbd>. Activity shows whether
+        the document handler also receives the event.
       </p>
       <button (click)="scope.focus()">Focus this area</button>
     </fieldset>

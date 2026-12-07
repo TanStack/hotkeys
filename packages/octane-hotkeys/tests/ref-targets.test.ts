@@ -1,5 +1,5 @@
 import { HotkeyManager, getHotkeyManager } from '@tanstack/hotkeys'
-import { createRoot, delegateEvents, flushSync } from 'octane'
+import { createRoot, flushSync } from 'octane'
 import { afterEach, beforeEach, expect, it } from 'vitest'
 import {
   AncestorRefFixture,
@@ -9,7 +9,6 @@ import {
 import { flush } from './utils'
 import type { Root } from 'octane'
 
-delegateEvents(['click'])
 let root: Root
 let container: HTMLDivElement
 

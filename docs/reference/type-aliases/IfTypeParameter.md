@@ -9,7 +9,7 @@ title: IfTypeParameter
 type IfTypeParameter<T, TThen, TElse> = [TypeParameterProbe] extends [HotkeyPartsOf<T> | StepsOf<HotkeyPartsOf<T>>] ? TThen : IfGenericHotkey<T, TThen, TElse>;
 ```
 
-Defined in: [hotkey.types.ts:488](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L488)
+Defined in: [hotkey.types.ts:485](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L485)
 
 `TThen` while the hotkey type `T`, one of its entries, alternates, or
 sequence steps is still generic: a type parameter, or a type built from

@@ -1,18 +1,13 @@
 import { HotkeyManager } from '@tanstack/hotkeys'
-import {
-  createRoot,
-  delegateEvents,
-  drainPassiveEffects,
-  flushSync,
-} from 'octane'
+import { createRoot, flushSync } from 'octane'
 import { afterEach, expect, it } from 'vitest'
 import { ElementOrderFixture, elementOrderLog } from './element-order.tsrx'
+import { flush } from './utils'
 import type { Root } from 'octane'
 
 // Octane runs onKeyDown from one listener on the root container, after native
 // listeners on elements inside it.
 
-delegateEvents(['keydown'])
 let root: Root | undefined
 
 afterEach(() => {
@@ -27,9 +22,7 @@ function run(childStops: boolean) {
   document.body.append(container)
   root = createRoot(container)
   flushSync(() => root!.render(ElementOrderFixture, { childStops }))
-  drainPassiveEffects()
-  flushSync(() => {})
-  drainPassiveEffects()
+  flush()
   const child = container.querySelector<HTMLElement>('#child')!
   child.focus()
   child.dispatchEvent(

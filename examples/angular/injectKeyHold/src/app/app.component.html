@@ -47,9 +47,9 @@ import {{ '{' }} injectKeyHold {{ '}' }} from '&#64;tanstack/angular-hotkeys'
 &#64;Component({{ '{' }} ... {{ '}' }})
 export class ShiftIndicatorComponent {{ '{' }}
   isShiftHeld = injectKeyHold('Shift')
-  // Template: {{
-          '{{'
-        }} isShiftHeld() ? 'Shift is pressed!' : 'Press Shift' {{ '}}' }}
+  // Template: {{ '{{' }} isShiftHeld() ? 'Shift is pressed!' : 'Press Shift' {{
+          '}}'
+        }}
 {{ '}' }}</pre>
     </section>
 

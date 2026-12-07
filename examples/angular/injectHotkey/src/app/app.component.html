@@ -11,12 +11,12 @@
     <section class="demo-section">
       <h2>Chords as strings and objects</h2>
       <p>
-        Press <kbd>{{ formatForDisplay('Mod+S') }}</kbd
-        >, <kbd>{{ formatForDisplay('F2') }}</kbd
-        >, <kbd>{{ formatForDisplay('Alt+ArrowUp') }}</kbd
-        >, <kbd>{{ formatForDisplay('Escape') }}</kbd
-        >, or <kbd>{{ formatForDisplay('Mod+Shift+S') }}</kbd
-        >. The last one is written as an object.
+        Press <kbd>{{ formatForDisplay('Mod+S') }}</kbd>,
+        <kbd>{{ formatForDisplay('F2') }}</kbd>,
+        <kbd>{{ formatForDisplay('Alt+ArrowUp') }}</kbd>,
+        <kbd>{{ formatForDisplay('Escape') }}</kbd>, or
+        <kbd>{{ formatForDisplay('Mod+Shift+S') }}</kbd>. The last one is
+        written as an object.
       </p>
       <p role="status" class="info-box">Last fired: {{ lastBasic() }}</p>
       <p class="hint">
@@ -29,8 +29,8 @@
     <section class="demo-section">
       <h2>Fire once while held</h2>
       <p>
-        Hold <kbd>{{ formatForDisplay('Mod+K') }}</kbd
-        >. The count goes up once per press, not on every key repeat.
+        Hold <kbd>{{ formatForDisplay('Mod+K') }}</kbd>. The count goes up once
+        per press, not on every key repeat.
       </p>
       <p role="status" class="info-box">Mod+K: {{ resetCount() }}</p>
     </section>
@@ -76,8 +76,7 @@
       <h2>Listen on one element</h2>
       <p>
         Click the panel or the drawer, then press
-        <kbd>{{ formatForDisplay('Enter') }}</kbd
-        >. Each has its own hotkey.
+        <kbd>{{ formatForDisplay('Enter') }}</kbd>. Each has its own hotkey.
       </p>
       <div class="target-grid">
         <div #panel tabindex="0" class="target-area">Panel</div>
@@ -101,12 +100,11 @@
     <section class="demo-section">
       <h2>Typing in text fields</h2>
       <p>
-        Press <kbd>{{ formatForDisplay('N') }}</kbd
-        >, <kbd>{{ formatForDisplay('Mod+Enter') }}</kbd
-        >, <kbd>{{ formatForDisplay('Mod+A') }}</kbd
-        >, and <kbd>{{ formatForDisplay('Shift+Enter') }}</kbd> on the page,
-        then in the text field. In the field, N types and Mod+A selects the
-        text.
+        Press <kbd>{{ formatForDisplay('N') }}</kbd>,
+        <kbd>{{ formatForDisplay('Mod+Enter') }}</kbd>,
+        <kbd>{{ formatForDisplay('Mod+A') }}</kbd>, and
+        <kbd>{{ formatForDisplay('Shift+Enter') }}</kbd> on the page, then in
+        the text field. In the field, N types and Mod+A selects the text.
       </p>
       <label class="control"> Text field <input type="text" /> </label>
       <p role="status" class="info-box">Last fired: {{ lastInputs() }}</p>
@@ -152,8 +150,8 @@
       <p>
         Click the widget, which stops every key from reaching the page. Then
         press <kbd>{{ formatForDisplay('Mod+ArrowUp') }}</kbd> and
-        <kbd>{{ formatForDisplay('Mod+ArrowDown') }}</kbd
-        >. Only the capture hotkey fires.
+        <kbd>{{ formatForDisplay('Mod+ArrowDown') }}</kbd>. Only the capture
+        hotkey fires.
       </p>
       <!-- Stands in for a component that handles keys itself. -->
       <div
@@ -174,9 +172,8 @@
       <p>
         Click the editor and press
         <kbd>{{ formatForDisplay('Mod+B') }}</kbd> and
-        <kbd>{{ formatForDisplay('Mod+I') }}</kbd
-        >. The editor prevents both, so only Mod+I fires. Outside the editor,
-        both fire.
+        <kbd>{{ formatForDisplay('Mod+I') }}</kbd>. The editor prevents both, so
+        only Mod+I fires. Outside the editor, both fire.
       </p>
       <div
         tabindex="0"

@@ -364,9 +364,8 @@ type UnknownEntryKeys<T> = [T] extends [string | ReadonlyArray<unknown>]
   ? never
   : T extends string | ReadonlyArray<unknown> | { '~appHotkey': true }
     ? never
-    :
-        | UnknownHotkeyKeys<T[Extract<keyof T, HotkeyPlatform | 'default'>]>
-        | UnknownStepKeys<T[Extract<keyof T, HotkeyPlatform | 'default'>]>
+    : | UnknownHotkeyKeys<T[Extract<keyof T, HotkeyPlatform | 'default'>]>
+      | UnknownStepKeys<T[Extract<keyof T, HotkeyPlatform | 'default'>]>
 
 type KnownEntries<T> = {
   [K in Extract<keyof T, HotkeyPlatform | 'default'>]: KnownEntry<T[K]>
@@ -375,10 +374,9 @@ type KnownEntries<T> = {
 // The unknown keys of the objects in `alternates`.
 type UnknownAlternateKeys<T> = [T] extends [string | ReadonlyArray<unknown>]
   ? never
-  :
-      | UnknownHotkeyKeys<AlternatesOf<T>>
-      | UnknownStepKeys<AlternatesOf<T>>
-      | UnknownEntryKeys<AlternatesOf<T>>
+  : | UnknownHotkeyKeys<AlternatesOf<T>>
+    | UnknownStepKeys<AlternatesOf<T>>
+    | UnknownEntryKeys<AlternatesOf<T>>
 
 type KnownAlternates<T> = T extends { alternates?: infer TAlternates }
   ? {
@@ -420,17 +418,16 @@ export type PlatformHotkeyEntries<T> =
           | { key: unknown }
           | { code: unknown }
       ? T
-      :
-          | OwnPlatformEntries<T>
-          | (AlternatesOf<T> extends infer TAlternate
-              ? TAlternate extends
-                  | string
-                  | ReadonlyArray<unknown>
-                  | { key: unknown }
-                  | { code: unknown }
-                ? TAlternate
-                : OwnPlatformEntries<TAlternate>
-              : never)
+      : | OwnPlatformEntries<T>
+        | (AlternatesOf<T> extends infer TAlternate
+            ? TAlternate extends
+                | string
+                | ReadonlyArray<unknown>
+                | { key: unknown }
+                | { code: unknown }
+              ? TAlternate
+              : OwnPlatformEntries<TAlternate>
+            : never)
 
 // The members of `alternates`, whether the property is required or optional.
 type AlternatesOf<T> = [T] extends [string | ReadonlyArray<unknown>]
