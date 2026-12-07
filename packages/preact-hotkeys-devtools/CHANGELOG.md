@@ -1,5 +1,12 @@
 # @tanstack/preact-hotkeys-devtools
 
+## 0.13.36
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tanstack/hotkeys-devtools@1.14.5
+
 ## 0.13.35
 
 ### Patch Changes
