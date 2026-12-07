@@ -1,16 +1,16 @@
 ---
 title: Testing Hotkeys in Svelte
 id: testing
-description: Write reliable unit and component tests for Svelte hotkeys by resetting singleton managers and pinning the target platform.
+description: Write reliable unit and component tests for Svelte hotkeys by resetting singleton managers, pinning the target platform, testing sequences and inputs, and mocking lock keys.
 ---
 
-TanStack Hotkeys uses page-level singletons for the [hotkey manager](./hotkey-manager) and the held-key tracker. Two practices keep Svelte component tests deterministic across operating systems and test files: resetting those singletons after each test, and pinning `platform`.
+Because TanStack Hotkeys uses page-level singletons for the [hotkey manager](./hotkey-manager) and held-key tracker, two habits keep component and helper tests deterministic across operating systems and test files: resetting those singletons after each test, and pinning `platform`.
 
 ## Reset singletons between tests
 
-Unmounting a component cleans up its `createHotkey` registrations. Registrations added with `manager.register`, scopes from `activateScope`, and registrations left behind by failed tests stay in the singleton instances.
+Unmounting a component cleans up its `createHotkey` registrations, but imperative registrations (`manager.register`), manual scopes (`activateScope`), held-key state, and registrations left behind by failed tests remain in the singleton instances.
 
-Reset `HotkeyManager` in `afterEach`, and reset `KeyStateTracker` in tests that read held keys:
+Reset `HotkeyManager` and `KeyStateTracker` in `afterEach`:
 
 ```svelte
 <!-- Editor.svelte -->
@@ -59,11 +59,11 @@ it('saves with Mod+S', () => {
 })
 ```
 
-`flushSync()` runs the effect that registers the hotkey before the test presses a key. `resetInstance()` removes all listeners and registrations, so the next call creates a fresh manager.
+`flushSync()` flushes the `$effect` that registers the hotkey before dispatching the key event. `resetInstance()` tears down all listeners and clears registrations so the next test starts fresh.
 
 ## Pin the platform
 
-Simulated DOMs don't always match the operating system running the tests. For instance, `happy-dom` on macOS detects `'windows'`, which changes what `Mod` resolves to. Pass `platform: 'mac'` (or `'windows'` or `'linux'`) on the hotkey, or set it once for the whole test tree with [`HotkeysProvider`](./hotkeys-provider-and-scopes):
+Simulated DOM environments do not always match your dev machine or CI runner (for example, `happy-dom` on macOS detects `'windows'`), which changes what `Mod` resolves to. Pass `platform` on the hotkey or wrap your test tree in [`HotkeysProvider`](./hotkeys-provider-and-scopes):
 
 ```svelte
 <HotkeysProvider defaultOptions={{ platform: 'mac' }}>
@@ -71,10 +71,12 @@ Simulated DOMs don't always match the operating system running the tests. For in
 </HotkeysProvider>
 ```
 
-## Dispatching keyboard events
+## Dispatch keyboard events
 
-- **Include `bubbles: true` and `cancelable: true`.** Listeners sit on `document` or target elements, and checking `event.defaultPrevented` requires `cancelable: true`.
-- **Include `code` for physical bindings.** Bindings such as `[KeyS]` match `event.code`, not `event.key`:
+Keep four details in mind when creating synthetic `KeyboardEvent` instances:
+
+- **Set `bubbles: true` and `cancelable: true`.** Listeners attach to `document` or target elements, and asserting `event.defaultPrevented` requires `cancelable: true`.
+- **Include `code` for physical bindings.** Bindings like `[KeyS]` match `event.code`, not `event.key`:
 
 ```ts
 const event = new KeyboardEvent('keydown', {
@@ -88,12 +90,12 @@ document.dispatchEvent(event)
 expect(event.defaultPrevented).toBe(true)
 ```
 
-- **Dispatch `keydown` before `keyup`.** Hotkeys with `eventType: 'keyup'` fire only for the release of a matching press they observed.
-- **Simulate key repeat.** Pass `repeat: true` to test `requireReset: true` chords. Repeats don't advance sequences, and a non-repeat `keydown` counts as a fresh press even without an intervening `keyup`.
+- **Dispatch `keydown` before `keyup`.** Hotkeys with `eventType: 'keyup'` only fire on the release of a matching press they observed.
+- **Simulate key repeat.** Pass `repeat: true` to test `requireReset: true` chords (repeats never advance sequences). A non-repeat `keydown` counts as a fresh press even without an intervening `keyup`.
 
-## Testing sequences and timeouts
+## Test sequences and timeouts
 
-Dispatch each step in order, and use fake timers to verify the sequence `timeout` (`1000` ms by default):
+Dispatch each step in order and use fake timers to test the sequence `timeout` (`1000` ms by default):
 
 ```ts
 vi.useFakeTimers()
@@ -107,9 +109,9 @@ try {
 }
 ```
 
-## Testing element targets and inputs
+## Test element targets and inputs
 
-To test a hotkey attached to an element, or to verify `ignoreInputs` inside an `<input>` or `<textarea>`, mount the component into `document.body`, focus the element, and dispatch the event on it with `bubbles: true`:
+To test element-attached hotkeys or `ignoreInputs` inside an `<input>` or `<textarea>`, mount into `document.body`, flush effects, focus the element, and dispatch the event directly on it with `bubbles: true`:
 
 ```ts
 const component = mount(SearchBox, { target: document.body })
@@ -124,3 +126,55 @@ try {
   unmount(component)
 }
 ```
+
+## Test lock keys
+
+Simulated DOMs such as `happy-dom` ignore `modifierCapsLock` in `KeyboardEvent` init options, and the key state tracker only reads trusted events. To test components using [`getKeyLockState`](./key-lock-state), define `isTrusted` and `getModifierState` on the test event before dispatching:
+
+```ts
+import { afterEach, expect, it } from 'vitest'
+import { flushSync, mount, unmount } from 'svelte'
+import { KeyStateTracker } from '@tanstack/svelte-hotkeys'
+import type { LockKey } from '@tanstack/svelte-hotkeys'
+import PasswordField from './PasswordField.svelte'
+
+let mounted: Record<string, unknown> | undefined
+
+afterEach(() => {
+  if (mounted) {
+    unmount(mounted)
+    mounted = undefined
+  }
+  KeyStateTracker.resetInstance()
+})
+
+function withLocks<TEvent extends Event>(
+  event: TEvent,
+  locks: Partial<Record<LockKey, boolean>>,
+): TEvent {
+  Object.defineProperty(event, 'isTrusted', { value: true })
+  Object.defineProperty(event, 'getModifierState', {
+    value: (key: string) => locks[key as LockKey] === true,
+  })
+  return event
+}
+
+it('warns when Caps Lock is on', () => {
+  mounted = mount(PasswordField, { target: document.body })
+  flushSync()
+
+  document.dispatchEvent(
+    withLocks(
+      new KeyboardEvent('keydown', { key: 'A', code: 'KeyA', bubbles: true }),
+      { CapsLock: true },
+    ),
+  )
+  flushSync()
+
+  expect(document.querySelector('[role="status"]')?.textContent).toBe(
+    'Caps Lock is on',
+  )
+})
+```
+
+Real browsers do not let scripts redefine `isTrusted`, so this helper is for simulated DOM unit tests only.

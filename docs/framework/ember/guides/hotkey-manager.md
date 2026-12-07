@@ -1,12 +1,12 @@
 ---
 title: Use the Hotkey Manager Outside Ember Components
 id: hotkey-manager
-description: Register hotkeys, read registrations, and activate scopes from code outside Ember components with the HotkeyManager behind the useHotkey helper.
+description: Register hotkeys, inspect registrations, activate scopes, match sequences standalone, and parse or validate hotkey strings outside Ember components.
 ---
 
-This is an advanced guide. Inside components, the `useHotkey` and `useHotkeys` helpers and the `onHotkey` and `onHotkeys` modifiers register hotkeys with the manager, follow tracked state, and unregister the hotkeys when they're removed. Use the manager directly only for code that runs outside components and for scopes.
+Inside Ember components, the `useHotkey` and `useHotkeys` helpers and the `onHotkey` and `onHotkeys` modifiers handle registration, cleanup, tracked updates, and `createHotkeysScope` defaults for you. Reach for `HotkeyManager` directly for code outside Ember components (such as a third-party chart, canvas library, or imperative modal wrapper) and for activating scopes.
 
-Every hotkey goes to one `HotkeyManager`, shared by the whole page. The manager attaches the keyboard listeners, matches key presses to hotkeys, tracks sequence progress, and decides which scopes are active. Get it with `getHotkeyManager()`:
+Every shortcut on the page shares a single `HotkeyManager` instance that owns the DOM event listeners, matches key presses, tracks sequence progress, and evaluates scopes. Access it with `getHotkeyManager()`:
 
 ```ts
 import { getHotkeyManager } from '@tanstack/ember-hotkeys'
@@ -16,25 +16,25 @@ const manager = getHotkeyManager()
 
 ## Register a hotkey
 
-`manager.register` takes the same hotkeys and options as the `useHotkey` helper, and returns a handle:
+`manager.register` accepts the same hotkeys and options as `useHotkey` and returns a handle you can update or unregister:
 
 ```ts
 const handle = manager.register('Mod+K', () => openCommandPalette())
 
-handle.setOptions({ enabled: false }) // Merges new options into the registration
-handle.callback = () => openSearch() // Replaces the callback
-handle.unregister() // Removes the hotkey
+handle.setOptions({ enabled: false }) // Merges updated options
+handle.callback = () => openSearch() // Updates callback in place
+handle.unregister() // Removes the registration
 ```
 
-A hotkey registered with the manager differs from one registered with a helper:
+Keep these differences from `useHotkey` in mind:
 
-- It stays registered until you call `unregister()`. Removing a template doesn't remove it.
-- `createHotkeysScope` defaults don't apply. It uses the built-in defaults.
-- Its hotkey and options are plain values, not tracked arguments. To change options later, call `handle.setOptions`.
-- During server rendering, `register` returns a handle that does nothing.
-- A `null` target, such as a `querySelector` result that found nothing, also returns a handle that does nothing. The handle doesn't wait for the element, so call `register` again once it exists. Omit `target` to listen on `document`. `register` treats `target: undefined` as omitted, so it listens on `document` too.
+- **Manual cleanup:** registrations stay active until you call `handle.unregister()`.
+- **No `createHotkeysScope` defaults:** registrations use built-in defaults and `'global'` unless you pass options or `scope` explicitly.
+- **Plain values:** hotkey and options are not autotracked. Call `handle.setOptions` to update options later.
+- **DOM targets only:** pass a DOM element, `document`, or `window`. A `null` target returns a no-op handle, while omitting `target` (or passing `undefined`) listens on `document`.
+- **SSR safe:** during server rendering (such as FastBoot), `register` returns a no-op handle.
 
-For example, code that sets up a chart library outside Ember can register the chart's hotkeys and return a function that removes them:
+For example, attaching shortcuts inside a vanilla chart plugin:
 
 ```ts
 import { getHotkeyManager } from '@tanstack/ember-hotkeys'
@@ -52,19 +52,17 @@ export function attachChartHotkeys(chart: Chart, element: HTMLElement) {
 
 ## Read registrations
 
-In a component, read registrations with `useHotkeyRegistrations`. See [List the hotkeys on screen](./cheat-sheet-ui-helpers#list-the-hotkeys-on-screen).
-
-Outside components, ask the manager:
+Inside components, subscribe with `useHotkeyRegistrations(this)` (see [Cheat Sheets & Command Palettes](./cheat-sheet-ui-helpers#list-the-hotkeys-on-screen)). Outside Ember components, query or subscribe to the manager directly:
 
 ```ts
-manager.getRegistrationCount() // How many hotkeys are registered
+manager.getRegistrationCount() // Total registered hotkeys
 manager.isRegistered('Mod+S') // Whether any registration matches
 manager.isRegistered('Escape', panelElement) // Whether one matches on that target
 ```
 
-`isRegistered` compares hotkeys the way [duplicate detection](./hotkeys#handle-duplicate-hotkeys) does, so `Meta+S` matches a `Mod+S` registration on macOS.
+`isRegistered` uses canonical matching just like [duplicate detection](./hotkeys#handle-duplicate-hotkeys), so `'Meta+S'` matches a `'Mod+S'` registration on macOS.
 
-`manager.registrations` is a store that holds every registration in a `Map`, keyed by id. It reads and subscribes like a [TanStack Store](https://tanstack.com/store), so it also works with TanStack Store's framework adapters. Subscribe to it to run code when registrations change:
+`manager.registrations` is a [TanStack Store](https://tanstack.com/store) holding a `Map` of registrations by ID:
 
 ```ts
 const subscription = manager.registrations.subscribe((registrations) => {
@@ -74,11 +72,11 @@ const subscription = manager.registrations.subscribe((registrations) => {
 subscription.unsubscribe()
 ```
 
-The store also updates each time a hotkey fires and each time a sequence advances, so keep subscribers fast. Registrations in the store include their callbacks. To get the view that `useHotkeyRegistrations` returns, without the callback, pass a registration to `toHotkeyRegistrationView`.
+Keep subscribers lightweight because this store updates whenever a hotkey fires or a sequence step advances. Raw registrations include `callback`; pass one to `toHotkeyRegistrationView` if you want the callback-free view shape returned by `useHotkeyRegistrations`.
 
 ## Activate a scope
 
-Ember has no provider, so the manager is how you turn scopes on and off. [Add defaults and scopes](../quick-start#add-defaults-and-scopes-optional) shows a component that activates a scope for as long as it exists. The same works for UI that Ember doesn't render, such as a dialog from another library. Activate the scope, and pass `scope` to the hotkeys that belong to it:
+Ember has no provider component, so `HotkeyManager` is how you activate and release scopes both inside components (paired with `registerDestructor`; see [Add defaults and scopes](../quick-start#add-defaults-and-scopes-optional)) and for non-Ember UI such as an imperative dialog library:
 
 ```ts
 const releaseScope = manager.activateScope('image-viewer', { exclusive: true })
@@ -86,28 +84,26 @@ const close = manager.register('Escape', () => viewer.close(), {
   scope: 'image-viewer',
 })
 
-// When the viewer closes
+// Clean up when the viewer closes
 close.unregister()
 releaseScope()
 ```
 
-`activateScope` returns a function that releases the scope. A scope stays active until every activation of it is released. `activateScope` takes these options:
+`activateScope` returns a release function, and a scope stays active until every activation of it is released. It accepts `exclusive` (`true` or `{ allow: [...] }`) and `parent` (to give it precedence over an ancestor scope, defaulting to `'global'`).
 
-- `exclusive` suspends every other scope, including `'global'`, while this scope is active. Pass `{ allow: ['global'] }` to keep the listed scopes working.
-- `parent` names the scope this one is nested in, so this scope takes precedence over it. The default is `'global'`.
+An exclusive scope suspends every other scope, including `'global'`, until it is released. Scopes nested in it stay active, and `{ allow: ['global'] }` keeps the listed scopes working too. When two active scopes share a hotkey, a nested scope beats its parent, and otherwise the most recently activated scope wins. The same order picks the exclusive scope when several are active, and only that scope's `allow` list applies.
 
 ### Read scope state
 
-`manager.isScopeActive(scope)` returns whether hotkeys in a scope can fire. To list which registered hotkeys are on, read each registration's `status`. See [List the hotkeys on screen](./cheat-sheet-ui-helpers#list-the-hotkeys-on-screen).
+Call `manager.isScopeActive(scope)` to check whether a scope can currently fire, or read the reactive `manager.scopes` store:
 
-`manager.scopes` is a store with these fields:
+- `active`: active scopes ordered lowest-to-highest precedence (`'global'` is always active and omitted here)
+- `exclusive`: currently controlling exclusive scope, or `null`
+- `allowed`: active scopes permitted by the exclusive scope
+- `suspended`: active scopes paused by an exclusive scope (may include `'global'`)
+- `characterKeysSuspended`: whether character-key shortcuts are suspended
 
-- `active` lists the activated scopes, lowest precedence first. `'global'` is always active, so it isn't listed.
-- `exclusive` is the exclusive scope that owns the keyboard, or `null`.
-- `allowed` lists the active scopes that the exclusive scope allows.
-- `suspended` lists the active scopes that can't fire because another scope is exclusive. It can include `'global'`.
-
-To read it in a component, pass the component to `useHotkeyScopesState`. Its `value` updates when scopes activate or release:
+Inside Ember components, subscribe to the same state with `useHotkeyScopesState(this)`:
 
 ```gts
 import Component from '@glimmer/component'
@@ -126,24 +122,24 @@ export default class KeyboardOwner extends Component {
 
 See the [Scopes example](../examples/scopes) for nested, exclusive, and allowed scopes activated this way.
 
-## Suspend character key shortcuts
+### Suspend character-key shortcuts
 
-Call `manager.suspendCharacterKeys()` to pause document-level hotkeys made only of keys that type a character, such as `K`, `?`, or `['G', 'H']`. Hotkeys with `Control`, `Alt`, or `Meta`, non-character keys such as `Escape`, and hotkeys targeted at an element keep working. Suspensions are counted like scope activations, so character key shortcuts stay suspended until every returned resume function runs:
+Call `manager.suspendCharacterKeys()` to pause document-level character-key shortcuts (`K`, `?`, `['G', 'H']`) until the returned resume function runs. Hotkeys with `Control`, `Alt`, or `Meta`, non-character keys such as `Escape`, and element-targeted hotkeys continue working:
 
 ```ts
 const resume = manager.suspendCharacterKeys()
 resume()
 ```
 
-Read `manager.scopes.state.characterKeysSuspended` to check whether character keys are suspended. Keep the returned resume function and call it when the user turns single-key shortcuts back on. See [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts).
+Suspensions are reference-counted like scope activations. Read `manager.scopes.state.characterKeysSuspended` (or `useHotkeyScopesState(this).value.characterKeysSuspended`) to inspect whether character keys are suspended. See [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts).
 
 ## Reset sequence progress
 
-`manager.resetSequenceProgress()` clears the steps the user has pressed in every sequence. Call it when an action in your app should cancel a sequence the user has started.
+Call `manager.resetSequenceProgress()` to clear partial progress on all active sequences (for example, when an external UI action cancels a pending command).
 
 ## Match a sequence on your own
 
-`createSequenceMatcher` matches one sequence against keyboard events you pass it, without registering anything with the manager. Use it in a keyboard listener you already own:
+To match a multi-step sequence inside your own `keydown` listener without registering on `HotkeyManager`, use `createSequenceMatcher`:
 
 ```ts
 import { createSequenceMatcher } from '@tanstack/ember-hotkeys'
@@ -155,10 +151,29 @@ document.addEventListener('keydown', (event) => {
 })
 ```
 
-The matcher tracks its own progress. `getProgress()` returns the number of steps matched so far, and `reset()` starts over. It doesn't skip text fields, prevent the browser's action, or check scopes, so handle those in your listener if you need them.
+The matcher tracks its own state via `getProgress()` and `reset()`. Standalone matchers do not check `ignoreInputs`, call `preventDefault()`, or evaluate scopes, so handle those in your listener if needed.
 
-## Testing
+## Core hotkey utilities
 
-To reset `HotkeyManager` and `KeyStateTracker` between tests and pin the platform, see [Testing](./testing).
+When building custom persistence, import/export flows, or validation outside components, `@tanstack/ember-hotkeys` re-exports the core string helpers:
 
-The [`HotkeyManager` reference](../../../reference/classes/HotkeyManager.md) lists every method.
+```ts
+import {
+  areHotkeysEqual,
+  normalizeHotkey,
+  parseHotkey,
+  validateHotkey,
+} from '@tanstack/ember-hotkeys'
+
+const parsed = parseHotkey('Mod+[KeyS]', 'mac')
+if (parsed.code !== undefined) {
+  console.log(parsed.code) // 'KeyS' (parsed.key is undefined)
+}
+const stored = normalizeHotkey(parsed, 'mac') // 'Mod+[KeyS]'
+```
+
+- **Normalize before saving:** `parseHotkey` resolves `Mod` for a specific platform (`meta: true` on macOS). Pass that same platform to `normalizeHotkey` to restore `'Mod+...'` before saving portable bindings. (Keep the original string if an explicit `Meta+S` must stay platform-specific.)
+- **Compare and narrow bindings:** `areHotkeysEqual(a, b)` checks semantic equality after resolving modifiers (`'Mod+S'` equals `'Meta+S'` on macOS). `isHotkeySequence` narrows a `Hotkey` to a sequence, and `simplifyHotkey` unwraps a one-step sequence into a chord.
+- **Validate untrusted strings:** `validateHotkey` checks syntax on strings loaded from storage or user input and returns `{ valid, errors, warnings }`, where each issue includes a machine-readable `reason` (such as `'unknown-modifier'`), the offending `part`, and the zero-based `step` index for sequences.
+
+For resetting singletons in unit tests, see [Testing](./testing). For the complete method list, see the [`HotkeyManager` reference](../../../reference/classes/HotkeyManager.md).

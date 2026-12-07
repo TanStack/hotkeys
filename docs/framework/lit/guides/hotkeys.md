@@ -1,17 +1,17 @@
 ---
 title: Register Hotkeys with @hotkey and HotkeyController in Lit
 id: hotkeys
-description: Register keyboard shortcuts in Lit with the @hotkey decorator and HotkeyController. Write chords and sequences, set options, turn hotkeys on and off, and listen on one element.
+description: Register keyboard shortcuts in Lit with the @hotkey decorator and HotkeyController. Write chords and sequences, configure options, toggle enabled state, target specific elements, and define platform overrides or alternates.
 ---
 
-The `@hotkey` decorator registers a keyboard shortcut for a method while its element is connected. `HotkeyController` does the same for any callback, and accepts a hotkey and options that change. Both take the same hotkeys and options. To register hotkeys outside Lit elements, use the [hotkey manager](./hotkey-manager).
+The `@hotkey` decorator registers a keyboard shortcut for a method while its element is connected, and `HotkeyController` does the same for any callback with reactive hotkeys or options. Both accept chords, sequences, and the same set of options. To register shortcuts or activate scopes outside Lit elements, see [Hotkey Manager](./hotkey-manager).
 
 ## Chords and sequences
 
-A hotkey is one of these kinds:
+Every hotkey is either a single chord or a multi-step sequence:
 
-- A **chord** is keys pressed together, such as `'Mod+S'`, or a single key, such as `'Escape'`.
-- A **sequence** is chords pressed one after another, such as `['G', 'H']`. Write it as an array of chords.
+- **Chord:** keys pressed together (`'Mod+S'`) or a single key (`'Escape'`).
+- **Sequence:** chords pressed one after another (`['G', 'H']`), written as an array.
 
 ```ts
 @hotkey('Mod+K') // Mod and K together
@@ -21,11 +21,11 @@ openSearch() {}
 goHome() {}
 ```
 
-Every decorator, controller, and option in this guide accepts both kinds, and most examples use chords. [Sequences](./sequences) covers how sequences match, the time allowed between steps, and sequences that start with the same chord.
+Every decorator, controller, and option in this guide works with both. For sequence-specific behavior such as timeouts and shared prefixes, see [Sequences](./sequences).
 
 ## Register a hotkey
 
-Decorate the method that handles the hotkey with `@hotkey`:
+Decorate the method that handles the shortcut with `@hotkey`:
 
 ```ts
 import { LitElement, html } from 'lit'
@@ -45,9 +45,11 @@ class MyEditor extends LitElement {
 }
 ```
 
-The method receives the `KeyboardEvent` and a context object. Type the context to match the hotkey, `HotkeyChordCallbackContext` for a chord:
+Callbacks receive the DOM `KeyboardEvent` and a `context` object describing the matched binding. Type `context` to match the hotkey (`HotkeyChordCallbackContext` for a chord):
 
 ```ts
+import type { HotkeyChordCallbackContext } from '@tanstack/lit-hotkeys'
+
 @hotkey('Mod+S')
 save(event: KeyboardEvent, context: HotkeyChordCallbackContext) {
   console.log(context.hotkey) // 'Mod+S'
@@ -55,9 +57,9 @@ save(event: KeyboardEvent, context: HotkeyChordCallbackContext) {
 }
 ```
 
-The method runs with the element as `this`, so it reads the element's current properties. The decorator looks the method up each time the hotkey fires, so a subclass that overrides it runs the override. When the subclass also puts `@hotkey` on the override, the subclass's hotkeys replace the parent's for that method: `@hotkey('K')` on both registers K once, and `@hotkey('J')` on the override moves the method from K to J. To keep K and add J, put both on the override. `@hotkey` works with standard and legacy decorators. With standard decorators, it also works on `#private` methods.
+The method runs with the element as `this`, so it always reads the element's current properties. `@hotkey` looks up the method on every press, so a subclass that overrides it runs the override. When a subclass also decorates the override with `@hotkey`, the subclass's decorators replace the parent's for that method (`@hotkey('K')` on both registers `K` once, and `@hotkey('J')` on the override moves the method from `K` to `J`; to keep `K` and add `J`, apply both decorators on the override). `@hotkey` supports both standard and legacy decorators, including `#private` methods with standard decorators.
 
-Decorator arguments are fixed when the class is defined. When the hotkey or its options change, use `HotkeyController` and pass them as functions. The controller reads them when the element connects and after each update. When only the options change, it updates the existing registration. When the hotkey or its `target` changes, it replaces the registration:
+Because decorator arguments are fixed when the class is defined, use `HotkeyController` whenever the hotkey or options change at runtime. Pass getter functions so the controller re-reads them on connection and after each host update. Updating options edits the existing registration in place, while changing the hotkey or `target` cleanly replaces it:
 
 ```ts
 import { LitElement, html } from 'lit'
@@ -87,19 +89,17 @@ class MyEditor extends LitElement {
 }
 ```
 
-Keep the values the functions read in reactive properties, so a change triggers an update. A controller callback receives `HotkeyCallbackContext`, which can belong to either kind of hotkey, so check `context.kind` before reading `context.parsedChord`.
-
-That makes it straightforward to register a hotkey the user chose, such as one from the [hotkey recorder](./custom-hotkey-recording). To let users change hotkeys across your app and save their choices, see [App Hotkeys](./app-hotkeys).
+Keep any values read by controller getters in `@property` or `@state` fields so changes trigger a host update. When a `HotkeyController` accepts a dynamic `Hotkey` whose kind may be a chord or sequence, check `context.kind` before reading `context.parsedChord`. That makes wiring dynamic bindings from user settings or [App (Global) Hotkeys](./app-hotkeys) straightforward.
 
 ### Optional hotkeys
 
-A hotkey of `undefined`, `null`, or `''` registers nothing in `HotkeyController`, so an element can take an optional shortcut. The `@hotkey` decorator always needs a hotkey. When the hotkey changes to one of these values, its registration is removed. When it changes back to a hotkey, it registers again. Hints for no hotkey are hidden.
+Passing `undefined`, `null`, or `''` to `HotkeyController` registers nothing, which works well for elements with optional shortcut properties. (The `@hotkey` decorator always requires a hotkey.) Switching to a falsy value unregisters the hotkey and hides any hints; passing a valid hotkey later registers it again.
 
-To keep a hotkey registered, and listed in devtools and cheat sheets, but stop it from firing, set `enabled: false` instead.
+If you want a paused shortcut to stay visible in devtools and cheat sheets, keep the hotkey defined and pass `enabled: false` instead.
 
-### Write a chord as a string or an object
+## Write a chord as a string or an object
 
-Write most chords as strings. Your editor autocompletes them, and TypeScript rejects a string that isn't a valid chord:
+Most chords are written as strings, which gives you editor autocomplete and compile-time checks for typos, modifier order, and ambiguous `Shift` combinations:
 
 ```ts
 @hotkey('Escape')
@@ -108,19 +108,22 @@ close() {}
 @hotkey('Mod+S') // Command+S on macOS, Control+S elsewhere
 save() {}
 
-@hotkey('Mod+Alt+Shift+K') // Modifiers in order: Mod or Control, Alt, Shift, Meta
+@hotkey('Mod+Alt+Shift+K') // Order: Mod or Control, Alt, Shift, Meta
 openCommandLog() {}
 
-@hotkey('[KeyW]') // The W position, whatever the layout types there
+@hotkey('[KeyW]') // Physical W position, regardless of layout
 moveUp() {}
 
-@hotkey('Shift+Mod+S') // Type error: Mod comes first
+@hotkey('Shift+Mod+S') // Type error: Mod must come first
 saveAs() {}
+
+@hotkey('Mod+Meta+S') // Type error: Mod already maps to Meta on macOS
+saveCopy() {}
 ```
 
-TypeScript accepts the printable keys of a US QWERTY keyboard. To bind a key that other layouts type, such as `Ö` or `§`, register those layouts. See [Keyboard Layouts](./keyboard-layouts).
+Strings type-check against US QWERTY keys by default. To type-check layout-specific characters such as `Ö` or `§`, see [Keyboard Layouts](./keyboard-layouts). For why physical codes like `[KeyW]` use brackets, see [Key Matching & Layouts](../../../guides/key-matching-and-layouts.md#logical-characters-vs-physical-key-positions).
 
-To build a chord from data, such as a form with a checkbox for each modifier, write it as a `RawHotkeyChord` object:
+When building a binding from UI state (such as checkboxes for modifiers), pass a `RawHotkeyChord` object instead of concatenating strings:
 
 ```ts
 @hotkey({ key: 'S', mod: true, shift: true }) // Same as 'Mod+Shift+S'
@@ -131,119 +134,51 @@ moveUp() {}
 
 private actionHotkey = new HotkeyController(
   this,
-  () => ({ key: this.binding.key, mod: this.binding.mod, shift: this.binding.shift }),
+  () => ({
+    key: this.binding.key,
+    mod: this.binding.mod,
+    shift: this.binding.shift,
+  }),
   () => this.runAction(),
 )
 ```
 
-Sequence steps can be strings, objects, or a mix:
-
-```ts
-@hotkey(['G', { key: 'H', shift: true }])
-goToHistory() {}
-```
-
-Every chord and sequence step registers as a string, so `context.hotkey` shows `'Mod+Shift+S'` for the first object above. [Match a key's position instead](../../../guides/sensible-defaults.md#match-a-keys-position-instead) explains codes such as `[KeyW]`.
-
-### Give each platform its own hotkey
-
-`Mod` covers a shortcut that differs only by the Command or Control key. When platforms use different keys for one action, pass an object keyed by platform:
-
-```ts
-@hotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' })
-redo() {}
-
-@hotkey({ default: null, mac: 'Mod+,' }) // macOS only
-openPreferences() {}
-
-@hotkey({ default: 'F3', mac: 'Mod+G' })
-findNext() {}
-```
-
-- Give a `default` and name only the platforms that differ: `mac`, `windows`, or `linux`. An object without a `default` is a type error. So is any other key, such as `macos`.
-- `null` leaves a platform without that hotkey. Nothing registers there, unless the object lists [alternates](#add-more-hotkeys-for-one-action) for the platform.
-- Each entry is a chord or a sequence, so an array inside the object is still a sequence.
-
-The entry is chosen by the same platform that resolves `Mod`. `context.hotkey` reports the entry that registered. The [devtools](../../../devtools) list the entry of each platform. The [display formatters](./formatting-display) accept the same object and format the entry for their platform. To read the entry yourself, call `resolvePlatformHotkey(hotkey, platform)`.
-
-### Add more hotkeys for one action
-
-To fire one callback from more than one hotkey, list the others in `alternates`:
-
-```ts
-@hotkey({ default: 'Space', alternates: ['K', 'MediaPlayPause'] })
-togglePlay() {}
-
-@hotkey({ default: 'Mod+K', alternates: ['/', ['G', 'S']] })
-openSearch() {}
-
-@hotkey({
-  default: 'Mod+Y',
-  mac: 'Mod+Shift+Z',
-  alternates: [{ default: 'Mod+Shift+Z', mac: null }], // not on macOS
-})
-redo() {}
-```
-
-- Every alternate that has a hotkey on the platform is active together with the first hotkey. Options such as `enabled` and `target` apply to all of them.
-- An alternate is a chord, a sequence, or an object with a `default` and platforms. The object resolves the same way as the first hotkey. An alternate can't have `alternates` of its own.
-- An array in the list is a sequence. `alternates: ['G', 'P']` is two alternates, G or P. `alternates: [['G', 'P']]` is one alternate, G then P.
-- When the hotkeys mix chords and sequences, the callback's `context` can be either kind, so check `context.kind`. Both `requireReset` and `timeout` are then accepted, and each applies to the hotkeys of its kind.
-- An alternate equal to the first hotkey on a platform registers once.
-
-`context.hotkey` reports the hotkey that fired. The [display formatters](./formatting-display) show the first hotkey, or every hotkey when you pass `alternatesSeparator`, such as `' or '`. The `aria-keyshortcuts` formatter lists every chord. To read the hotkeys yourself, call `resolveHotkeys(hotkey, platform)`, which returns every hotkey for the platform with the one labels show first. `resolveHotkeyAlternates(hotkey, platform)` returns the ones after it, such as for keycaps next to a label. Each hotkey that registers is its own registration, so the [devtools](../../../devtools) show one row for each and mark the rows after the first as alternates.
+Sequence steps accept strings, objects, or a mix of both (`['G', { key: 'H', shift: true }]`). Internally, objects normalize to canonical strings, so `context.hotkey` and devtools report `'Mod+Shift+S'` for `{ key: 'S', mod: true, shift: true }`.
 
 ## Hotkey options
 
-Pass options as the decorator's second argument, or the controller's fourth:
+Pass an options object as the second argument to `@hotkey`, or as the fourth argument (or getter) to `HotkeyController`:
 
 ```ts
-// Submit with Enter, even while focus is in a text field
+// Submit with Enter even while focused inside a text input
 @hotkey('Enter', { ignoreInputs: false })
 submit() {}
 ```
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `enabled` | `true` | Whether the hotkey responds to key presses. See [Enable and disable hotkeys](#enable-and-disable-hotkeys). |
-| `target` | `document` | Where the hotkey listens. See [Hotkey targets](#hotkey-targets). |
-| `preventDefault` | `true` | Stops the browser's own action, such as the Save dialog for `Mod+S`. `'always'` also stops it while the hotkey can't fire. |
-| `stopPropagation` | `true` | Stops the key press from reaching other listeners |
-| `ignoreInputs` | `'auto'` | Skips key presses that type in a text field or operate a focused control. See [Typing in inputs does not trigger shortcuts](../../../guides/sensible-defaults.md#typing-in-inputs-does-not-trigger-shortcuts). |
-| `ignoreDefaultPrevented` | `false` | Skips a key press that another listener already handled with `preventDefault()`, such as a component library's dialog closing on Escape. See [Component libraries that handle the same keys](../../../guides/sensible-defaults.md#component-libraries-that-handle-the-same-keys). |
-| `eventType` | `'keydown'` | Fires on `'keydown'` or `'keyup'` |
-| `capture` | `false` | Runs before the keyboard handlers of elements inside the target. See [Hotkeys run after the page's own handlers](../../../guides/sensible-defaults.md#hotkeys-run-after-the-pages-own-handlers). |
-| `requireReset` | `false` | Chords only. Fires once per press instead of again on each automatic repeat while the key is held. |
+| `enabled` | `true` | Whether the hotkey fires. Accepts a boolean or a getter function. |
+| `target` | `document` | Element, `document`, or `window` where the hotkey listens. |
+| `preventDefault` | `true` | Prevents the browser's default action. `'always'` keeps blocking while disabled or suspended. |
+| `stopPropagation` | `true` | Stops the event from reaching outer listeners. |
+| `ignoreInputs` | `'auto'` | Protects text fields and interactive controls. See [Inputs & Browser Behavior](../../../guides/inputs-and-browser-defaults.md). |
+| `ignoreDefaultPrevented` | `false` | Skips events already prevented by another listener. See [UI Libraries & Overlays](../../../guides/ui-libraries-and-overlays.md). |
+| `eventType` | `'keydown'` | Fires on `'keydown'` or `'keyup'`. |
+| `capture` | `false` | Runs in the capture phase before widget handlers inside `target`. |
+| `requireReset` | `false` | Chords only. Fires once per press instead of repeating while held. |
 | `timeout` | `1000` | Sequences only. Milliseconds allowed between steps. |
-| `conflictBehavior` | `'warn'` | What happens when the same hotkey is already registered. See [Handle duplicate hotkeys](#handle-duplicate-hotkeys). |
-| `scope` | `'global'` | The scope the hotkey belongs to. See [Add scopes](../quick-start#add-scopes-optional). |
-| `platform` | Detected | The platform that decides what `Mod` means: `'mac'`, `'windows'`, or `'linux'`. Useful in tests. |
-| `meta` | None | A name, a description, and a group. See [Describe hotkeys with `meta`](#describe-hotkeys-with-meta). |
+| `conflictBehavior` | `'warn'` | How duplicate registrations are handled (`'warn'`, `'error'`, or `'allow'`). |
+| `scope` | `'global'` | The [scope](./hotkey-manager#activate-a-scope) this hotkey belongs to. |
+| `platform` | Detected | Override `'mac'`, `'windows'`, or `'linux'` for `Mod` resolution (useful in tests and SSR). |
+| `meta` | None | Arbitrary metadata (`name`, `description`, `group`, or custom fields). See [Attach custom metadata with `meta`](#attach-custom-metadata-with-meta). |
 
-The defaults suit most hotkeys. [Sensible Defaults](../../../guides/sensible-defaults.md) explains why each one was chosen and when to change it. The [`HotkeyControllerOptions` reference](../reference/type-aliases/HotkeyControllerOptions.md) lists the types.
+See [Sensible Defaults](../../../guides/sensible-defaults.md) for why each default behaves the way it does, and [`HotkeyControllerOptions`](../reference/type-aliases/HotkeyControllerOptions.md) for full type definitions. TypeScript enforces `requireReset` (chords only) and `timeout` (sequences only) per `@hotkey` or `HotkeyController` call; if a hotkey's kind is only known at runtime, only shared options are accepted.
 
-Lit has no provider for app-wide defaults, so pass options to each hotkey. To give several hotkeys the same options, share an options object. See [Share options](#share-options).
-
-### Chord and sequence options
-
-Most options apply to both kinds of hotkey. `requireReset` applies only to chords, and `timeout` only to sequences. The decorator's option types follow the hotkey you pass, so TypeScript rejects options for the other kind:
-
-```ts
-@hotkey('Escape', { requireReset: true }) // OK
-close() {}
-
-@hotkey(['G', 'G'], { timeout: 500 }) // OK
-scrollToTop() {}
-
-@hotkey('Escape', { timeout: 500 }) // Type error
-cancel() {}
-```
-
-When the kind isn't known until runtime, such as a `Hotkey` loaded from settings, the decorator accepts only the options that both kinds share.
+Lit has no provider component for app-wide defaults, so pass options to each hotkey or reuse a shared options object (see [Share options across hotkeys](#share-options-across-hotkeys)).
 
 ## Register multiple hotkeys
 
-Decorate one method for each hotkey. Each decorator registers its own hotkey:
+Decorate one method for each hotkey on the element:
 
 ```ts
 @customElement('my-editor')
@@ -264,14 +199,13 @@ class MyEditor extends LitElement {
 
 Chords and sequences can sit side by side on the same element.
 
-### Share options
+### Share options across hotkeys
 
-Keep options that several hotkeys share in one object. Pass it to each hotkey, or spread it to add more options:
+Keep options shared by several hotkeys in one typed object and pass or spread it on each hotkey:
 
 ```ts
 import type { HotkeyControllerChordOptions } from '@tanstack/lit-hotkeys'
 
-// The formatting hotkeys toggle, so each fires once per press
 const toggle: HotkeyControllerChordOptions = { requireReset: true }
 
 @customElement('my-editor')
@@ -287,11 +221,9 @@ class MyEditor extends LitElement {
 }
 ```
 
-### Build the list from data
+### Build hotkeys from dynamic data
 
-Each decorator and controller registers one hotkey, and Lit has no API for a list whose length changes. When the list is known when the element is created, create one `HotkeyController` for each item in the constructor.
-
-To add an item later, create its controller then. It registers right away while the element is connected. To remove an item, call its controller's `dispose()`, which unregisters the hotkey and removes the controller from the element. Lit's `removeController` alone leaves the hotkey registered, even after the element disconnects:
+Each decorator and `HotkeyController` registers one hotkey. When the list of shortcuts changes at runtime, manage a map of `HotkeyController` instances. Creating a controller on a connected element registers it immediately; removing one requires calling `controller.dispose()`, which unregisters the hotkey and removes the controller from the host (Lit's `removeController` alone leaves the registration active):
 
 ```ts
 import { LitElement } from 'lit'
@@ -303,9 +235,9 @@ import type { Hotkey } from '@tanstack/lit-hotkeys'
 class ToolPalette extends LitElement {
   private tools = new Map<string, HotkeyController>()
 
-  addTool(id: string, hotkey: Hotkey, run: () => void) {
+  addTool(id: string, binding: Hotkey, run: () => void) {
     this.removeTool(id)
-    this.tools.set(id, new HotkeyController(this, hotkey, run))
+    this.tools.set(id, new HotkeyController(this, binding, run))
   }
 
   removeTool(id: string) {
@@ -315,58 +247,62 @@ class ToolPalette extends LitElement {
 }
 ```
 
-The other Lit controllers, such as `HotkeyHintController` and `HotkeyRecorderController`, have `dispose()` too.
+Every Lit controller in `@tanstack/lit-hotkeys` provides `dispose()` for early cleanup.
 
 ## Enable and disable hotkeys
 
-A hotkey is on while its element is connected. Most hotkeys need no other on and off logic, so put each one on the element it belongs to:
+When a shortcut belongs to conditional UI like a dialog, register it on that element so connecting and disconnecting handle registration automatically.
+
+When the element stays connected and the shortcut depends on state, pass `enabled` from a `HotkeyController` options getter:
 
 ```ts
-@customElement('settings-dialog')
-class SettingsDialog extends LitElement {
-  // Registered only while the dialog is connected
-  @hotkey('Escape')
-  close() {
-    this.dispatchEvent(new CustomEvent('close'))
-  }
+private saveHotkey = new HotkeyController(
+  this,
+  'Mod+S',
+  () => this.save(),
+  () => ({ enabled: this.hasUnsavedChanges }),
+)
+```
 
-  render() {
-    return html`<div role="dialog">...</div>`
-  }
+Toggling `enabled` keeps the hotkey registered and visible in devtools without tearing down listeners.
+
+### Reading external state with an `enabled` getter
+
+If the condition lives outside Lit (such as an imperative editor instance), `enabled` also accepts a function that runs on each keypress, so it works with `@hotkey` too:
+
+```ts
+@hotkey('Mod+B', { enabled: () => editor.hasFocus() })
+toggleBold() {
+  editor.toggleBold()
 }
 ```
 
-`enabled` also takes a function, read each time a key is pressed, for state that lives outside your framework, such as `enabled: () => editor.hasFocus()`. A `keydown` hotkey whose function turns true during a key press doesn't fire on that press, as with `enabled: true` set then; a `keyup` chord still fires on that press's release, to end a mode. A function that throws counts as `false`. Lists that show `status`, such as a cheat sheet, show the function's result as of their last update. Keep the function cheap, because it runs on every key press.
+Keep getters cheap since they run on every keypress. A getter that throws is treated as `false`. If a getter flips from `false` to `true` during a keypress, a `keydown` hotkey skips that press (while a `keyup` chord still fires on release). Note that UI lists showing `status` reflect the getter's result from their last update.
 
-For a condition that doesn't match an element, pass `enabled` from a `HotkeyController` options function:
+### Blocking browser defaults while disabled
 
-```ts
-private saveHotkey = new HotkeyController(this, 'Mod+S', () => this.save(), () => ({
-  enabled: this.hasUnsavedChanges,
-}))
-```
-
-A disabled hotkey stays registered, and changing `enabled` doesn't register it again. While disabled, it ignores key presses, so pressing `Mod+S` opens the browser's Save dialog. To keep the dialog closed, set `preventDefault: 'always'`:
+While a hotkey is disabled or its scope is suspended, it hands the key back to the browser by default, so pressing `Mod+S` opens the browser's Save Page dialog. Set `preventDefault: 'always'` to keep blocking the browser action even while disabled:
 
 ```ts
-private saveHotkey = new HotkeyController(this, 'Mod+S', () => this.save(), () => ({
-  enabled: this.hasUnsavedChanges,
-  preventDefault: 'always',
-}))
+private saveHotkey = new HotkeyController(
+  this,
+  'Mod+S',
+  () => this.save(),
+  () => ({
+    enabled: this.hasUnsavedChanges,
+    preventDefault: 'always',
+  }),
+)
 ```
 
-With `'always'`, a hotkey that can't fire, because it's disabled or its scope is inactive or suspended, still prevents the browser's action. It doesn't stop propagation, and when another hotkey handles the key, that hotkey's options apply instead. Sequences treat `'always'` as `true`. To apply it to several hotkeys, put it in a [shared options object](#share-options). We recommend it for most hotkeys, but not for hotkeys you turn off to hand the key back to the browser, such as `Mod+C` or `Tab`. See [Hotkeys that can't fire leave the key alone](../../../guides/sensible-defaults.md#hotkeys-that-cant-fire-leave-the-key-alone).
-
-`enabled` works the same way for sequences. A disabled sequence ignores its steps.
+Avoid `'always'` on clipboard/editing chords (`Mod+C`, `Mod+Z`), single-key accessibility shortcuts, and `Tab`. See [Hotkeys that cannot fire leave the key alone](../../../guides/inputs-and-browser-defaults.md#hotkeys-that-cannot-fire-leave-the-key-alone).
 
 > [!NOTE]
-> Single-key hotkeys, such as `K`, need a setting that lets users turn them off. Pass that setting as `enabled`. See [Single-key shortcuts need an off switch](../../../guides/sensible-defaults.md#single-key-shortcuts-need-an-off-switch).
-
-When a group of hotkeys turns on and off together, put them in a scope instead of passing `enabled` to each one. A scope can turn off the hotkeys in a tab panel that stays connected, or suspend the rest of the page while a dialog is open. See [Add scopes](../quick-start#add-scopes-optional).
+> To toggle a group of shortcuts together, use [scopes](./hotkey-manager#activate-a-scope) instead of threading `enabled` through every controller. For single-key shortcuts like `K`, remember WCAG 2.1.4 requires a way to disable or remap them (see [Accessibility](./accessibility)).
 
 ## Hotkey targets
 
-A hotkey listens on `document` by default, so it works wherever focus is on the page. Set `target` to an element, `document`, or `window` to listen somewhere else. For an element the hotkey's element renders, pass the options as a function on a `HotkeyController`:
+Hotkeys listen on `document` by default. Pass a DOM element, `document`, or `window` as `target` to limit a shortcut to one area of the page. For an element inside your shadow DOM, read a Lit ref inside a `HotkeyController` options getter:
 
 ```ts
 import { LitElement, html } from 'lit'
@@ -378,10 +314,13 @@ import { HotkeyController } from '@tanstack/lit-hotkeys'
 class MyPanel extends LitElement {
   private panel = createRef<HTMLDivElement>()
 
-  // Fires only while the panel, or something inside it, has focus
-  private closeHotkey = new HotkeyController(this, 'Escape', () => this.closePanel(), () => ({
-    target: this.panel.value,
-  }))
+  // Fires only while the panel or a descendant has focus
+  private closeHotkey = new HotkeyController(
+    this,
+    'Escape',
+    () => this.closePanel(),
+    () => ({ target: this.panel.value }),
+  )
 
   render() {
     return html`<div ${ref(this.panel)} tabindex="0">Panel content</div>`
@@ -389,41 +328,94 @@ class MyPanel extends LitElement {
 }
 ```
 
-A `null` or `undefined` target waits until the element renders. Only an omitted `target` listens on `document`. Set `target: document` to choose it explicitly.
-
-The controller reads the options function when its element connects and after each of its element's updates. Render the target in the controller's own element, as above, so each render that adds or replaces the target also updates the hotkey.
-
-When another element renders the target, such as a child that shows it from its own state, the controller's element doesn't update, so the hotkey keeps the old target or none. Either keep the element in a reactive property, for example set from an event the child dispatches, or call `this.requestUpdate()` on the controller's element after the target changes. Another option is to register the hotkey in the child, with its own `HotkeyController`.
-
 > [!NOTE]
-> An element receives key presses only while it, or something inside it, has focus. Give it a `tabindex` if it isn't focusable already.
+> An element only receives key events while it or a descendant has focus. Add `tabindex="0"` if the container is not natively focusable.
 
-While focus is inside the element, its hotkeys run before hotkeys on `document`. With the default `stopPropagation: true`, a `document` hotkey for the same key doesn't run at all. A sequence with a target advances only on key presses inside the target.
+Passing `null` or `undefined` registers nothing until an element exists. Only omitting `target` (or passing `document` explicitly) listens on `document`.
 
-### A target is not a scope
+When focus is inside a targeted element (including inside a Lit shadow root), its hotkeys run before `document` hotkeys. With the default `stopPropagation: true`, a matching `document` hotkey for the same key will not fire. Sequences with a `target` advance only on key presses inside that element.
 
-A target and a scope both limit when a hotkey works, in different ways:
+### Elements rendered outside the host
 
-- A target decides which key presses the hotkey receives, based on where focus is.
-- A scope decides whether the hotkey is on, based on which parts of your app are active, such as an open dialog. Focus doesn't matter.
+`HotkeyController` re-reads its options getter when its host connects and after each update of its own host element. That means `createRef()` works when the target element renders inside the same Lit element, but misses a target rendered conditionally inside another element whose updates do not re-render the host.
 
-Use a target for hotkeys that belong to a focusable element, such as a list or a code editor. Use a scope for hotkeys that belong to a part of your app, whether or not it has focus. A hotkey can have both. See [Add scopes](../quick-start#add-scopes-optional).
+When another element owns the target, store that element in a reactive `@state()` property (updated via a custom event or callback when the target mounts or unmounts), call `this.requestUpdate()` when it changes, or register the `HotkeyController` directly inside the child element that renders the target.
+
+### Target vs. scope
+
+Both limit when a hotkey fires, using different signals:
+
+- **`target`** filters by DOM focus (which element received the event).
+- **`scope`** filters by UI state (which [scopes](./hotkey-manager#activate-a-scope) are active regardless of focus).
+
+A single hotkey can use both together.
+
+## Platform-specific hotkeys and alternates
+
+### Give each platform its own hotkey
+
+`Mod` handles shortcuts that only differ between Command and Control. When operating systems expect completely different keys for the same action (like Redo or Find Next), pass an object with `default` and any platform overrides (`mac`, `windows`, `linux`):
+
+```ts
+@hotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' })
+redo() {}
+
+@hotkey({ default: null, mac: 'Mod+,' }) // macOS only
+openPreferences() {}
+
+@hotkey({ default: 'F3', mac: 'Mod+G' })
+findNext() {}
+```
+
+- `default` is required, and unknown platform keys (such as `macos`) are type errors.
+- Passing `null` leaves that platform without a hotkey unless `alternates` supplies one.
+- Each entry can be a chord or a sequence.
+
+The active entry is chosen using the same platform that resolves `Mod`, and `context.hotkey` reports the resolved entry. [Formatting & Display](./formatting-display) accepts the same object and formats the current platform's binding. To resolve an entry manually, call `resolvePlatformHotkey(hotkey, platform)`.
+
+### Add more hotkeys for one action
+
+To trigger one callback from multiple shortcuts, pass an `alternates` list alongside `default`:
+
+```ts
+@hotkey({ default: 'Space', alternates: ['K', 'MediaPlayPause'] })
+togglePlay() {}
+
+@hotkey({ default: 'Mod+K', alternates: ['/', ['G', 'S']] })
+openSearch() {}
+
+@hotkey({
+  default: 'Mod+Y',
+  mac: 'Mod+Shift+Z',
+  alternates: [{ default: 'Mod+Shift+Z', mac: null }], // Secondary redo on Windows/Linux
+})
+redo() {}
+```
+
+Every resolved alternate is active alongside the primary hotkey and shares its options (`enabled`, `target`, `scope`, `meta`). Keep these rules in mind:
+
+- Each alternate can be a chord, a sequence, or a platform object (without nested `alternates`).
+- An array inside `alternates` is a sequence: `alternates: ['G', 'P']` adds two single-key alternates, while `alternates: [['G', 'P']]` adds one `G` then `P` sequence.
+- If the bindings mix chords and sequences, check `context.kind` inside the callback; both `requireReset` and `timeout` are accepted and apply to their respective kind.
+- An alternate identical to the primary hotkey on the current platform registers only once.
+
+In UI labels, `FormatForDisplayController` shows the primary hotkey by default, or all of them when you pass `alternatesSeparator` (such as `' or '`), while `FormatForAriaController` lists every chord. Each registered hotkey appears as its own row in devtools, with alternates badged. To inspect the resolved list in code, call `resolveHotkeys(hotkey, platform)` or `resolveHotkeyAlternates(hotkey, platform)`.
 
 ## Handle duplicate hotkeys
 
-Registering a hotkey that already exists on the same target, in the same scope, and for the same event type logs a warning in development, and both callbacks run. Set `conflictBehavior` to change that:
+Registering the same canonical binding on the same target, scope, and `eventType` logs a console warning in development and runs both callbacks (`Mod+S` and `Meta+S` are identical on macOS). Change this with `conflictBehavior`:
 
-- `'warn'` (default) logs a warning in development and keeps both registrations.
-- `'error'` throws an error.
-- `'allow'` keeps both without a warning.
+- `'warn'` (default): logs a development warning and keeps both registrations
+- `'error'`: throws an error
+- `'allow'`: keeps both silently
 
-The comparison resolves modifiers first, so `Mod+S` and `Meta+S` are duplicates on macOS. Two sequences are duplicates when all their steps match. Sequences that only start with the same chord, such as `['G', 'H']` and `['G', 'S']`, are not duplicates.
+Two sequences conflict only when all steps match (`['G', 'H']` and `['G', 'S']` do not). Registrations in different [scopes](./hotkey-manager#activate-a-scope) never conflict either; when both scopes are active, the higher-precedence scope handles overlapping chords and sequences that complete in both.
 
-The same hotkey in two different scopes is not a duplicate either. When both scopes are active, the scope with higher precedence handles overlapping chords and a sequence that completes in both. Sequences in both scopes still advance, so a dialog's `['G', 'G']` doesn't stop a page's `['G', 'I']`.
+## Attach custom metadata with `meta`
 
-## Describe hotkeys with `meta`
+`meta` lets you store arbitrary metadata alongside any hotkey registration for later use, whether that is rendering a [cheat sheet or command palette](./cheat-sheet-ui-helpers), driving analytics, attaching icons, or tagging shortcuts for custom UI. It has no effect on key matching, and appears in devtools and registration lists (`HotkeyRegistrationsController` and `AppHotkeysController`).
 
-Give a hotkey a name, a description, and a group with `meta`:
+Out of the box, `HotkeyMeta` includes optional `name`, `description`, and `group` properties:
 
 ```ts
 @hotkey('Mod+S', {
@@ -432,4 +424,36 @@ Give a hotkey a name, a description, and a group with `meta`:
 save() {}
 ```
 
-`meta` doesn't change how a hotkey behaves. It appears in devtools and feeds UI lists such as help dialogs. See [Cheat Sheets](./cheat-sheet-ui-helpers).
+### Extending `meta` with custom properties
+
+The main power of `meta` is adding your own strongly typed fields via TypeScript declaration merging. Augment `HotkeyMeta` on `@tanstack/lit-hotkeys` anywhere in your project:
+
+```ts
+// hotkeys-meta.d.ts (or any TypeScript file in your project)
+declare module '@tanstack/lit-hotkeys' {
+  interface HotkeyMeta {
+    icon?: string
+    category?: 'navigation' | 'editing' | 'view'
+    analyticsId?: string
+    hidden?: boolean
+  }
+}
+```
+
+Once declared, your custom properties are type-checked and autocompleted everywhere `meta` is accepted or read, including `@hotkey`, `HotkeyController`, `defineAppHotkeys`, `HotkeyRegistrationsController`, and `AppHotkeysController`:
+
+```ts
+@hotkey('Mod+S', {
+  meta: {
+    name: 'Save',
+    icon: 'save',
+    category: 'editing',
+    analyticsId: 'doc.save',
+  },
+})
+save() {}
+```
+
+Augment the adapter package you import from (`@tanstack/lit-hotkeys`), not `@tanstack/hotkeys` directly, so package managers like pnpm resolve the module reliably. Keep `meta` fields primitive (`string`, `number`, `boolean`) so reactive lists re-render cleanly whenever a field changes.
+
+To build help dialogs, grouped shortcut lists, or command palettes from `meta`, see [Cheat Sheets & Command Palettes](./cheat-sheet-ui-helpers).

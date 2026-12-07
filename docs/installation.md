@@ -21,76 +21,84 @@ vue: @tanstack/vue-hotkeys
 
 <!-- ::end:tabs -->
 
-Every framework adapter re-exports the core `@tanstack/hotkeys` package, so you don't need to install both.
+Every framework adapter re-exports `@tanstack/hotkeys`, so you do not need to install the core package separately.
 
 > [!NOTE]
 > Not using a framework? Install `@tanstack/hotkeys` directly for vanilla JavaScript or TypeScript.
 
-The types need TypeScript 5.4 or later. `defineAppHotkeys` needs TypeScript 6.0 or later for a declaration with more than a `hotkey`: an earlier version reports that the declaration "is not assignable to type 'defineAppHotkeys needs TypeScript 6.0 or later'". An earlier version also can't tell a chord from a sequence in `alternates` written inline in a declaration, so it rejects `timeout` for that app hotkey.
+## TypeScript requirements
+
+TanStack Hotkeys requires TypeScript 5.4 or later. If a `defineAppHotkeys` declaration includes anything besides `hotkey`, such as `options`, `meta`, or `scope`, TypeScript 6.0 or later is required.
+
+## Framework setup and versions
 
 <!-- ::start:framework -->
 
 # React
 
-Requires React 18 or newer. `useHotkey` is a client hook and `HotkeysProvider` is a client component, so server components like Next.js `app/layout.tsx` can render `HotkeysProvider` directly. To pass `appHotkeys` from a Server Component, use `AppHotkeysProvider` instead. See [App hotkeys with Server Components](./framework/react/guides/ssr#app-hotkeys-with-server-components).
+Requires React 18 or newer. `useHotkey` is a client hook and `HotkeysProvider` is a client component, so Server Components like Next.js `app/layout.tsx` can render `HotkeysProvider` directly. To pass `appHotkeys` from a Server Component, use `AppHotkeysProvider` instead (see [SSR & Hydration](./framework/react/guides/ssr#app-hotkeys-with-server-components)).
 
-Start with the [React Quick Start](./framework/react/quick-start). To add the devtools panel, install:
+Continue to the [React Quick Start](./framework/react/quick-start).
 
 # Preact
 
 Requires Preact 10.5.2 or newer (10.7.2 or newer when using TypeScript `"moduleResolution": "bundler"`).
 
-Start with the [Preact Quick Start](./framework/preact/quick-start) and [Preact guides](./framework/preact/guides/hotkeys). To add the devtools panel, install:
+Continue to the [Preact Quick Start](./framework/preact/quick-start) and [Preact guides](./framework/preact/guides/hotkeys).
 
 # Solid
 
 Requires Solid 2 (Node 22.12 or newer) for `@tanstack/solid-hotkeys` 0.26 and newer, and `@tanstack/solid-hotkeys-devtools` 0.14 and newer. For Solid 1 (1.7 or newer), install `@tanstack/solid-hotkeys@0.25` and `@tanstack/solid-hotkeys-devtools@0.13` (for Solid 1.9.15 or newer).
 
-Start with the [Solid Quick Start](./framework/solid/quick-start) and [Solid guides](./framework/solid/guides/hotkeys). To add the devtools panel, install:
+Continue to the [Solid Quick Start](./framework/solid/quick-start) and [Solid guides](./framework/solid/guides/hotkeys).
 
 # Angular
 
 Requires Angular 19 or newer (21 or newer for the integrated devtools panel).
 
-Start with the [Angular Quick Start](./framework/angular/quick-start) and [Angular guides](./framework/angular/guides/hotkeys). To add the devtools panel, install:
+Continue to the [Angular Quick Start](./framework/angular/quick-start) and [Angular guides](./framework/angular/guides/hotkeys).
 
 # Vue
 
 Requires Vue 3.3 or newer.
 
-Start with the [Vue Quick Start](./framework/vue/quick-start) and [Vue guides](./framework/vue/guides/hotkeys). To add the devtools panel, install:
+Continue to the [Vue Quick Start](./framework/vue/quick-start) and [Vue guides](./framework/vue/guides/hotkeys).
 
 # Svelte
 
 Requires Svelte 5.40 or newer within version 5.
 
-Start with the [Svelte Quick Start](./framework/svelte/quick-start) and [Svelte guides](./framework/svelte/guides/hotkeys). To add the devtools panel, install:
+Continue to the [Svelte Quick Start](./framework/svelte/quick-start) and [Svelte guides](./framework/svelte/guides/hotkeys).
 
 # Lit
 
-Requires Lit 3 or newer.
+Requires Lit 3 or newer. Lit ships the hotkeys adapter only and has no dedicated devtools package.
 
-Start with the [Lit Quick Start](./framework/lit/quick-start) and [Lit guides](./framework/lit/guides/hotkeys). Lit ships the hotkeys adapter only and has no dedicated devtools package.
+Continue to the [Lit Quick Start](./framework/lit/quick-start) and [Lit guides](./framework/lit/guides/hotkeys).
 
 # Alpine
 
-Requires Alpine 3.13 or newer within version 3. Register `hotkeysPlugin` with `Alpine.plugin(hotkeysPlugin)` before calling `Alpine.start()`.
+Requires Alpine 3.13 or newer within version 3. Register `hotkeysPlugin` with `Alpine.plugin(hotkeysPlugin)` before calling `Alpine.start()`. Alpine ships the hotkeys adapter only and has no dedicated devtools package.
 
-Start with the [Alpine Quick Start](./framework/alpine/quick-start) and [Alpine guides](./framework/alpine/guides/hotkeys). Alpine ships the hotkeys adapter only and has no dedicated devtools package.
+Continue to the [Alpine Quick Start](./framework/alpine/quick-start) and [Alpine guides](./framework/alpine/guides/hotkeys).
 
 # Ember
 
-Requires Ember 4.12 or newer, and works with Vite (Embroider) or classic `ember-cli` with `ember-auto-import` 2. Register hotkeys in strict-mode `.gts` components and pass the component as owner to state readers and recorders.
+Requires Ember 4.12 or newer, and works with Vite (Embroider) or classic `ember-cli` with `ember-auto-import` 2. Register hotkeys in strict-mode `.gts` components and pass the component as owner to state readers and recorders. Ember ships the hotkeys adapter only and has no dedicated devtools package.
 
-Start with the [Ember Quick Start](./framework/ember/quick-start) and [Ember guides](./framework/ember/guides/hotkeys). Ember ships the hotkeys adapter only and has no dedicated devtools package.
+Continue to the [Ember Quick Start](./framework/ember/quick-start) and [Ember guides](./framework/ember/guides/hotkeys).
 
 # Octane
 
-Requires Octane 0.12 or newer with compiler-enabled `.tsrx` components, and Node.js 22.22.2 or newer when running in Node.js.
+Requires Octane 0.12 or newer with compiler-enabled `.tsrx` components, and Node.js 22.22.2 or newer when running in Node.js. Octane ships the hotkeys adapter only and has no dedicated devtools package.
 
-Start with the [Octane Quick Start](./framework/octane/quick-start) and [Octane guides](./framework/octane/guides/hotkeys). Octane ships the hotkeys adapter only and has no dedicated devtools package.
+Continue to the [Octane Quick Start](./framework/octane/quick-start) and [Octane guides](./framework/octane/guides/hotkeys).
 
 <!-- ::end:framework -->
+
+## Optional devtools
+
+To inspect registered hotkeys, scopes, and held keys while developing, install the devtools packages for your framework:
 
 <!-- ::start:tabs variant="package-manager" -->
 

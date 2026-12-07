@@ -21,6 +21,7 @@ sources:
   - src/controllers/hotkey-recorder.ts
   - TanStack/hotkeys:docs/framework/lit/quick-start.md
   - TanStack/hotkeys:docs/framework/lit/guides/app-hotkeys.md
+  - TanStack/hotkeys:docs/framework/lit/guides/custom-hotkeys.md
 requires:
   - '@tanstack/hotkeys#hotkeys-core'
 ---

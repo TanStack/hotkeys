@@ -1,12 +1,12 @@
 ---
 title: Show Keyboard Shortcut Hints While a Modifier Is Held in Solid
 id: hotkey-hints
-description: Reveal keyboard shortcut hints next to buttons in Solid while the user holds a modifier, with createHotkeyHint.
+description: Reveal keyboard shortcut hints next to buttons in Solid while the user holds a modifier key, using createHotkeyHint.
 ---
 
-Some apps hide shortcut badges until the user holds a modifier key, keeping buttons clean while still making shortcuts discoverable on demand.
+Showing `<kbd>` badges on every button can clutter a toolbar. `createHotkeyHint` lets you keep buttons clean by default and reveal each shortcut badge only while the user holds one of its modifier keys.
 
-`createHotkeyHint` returns an accessor that's `true` while the user holds modifiers belonging to an active hotkey. It's an optional display helper and doesn't register a shortcut itself, so pair it with `createHotkey`.
+`createHotkeyHint` is a display helper only; it does not register a shortcut on its own, so pair it with `createHotkey` or `createHotkeys`. It returns a reactive accessor.
 
 ## Show a hint next to a button
 
@@ -36,35 +36,27 @@ function SaveButton() {
 }
 ```
 
-Holding `Command` on macOS or `Control` elsewhere reveals `Save ⌘ S` or `Save Ctrl+S`. See [Formatting & Display](./formatting-display) for formatting options.
+Holding `Command` on macOS or `Control` on Windows and Linux reveals `Save ⌘ S` or `Save Ctrl+S`, and releasing the modifier (or leaving the window) hides it again. On right-to-left pages, add `dir="ltr"` to the `<kbd>` element so symbols stay in order (see [Formatting & Display](./formatting-display#keep-labels-in-order-on-right-to-left-pages)).
 
-## When a hint shows
+## How hints decide when to appear
 
-- **Any matching modifier shows the hint.** For `Alt+Shift+[KeyK]`, holding `Alt`, `Shift`, or both shows it. Pass `{ exact: true }` to require every modifier instead:
+By default, holding **any** modifier belonging to a shortcut shows its hint. For `'Alt+Shift+[KeyK]'`, holding `Alt`, `Shift`, or both shows the hint, while holding an extra modifier (such as `Control+Alt`) hides it so only matching combinations stay visible.
 
-```tsx
-const showHint = createHotkeyHint('Alt+Shift+[KeyK]', { exact: true }) // Requires Alt and Shift
-```
-
-- **Extra modifiers hide it.** Holding `Control` and `Alt` shows hints only for shortcuts using both.
-- **Releases and blur hide it.** Releasing all modifiers or leaving the window hides hints cleanly.
-- **Non-modifier and `AltGr` keys.** Other held keys are ignored, and `AltGr` never triggers hints since it types characters.
-- **Modifier-only requirement.** Unmodified shortcuts such as `Escape` or `G` never show hints.
-- **Only active registrations count.** The hotkey must have at least one enabled registration in an active [scope](./hotkeys-provider-and-scopes). This checks across all registrations, so if two components register `Mod+S` and one is enabled, both hints appear.
-- **Targets follow focus.** An element-targeted hotkey shows its hint only while focus is inside that element. `document` and `window` hotkeys show regardless of focus.
-- **Custom platforms.** If the hotkey overrides `platform`, pass the same `platform` to `createHotkeyHint`. The hotkey and the options can also be accessors.
-
-## Hints for sequences
-
-Sequences reveal their hint while the user holds the modifiers of their first step:
+Pass `{ exact: true }` when you want the hint to appear only when *every* required modifier is held at once:
 
 ```tsx
-const showHint = createHotkeyHint(['Mod+K', 'Mod+C']) // true while Mod is held
+const showHint = createHotkeyHint('Alt+Shift+[KeyK]', { exact: true }) // Requires Alt AND Shift
 ```
 
-## Hints for app hotkeys
+A few built-in rules keep hints accurate to what can actually fire:
 
-Pass an [app hotkey](./app-hotkeys) directly so hints stay synchronized even when users rebind shortcuts. Unassigned app hotkeys never show a hint. A small shared `<Hint>` component keeps buttons tidy:
+- **Modifier shortcuts only:** unmodified hotkeys like `Escape` or `G` never show hints, and `AltGr` never triggers hints since it types characters.
+- **Sequences check the first step:** `createHotkeyHint(['Mod+K', 'Mod+C'])()` returns `true` while `Mod` is held.
+- **Active registrations only:** the hotkey must have at least one enabled registration in an active [scope](./hotkeys-provider-and-scopes) (and, for element-targeted hotkeys, focus must be inside that element). If a hotkey overrides `platform`, pass the same `platform` to `createHotkeyHint`. Both the hotkey and options may be accessors.
+
+## Hints for App (Global) Hotkeys
+
+Pass an [App (Global) Hotkey](./app-hotkeys) accessor directly so hints stay in sync whenever users rebind or unbind shortcuts. A small shared `<Hint>` component keeps toolbars tidy:
 
 ```tsx
 import { Show } from 'solid-js'
@@ -101,13 +93,9 @@ function Toolbar() {
 }
 ```
 
-## Hints on right-to-left pages
+## Check held modifiers outside Solid
 
-On a page with `dir="rtl"`, the browser displays many hint labels in reverse order, so `Ctrl+/` displays as `/+Ctrl`. Set `dir="ltr"` on the `<kbd>` that holds the hint. See [Keep labels in order on right-to-left pages](./formatting-display#keep-labels-in-order-on-right-to-left-pages).
-
-## Check held modifiers without the primitive
-
-Outside Solid components, such as canvas draw loops, combine `matchesHeldModifiers` with `getKeyStateTracker()` and `getHotkeyManager().hasActiveRegistration()`:
+Outside Solid components (such as canvas draw loops), combine `matchesHeldModifiers` with `getKeyStateTracker()` and `getHotkeyManager().hasActiveRegistration()`:
 
 ```ts
 import {
@@ -118,13 +106,9 @@ import {
 
 const tracker = getKeyStateTracker()
 
-matchesHeldModifiers('Mod+S', tracker.getHeldKeys()) // true while Mod is held
-
 const showHint =
   matchesHeldModifiers('Mod+S', tracker.getHeldKeys()) &&
-  getHotkeyManager().hasActiveRegistration('Mod+S') // Same check as createHotkeyHint
+  getHotkeyManager().hasActiveRegistration('Mod+S')
 ```
 
-See [Held Keys](./held-key-state-helpers) for the tracker and the other held-key primitives, and the [Kitchen Sink example](../examples/kitchen-sink) for hints on live buttons.
-
-The [createHeldKeys example](../examples/createHeldKeys) shows hints next to the held-key state.
+See [Held Keys](./held-key-state-helpers) for more on `getKeyStateTracker`, and explore live hints in the [Kitchen Sink example](../examples/kitchen-sink) and [createHeldKeys example](../examples/createHeldKeys).

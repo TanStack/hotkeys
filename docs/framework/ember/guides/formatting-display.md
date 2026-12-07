@@ -1,16 +1,22 @@
 ---
 title: Displaying Hotkeys in Your Ember UI
 id: formatting-display
-description: Format Ember hotkeys as platform-appropriate labels and keycaps, such as ⌘ S on macOS and Ctrl+S on Windows, for menus, buttons, and cheat sheets.
+description: Format Ember hotkeys as platform-appropriate labels, keycaps, right-to-left safe strings, and aria-keyshortcuts attributes for menus, buttons, and cheat sheets.
 ---
 
-Format a hotkey as a label whenever it appears in a menu, button, tooltip, cheat sheet, or shortcut settings panel. `useFormatForDisplay` returns a function that formats chord strings, including physical ones such as `'Mod+[KeyS]'`, chord objects, parsed chords, and sequences. Store the hotkey itself, and format it at render time. A label is for reading, not for registering.
+Always store and register raw hotkey strings (like `'Mod+S'`), and format them only at render time. Labels are for humans, never for storage or registration.
 
-A label depends on the user's platform: `Mod+S` is `⌘ S` on macOS and `Ctrl+S` elsewhere. In the browser, `useFormatForDisplay` detects the platform. With FastBoot, set a scope's `platform` from the request. See [SSR & Hydration](./ssr).
+`useFormatForDisplay()` returns a formatter function that automatically matches the user's operating system (`⌘ S` on macOS, `Ctrl+S` elsewhere) and keyboard layout:
+
+| Where labels render | Extra setup |
+| --- | --- |
+| Browser-only SPA | None |
+| FastBoot server-rendered then rehydrated | Pass `platform` on a `createHotkeysScope` scope from the request ([SSR & Hydration](./ssr#format-labels-in-server-rendered-apps)) |
+| Static or Prember prerendered pages | None, or gate labels on browser rendering ([Static pages](./ssr#static-and-prerendered-pages)) |
 
 ## Format a hotkey
 
-Call `useFormatForDisplay` in a class field of a component. It returns the function that formats a hotkey, and the template can call it as a helper:
+Call `useFormatForDisplay()` in a component class field, then invoke the returned function anywhere in your template, getters, or methods:
 
 ```gts
 import Component from '@glimmer/component'
@@ -27,12 +33,9 @@ export default class SaveButton extends Component {
 }
 ```
 
-The label is `⌘ S` on macOS and `Ctrl+S` on Windows and Linux. The utility fills in the following for you:
+The returned function reads `platform` from the optional `createHotkeysScope` scope passed to `useFormatForDisplay(scope)` (or `navigator` if omitted) and loads the browser's keyboard layout map for physical codes in Chromium browsers.
 
-- **The platform** from the `createHotkeysScope` scope you pass it, or the detected platform without one.
-- **The user's keyboard layout**, for physical keys, in Chromium browsers. See [Label physical keys for the user's keyboard](#label-physical-keys-for-the-users-keyboard).
-
-Call the utility once, then call the function anywhere in the component: in the template, in a getter, or in a method. Options go in its second argument. In a template, build them with the `hash` helper from `@ember/helper`, such as `{{this.formatForDisplay 'Mod+S' (hash platform='mac')}}`. The examples in this guide pass `platform`, so each one has a single result:
+Pass a second argument to override options for a single call (using `(hash ...)` from `@ember/helper` inside templates, such as `{{this.formatForDisplay 'Mod+S' (hash platform='mac')}}`):
 
 ```ts
 formatForDisplay('Mod+S', { platform: 'mac' }) // '⌘ S'
@@ -41,40 +44,40 @@ formatForDisplay({ code: 'KeyS', mod: true }, { platform: 'windows' }) // 'Ctrl+
 formatForDisplay('Mod+[Digit2]', { platform: 'windows' }) // 'Ctrl+2'
 ```
 
-The same label can stand for different hotkeys. `Mod+S` follows the character S, and `Mod+[KeyS]` follows the key in the S position. See [Match a key's position instead](../../../guides/sensible-defaults.md#match-a-keys-position-instead). Labels for positions shorten `KeyS` to `S` and `Digit2` to `2`, keep readable numpad labels, and reuse punctuation and special-key symbols. The extra ISO and JIS keys, which have no US key, use their keycap legends: `[IntlBackslash]` shows `\`, `[IntlRo]` shows `\`, and `[IntlYen]` shows `¥`. Formatting doesn't change the stored hotkey or guess the user's keyboard layout.
+By default:
 
-A `platform` you pass wins over the scope's. On macOS, the label joins modifier symbols with spaces. Windows and Linux use names joined with `+`. macOS orders modifiers as Control, Option, Shift, Command, so `Mod+Shift+S` displays as `⇧ ⌘ S`, while the hotkey itself stays `Mod+Shift+S`.
-
-The function accepts hotkeys only, including single keys such as `'Escape'` and modifiers on their own such as `'Shift'`. A key from a `KeyboardEvent`, such as a held key, can be outside the key types: pass it as `{ key }`.
+- **macOS** uses symbols joined with spaces in Control, Option, Shift, Command order (`Mod+Shift+S` formats as `⇧ ⌘ S`).
+- **Windows and Linux** use text names joined with `+` (`Ctrl+Shift+S`).
+- **Physical codes** strip brackets and shorten prefixes (`KeyS` becomes `S`, `Digit2` becomes `2`), keeping readable numpad, punctuation, and ISO/JIS legends (`[IntlBackslash]` shows `\`, `[IntlYen]` shows `¥`).
+- **Any hotkey input works:** chords, sequences, chord objects, single keys (`'Escape'`), or standalone modifiers (`'Shift'`). To format a raw key string from a `KeyboardEvent` outside the strict `Key` union, wrap it as `{ key }`.
 
 ## Render individual keycaps
 
-Set `parts: true` to get one label per key instead of a joined string:
+Pass `parts: true` to receive an array of key strings instead of a joined label, which makes styling individual `<kbd>` badges straightforward:
 
 ```ts
-const saveHotkey = 'Mod+[KeyS]'
-const parts = formatForDisplay(saveHotkey, { platform: 'mac', parts: true })
-// ['⌘', 'S'], one label per <kbd>
+const parts = formatForDisplay('Mod+[KeyS]', { platform: 'mac', parts: true })
+// ['⌘', 'S']
 ```
 
-With `parts` omitted or false, the result is a string. A runtime boolean returns `string | string[]`. Parts keep literal plus keys and ignore `separatorToken`.
+`parts: true` preserves literal `+` keys and ignores `separatorToken`. Note that passing a dynamic boolean variable for `parts` widens the return type to `string | string[]`.
 
 ## Format sequences
 
-Pass a sequence to format each step and join the steps with `sequenceSeparator`, a space by default:
+Pass a sequence array to format every step, separated by `sequenceSeparator` (a space by default):
 
 ```ts
 formatForDisplay(['Mod+[KeyK]', 'C'], { platform: 'mac' }) // '⌘ K C'
 formatForDisplay(['G', 'G'], { sequenceSeparator: ' → ' }) // 'G → G'
 formatForDisplay(['Mod+[KeyK]', 'C'], { platform: 'mac', parts: true })
-// [['⌘', 'K'], ['C']], one array of keycaps per step
+// [['⌘', 'K'], ['C']], one keycap array per step
 ```
 
-With `parts: true`, a sequence returns one array per step, so you can render each step as a group of keycaps. To show the steps a user has pressed so far, see [Show sequences in your UI](./sequences#show-sequences-in-your-ui).
+To show in-progress keys while the user types a sequence, see [Show sequences and pending keys in your UI](./sequences#show-sequences-and-pending-keys-in-your-ui).
 
 ## Format a hotkey with alternates
 
-A [hotkey object](./hotkeys#add-more-hotkeys-for-one-action) formats as its first hotkey for the platform. Pass `alternatesSeparator` to list every hotkey:
+A [hotkey object with alternates](./hotkeys#add-more-hotkeys-for-one-action) formats as its primary binding for the current platform (or the first alternate if the platform has no primary). Pass `alternatesSeparator` to display every binding:
 
 ```ts
 const search = { default: 'Mod+K', alternates: ['/', ['G', 'S']] } as const
@@ -84,11 +87,11 @@ formatForDisplay(search, { platform: 'windows', alternatesSeparator: ' or ' })
 // 'Ctrl+K or / or G S'
 ```
 
-Where a platform has only alternates, the label is the first alternate. With `parts: true`, the result is the keycaps of the first hotkey. For keycaps of each alternate, format the hotkeys that `resolveHotkeyAlternates(hotkey, platform)` returns. It leaves out the hotkey that the label shows.
+With `parts: true`, the formatter returns keycaps for the primary binding only. To render separate keycap badges for each alternate, format the array returned by `resolveHotkeyAlternates(hotkey, platform)`.
 
-## Choose symbols and separators
+## Customize symbols, separators, and key labels
 
-`useSymbols` accepts a boolean or separate `modifiers` and `keys` settings. Omitted fields default to true. Modifier symbols apply on macOS. Windows and Linux keep modifier names.
+Customize modifier and key symbols with `useSymbols`, separators with `separatorToken` and `sequenceSeparator`, and custom key names with `keyLabels`:
 
 ```ts
 formatForDisplay('Shift+[ArrowUp]', {
@@ -98,19 +101,26 @@ formatForDisplay('Shift+[ArrowUp]', {
 }) // ['Shift', '↑']
 
 formatForDisplay('Mod+[KeyS]', {
-  platform: 'mac', useSymbols: false,
+  platform: 'mac',
+  useSymbols: false,
 }) // 'Cmd+S'
 
 formatForDisplay('Control++', {
-  platform: 'windows', separatorToken: ' · ',
+  platform: 'windows',
+  separatorToken: ' · ',
 }) // 'Ctrl · +'
+
+formatForDisplay('Mod+[KeyQ]', {
+  platform: 'mac',
+  keyLabels: { KeyQ: 'Action' },
+}) // '⌘ Action'
 ```
 
-An empty separator joins labels directly. `undefined` or `null` uses the platform default. `separatorToken` applies within a chord, and `sequenceSeparator` applies between steps.
+`useSymbols` accepts a boolean or `{ modifiers?, keys? }` (omitted fields default to `true`; `modifiers` affects macOS only). `keyLabels` matches physical codes or logical key names, works during FastBoot SSR, and overrides both browser layout maps and built-in labels.
 
 ## Label physical keys for the user's keyboard
 
-A position, such as `[KeyQ]`, has a fallback label for a US keyboard: `Q`. On a French AZERTY keyboard, that key is labeled A. Labels from `useFormatForDisplay` follow the user's keyboard where the browser reports its layout:
+Physical bindings follow key position (`[KeyW]` is always the US W slot, which prints `Z` on a French AZERTY keyboard). `useFormatForDisplay()` automatically swaps physical codes to the character printed on the user's keyboard where supported:
 
 ```gts
 import Component from '@glimmer/component'
@@ -121,19 +131,19 @@ export default class MoveUp extends Component {
 
   <template>
     {{! 'W' on QWERTY, 'Z' on AZERTY }}
-    <kbd>{{this.formatForDisplay "[KeyW]"}}</kbd>
+    <kbd>{{this.formatForDisplay '[KeyW]'}}</kbd>
   </template>
 }
 ```
 
 > [!IMPORTANT]
-> **Layout labels work only in Chromium browsers**, such as Chrome and Edge. Firefox and Safari don't report the keyboard layout, so labels there keep the fallback. For `[KeyQ]`, a French AZERTY user sees `A` in Chrome and `Q` in Firefox. In a cross-origin iframe, Chromium browsers also refuse unless the frame has `allow="keyboard-map"`.
+> **Browser support:** `navigator.keyboard.getLayoutMap()` works only in **Chromium browsers** (Chrome and Edge). Firefox and Safari fall back to US QWERTY labels. Inside cross-origin iframes, Chromium also requires `allow="keyboard-map"`.
 
-- **The layout loads after the first label renders.** The first render shows the fallback label, and so does FastBoot HTML. The label updates when the layout arrives, and later labels have it at once.
-- **Only positions change.** Hotkeys that follow characters, such as `Mod+Q`, already show the right key. Matching and recording never use the layout.
-- **Each function from `useFormatForDisplay` reads the layout once**, after the render in which it first labels a position. The function has no owner, so it doesn't follow the layout after that. A label that renders later reads the layout again, and every label then updates.
+A few details on how layout loading behaves in Ember:
 
-`useKeyboardLayout(this)` returns the loaded layout through `value`, or `null`, for labels you draw yourself, such as an on-screen keyboard. It maps each code to the character the key types without modifiers, such as `KeyQ` to `a`. While its owner lives, the layout is also read again when the window regains focus, because browsers send no event when the user switches layouts. To keep every label current, call it in a component that stays rendered, such as the one your application template renders:
+- The layout loads asynchronously after the first render that formats a physical binding, so the initial or FastBoot render shows the US fallback before updating; subsequent components get the resolved map immediately.
+- Only physical bindings (`[KeyQ]`) change. Logical bindings (`Mod+Q`) always display their character, and key matching never depends on the layout map.
+- Because `useFormatForDisplay()` has no component owner, it reads the layout once and does not re-read on window focus by itself. Call `useKeyboardLayout(this)` in a root component (such as your application shell) to keep the layout refreshed whenever the window regains focus, or to read the layout map directly for custom UI like an on-screen keyboard:
 
 ```gts
 import Component from '@glimmer/component'
@@ -146,138 +156,96 @@ export default class AppShell extends Component {
 }
 ```
 
-The layout comes from `navigator.keyboard.getLayoutMap()`. To never call it, set `keyboardLayout: false` in the default options of `createHotkeysScope`, and pass the scope to `useFormatForDisplay` and `useKeyboardLayout`:
+To disable browser layout detection across components, set `keyboardLayout: false` in `createHotkeysScope` and pass that scope to `useFormatForDisplay` and `useKeyboardLayout`:
 
 ```ts
 hotkeys = createHotkeysScope({ keyboardLayout: false })
 formatForDisplay = useFormatForDisplay(this.hotkeys)
 ```
 
-### Supply your own layout
-
-Pass the same kind of map as `layoutMap`, for a layout your app already knows, such as one the user picked in settings:
+If your app already tracks the user's layout, pass any `Map`-like `{ get(code): string | undefined }` object as `layoutMap` to override browser detection:
 
 ```ts
 const layoutMap = new Map([['KeyQ', 'a']])
 
 formatForDisplay('Mod+[KeyQ]', { platform: 'mac', layoutMap }) // '⌘ A'
-formatForDisplay('Mod+Q', { platform: 'mac', layoutMap }) // '⌘ Q'
+formatForDisplay('Mod+Q', { platform: 'mac', layoutMap }) // '⌘ Q' (logical key unchanged)
 ```
-
-Any object with `get(code): string | undefined` works. A `layoutMap` you pass wins over the loaded layout.
-
-Use `keyLabels` for your own labels, keyed by physical code or by key name:
-
-```ts
-formatForDisplay('Mod+[KeyQ]', {
-  platform: 'mac', layoutMap, keyLabels: { KeyQ: 'Action' },
-}) // '⌘ Action'
-```
-
-`keyLabels` wins over a layout entry, which wins over the fallback label. Layout entries get normal letter casing and key symbols, and missing or empty entries fall back. All of these options affect display only. `keyLabels` works anywhere, including in FastBoot.
 
 ## Keep labels in order on right-to-left pages
 
-On a page with `dir="rtl"`, such as a Hebrew or Arabic page, the browser displays many labels in reverse order. `Ctrl+/` displays as `/+Ctrl`, and `⇧ ⌘ S` displays as `S ⌘ ⇧`. The browser also mirrors brackets, so `Ctrl+[` displays as `]+Ctrl`, which names a different key. A label such as `Ctrl+Shift+S` keeps its order, so one menu can show labels in both orders.
+On a page with `dir="rtl"` (such as Hebrew or Arabic), the browser reverses many shortcut labels (`Ctrl+/` becomes `/+Ctrl`, `⇧ ⌘ S` becomes `S ⌘ ⇧`) and mirrors brackets (`Ctrl+[` becomes `]+Ctrl`, naming a different key).
 
-Set `dir="ltr"` on the element that holds the label:
+Set `dir="ltr"` on the element holding the label (or on the wrapper around keycaps when using `parts: true`):
 
 ```hbs
 <kbd dir="ltr">{{this.formatForDisplay 'Mod+S'}}</kbd>
 ```
 
-For keycaps from `parts: true`, set `dir="ltr"` on the element that wraps the keycaps, not on each `<kbd>`. Don't use `<bdi>` for a label. `<bdi>` takes its direction from the first letter in the label, so a label whose only letter is Hebrew or Arabic, such as `⌘ ש`, still displays in reverse order.
+Avoid `<bdi>` here: it infers direction from the first letter, so a label with a Hebrew or Arabic letter (`⌘ ש`) still reverses.
 
-Where a label is part of a longer string, such as a `placeholder`, the text of an `<option>`, or canvas text, pass `isolate: true`:
+When a label sits inside a plain string where you cannot add HTML attributes (such as an input `placeholder`, an `<option>`, or canvas text), pass `isolate: true`:
 
 ```ts
-// searchLabel is right-to-left text
 const placeholder = `${searchLabel} ${formatForDisplay('Mod+K', { isolate: true })}`
 ```
 
-`isolate: true` puts the invisible Unicode characters U+2066 and U+2069 around the label. In a sequence, it also puts them around each step and each separator. The text between those two characters is a [left-to-right isolate](https://www.unicode.org/reports/tr9/#Explicit_Directional_Isolates), which the surrounding text can't reorder. The returned label contains the added characters, so it doesn't equal `'Ctrl+K'` in a comparison or a test assertion. `isolate` has no effect with `parts: true`.
-
-Inside `dir="ltr"`, a sequence still displays its steps in reverse order when each step's label is a right-to-left letter, such as `['[KeyA]', '[KeyS]']` on a Hebrew keyboard layout. For such a sequence, pass `isolate: true`. When you render it as keycaps, also set `dir="ltr"` on the element that wraps each step.
-
-On a left-to-right page, `dir="ltr"` and `isolate: true` put no label out of order, so a component that serves both directions can always set them.
+`isolate: true` wraps the label (and each step of a sequence) in Unicode left-to-right isolate characters (`U+2066` / `U+2069`) so surrounding RTL text cannot reorder it. It has no effect with `parts: true`. Both `dir="ltr"` and `isolate: true` are harmless on left-to-right pages, so shared UI components can always apply them.
 
 ## Format for `aria-keyshortcuts`
 
-`useFormatForAria()` returns a function that formats a hotkey for the [`aria-keyshortcuts`](https://w3c.github.io/aria/#aria-keyshortcuts) attribute so screen readers can announce it. It uses the same platform and keyboard layout as the display formatter. See [Accessibility](./accessibility#announce-shortcuts-to-screen-readers) for where to place the attribute.
+`useFormatForAria()` formats a hotkey for the [`aria-keyshortcuts`](https://w3c.github.io/aria/#aria-keyshortcuts) attribute so screen readers announce it properly, using the same platform and keyboard layout as `useFormatForDisplay()`. See [Accessibility](./accessibility#announce-shortcuts-to-screen-readers) for placement rules.
 
 ```gts
 import Component from '@glimmer/component'
 import { on } from '@ember/modifier'
-import { useFormatForAria, useFormatForDisplay } from '@tanstack/ember-hotkeys'
-import type { EmberHotkeysScope } from '@tanstack/ember-hotkeys'
+import {
+  useFormatForAria,
+  useFormatForDisplay,
+  useHotkey,
+} from '@tanstack/ember-hotkeys'
 
-class SearchButton extends Component<{ Args: { hotkeys: EmberHotkeysScope } }> {
-  formatForAria = useFormatForAria(this.args.hotkeys)
-  formatForDisplay = useFormatForDisplay(this.args.hotkeys)
+export default class SearchButton extends Component {
+  formatForAria = useFormatForAria()
+  formatForDisplay = useFormatForDisplay()
   search = () => openSearch()
 
   <template>
-    {{this.args.hotkeys.useHotkey 'Mod+K' this.search}}
+    {{useHotkey 'Mod+K' this.search}}
     <button
       type="button"
-      aria-keyshortcuts={{this.formatForAria "Mod+K"}}
-      {{on "click" this.search}}
+      aria-keyshortcuts={{this.formatForAria 'Mod+K'}}
+      {{on 'click' this.search}}
     >
-      Search <kbd>{{this.formatForDisplay "Mod+K"}}</kbd>
+      Search <kbd>{{this.formatForDisplay 'Mod+K'}}</kbd>
     </button>
   </template>
 }
 ```
 
-The output uses the key names from the ARIA specification:
+Output follows the ARIA specification:
 
-- **Modifiers.** `Mod` becomes `Meta` on macOS and `Control` elsewhere. Modifiers use `Control`, `Alt`, `Shift`, and `Meta` in that order before the key, so `Mod+Shift+P` formats as `Shift+Meta+P` on macOS.
-- **Keys.** Keys use `KeyboardEvent.key` values (`K`, `/`, `Escape`, `ArrowUp`), with `Space` for the space bar and `Plus` for the plus key. A physical binding names the key at that position from the user's keyboard layout where the browser reports it, so `[KeyQ]` formats as `Q`, or `A` on a French AZERTY keyboard. A logical hotkey's punctuation stays as written, so `'?'` formats as `?` rather than the `Shift+/` you press on a US keyboard. The key that types `?` depends on the layout. For punctuation that takes `Shift` to type, pass your own `aria-keyshortcuts` value for the layout, or use a physical binding such as `Shift+[Slash]`, which also changes which key the hotkey matches.
-- **No value.** Returns `undefined` for a multi-step sequence, a standalone modifier, an empty or `null` hotkey, or a physical code with no key name such as `[NumpadMemoryAdd]`, so Glimmer omits the attribute. ARIA has no syntax for multi-step sequences. The adapter's formatter also returns `undefined` while the hotkey can't fire, such as when it is disabled, its scope is suspended, character keys are suspended, or nothing has registered it, so a screen reader doesn't announce a shortcut that no registration can fire. The plain `formatForAria` function only formats.
-
-For a control with two shortcuts, join both formatted values with a space, such as `Control+K /`. A hotkey object with [alternates](./hotkeys#add-more-hotkeys-for-one-action) formats as that list on its own: every chord for the platform, without its sequences.
-
-## Server-side rendering
-
-The server doesn't know the user's platform, so labels rendered in FastBoot use `'linux'` unless a scope sets `platform`. Pass a `createHotkeysScope` scope with `platform: detectPlatform(userAgent)` to `useFormatForDisplay`, or render labels only in the browser. See [SSR & Hydration](./ssr) for the FastBoot, Prember, and caching details.
+- **Modifiers** resolve `Mod` to `Meta` on macOS and `Control` elsewhere, ordered `Control`, `Alt`, `Shift`, `Meta` (`Mod+Shift+P` becomes `Shift+Meta+P` on macOS).
+- **Keys** use `KeyboardEvent.key` values (`K`, `/`, `Escape`, `ArrowUp`), with `Space` for space and `Plus` for `+`. Physical bindings resolve through the user's keyboard layout when available. Logical punctuation stays as written (`'?'` formats as `?`).
+- **Multiple shortcuts:** a hotkey object with alternates formats every chord for the platform separated by spaces (`Control+K /`), omitting sequences.
+- **When it returns `undefined`:** returns `undefined` (so Glimmer omits the attribute) for sequences (which ARIA does not support), standalone modifiers, empty/`null` hotkeys, or any hotkey that currently has no active registration (disabled, suspended scope, or suspended character keys).
 
 ## Format outside a component
 
-`useFormatForDisplay` is made for components: its function reads tracked state, and loads the keyboard layout after a render. Some code that builds labels isn't a component, such as a test or a plain module. There, call the plain `formatForDisplay` function and pass the platform yourself:
+Outside Ember components (such as services, plain modules, or unit tests), call `formatForDisplay` or `formatForAria` directly and pass `platform` yourself:
 
 ```ts
-import { formatForDisplay } from '@tanstack/ember-hotkeys'
+import { formatForAria, formatForDisplay } from '@tanstack/ember-hotkeys'
 
-formatForDisplay('Mod+S', { platform }) // '⌘ S' when platform is 'mac'
+formatForDisplay('Mod+S', { platform: 'mac' }) // '⌘ S'
+formatForAria('Mod+S', { platform: 'mac' }) // 'Meta+S'
 ```
 
-The plain function takes the same options as the function from the utility. It doesn't read a scope, and it uses only the `layoutMap` you pass. Without a `platform`, it detects one in the browser and uses `'linux'` on a server. To give it the user's layout, call `loadKeyboardLayout()` in the browser, and read the layout from `getKeyboardLayoutStore()`.
+The standalone functions do not read a `createHotkeysScope` scope or check active registrations, and they use only the `layoutMap` you pass (use `loadKeyboardLayout()` and `getKeyboardLayoutStore()` to read the browser layout outside components).
 
-The export is marked deprecated so that your editor points component code to the utility. Outside a component, it is the function to use.
+> [!NOTE]
+> Both `formatForDisplay` and `formatForAria` are marked `@deprecated` on `@tanstack/ember-hotkeys` solely so editor autocomplete steers component code toward `useFormatForDisplay()` and `useFormatForAria()`. Calling them directly outside components is supported and expected.
 
-For `aria-keyshortcuts` outside a component, call `formatForAria` directly with `platform` and an optional `layoutMap`. For example, `formatForAria('Mod+S', { platform: 'mac' })` returns `'Meta+S'`. Like `formatForDisplay`, the plain export is marked `@deprecated`, so editors point component code to the adapter's formatter.
+For low-level hotkey string parsing, normalization, equality checks, and validation, see [Core hotkey utilities](./hotkey-manager#core-hotkey-utilities). For FastBoot and Prember platform detection, see [SSR & Hydration](./ssr).
 
-## Parse, compare, and store hotkeys
-
-`parseHotkey` returns each chord's key, as either a logical `key` or a physical `code`, plus its modifiers with `Mod` resolved. Check which one you have before reading it:
-
-```ts
-import { normalizeHotkey, parseHotkey } from '@tanstack/ember-hotkeys'
-
-const parsed = parseHotkey('Mod+[KeyS]', 'mac')
-if (parsed.code !== undefined) {
-  console.log(parsed.code) // 'KeyS'; parsed.key is undefined
-}
-const stored = normalizeHotkey(parsed, 'mac') // 'Mod+[KeyS]'
-```
-
-- **Normalize before saving.** A parsed chord's modifiers are already resolved for one platform. To store it as a hotkey that works on every platform, normalize it with that same platform, as above. `normalizeHotkey` also accepts chord strings, chord objects, and sequences. Store hotkeys, never display labels. [Write a chord as a string or an object](./hotkeys#write-a-chord-as-a-string-or-an-object) covers the forms a hotkey can take. Because normalizing on macOS turns `Meta+S` into `Mod+S`, keep the original registerable binding string if an explicit modifier must stay platform-specific.
-- **Compare bindings.** `areHotkeysEqual(a, b)` compares chords or sequences after resolving modifiers, so `Mod+S` equals `Meta+S` on macOS. Sequences compare step by step. `isHotkeySequence` narrows a `Hotkey` to a sequence, and `simplifyHotkey` turns a one-step sequence into its chord.
-- **Validate untrusted strings.** Pass a hotkey from a settings file or user input to `validateHotkey`. It returns `{ valid, errors, warnings }`, and each issue includes:
-  - `reason`, a machine-readable code such as `'unknown-modifier'`
-  - `part`, the token the issue is about
-  - `step`, the zero-based step index for a sequence
-
-`validateHotkey` checks syntax only. It can't promise that the browser or operating system delivers the shortcut. The library sends no text, so map each `reason` code to your own messages. The devtools describe each problem in the details of a hotkey. To check hotkeys as users record them, see [Validate and check conflicts](./custom-hotkey-recording#validate-and-check-conflicts).
-
-For a full list of your app's shortcuts, see [Cheat Sheets](./cheat-sheet-ui-helpers).
+Continue to [Cheat Sheets & Command Palettes](./cheat-sheet-ui-helpers) to render full lists of your app's shortcuts.

@@ -6,20 +6,23 @@ redirect_from:
   - framework/angular/guides/hotkeys-provider-and-scopes
 ---
 
-`provideHotkeys` is optional. Without it, every hotkey uses the built-in defaults and belongs to the `'global'` scope, so it works for as long as its component exists. Many apps never need more. Add it to:
+`provideHotkeys` is optional. Without one, every hotkey uses the built-in defaults and belongs to the `'global'` scope, staying active whenever its component exists.
 
-- Override default options for hotkeys or recorders in part of your app
-- Supply [app hotkeys](./app-hotkeys) and load or save custom user bindings
-- Group shortcuts into scopes that turn on and off together, such as modals, panels, or tabs
+Add `provideHotkeys` when you want to:
+
+- Override default options for hotkeys or recorders across your app or a feature subtree
+- Group shortcuts into **scopes** that turn on and off with dialogs, panels, or tabs
+- Provide centralized [App (Global) Hotkeys](./app-hotkeys) and user overrides
 
 ## Set default options
 
-Pass `defaultOptions` to change the defaults for everything below the provider:
+Pass `defaultOptions` to configure defaults for everything below the provider:
 
 ```ts
+import { ApplicationConfig } from '@angular/core'
 import { provideHotkeys } from '@tanstack/angular-hotkeys'
 
-bootstrapApplication(AppComponent, {
+export const appConfig: ApplicationConfig = {
   providers: [
     provideHotkeys({
       defaultOptions: {
@@ -28,38 +31,20 @@ bootstrapApplication(AppComponent, {
       },
     }),
   ],
-})
+}
 ```
 
-- **`hotkey`.** Sets defaults for every `injectHotkey` and `injectHotkeys` in the provider (`requireReset` applies to chords, and `timeout` applies to sequences). Options passed to a hotkey override these defaults. See [Hotkey options](./hotkeys#hotkey-options).
-- **`hotkeyRecorder`.** Sets defaults for every `injectHotkeyRecorder` in the provider. See [Hotkey Recording](./custom-hotkey-recording).
-- **`keyboardLayout: false`.** Stops labels from asking the browser for the user's keyboard layout. See [Label physical keys for the user's keyboard](./formatting-display#label-physical-keys-for-the-users-keyboard).
+- **`hotkey`:** sets defaults for every `injectHotkey` and `injectHotkeys` below the provider (`requireReset` applies to chords, `timeout` applies to sequences). Call-site options always override provider defaults.
+- **`hotkeyRecorder`:** sets defaults for every `injectHotkeyRecorder` below the provider.
+- **`keyboardLayout: false`:** stops display formatters from querying the browser's keyboard layout map (see [Formatting & Display](./formatting-display#label-physical-keys-for-the-users-keyboard)).
 
-A `provideHotkeys` in a component's `providers` merges its defaults over its parent's, so a component can change the defaults for its part of your app.
-
-## Provide app hotkeys
-
-Pass your [app hotkeys](./app-hotkeys) in the application config, along with the user's saved custom hotkeys and a function that saves changes:
-
-```ts
-bootstrapApplication(AppComponent, {
-  providers: [
-    provideHotkeys({
-      appHotkeys,
-      customHotkeys: savedHotkeys,
-      onCustomHotkeysChange: saveHotkeys,
-    }),
-  ],
-})
-```
-
-Nested providers use the app hotkeys and custom hotkeys of the provider above them, so pass these only once, in the application config.
+Nested `provideHotkeys` entries in a component's `providers` merge their `defaultOptions` on top of their parent's, so a feature subtree can customize one setting without replacing the root configuration.
 
 ## Group hotkeys into scopes
 
-Apps constantly reuse keys. `Escape` should close the active dialog rather than the panel behind it, and `Mod+S` in a comment box should post the comment instead of saving the document. Rather than passing [`enabled`](./hotkeys#enable-and-disable-hotkeys) to every hotkey and coordinating across components, group regions of your app into scopes.
+Real apps reuse keys all the time. `Escape` should close the active dialog instead of the sidebar behind it, and `Mod+S` inside a comment drawer should post the comment instead of saving the document. Rather than threading `enabled` signals through dozens of registrations, add a scoped `provideHotkeys` to the component's `providers`.
 
-Scopes group hotkeys by where they render instead. Add `provideHotkeys` with a `scope` to a component's `providers`, and every hotkey injected in that component and its children belongs to that scope. The scope is active while the component exists and the provider is enabled, and nested scopes take precedence over the scopes around them.
+Every `injectHotkey` and `injectHotkeys` call inherits the `scope` of its nearest scoped provider (including the component's own `providers`). Registrations outside any scoped provider belong to `'global'`, which is always active:
 
 ```ts
 import { Component } from '@angular/core'
@@ -68,19 +53,21 @@ import { injectHotkey, provideHotkeys } from '@tanstack/angular-hotkeys'
 @Component({
   selector: 'app-editor',
   providers: [provideHotkeys({ scope: 'editor' })],
-  template: `...`,
+  template: `<div>...</div>`,
 })
-export class Editor {
+export class EditorComponent {
   constructor() {
-    // Registered in the 'editor' scope
+    // Automatically belongs to the 'editor' scope
     injectHotkey('Mod+B', () => this.toggleBold())
   }
 }
 ```
 
-A hotkey registered with `injectHotkey` or `injectHotkeys` uses the scope of the nearest provider that sets one. Hotkeys outside any scoped provider, including those under the `provideHotkeys` in your application config, are in the `'global'` scope, which is always active. A provider without `scope` uses its parent's scope.
+Keep these rules in mind:
 
-The scope activates when something under the provider first reads it, such as `injectHotkey` or `injectFormatForDisplay`, and stays active until the component is destroyed. Angular creates a provider only when something injects it, so a provider with no hotkeys or labels under it never activates. To activate it anyway, such as for an exclusive overlay that has no hotkeys of its own, call `injectHotkeysContext()` in the component:
+- **Providers without `scope` inherit.** A nested provider that only sets `defaultOptions` stays in its parent's scope.
+- **Scopes are identified by name.** Two live providers with `scope: 'editor'` share the `'editor'` scope, which remains active until both are destroyed. Give independent regions unique scope names so they toggle separately.
+- **Angular creates providers lazily.** A scope activates when something under the provider first injects it (such as `injectHotkey` or `injectFormatForDisplay`). If a scoped component has no hotkeys or labels of its own, such as an exclusive loading overlay, call `injectHotkeysContext()` in its constructor to activate the scope immediately:
 
 ```ts
 import { Component } from '@angular/core'
@@ -89,28 +76,26 @@ import { injectHotkeysContext, provideHotkeys } from '@tanstack/angular-hotkeys'
 @Component({
   selector: 'app-loading-overlay',
   providers: [provideHotkeys({ scope: 'loading', exclusive: true })],
-  template: `...`,
+  template: `<div>Loading...</div>`,
 })
-export class LoadingOverlay {
+export class LoadingOverlayComponent {
   constructor() {
-    // Activates the scope now, so the page's hotkeys stop while it shows
+    // Activates the scope so background shortcuts pause while this overlay exists
     injectHotkeysContext()
   }
 }
 ```
 
-Scopes are names, not instances. Two components that provide the `editor` scope share one scope, and it stays active until both are destroyed. Give each region its own name to turn them on and off separately.
-
 ### Scopes for a route's page
 
-Put a page's scope in its component's `providers`, not in the route's `providers`. The router creates an injector for `Route.providers` and keeps it after the user navigates away, so a scope provided there stays active on the next page. An exclusive one keeps every other hotkey suspended.
+Put a page's scope in its component's `providers`, not in `Route.providers`. By default, the router keeps a route's injector alive after navigation, so a scope placed in `Route.providers` stays active on the next page (and an exclusive one would keep every other hotkey suspended):
 
 ```ts
 // Don't: the 'edit' scope outlives the page
 const routes: Routes = [
   {
     path: 'edit',
-    component: EditPage,
+    component: EditPageComponent,
     providers: [provideHotkeys({ scope: 'edit', exclusive: true })],
   },
 ]
@@ -121,18 +106,28 @@ const routes: Routes = [
   providers: [provideHotkeys({ scope: 'edit', exclusive: true })],
   template: `...`,
 })
-export class EditPage {
+export class EditPageComponent {
   constructor() {
     injectHotkey('Escape', () => this.cancel())
   }
 }
 ```
 
-If the scope must stay in `Route.providers`, and your app uses Angular 22.2 or later, add [`withAutoCleanupInjectors()`](https://angular.dev/api/router/withAutoCleanupInjectors) to `provideRouter`. The router then destroys a route's injector when its page leaves, and the scope ends with it. This works with the default route reuse strategy. A custom `RouteReuseStrategy` must return `true` from `shouldDestroyInjector`, and must report the pages it stores through `retrieveStoredRouteHandles()`, or the router can destroy a stored page's injector. A stored page keeps its injector, so its scope stays active. Turn it off while the page is detached, as in [Pages kept alive by route reuse](#pages-kept-alive-by-route-reuse).
+If a scope must live in `Route.providers` on Angular 22.2+, add [`withAutoCleanupInjectors()`](https://angular.dev/api/router/withAutoCleanupInjectors) to `provideRouter` so route injectors destroy on navigation (custom `RouteReuseStrategy` implementations must also implement `shouldDestroyInjector` and `retrieveStoredRouteHandles()`).
 
 ## Scopes and targets
 
-A scope and a [target](./hotkeys#hotkey-targets) both limit when a hotkey works, and a hotkey can have both:
+Scopes and [`target`](./hotkeys#hotkey-targets) both restrict when a hotkey fires, but they watch different signals:
+
+| | Scope | Target |
+| --- | --- | --- |
+| Controls | Whether the hotkey is active | Which DOM events reach the hotkey |
+| Driven by | Live and enabled providers | Keyboard focus location |
+| Follows | Angular injector tree (including overlays) | DOM hierarchy |
+| Configured via | `provideHotkeys({ scope })` or `scope` option | `target` option |
+| Best for | Dialogs, panels, tabs, views | Focusable widgets (lists, code editors) |
+
+You can combine both on the same shortcut:
 
 ```ts
 @Component({
@@ -140,35 +135,25 @@ A scope and a [target](./hotkeys#hotkey-targets) both limit when a hotkey works,
   providers: [provideHotkeys({ scope: 'editor' })],
   template: `<nav #outline tabindex="0">...</nav>`,
 })
-export class Editor {
+export class EditorComponent {
   private readonly outline = viewChild<ElementRef<HTMLElement>>('outline')
 
   constructor() {
-    // In the 'editor' scope: works wherever focus is, while the scope is active
+    // Active anywhere while the 'editor' scope is active
     injectHotkey('Mod+B', () => this.toggleBold())
 
-    // Also has a target: works only while focus is inside the outline
+    // Active in 'editor' AND only while focus is inside the outline
     injectHotkey('Delete', () => this.deleteHeading(), { target: this.outline })
   }
 }
 ```
 
-| | Scope | Target |
-| --- | --- | --- |
-| Controls | Whether the hotkey is active | Which key presses reach the hotkey |
-| Driven by | Which providers exist and are enabled | Where focus is |
-| Follows | The injector tree, including overlays | The DOM |
-| Set with | `provideHotkeys({ scope })`, or the `scope` option | The `target` option |
-| Use for | Dialogs, panes, and tabs | Focusable elements, such as a list or a code editor |
-
 ## Nested scopes win
 
-When several active scopes register the same chord, or a sequence that completes in more than one of them, only the highest-precedence scope runs:
+When two active scopes bind the same chord on the same target (or a sequence that completes in both), only the highest-precedence scope runs:
 
 1. A nested scope beats its parent scopes.
-2. Among scopes that are not nested, the most recently activated scope wins.
-
-Every matching hotkey in the winning scope runs, and hotkeys in other scopes do not.
+2. Sibling scopes resolve by activation order, so the most recently activated scope wins.
 
 ```ts
 @Component({
@@ -176,55 +161,51 @@ Every matching hotkey in the winning scope runs, and hotkeys in other scopes do 
   providers: [provideHotkeys({ scope: 'comments' })],
   template: `<textarea></textarea>`,
 })
-export class CommentBox {
+export class CommentBoxComponent {
   constructor() {
-    // Wins while it exists, because 'comments' is nested in 'document'
-    injectHotkey('Mod+S', () => this.post())
+    // Wins while live because 'comments' is nested inside 'document'
+    injectHotkey('Mod+S', () => this.postComment())
   }
 }
 
 @Component({
   selector: 'app-document',
   providers: [provideHotkeys({ scope: 'document' })],
-  imports: [CommentBox],
+  imports: [CommentBoxComponent],
   template: `<app-comment-box />`,
 })
-export class DocumentView {
+export class DocumentViewComponent {
   constructor() {
-    injectHotkey('Mod+S', () => this.save())
+    injectHotkey('Mod+S', () => this.saveDocument())
   }
 }
 ```
 
-When the comment box is destroyed, `Mod+S` saves the document again.
-
-Precedence compares hotkeys on the same [`target`](./hotkeys#hotkey-targets). A hotkey bound to an element still handles events from inside that element before document hotkeys do, as long as its scope is active.
-
-Two registrations of the same hotkey in different scopes are not a conflict, so `conflictBehavior` does not warn about them.
+When `CommentBoxComponent` is destroyed, `Mod+S` immediately returns to saving the document. Because registrations in different scopes do not collide, `conflictBehavior` never warns about them. Element-targeted hotkeys still fire before `document` hotkeys when focus is inside that element, as long as their scope is active.
 
 ## Turn a scope off with `enabled`
 
-Pass `enabled` to deactivate a provider's scope while its component stays rendered. This suits tabs, carousels, and split views that keep inactive panes rendered.
+Pass `enabled` to pause a scope without destroying its component tree. This fits tabs, split views, and background panels that need to preserve DOM state.
 
-`scope`, `exclusive`, and `enabled` accept getters. They run in the providing component's injection context, so they can `inject()` that component and read its inputs:
+`scope`, `exclusive`, and `enabled` accept getters that run in the providing component's injection context, so they can `inject()` that component and read its signals:
 
 ```ts
 @Component({
   selector: 'app-folder',
   providers: [
     provideHotkeys({
-      scope: () => inject(Folder).name(),
-      enabled: () => inject(Folder).current(),
+      scope: () => inject(FolderComponent).name(),
+      enabled: () => inject(FolderComponent).current(),
     }),
   ],
   template: `...`,
 })
-export class Folder {
+export class FolderComponent {
   readonly name = input.required<string>()
   readonly current = input(false)
 
   constructor() {
-    // Only the current folder's handler runs
+    // Only the active folder pane handles Alt+N
     injectHotkey('Alt+N', () => this.addItem())
   }
 }
@@ -236,27 +217,24 @@ export class Folder {
 }
 ```
 
-The folder's hotkeys don't check which folder is current. Without scopes, each would need its own `enabled` option. Getters are tracked like `computed`, so the scope turns on and off as the inputs change.
-
-`enabled` is inherited. Disabling a provider also deactivates every scope nested in it. A provider without its own `scope` has no scope to deactivate, so disabling it affects only the scoped providers inside it.
-
-Hotkeys in an inactive scope stay registered. Devtools list them under their inactive scope, and [`injectAppHotkeyList`](./cheat-sheet-ui-helpers#list-every-app-hotkey) reports their app hotkeys as `'suspended'`.
+`FolderComponent` does not need to wire `enabled` onto every shortcut. Disabling a provider cascades downward to every nested scope inside it (even if that provider sets no `scope` of its own, though `'global'` itself can never be disabled). Hotkeys in paused scopes stay visible in devtools and report `'suspended'` in [`injectAppHotkeyList`](./cheat-sheet-ui-helpers#list-every-app-hotkey).
 
 ### Pages kept alive by route reuse
 
-A custom `RouteReuseStrategy` detaches a page instead of destroying it. Ionic's page stack does the same. A detached page keeps its hotkeys and its scope, so its hotkeys still fire, and a detached exclusive scope still suspends the visible page.
-
-Give the page a scope, and turn it off with `enabled` while the page is detached. `<router-outlet>` emits the page component on `(detach)` and `(attach)`:
+A custom `RouteReuseStrategy` (or Ionic's page stack) detaches a page instead of destroying it, leaving its scope and hotkeys active. Give the page a scope and bind `enabled` to an `attached` signal updated via `<router-outlet>`'s `(attach)` and `(detach)` outputs (or Ionic's `ionViewWillEnter` and `ionViewWillLeave` hooks):
 
 ```ts
 @Component({
   selector: 'app-inbox',
   providers: [
-    provideHotkeys({ scope: 'inbox', enabled: () => inject(Inbox).attached() }),
+    provideHotkeys({
+      scope: 'inbox',
+      enabled: () => inject(InboxComponent).attached(),
+    }),
   ],
   template: `...`,
 })
-export class Inbox {
+export class InboxComponent {
   readonly attached = signal(true)
 
   constructor() {
@@ -274,18 +252,16 @@ export class Inbox {
     />
   `,
 })
-export class App {
+export class AppComponent {
   setAttached(page: unknown, attached: boolean) {
-    if (page instanceof Inbox) page.attached.set(attached)
+    if (page instanceof InboxComponent) page.attached.set(attached)
   }
 }
 ```
 
-With Ionic, set `attached` in the page's `ionViewWillEnter` and `ionViewWillLeave` hooks instead. Hotkeys that name another scope with the `scope` option, such as `'global'`, keep firing.
-
 ## Exclusive scopes
 
-An exclusive scope suspends every other scope while it is active, including `'global'`. Use it for dialogs, menus, and other overlays that should own the keyboard:
+An `exclusive` scope suspends every other scope, including `'global'`, while active. Use it for modals, command palettes, and confirmation dialogs that should own the keyboard until dismissed:
 
 ```ts
 @Component({
@@ -293,7 +269,7 @@ An exclusive scope suspends every other scope while it is active, including `'gl
   providers: [provideHotkeys({ scope: 'edit-dialog', exclusive: true })],
   template: `<div role="dialog">...</div>`,
 })
-export class EditDialog {
+export class EditDialogComponent {
   constructor() {
     injectHotkeys([
       { hotkey: 'Escape', callback: () => this.close() },
@@ -303,13 +279,11 @@ export class EditDialog {
 }
 ```
 
-While the dialog is open, `Mod+S` saves the dialog and nothing else, even though the page behind it registers `Mod+S` too. Scopes nested inside the exclusive provider keep working, so the dialog can still be built from scoped components.
+While the dialog is open, `Mod+S` saves the dialog and background shortcuts pause. Because Angular dependency injection follows the injector tree rather than the DOM, dialog components rendered in an overlay keep their scope, and nested scopes inside the dialog keep working.
 
-A scope follows the injector tree, not the DOM. A dialog component that renders in an overlay keeps the scope from its own `providers`.
+### Allow specific scopes alongside an exclusive one
 
-### Allow other scopes
-
-Pass `{ allow }` to keep some scopes working while an exclusive scope is active:
+Pass `exclusive: { allow: [...] }` to keep selected scopes active while an exclusive scope is open:
 
 ```ts
 provideHotkeys({
@@ -318,28 +292,48 @@ provideHotkeys({
 })
 ```
 
-- An allowed scope still has to be active on its own. Only `'global'` is always active.
-- Allowed scopes follow the usual precedence. A popover that opens over the dialog in an allowed scope is newer, so its `Escape` closes the popover first.
-- A getter can return a new `allow` array each time. Providers compare it by value, so an equal array does not reactivate the scope.
+Allowed scopes still follow normal precedence (for example, a command palette opened on top of the dialog gets `Escape` first) and only run if active. Getters may return a new `allow` array each time; providers compare it by value so an equal array does not reactivate the scope.
 
 ### Stacked exclusive scopes
 
-When two exclusive scopes are active at once, such as a confirmation dialog opened from inside an edit dialog, the higher-precedence one wins and only its `allow` list applies. Give each exclusive scope a unique name. Activating the same exclusive scope twice logs a development warning, because hotkeys from both providers would fire together.
+If a second exclusive scope opens on top of the first (such as a confirmation dialog inside an edit dialog), the higher-precedence exclusive scope takes over and only its `allow` list applies. Give each exclusive dialog a distinct `scope` name, because activating the same exclusive scope twice logs a dev warning.
 
-## Choose a scope for one hotkey
+## Override the scope on one hotkey
 
-Pass `scope` to a single hotkey to register it somewhere other than the nearest provider's scope:
+Pass `scope` to an individual registration when one shortcut should break out of its surrounding provider:
 
 ```ts
-// Registered in 'global' even when this component is inside a scope
+// Stays in 'global' even when this component renders inside a feature scope
 injectHotkey('Mod+K', () => this.openPalette(), { scope: 'global' })
 ```
 
-A hotkey can name any scope, but it fires only while some provider has that scope active.
+A hotkey can name any scope, though it fires only while a `provideHotkeys` provider or `manager.activateScope` has that scope active.
 
-## Scopes and app hotkeys
+## Provide App (Global) Hotkeys
 
-An [app hotkey](./app-hotkeys) can declare a `scope`. The declared scope wins over the provider it registers under:
+Pass your declared [App (Global) Hotkeys](./app-hotkeys) along with any saved [Custom (User) Hotkeys](./custom-hotkeys) overrides and change handler to the root `provideHotkeys` in your application config:
+
+```ts
+import { ApplicationConfig } from '@angular/core'
+import { provideHotkeys } from '@tanstack/angular-hotkeys'
+import { appHotkeys } from './app-hotkeys'
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideHotkeys({
+      appHotkeys,
+      customHotkeys: savedHotkeys,
+      onCustomHotkeysChange: saveHotkeys,
+    }),
+  ],
+}
+```
+
+Nested providers inherit `appHotkeys` and `customHotkeys` from above, so configure them once at the root.
+
+### Scopes with App (Global) Hotkeys
+
+An app hotkey declaration can specify a `scope`, which overrides the provider where it registers:
 
 ```ts
 export const appHotkeys = defineAppHotkeys({
@@ -349,20 +343,14 @@ export const appHotkeys = defineAppHotkeys({
 })
 ```
 
-- Declarations without a `scope` use the provider's scope, like any other hotkey.
-- **Conflict detection.** `findConflicts` and `setCustomHotkey` let app hotkeys in different named scopes share a hotkey, as `doc.save` and `comment.post` do above. An app hotkey in `'global'` or with no declared scope conflicts with every app hotkey that uses the same hotkey, so declare `scope` on bindings meant to coexist.
-- [`injectAppHotkeyList`](./cheat-sheet-ui-helpers#list-every-app-hotkey) reports an app hotkey as `'suspended'` when it has enabled registrations but none in an active scope.
+Declarations without a `scope` inherit the provider's scope when created. Because [app-wide conflict checks](./custom-hotkeys#app-wide-conflict-detection) (`findConflicts` and `setCustomHotkey`) allow different named scopes to share keys while treating `'global'` and unscoped declarations as conflicting with everything, declare `scope` on any app hotkeys meant to reuse the same key.
 
-## Scopes outside Angular
+## Suspend character-key shortcuts
 
-For UI that Angular doesn't render, such as a dialog from another library, activate a scope on the hotkey manager. See [Activate a scope](./hotkey-manager#activate-a-scope).
+Pass `suspendCharacterKeys` to `provideHotkeys` to pause document-level single-key shortcuts (`K`, `['G', 'H']`) across the app based on a user accessibility preference. See [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts).
 
-## Suspend character key shortcuts
+## Inspecting and managing scopes outside Angular
 
-Pass `suspendCharacterKeys` to `provideHotkeys` to pause document-level character key shortcuts, such as `K` or `['G', 'H']`, across the app while it evaluates to `true`. Suspended hotkeys report the status `'suspended'`, like hotkeys in an inactive scope, and the option applies even when `enabled` is `false`. Wire it to a user setting as shown in [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts).
-
-## Inspect scopes
-
-The [devtools](../../../devtools) group registrations by scope and show which scopes are active, suspended, allowed, or exclusive. To read the same state in your own UI, see [Read scope state](./hotkey-manager#read-scope-state).
-
-See the [Scopes example](../examples/scopes) for nested, enabled, and exclusive scopes together.
+- Use the [Devtools](../../../devtools) to inspect active, suspended, allowed, and exclusive scopes live.
+- Read live scope state inside Angular with `injectHotkeyScopesState` or activate scopes for non-Angular overlays with `manager.activateScope`. See [Activate a scope](./hotkey-manager#activate-a-scope).
+- See the [Scopes example](../examples/scopes) for nested, `enabled`, and `exclusive` scopes working together.

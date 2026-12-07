@@ -1,27 +1,24 @@
 ---
 title: Register Hotkeys with useHotkey and useHotkeys in Ember
 id: hotkeys
-description: Register keyboard shortcuts in Ember with the useHotkey and useHotkeys helpers and the onHotkey modifier. Write chords and sequences, set options, turn hotkeys on and off, and listen on one element.
+description: Register keyboard shortcuts in Ember with the useHotkey and useHotkeys helpers and the onHotkey modifier. Write chords and sequences, configure options, toggle enabled state, target specific elements, and define platform overrides or alternates.
 ---
 
-The `useHotkey` template helper registers a keyboard shortcut while it is rendered, and `useHotkeys` registers several. The `onHotkey` and `onHotkeys` modifiers do the same for the element they're attached to. They all take the same hotkeys and options. To register hotkeys outside Ember components, use the [hotkey manager](./hotkey-manager).
+The `useHotkey` template helper registers a keyboard shortcut while it is rendered, and `useHotkeys` registers a list of them. The `onHotkey` and `onHotkeys` modifiers do the same for the element they are attached to. All four accept chords, sequences, and the same set of options. To register shortcuts outside Ember components, see [Hotkey Manager](./hotkey-manager).
 
 ## Chords and sequences
 
-A hotkey is one of these kinds:
+Every hotkey is either a single chord or a multi-step sequence:
 
-- A **chord** is keys pressed together, such as `'Mod+S'`, or a single key, such as `'Escape'`.
-- A **sequence** is chords pressed one after another, such as `['G', 'H']`. Write it as an array of chords. In a template, build the array with the `array` helper from `@ember/helper`.
+- **Chord:** keys pressed together (`'Mod+S'`) or a single key (`'Escape'`).
+- **Sequence:** chords pressed one after another (`['G', 'H']`), written as an array. In a template, build the array with the `array` helper from `@ember/helper`.
 
 ```hbs
-{{! Mod and K together }}
-{{useHotkey 'Mod+K' this.openSearch}}
-
-{{! G, then H }}
-{{useHotkey (array 'G' 'H') this.goHome}}
+{{useHotkey 'Mod+K' this.openSearch}} {{! Mod and K together }}
+{{useHotkey (array 'G' 'H') this.goHome}} {{! G, then H }}
 ```
 
-Every helper, modifier, and option in this guide accepts both kinds, and most examples use chords. [Sequences](./sequences) covers how sequences match, the time allowed between steps, and sequences that start with the same chord.
+Every helper, modifier, and option in this guide works with both. For sequence-specific behavior such as timeouts and shared prefixes, see [Sequences](./sequences).
 
 ## Register a hotkey
 
@@ -41,9 +38,31 @@ export default class Editor extends Component {
 }
 ```
 
-`useHotkey` is a template helper, not a JavaScript function you call. It registers the hotkey while the helper is rendered.
+`useHotkey` is a template helper, not a JavaScript function you call. Because callbacks read tracked component properties through `this`, your handler always sees the latest state:
 
-The callback receives the `KeyboardEvent` and a context object. A helper can't tell its callback which kind of hotkey it has, so check `context.kind` before reading `context.parsedChord`:
+```gts
+import Component from '@glimmer/component'
+import { tracked } from '@glimmer/tracking'
+import { on } from '@ember/modifier'
+import { useHotkey } from '@tanstack/ember-hotkeys'
+
+export default class Counter extends Component {
+  @tracked count = 0
+  increment = () => this.count++
+
+  // Always logs the latest count
+  logCount = () => console.log(this.count)
+
+  <template>
+    {{useHotkey 'Mod+Shift+C' this.logCount}}
+    <button type="button" {{on 'click' this.increment}}>
+      Count: {{this.count}}
+    </button>
+  </template>
+}
+```
+
+Callbacks receive the DOM `KeyboardEvent` and a `context` object describing the matched binding. Because a template helper accepts both chords and sequences, check `context.kind` before reading `context.parsedChord`:
 
 ```ts
 import type { HotkeyCallback } from '@tanstack/ember-hotkeys'
@@ -56,29 +75,7 @@ save: HotkeyCallback = (event, context) => {
 }
 ```
 
-The callback reads the component's tracked properties through `this`, so it always sees their current values:
-
-```gts
-import Component from '@glimmer/component'
-import { tracked } from '@glimmer/tracking'
-import { on } from '@ember/modifier'
-import { useHotkey } from '@tanstack/ember-hotkeys'
-
-export default class Counter extends Component {
-  @tracked count = 0
-  increment = () => this.count++
-
-  // Logs the current count, not the count when the component was created
-  logCount = () => console.log(this.count)
-
-  <template>
-    {{useHotkey 'Mod+Shift+C' this.logCount}}
-    <button type="button" {{on 'click' this.increment}}>Count: {{this.count}}</button>
-  </template>
-}
-```
-
-The hotkey and its options can change too. Pass tracked values, and the helper updates after rendering. When only the options change, it updates the existing registration. When the hotkey or its `target` changes, it replaces the registration:
+Both the hotkey and its options can come from tracked properties or arguments. Updating options edits the existing registration in place, while changing the hotkey or `target` cleanly replaces it. That makes wiring dynamic bindings from user settings or [App (Global) Hotkeys](./app-hotkeys) straightforward:
 
 ```gts
 import Component from '@glimmer/component'
@@ -103,37 +100,29 @@ export default class Editor extends Component<EditorSignature> {
 }
 ```
 
-That makes it straightforward to register a hotkey the user chose, such as one from the [hotkey recorder](./custom-hotkey-recording). To let users change hotkeys across your app and save their choices, see [App Hotkeys](./app-hotkeys).
-
 ### Optional hotkeys
 
-A hotkey of `undefined`, `null`, or `''` registers nothing, so a component can take an optional shortcut. When the hotkey changes to one of these values, its registration is removed. When it changes back to a hotkey, it registers again. Hints for no hotkey are hidden.
+Passing `undefined`, `null`, or `''` registers nothing, which works well for components with optional shortcut arguments. Switching to a falsy value unregisters the hotkey and hides any hints; passing a valid hotkey later registers it again.
 
-To keep a hotkey registered, and listed in devtools and cheat sheets, but stop it from firing, set `enabled: false` instead.
+If you want a paused shortcut to stay visible in devtools and cheat sheets, keep the hotkey string defined and pass `enabled=false` instead.
 
-### Write a chord as a string or an object
+## Write a chord as a string or an object
 
-Write most chords as strings. Your editor autocompletes them, and Glint rejects a string that isn't a valid chord:
+Most chords are written as strings, which gives you editor autocomplete and Glint compile-time checks for typos, modifier order, and ambiguous `Shift` combinations:
 
 ```hbs
 {{useHotkey 'Escape' this.close}}
+{{useHotkey 'Mod+S' this.save}} {{! Command+S on macOS, Control+S elsewhere }}
+{{useHotkey 'Mod+Alt+Shift+K' this.openCommandLog}} {{! Order: Mod or Control, Alt, Shift, Meta }}
+{{useHotkey '[KeyW]' this.moveUp}} {{! Physical W position, regardless of layout }}
 
-{{! Command+S on macOS, Control+S elsewhere }}
-{{useHotkey 'Mod+S' this.save}}
-
-{{! Modifiers in order: Mod or Control, Alt, Shift, Meta }}
-{{useHotkey 'Mod+Alt+Shift+K' this.openCommandLog}}
-
-{{! The W position, whatever the layout types there }}
-{{useHotkey '[KeyW]' this.moveUp}}
-
-{{! Type error: Mod comes first }}
+{{! Type error: Mod must come first }}
 {{useHotkey 'Shift+Mod+S' this.saveAs}}
 ```
 
-TypeScript accepts the printable keys of a US QWERTY keyboard. To bind a key that other layouts type, such as `Ö` or `§`, register those layouts. See [Keyboard Layouts](./keyboard-layouts).
+Strings type-check against US QWERTY keys by default. To type-check layout-specific characters such as `Ö` or `§`, see [Keyboard Layouts](./keyboard-layouts). For why physical codes like `[KeyW]` use brackets, see [Key Matching & Layouts](../../../guides/key-matching-and-layouts.md#logical-characters-vs-physical-key-positions).
 
-To build a chord from data, such as a form with a checkbox for each modifier, write it as a `RawHotkeyChord` object. Build it in the template with the `hash` helper from `@ember/helper`, or in a component property:
+When building a binding from UI state (such as checkboxes for modifiers), pass a `RawHotkeyChord` object instead of concatenating strings. Build it in the template with the `hash` helper from `@ember/helper`, or return it from a getter:
 
 ```gts
 import Component from '@glimmer/component'
@@ -157,92 +146,39 @@ export default class Shortcuts extends Component {
 }
 ```
 
-Sequence steps can be strings, objects, or a mix:
+Sequence steps accept strings, objects, or a mix of both (`(array 'G' (hash key='H' shift=true))`). Internally, objects normalize to canonical strings, so `context.hotkey` and devtools report `'Mod+Shift+S'` for `{ key: 'S', mod: true, shift: true }`.
+
+## Options and shared defaults
+
+Pass options as named arguments to `useHotkey` (or `onHotkey`):
 
 ```hbs
-{{useHotkey (array 'G' (hash key='H' shift=true)) this.goToHistory}}
-```
-
-Every chord and sequence step registers as a string, so `context.hotkey` shows `'Mod+Shift+S'` for the first object above. [Match a key's position instead](../../../guides/sensible-defaults.md#match-a-keys-position-instead) explains codes such as `[KeyW]`.
-
-### Give each platform its own hotkey
-
-`Mod` covers a shortcut that differs only by the Command or Control key. When platforms use different keys for one action, pass an object keyed by platform:
-
-```hbs
-{{useHotkey (hash default='Mod+Y' mac='Mod+Shift+Z') this.redo}}
-{{! macOS only }}
-{{useHotkey (hash default=null mac='Mod+,') this.openPreferences}}
-{{useHotkey (hash default='F3' mac='Mod+G') this.findNext}}
-```
-
-- Give a `default` and name only the platforms that differ: `mac`, `windows`, or `linux`. In TypeScript, an object without a `default` is a type error, and so is any other key, such as `macos`. In a template, `(hash …)` reports only the unknown key.
-- `null` leaves a platform without that hotkey. Nothing registers there, unless the object lists [alternates](#add-more-hotkeys-for-one-action) for the platform.
-- Each entry is a chord or a sequence, so an array inside the object is still a sequence.
-
-The entry is chosen by the same platform that resolves `Mod`. `context.hotkey` reports the entry that registered. The [devtools](../../../devtools) list the entry of each platform. The [display formatters](./formatting-display) accept the same object and format the entry for their platform. To read the entry yourself, call `resolvePlatformHotkey(hotkey, platform)`.
-
-### Add more hotkeys for one action
-
-To fire one callback from more than one hotkey, list the others in `alternates`:
-
-```hbs
-{{useHotkey
-  (hash default='Space' alternates=(array 'K' 'MediaPlayPause'))
-  this.togglePlay
-}}
-{{useHotkey
-  (hash default='Mod+K' alternates=(array '/' (array 'G' 'S')))
-  this.openSearch
-}}
-{{! The alternate is not on macOS }}
-{{useHotkey
-  (hash
-    default='Mod+Y'
-    mac='Mod+Shift+Z'
-    alternates=(array (hash default='Mod+Shift+Z' mac=null))
-  )
-  this.redo
-}}
-```
-
-- Every alternate that has a hotkey on the platform is active together with the first hotkey. Options such as `enabled` and `target` apply to all of them.
-- An alternate is a chord, a sequence, or an object with a `default` and platforms. The object resolves the same way as the first hotkey. An alternate can't have `alternates` of its own.
-- An array in the list is a sequence. `alternates=(array 'G' 'P')` is two alternates, G or P. `alternates=(array (array 'G' 'P'))` is one alternate, G then P.
-- When the hotkeys mix chords and sequences, the callback's `context` can be either kind, so check `context.kind`. Both `requireReset` and `timeout` are then accepted, and each applies to the hotkeys of its kind.
-- An alternate equal to the first hotkey on a platform registers once.
-
-`context.hotkey` reports the hotkey that fired. The [display formatters](./formatting-display) show the first hotkey, or every hotkey when you pass `alternatesSeparator`, such as `' or '`. The `aria-keyshortcuts` formatter lists every chord. To read the hotkeys yourself, call `resolveHotkeys(hotkey, platform)`, which returns every hotkey for the platform with the one labels show first. `resolveHotkeyAlternates(hotkey, platform)` returns the ones after it, such as for keycaps next to a label. Each hotkey that registers is its own registration, so the [devtools](../../../devtools) show one row for each and mark the rows after the first as alternates.
-
-## Hotkey options
-
-Pass options as named arguments:
-
-```hbs
-{{! Submit with Enter, even while focus is in a text field }}
+{{! Submit with Enter even while focused inside a text input }}
 {{useHotkey 'Enter' this.submit ignoreInputs=false}}
 ```
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `enabled` | `true` | Whether the hotkey responds to key presses. See [Enable and disable hotkeys](#enable-and-disable-hotkeys). |
-| `target` | `document` | Where the hotkey listens. See [Hotkey targets](#hotkey-targets). |
-| `preventDefault` | `true` | Stops the browser's own action, such as the Save dialog for `Mod+S`. `'always'` also stops it while the hotkey can't fire. |
-| `stopPropagation` | `true` | Stops the key press from reaching other listeners |
-| `ignoreInputs` | `'auto'` | Skips key presses that type in a text field or operate a focused control. See [Typing in inputs does not trigger shortcuts](../../../guides/sensible-defaults.md#typing-in-inputs-does-not-trigger-shortcuts). |
-| `ignoreDefaultPrevented` | `false` | Skips a key press that another listener already handled with `preventDefault()`, such as a component library's dialog closing on Escape. See [Component libraries that handle the same keys](../../../guides/sensible-defaults.md#component-libraries-that-handle-the-same-keys). |
-| `eventType` | `'keydown'` | Fires on `'keydown'` or `'keyup'` |
-| `capture` | `false` | Runs before the keyboard handlers of elements inside the target. See [Hotkeys run after the page's own handlers](../../../guides/sensible-defaults.md#hotkeys-run-after-the-pages-own-handlers). |
-| `requireReset` | `false` | Chords only. Fires once per press instead of again on each automatic repeat while the key is held. |
+| `enabled` | `true` | Whether the hotkey fires. Accepts a boolean or a getter function. |
+| `target` | `document` | Element, `document`, or `window` where the hotkey listens. Not accepted on `onHotkey`/`onHotkeys`. |
+| `preventDefault` | `true` | Prevents the browser's default action. `'always'` keeps blocking while disabled or suspended. |
+| `stopPropagation` | `true` | Stops the event from reaching outer listeners. |
+| `ignoreInputs` | `'auto'` | Protects text fields and interactive controls. See [Inputs & Browser Behavior](../../../guides/inputs-and-browser-defaults.md). |
+| `ignoreDefaultPrevented` | `false` | Skips events already prevented by another listener. See [UI Libraries & Overlays](../../../guides/ui-libraries-and-overlays.md). |
+| `eventType` | `'keydown'` | Fires on `'keydown'` or `'keyup'`. |
+| `capture` | `false` | Runs in the capture phase before widget handlers inside `target`. |
+| `requireReset` | `false` | Chords only. Fires once per press instead of repeating while held. |
 | `timeout` | `1000` | Sequences only. Milliseconds allowed between steps. |
-| `conflictBehavior` | `'warn'` | What happens when the same hotkey is already registered. See [Handle duplicate hotkeys](#handle-duplicate-hotkeys). |
-| `scope` | `'global'` | The scope the hotkey belongs to. See [Add defaults and scopes](../quick-start#add-defaults-and-scopes-optional). |
-| `platform` | Detected | The platform that decides what `Mod` means: `'mac'`, `'windows'`, or `'linux'`. Useful in tests. |
-| `meta` | None | A name, a description, and a group. See [Describe hotkeys with `meta`](#describe-hotkeys-with-meta). |
+| `conflictBehavior` | `'warn'` | How duplicate registrations are handled (`'warn'`, `'error'`, or `'allow'`). |
+| `scope` | `'global'` | The [scope](./hotkey-manager#activate-a-scope) this hotkey belongs to. |
+| `platform` | Detected | Override `'mac'`, `'windows'`, or `'linux'` for `Mod` resolution (useful in tests and SSR). |
+| `meta` | None | Arbitrary metadata (`name`, `description`, `group`, or custom fields). See [Attach custom metadata with `meta`](#attach-custom-metadata-with-meta). |
 
-The defaults suit most hotkeys. [Sensible Defaults](../../../guides/sensible-defaults.md) explains why each one was chosen and when to change it. The [`EmberHotkeyCommonOptions` reference](../reference/type-aliases/EmberHotkeyCommonOptions.md) lists the types.
+See [Sensible Defaults](../../../guides/sensible-defaults.md) for why each default behaves the way it does, and [`EmberHotkeyCommonOptions`](../reference/type-aliases/EmberHotkeyCommonOptions.md) for full type definitions. Named arguments on `useHotkey` accept both `requireReset` and `timeout`, and each applies only to its matching kind.
 
-To change a default for several hotkeys, pass default options to `createHotkeysScope`, and use the helpers and modifiers it returns. Options passed to a helper override the defaults:
+### Set shared defaults with `createHotkeysScope`
+
+To change defaults across several components, pass default options to `createHotkeysScope` and use the helpers and modifiers it returns. Per-call options always win over scope defaults:
 
 ```gts
 import Component from '@glimmer/component'
@@ -250,7 +186,9 @@ import { array } from '@ember/helper'
 import { createHotkeysScope } from '@tanstack/ember-hotkeys'
 
 export default class Editor extends Component {
-  hotkeys = createHotkeysScope({ hotkey: { requireReset: true, timeout: 1500 } })
+  hotkeys = createHotkeysScope({
+    hotkey: { requireReset: true, timeout: 1500 },
+  })
   scrollToTop = () => window.scrollTo({ top: 0 })
 
   <template>
@@ -259,25 +197,11 @@ export default class Editor extends Component {
 }
 ```
 
-Pass `this.hotkeys` to child components, such as `@hotkeys={{this.hotkeys}}`, so they share the same defaults. Without defaults, every hotkey uses the built-in defaults in the table. `createHotkeysScope` only sets defaults. It doesn't create a hotkey scope.
-
-### Chord and sequence options
-
-Most options apply to both kinds of hotkey. `requireReset` applies only to chords, and `timeout` only to sequences. Named arguments accept both, and each applies only to the matching kind, so `timeout` on a chord does nothing. In a `useHotkeys` array, each definition's `options` are typed by its `hotkey`, so TypeScript rejects options for the other kind:
-
-```ts
-shortcuts: Array<EmberHotkeyDefinition> = [
-  { hotkey: 'Escape', callback: close, options: { requireReset: true } }, // OK
-  { hotkey: ['G', 'G'], callback: scrollToTop, options: { timeout: 500 } }, // OK
-  { hotkey: 'Escape', callback: close, options: { timeout: 500 } }, // Type error
-]
-```
-
-Options that apply to many hotkeys at once, such as `createHotkeysScope` defaults, also apply each of these to the matching kind only. In the defaults example above, `requireReset` affects chords, and `timeout` affects sequences.
+Pass `this.hotkeys` to child components (such as `@hotkeys={{this.hotkeys}}`) so they share the same defaults. In shared defaults (and shared `useHotkeys` options), `requireReset` applies only to chords and `timeout` applies only to sequences. `createHotkeysScope` only sets defaults; it does not create or activate a runtime hotkey scope.
 
 ## Register multiple hotkeys
 
-When a component has more than one hotkey, use `useHotkeys`. It takes an array of definitions, each with a `hotkey`, a `callback`, and optional `options`:
+Use `useHotkeys` to register an array of `{ hotkey, callback, options? }` definitions in one helper call:
 
 ```gts
 import Component from '@glimmer/component'
@@ -289,7 +213,11 @@ export default class Editor extends Component {
     { hotkey: 'Mod+S', callback: () => save() },
     { hotkey: 'Mod+Enter', callback: () => publish() },
     { hotkey: 'Mod+D', callback: () => duplicate() },
-    { hotkey: ['G', 'G'], callback: () => scrollToTop(), options: { timeout: 500 } },
+    {
+      hotkey: ['G', 'G'],
+      callback: () => scrollToTop(),
+      options: { timeout: 500 },
+    },
   ]
 
   <template>
@@ -299,38 +227,24 @@ export default class Editor extends Component {
 }
 ```
 
-Chords and sequences can share one array. Each definition's `options` are typed by its `hotkey`.
+Chords and sequences can share the same array. Inside `useHotkeys` callbacks, `context` can be either a chord or a sequence, so check `context.kind` before reading `context.parsedChord`:
 
-### Check one definition with defineHotkey
-
-An array typed `Array<EmberHotkeyDefinition>` can't check each definition by the kind of its hotkey. A hotkey object in the array accepts the options of both kinds, and the callback's `context` can belong to either kind. `defineHotkey` checks one definition by the kind of its hotkey and returns it unchanged, so the array needs no type annotation:
-
-```gts
-import Component from '@glimmer/component'
-import { defineHotkey, useHotkeys } from '@tanstack/ember-hotkeys'
-
-export default class Editor extends Component {
-  shortcuts = [
-    defineHotkey({
-      hotkey: { default: 'Mod+Y', mac: 'Mod+Shift+Z' },
-      callback: (event, context) => console.log(context.parsedChord.modifiers),
-      options: { requireReset: true },
-    }),
-    defineHotkey({ hotkey: 'Mod+S', callback: () => save() }),
-  ]
-
-  <template>
-    {{useHotkeys this.shortcuts}}
-    <textarea></textarea>
-  </template>
-}
+```ts
+shortcuts: Array<EmberHotkeyDefinition> = [
+  {
+    hotkey: 'Mod+S',
+    callback: (event, context) => {
+      if (context.kind === 'chord') {
+        console.log(context.parsedChord.modifiers)
+      }
+    },
+  },
+]
 ```
 
-Here `timeout` is a type error, because every hotkey of the object is a chord, and so is a misspelled key such as `macos`. Use `defineHotkey` for a definition that you keep in a variable or return from a function. To mix in plain objects, keep the `Array<EmberHotkeyDefinition>` annotation on the field.
+### Share options across the list
 
-### Share options
-
-Pass options for every definition as named arguments. A definition's own options override them. This editor's formatting hotkeys toggle, so they share `requireReset=true` to fire once per press, while undo keeps repeating:
+Pass shared options as named arguments to `useHotkeys` or `onHotkeys`. Options merge in layers: `createHotkeysScope` defaults first, then shared helper/modifier options, then per-item options:
 
 ```gts
 import Component from '@glimmer/component'
@@ -341,7 +255,11 @@ export default class RichTextEditor extends Component {
   shortcuts: Array<EmberHotkeyDefinition> = [
     { hotkey: 'Mod+B', callback: () => toggleBold() },
     { hotkey: 'Mod+I', callback: () => toggleItalic() },
-    { hotkey: 'Mod+Z', callback: () => undo(), options: { requireReset: false } },
+    {
+      hotkey: 'Mod+Z',
+      callback: () => undo(),
+      options: { requireReset: false },
+    },
   ]
 
   <template>
@@ -350,13 +268,9 @@ export default class RichTextEditor extends Component {
 }
 ```
 
-The `onHotkeys` modifier also makes every hotkey in the list listen on the editor only. [Hotkey targets](#hotkey-targets) explains the modifiers.
-
-Options merge in this order: `createHotkeysScope` defaults, then the shared options, then each definition's options.
-
 ### Build the list from data
 
-For a list whose length can change, pass a tracked array or a getter that reads tracked state. Replace the array to add or remove entries:
+When shortcuts come from component arguments or tracked state whose length can change, compute the array in a getter (or tracked array):
 
 ```ts
 get shortcuts(): Array<EmberHotkeyDefinition> {
@@ -368,55 +282,92 @@ get shortcuts(): Array<EmberHotkeyDefinition> {
 }
 ```
 
-The helper compares the array each time it changes, by position and hotkey. It registers new hotkeys and unregisters removed ones. Reordering the array registers the moved hotkeys again.
+`useHotkeys` diffs the array by index and hotkey whenever it updates, adding new entries, removing deleted ones, and re-registering items that moved.
 
-## Enable and disable hotkeys
+### Strict typing and reusable definitions with `defineHotkey`
 
-A hotkey is on while its helper is rendered. Most hotkeys need no other on and off logic, so put each one in the component it belongs to:
+Because an `Array<EmberHotkeyDefinition>` can mix chords and sequences, plain objects in the array accept options for both kinds and leave `context` as a union. Wrap an entry in `defineHotkey` to restore strict per-hotkey checking (rejecting `timeout` on chords, `requireReset` on sequences, and invalid platform keys, while narrowing `context` automatically), whether inline or extracted into a reusable variable or helper function:
 
 ```gts
 import Component from '@glimmer/component'
-import { useHotkey } from '@tanstack/ember-hotkeys'
+import { defineHotkey, useHotkeys } from '@tanstack/ember-hotkeys'
 
-interface SettingsDialogSignature {
-  Args: { onClose: () => void }
-}
+const redo = defineHotkey({
+  hotkey: { default: 'Mod+Y', mac: 'Mod+Shift+Z' },
+  callback: (event, context) => console.log(context.parsedChord.modifiers),
+  options: { requireReset: true }, // `timeout` here would be a type error
+})
 
-export default class SettingsDialog extends Component<SettingsDialogSignature> {
+export default class Editor extends Component {
+  shortcuts = [
+    redo,
+    defineHotkey({
+      hotkey: ['G', 'G'],
+      callback: (event, context) => console.log(context.parsedSequence.length),
+      options: { timeout: 500 }, // `requireReset` here would be a type error
+    }),
+    defineHotkey({ hotkey: 'Mod+S', callback: () => save() }),
+  ]
+
   <template>
-    {{! Registered only while the dialog is rendered }}
-    {{useHotkey 'Escape' @onClose}}
-    <div role="dialog">...</div>
+    {{useHotkeys this.shortcuts}}
+    <textarea></textarea>
   </template>
 }
 ```
 
-`enabled` also takes a function, read each time a key is pressed, for state that lives outside your framework, such as `enabled: () => editor.hasFocus()`. A `keydown` hotkey whose function turns true during a key press doesn't fire on that press, as with `enabled: true` set then; a `keyup` chord still fires on that press's release, to end a mode. A function that throws counts as `false`. Lists that show `status`, such as a cheat sheet, show the function's result as of their last update. Keep the function cheap, because it runs on every key press.
+`defineHotkey` returns the definition unchanged at runtime. To mix `defineHotkey` entries with plain objects in the same array, keep the `Array<EmberHotkeyDefinition>` annotation on the property.
 
-For a condition that doesn't match a component, pass `enabled` from a tracked value:
+## Enable and disable hotkeys
+
+When a shortcut belongs to conditional UI like a dialog, render `useHotkey` inside that component so rendering and teardown handle registration automatically.
+
+When the component stays rendered and the shortcut depends on tracked state, pass `enabled`:
 
 ```hbs
 {{useHotkey 'Mod+S' this.save enabled=this.hasUnsavedChanges}}
 ```
 
-A disabled hotkey stays registered, and changing `enabled` doesn't register it again. While disabled, it ignores key presses, so pressing `Mod+S` opens the browser's Save dialog. To keep the dialog closed, set `preventDefault: 'always'`:
+Toggling `enabled` keeps the hotkey registered and visible in devtools without tearing down listeners.
 
-```hbs
-{{useHotkey 'Mod+S' this.save enabled=this.hasUnsavedChanges preventDefault='always'}}
+### Reading external state with an `enabled` getter
+
+If the condition lives outside Ember tracking (such as an imperative editor instance), `enabled` also accepts a function that runs on each keypress:
+
+```gts
+export default class Editor extends Component {
+  toggleBold = () => editor.toggleBold()
+  isEditorFocused = () => editor.hasFocus()
+
+  <template>
+    {{useHotkey 'Mod+B' this.toggleBold enabled=this.isEditorFocused}}
+  </template>
+}
 ```
 
-With `'always'`, a hotkey that can't fire, because it's disabled or its scope is inactive or suspended, still prevents the browser's action. It doesn't stop propagation, and when another hotkey handles the key, that hotkey's options apply instead. Sequences treat `'always'` as `true`. To apply it to every hotkey, set it in the default options. We recommend it for most hotkeys, but not for hotkeys you turn off to hand the key back to the browser, such as `Mod+C` or `Tab`. See [Hotkeys that can't fire leave the key alone](../../../guides/sensible-defaults.md#hotkeys-that-cant-fire-leave-the-key-alone).
+Keep getters cheap since they run on every keypress. A getter that throws is treated as `false`. If a getter flips from `false` to `true` during a keypress, a `keydown` hotkey skips that press (while a `keyup` chord still fires on release). Note that UI lists showing `status` reflect the getter's result from their last update.
 
-`enabled` works the same way for sequences. A disabled sequence ignores its steps.
+### Blocking browser defaults while disabled
+
+While a hotkey is disabled or its scope is suspended, it hands the key back to the browser by default, so pressing `Mod+S` opens the browser's Save Page dialog. Set `preventDefault='always'` to keep blocking the browser action even while disabled:
+
+```hbs
+{{useHotkey
+  'Mod+S'
+  this.save
+  enabled=this.hasUnsavedChanges
+  preventDefault='always'
+}}
+```
+
+Avoid `'always'` on clipboard or editing chords (`Mod+C`, `Mod+Z`), single-key accessibility shortcuts, and `Tab`. See [Hotkeys that cannot fire leave the key alone](../../../guides/inputs-and-browser-defaults.md#hotkeys-that-cannot-fire-leave-the-key-alone).
 
 > [!NOTE]
-> Single-key hotkeys, such as `K`, need a setting that lets users turn them off. Pass that setting as `enabled`. See [Single-key shortcuts need an off switch](../../../guides/sensible-defaults.md#single-key-shortcuts-need-an-off-switch).
-
-When a group of hotkeys turns on and off together, put them in a scope instead of passing `enabled` to each one. A scope can turn off the hotkeys in a tab panel that stays rendered, or suspend the rest of the page while a dialog is open. See [Add defaults and scopes](../quick-start#add-defaults-and-scopes-optional).
+> To toggle a group of shortcuts together, use [scopes](./hotkey-manager#activate-a-scope) instead of threading `enabled` through every helper. For single-key shortcuts like `K`, remember WCAG 2.1.4 requires a way to disable or remap them (see [Accessibility](./accessibility)).
 
 ## Hotkey targets
 
-A hotkey listens on `document` by default, so it works wherever focus is on the page. To listen on an element, attach the `onHotkey` modifier to it:
+Hotkeys listen on `document` by default. To limit a shortcut to one area of the page, attach the `onHotkey` modifier to that element:
 
 ```gts
 import Component from '@glimmer/component'
@@ -426,43 +377,96 @@ export default class Panel extends Component {
   close = () => closePanel()
 
   <template>
-    {{! Fires only while the panel, or something inside it, has focus }}
+    {{! Fires only while the panel or a descendant has focus }}
     <div tabindex="0" {{onHotkey 'Escape' this.close}}>Panel content</div>
   </template>
 }
 ```
 
-The modifier registers the hotkey when the element renders and unregisters it when the element is removed. `onHotkeys` does the same for an array of hotkeys. The `useHotkey` and `useHotkeys` helpers also accept a `target` named argument, such as `window` from a component property. A `target` that is `null` or `undefined` registers nothing until it is set. Leave the argument out to listen on `document`.
+The modifier registers the hotkey when the element renders and unregisters it when the element is removed. `onHotkeys` does the same for an array of hotkeys. The `useHotkey` and `useHotkeys` helpers also accept a `target` named argument (an `HTMLElement`, `document`, or `window`).
 
 > [!NOTE]
-> An element receives key presses only while it, or something inside it, has focus. Give it a `tabindex` if it isn't focusable already.
+> An element only receives key events while it or a descendant has focus. Add `tabindex="0"` if the container is not natively focusable.
 
-While focus is inside the element, its hotkeys run before hotkeys on `document`. With the default `stopPropagation: true`, a `document` hotkey for the same key doesn't run at all. A sequence on an element advances only on key presses inside the element.
+Passing `null` or `undefined` as `target` registers nothing until an element exists. Only omitting `target` (or passing `document` explicitly) listens on `document`.
 
-### A target is not a scope
+When focus is inside a targeted element, its hotkeys run before `document` hotkeys. With the default `stopPropagation: true`, a matching `document` hotkey for the same key will not fire. Sequences attached with `onHotkey` or a `target` advance only on key presses inside that element.
 
-A target and a scope both limit when a hotkey works, in different ways:
+### Target vs. scope
 
-- A target decides which key presses the hotkey receives, based on where focus is.
-- A scope decides whether the hotkey is on, based on which parts of your app are active, such as an open dialog. Focus doesn't matter.
+Both limit when a hotkey fires, using different signals:
 
-Use an element target for hotkeys that belong to a focusable element, such as a list or a code editor. Use a scope for hotkeys that belong to a part of your app, whether or not it has focus. A hotkey can have both. See [Add defaults and scopes](../quick-start#add-defaults-and-scopes-optional).
+- **`target` (or `onHotkey`)** filters by DOM focus (which element received the event).
+- **`scope`** filters by UI state (which [active scopes](./hotkey-manager#activate-a-scope) are enabled regardless of focus).
+
+A single hotkey can use both together.
+
+## Platform-specific hotkeys and alternates
+
+### Give each platform its own hotkey
+
+`Mod` handles shortcuts that only differ between Command and Control. When operating systems expect completely different keys for the same action (like Redo or Find Next), pass an object with `default` and any platform overrides (`mac`, `windows`, `linux`):
+
+```hbs
+{{useHotkey (hash default='Mod+Y' mac='Mod+Shift+Z') this.redo}}
+{{! macOS only }}
+{{useHotkey (hash default=null mac='Mod+,') this.openPreferences}}
+{{useHotkey (hash default='F3' mac='Mod+G') this.findNext}}
+```
+
+- `default` is required, and unknown platform keys (such as `macos`) are type errors in TypeScript. In a template, `(hash ...)` reports only the unknown key, not a missing `default`.
+- Passing `null` leaves that platform without a hotkey unless `alternates` supplies one.
+- Each entry can be a chord or a sequence.
+
+The active entry is chosen using the same platform that resolves `Mod`, and `context.hotkey` reports the resolved entry. [Formatting & Display](./formatting-display) accepts the same object and formats the current platform's binding. To resolve an entry manually, call `resolvePlatformHotkey(hotkey, platform)`.
+
+### Add more hotkeys for one action
+
+To trigger one callback from multiple shortcuts, pass an `alternates` list alongside `default`:
+
+```hbs
+{{useHotkey
+  (hash default='Space' alternates=(array 'K' 'MediaPlayPause'))
+  this.togglePlay
+}}
+{{useHotkey
+  (hash default='Mod+K' alternates=(array '/' (array 'G' 'S')))
+  this.openSearch
+}}
+{{useHotkey
+  (hash
+    default='Mod+Y'
+    mac='Mod+Shift+Z'
+    alternates=(array (hash default='Mod+Shift+Z' mac=null))
+  )
+  this.redo
+}}
+```
+
+Every resolved alternate is active alongside the primary hotkey and shares its options (`enabled`, `target`, `scope`, `meta`). Keep these rules in mind:
+
+- Each alternate can be a chord, a sequence, or a platform object (without nested `alternates`).
+- An array inside `alternates` is a sequence: `alternates=(array 'G' 'P')` adds two single-key alternates, while `alternates=(array (array 'G' 'P'))` adds one `G` then `P` sequence.
+- If the bindings mix chords and sequences, check `context.kind` inside the callback; both `requireReset` and `timeout` are accepted and apply to their respective kind.
+- An alternate identical to the primary hotkey on the current platform registers only once.
+
+In UI labels, `useFormatForDisplay` shows the primary hotkey by default, or all of them when you pass `alternatesSeparator` (such as `' or '`), while `useFormatForAria` lists every chord. Each registered hotkey appears as its own row in devtools, with alternates badged. To inspect the resolved list in code, call `resolveHotkeys(hotkey, platform)` or `resolveHotkeyAlternates(hotkey, platform)`.
 
 ## Handle duplicate hotkeys
 
-Registering a hotkey that already exists on the same target, in the same scope, and for the same event type logs a warning in development, and both callbacks run. Set `conflictBehavior` to change that:
+Registering the same canonical binding on the same target, scope, and `eventType` logs a console warning in development and runs both callbacks (`Mod+S` and `Meta+S` are identical on macOS). Change this with `conflictBehavior`:
 
-- `'warn'` (default) logs a warning in development and keeps both registrations.
-- `'error'` throws an error.
-- `'allow'` keeps both without a warning.
+- `'warn'` (default): logs a development warning and keeps both registrations
+- `'error'`: throws an error
+- `'allow'`: keeps both silently
 
-The comparison resolves modifiers first, so `Mod+S` and `Meta+S` are duplicates on macOS. Two sequences are duplicates when all their steps match. Sequences that only start with the same chord, such as `['G', 'H']` and `['G', 'S']`, are not duplicates.
+Two sequences conflict only when all steps match (`['G', 'H']` and `['G', 'S']` do not). Registrations in different [scopes](./hotkey-manager#activate-a-scope) never conflict either; when both scopes are active, the higher-precedence scope wins for overlapping chords and completing sequences.
 
-The same hotkey in two different scopes is not a duplicate either. When both scopes are active, the scope with higher precedence handles overlapping chords and a sequence that completes in both. Sequences in both scopes still advance, so a dialog's `['G', 'G']` doesn't stop a page's `['G', 'I']`.
+## Attach custom metadata with `meta`
 
-## Describe hotkeys with `meta`
+`meta` lets you store arbitrary metadata alongside any hotkey registration for later use, whether that is rendering a [cheat sheet or command palette](./cheat-sheet-ui-helpers), driving analytics, attaching icons, or tagging shortcuts for custom UI. It has no effect on key matching, and appears in devtools and registration lists (`useHotkeyRegistrations` and `useAppHotkeyList`).
 
-Give a hotkey a name, a description, and a group with `meta`:
+Out of the box, `HotkeyMeta` includes optional `name`, `description`, and `group` properties:
 
 ```hbs
 {{useHotkey
@@ -472,4 +476,37 @@ Give a hotkey a name, a description, and a group with `meta`:
 }}
 ```
 
-`meta` doesn't change how a hotkey behaves. It appears in devtools and feeds UI lists such as help dialogs. See [Cheat Sheets](./cheat-sheet-ui-helpers).
+### Extending `meta` with custom properties
+
+The main power of `meta` is adding your own strongly typed fields via TypeScript declaration merging. Augment `HotkeyMeta` on `@tanstack/ember-hotkeys` anywhere in your project:
+
+```ts
+// hotkeys-meta.d.ts (or any TypeScript file in your project)
+declare module '@tanstack/ember-hotkeys' {
+  interface HotkeyMeta {
+    icon?: string
+    category?: 'navigation' | 'editing' | 'view'
+    analyticsId?: string
+    hidden?: boolean
+  }
+}
+```
+
+Once declared, your custom properties are type-checked and autocompleted everywhere `meta` is accepted or read, including `useHotkey`, `useHotkeys`, `onHotkey`, `onHotkeys`, `defineAppHotkeys`, `useHotkeyRegistrations(this)`, and `useAppHotkeyList(this)`:
+
+```hbs
+{{useHotkey
+  'Mod+S'
+  this.save
+  meta=(hash
+    name='Save'
+    icon='save'
+    category='editing'
+    analyticsId='doc.save'
+  )
+}}
+```
+
+Augment the adapter package you import from (`@tanstack/ember-hotkeys`), not `@tanstack/hotkeys` directly, so package managers like pnpm resolve the module reliably. Keep `meta` fields primitive (`string`, `number`, `boolean`) so reactive lists update cleanly whenever a field changes.
+
+To build help dialogs, grouped shortcut lists, or command palettes from `meta`, see [Cheat Sheets & Command Palettes](./cheat-sheet-ui-helpers).

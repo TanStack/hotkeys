@@ -1,16 +1,16 @@
 ---
 title: Track Held Keys and Modifier State in Preact
 id: held-key-state-helpers
-description: Track which keys are held down in Preact, tell left and right modifiers apart, and change your UI while a key is held.
+description: Track which keys are currently held down in Preact, distinguish left and right modifiers, and read held key state inside event handlers without extra re-renders.
 redirect_from:
   - framework/preact/guides/key-state-tracking
 ---
 
-These hooks track which keys the user is currently holding down. They're optional UI helpers for displaying live key indicators or swapping button labels while `Shift` is held. To reveal shortcut hints when a modifier is held, see [Hotkey Hints](./hotkey-hints).
+Held-key hooks let your UI react while the user holds keys down, such as swapping a button from "Move to trash" to "Delete permanently" while `Shift` is held, or rendering a live key display. To reveal shortcut badges while holding a modifier, see [Hotkey Hints](./hotkey-hints).
 
-## Show which keys are held
+## Show all held keys
 
-`useHeldKeys()` returns currently held keys in press order, such as `['Control', 'Shift', 'A']`:
+`useHeldKeys()` returns every currently held key in press order (for example, `['Control', 'Shift', 'A']`):
 
 ```tsx
 import { useHeldKeys } from '@tanstack/preact-hotkeys'
@@ -26,11 +26,11 @@ function KeyDisplay() {
 }
 ```
 
-To format held keys consistently (`Shift` to `⇧` on macOS, `Escape` to `Esc`), pass `{ key }` to `formatForDisplay`. Wrapping in `{ key }` accepts raw browser key names outside the strict `Key` type.
+To format held keys with platform labels (`Shift` to `⇧` on macOS, `Escape` to `Esc`), wrap each raw key string as `{ key }` when passing it to `formatForDisplay`.
 
-## Check whether a key is held
+## React to a single key
 
-`useKeyHold(key)` returns a boolean for one key and only re-renders when that specific key changes state:
+When a component only cares about one key, call `useKeyHold(key)`. It returns a boolean and re-renders only when that key's state changes:
 
 ```tsx
 import { useKeyHold } from '@tanstack/preact-hotkeys'
@@ -53,9 +53,9 @@ function FileItem({ file }: { file: File }) {
 
 Letters match case-insensitively (`'a'` and `'A'` are identical), while named keys are case-sensitive (`'Shift'`, `'Escape'`).
 
-## Tell left and right modifiers apart
+## Distinguish left and right modifiers
 
-`useHeldKeyCodes()` maps each held key name to its physical `event.code`:
+`useHeldKeyCodes()` maps each held key name to its physical `event.code`, letting you tell `ShiftLeft` apart from `ShiftRight`:
 
 ```tsx
 import { useHeldKeyCodes } from '@tanstack/preact-hotkeys'
@@ -67,9 +67,9 @@ function ModifierSides() {
 }
 ```
 
-## Read held keys in an event handler
+## Read held keys without subscribing to re-renders
 
-To inspect held keys inside a click or canvas handler without subscribing to re-renders, read the shared tracker from `getKeyStateTracker()`:
+Inside click or canvas handlers where you only need to check key state at the moment of the event, read the shared tracker from `getKeyStateTracker()`:
 
 ```tsx
 import { getKeyStateTracker } from '@tanstack/preact-hotkeys'
@@ -87,24 +87,18 @@ function Canvas() {
 }
 ```
 
-- Call `getKeyStateTracker()` during render or setup so it starts listening *before* the user holds any keys.
-- The tracker also exposes `getHeldKeys()` and `areAllKeysHeld(keys)`. Never destroy the shared tracker on unmount because all hooks share the same instance.
-- For mouse or wheel handlers, `event.shiftKey`, `altKey`, `metaKey`, and `ctrlKey` already exist on the event. Note that browsers also set `ctrlKey` during trackpad pinch gestures.
+Call `getKeyStateTracker()` during render or setup so it starts listening before the user holds a key. The tracker also provides `getHeldKeys()` and `areAllKeysHeld(keys)`. Never destroy the shared tracker on unmount, because all held-key hooks share the same instance. For simple modifier checks in mouse or wheel events, the native event's `shiftKey`, `altKey`, `metaKey`, and `ctrlKey` properties are already available.
 
-Held keys reset automatically on window blur, tab switch, or macOS `Command` release so keys never stay stuck. See [Held keys reset when the window loses focus](../../../guides/sensible-defaults.md#held-keys-reset-when-the-window-loses-focus).
+## Automatic stuck-key protection
+
+Browsers frequently drop `keyup` events when focus leaves the page or when OS shortcuts run. TanStack Hotkeys guards against stuck held keys automatically:
+
+- **Focus loss and context menus:** switching apps (`Command+Tab`), hiding the tab, or opening a native context menu clears held state. Custom context menus that call `preventDefault()` on `contextmenu` keep held state intact.
+- **macOS `Command` release:** releasing `Command` on macOS clears other held keys, because macOS swallows `keyup` events for keys released while `Command` is down.
+- **Swallowed modifier keyups:** OS shortcuts that steal a `keyup` without blurring the window (such as macOS `Cmd+Shift+4` screenshots) resync on the next keyboard or mouse event.
+
+## Need Caps Lock or Num Lock?
+
+Lock keys toggle on and off rather than staying physically held, so `useKeyHold('CapsLock')` is only `true` while the key is pressed down. To check whether Caps Lock, Num Lock, or Scroll Lock is active, see [Lock Keys](./key-lock-state).
 
 See the [useHeldKeys example](../examples/useHeldKeys) and [useKeyHold example](../examples/useKeyhold).
-
-## Lock keys
-
-Caps Lock, Num Lock, and Scroll Lock toggle instead of being held. `useKeyHold('CapsLock')` is `true` only while the key is down, not while Caps Lock is on. To read whether a lock is on, use `useKeyLockState`:
-
-```tsx
-import { useKeyLockState } from '@tanstack/preact-hotkeys'
-
-const capsLock = useKeyLockState('CapsLock') // true, false, or null
-
-return <span role="status">{capsLock ? 'Caps Lock is on' : ''}</span>
-```
-
-The value is `null` until the browser reports the lock. See [Read lock key state](./key-lock-state) for when that happens and which browsers report each lock.

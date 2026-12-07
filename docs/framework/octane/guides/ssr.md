@@ -1,23 +1,25 @@
 ---
 title: Server-Side Rendering and Hydration in Octane
 id: ssr
-description: Render platform-accurate shortcut labels without hydration mismatches in TanStack Start, Astro, and a custom server.
+description: Render platform-accurate shortcut labels without hydration mismatches in TanStack Start, Astro, and custom Octane servers.
 ---
 
-TanStack Hotkeys works in server-rendered and static Octane apps without hydration errors. Use the setup that matches how the app renders:
+TanStack Hotkeys works in server-rendered and static Octane apps without throwing hydration errors. Pick the setup that matches how your app renders:
 
 | App setup | What to configure |
 | --- | --- |
 | Browser-only SPA (such as Vite) | Nothing needed |
 | SSR rendered per request | Pass `detectPlatform(userAgent)` to `HotkeysProvider` ([details](#format-labels-in-server-rendered-apps)) |
-| Static or prerendered pages | Render labels in a client-only wrapper, or allow the Linux fallback until hydration ([details](#static-and-prerendered-pages)) |
+| Static or prerendered pages | Render labels in a client-only wrapper, or allow Linux fallback until hydration ([details](#static-and-prerendered-pages)) |
 
 ## Format labels in server-rendered apps
 
-The server doesn't know the user's platform. Without one, a label rendered on the server uses `'linux'`, so a Mac user gets `Ctrl+S` in the server's HTML and `⌘ S` once Octane hydrates, with a hydration mismatch. To render the right label from the start:
+Because a server has no `navigator`, server-rendered shortcut labels default to `'linux'` (`Ctrl+S`). If you do not tell the provider which operating system sent the request, `useFormatForDisplay` still avoids a hydration error by rendering `'linux'` during SSR and hydration, then switching to `⌘ S` on the client. That avoids a crash, but macOS users briefly see a flash of `Ctrl+S` (and a one-time development warning logs).
 
-1. Read the request's `User-Agent` header on the server, and pass `detectPlatform(userAgent)` as the provider's `platform`.
-2. Format labels with `useFormatForDisplay()`. It reads the provider, so it uses the platform from step 1.
+To render the right platform labels from the first byte:
+
+1. Read the incoming `User-Agent` header on the server and pass `detectPlatform(userAgent)` to `HotkeysProvider`.
+2. Render shortcut labels with `useFormatForDisplay()` inside your components.
 
 ```tsx
 import { HotkeysProvider, detectPlatform } from '@tanstack/octane-hotkeys'
@@ -31,7 +33,6 @@ import { HotkeysProvider, detectPlatform } from '@tanstack/octane-hotkeys'
 import { useFormatForDisplay } from '@tanstack/octane-hotkeys'
 
 function Toolbar() @{
-  // Call it at the top level of the component, like any hook
   const formatForDisplay = useFormatForDisplay()
 
   <ul>
@@ -44,20 +45,14 @@ function Toolbar() @{
 }
 ```
 
-Call the hook once at the top level of the component, then call the function anywhere, including in loops and conditions. A `platform` passed to the function wins over the provider's.
-
-In the browser, `detectPlatform()` reads the browser's own `navigator`, so the server and the browser get the same platform for practically every user. The provider's `platform` is also the default platform for hotkeys and recorders inside it. The provider that holds `appHotkeys` also compares app hotkeys on its platform, such as for conflicts. An inner provider inherits it.
-
-Without a provider `platform`, `useFormatForDisplay` renders `'linux'` labels on the server and during hydration, then switches to the browser's platform without a hydration error. Mac users see `Ctrl+S` until Octane hydrates. Set the provider's `platform` to avoid that.
-
-The provider must render on the server too. Wrap the app in it where the request is available, as the recipes below show.
+Calling `detectPlatform()` with no arguments in the browser reads `navigator` automatically. The provider's `platform` also sets the default for `useHotkey`, `useHotkeyRecorder`, and app hotkey conflict checks.
 
 > [!NOTE]
-> **Caching.** Pages that depend on the request's `User-Agent` header shouldn't be shared across users by a CDN or another shared cache, because it can serve one user's labels, and the platform that `Mod` resolves to, to other users. Keep these pages out of shared caches, or add the platform to the cache key. `Vary: User-Agent` also works, but it splits the cache into many small entries.
+> **CDN caching:** Do not share HTML personalized by `User-Agent` across users in a CDN cache unless you vary or key the cache on platform. `Vary: User-Agent` works, though keying directly on `'mac'`, `'windows'`, or `'linux'` avoids splitting cache entries by browser version.
 
 ### TanStack Start
 
-`@octanejs/tanstack-start` runs TanStack Start with Octane. `createIsomorphicFn` reads the request header on the server and the browser's `navigator` in the browser, so no loader is needed:
+`@octanejs/tanstack-start` runs TanStack Start with Octane. `createIsomorphicFn` reads the request header on the server and `navigator` in the browser, so no route loader is needed:
 
 ```tsx
 // src/routes/__root.tsrx
@@ -81,7 +76,7 @@ Pass `RootLayout` as the `component` of the root route.
 
 ### Astro
 
-With `@octanejs/astro`, each Octane island is its own Octane app, so render the provider inside the island and pass the platform from the page. The page must render on demand to have a request: add `export const prerender = false`, or use `output: 'server'`.
+With `@octanejs/astro`, each Octane island is its own Octane app, so render `HotkeysProvider` inside the island and pass `platform` from an on-demand page (`prerender = false` or `output: 'server'`):
 
 ```astro
 ---
@@ -108,11 +103,11 @@ export function Shortcuts({ platform }: { platform: HotkeyPlatform }) @{
 }
 ```
 
-The [Astro example](../examples/useFormatForDisplay-astro) shows this setup.
+See the [Astro example](../examples/useFormatForDisplay-astro).
 
 ### Your own server
 
-Render the app with `renderToString` from `octane/server`, and pass the platform as a prop. In the browser, `detectPlatform()` returns the same platform, so `hydrateRoot` gets the same props:
+Render the app with `renderToString` from `octane/server`, and pass `platform` as a prop. In the browser, `detectPlatform()` returns the same platform so `hydrateRoot` receives matching props:
 
 ```tsx
 // src/App.tsrx
@@ -147,13 +142,15 @@ import { App } from './App.tsrx'
 hydrateRoot(document.getElementById('app')!, App, { platform: detectPlatform() })
 ```
 
-Put `css` in the page's `<head>` and `html` in the element that gets hydrated. `render` takes a Fetch API `Request`. In Express, pass `req.headers['user-agent']` to `detectPlatform` instead. Octane's [server-side rendering guide](https://github.com/octanejs/octane/blob/main/docs/ssr.md) covers compiling the server build and streaming.
+Put `css` in the page's `<head>` and `html` in the element that gets hydrated. `render` takes a Fetch API `Request`; in Express, pass `req.headers['user-agent']` to `detectPlatform` instead. Octane's [server-side rendering guide](https://github.com/octanejs/octane/blob/main/docs/ssr.md) covers compiling the server build and streaming.
 
-The [server rendering example](../examples/useFormatForDisplay-server) shows this setup.
+See the [server rendering example](../examples/useFormatForDisplay-server).
 
-### Render a label only in the browser
+### Static and prerendered pages
 
-To skip server rendering for a label instead, render it after hydration. A component that first renders in the browser gets the browser's platform from `useFormatForDisplay` at once:
+Pages built at compile time (prerendered TanStack Start routes, default static Astro pages, and pages rendered with `prerender` from `octane/static`) have no request headers. By default, `useFormatForDisplay` renders `'linux'` labels until hydration and then updates in the browser.
+
+If you prefer to hide labels until hydration instead of flashing `Ctrl+S` on macOS, render the label component only after hydration:
 
 ```tsx
 import { useSyncExternalStore } from 'octane'
@@ -162,7 +159,7 @@ import type { Hotkey } from '@tanstack/octane-hotkeys'
 
 const subscribe = () => () => {}
 
-// Formats when it renders, which happens only in the browser
+// Call useFormatForDisplay inside the child so it does not run during SSR
 function ShortcutLabel({ hotkey }: { hotkey: Hotkey }) @{
   const formatForDisplay = useFormatForDisplay()
   <kbd>{formatForDisplay(hotkey)}</kbd>
@@ -174,17 +171,9 @@ function SaveShortcut() @{
   @if (hydrated) {
     <ShortcutLabel hotkey="Mod+S" />
   } @else {
-    <kbd>{' '}</kbd>
+    <kbd>{'\u00A0'}</kbd>
   }
 }
 ```
 
-Framework wrappers do the same: `<ClientOnly>` from `@octanejs/tanstack-router`, or `client:only="octane"` on an Astro island. A fallback with the label's width keeps the layout from shifting.
-
-### Static and prerendered pages
-
-A page rendered at build time has no request and no user, so `useFormatForDisplay` can't know the platform. This includes prerendered routes in TanStack Start, Astro's default static output, and pages rendered with `prerender` from `octane/static`. Without a provider `platform`, `useFormatForDisplay` shows `'linux'` labels until hydration, then switches. To show nothing until then, render the labels in a client-only wrapper, as above.
-
-### Development warning
-
-In development, formatting a label on the server without a platform logs a warning once. Without a platform, the server renders `'linux'` labels, so macOS and Windows users see the label change after hydration. Developers on Linux never see that change, so the warning names the missing setting. The check is stripped from production builds.
+Make sure `useFormatForDisplay()` runs *inside* the child component rather than in the parent. Built-in helpers like `<ClientOnly>` from `@octanejs/tanstack-router` and `client:only="octane"` on an Astro island work the same way. Give the fallback a fixed-width placeholder to avoid layout shift.

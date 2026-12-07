@@ -1,12 +1,12 @@
 ---
 title: Multi-Key Sequences and Vim-Style Shortcuts in Angular
 id: sequences
-description: Register multi-key sequences in Angular, such as G then H, set the time allowed between steps, and show users which keys they've pressed so far.
+description: Register multi-key sequences in Angular, such as G then H, configure step timeouts, handle overlapping prefixes, and show pending keys in your UI.
 ---
 
-A sequence is a hotkey made of chords pressed one after another, like `G` then `H` to go home, VS Code's `Ctrl+K` then `Ctrl+C`, or Vim commands.
+A sequence is a shortcut made of chords pressed one after another, such as `G` then `H` to navigate home, VS Code's `Ctrl+K` then `Ctrl+C`, or Vim-style commands.
 
-`injectHotkey` and `injectHotkeys` accept sequences like chords, with the same options, targets, `enabled`, and `meta` described in [Hotkeys](./hotkeys). This guide covers what is specific to sequences.
+`injectHotkey` and `injectHotkeys` accept sequences anywhere a chord is accepted, with the same `target`, `enabled`, `scope`, and `meta` options. This guide covers what is specific to sequences.
 
 ## Register a sequence
 
@@ -25,7 +25,7 @@ export class AppComponent {
 }
 ```
 
-`injectHotkeys` registers chords and sequences in the same array:
+You can mix chords and sequences in the same `injectHotkeys` call:
 
 ```ts
 injectHotkeys([
@@ -35,7 +35,7 @@ injectHotkeys([
 ])
 ```
 
-The callback's `context` has `kind: 'sequence'`, the registered `hotkey` array, and `parsedSequence`, with each step parsed:
+In a sequence callback, `context.kind` is `'sequence'` and `context.parsedSequence` holds each parsed step:
 
 ```ts
 injectHotkey(['Mod+K', 'Mod+C'], (event, context) => {
@@ -44,65 +44,57 @@ injectHotkey(['Mod+K', 'Mod+C'], (event, context) => {
 })
 ```
 
-### Write sequence steps
+### Writing sequence steps
 
-Each step is a chord, written the same way as any other chord:
+Each step uses the exact same chord syntax as a single hotkey: strings, physical codes, or `RawHotkeyChord` objects.
 
 ```ts
-injectHotkey(['G', 'H'], () => this.goHome()) // The G key, then the H key, on any layout
-injectHotkey(['[KeyG]', '[KeyH]'], () => this.goHome()) // The G and H positions, whatever they type
-injectHotkey(['Mod+K', 'Mod+C'], () => this.commentLine()) // Command+K then Command+C on macOS, Control elsewhere
-injectHotkey(['G', 'Shift+G'], () => this.scrollToBottom()) // Each step has its own modifiers
-injectHotkey(['Shift+R', 'Shift+T'], () => this.runTests()) // Shift can stay held between steps
-injectHotkey([{ key: 'K', mod: true }, 'C'], () => this.openChat()) // A step can be a chord object
+injectHotkey(['G', 'H'], () => this.goHome()) // G then H on any layout
+injectHotkey(['[KeyG]', '[KeyH]'], () => this.goHome()) // Physical G and H positions
+injectHotkey(['Mod+K', 'Mod+C'], () => this.commentLine()) // Command+K then Command+C on macOS
+injectHotkey(['G', 'Shift+G'], () => this.scrollToBottom()) // Different modifiers per step
+injectHotkey(['Shift+R', 'Shift+T'], () => this.runTests()) // Modifiers can stay held between steps
+injectHotkey([{ key: 'K', mod: true }, 'C'], () => this.openChat()) // Mix objects and strings
 ```
 
-A one-step array, such as `['Escape']`, registers as the chord `'Escape'`. [Write a chord as a string or an object](./hotkeys#write-a-chord-as-a-string-or-an-object) covers chord syntax.
+A single-element array like `['Escape']` normalizes to a plain chord `'Escape'`.
 
 ## Time between steps
 
-Each step must follow the previous one within `timeout` milliseconds, 1000 by default. Set it for one sequence:
+Each step must follow the previous one within `timeout` milliseconds (`1000` by default). Set `timeout` on individual sequences or change the default across your app via `provideHotkeys`:
 
 ```ts
-injectHotkey(['D', 'D'], () => this.deleteLine(), { timeout: 500 }) // A quick double press
-injectHotkey(['G', 'G'], () => this.scrollToTop(), { timeout: 2000 }) // More time between steps
+injectHotkey(['D', 'D'], () => this.deleteLine(), { timeout: 500 }) // Snappier double-tap
+injectHotkey(['G', 'G'], () => this.scrollToTop(), { timeout: 2000 }) // More forgiving gap
 ```
 
-To change it for every sequence, set it in `provideHotkeys` default options: `provideHotkeys({ defaultOptions: { hotkey: { timeout: 1500 } } })`.
+```ts
+provideHotkeys({ defaultOptions: { hotkey: { timeout: 1500 } } })
+```
 
-While the user works through a sequence:
+Standalone modifiers, lock keys, dead keys, and key auto-repeat do not interrupt or advance a sequence, and pressing a mismatched key that starts the sequence immediately begins a fresh attempt (`G X G G` still fires `['G', 'G']`). See [Sequences allow 1 second between steps](../../../guides/sensible-defaults.md#sequences-allow-1-second-between-steps) for the full timing rules.
 
-- A key that doesn't continue the sequence starts it over. If that key is the sequence's first step, it begins a new attempt, so `G X G G` completes `['G', 'G']`.
-- Holding a key doesn't count as pressing it again, so holding `G` doesn't complete `['G', 'G']`.
-- Pressing a modifier alone, such as Shift, neither advances the sequence nor starts it over.
-- Lock keys such as CapsLock and NumLock, Fn, and dead keys count only when they match a step. Otherwise they don't start the sequence over, unless they match a step of another sequence. A dead key that matches no step leaves the sequence to the next key, which types its character.
+## Sequence-specific option behavior
 
-[Sequences allow 1 second between steps](../../../guides/sensible-defaults.md#sequences-allow-1-second-between-steps) explains the default.
+Most options from [Options and shared defaults](./hotkeys#options-and-shared-defaults) work the same way as on chords, with a few sequence-specific rules:
 
-## Options for sequences
-
-Sequences take the same options as chords, listed in [Hotkey options](./hotkeys#hotkey-options), with these differences:
-
-- `timeout` applies only to sequences, and `requireReset` only to chords. TypeScript rejects each one on the other kind.
-- Every step that advances a sequence calls `preventDefault`, so in `['Mod+K', 'Mod+C']`, the browser doesn't act on `Mod+K`. `stopPropagation` applies only on the last step, so earlier steps still reach other listeners, such as a focused widget.
-- With the default `ignoreInputs: 'auto'`, the first step decides whether a sequence works while the user types in a text field. `['G', 'G']` doesn't, and `['Mod+K', 'Mod+C']` does. A sequence that starts with a function key, such as `['F2', 'R']`, also works in a text field, and its later keys don't type into the field.
-- A sequence with a `target` advances only on key presses inside the target.
-- With `capture: true`, every step is matched in the capture phase.
-
-`enabled`, `scope`, and `meta` work as they do for chords. A disabled sequence ignores its steps.
+- **Kind-checked options.** `timeout` applies only to sequences, and `requireReset` applies only to chords. TypeScript rejects each on the wrong kind.
+- **Event prevention.** `preventDefault` runs on every step that advances the sequence, while `stopPropagation` runs only on the final step so earlier keys can still reach other listeners.
+- **Input protection.** `ignoreInputs: 'auto'` inspects the first step: `['G', 'G']` stays quiet inside text fields, while `['Mod+K', 'Mod+C']` and function-key sequences like `['F2', 'R']` still fire (and their follow-up keys will not type into the input).
+- **Targets and capture.** With a `target`, only key presses inside that element advance the sequence. With `capture: true`, every step matches in the capture phase.
 
 ## Sequences that share keys
 
+Apps often register families of related sequences (such as `G H`, `G S`, and `G I`). Here is how overlapping bindings behave at runtime:
+
 | Pattern | Example | Behavior |
 | --- | --- | --- |
-| Shared prefix | `['D', 'D']` and `['D', 'W']` | Each tracks progress independently until the next key decides, with no warning |
-| Prefix of a longer sequence | `['G', 'G']` and `['G', 'G', 'G']` | The shorter one fires on step 2, and the longer one fires on step 3 |
-| Chord and sequence on the same key | `'G'` and `['G', 'G']` | The first `G` fires the chord. Once a sequence is underway, continuing keys belong to it |
-| Sequence that ends a longer one | `['A', 'B', 'C']` and `['B', 'C']` | Typing A B C runs only the longer one. A key that continues a sequence can't start another |
+| Shared prefix | `['D', 'D']` and `['D', 'W']` | Both track progress independently until the next key decides (no warning) |
+| Prefix of a longer sequence | `['G', 'G']` and `['G', 'G', 'G']` | Shorter fires on step 2; longer fires on step 3 |
+| Chord and sequence on same key | `'G'` and `['G', 'G']` | First `G` fires the chord; once a sequence is underway, continuing keys belong to it |
+| Sequence ending a longer one | `['A', 'B', 'C']` and `['B', 'C']` | Typing `A B C` runs only the longer sequence, because a key continuing one sequence cannot start another |
 
-### Sequences that start the same way
-
-Sequences can share their first steps. Each one tracks its own progress, and the next key decides which one completes:
+### Shared prefixes (recommended)
 
 ```ts
 injectHotkeys([
@@ -112,54 +104,48 @@ injectHotkeys([
 ])
 ```
 
-Sharing first steps isn't a duplicate, so TanStack Hotkeys doesn't warn. Two sequences with all the same steps are duplicates. See [Handle duplicate hotkeys](./hotkeys#handle-duplicate-hotkeys).
+Sharing leading steps is expected and never triggers a duplicate warning. Two sequences are duplicates only when every step matches.
 
-### A sequence that starts a longer one
+### Strict prefixes (avoid when possible)
 
-When one sequence is the start of another, such as `['G', 'G']` and `['G', 'G', 'G']`, the shorter one doesn't wait to see whether the user is typing the longer one. It runs as soon as its last key is pressed:
+If one sequence is a strict prefix of another, such as `['G', 'G']` and `['G', 'G', 'G']`, the shorter one fires immediately on the second `G` without waiting to see whether a third press arrives. Pressing a third `G` then fires `['G', 'G', 'G']`.
 
-- The second G runs `['G', 'G']`.
-- The third G runs `['G', 'G', 'G']`. The user gets both actions.
-- The third G belongs to `['G', 'G', 'G']`, so `['G', 'G']` starts over on the fourth G and runs on the fifth.
+Prefer distinct endings such as `['G', 'G']` and `['G', 'B']`. Both [Custom (User) Hotkeys](./custom-hotkeys#app-wide-conflict-detection) and [Hotkey Recording](./custom-hotkey-recording) (`detectConflicts`) treat strict prefix overlaps as conflicts.
 
-TanStack Hotkeys doesn't warn about this. Choose sequences where neither one starts the other, such as `['G', 'G']` and `['G', 'B']`. [App hotkeys](./app-hotkeys) report these pairs as conflicts, and so does the [hotkey recorder](./custom-hotkey-recording) with `detectConflicts` on.
+### Mixing chords and sequences on the same key
 
-### Sequences and chords on the same key
-
-A key that continues a sequence belongs to the sequence, so a chord on the same key doesn't run:
+Once a sequence is underway, a key that continues it claims that press and blocks any standalone chord on the same key:
 
 ```ts
 injectHotkeys([
-  { hotkey: 'C', callback: () => this.compose() }, // C on its own
-  { hotkey: ['G', 'C'], callback: () => this.goToContacts() }, // G, then C. compose() doesn't run.
+  { hotkey: 'C', callback: () => this.compose() }, // Standalone C
+  { hotkey: ['G', 'C'], callback: () => this.goToContacts() }, // Pressing G then C will not trigger compose()
 ])
 ```
 
-A sequence's first step doesn't belong to it yet, because the user may not be starting the sequence:
+The first step of a sequence does *not* block a standalone chord on that key, because the user may only want the single key:
 
 ```ts
 injectHotkeys([
-  { hotkey: 'G', callback: () => this.openGoMenu() }, // Runs on the first G
-  { hotkey: ['G', 'G'], callback: () => this.scrollToTop() }, // Runs on the second G
+  { hotkey: 'G', callback: () => this.openGoMenu() }, // Runs on first G
+  { hotkey: ['G', 'G'], callback: () => this.scrollToTop() }, // Runs on second G
 ])
 ```
 
-A sequence that has timed out, is disabled, or skips the focused text field doesn't claim the key.
+Timed-out, disabled, or input-ignored sequences never claim keys. Note that [Custom (User) Hotkeys](./custom-hotkeys#app-wide-conflict-detection) and [Hotkey Recording](./custom-hotkey-recording) check conflicts more strictly and flag `G` against `['G', 'H']`.
 
-The [hotkey recorder](./custom-hotkey-recording) and [app hotkeys](./app-hotkeys) check conflicts more strictly. There, a hotkey conflicts with any sequence that starts with it, so `G` conflicts with `['G', 'H']`, and `['G', 'H']` conflicts with `['G', 'H', 'J']`.
+## Show sequences and pending keys in your UI
 
-## Show sequences in your UI
-
-The function from `injectFormatForDisplay` formats each step and joins them with a space:
+`injectFormatForDisplay` formats each step and joins them with spaces by default, or with a custom `sequenceSeparator`:
 
 ```ts
 formatForDisplay(['Mod+K', 'Mod+C'], { platform: 'mac' }) // '⌘ K ⌘ C'
 formatForDisplay(['G', 'H'], { sequenceSeparator: ' then ' }) // 'G then H'
 ```
 
-[Formatting & Display](./formatting-display) covers labels and keycaps.
+See [Formatting & Display](./formatting-display) for individual keycaps and layout options.
 
-A sequence's first steps have no visible effect, so show users what they've pressed so far, as VS Code does after `Ctrl+K`. Registration views report each sequence's progress in `matchedStepCount`:
+Because the first key of a sequence produces no immediate action, showing pending keys in a status bar (like VS Code after pressing `Ctrl+K`) makes sequences much easier to discover. Read `matchedStepCount` from `injectHotkeyRegistrations`:
 
 ```ts
 import { Component, computed } from '@angular/core'
@@ -196,11 +182,7 @@ export class PendingKeysComponent {
 }
 ```
 
-Progress clears when the sequence completes, when the user presses a key that doesn't continue it, and when the timeout passes, so the message goes away on its own. When several sequences are in progress, the one with the most matched steps shows the most of what the user pressed. [Cheat Sheets](./cheat-sheet-ui-helpers) covers listing hotkeys.
-
-## Letter sequences need an off switch
-
-A sequence made only of letter, number, or symbol keys, such as `G` then `H`, counts as a character key shortcut for accessibility, just like a single-key hotkey. Speech input can type it by accident. Let users turn such sequences off with `enabled`, or change them with [app hotkeys](./app-hotkeys). See [Single-key shortcuts need an off switch](../../../guides/sensible-defaults.md#single-key-shortcuts-need-an-off-switch).
+`matchedStepCount` resets automatically on completion, mismatch, or timeout, so the status clears itself.
 
 ## Common patterns
 
@@ -232,9 +214,7 @@ injectHotkey(
 )
 ```
 
-To record a sequence the user presses, see [Hotkey Recording](./custom-hotkey-recording). To match a sequence without the hotkey manager, see [Match a sequence on your own](./hotkey-manager#match-a-sequence-on-your-own).
-
-## Migrating from v0.13 and earlier
-
 > [!NOTE]
-> `injectHotkeySequence`, `injectHotkeySequences`, and `injectHotkeySequenceRecorder` were removed in `@tanstack/angular-hotkeys` v0.14.0. Pass a sequence to `injectHotkey` or `injectHotkeys` instead, and record one with `injectHotkeyRecorder` and `maxSteps: Infinity`.
+> Sequences made only of letters, numbers, or symbols (such as `['G', 'H']`) count as character-key shortcuts under WCAG 2.1.4 and need an off switch or remapping option. See [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts).
+
+To let users record sequences in settings, see [Hotkey Recording](./custom-hotkey-recording). To match a sequence outside `HotkeyManager`, see [Match a sequence on your own](./hotkey-manager#match-a-sequence-on-your-own).

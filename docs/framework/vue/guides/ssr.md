@@ -1,25 +1,28 @@
 ---
 title: Server-Side Rendering and Hydration in Vue
 id: ssr
-description: Render platform-accurate shortcut labels without hydration mismatches in Nuxt, Vite SSR, and Astro, and handle prerendered pages.
+description: Render platform-accurate shortcut labels without hydration mismatches in Nuxt, Vite SSR, VitePress, and Astro, and handle prerendered pages.
 ---
 
-Configure platform detection for server-rendered and static Vue apps so shortcut labels match the user's operating system without hydration issues. Use the setup that matches how your app renders:
+TanStack Hotkeys works in server-rendered and static Vue apps without hydration mismatches. Pick the setup that matches how your app renders:
 
 | App setup | What to configure |
 | --- | --- |
 | Browser-only SPA (such as Vite) | Nothing needed |
-| Server-rendered per request | Pass `platform` in the `HotkeysProvider` default options from the request ([details](#format-labels-in-server-rendered-apps)) |
+| SSR rendered per request | Pass `detectPlatform(userAgent)` to `HotkeysProvider` ([details](#format-labels-in-server-rendered-apps)) |
 | Static or prerendered pages | Render labels in a client-only wrapper ([details](#static-and-prerendered-pages)) |
 
 ## Format labels in server-rendered apps
 
-The server doesn't know the user's platform. Without one, a label rendered on the server uses `'linux'`, so a Mac user gets `Ctrl+S` in the server's HTML and `⌘ S` once Vue hydrates, with a hydration mismatch. To render the right label from the start:
+Because a server has no `navigator`, server-rendered shortcut labels default to `'linux'` (`Ctrl+S`). In Vue, omitting `platform` during SSR makes `useFormatForDisplay()` render `'linux'` on the server and the browser's platform during hydration. Vue replaces the label text and logs a hydration mismatch, as a warning in development and an error in production. Attributes such as `title` keep the server's value.
 
-1. Read the request's `User-Agent` header on the server, and pass `detectPlatform(userAgent)` as the provider's `platform`.
-2. Format labels with `useFormatForDisplay()`. It reads the provider, so it uses the platform from step 1.
+To render the right platform labels from the first byte:
+
+1. Read the incoming `User-Agent` header on the server and pass `detectPlatform(userAgent)` to `HotkeysProvider`.
+2. Render shortcut labels with `useFormatForDisplay()` inside your components.
 
 ```vue
+<!-- App.vue -->
 <script setup lang="ts">
 import { HotkeysProvider, detectPlatform } from '@tanstack/vue-hotkeys'
 
@@ -34,10 +37,10 @@ const platform = detectPlatform(userAgent)
 ```
 
 ```vue
+<!-- Toolbar.vue -->
 <script setup lang="ts">
 import { useFormatForDisplay } from '@tanstack/vue-hotkeys'
 
-// Call it in setup, like any composable
 const formatForDisplay = useFormatForDisplay()
 </script>
 
@@ -50,26 +53,21 @@ const formatForDisplay = useFormatForDisplay()
 </template>
 ```
 
-Call the composable once in `setup`, then call the function anywhere, including in templates, loops, and computed properties. The function reads the provider's `platform` on every call, so labels update when the platform changes. A `platform` passed to the function wins over the provider's.
+Calling `detectPlatform()` with no arguments in the browser reads `navigator` automatically. The provider's `platform` also sets the default for `useHotkey`, `useHotkeyRecorder`, and app hotkey conflict checks.
 
-In the browser, `detectPlatform()` reads the browser's own `navigator`, so the server and the browser get the same platform for practically every user. The provider's `platform` is also the default platform for hotkeys and recorders inside it. The provider that holds `appHotkeys` also compares app hotkeys on its platform, such as for conflicts. An inner provider inherits it.
-
-Vue has no fallback for a missing platform. Without a provider `platform`, `useFormatForDisplay` renders `'linux'` labels on the server and the browser's platform during hydration. Vue then replaces the label text, and logs a hydration mismatch: a warning for each label in development, and one error in production builds. Attributes, such as a `title` that contains a label, keep the server's value. Set the provider's `platform` on every page that renders on the server.
-
-The provider must render on the server too, so wrap your app in it where the request is available, as shown for each framework below.
-
-Pages rendered this way depend on the request's `User-Agent` header. If a CDN or another shared cache stores them, it can serve one user's labels, and the platform that `Mod` resolves to, to other users. Keep these pages out of shared caches, or add the platform to the cache key. `Vary: User-Agent` also works, but it splits the cache into many small entries.
+> [!NOTE]
+> **CDN caching:** Do not share HTML personalized by `User-Agent` across users in a CDN cache unless you vary or key the cache on platform. `Vary: User-Agent` works, though keying directly on `'mac'`, `'windows'`, or `'linux'` avoids splitting cache entries by browser version.
 
 ### Nuxt
 
-`useRequestHeader` returns the request's header on the server and `undefined` in the browser. `detectPlatform(undefined)` reads the browser's `navigator`, so the same line works on both sides:
+`useRequestHeader` returns the request header on the server and `undefined` in the browser, where `detectPlatform(undefined)` reads `navigator` automatically:
 
 ```vue
 <!-- app.vue -->
 <script setup lang="ts">
 import { HotkeysProvider, detectPlatform } from '@tanstack/vue-hotkeys'
 
-// useRequestHeader is auto-imported
+// useRequestHeader is auto-imported by Nuxt
 const platform = detectPlatform(useRequestHeader('user-agent'))
 </script>
 
@@ -80,13 +78,13 @@ const platform = detectPlatform(useRequestHeader('user-agent'))
 </template>
 ```
 
-If your app uses layouts, wrap `<NuxtLayout>` instead of `<NuxtPage />`. For routes that Nuxt prerenders, see [Static and prerendered pages](#static-and-prerendered-pages).
+If your app uses layouts, wrap `<NuxtLayout>` instead of `<NuxtPage />`. For prerendered routes, see [Static and prerendered pages](#static-and-prerendered-pages).
 
-The [Nuxt example](../examples/useFormatForDisplay-nuxt) shows this setup.
+See the [Nuxt example](../examples/useFormatForDisplay-nuxt).
 
 ### Vite SSR
 
-In a custom server-rendering setup, create the app with the platform. The server detects it from the request, and the browser detects it from `navigator`:
+Pass `platform` into `createSSRApp`, detecting it from the request on the server and from `navigator` in the browser:
 
 ```ts
 // src/main.ts
@@ -105,7 +103,7 @@ import { renderToString } from 'vue/server-renderer'
 import { detectPlatform } from '@tanstack/vue-hotkeys'
 import { createApp } from './main'
 
-// Call with the request's header, such as req.headers['user-agent']
+// Pass req.headers['user-agent']
 export function render(userAgent: string | undefined) {
   return renderToString(createApp(detectPlatform(userAgent)))
 }
@@ -135,11 +133,11 @@ defineProps<{ platform: HotkeyPlatform }>()
 </template>
 ```
 
-The [Vite SSR example](../examples/useFormatForDisplay-vite-ssr) shows this setup.
+See the [Vite SSR example](../examples/useFormatForDisplay-vite-ssr).
 
 ### Astro
 
-Each Vue island is its own Vue app, so render the provider inside the island and pass the platform from the page. The page must render on demand to have a request: add `export const prerender = false`, or use `output: 'server'`.
+Each Vue island is a separate Vue root, so render `HotkeysProvider` inside the island and pass `platform` from an on-demand page (`prerender = false` or `output: 'server'`):
 
 ```astro
 ---
@@ -171,11 +169,11 @@ defineProps<{ platform: HotkeyPlatform }>()
 </template>
 ```
 
-The [Astro example](../examples/useFormatForDisplay-astro) shows this setup.
+See the [Astro example](../examples/useFormatForDisplay-astro).
 
-### Render a label only in the browser
+### Static and prerendered pages
 
-To skip server rendering for a label instead, render it after the component mounts. Without a provider `platform`, the function from `useFormatForDisplay` detects the platform in the browser:
+Pages built at compile time (`nuxt generate`, Nuxt routes with `prerender: true`, VitePress sites, and default static Astro pages) have no request headers. Render shortcut labels only after mount so macOS and Windows users do not get `'linux'` HTML and a hydration mismatch:
 
 ```vue
 <script setup lang="ts">
@@ -195,9 +193,10 @@ onMounted(() => {
 </template>
 ```
 
-Framework wrappers do the same: `<ClientOnly>` in Nuxt and VitePress, or `client:only="vue"` on an Astro island. Nuxt's `<ClientOnly>` renders its `#fallback` slot on the server:
+Built-in wrappers such as `<ClientOnly>` (Nuxt and VitePress) and `client:only="vue"` (Astro) do the same thing. Nuxt's `<ClientOnly>` renders its `#fallback` slot on the server. Give the placeholder a fixed width to avoid layout shift:
 
 ```vue
+<!-- Nuxt -->
 <ClientOnly>
   <kbd>{{ formatForDisplay('Mod+S') }}</kbd>
   <template #fallback>
@@ -206,53 +205,7 @@ Framework wrappers do the same: `<ClientOnly>` in Nuxt and VitePress, or `client
 </ClientOnly>
 ```
 
-A fallback with the label's width keeps the layout from shifting.
+VitePress's `<ClientOnly>` renders nothing on the server, and the label appears once the page hydrates. You can also register a global `<Shortcut>` component wrapping `<ClientOnly>` so Markdown pages can render platform-accurate labels directly. See the [VitePress example](../examples/useFormatForDisplay-vitepress).
 
-### Static and prerendered pages
-
-A page rendered at build time has no request and no user, so `useFormatForDisplay` can't know the platform. This includes `nuxt generate`, Nuxt routes with `prerender: true` in `routeRules`, VitePress sites, and Astro's default static output. Render platform-specific labels in a client-only wrapper, as above. Without one, Mac and Windows users get `'linux'` labels in the HTML and a hydration mismatch.
-
-For example, a VitePress site can show shortcut labels in Markdown with a global component:
-
-```vue
-<!-- .vitepress/theme/Shortcut.vue -->
-<script setup lang="ts">
-import { useFormatForDisplay } from '@tanstack/vue-hotkeys'
-import type { Hotkey } from '@tanstack/vue-hotkeys'
-
-defineProps<{ hotkey: Hotkey }>()
-const formatForDisplay = useFormatForDisplay()
-</script>
-
-<template>
-  <ClientOnly>
-    <kbd>{{ formatForDisplay(hotkey) }}</kbd>
-  </ClientOnly>
-</template>
-```
-
-```ts
-// .vitepress/theme/index.ts
-import DefaultTheme from 'vitepress/theme'
-import type { Theme } from 'vitepress'
-import Shortcut from './Shortcut.vue'
-
-export default {
-  extends: DefaultTheme,
-  enhanceApp({ app }) {
-    app.component('Shortcut', Shortcut)
-  },
-} satisfies Theme
-```
-
-```md
-Press <Shortcut hotkey="Mod+K" /> to search.
-```
-
-VitePress's `<ClientOnly>` renders nothing on the server, and the label appears once the page hydrates.
-
-The [VitePress example](../examples/useFormatForDisplay-vitepress) shows labels in `<ClientOnly>` on a static site.
-
-### Development warning
-
-In development, formatting a label on the server without a platform logs a warning once. Without a platform, the server renders `'linux'` labels, so users on macOS and Windows get a different label after hydration. If you develop on Linux, you won't see the problem yourself. The warning names the missing setting. It isn't included in production builds.
+> [!NOTE]
+> In development builds, formatting a label on the server without a provider `platform` logs a one-time warning naming the missing setting. This warning is stripped from production builds.

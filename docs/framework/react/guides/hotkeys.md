@@ -1,28 +1,28 @@
 ---
 title: Register Hotkeys with useHotkey and useHotkeys in React
 id: hotkeys
-description: Register keyboard shortcuts in React with useHotkey and useHotkeys. Write chords and sequences, set options, turn hotkeys on and off, and listen on one element.
+description: Register keyboard shortcuts in React with useHotkey and useHotkeys. Write chords and sequences, configure options, toggle enabled state, target specific elements, and define platform overrides or alternates.
 ---
 
-`useHotkey` registers a keyboard shortcut while its component is mounted, and `useHotkeys` registers a list of them. Both hooks accept the same bindings and options. To register hotkeys outside React components, use the [hotkey manager](./hotkey-manager).
+`useHotkey` registers a keyboard shortcut while its component is mounted, and `useHotkeys` registers a list of them. Both hooks accept chords, sequences, and the same set of options. To register shortcuts outside React components, see [Hotkey Manager](./hotkey-manager).
 
 ## Chords and sequences
 
-A hotkey is either a chord or a sequence:
+Every hotkey is either a single chord or a multi-step sequence:
 
-- **Chord.** Keys pressed together (such as `'Mod+S'`) or a single key (such as `'Escape'`).
-- **Sequence.** Chords pressed one after another (such as `['G', 'H']`), written as an array.
+- **Chord:** keys pressed together (`'Mod+S'`) or a single key (`'Escape'`).
+- **Sequence:** chords pressed one after another (`['G', 'H']`), written as an array.
 
 ```tsx
 useHotkey('Mod+K', () => openSearch()) // Mod and K together
 useHotkey(['G', 'H'], () => goHome()) // G, then H
 ```
 
-Every hook and option in this guide accepts both. See [Sequences](./sequences) for sequence rules such as timeouts and overlapping prefixes.
+Every hook and option in this guide works with both. For sequence-specific behavior such as timeouts and shared prefixes, see [Sequences](./sequences).
 
 ## Register a hotkey
 
-Pass a hotkey and callback to `useHotkey`:
+Pass a hotkey and a callback to `useHotkey`:
 
 ```tsx
 import { useHotkey } from '@tanstack/react-hotkeys'
@@ -34,16 +34,7 @@ function Editor() {
 }
 ```
 
-Callbacks receive the `KeyboardEvent` and a context object:
-
-```tsx
-useHotkey('Mod+S', (event, context) => {
-  console.log(context.hotkey) // 'Mod+S'
-  console.log(context.parsedChord.modifiers) // ['Meta'] on macOS, ['Control'] elsewhere
-})
-```
-
-The hook reads its callback and options on every render, so callbacks always see fresh props and state without a dependency array:
+The hook reads its latest callback and options on every render, so your handler always sees fresh props and state without needing a dependency array or `useCallback`:
 
 ```tsx
 function Counter() {
@@ -56,7 +47,16 @@ function Counter() {
 }
 ```
 
-Both the hotkey and its options can change between renders. Changing only options updates the existing registration in place. Changing the hotkey or `target` replaces the registration cleanly:
+Callbacks receive the DOM `KeyboardEvent` and a `context` object describing the matched binding:
+
+```tsx
+useHotkey('Mod+S', (event, context) => {
+  console.log(context.hotkey) // 'Mod+S'
+  console.log(context.parsedChord.modifiers) // ['Meta'] on macOS, ['Control'] elsewhere
+})
+```
+
+Both the hotkey and its options can change between renders. Updating options edits the existing registration in place, while changing the hotkey or `target` cleanly replaces it. That makes wiring dynamic bindings from user settings or [App (Global) Hotkeys](./app-hotkeys) straightforward:
 
 ```tsx
 function Editor({ saveHotkey, readOnly }: EditorProps) {
@@ -64,17 +64,15 @@ function Editor({ saveHotkey, readOnly }: EditorProps) {
 }
 ```
 
-That makes it straightforward to wire up user-chosen shortcuts from the [hotkey recorder](./custom-hotkey-recording) or centralized [App Hotkeys](./app-hotkeys).
-
 ### Optional hotkeys
 
-Passing `undefined`, `null`, or `''` registers nothing, which works well for optional shortcut props. Switching to a falsy value unregisters the hotkey and hides any hints. Passing a valid hotkey again registers it again.
+Passing `undefined`, `null`, or `''` registers nothing, which works well for components with optional shortcut props. Switching to a falsy value unregisters the hotkey and hides any hints; passing a valid hotkey later registers it again.
 
-To keep the shortcut visible in devtools and cheat sheets while paused, leave the hotkey defined and pass `enabled: false` instead.
+If you want a paused shortcut to stay visible in devtools and cheat sheets, keep the hotkey string defined and pass `enabled: false` instead.
 
-### Write a chord as a string or an object
+## Write a chord as a string or an object
 
-Most chords are written as strings, giving you editor autocomplete and compile-time validation:
+Most chords are written as strings, which gives you editor autocomplete and compile-time checks for typos, modifier order, and ambiguous `Shift` combinations:
 
 ```tsx
 useHotkey('Escape', () => close())
@@ -86,9 +84,9 @@ useHotkey('Shift+Mod+S', () => saveAs()) // Type error: Mod must come first
 useHotkey('Mod+Meta+S', () => saveAs()) // Type error: Mod already maps to Meta on macOS
 ```
 
-String bindings type-check against US QWERTY keys by default. To bind layout-specific keys such as `Ö` or `§`, register those layouts. See [Keyboard Layouts](./keyboard-layouts).
+Strings type-check against US QWERTY keys by default. To type-check layout-specific characters such as `Ö` or `§`, see [Keyboard Layouts](./keyboard-layouts). For why physical codes like `[KeyW]` use brackets, see [Key Matching & Layouts](../../../guides/key-matching-and-layouts.md#logical-characters-vs-physical-key-positions).
 
-When building bindings from UI state, such as modifier checkboxes, use a `RawHotkeyChord` object instead:
+When building a binding from UI state (such as checkboxes for modifiers), pass a `RawHotkeyChord` object instead of concatenating strings:
 
 ```tsx
 useHotkey({ key: 'S', mod: true, shift: true }, () => saveAs()) // Same as 'Mod+Shift+S'
@@ -100,84 +98,39 @@ useHotkey(
 )
 ```
 
-Sequence steps can be strings, objects, or a mix of both:
+Sequence steps accept strings, objects, or a mix of both (`['G', { key: 'H', shift: true }]`). Internally, objects normalize to canonical strings, so `context.hotkey` and devtools report `'Mod+Shift+S'` for `{ key: 'S', mod: true, shift: true }`.
+
+## Options and shared defaults
+
+Pass an options object as the third argument to `useHotkey`:
 
 ```tsx
-useHotkey(['G', { key: 'H', shift: true }], () => goToHistory())
-```
-
-Internally, TanStack Hotkeys normalizes objects to canonical strings, so `context.hotkey` and devtools report `'Mod+Shift+S'` for `{ key: 'S', mod: true, shift: true }`. See [Match a key's position instead](../../../guides/sensible-defaults.md#match-a-keys-position-instead) for more on physical codes like `[KeyW]`.
-
-### Give each platform its own hotkey
-
-`Mod` covers a shortcut that differs only by the Command or Control key. When platforms use different keys for one action, pass an object keyed by platform:
-
-```tsx
-useHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, () => redo())
-useHotkey({ default: null, mac: 'Mod+,' }, () => openPreferences()) // macOS only
-useHotkey({ default: 'F3', mac: 'Mod+G' }, () => findNext())
-```
-
-- Give a `default` and name only the platforms that differ: `mac`, `windows`, or `linux`. An object without a `default` is a type error. So is any other key, such as `macos`.
-- `null` leaves a platform without that hotkey. Nothing registers there, unless the object lists [alternates](#add-more-hotkeys-for-one-action) for the platform.
-- Each entry is a chord or a sequence, so an array inside the object is still a sequence.
-
-The entry is chosen by the same platform that resolves `Mod`. `context.hotkey` reports the entry that registered. The [devtools](../../../devtools) list the entry of each platform. The [display formatters](./formatting-display) accept the same object and format the entry for their platform. To read the entry yourself, call `resolvePlatformHotkey(hotkey, platform)`.
-
-### Add more hotkeys for one action
-
-To fire one callback from more than one hotkey, list the others in `alternates`:
-
-```tsx
-useHotkey({ default: 'Space', alternates: ['K', 'MediaPlayPause'] }, () => togglePlay())
-useHotkey({ default: 'Mod+K', alternates: ['/', ['G', 'S']] }, () => openSearch())
-useHotkey(
-  {
-    default: 'Mod+Y',
-    mac: 'Mod+Shift+Z',
-    alternates: [{ default: 'Mod+Shift+Z', mac: null }], // not on macOS
-  },
-  () => redo(),
-)
-```
-
-- Every alternate that has a hotkey on the platform is active together with the first hotkey. Options such as `enabled` and `target` apply to all of them.
-- An alternate is a chord, a sequence, or an object with a `default` and platforms. The object resolves the same way as the first hotkey. An alternate can't have `alternates` of its own.
-- An array in the list is a sequence. `alternates: ['G', 'P']` is two alternates, G or P. `alternates: [['G', 'P']]` is one alternate, G then P.
-- When the hotkeys mix chords and sequences, the callback's `context` can be either kind, so check `context.kind`. Both `requireReset` and `timeout` are then accepted, and each applies to the hotkeys of its kind.
-- An alternate equal to the first hotkey on a platform registers once.
-
-`context.hotkey` reports the hotkey that fired. The [display formatters](./formatting-display) show the first hotkey, or every hotkey when you pass `alternatesSeparator`, such as `' or '`. The `aria-keyshortcuts` formatter lists every chord. To read the hotkeys yourself, call `resolveHotkeys(hotkey, platform)`, which returns every hotkey for the platform with the one labels show first. `resolveHotkeyAlternates(hotkey, platform)` returns the ones after it, such as for keycaps next to a label. Each hotkey that registers is its own registration, so the [devtools](../../../devtools) show one row for each and mark the rows after the first as alternates.
-
-## Hotkey options
-
-Pass options as the third argument:
-
-```tsx
-// Submit with Enter even while focused in a text input
+// Submit with Enter even while focused inside a text input
 useHotkey('Enter', () => submit(), { ignoreInputs: false })
 ```
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `enabled` | `true` | Whether the hotkey fires. See [Enable and disable hotkeys](#enable-and-disable-hotkeys). |
-| `target` | `document` | Where the hotkey listens. See [Hotkey targets](#hotkey-targets). |
-| `preventDefault` | `true` | Prevents the browser's default action. `'always'` keeps blocking even while disabled or suspended. |
-| `stopPropagation` | `true` | Stops the event from reaching outer listeners |
-| `ignoreInputs` | `'auto'` | Skips keys in text fields and interactive controls. See [Typing in inputs](../../../guides/sensible-defaults.md#typing-in-inputs-does-not-trigger-shortcuts). |
-| `ignoreDefaultPrevented` | `false` | Skips events already prevented by another listener, such as a UI library overlay. See [Component libraries](../../../guides/sensible-defaults.md#component-libraries-that-handle-the-same-keys). |
-| `eventType` | `'keydown'` | Fires on `'keydown'` or `'keyup'` |
-| `capture` | `false` | Runs in the capture phase before widget handlers inside `target`. See [Event phase](../../../guides/sensible-defaults.md#hotkeys-run-after-the-pages-own-handlers). |
+| `enabled` | `true` | Whether the hotkey fires. Accepts a boolean or a getter function. |
+| `target` | `document` | Element, ref, `document`, or `window` where the hotkey listens. |
+| `preventDefault` | `true` | Prevents the browser's default action. `'always'` keeps blocking while disabled or suspended. |
+| `stopPropagation` | `true` | Stops the event from reaching outer listeners. |
+| `ignoreInputs` | `'auto'` | Protects text fields and interactive controls. See [Inputs & Browser Behavior](../../../guides/inputs-and-browser-defaults.md). |
+| `ignoreDefaultPrevented` | `false` | Skips events already prevented by another listener. See [UI Libraries & Overlays](../../../guides/ui-libraries-and-overlays.md). |
+| `eventType` | `'keydown'` | Fires on `'keydown'` or `'keyup'`. |
+| `capture` | `false` | Runs in the capture phase before widget handlers inside `target`. |
 | `requireReset` | `false` | Chords only. Fires once per press instead of repeating while held. |
 | `timeout` | `1000` | Sequences only. Milliseconds allowed between steps. |
-| `conflictBehavior` | `'warn'` | How duplicate registrations are handled. See [Handle duplicate hotkeys](#handle-duplicate-hotkeys). |
-| `scope` | Nearest provider's scope | The [scope](./hotkeys-provider-and-scopes) this hotkey belongs to |
-| `platform` | Detected | Override `'mac'`, `'windows'`, or `'linux'` for `Mod` resolution. Useful in tests. |
-| `meta` | None | Display metadata (`name`, `description`, `group`). See [Describe hotkeys with `meta`](#describe-hotkeys-with-meta). |
+| `conflictBehavior` | `'warn'` | How duplicate registrations are handled (`'warn'`, `'error'`, or `'allow'`). |
+| `scope` | Nearest provider | The [scope](./hotkeys-provider-and-scopes) this hotkey belongs to. |
+| `platform` | Detected | Override `'mac'`, `'windows'`, or `'linux'` for `Mod` resolution (useful in tests and SSR). |
+| `meta` | None | Arbitrary metadata (`name`, `description`, `group`, or custom fields). See [Attach custom metadata with `meta`](#attach-custom-metadata-with-meta). |
 
-See [Sensible Defaults](../../../guides/sensible-defaults.md) for why each default behaves the way it does, and [`UseHotkeyOptions`](../reference/type-aliases/UseHotkeyOptions.md) for full type definitions.
+See [Sensible Defaults](../../../guides/sensible-defaults.md) for why each default behaves the way it does, and [`UseHotkeyOptions`](../reference/type-aliases/UseHotkeyOptions.md) for full type definitions. TypeScript enforces `requireReset` (chords only) and `timeout` (sequences only) per `useHotkey` call; if a hotkey's kind is only known at runtime, only shared options are accepted.
 
-To change defaults across your app, pass `defaultOptions` to a root `HotkeysProvider`. Hook-level options always override provider defaults:
+### Set shared defaults with `HotkeysProvider`
+
+To change defaults across your app or a subtree, pass `defaultOptions` to `HotkeysProvider`. Hook-level options always win over provider defaults:
 
 ```tsx
 import { HotkeysProvider } from '@tanstack/react-hotkeys'
@@ -193,23 +146,11 @@ function Root() {
 }
 ```
 
-The provider is optional. See [HotkeysProvider & Scopes](./hotkeys-provider-and-scopes) for nested overrides and scope management.
-
-### Chord and sequence options
-
-`requireReset` applies only to chords, and `timeout` applies only to sequences. TypeScript enforces this per hotkey:
-
-```tsx
-useHotkey('Escape', close, { requireReset: true }) // OK
-useHotkey(['G', 'G'], scrollToTop, { timeout: 500 }) // OK
-useHotkey('Escape', close, { timeout: 500 }) // Type error
-```
-
-When setting defaults across many hotkeys via `HotkeysProvider` or `useHotkeys` shared options, `requireReset` applies only to chords and `timeout` applies only to sequences. If a hotkey's kind isn't known until runtime, such as a `Hotkey` loaded from user settings, only options common to both kinds are accepted.
+In shared defaults (and shared `useHotkeys` options), `requireReset` applies only to chords and `timeout` applies only to sequences. See [HotkeysProvider & Scopes](./hotkeys-provider-and-scopes) for nested overrides.
 
 ## Register multiple hotkeys
 
-Use `useHotkeys` to register an array of `{ hotkey, callback, options? }` entries in one call:
+Use `useHotkeys` to register an array of `{ hotkey, callback, options? }` definitions in one call:
 
 ```tsx
 import { useHotkeys } from '@tanstack/react-hotkeys'
@@ -226,7 +167,7 @@ function Editor() {
 }
 ```
 
-Chords and sequences can share the same array, and each item's `options` are still typed against its specific `hotkey`. Inside `useHotkeys`, `context` can belong to either kind, so check `context.kind` before reading `context.parsedChord`:
+Chords and sequences can share the same array. Inside `useHotkeys` callbacks, `context` can be either a chord or a sequence, so check `context.kind` before reading `context.parsedChord`:
 
 ```tsx
 useHotkeys([
@@ -239,31 +180,9 @@ useHotkeys([
 ])
 ```
 
-### Check one definition with defineHotkey
+### Share options across the list
 
-An array can't check each definition as closely as `useHotkey` checks its arguments. A hotkey object in the array is checked only where it is written inline, it accepts the options of both kinds, and the callback's `context` can belong to either kind. `defineHotkey` checks one definition as `useHotkey` does and returns it unchanged:
-
-```tsx
-import { defineHotkey, useHotkeys } from '@tanstack/react-hotkeys'
-
-const redo = defineHotkey({
-  hotkey: { default: 'Mod+Y', mac: 'Mod+Shift+Z' },
-  callback: (event, context) => console.log(context.parsedChord.modifiers),
-  options: { requireReset: true },
-})
-
-function Editor() {
-  useHotkeys([redo, { hotkey: 'Mod+S', callback: () => save() }])
-
-  return <textarea />
-}
-```
-
-Here `timeout` is a type error, because every hotkey of the object is a chord, and so is a misspelled key such as `macos`. Use `defineHotkey` for a definition that you keep in a variable or return from a function. Plain objects still work in the same array.
-
-### Share options
-
-Pass shared options as the second argument. Individual definitions override them:
+Pass shared options as the second argument. Options merge in layers: provider defaults first, then shared `useHotkeys` options, then per-item options:
 
 ```tsx
 function RichTextEditor() {
@@ -282,11 +201,9 @@ function RichTextEditor() {
 }
 ```
 
-Options merge in layers: provider defaults first, then shared `useHotkeys` options, then per-item options.
+### Build the list from dynamic data
 
-### Build the list from data
-
-Because React forbids calling hooks in loops, `useHotkeys` is the right tool for dynamic shortcut lists:
+Because React hooks cannot be called inside loops, `useHotkeys` is the right tool whenever your shortcuts come from props or state:
 
 ```tsx
 function MenuShortcuts({ items }: { items: Array<MenuItem> }) {
@@ -300,21 +217,65 @@ function MenuShortcuts({ items }: { items: Array<MenuItem> }) {
 }
 ```
 
-`useHotkeys` diffs the array by index and hotkey between renders. It adds new items, removes deleted ones, and re-registers any items whose position changed.
+`useHotkeys` diffs the array by index and hotkey between renders, adding new entries, removing deleted ones, and re-registering items that moved.
+
+### Strict typing and reusable definitions with `defineHotkey`
+
+Because a `useHotkeys([...])` array can mix chords and sequences, plain objects in the array accept options for both kinds and leave `context` as a union. Wrap an entry in `defineHotkey` to restore strict per-hotkey checking (rejecting `timeout` on chords, `requireReset` on sequences, and invalid platform keys, while narrowing `context` automatically), whether inline or extracted into a reusable variable or helper function:
+
+```tsx
+import { defineHotkey, useHotkeys } from '@tanstack/react-hotkeys'
+
+const redo = defineHotkey({
+  hotkey: { default: 'Mod+Y', mac: 'Mod+Shift+Z' },
+  callback: (event, context) => console.log(context.parsedChord.modifiers),
+  options: { requireReset: true }, // `timeout` here would be a type error
+})
+
+function Editor() {
+  useHotkeys([
+    redo,
+    defineHotkey({
+      hotkey: ['G', 'G'],
+      callback: (event, context) => console.log(context.parsedSequence.length),
+      options: { timeout: 500 }, // `requireReset` here would be a type error
+    }),
+    { hotkey: 'Mod+S', callback: () => save() },
+  ])
+
+  return <textarea />
+}
+```
+
+`defineHotkey` returns the definition unchanged at runtime, and you can mix it freely with plain objects in the same array.
 
 ## Enable and disable hotkeys
 
-When a shortcut belongs to conditional UI like a modal, keep the hotkey inside that component so mounting and unmounting handle registration automatically.
+When a shortcut belongs to conditional UI like a dialog, render the hook inside that component so mounting and unmounting handle registration automatically.
 
-For state conditions while the component stays mounted, pass `enabled`:
+When the component stays mounted and the shortcut depends on state, pass `enabled`:
 
 ```tsx
 useHotkey('Mod+S', () => save(), { enabled: hasUnsavedChanges })
 ```
 
-`enabled` also takes a function, read each time a key is pressed, for state that lives outside your framework, such as `enabled: () => editor.hasFocus()`. A `keydown` hotkey whose function turns true during a key press doesn't fire on that press, as with `enabled: true` set then; a `keyup` chord still fires on that press's release, to end a mode. A function that throws counts as `false`. Lists that show `status`, such as a cheat sheet, show the function's result as of their last update. Keep the function cheap, because it runs on every key press.
+Toggling `enabled` keeps the hotkey registered and visible in devtools without tearing down listeners.
 
-Toggling `enabled` keeps the hotkey registered and visible in devtools without re-registering listeners. While disabled, it lets the browser handle the key, so `Mod+S` opens the Save Page dialog. To keep blocking the browser action while disabled or suspended, set `preventDefault: 'always'`:
+### Reading external state with an `enabled` getter
+
+If the condition lives outside React (such as an imperative editor instance), `enabled` also accepts a function that runs on each keypress:
+
+```tsx
+useHotkey('Mod+B', () => editor.toggleBold(), {
+  enabled: () => editor.hasFocus(),
+})
+```
+
+Keep getters cheap since they run on every keypress. A getter that throws is treated as `false`. If a getter flips from `false` to `true` during a keypress, a `keydown` hotkey skips that press (while a `keyup` chord still fires on release). Note that UI lists showing `status` reflect the getter's result from their last update.
+
+### Blocking browser defaults while disabled
+
+While a hotkey is disabled or its scope is suspended, it hands the key back to the browser by default, so pressing `Mod+S` opens the browser's Save Page dialog. Set `preventDefault: 'always'` to keep blocking the browser action even while disabled:
 
 ```tsx
 useHotkey('Mod+S', () => save(), {
@@ -323,14 +284,14 @@ useHotkey('Mod+S', () => save(), {
 })
 ```
 
-See [Hotkeys that can't fire leave the key alone](../../../guides/sensible-defaults.md#hotkeys-that-cant-fire-leave-the-key-alone) for when to avoid `'always'`, such as clipboard chords, single keys behind an accessibility switch, and `Tab`.
+Avoid `'always'` on clipboard/editing chords (`Mod+C`, `Mod+Z`), single-key accessibility shortcuts, and `Tab`. See [Hotkeys that cannot fire leave the key alone](../../../guides/inputs-and-browser-defaults.md#hotkeys-that-cannot-fire-leave-the-key-alone).
 
 > [!NOTE]
-> Single-key shortcuts like `K` need a user setting to turn them off or remap them for accessibility. See [Single-key shortcuts need an off switch](../../../guides/sensible-defaults.md#single-key-shortcuts-need-an-off-switch). To toggle a group of shortcuts together, use [scopes](./hotkeys-provider-and-scopes) instead of passing `enabled` on every hook.
+> To toggle a group of shortcuts together, use [scopes](./hotkeys-provider-and-scopes) instead of threading `enabled` through every hook. For single-key shortcuts like `K`, remember WCAG 2.1.4 requires a way to disable or remap them (see [Accessibility](./accessibility)).
 
 ## Hotkey targets
 
-Hotkeys listen on `document` by default. Pass a ref, DOM element, `document`, or `window` as `target` to scope events to a specific area:
+Hotkeys listen on `document` by default. Pass a ref, DOM element, `document`, or `window` as `target` to limit a shortcut to one area of the page:
 
 ```tsx
 import { useRef } from 'react'
@@ -338,7 +299,7 @@ import { useRef } from 'react'
 function Panel() {
   const panelRef = useRef<HTMLDivElement>(null)
 
-  // Fires only while the panel (or something inside it) has focus
+  // Fires only while the panel or a descendant has focus
   useHotkey('Escape', () => closePanel(), { target: panelRef })
 
   return (
@@ -350,17 +311,17 @@ function Panel() {
 ```
 
 > [!NOTE]
-> An element only receives key events while it or a descendant has focus. Add `tabIndex={0}` if the target isn't natively focusable.
+> An element only receives key events while it or a descendant has focus. Add `tabIndex={0}` if the container is not natively focusable.
 
-Passing `null`, `undefined`, or an unset ref registers nothing until an element exists. Only omitting `target`, or passing `target: document` explicitly, listens on `document`.
+Passing `null`, `undefined`, or an unset ref registers nothing until an element exists. Only omitting `target` (or passing `document` explicitly) listens on `document`.
 
-When focus is inside a target element, its hotkeys run before `document` hotkeys. With the default `stopPropagation: true`, `document` hotkeys for the same key won't fire. Sequences with a `target` advance only on key presses inside that target.
+When focus is inside a targeted element, its hotkeys run before `document` hotkeys. With the default `stopPropagation: true`, a matching `document` hotkey for the same key will not fire. Sequences with a `target` advance only on key presses inside that element.
 
 ### Elements that mount later
 
-`useHotkey` reads `ref.current` after render. Assigning a ref does not trigger a re-render, so a `useRef` misses elements mounted later by a child component until the parent happens to re-render.
+`useHotkey` reads `ref.current` after render, and assigning a ref does not trigger a re-render. That means `useRef` works when the element renders in the same component, but misses an element mounted conditionally later inside a child.
 
-Use `useRef` when the element renders in the same component. For elements mounted later by a child, hold the element in `useState` via a callback ref:
+For elements that mount later, store the element in `useState` using a callback ref so React re-renders as soon as it mounts or unmounts:
 
 ```tsx
 import { useState } from 'react'
@@ -393,30 +354,74 @@ function CollapsiblePanel({
 }
 ```
 
-Updating state re-renders `Sidebar`, so the hotkey attaches as soon as the panel mounts and detaches when it unmounts.
-
-### A target is not a scope
+### Target vs. scope
 
 Both limit when a hotkey fires, using different signals:
 
-- **`target`** filters by DOM focus, checking which element received the key event.
-- **`scope`** filters by UI state, checking which mounted [provider scopes](./hotkeys-provider-and-scopes#scopes-and-targets) are active regardless of focus.
+- **`target`** filters by DOM focus (which element received the event).
+- **`scope`** filters by UI state (which [provider scopes](./hotkeys-provider-and-scopes#scopes-and-targets) are active regardless of focus).
 
-A single hotkey can use both.
+A single hotkey can use both together.
+
+## Platform-specific hotkeys and alternates
+
+### Give each platform its own hotkey
+
+`Mod` handles shortcuts that only differ between Command and Control. When operating systems expect completely different keys for the same action (like Redo or Find Next), pass an object with `default` and any platform overrides (`mac`, `windows`, `linux`):
+
+```tsx
+useHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, () => redo())
+useHotkey({ default: null, mac: 'Mod+,' }, () => openPreferences()) // macOS only
+useHotkey({ default: 'F3', mac: 'Mod+G' }, () => findNext())
+```
+
+- `default` is required, and unknown platform keys (such as `macos`) are type errors.
+- Passing `null` leaves that platform without a hotkey unless `alternates` supplies one.
+- Each entry can be a chord or a sequence.
+
+The active entry is chosen using the same platform that resolves `Mod`, and `context.hotkey` reports the resolved entry. [Formatting & Display](./formatting-display) accepts the same object and formats the current platform's binding. To resolve an entry manually, call `resolvePlatformHotkey(hotkey, platform)`.
+
+### Add more hotkeys for one action
+
+To trigger one callback from multiple shortcuts, pass an `alternates` list alongside `default`:
+
+```tsx
+useHotkey({ default: 'Space', alternates: ['K', 'MediaPlayPause'] }, () => togglePlay())
+useHotkey({ default: 'Mod+K', alternates: ['/', ['G', 'S']] }, () => openSearch())
+useHotkey(
+  {
+    default: 'Mod+Y',
+    mac: 'Mod+Shift+Z',
+    alternates: [{ default: 'Mod+Shift+Z', mac: null }], // Secondary redo on Windows/Linux
+  },
+  () => redo(),
+)
+```
+
+Every resolved alternate is active alongside the primary hotkey and shares its options (`enabled`, `target`, `scope`, `meta`). Keep these rules in mind:
+
+- Each alternate can be a chord, a sequence, or a platform object (without nested `alternates`).
+- An array inside `alternates` is a sequence: `alternates: ['G', 'P']` adds two single-key alternates, while `alternates: [['G', 'P']]` adds one `G` then `P` sequence.
+- If the bindings mix chords and sequences, check `context.kind` inside the callback; both `requireReset` and `timeout` are accepted and apply to their respective kind.
+- An alternate identical to the primary hotkey on the current platform registers only once.
+
+In UI labels, `useFormatForDisplay` shows the primary hotkey by default, or all of them when you pass `alternatesSeparator` (such as `' or '`), while `useFormatForAria` lists every chord. Each registered hotkey appears as its own row in devtools, with alternates badged. To inspect the resolved list in code, call `resolveHotkeys(hotkey, platform)` or `resolveHotkeyAlternates(hotkey, platform)`.
 
 ## Handle duplicate hotkeys
 
-Registering the same canonical binding on the same target, scope, and `eventType` logs a console warning in development and runs both callbacks (`Mod+S` and `Meta+S` are identical on macOS). Customize this with `conflictBehavior`:
+Registering the same canonical binding on the same target, scope, and `eventType` logs a console warning in development and runs both callbacks (`Mod+S` and `Meta+S` are identical on macOS). Change this with `conflictBehavior`:
 
-- `'warn'` (default) logs a dev warning and keeps both registrations
-- `'error'` throws an error
-- `'allow'` keeps both silently
+- `'warn'` (default): logs a development warning and keeps both registrations
+- `'error'`: throws an error
+- `'allow'`: keeps both silently
 
-Two sequences conflict only when all steps match (`['G', 'H']` and `['G', 'S']` do not). Registrations in different [scopes](./hotkeys-provider-and-scopes) don't conflict either. When both are active, the [higher-precedence scope](./hotkeys-provider-and-scopes#nested-scopes-win) wins for overlapping chords and for a sequence that completes in both. Sequences in both scopes still advance, so a dialog's `['G', 'G']` doesn't stop a page's `['G', 'I']`.
+Two sequences conflict only when all steps match (`['G', 'H']` and `['G', 'S']` do not). Registrations in different [scopes](./hotkeys-provider-and-scopes) never conflict either; when both scopes are active, the [higher-precedence scope](./hotkeys-provider-and-scopes#nested-scopes-win) wins.
 
-## Describe hotkeys with `meta`
+## Attach custom metadata with `meta`
 
-Attach display metadata (`name`, `description`, `group`) with `meta`:
+`meta` lets you store arbitrary metadata alongside any hotkey registration for later use, whether that is rendering a [cheat sheet or command palette](./cheat-sheet-ui-helpers), driving analytics, attaching icons, or tagging shortcuts for custom UI. It has no effect on key matching, and appears in devtools and registration lists (`useHotkeyRegistrations` and `useAppHotkeyList`).
+
+Out of the box, `HotkeyMeta` includes optional `name`, `description`, and `group` properties:
 
 ```tsx
 useHotkey('Mod+S', () => save(), {
@@ -424,4 +429,35 @@ useHotkey('Mod+S', () => save(), {
 })
 ```
 
-`meta` has no runtime effect on key matching. It appears in devtools and feeds UI lists like help dialogs. See [Cheat Sheets](./cheat-sheet-ui-helpers).
+### Extending `meta` with custom properties
+
+The main power of `meta` is adding your own strongly typed fields via TypeScript declaration merging. Augment `HotkeyMeta` on `@tanstack/react-hotkeys` anywhere in your project:
+
+```ts
+// hotkeys-meta.d.ts (or any TypeScript file in your project)
+declare module '@tanstack/react-hotkeys' {
+  interface HotkeyMeta {
+    icon?: string
+    category?: 'navigation' | 'editing' | 'view'
+    analyticsId?: string
+    hidden?: boolean
+  }
+}
+```
+
+Once declared, your custom properties are type-checked and autocompleted everywhere `meta` is accepted or read, including `useHotkey`, `useHotkeys`, `defineAppHotkeys`, `useHotkeyRegistrations()`, and `useAppHotkeyList()`:
+
+```tsx
+useHotkey('Mod+S', () => save(), {
+  meta: {
+    name: 'Save',
+    icon: 'save',
+    category: 'editing',
+    analyticsId: 'doc.save',
+  },
+})
+```
+
+Augment the adapter package you import from (`@tanstack/react-hotkeys`), not `@tanstack/hotkeys` directly, so package managers like pnpm resolve the module reliably. Keep `meta` fields primitive (`string`, `number`, `boolean`) so reactive lists re-render cleanly whenever a field changes.
+
+To build help dialogs, grouped shortcut lists, or command palettes from `meta`, see [Cheat Sheets & Command Palettes](./cheat-sheet-ui-helpers).

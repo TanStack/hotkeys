@@ -1,21 +1,19 @@
 ---
-title: Building a Keyboard Shortcut Cheat Sheet in Ember
+title: Cheat Sheets & Command Palettes in Ember
 id: cheat-sheet-ui-helpers
-description: Build a keyboard shortcut cheat sheet or help dialog in Ember from the hotkeys your app registers or declares, so the list always matches the real hotkeys.
+description: Build a keyboard shortcut cheat sheet, help dialog, or command palette in Ember directly from your registered or declared hotkeys so the UI never drifts out of sync.
 ---
 
-A cheat sheet lists the shortcuts users can press. Build it from the same hotkeys that handle the key presses, and it stays correct when a hotkey changes. The helpers in this guide are optional, and each works on its own, so use only the ones your UI needs.
+Hand-maintained shortcut tables almost always drift out of sync with real handlers. Instead, build cheat sheets and command palettes directly from the hotkeys TanStack Hotkeys already tracks, formatted with `useFormatForDisplay` (see [Formatting & Display](./formatting-display)).
 
-TanStack Hotkeys gives you two lists to build from:
+Two utilities cover the two common setups (pass the component `this` as the owner of each):
 
-- `useHotkeyRegistrations` returns the hotkeys registered right now, in its `hotkeys` property. It works with plain `useHotkey` and `useHotkeys`, but it only knows about rendered helpers.
-- `useAppHotkeyList` returns every [app hotkey](./app-hotkeys) you declared, in its `value` property, including hotkeys on pages that haven't rendered, with the status of each.
+- **`useHotkeyRegistrations(this)`** exposes currently rendered registrations on `.hotkeys` from `useHotkey`, `useHotkeys`, `onHotkey`, and `onHotkeys`. Use it for smaller apps, context-sensitive help lists, and command palettes that run active actions.
+- **`useAppHotkeyList(this)`** exposes every declared [App (Global) Hotkey](./app-hotkeys) on `.value`, including shortcuts on routes that have not rendered yet. Use it for app-wide cheat sheets and settings screens.
 
-Pass the component as the owner of each one. Start with registrations. Switch to app hotkeys when the cheat sheet should list shortcuts from the whole app, or when users can change them. Label each hotkey with `useFormatForDisplay`, covered in [Formatting & Display](./formatting-display).
+## Add display metadata with `meta`
 
-## Name your hotkeys
-
-A cheat sheet needs a name for each hotkey. Pass one in `meta`, with an optional description and group:
+Attach `meta` (`name`, plus optional `description` and `group`) to shortcuts you want to display:
 
 ```ts
 shortcuts: Array<EmberHotkeyDefinition> = [
@@ -37,9 +35,9 @@ shortcuts: Array<EmberHotkeyDefinition> = [
 ]
 ```
 
-`meta` doesn't change how a hotkey behaves. Devtools show it too.
+`meta` has no effect on key matching. You can pass it inline without memoizing, and keep its fields primitive (`string`, `number`, `boolean`) so cheat sheets update cleanly whenever a label changes.
 
-`meta` is typed as `HotkeyMeta`. To add fields of your own, such as an icon, extend it with declaration merging:
+To add custom fields such as `icon`, augment `HotkeyMeta`:
 
 ```ts
 declare module '@tanstack/ember-hotkeys' {
@@ -49,14 +47,9 @@ declare module '@tanstack/ember-hotkeys' {
 }
 ```
 
-Write `meta` inline without memoizing it. TanStack Hotkeys compares its primitive fields (`string`, `number`, and `boolean`) to decide when cheat sheet lists re-render.
-
-> [!NOTE]
-> Don't edit a `meta` object you already passed. Non-primitive fields, such as arrays, nested objects, elements, or functions, update without re-rendering lists on their own. To show a changed one, also change a primitive field, such as `name` or a version key.
-
 ## List the hotkeys on screen
 
-`useHotkeyRegistrations` returns every registered hotkey, and updates when hotkeys register, unregister, or change. Show the ones with a name:
+`useHotkeyRegistrations(this)` subscribes to rendered registrations and updates automatically as components render, tear down, or change scopes:
 
 ```gts
 import Component from '@glimmer/component'
@@ -80,7 +73,9 @@ export default class ShortcutList extends Component {
       {{#each this.named key='id' as |reg|}}
         <div>
           <dt>{{reg.options.meta.name}}</dt>
-          <dd><kbd>{{this.formatForDisplay reg.hotkey}}</kbd></dd>
+          <dd>
+            <kbd>{{this.formatForDisplay reg.hotkey}}</kbd>
+          </dd>
         </div>
       {{/each}}
     </dl>
@@ -88,28 +83,35 @@ export default class ShortcutList extends Component {
 }
 ```
 
-Filtering by name leaves out hotkeys you didn't mean to list, such as a dialog's `Escape`. Filtering by `status` leaves only the hotkeys that are on right now.
+Filtering by `meta?.name` leaves out unnamed helper shortcuts like a dialog's `Escape`. Each registration's `status` tells you whether it can currently fire:
 
-`status` is `'active'` when the hotkey is enabled and nothing suspends it, `'suspended'` when its [scope](./hotkey-manager#activate-a-scope) is inactive or suspended by an exclusive scope or it is a document-level character key shortcut while [character keys are suspended](./accessibility#turn-them-off), and `'disabled'` when `enabled` is `false`, or its getter returned `false` when the list last updated. `useHotkeyRegistrations` updates when scopes change, so the list stays current.
+- **`'active'`:** enabled and nothing suspends it.
+- **`'suspended'`:** enabled, but its [scope](./hotkey-manager#activate-a-scope) is inactive/suspended or [character keys are suspended](./accessibility#turn-them-off).
+- **`'disabled'`:** `enabled` is `false`.
 
-Each registration view has an `id`, the `hotkey`, a `status`, its `options` (including `meta`, `enabled`, and `scope`), its `target`, a `triggerCount`, and [`trigger()`](#run-hotkeys-from-a-command-palette). Narrow with `kind`: chord views add `parsedChord`, and sequence views add `parsedSequence` and `matchedStepCount`, the number of steps the user has pressed so far. [Show sequences in your UI](./sequences#show-sequences-in-your-ui) uses it to show which keys the user has pressed. A view registered with a [hotkey per platform](./hotkeys#give-each-platform-its-own-hotkey) has `platformHotkeys`, the object it came from, and `hotkey` is the entry for the platform. A hotkey with [alternates](./hotkeys#add-more-hotkeys-for-one-action) gives one entry for each hotkey that registers on the platform. Every entry after the first has `alternateOf`, the `id` of the first. To show one row for the action, group the entries by `alternateOf ?? id` and keep the first entry of each group, after any filter of your own such as by `status`. That way an alternate that can still fire stands in for a first hotkey that is suspended.
+Each entry also includes `id`, `hotkey`, `options`, `target`, `triggerCount`, `trigger()`, and (for platform-object registrations) `platformHotkeys`. Chord entries (`kind === 'chord'`) add `parsedChord`; sequence entries (`kind === 'sequence'`) add `parsedSequence` and `matchedStepCount`.
 
-A hotkey that several components register, such as one per list row, appears once for each registration.
+### Deduplicating alternates in a list
 
-Registrations exist only while their helpers are rendered, so this list can't show shortcuts from other pages. To list those, declare them as app hotkeys.
+When a hotkey declares [alternates](./hotkeys#add-more-hotkeys-for-one-action), each active binding registers as its own entry, and every alternate entry sets `alternateOf` to the primary entry's `id`. To display one row per action, filter first and keep the first entry per `alternateOf ?? id` group:
 
+```ts
+get unique() {
+  const seen = new Set<string>()
+  return this.named.filter((reg) => {
+    const groupId = reg.alternateOf ?? reg.id
+    if (seen.has(groupId)) return false
+    seen.add(groupId)
+    return true
+  })
+}
+```
 
-## Run hotkeys from a command palette
-
-Each entry has `trigger()`, which runs the registered callback without a key press, so a command palette can list the mounted hotkeys and run the one a user picks. The callback gets the same context as a key press, and a `keydown` event for the hotkey (a `keyup` for a hotkey registered with `eventType: 'keyup'`) that is never dispatched, so its `target` is `null`. Pass your own event, such as `trigger(event)`, to use that one instead.
-
-`trigger()` checks only `enabled` and returns whether the callback ran. It runs a hotkey whose scope is suspended, because a palette usually owns the keyboard while it is open, and it doesn't apply `preventDefault` or `stopPropagation` to the event. It counts toward `triggerCount` and ends a sequence's attempt in progress.
-
-Filter the palette's list with `status !== 'disabled'`, not `status === 'active'`: a palette that opens its own exclusive scope suspends the other hotkeys, and `trigger()` still runs them. A hotkey with an `enabled` getter shows the status from the list's last update, so the palette can hide a command whose getter has since turned true.
+Filtering by `status` before deduplicating ensures an active alternate still appears if the primary binding is suspended.
 
 ## List every app hotkey
 
-`useAppHotkeyList` returns every app hotkey in declaration order, whether or not anything has registered it. Each item has the `appHotkey`, with its current `hotkey` and its `meta`, plus a `status` and `isCustom`, which is `true` when the user changed the hotkey:
+`useAppHotkeyList(this)` returns every declared [App (Global) Hotkey](./app-hotkeys) in declaration order on `.value`, even when nothing has rendered it yet, deduplicated to one item per ID:
 
 ```gts
 import Component from '@glimmer/component'
@@ -121,14 +123,15 @@ export default class CheatSheet extends Component {
   items = useAppHotkeyList(this)
 
   label = (appHotkey: AppHotkey) =>
-    (appHotkey.hotkey && this.formatForDisplay(appHotkey.hotkey)) || 'Unassigned'
+    (appHotkey.hotkey && this.formatForDisplay(appHotkey.hotkey)) ||
+    'Unassigned'
 
   <template>
     <ul>
       {{#each this.items.value key='appHotkey.id' as |item|}}
         <li data-status={{item.status}}>
           {{item.appHotkey.meta.name}}: {{this.label item.appHotkey}}
-          {{#if item.isCustom}}(custom){{/if}}
+          {{#if item.isCustom}} (custom){{/if}}
         </li>
       {{/each}}
     </ul>
@@ -138,36 +141,34 @@ export default class CheatSheet extends Component {
 
 | Status | Meaning |
 | --- | --- |
-| `'active'` | At least one registration reports `'active'` |
-| `'suspended'` | Has an enabled registration, but none can fire: its scope is inactive, or character keys are suspended |
+| `'active'` | At least one registration is `'active'` |
+| `'suspended'` | Enabled registrations exist, but none can fire (scope or character keys suspended) |
 | `'disabled'` | Registered, but every registration has `enabled: false` |
-| `'inactive'` | Has a hotkey, but nothing has registered it |
-| `'unbound'` | No hotkey assigned, or none for the platform |
+| `'inactive'` | Has a hotkey assigned, but no component has rendered it yet |
+| `'unbound'` | No hotkey assigned (`null`), or none for the current platform |
 
-`useAppHotkeyList` needs app hotkeys published with `provideAppHotkeys`. An app hotkey that many components register appears once, and its `registrations` array holds each live registration.
-
-To also list hotkeys that aren't app hotkeys, combine both lists. Registrations of app hotkeys have `options.appHotkeyId` set, so skip those:
+`useAppHotkeyList` reads declarations published with `provideAppHotkeys`. If your app mixes declared app hotkeys with local component hotkeys, combine both lists by filtering out registrations that already have an `appHotkeyId`:
 
 ```ts
-get undeclared() {
+get localOnly() {
   return this.registrations.hotkeys.filter(
     (reg) => reg.options.appHotkeyId === undefined && reg.options.meta?.name,
   )
 }
 ```
 
-## Group the list
+### Group the list by section
 
-Group rows by `meta.group`:
+Group items by `meta.group` for scannable cheat sheet sections:
 
 ```gts
-export default class CheatSheet extends Component {
+export default class GroupedCheatSheet extends Component {
   items = useAppHotkeyList(this)
 
   get groups() {
     const items = this.items.value
-    const groups = [...new Set(items.map((item) => item.appHotkey.meta?.group))]
-    return groups.map((group) => ({
+    const names = [...new Set(items.map((item) => item.appHotkey.meta?.group))]
+    return names.map((group) => ({
       name: group ?? 'Other',
       items: items.filter((item) => item.appHotkey.meta?.group === group),
     }))
@@ -188,29 +189,36 @@ export default class CheatSheet extends Component {
 }
 ```
 
-To show keycaps, pass `parts: true` to the function from `useFormatForDisplay` and render each part in its own `<kbd>`. See [Render individual keycaps](./formatting-display#render-individual-keycaps).
+For individual keycap styling, pass `parts: true` to `formatForDisplay`. On RTL pages, add `dir="ltr"` to `<kbd>` or the keycap wrapper (see [Keep labels in order on right-to-left pages](./formatting-display#keep-labels-in-order-on-right-to-left-pages)).
 
-On a page with `dir="rtl"`, set `dir="ltr"` on the `<kbd>` that holds a label, or on the element that wraps the keycaps, so the browser keeps the keys in order. See [Keep labels in order on right-to-left pages](./formatting-display#keep-labels-in-order-on-right-to-left-pages).
+## Open a cheat sheet with a hotkey
 
-## Open the cheat sheet with a hotkey
-
-Register a hotkey that opens the cheat sheet, and give the cheat sheet an exclusive scope. While it's open, the page's hotkeys pause, so a user who presses a shortcut while reading about it doesn't run it behind the dialog:
+Activate an `exclusive` scope while the cheat sheet dialog is open so pressing shortcuts while browsing the list does not trigger actions behind the modal:
 
 ```gts
 import Component from '@glimmer/component'
 import { tracked } from '@glimmer/tracking'
 import { registerDestructor } from '@ember/destroyable'
-import { getHotkeyManager, useAppHotkeys, useHotkey, useHotkeys } from '@tanstack/ember-hotkeys'
+import {
+  getHotkeyManager,
+  useAppHotkeys,
+  useHotkey,
+  useHotkeys,
+} from '@tanstack/ember-hotkeys'
 import type Owner from '@ember/owner'
 import type { EmberHotkeyDefinition } from '@tanstack/ember-hotkeys'
 
 // Declared with defineAppHotkeys:
 // 'help.shortcuts': { hotkey: 'Mod+/', meta: { name: 'Keyboard shortcuts', group: 'Help' } }
 
-class CheatSheetDialog extends Component<{ Args: { onClose: () => void } }> {
+interface CheatSheetDialogSignature {
+  Args: { onClose: () => void }
+}
+
+class CheatSheetDialog extends Component<CheatSheetDialogSignature> {
   appHotkeys = useAppHotkeys(this)
 
-  constructor(owner: Owner, args: { onClose: () => void }) {
+  constructor(owner: Owner, args: CheatSheetDialogSignature['Args']) {
     super(owner, args)
     const releaseScope = getHotkeyManager().activateScope('cheat-sheet', {
       exclusive: true,
@@ -221,8 +229,11 @@ class CheatSheetDialog extends Component<{ Args: { onClose: () => void } }> {
   get shortcuts(): Array<EmberHotkeyDefinition> {
     return [
       { hotkey: 'Escape', callback: () => this.args.onClose() },
-      // The page's registration pauses while the cheat sheet is open, so close from here
-      { hotkey: this.appHotkeys.value['help.shortcuts'], callback: () => this.args.onClose() },
+      // Register the toggle inside too because exclusive suspends outer hotkeys
+      {
+        hotkey: this.appHotkeys.value['help.shortcuts'],
+        callback: () => this.args.onClose(),
+      },
     ]
   }
 
@@ -241,6 +252,7 @@ export default class App extends Component {
   get helpHotkey() {
     return this.appHotkeys.value['help.shortcuts']
   }
+
   open = () => (this.isOpen = true)
   close = () => (this.isOpen = false)
 
@@ -254,10 +266,48 @@ export default class App extends Component {
 }
 ```
 
-- The hotkey that opened the cheat sheet pauses with the rest of the page, so register it inside the dialog too, as above, to close the cheat sheet with the same keys.
-- `useAppHotkeyList` still lists every app hotkey. While the cheat sheet is open, the ones registered outside it report `'suspended'`, because they can't fire until it closes.
-- To keep the page's hotkeys working while the cheat sheet is open, leave out `exclusive`. The cheat sheet's own hotkeys still win, because its scope activated most recently. See [Activate a scope](./hotkey-manager#activate-a-scope).
+While the dialog is open, `useAppHotkeyList` still lists every shortcut (marking background ones as `'suspended'`). If you bind `?` to open your cheat sheet, remember WCAG 2.1.4 requires a way to turn off or remap single-key shortcuts (see [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts)).
 
-`?` is a common key for opening a cheat sheet. It's a single-key shortcut, so users need a way to turn it off or remap it. See [Single-key shortcuts need an off switch](../../../guides/sensible-defaults.md#single-key-shortcuts-need-an-off-switch).
+## Build a command palette with `trigger()`
 
-The [Kitchen Sink example](../examples/kitchen-sink) has a shortcut list built from live registrations.
+Every entry from `useHotkeyRegistrations(this)` includes a `trigger()` method that runs its registered callback programmatically without a keypress. That lets you build a command palette directly from your rendered hotkeys:
+
+```gts
+import Component from '@glimmer/component'
+import { fn } from '@ember/helper'
+import { on } from '@ember/modifier'
+import { useHotkeyRegistrations } from '@tanstack/ember-hotkeys'
+import type { HotkeyRegistrationView } from '@tanstack/ember-hotkeys'
+
+export default class PaletteCommands extends Component {
+  registrations = useHotkeyRegistrations(this)
+
+  run = (reg: HotkeyRegistrationView) => {
+    reg.trigger()
+  }
+
+  get commands() {
+    return this.registrations.hotkeys.filter(
+      (reg) => reg.options.meta?.name && reg.status !== 'disabled',
+    )
+  }
+
+  <template>
+    <ul>
+      {{#each this.commands key='id' as |reg|}}
+        <li>
+          <button type="button" {{on 'click' (fn this.run reg)}}>
+            {{reg.options.meta.name}}
+          </button>
+        </li>
+      {{/each}}
+    </ul>
+  </template>
+}
+```
+
+Notice the filter uses `status !== 'disabled'` instead of `status === 'active'`. A command palette usually opens in its own `exclusive` scope, which marks page hotkeys as `'suspended'`. `trigger()` checks only `enabled` so suspended page actions can still run when chosen from the palette, returns whether the callback ran, increments `triggerCount`, and clears any partial sequence progress.
+
+By default, `trigger()` passes a synthetic `KeyboardEvent` (with `target: null`) and does not call `preventDefault` or `stopPropagation`. Pass your own event (`reg.trigger(event)`) if your callback inspects it. That is also why `run` calls `reg.trigger()` itself: handing `reg.trigger` straight to `{{on}}` would pass the click's `MouseEvent` to your hotkey callback.
+
+See the [Kitchen Sink example](../examples/kitchen-sink) for a complete grouped cheat sheet with live statuses and rebinding.

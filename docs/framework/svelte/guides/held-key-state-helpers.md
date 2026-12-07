@@ -1,18 +1,18 @@
 ---
 title: Track Held Keys and Modifier State in Svelte
 id: held-key-state-helpers
-description: Track which keys are held down in Svelte, tell left and right modifiers apart, and change your UI while a key is held.
+description: Track which keys are currently held down in Svelte, distinguish left and right modifiers, and read held key state inside event handlers without subscribing to updates.
 redirect_from:
   - framework/svelte/guides/key-state-tracking
 ---
 
-These functions track which keys the user is currently holding down. They're optional UI helpers for displaying live key indicators or swapping button labels while `Shift` is held. To reveal shortcut hints when a modifier is held, see [Hotkey Hints](./hotkey-hints).
+Held-key helpers let your UI react while the user holds keys down, such as swapping a button from "Move to trash" to "Delete permanently" while `Shift` is held, or rendering a live key display. To reveal shortcut badges while holding a modifier, see [Hotkey Hints](./hotkey-hints).
 
-Each function returns an object with a reactive getter. Read the getter where you need the value, instead of destructuring it once.
+Each helper returns an object with a reactive getter (`keys`, `held`, or `codes`). Read the property where you need the value rather than destructuring it once.
 
-## Show which keys are held
+## Show all held keys
 
-`getHeldKeys().keys` holds the held keys in the order they were pressed, such as `['Control', 'Shift', 'A']`:
+`getHeldKeys().keys` returns every currently held key in press order (for example, `['Control', 'Shift', 'A']`):
 
 ```svelte
 <script lang="ts">
@@ -22,15 +22,17 @@ Each function returns an object with a reactive getter. Read the getter where yo
 </script>
 
 <div>
-  {heldKeys.keys.length > 0 ? `Held: ${heldKeys.keys.join(' + ')}` : 'No keys held'}
+  {heldKeys.keys.length > 0
+    ? `Held: ${heldKeys.keys.join(' + ')}`
+    : 'No keys held'}
 </div>
 ```
 
-To format held keys consistently (`Shift` to `⇧` on macOS, `Escape` to `Esc`), pass `{ key }` to the function from `getFormatForDisplay`. Wrapping in `{ key }` accepts raw browser key names outside the strict `Key` type.
+To format held keys with platform labels (`Shift` to `⇧` on macOS, `Escape` to `Esc`), wrap each raw key string as `{ key }` when passing it to `formatForDisplay`.
 
-## Check whether a key is held
+## React to a single key
 
-`getIsKeyHeld(key).held` tells you whether one key is held. An effect that reads it runs again whenever any key is pressed or released:
+When a component only cares about one key, call `getIsKeyHeld(key)` and read its reactive `held` boolean:
 
 ```svelte
 <script lang="ts">
@@ -52,9 +54,9 @@ To format held keys consistently (`Shift` to `⇧` on macOS, `Escape` to `Esc`),
 
 Letters match case-insensitively (`'a'` and `'A'` are identical), while named keys are case-sensitive (`'Shift'`, `'Escape'`).
 
-## Tell left and right modifiers apart
+## Distinguish left and right modifiers
 
-`getHeldKeyCodesMap().codes` maps each held key to the physical key that's down, from `event.code`:
+`getHeldKeyCodesMap().codes` maps each held key name to its physical `event.code`, letting you tell `ShiftLeft` apart from `ShiftRight`:
 
 ```svelte
 <script lang="ts">
@@ -68,9 +70,9 @@ Letters match case-insensitively (`'a'` and `'A'` are identical), while named ke
 {/if}
 ```
 
-## Read held keys in an event handler
+## Read held keys without subscribing to updates
 
-To inspect held keys inside a click or canvas handler without tracking them, read the shared tracker from `getKeyStateTracker()`:
+Inside click or canvas handlers where you only need to check key state at the moment of the event, read the shared tracker from `getKeyStateTracker()`:
 
 ```svelte
 <script lang="ts">
@@ -88,26 +90,18 @@ To inspect held keys inside a click or canvas handler without tracking them, rea
 <canvas onclick={onClick}></canvas>
 ```
 
-- Call `getKeyStateTracker()` in the component's script so it starts listening before the user holds any keys.
-- The tracker also exposes `getHeldKeys()` and `areAllKeysHeld(keys)`. Never destroy the shared tracker when a component unmounts, because every helper shares the same instance.
-- For mouse or wheel handlers, `event.shiftKey`, `altKey`, `metaKey`, and `ctrlKey` already exist on the event. Browsers also set `ctrlKey` during trackpad pinch gestures, so it doesn't always mean Control is held.
+Call `getKeyStateTracker()` in `<script>` so it starts listening before the user holds a key. The tracker also provides `getHeldKeys()` and `areAllKeysHeld(keys)`. Never destroy the shared tracker on unmount, because all held-key helpers share the same instance. For simple modifier checks in mouse or wheel events, the native event's `shiftKey`, `altKey`, `metaKey`, and `ctrlKey` properties are already available.
 
-Held keys reset automatically when the window loses focus, so a key released after switching apps never stays stuck. See [Held keys reset when the window loses focus](../../../guides/sensible-defaults.md#held-keys-reset-when-the-window-loses-focus).
+## Automatic stuck-key protection
 
-See the [get-held-keys example](../examples/get-held-keys) and the [get-is-key-held example](../examples/get-is-key-held).
+Browsers frequently drop `keyup` events when focus leaves the page or when OS shortcuts run. TanStack Hotkeys guards against stuck held keys automatically:
 
-## Lock keys
+- **Focus loss and context menus:** switching apps (`Command+Tab`), hiding the tab, or opening a native context menu clears held state. Custom context menus that call `preventDefault()` on `contextmenu` keep held state intact.
+- **macOS `Command` release:** releasing `Command` on macOS clears other held keys, because macOS swallows `keyup` events for keys released while `Command` is down.
+- **Swallowed modifier keyups:** OS shortcuts that steal a `keyup` without blurring the window (such as macOS `Cmd+Shift+4` screenshots) resync on the next keyboard or mouse event.
 
-Caps Lock, Num Lock, and Scroll Lock toggle instead of being held. `getIsKeyHeld('CapsLock').held` is `true` only while the key is down, not while Caps Lock is on. To read whether a lock is on, use `getKeyLockState`:
+## Need Caps Lock or Num Lock?
 
-```svelte
-<script lang="ts">
-  import { getKeyLockState } from '@tanstack/svelte-hotkeys'
+Lock keys toggle on and off rather than staying physically held, so `getIsKeyHeld('CapsLock').held` is only `true` while the key is pressed down. To check whether Caps Lock, Num Lock, or Scroll Lock is active, see [Lock Keys](./key-lock-state).
 
-  const capsLock = getKeyLockState('CapsLock') // value: true, false, or null
-</script>
-
-<span role="status">{capsLock.value ? 'Caps Lock is on' : ''}</span>
-```
-
-The value is `null` until the browser reports the lock. See [Read lock key state](./key-lock-state) for when that happens and which browsers report each lock.
+See the [get-held-keys example](../examples/get-held-keys) and [get-is-key-held example](../examples/get-is-key-held).

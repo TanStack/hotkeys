@@ -1,24 +1,27 @@
 ---
 title: Server-Side Rendering and Hydration in Lit
 id: ssr
-description: Render platform-accurate shortcut labels in Lit elements rendered with @lit-labs/ssr, so macOS and Windows users never see a Linux label in the server's HTML.
+description: Render platform-accurate shortcut labels without hydration mismatches in Lit apps using @lit-labs/ssr, and understand what runs on the server.
 ---
 
-TanStack Hotkeys works in Lit apps rendered on the server with `@lit-labs/ssr`. Use the setup that matches how your app renders:
+TanStack Hotkeys works in server-rendered and static Lit apps using `@lit-labs/ssr` without hydration errors. Pick the setup that matches how your app renders:
 
 | App setup | What to configure |
 | --- | --- |
-| Browser-only (Vite, client-rendered elements) | Nothing needed |
-| Server-rendered with `@lit-labs/ssr` | Give each element that shows labels a `platform` property, and set it to `detectPlatform(userAgent)` on the server ([details](#format-labels-in-server-rendered-apps)) |
+| Browser-only SPA (such as Vite) | Nothing needed |
+| SSR rendered per request (`@lit-labs/ssr`) | Pass `detectPlatform(userAgent)` via a `platform` property into `FormatForDisplayController` ([details](#format-labels-in-server-rendered-apps)) |
+| Static or prerendered pages | Render labels after the element upgrades, or accept the Linux labels ([details](#static-and-prerendered-pages)) |
 
-Lit has no provider, so the platform goes on the element that formats the labels. Decorators and controllers need no server setup. See [What runs on the server](#what-runs-on-the-server).
+Lit has no provider component, so `platform` is passed directly to each element that formats labels. Decorators and controllers require no extra server configuration (see [What runs on the server](#what-runs-on-the-server)).
 
 ## Format labels in server-rendered apps
 
-With Lit SSR, the server doesn't know the user's platform. Without one, a label rendered on the server uses `'linux'`, so a Mac user gets `Ctrl+S` in the server's HTML. Hydration doesn't fix it. Lit expects the browser's first render to match the server's HTML, and keeps the server's text. To render the right label from the start:
+Because a server has no `navigator`, server-rendered shortcut labels default to `'linux'` (`Ctrl+S`). With Lit SSR, hydration expects the browser's first render to match the server's HTML, so an unconfigured element keeps `Ctrl+S` on macOS until another update occurs.
 
-1. Give the element a `platform` property, and pass the controller a function that reads it. Lit has no provider, so the controller's options are where the platform goes.
-2. Read the request's `User-Agent` header on the server, and set the element's `platform` attribute to `detectPlatform(userAgent)`.
+To render the right platform labels from the first byte:
+
+1. Give the element a `platform` property and pass a getter reading it to `FormatForDisplayController` (and `FormatForAriaController` if used).
+2. Read the incoming `User-Agent` header on the server and set the element's `platform` attribute to `detectPlatform(userAgent)`.
 
 ```ts
 import { LitElement, html } from 'lit'
@@ -30,7 +33,7 @@ import type { HotkeyPlatform } from '@tanstack/lit-hotkeys'
 class SaveButton extends LitElement {
   @property() platform?: HotkeyPlatform
 
-  // The function is read for each label, so it follows the property
+  // Read for each formatted label, so it follows the property
   private formatForDisplay = new FormatForDisplayController(this, () => ({
     platform: this.platform,
   }))
@@ -45,7 +48,7 @@ class SaveButton extends LitElement {
 }
 ```
 
-On the server, set the attribute:
+On the server, render the element with the detected `platform` attribute:
 
 ```ts
 import { render } from '@lit-labs/ssr'
@@ -56,17 +59,46 @@ const platform = detectPlatform(userAgent)
 const result = render(html`<save-button platform=${platform}></save-button>`)
 ```
 
-Every label in the element then uses the property's platform. A `platform` passed to `format` wins over it.
+Because the `platform` attribute is serialized into the server HTML, the element reads the exact same platform when it hydrates in the browser. Pass `.platform=${this.platform}` down to any child elements that also render shortcut labels. Elements rendered only in the browser do not need `platform`, because the controller detects it automatically.
 
-The attribute is part of the server's HTML, so the element reads the same `platform` when it upgrades in the browser. Pass it on to child elements that show labels, such as `.platform=${this.platform}`. An element that renders only in the browser needs no `platform`, because the controller detects it.
-
-Labels have no keyboard layout on the server or in an element's first render, so they hydrate unchanged. See [Label physical keys for the user's keyboard](./formatting-display#label-physical-keys-for-the-users-keyboard).
+Physical-key labels do not apply a browser keyboard layout during SSR or the host's first client render, so server-rendered elements hydrate unchanged before updating with Chromium's layout map. See [Label physical keys for the user's keyboard](./formatting-display#label-physical-keys-for-the-users-keyboard).
 
 > [!NOTE]
-> **Caching.** Pages rendered this way depend on the request's `User-Agent` header. A CDN or another shared cache can serve one user's labels, and the platform that `Mod` resolves to, to other users. Keep these pages out of shared caches, or add the platform to the cache key. `Vary: User-Agent` also works, but it splits the cache into many small entries.
+> **CDN caching:** Do not share HTML personalized by `User-Agent` across users in a CDN cache unless you vary or key the cache on platform. `Vary: User-Agent` works, though keying directly on `'mac'`, `'windows'`, or `'linux'` avoids splitting cache entries by browser version.
+
+### Static and prerendered pages
+
+Pages built at compile time have no request `User-Agent` header, so server-rendered labels default to `'linux'`. Hydration keeps those labels, so macOS users see `Ctrl+S`. To hide shortcut labels until the element upgrades instead, wait until `firstUpdated()` sets a reactive flag before rendering the formatted label:
+
+```ts
+import { LitElement, html } from 'lit'
+import { customElement, property, state } from 'lit/decorators.js'
+import { FormatForDisplayController } from '@tanstack/lit-hotkeys'
+import type { Hotkey } from '@tanstack/lit-hotkeys'
+
+@customElement('shortcut-label')
+class ShortcutLabel extends LitElement {
+  @property({ attribute: false }) hotkey!: Hotkey
+  @state() private hydrated = false
+
+  private formatForDisplay = new FormatForDisplayController(this)
+
+  firstUpdated() {
+    this.hydrated = true
+  }
+
+  render() {
+    return html`
+      <kbd>${this.hydrated ? this.formatForDisplay.format(this.hotkey) : '\u00A0'}</kbd>
+    `
+  }
+}
+```
+
+Give the `<kbd>` element a `min-width` in CSS to prevent layout shift when the label appears after hydration.
 
 ## What runs on the server
 
-During server rendering, controllers register nothing and subscribe to nothing, even with `@lit-labs/ssr`'s `connectedCallback: true` option and its global DOM shim. Read-side controllers report the current state, so the server HTML matches the first client render.
+During server rendering, every Lit controller registers nothing and subscribes to nothing, even with `@lit-labs/ssr`'s `connectedCallback: true` option and its global DOM shim. Read-side controllers report their initial state cleanly so server HTML matches the first client render.
 
-Registration happens when the element connects in the browser. A hotkey on a server-rendered element starts working after the element upgrades.
+Event registration and subscriptions begin automatically when the element upgrades and connects in the browser.

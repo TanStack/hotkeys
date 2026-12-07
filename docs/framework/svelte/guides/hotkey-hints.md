@@ -1,12 +1,12 @@
 ---
 title: Show Keyboard Shortcut Hints While a Modifier Is Held in Svelte
 id: hotkey-hints
-description: Reveal keyboard shortcut hints next to buttons in Svelte while the user holds a modifier, with getHotkeyHint.
+description: Reveal keyboard shortcut hints next to buttons in Svelte while the user holds a modifier key, using getHotkeyHint.
 ---
 
-Some apps hide shortcut badges until the user holds a modifier key, which keeps buttons clean while still making shortcuts discoverable on demand.
+Showing `<kbd>` badges on every button can clutter a toolbar. `getHotkeyHint` lets you keep buttons clean by default and reveal each shortcut badge only while the user holds one of its modifier keys.
 
-`getHotkeyHint` reports whether the user holds modifiers that belong to a hotkey that can fire. It's an optional display helper and doesn't register a shortcut itself, so pair it with `createHotkey`.
+`getHotkeyHint` is a display helper only; it does not register a shortcut on its own, so pair it with `createHotkey` or `createHotkeys`. Read its reactive `visible` getter rather than destructuring it once.
 
 ## Show a hint next to a button
 
@@ -26,42 +26,31 @@ Some apps hide shortcut badges until the user holds a modifier key, which keeps 
 </script>
 
 <button onclick={save}>
-  Save
-  {#if hint.visible}<kbd>{formatForDisplay(saveHotkey)}</kbd>{/if}
+  Save {#if hint.visible}<kbd>{formatForDisplay(saveHotkey)}</kbd>{/if}
 </button>
 ```
 
-While the user holds Command on macOS, or Control elsewhere, the button reads "Save ⌘ S" or "Save Ctrl+S". [Formatting & Display](./formatting-display) covers labels and keycaps.
+Holding `Command` on macOS or `Control` on Windows and Linux reveals `Save ⌘ S` or `Save Ctrl+S`, and releasing the modifier (or leaving the window) hides it again. On right-to-left pages, add `dir="ltr"` to the `<kbd>` element so symbols stay in order (see [Formatting & Display](./formatting-display#keep-labels-in-order-on-right-to-left-pages)).
 
-## When a hint shows
+## How hints decide when to appear
 
-- **Any matching modifier shows the hint.** For `Alt+Shift+[KeyK]`, holding `Alt`, `Shift`, or both shows it.
-- **Extra modifiers hide it.** Holding `Control` and `Alt` shows only the hints for hotkeys that use both.
-- **Releases and blur hide it.** Releasing every modifier, or the window losing focus, hides the hint.
-- **Other keys are ignored.** `AltGr` never shows hints, because it types characters.
-- **Modifier-only requirement.** Hotkeys without modifiers, such as `Escape` or `G`, never show a hint.
-- **Only active registrations count.** The hotkey needs at least one enabled registration in an active [scope](./hotkeys-provider-and-scopes). Every mounted registration counts, so if two components register `Mod+S` and one is enabled, both hints appear.
-- **Targets follow focus.** An element-targeted hotkey shows its hint only while focus is inside that element. `document` and `window` hotkeys show wherever focus is.
+By default, holding **any** modifier belonging to a shortcut shows its hint. For `'Alt+Shift+[KeyK]'`, holding `Alt`, `Shift`, or both shows the hint, while holding an extra modifier (such as `Control+Alt`) hides it so only matching combinations stay visible.
 
-To show a hint only while every modifier is held, pass `exact`:
+Pass `{ exact: true }` when you want the hint to appear only when *every* required modifier is held at once:
 
 ```ts
-const hint = getHotkeyHint('Alt+Shift+[KeyK]', { exact: true }) // Needs Alt and Shift
+const hint = getHotkeyHint('Alt+Shift+[KeyK]', { exact: true }) // Requires Alt AND Shift
 ```
 
-If the hotkey sets `platform`, pass the same `platform` to `getHotkeyHint`, so `Mod` resolves the same way. The hotkey and the options can also be getters.
+A few built-in rules keep hints accurate to what can actually fire:
 
-## Hints for sequences
+- **Modifier shortcuts only:** unmodified hotkeys like `Escape` or `G` never show hints, and `AltGr` never triggers hints since it types characters.
+- **Sequences check the first step:** `getHotkeyHint(['Mod+K', 'Mod+C']).visible` is `true` while `Mod` is held.
+- **Active registrations only:** the hotkey must have at least one enabled registration in an active [scope](./hotkeys-provider-and-scopes) (and, for element-attached hotkeys, focus must be inside that element). If a hotkey overrides `platform`, pass the same `platform` to `getHotkeyHint`. Both the hotkey and options accept getters (`() => ...`) for reactive values.
 
-A sequence shows its hint while the user holds the modifiers of its first step:
+## Hints for App (Global) Hotkeys
 
-```ts
-const hint = getHotkeyHint(['Mod+K', 'Mod+C']) // hint.visible is true while Mod is held
-```
-
-## Hints for app hotkeys
-
-Pass an [app hotkey](./app-hotkeys) directly so hints stay in sync when users rebind shortcuts. An app hotkey with no hotkey assigned shows no hint. A small shared component keeps every button's hint consistent:
+Pass an [App (Global) Hotkey](./app-hotkeys) via a getter so hints stay in sync whenever users rebind or unbind shortcuts. A small shared `Hint.svelte` component keeps toolbars tidy:
 
 ```svelte
 <!-- Hint.svelte -->
@@ -86,6 +75,7 @@ Pass an [app hotkey](./app-hotkeys) directly so hints stay in sync when users re
 ```
 
 ```svelte
+<!-- Toolbar.svelte -->
 <script lang="ts">
   import { createHotkey, getAppHotkeys } from '@tanstack/svelte-hotkeys'
   import Hint from './Hint.svelte'
@@ -94,16 +84,14 @@ Pass an [app hotkey](./app-hotkeys) directly so hints stay in sync when users re
   createHotkey(() => appHotkeys.current['doc.save'], save)
 </script>
 
-<button onclick={save}>Save <Hint id="doc.save" /></button>
+<button onclick={save}>
+  Save <Hint id="doc.save" />
+</button>
 ```
 
-## Hints on right-to-left pages
+## Check held modifiers outside Svelte
 
-On a page with `dir="rtl"`, the browser displays many hint labels in reverse order, so `Ctrl+/` displays as `/+Ctrl`. Set `dir="ltr"` on the `<kbd>` that holds the hint. See [Keep labels in order on right-to-left pages](./formatting-display#keep-labels-in-order-on-right-to-left-pages).
-
-## Check held modifiers without the helper
-
-Outside components, such as in a canvas draw loop, combine `matchesHeldModifiers` with `getKeyStateTracker()` and `getHotkeyManager().hasActiveRegistration()`:
+Outside Svelte components (such as canvas draw loops), combine `matchesHeldModifiers` with `getKeyStateTracker()` and `getHotkeyManager().hasActiveRegistration()`:
 
 ```ts
 import {
@@ -114,13 +102,9 @@ import {
 
 const tracker = getKeyStateTracker()
 
-matchesHeldModifiers('Mod+S', tracker.getHeldKeys()) // true while Mod is held
-
 const showHint =
   matchesHeldModifiers('Mod+S', tracker.getHeldKeys()) &&
-  getHotkeyManager().hasActiveRegistration('Mod+S') // Same check as the helper
+  getHotkeyManager().hasActiveRegistration('Mod+S')
 ```
 
-See [Held Keys](./held-key-state-helpers) for more on `getKeyStateTracker`, and the [Kitchen Sink example](../examples/kitchen-sink) for hints on live navigation links and buttons.
-
-The [get-held-keys example](../examples/get-held-keys) shows hints next to the held-key state.
+See [Held Keys](./held-key-state-helpers) for more on `getKeyStateTracker`, and explore live hints in the [Kitchen Sink example](../examples/kitchen-sink) and [get-held-keys example](../examples/get-held-keys).

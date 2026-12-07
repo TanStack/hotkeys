@@ -4,17 +4,20 @@ id: hotkeys-provider-and-scopes
 description: Use HotkeysProvider in Vue to set default options for hotkeys and recorders, provide app hotkeys, and turn groups of hotkeys on and off with the dialogs, panels, and tabs they belong to.
 ---
 
-`HotkeysProvider` is optional. Without one, every hotkey uses the built-in defaults and belongs to the `'global'` scope, so it works whenever its component is mounted. Many apps never need more. Add a provider to:
+`HotkeysProvider` is optional. Without one, every hotkey uses the built-in defaults and belongs to the `'global'` scope, staying active whenever its component is mounted.
 
-- Override default options for hotkeys or recorders in part of your app
-- Supply [app hotkeys](./app-hotkeys) and load or save custom user bindings
-- Group shortcuts into scopes that turn on and off together, such as modals, panels, or tabs
+Add `HotkeysProvider` (or call `provideHotkeysContext` in `setup`) when you want to:
+
+- Override default options for hotkeys or recorders across your app or a feature subtree
+- Group shortcuts into **scopes** that turn on and off with dialogs, panels, or tabs
+- Provide centralized [App (Global) Hotkeys](./app-hotkeys) and user overrides
 
 ## Set default options
 
-Pass `defaultOptions` to change the defaults for everything inside the provider:
+Pass `:default-options` to configure defaults for everything nested inside the provider:
 
 ```vue
+<!-- App.vue -->
 <script setup lang="ts">
 import { HotkeysProvider } from '@tanstack/vue-hotkeys'
 </script>
@@ -26,40 +29,22 @@ import { HotkeysProvider } from '@tanstack/vue-hotkeys'
       hotkeyRecorder: { idleTimeoutMs: 2000 },
     }"
   >
-    <App />
+    <AppContent />
   </HotkeysProvider>
 </template>
 ```
 
-- **`hotkey`.** Sets defaults for every `useHotkey` and `useHotkeys` in the provider (`requireReset` applies to chords, and `timeout` applies to sequences). Options passed to a hotkey override these defaults. See [Hotkey options](./hotkeys#hotkey-options).
-- **`hotkeyRecorder`.** Sets defaults for every `useHotkeyRecorder` in the provider. See [Hotkey Recording](./custom-hotkey-recording).
-- **`keyboardLayout: false`.** Stops labels from asking the browser for the user's keyboard layout. See [Label physical keys for the user's keyboard](./formatting-display#label-physical-keys-for-the-users-keyboard).
+- **`hotkey`:** sets defaults for every `useHotkey` and `useHotkeys` below the provider (`requireReset` applies to chords, `timeout` applies to sequences). Composable-level options always override provider defaults.
+- **`hotkeyRecorder`:** sets defaults for every `useHotkeyRecorder` below the provider.
+- **`keyboardLayout: false`:** stops display formatters from querying the browser's keyboard layout map (see [Formatting & Display](./formatting-display#label-physical-keys-for-the-users-keyboard)).
 
-A nested provider merges its defaults over its parent's, so a provider deeper in the tree can change the defaults for one part of your app.
-
-## Provide app hotkeys
-
-Pass your [app hotkeys](./app-hotkeys) to the root provider, along with the user's saved custom hotkeys, and listen for changes to save them:
-
-```vue
-<template>
-  <HotkeysProvider
-    :app-hotkeys="appHotkeys"
-    :custom-hotkeys="savedHotkeys"
-    @custom-hotkeys-change="saveHotkeys"
-  >
-    <App />
-  </HotkeysProvider>
-</template>
-```
-
-Nested providers use the app hotkeys and custom hotkeys of the provider above them, so pass these only once, at the root.
+Nested providers merge their `defaultOptions` on top of their parent's, so a feature subtree can customize one setting without replacing the root configuration.
 
 ## Group hotkeys into scopes
 
-Apps constantly reuse keys. `Escape` should close the active dialog rather than the panel behind it, and `Mod+S` in a comment box should post the comment instead of saving the document. Rather than passing [`enabled`](./hotkeys#enable-and-disable-hotkeys) to every hotkey and coordinating across components, group regions of your app into scopes.
+Real apps reuse keys all the time. `Escape` should close the active dialog instead of the sidebar behind it, and `Mod+S` inside a comment drawer should post the comment instead of saving the document. Rather than threading `enabled` props through dozens of composables, wrap each UI region in a scoped `HotkeysProvider`.
 
-Scopes group hotkeys by where they render instead. Wrap part of your tree in a `HotkeysProvider` with a `scope`, and every hotkey registered inside it belongs to that scope. The scope is active while the provider is mounted and enabled, and nested scopes take precedence over the scopes around them.
+Every `useHotkey` and `useHotkeys` call inherits the `scope` of its nearest scoped ancestor provider. Composables outside any scoped provider belong to `'global'`, which is always active:
 
 ```vue
 <!-- App.vue -->
@@ -82,14 +67,16 @@ import { HotkeysProvider } from '@tanstack/vue-hotkeys'
 <script setup lang="ts">
 import { useHotkey } from '@tanstack/vue-hotkeys'
 
-// Registered in the 'editor' scope
+// Automatically belongs to the 'editor' scope
 useHotkey('Mod+B', () => toggleBold())
 </script>
+
+<template>
+  <div>...</div>
+</template>
 ```
 
-A hotkey registered with `useHotkey` or `useHotkeys` uses the scope of the nearest provider that sets one. Hotkeys outside any scoped provider, including those under the root provider, are in the `'global'` scope, which is always active. A provider without `scope` uses its parent's scope.
-
-To give a component's children a scope without adding `HotkeysProvider` to its template, call `provideHotkeysContext` in its setup. It takes the same options as the provider's props, and `scope`, `exclusive`, and `enabled` accept refs and getters:
+To provide a scope to children without adding a `<HotkeysProvider>` wrapper in the template, call `provideHotkeysContext` in `setup`. Its options mirror `HotkeysProvider` props and accept refs or getters:
 
 ```vue
 <!-- EditorPane.vue -->
@@ -102,18 +89,31 @@ provideHotkeysContext({ scope: 'editor', enabled: () => props.active })
 </script>
 
 <template>
-  <!-- Editor's hotkeys are in the 'editor' scope -->
+  <!-- Editor's hotkeys belong to the 'editor' scope -->
   <Editor />
 </template>
 ```
 
-Like Vue's `provide`, it applies to the component's children, not to the component itself. A hotkey registered in the same setup as `provideHotkeysContext` uses the scope above it, so register the scope's hotkeys in a child component.
+Like Vue's `provide`, `provideHotkeysContext` applies to descendant components, not to the component calling it.
 
-Scopes are names, not instances. Two mounted providers with `scope="editor"` share one scope, and it stays active until both unmount. Give each region its own name to turn them on and off separately.
+Two rules keep scopes predictable:
+
+- **Providers without `scope` inherit.** A nested provider that only sets `defaultOptions` stays in its parent's scope.
+- **Scopes are identified by name.** Two mounted providers with `scope="editor"` share the `'editor'` scope, which remains active until both unmount. Give independent regions unique scope names so they toggle separately.
 
 ## Scopes and targets
 
-A scope and a [target](./hotkeys#hotkey-targets) both limit when a hotkey works, and a hotkey can have both:
+Scopes and [`target`](./hotkeys#hotkey-targets) both restrict when a hotkey fires, but they watch different signals:
+
+| | Scope | Target |
+| --- | --- | --- |
+| Controls | Whether the hotkey is active | Which DOM events reach the hotkey |
+| Driven by | Mounted and enabled providers | Keyboard focus location |
+| Follows | Vue component tree (including `<Teleport>`) | DOM hierarchy |
+| Configured via | `HotkeysProvider scope`, `provideHotkeysContext`, or `scope` option | `target` option |
+| Best for | Dialogs, panels, tabs, views | Focusable widgets (lists, code editors) |
+
+You can combine both on the same shortcut:
 
 ```vue
 <!-- Editor.vue, rendered inside <HotkeysProvider scope="editor"> -->
@@ -123,10 +123,10 @@ import { useHotkey } from '@tanstack/vue-hotkeys'
 
 const outline = ref<HTMLElement | null>(null)
 
-// In the 'editor' scope: works wherever focus is, while the scope is active
+// Active anywhere while the 'editor' scope is active
 useHotkey('Mod+B', () => toggleBold())
 
-// Also has a target: works only while focus is inside the outline
+// Active in 'editor' AND only while focus is inside the outline
 useHotkey('Delete', () => deleteHeading(), { target: outline })
 </script>
 
@@ -135,22 +135,12 @@ useHotkey('Delete', () => deleteHeading(), { target: outline })
 </template>
 ```
 
-| | Scope | Target |
-| --- | --- | --- |
-| Controls | Whether the hotkey is active | Which key presses reach the hotkey |
-| Driven by | Which providers are mounted and enabled | Where focus is |
-| Follows | The component tree, including teleports | The DOM |
-| Set with | `HotkeysProvider scope`, `provideHotkeysContext`, or the `scope` option | The `target` option |
-| Use for | Dialogs, panes, and tabs | Focusable elements, such as a list or a code editor |
-
 ## Nested scopes win
 
-When several active scopes register the same chord, or a sequence that completes in more than one of them, only the highest-precedence scope runs:
+When two active scopes bind the same chord on the same target (or a sequence that completes in both), only the highest-precedence scope runs:
 
 1. A nested scope beats its parent scopes.
-2. Among scopes that are not nested, the most recently activated scope wins.
-
-Every matching hotkey in the winning scope runs, and hotkeys in other scopes do not.
+2. Sibling scopes resolve by activation order, so the most recently activated scope wins.
 
 ```vue
 <!-- DocumentView.vue, rendered inside <HotkeysProvider scope="document"> -->
@@ -168,15 +158,11 @@ useHotkey('Mod+S', () => saveDocument())
 </template>
 ```
 
-When the comment box unmounts, `Mod+S` saves the document again.
-
-Precedence compares hotkeys on the same [`target`](./hotkeys#hotkey-targets). A hotkey bound to an element still handles events from inside that element before document hotkeys do, as long as its scope is active.
-
-Two registrations of the same hotkey in different scopes are not a conflict, so `conflictBehavior` does not warn about them.
+When `CommentBox` unmounts, `Mod+S` immediately returns to saving the document. Because registrations in different scopes do not collide, `conflictBehavior` never warns about them. Element-targeted hotkeys still fire before `document` hotkeys when focus is inside that element, as long as their scope is active.
 
 ## Turn a scope off with `enabled`
 
-Bind `enabled` to deactivate a provider's scope while it stays mounted. This suits tabs, carousels, and split views that keep inactive panes rendered:
+Pass `:enabled="false"` to pause a scope without unmounting its component tree. This fits tabs, split views, and background panels that need to preserve DOM state:
 
 ```vue
 <script setup lang="ts">
@@ -193,27 +179,21 @@ const current = ref('inbox')
     :scope="name"
     :enabled="current === name"
   >
-    <!-- FolderPane calls useHotkey('Alt+N', ...). Only the current folder's handler runs. -->
+    <!-- Only the active FolderPane handles Alt+N -->
     <FolderPane :name="name" />
   </HotkeysProvider>
 </template>
 ```
 
-`FolderPane` doesn't know which folder is current. Without scopes, each pane would need an `enabled` option on every hotkey it registers.
-
-`enabled` is inherited. Disabling a provider also deactivates every scope nested in it. A provider without its own `scope` has no scope to deactivate, so disabling it affects only the scoped providers inside it.
-
-Hotkeys in an inactive scope stay registered. Devtools list them under their inactive scope, and [`useAppHotkeyList`](./cheat-sheet-ui-helpers#list-every-app-hotkey) reports their app hotkeys as `'suspended'`.
+`FolderPane` does not need to know which tab is active. Disabling a provider cascades downward to every nested scope inside it (even if that provider sets no `scope` of its own, though `'global'` itself can never be disabled). Hotkeys in paused scopes stay visible in devtools and report `'suspended'` in [`useAppHotkeyList`](./cheat-sheet-ui-helpers#list-every-app-hotkey).
 
 ### Pages cached by `<KeepAlive>`
 
-A page cached by `<KeepAlive>` stops its hotkeys while it is hidden. Its hotkeys unregister, and its providers release their scopes, so a cached dialog's exclusive scope doesn't block the visible page. When the page shows again, its hotkeys and scopes come back. Recorders on a hidden page stop recording.
-
-This also applies to `<RouterView>` and `<NuxtPage keepalive>` pages that use `<KeepAlive>`.
+Components cached by `<KeepAlive>` automatically unregister their hotkeys and release their provider scopes while deactivated, so a hidden dialog's exclusive scope cannot block the active view. Everything restores automatically when the view activates again. This also applies to `<RouterView>` and `<NuxtPage keepalive>` pages that use `<KeepAlive>`.
 
 ## Exclusive scopes
 
-An exclusive scope suspends every other scope while it is active, including `'global'`. Use it for dialogs, menus, and other overlays that should own the keyboard:
+An `exclusive` scope suspends every other scope, including `'global'`, while active. Use it for modals, command palettes, and confirmation dialogs that should own the keyboard until dismissed:
 
 ```vue
 <!-- EditDialog.vue -->
@@ -231,13 +211,11 @@ import { HotkeysProvider } from '@tanstack/vue-hotkeys'
 </template>
 ```
 
-While the dialog is open, `Mod+S` saves the dialog and nothing else, even though the page behind it registers `Mod+S` too. Scopes nested inside the exclusive provider keep working, so the dialog can still be built from scoped components.
+While the dialog is open, `Mod+S` saves the dialog and background shortcuts pause. Because Vue's `provide`/`inject` follows the component tree rather than the DOM, `<Teleport>` content still inherits `'edit-dialog'`, and nested scopes inside the dialog keep working.
 
-A scope follows the component tree, not the DOM. The `Teleport` above renders into `document.body`, but its hotkeys still belong to `edit-dialog`.
+### Allow specific scopes alongside an exclusive one
 
-### Allow other scopes
-
-Pass `{ allow }` to keep some scopes working while an exclusive scope is active:
+Pass `:exclusive="{ allow: [...] }"` to keep selected scopes active while an exclusive scope is open:
 
 ```vue
 <HotkeysProvider
@@ -248,28 +226,44 @@ Pass `{ allow }` to keep some scopes working while an exclusive scope is active:
 </HotkeysProvider>
 ```
 
-- An allowed scope still has to be active on its own. Only `'global'` is always active.
-- Allowed scopes follow the usual precedence. A popover that opens over the dialog in an allowed scope is newer, so its `Escape` closes the popover first.
-- The `allow` array can be written inline. Providers compare it by value, so a new array on each render does not reactivate the scope.
+Allowed scopes still follow normal precedence (for example, a command palette opened on top of the dialog gets `Escape` first) and only run if mounted and enabled. Inline `allow` arrays are compared by value, so recreating the array on re-render does not reactivate the scope.
 
 ### Stacked exclusive scopes
 
-When two exclusive scopes are active at once, such as a confirmation dialog opened from inside an edit dialog, the higher-precedence one wins and only its `allow` list applies. Give each exclusive scope a unique name. Activating the same exclusive scope twice logs a development warning, because hotkeys from both providers would fire together.
+If a second exclusive scope opens on top of the first (such as a confirmation dialog inside an edit dialog), the higher-precedence exclusive scope takes over and only its `allow` list applies. Give each exclusive dialog a distinct `scope` name, because activating the same exclusive scope twice logs a dev warning.
 
-## Choose a scope for one hotkey
+## Override the scope on one hotkey
 
-Pass `scope` to a single hotkey to register it somewhere other than the nearest provider's scope:
+Pass `scope` to an individual composable when one shortcut should break out of its surrounding provider:
 
 ```ts
-// Registered in 'global' even when this component renders inside a scope
+// Stays in 'global' even when this component renders inside a feature scope
 useHotkey('Mod+K', () => openPalette(), { scope: 'global' })
 ```
 
-A hotkey can name any scope, but it fires only while some provider has that scope active.
+A hotkey can name any scope, though it fires only while a `HotkeysProvider`, `provideHotkeysContext`, or `manager.activateScope` has that scope active.
 
-## Scopes and app hotkeys
+## Provide App (Global) Hotkeys
 
-An [app hotkey](./app-hotkeys) can declare a `scope`. The declared scope wins over the provider it registers under:
+Pass your declared [App (Global) Hotkeys](./app-hotkeys) along with any saved [Custom (User) Hotkeys](./custom-hotkeys) overrides and change listener to the root `HotkeysProvider`:
+
+```vue
+<template>
+  <HotkeysProvider
+    :app-hotkeys="appHotkeys"
+    :custom-hotkeys="savedHotkeys"
+    @custom-hotkeys-change="saveHotkeys"
+  >
+    <AppContent />
+  </HotkeysProvider>
+</template>
+```
+
+Nested providers inherit `appHotkeys` and `customHotkeys` from above, so configure them once at the root.
+
+### Scopes with App (Global) Hotkeys
+
+An app hotkey declaration can specify a `scope`, which overrides the provider where it registers:
 
 ```ts
 export const appHotkeys = defineAppHotkeys({
@@ -279,22 +273,15 @@ export const appHotkeys = defineAppHotkeys({
 })
 ```
 
-- Declarations without a `scope` use the provider's scope, like any other hotkey.
-- **Conflict detection.** `findConflicts` and `setCustomHotkey` let app hotkeys in different named scopes share a hotkey, as `doc.save` and `comment.post` do above. An app hotkey in `'global'` or with no declared scope conflicts with every app hotkey that uses the same hotkey, so declare `scope` on bindings meant to coexist.
-- [`useAppHotkeyList`](./cheat-sheet-ui-helpers#list-every-app-hotkey) reports an app hotkey as `'suspended'` when it has enabled registrations but none in an active scope.
+Declarations without a `scope` inherit the provider's scope when mounted. Because [app-wide conflict checks](./custom-hotkeys#app-wide-conflict-detection) (`findConflicts` and `setCustomHotkey`) allow different named scopes to share keys while treating `'global'` and unscoped declarations as conflicting with everything, declare `scope` on any app hotkeys meant to reuse the same key.
 
-## Scopes outside Vue
+## Suspend character-key shortcuts
 
-For UI that Vue doesn't render, such as a dialog from another library, activate a scope on the hotkey manager. See [Activate a scope](./hotkey-manager#activate-a-scope).
+Pass `:suspend-character-keys` to `HotkeysProvider` (or `suspendCharacterKeys` to `provideHotkeysContext`) to pause document-level single-key shortcuts (`K`, `['G', 'H']`) across the app based on a user accessibility preference. See [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts).
 
-`HotkeysProvider` and `provideHotkeysContext` need a component, because they use `provide` and `onMounted`. A hotkey registered in an `effectScope` outside a component can't read a provider's defaults, scope, or app hotkeys. Pass `scope` in its options instead. See [Choose a scope for one hotkey](#choose-a-scope-for-one-hotkey).
+## Inspecting and managing scopes outside Vue
 
-## Suspend character key shortcuts
-
-Pass `suspend-character-keys` to `HotkeysProvider` (or `suspendCharacterKeys` to `provideHotkeysContext`) to pause document-level character key shortcuts, such as `K` or `['G', 'H']`, across the app while the value is `true`. Suspended hotkeys report the status `'suspended'`, like hotkeys in an inactive scope, and the option applies even when `enabled` is `false`. Wire it to a user setting as shown in [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts).
-
-## Inspect scopes
-
-The [devtools](../../../devtools) group registrations by scope and show which scopes are active, suspended, allowed, or exclusive. To read the same state in your own UI, see [Read scope state](./hotkey-manager#read-scope-state).
-
-See the [Scopes example](../examples/scopes) for nested, enabled, and exclusive scopes together.
+- Use the [Devtools](../../../devtools) to inspect active, suspended, allowed, and exclusive scopes live.
+- Read live scope state inside Vue with `useHotkeyScopesState` or activate scopes for non-Vue overlays with `manager.activateScope`. See [Activate a scope](./hotkey-manager#activate-a-scope).
+- `HotkeysProvider` and `provideHotkeysContext` require a component instance; hotkeys registered in a bare `effectScope` outside a component pass `scope` directly in their options.
+- See the [Scopes example](../examples/scopes) for nested, `enabled`, and `exclusive` scopes working together.

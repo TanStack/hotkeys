@@ -6,11 +6,11 @@ description: Use HotkeysProvider in Solid to set default options for hotkeys and
 
 `HotkeysProvider` is optional. Without one, every hotkey uses the built-in defaults and belongs to the `'global'` scope, staying active whenever its component is mounted.
 
-Add `HotkeysProvider` to:
+Add `HotkeysProvider` when you want to:
 
-- Override default options for hotkeys or recorders in part of your app
-- Supply [app hotkeys](./app-hotkeys) and load or save custom user bindings
-- Group shortcuts into scopes that turn on and off together, such as modals, panels, or tabs
+- Override default options for hotkeys or recorders across your app or a feature subtree
+- Group shortcuts into **scopes** that turn on and off with dialogs, panels, or tabs
+- Provide centralized [App (Global) Hotkeys](./app-hotkeys) and user overrides
 
 ## Set default options
 
@@ -33,33 +33,17 @@ function Root() {
 }
 ```
 
-- **`hotkey`.** Sets defaults for every `createHotkey` and `createHotkeys` inside the provider (`requireReset` applies to chords, and `timeout` applies to sequences). Primitive-level options always override provider defaults. See [Hotkey options](./hotkeys#hotkey-options).
-- **`hotkeyRecorder`.** Sets defaults for every `createHotkeyRecorder` inside the provider. See [Hotkey Recording](./custom-hotkey-recording).
-- **`keyboardLayout: false`.** Prevents display formatters from querying the browser's keyboard layout map. See [Label physical keys for the user's keyboard](./formatting-display#label-physical-keys-for-the-users-keyboard).
+- **`hotkey`:** sets defaults for every `createHotkey` and `createHotkeys` below the provider (`requireReset` applies to chords, `timeout` applies to sequences). Primitive-level options always override provider defaults.
+- **`hotkeyRecorder`:** sets defaults for every `createHotkeyRecorder` below the provider.
+- **`keyboardLayout: false`:** stops display formatters from querying the browser's keyboard layout map (see [Formatting & Display](./formatting-display#label-physical-keys-for-the-users-keyboard)).
 
-Nested providers merge their `defaultOptions` over their parent's, so a feature subtree can customize defaults without replacing root settings.
-
-## Provide app hotkeys
-
-Pass your declared [app hotkeys](./app-hotkeys), the user's saved overrides, and a change handler to the root provider:
-
-```tsx
-<HotkeysProvider
-  appHotkeys={appHotkeys}
-  customHotkeys={savedHotkeys}
-  onCustomHotkeysChange={saveHotkeys}
->
-  <App />
-</HotkeysProvider>
-```
-
-Nested providers inherit `appHotkeys` and `customHotkeys` from above, so configure them once at the root.
+Nested providers merge their `defaultOptions` on top of their parent's, so a feature subtree can customize one setting without replacing the root configuration.
 
 ## Group hotkeys into scopes
 
-Apps constantly reuse keys. `Escape` should close the active dialog rather than the panel behind it, and `Mod+S` in a comment box should post the comment instead of saving the document. Rather than passing [`enabled`](./hotkeys#enable-and-disable-hotkeys) to every call and coordinating across components, wrap regions of your component tree in scoped providers.
+Real apps reuse keys all the time. `Escape` should close the active dialog instead of the sidebar behind it, and `Mod+S` inside a comment drawer should post the comment instead of saving the document. Rather than threading `enabled` props through dozens of primitives, wrap each UI region in a scoped `HotkeysProvider`.
 
-Every `createHotkey` and `createHotkeys` call inherits the `scope` of its nearest scoped ancestor provider. Components outside any scoped provider belong to `'global'`, which is always active:
+Every `createHotkey` and `createHotkeys` call inherits the `scope` of its nearest scoped ancestor provider. Primitives outside any scoped provider belong to `'global'`, which is always active:
 
 ```tsx
 import { HotkeysProvider, createHotkey } from '@tanstack/solid-hotkeys'
@@ -76,30 +60,30 @@ function App() {
 }
 
 function Editor() {
-  // Belongs to 'editor'
+  // Automatically belongs to the 'editor' scope
   createHotkey('Mod+B', () => toggleBold())
   return <div>...</div>
 }
 ```
 
-Keep these scope rules in mind:
+Two rules keep scopes predictable:
 
 - **Providers without `scope` inherit.** A nested provider that only sets `defaultOptions` stays in its parent's scope.
-- **Scopes are identified by name.** Two mounted providers with `scope="editor"` share the same `'editor'` scope, which stays active until both unmount. Give independent regions distinct names so they toggle separately.
+- **Scopes are identified by name.** Two mounted providers with `scope="editor"` share the `'editor'` scope, which remains active until both unmount. Give independent regions unique scope names so they toggle separately.
 
 ## Scopes and targets
 
-A scope and a [`target`](./hotkeys#hotkey-targets) both constrain when a hotkey fires, on different axes:
+Scopes and [`target`](./hotkeys#hotkey-targets) both restrict when a hotkey fires, but they watch different signals:
 
 | | Scope | Target |
 | --- | --- | --- |
 | Controls | Whether the hotkey is active | Which DOM events reach the hotkey |
-| Driven by | Mounted and enabled providers | Focus location |
-| Follows | Solid tree (including portals) | DOM hierarchy |
+| Driven by | Mounted and enabled providers | Keyboard focus location |
+| Follows | Solid component tree (including portals) | DOM hierarchy |
 | Configured via | `HotkeysProvider scope` or `scope` option | `target` option |
 | Best for | Dialogs, panels, tabs, views | Focusable widgets (lists, code editors) |
 
-A hotkey can use both at once:
+You can combine both on the same shortcut:
 
 ```tsx
 import { createSignal } from 'solid-js'
@@ -110,7 +94,7 @@ function Editor() {
   // Active anywhere while the 'editor' scope is active
   createHotkey('Mod+B', () => toggleBold())
 
-  // Active in 'editor' and only while focus is inside the outline
+  // Active in 'editor' AND only while focus is inside the outline
   createHotkey('Delete', () => deleteHeading(), () => ({ target: outline() }))
 
   return <nav ref={setOutline} tabindex={0}>...</nav>
@@ -119,7 +103,7 @@ function Editor() {
 
 ## Nested scopes win
 
-When multiple active scopes register the same chord on the same [`target`](./hotkeys#hotkey-targets), or a sequence that completes in more than one of them, only the highest-precedence scope runs:
+When two active scopes bind the same chord on the same target (or a sequence that completes in both), only the highest-precedence scope runs:
 
 1. A nested scope beats its parent scopes.
 2. Sibling scopes resolve by activation order, so the most recently activated scope wins.
@@ -150,15 +134,15 @@ function CommentBox() {
 }
 ```
 
-When `CommentBox` unmounts, `Mod+S` automatically goes back to saving the document.
-
-Element-targeted hotkeys still fire before document hotkeys when focus is inside that element, provided their scope is active. Because registrations in different scopes don't conflict, `conflictBehavior` won't warn about them.
+When `CommentBox` unmounts, `Mod+S` immediately returns to saving the document. Because registrations in different scopes do not collide, `conflictBehavior` never warns about them. Element-targeted hotkeys still fire before `document` hotkeys when focus is inside that element, as long as their scope is active.
 
 ## Turn a scope off with `enabled`
 
-Pass `enabled={false}` to suspend a scope without unmounting its tree, which fits tabs, split views, or background drawers that preserve DOM state:
+Pass `enabled={false}` to pause a scope without unmounting its component tree. This fits tabs, split views, and background panels that need to preserve DOM state:
 
 ```tsx
+import { For, createSignal } from 'solid-js'
+
 function Folders() {
   const [current, setCurrent] = createSignal('inbox')
 
@@ -180,16 +164,15 @@ function FolderPane(props: { name: string }) {
 }
 ```
 
-`FolderPane` doesn't know which folder is current. Provider props are reactive, so the scope turns on and off as `current` changes. Note these details:
-
-- **`enabled` cascades downward.** Disabling a provider deactivates every nested scope inside it, even if that provider sets no `scope` of its own. A scopeless provider with `enabled={false}` leaves its own hotkeys active because `'global'` cannot be disabled.
-- **Inactive scopes stay listed.** Their hotkeys remain visible in devtools and report `'suspended'` in [`createAppHotkeyList`](./cheat-sheet-ui-helpers#list-every-app-hotkey).
+`FolderPane` does not need to know which tab is active. Provider props are reactive, so the scope turns on and off as `current()` changes. Disabling a provider cascades downward to every nested scope inside it (even if that provider sets no `scope` of its own, though `'global'` itself can never be disabled). Hotkeys in paused scopes stay visible in devtools and report `'suspended'` in [`createAppHotkeyList`](./cheat-sheet-ui-helpers#list-every-app-hotkey).
 
 ## Exclusive scopes
 
-An `exclusive` scope suspends all other scopes, including `'global'`, while active. Use it for modals, command palettes, and confirmation dialogs that should own the keyboard:
+An `exclusive` scope suspends every other scope, including `'global'`, while active. Use it for modals, command palettes, and confirmation dialogs that should own the keyboard until dismissed:
 
 ```tsx
+import { Portal } from '@solidjs/web'
+
 function EditDialog(props: { onClose: () => void }) {
   return (
     <HotkeysProvider scope="edit-dialog" exclusive>
@@ -211,11 +194,11 @@ function DialogBody(props: { onClose: () => void }) {
 }
 ```
 
-While open, `Mod+S` saves the dialog rather than the page behind it. Scope follows the component tree rather than the DOM, so the `Portal` content still inherits `'edit-dialog'`. Nested scopes inside the dialog also keep working.
+While the dialog is open, `Mod+S` saves the dialog and background shortcuts pause. Because Solid context follows the component tree rather than the DOM, the `Portal` content still inherits `'edit-dialog'`, and nested scopes inside the dialog keep working.
 
-### Allow other scopes
+### Allow specific scopes alongside an exclusive one
 
-Pass `exclusive={{ allow: [...] }}` to keep specific scopes active alongside an exclusive one:
+Pass `exclusive={{ allow: [...] }}` to keep selected scopes active while an exclusive scope is open:
 
 ```tsx
 <HotkeysProvider
@@ -226,31 +209,45 @@ Pass `exclusive={{ allow: [...] }}` to keep specific scopes active alongside an 
 </HotkeysProvider>
 ```
 
-- Listed scopes still work only if they're rendered and enabled (`'global'` is always active).
-- Allowed scopes still obey normal precedence. A newer allowed popover opening over the dialog gets `Escape` first.
-- Inline `allow` arrays are compared by value, so a new array with the same scopes doesn't reactivate the scope.
+Allowed scopes still follow normal precedence (for example, a command palette opened on top of the dialog gets `Escape` first) and only run if mounted and enabled. Inline `allow` arrays are compared by value, so a new array with the same scopes does not reactivate the scope.
 
 ### Stacked exclusive scopes
 
-When two exclusive scopes are active at once, such as a confirmation modal opened from inside an edit dialog, the higher-precedence one wins and only its `allow` list applies. Give each exclusive dialog a unique `scope` name. Activating the same exclusive scope twice logs a dev warning because both providers would stay active together.
+If a second exclusive scope opens on top of the first (such as a confirmation dialog inside an edit dialog), the higher-precedence exclusive scope takes over and only its `allow` list applies. Give each exclusive dialog a distinct `scope` name, because activating the same exclusive scope twice logs a dev warning.
 
-## Choose a scope for one hotkey
+## Override the scope on one hotkey
 
-Pass `scope` to a single call to break out of the nearest provider:
+Pass `scope` to an individual primitive when one shortcut should break out of its surrounding provider:
 
 ```tsx
 function Sidebar() {
-  // Stays in 'global' even when Sidebar is rendered inside a feature scope
+  // Stays in 'global' even when Sidebar renders inside a feature scope
   createHotkey('Mod+K', () => openPalette(), { scope: 'global' })
   return <nav>...</nav>
 }
 ```
 
-A hotkey can name any scope, though it fires only while a provider or `manager.activateScope` has that scope active.
+A hotkey can name any scope, though it fires only while a `HotkeysProvider` or `manager.activateScope` has that scope active.
 
-## Scopes and app hotkeys
+## Provide App (Global) Hotkeys
 
-An [app hotkey](./app-hotkeys) can declare a `scope` directly, which takes precedence over the provider where it registers:
+Pass your declared [App (Global) Hotkeys](./app-hotkeys) along with any saved [Custom (User) Hotkeys](./custom-hotkeys) overrides and change handler to the root `HotkeysProvider`:
+
+```tsx
+<HotkeysProvider
+  appHotkeys={appHotkeys}
+  customHotkeys={savedHotkeys}
+  onCustomHotkeysChange={saveHotkeys}
+>
+  <App />
+</HotkeysProvider>
+```
+
+Nested providers inherit `appHotkeys` and `customHotkeys` from above, so configure them once at the root.
+
+### Scopes with App (Global) Hotkeys
+
+An app hotkey declaration can specify a `scope`, which overrides the provider where it registers:
 
 ```ts
 export const appHotkeys = defineAppHotkeys({
@@ -260,20 +257,14 @@ export const appHotkeys = defineAppHotkeys({
 })
 ```
 
-- Declarations without `scope` inherit the provider's scope at registration time.
-- **Conflict detection.** `findConflicts` and `setCustomHotkey` allow different named scopes (`document` and `comments`) to share keys. Any app hotkey in `'global'` or without a declared scope conflicts with every other app hotkey using the same binding, so declare `scope` on bindings intended to coexist.
-- [`createAppHotkeyList`](./cheat-sheet-ui-helpers#list-every-app-hotkey) marks enabled registrations as `'suspended'` when none of their scopes are active.
+Declarations without a `scope` inherit the provider's scope when mounted. Because [app-wide conflict checks](./custom-hotkeys#app-wide-conflict-detection) (`findConflicts` and `setCustomHotkey`) allow different named scopes to share keys while treating `'global'` and unscoped declarations as conflicting with everything, declare `scope` on any app hotkeys meant to reuse the same key.
 
-## Scopes outside Solid
+## Suspend character-key shortcuts
 
-If you integrate non-Solid overlays, such as third-party dialogs, activate their scopes imperatively via [Activate a scope](./hotkey-manager#activate-a-scope).
+Pass `suspendCharacterKeys` to `HotkeysProvider` to pause document-level single-key shortcuts (`K`, `['G', 'H']`) across the app based on a user accessibility preference. See [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts).
 
-## Suspend character key shortcuts
+## Inspecting and managing scopes outside Solid
 
-Pass `suspendCharacterKeys` to `HotkeysProvider` to pause document-level character key shortcuts, such as `K` or `['G', 'H']`, across the app while the prop is `true`. Suspended hotkeys report the status `'suspended'`, like hotkeys in an inactive scope, and the prop applies even when `enabled` is `false`. Wire it to a user setting as shown in [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts).
-
-## Inspect scopes
-
-The [devtools](../../../devtools) group registrations by scope and display which scopes are active, suspended, allowed, or exclusive. To read the same state inside components, see [Read scope state](./hotkey-manager#read-scope-state).
-
-See the [Scopes example](../examples/scopes) for nested, `enabled`, and `exclusive` scopes working together.
+- Use the [Devtools](../../../devtools) to inspect active, suspended, allowed, and exclusive scopes live.
+- Read live scope state inside Solid with `createHotkeyScopesState` or activate scopes for non-Solid overlays with `manager.activateScope`. See [Activate a scope](./hotkey-manager#activate-a-scope).
+- See the [Scopes example](../examples/scopes) for nested, `enabled`, and `exclusive` scopes working together.

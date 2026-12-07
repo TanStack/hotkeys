@@ -147,10 +147,6 @@
               "to": "framework/react/guides/hotkeys-provider-and-scopes"
             },
             {
-              "label": "Sensible Defaults",
-              "to": "guides/sensible-defaults"
-            },
-            {
               "label": "Choosing Valid Hotkeys",
               "to": "framework/react/guides/choosing-valid-hotkeys"
             }
@@ -170,10 +166,6 @@
             {
               "label": "HotkeysProvider & Scopes",
               "to": "framework/preact/guides/hotkeys-provider-and-scopes"
-            },
-            {
-              "label": "Sensible Defaults",
-              "to": "guides/sensible-defaults"
             },
             {
               "label": "Choosing Valid Hotkeys",
@@ -197,10 +189,6 @@
               "to": "framework/solid/guides/hotkeys-provider-and-scopes"
             },
             {
-              "label": "Sensible Defaults",
-              "to": "guides/sensible-defaults"
-            },
-            {
               "label": "Choosing Valid Hotkeys",
               "to": "framework/solid/guides/choosing-valid-hotkeys"
             }
@@ -220,10 +208,6 @@
             {
               "label": "provideHotkeys & Scopes",
               "to": "framework/angular/guides/provide-hotkeys-and-scopes"
-            },
-            {
-              "label": "Sensible Defaults",
-              "to": "guides/sensible-defaults"
             },
             {
               "label": "Choosing Valid Hotkeys",
@@ -247,10 +231,6 @@
               "to": "framework/vue/guides/hotkeys-provider-and-scopes"
             },
             {
-              "label": "Sensible Defaults",
-              "to": "guides/sensible-defaults"
-            },
-            {
               "label": "Choosing Valid Hotkeys",
               "to": "framework/vue/guides/choosing-valid-hotkeys"
             }
@@ -266,10 +246,6 @@
             {
               "label": "Sequences",
               "to": "framework/lit/guides/sequences"
-            },
-            {
-              "label": "Sensible Defaults",
-              "to": "guides/sensible-defaults"
             },
             {
               "label": "Choosing Valid Hotkeys",
@@ -293,10 +269,6 @@
               "to": "framework/svelte/guides/hotkeys-provider-and-scopes"
             },
             {
-              "label": "Sensible Defaults",
-              "to": "guides/sensible-defaults"
-            },
-            {
               "label": "Choosing Valid Hotkeys",
               "to": "framework/svelte/guides/choosing-valid-hotkeys"
             }
@@ -314,10 +286,6 @@
               "to": "framework/alpine/guides/sequences"
             },
             {
-              "label": "Sensible Defaults",
-              "to": "guides/sensible-defaults"
-            },
-            {
               "label": "Choosing Valid Hotkeys",
               "to": "framework/alpine/guides/choosing-valid-hotkeys"
             }
@@ -333,10 +301,6 @@
             {
               "label": "Sequences",
               "to": "framework/ember/guides/sequences"
-            },
-            {
-              "label": "Sensible Defaults",
-              "to": "guides/sensible-defaults"
             },
             {
               "label": "Choosing Valid Hotkeys",
@@ -360,14 +324,28 @@
               "to": "framework/octane/guides/hotkeys-provider-and-scopes"
             },
             {
-              "label": "Sensible Defaults",
-              "to": "guides/sensible-defaults"
-            },
-            {
               "label": "Choosing Valid Hotkeys",
               "to": "framework/octane/guides/choosing-valid-hotkeys"
             }
           ]
+        }
+      ]
+    },
+    {
+      "label": "Sensible Defaults",
+      "tab": "guides",
+      "children": [
+        {
+          "label": "Defaults Overview",
+          "to": "guides/sensible-defaults"
+        },
+        {
+          "label": "Inputs & Browser Behavior",
+          "to": "guides/inputs-and-browser-defaults"
+        },
+        {
+          "label": "Key Matching & Layouts",
+          "to": "guides/key-matching-and-layouts"
         }
       ]
     },
@@ -380,8 +358,12 @@
           "label": "react",
           "children": [
             {
-              "label": "App Hotkeys",
+              "label": "App (Global) Hotkeys",
               "to": "framework/react/guides/app-hotkeys"
+            },
+            {
+              "label": "Custom (User) Hotkeys",
+              "to": "framework/react/guides/custom-hotkeys"
             },
             {
               "label": "Hotkey Recording",
@@ -392,7 +374,7 @@
               "to": "framework/react/guides/formatting-display"
             },
             {
-              "label": "Cheat Sheets",
+              "label": "Cheat Sheets & Command Palettes",
               "to": "framework/react/guides/cheat-sheet-ui-helpers"
             },
             {
@@ -417,8 +399,12 @@
           "label": "preact",
           "children": [
             {
-              "label": "App Hotkeys",
+              "label": "App (Global) Hotkeys",
               "to": "framework/preact/guides/app-hotkeys"
+            },
+            {
+              "label": "Custom (User) Hotkeys",
+              "to": "framework/preact/guides/custom-hotkeys"
             },
             {
               "label": "Hotkey Recording",
@@ -429,7 +415,7 @@
               "to": "framework/preact/guides/formatting-display"
             },
             {
-              "label": "Cheat Sheets",
+              "label": "Cheat Sheets & Command Palettes",
               "to": "framework/preact/guides/cheat-sheet-ui-helpers"
             },
             {
@@ -454,8 +440,12 @@
           "label": "solid",
           "children": [
             {
-              "label": "App Hotkeys",
+              "label": "App (Global) Hotkeys",
               "to": "framework/solid/guides/app-hotkeys"
+            },
+            {
+              "label": "Custom (User) Hotkeys",
+              "to": "framework/solid/guides/custom-hotkeys"
             },
             {
               "label": "Hotkey Recording",
@@ -466,7 +456,7 @@
               "to": "framework/solid/guides/formatting-display"
             },
             {
-              "label": "Cheat Sheets",
+              "label": "Cheat Sheets & Command Palettes",
               "to": "framework/solid/guides/cheat-sheet-ui-helpers"
             },
             {
@@ -491,8 +481,12 @@
           "label": "angular",
           "children": [
             {
-              "label": "App Hotkeys",
+              "label": "App (Global) Hotkeys",
               "to": "framework/angular/guides/app-hotkeys"
+            },
+            {
+              "label": "Custom (User) Hotkeys",
+              "to": "framework/angular/guides/custom-hotkeys"
             },
             {
               "label": "Hotkey Recording",
@@ -503,7 +497,7 @@
               "to": "framework/angular/guides/formatting-display"
             },
             {
-              "label": "Cheat Sheets",
+              "label": "Cheat Sheets & Command Palettes",
               "to": "framework/angular/guides/cheat-sheet-ui-helpers"
             },
             {
@@ -528,8 +522,12 @@
           "label": "vue",
           "children": [
             {
-              "label": "App Hotkeys",
+              "label": "App (Global) Hotkeys",
               "to": "framework/vue/guides/app-hotkeys"
+            },
+            {
+              "label": "Custom (User) Hotkeys",
+              "to": "framework/vue/guides/custom-hotkeys"
             },
             {
               "label": "Hotkey Recording",
@@ -540,7 +538,7 @@
               "to": "framework/vue/guides/formatting-display"
             },
             {
-              "label": "Cheat Sheets",
+              "label": "Cheat Sheets & Command Palettes",
               "to": "framework/vue/guides/cheat-sheet-ui-helpers"
             },
             {
@@ -565,8 +563,12 @@
           "label": "lit",
           "children": [
             {
-              "label": "App Hotkeys",
+              "label": "App (Global) Hotkeys",
               "to": "framework/lit/guides/app-hotkeys"
+            },
+            {
+              "label": "Custom (User) Hotkeys",
+              "to": "framework/lit/guides/custom-hotkeys"
             },
             {
               "label": "Hotkey Recording",
@@ -577,7 +579,7 @@
               "to": "framework/lit/guides/formatting-display"
             },
             {
-              "label": "Cheat Sheets",
+              "label": "Cheat Sheets & Command Palettes",
               "to": "framework/lit/guides/cheat-sheet-ui-helpers"
             },
             {
@@ -602,8 +604,12 @@
           "label": "svelte",
           "children": [
             {
-              "label": "App Hotkeys",
+              "label": "App (Global) Hotkeys",
               "to": "framework/svelte/guides/app-hotkeys"
+            },
+            {
+              "label": "Custom (User) Hotkeys",
+              "to": "framework/svelte/guides/custom-hotkeys"
             },
             {
               "label": "Hotkey Recording",
@@ -614,7 +620,7 @@
               "to": "framework/svelte/guides/formatting-display"
             },
             {
-              "label": "Cheat Sheets",
+              "label": "Cheat Sheets & Command Palettes",
               "to": "framework/svelte/guides/cheat-sheet-ui-helpers"
             },
             {
@@ -639,8 +645,12 @@
           "label": "alpine",
           "children": [
             {
-              "label": "App Hotkeys",
+              "label": "App (Global) Hotkeys",
               "to": "framework/alpine/guides/app-hotkeys"
+            },
+            {
+              "label": "Custom (User) Hotkeys",
+              "to": "framework/alpine/guides/custom-hotkeys"
             },
             {
               "label": "Hotkey Recording",
@@ -651,7 +661,7 @@
               "to": "framework/alpine/guides/formatting-display"
             },
             {
-              "label": "Cheat Sheets",
+              "label": "Cheat Sheets & Command Palettes",
               "to": "framework/alpine/guides/cheat-sheet-ui-helpers"
             },
             {
@@ -676,8 +686,12 @@
           "label": "ember",
           "children": [
             {
-              "label": "App Hotkeys",
+              "label": "App (Global) Hotkeys",
               "to": "framework/ember/guides/app-hotkeys"
+            },
+            {
+              "label": "Custom (User) Hotkeys",
+              "to": "framework/ember/guides/custom-hotkeys"
             },
             {
               "label": "Hotkey Recording",
@@ -688,7 +702,7 @@
               "to": "framework/ember/guides/formatting-display"
             },
             {
-              "label": "Cheat Sheets",
+              "label": "Cheat Sheets & Command Palettes",
               "to": "framework/ember/guides/cheat-sheet-ui-helpers"
             },
             {
@@ -713,8 +727,12 @@
           "label": "octane",
           "children": [
             {
-              "label": "App Hotkeys",
+              "label": "App (Global) Hotkeys",
               "to": "framework/octane/guides/app-hotkeys"
+            },
+            {
+              "label": "Custom (User) Hotkeys",
+              "to": "framework/octane/guides/custom-hotkeys"
             },
             {
               "label": "Hotkey Recording",
@@ -725,7 +743,7 @@
               "to": "framework/octane/guides/formatting-display"
             },
             {
-              "label": "Cheat Sheets",
+              "label": "Cheat Sheets & Command Palettes",
               "to": "framework/octane/guides/cheat-sheet-ui-helpers"
             },
             {
@@ -771,6 +789,10 @@
             {
               "label": "Hotkey Manager",
               "to": "framework/react/guides/hotkey-manager"
+            },
+            {
+              "label": "UI Libraries & Overlays",
+              "to": "guides/ui-libraries-and-overlays"
             }
           ]
         },
@@ -792,6 +814,10 @@
             {
               "label": "Hotkey Manager",
               "to": "framework/preact/guides/hotkey-manager"
+            },
+            {
+              "label": "UI Libraries & Overlays",
+              "to": "guides/ui-libraries-and-overlays"
             }
           ]
         },
@@ -813,6 +839,10 @@
             {
               "label": "Hotkey Manager",
               "to": "framework/solid/guides/hotkey-manager"
+            },
+            {
+              "label": "UI Libraries & Overlays",
+              "to": "guides/ui-libraries-and-overlays"
             }
           ]
         },
@@ -834,6 +864,10 @@
             {
               "label": "Hotkey Manager",
               "to": "framework/angular/guides/hotkey-manager"
+            },
+            {
+              "label": "UI Libraries & Overlays",
+              "to": "guides/ui-libraries-and-overlays"
             }
           ]
         },
@@ -855,6 +889,10 @@
             {
               "label": "Hotkey Manager",
               "to": "framework/vue/guides/hotkey-manager"
+            },
+            {
+              "label": "UI Libraries & Overlays",
+              "to": "guides/ui-libraries-and-overlays"
             }
           ]
         },
@@ -876,6 +914,10 @@
             {
               "label": "Hotkey Manager",
               "to": "framework/lit/guides/hotkey-manager"
+            },
+            {
+              "label": "UI Libraries & Overlays",
+              "to": "guides/ui-libraries-and-overlays"
             }
           ]
         },
@@ -897,6 +939,10 @@
             {
               "label": "Hotkey Manager",
               "to": "framework/svelte/guides/hotkey-manager"
+            },
+            {
+              "label": "UI Libraries & Overlays",
+              "to": "guides/ui-libraries-and-overlays"
             }
           ]
         },
@@ -914,6 +960,10 @@
             {
               "label": "Hotkey Manager",
               "to": "framework/alpine/guides/hotkey-manager"
+            },
+            {
+              "label": "UI Libraries & Overlays",
+              "to": "guides/ui-libraries-and-overlays"
             }
           ]
         },
@@ -935,6 +985,10 @@
             {
               "label": "Hotkey Manager",
               "to": "framework/ember/guides/hotkey-manager"
+            },
+            {
+              "label": "UI Libraries & Overlays",
+              "to": "guides/ui-libraries-and-overlays"
             }
           ]
         },
@@ -956,6 +1010,10 @@
             {
               "label": "Hotkey Manager",
               "to": "framework/octane/guides/hotkey-manager"
+            },
+            {
+              "label": "UI Libraries & Overlays",
+              "to": "guides/ui-libraries-and-overlays"
             }
           ]
         }

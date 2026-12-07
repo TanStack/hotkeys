@@ -1,19 +1,19 @@
 ---
 title: Testing Hotkeys in Lit
 id: testing
-description: Write reliable unit and element tests for Lit hotkeys by resetting singleton managers and pinning the target platform.
+description: Write reliable unit and element tests for Lit hotkeys by resetting singleton managers, pinning the target platform, testing sequences and shadow DOM inputs, and mocking lock keys.
 ---
 
-TanStack Hotkeys keeps page-level singletons for the [hotkey manager](./hotkey-manager) and the held-key tracker. Two practices keep element tests deterministic across operating systems and test files. Reset those singletons after each test, and pin `platform`.
+Because TanStack Hotkeys uses page-level singletons for the [hotkey manager](./hotkey-manager) and held-key tracker, two habits keep element and controller tests deterministic across operating systems and test files: resetting those singletons after each test, and pinning `platform`.
 
 > [!NOTE]
-> The examples use `@customElement` and `@hotkey`, so your test tool must compile decorators the way your app build does. Without decorator support, register the same hotkeys with `HotkeyController`.
+> The examples below use `@customElement` and `@hotkey`, so configure your test runner to compile decorators the same way your app build does. Without decorator support, register the same hotkeys with `HotkeyController`.
 
 ## Reset singletons between tests
 
-A disconnected element unregisters its `@hotkey` and `HotkeyController` registrations. Hotkeys registered with `manager.register`, scopes from `activateScope`, and registrations left behind by a failed test stay in the singletons.
+Disconnecting an element cleans up its `@hotkey` and `HotkeyController` registrations, but imperative registrations (`manager.register`), manual scopes (`activateScope`), held-key state, and registrations left behind by failed tests remain in the singleton instances.
 
-Remove the elements and reset `HotkeyManager` in `afterEach`. Reset `KeyStateTracker` too in tests that read held keys:
+Remove test elements and reset `HotkeyManager` and `KeyStateTracker` in `afterEach`:
 
 ```ts
 import { afterEach, expect, it, vi } from 'vitest'
@@ -50,33 +50,27 @@ it('saves with Mod+S', async () => {
 })
 ```
 
-`resetInstance()` removes every listener and registration, and the next `getHotkeyManager()` call creates a fresh manager.
+`resetInstance()` tears down all listeners and clears registrations so the next test starts fresh.
 
 ## Pin the platform
 
-Simulated DOMs don't always match your development or CI operating system. For example, `happy-dom` on macOS detects `'windows'`, which changes what `Mod` means. Pass `platform: 'mac'`, `'windows'`, or `'linux'` as an option on each hotkey:
-
-```ts
-@hotkey('Mod+S', { platform: 'mac' })
-save() {}
-
-private saveHotkey = new HotkeyController(this, 'Mod+S', () => this.save(), () => ({
-  platform: 'mac',
-}))
-```
-
-Lit has no provider to set the platform once, so share an options object between hotkeys. Pass the same `platform` to `FormatForDisplayController` and `HotkeyHintController` when a test reads labels or hints:
+Simulated DOM environments do not always match your dev machine or CI runner (for example, `happy-dom` on macOS detects `'windows'`), which changes what `Mod` resolves to. Because Lit has no provider component, pass `platform` on each hotkey (or reuse a shared options object) and pass the same `platform` to `FormatForDisplayController` and `HotkeyHintController`:
 
 ```ts
 const testOptions = { platform: 'mac' } as const
 
+@hotkey('Mod+S', testOptions)
+save() {}
+
 private formatForDisplay = new FormatForDisplayController(this, testOptions)
 ```
 
-## Dispatching keyboard events
+## Dispatch keyboard events
 
-- **Include `bubbles: true` and `cancelable: true`.** Listeners sit on `document` or target elements, and checking `event.defaultPrevented` requires `cancelable: true`.
-- **Include `composed: true` inside a shadow root.** An event dispatched on an element in a shadow root stops at the root without it, so a `document` hotkey never sees it.
+Keep five details in mind when creating synthetic `KeyboardEvent` instances:
+
+- **Set `bubbles: true` and `cancelable: true`.** Listeners attach to `document` or target elements, and asserting `event.defaultPrevented` requires `cancelable: true`.
+- **Set `composed: true` inside a shadow root.** An event dispatched on an element inside a Lit shadow root stops at the shadow boundary without `composed: true`, so a `document` hotkey never sees it.
 - **Include `code` for physical bindings.** Bindings like `[KeyS]` match `event.code`, not `event.key`:
 
 ```ts
@@ -91,12 +85,12 @@ document.dispatchEvent(event)
 expect(event.defaultPrevented).toBe(true)
 ```
 
-- **Dispatch `keydown` before `keyup`.** Hotkeys with `eventType: 'keyup'` fire only for the release of a matching press they observed.
-- **Simulate key repeat.** Pass `repeat: true` to test `requireReset: true` chords. Repeats don't advance sequences. A non-repeat `keydown` counts as a fresh press even without an intervening `keyup`.
+- **Dispatch `keydown` before `keyup`.** Hotkeys with `eventType: 'keyup'` only fire on the release of a matching press they observed.
+- **Simulate key repeat.** Pass `repeat: true` to test `requireReset: true` chords (repeats never advance sequences). A non-repeat `keydown` counts as a fresh press even without an intervening `keyup`.
 
-## Testing sequences and timeouts
+## Test sequences and timeouts
 
-Dispatch each step in order, and use fake timers to verify the sequence `timeout` (`1000` ms by default):
+Dispatch each step in order and use fake timers to test the sequence `timeout` (`1000` ms by default):
 
 ```ts
 vi.useFakeTimers()
@@ -110,11 +104,12 @@ try {
 }
 ```
 
-## Testing element targets and inputs
+## Test element targets and inputs
 
-For a hotkey with an element `target`, or to verify `ignoreInputs` inside an `<input>` or `<textarea>`, focus the element first and dispatch the event on it with `bubbles: true`. Add `composed: true` when the element lives in the shadow root of your component:
+To test element-scoped hotkeys or `ignoreInputs` inside an `<input>` or `<textarea>`, await `editor.updateComplete` (so `HotkeyController` has read its `target`), focus the element, and dispatch the event directly on it with `bubbles: true` and `composed: true` when inside a shadow root:
 
 ```ts
+await editor.updateComplete
 const input = editor.shadowRoot!.querySelector('input')!
 input.focus()
 input.dispatchEvent(
@@ -123,4 +118,49 @@ input.dispatchEvent(
 expect(shortcutCallback).not.toHaveBeenCalled()
 ```
 
-A `HotkeyController` reads its `target` after each update of its element, so await `editor.updateComplete` before dispatching an event on the target.
+## Test lock keys
+
+Simulated DOMs such as `happy-dom` ignore `modifierCapsLock` in `KeyboardEvent` init options, and the key state tracker only reads trusted events. To test elements using [`KeyLockStateController`](./key-lock-state), define `isTrusted` and `getModifierState` on the test event before dispatching:
+
+```ts
+import { afterEach, expect, it } from 'vitest'
+import { KeyStateTracker } from '@tanstack/lit-hotkeys'
+import type { LockKey } from '@tanstack/lit-hotkeys'
+import { PasswordField } from './password-field'
+
+afterEach(() => {
+  document.body.replaceChildren()
+  KeyStateTracker.resetInstance()
+})
+
+function withLocks<TEvent extends Event>(
+  event: TEvent,
+  locks: Partial<Record<LockKey, boolean>>,
+): TEvent {
+  Object.defineProperty(event, 'isTrusted', { value: true })
+  Object.defineProperty(event, 'getModifierState', {
+    value: (key: string) => locks[key as LockKey] === true,
+  })
+  return event
+}
+
+it('warns when Caps Lock is on', async () => {
+  const field = new PasswordField()
+  document.body.append(field)
+  await field.updateComplete
+
+  document.dispatchEvent(
+    withLocks(
+      new KeyboardEvent('keydown', { key: 'A', code: 'KeyA', bubbles: true }),
+      { CapsLock: true },
+    ),
+  )
+  await field.updateComplete
+
+  expect(field.shadowRoot?.querySelector('[role="status"]')?.textContent).toBe(
+    'Caps Lock is on',
+  )
+})
+```
+
+Real browsers do not let scripts redefine `isTrusted`, so this helper is for simulated DOM unit tests only.

@@ -1,12 +1,12 @@
 ---
 title: Use the Hotkey Manager Outside Solid Components
 id: hotkey-manager
-description: Register hotkeys, read registrations, and activate scopes from code outside Solid components with the HotkeyManager behind createHotkey.
+description: Register hotkeys, inspect registrations, activate scopes, match sequences standalone, and parse or validate hotkey strings outside Solid components.
 ---
 
-This is an advanced guide. Inside Solid components, `createHotkey` and `createHotkeys` register hotkeys, clean them up on disposal, apply provider defaults and scopes, and follow signals. Use `HotkeyManager` directly only outside Solid components, such as inside third-party chart or canvas wrappers.
+Inside Solid components, `createHotkey` and `createHotkeys` handle registration, disposal, provider defaults, scopes, and reactive signals for you. Reach for `HotkeyManager` directly only outside Solid components, such as inside a third-party chart, canvas library, or imperative modal wrapper.
 
-All hotkeys on a page share a single `HotkeyManager` instance that owns the DOM event listeners, matches key presses, tracks sequence progress, and evaluates scopes. Access it with `getHotkeyManager()`:
+Every shortcut on the page shares a single `HotkeyManager` instance that owns the DOM event listeners, matches key presses, tracks sequence progress, and evaluates scopes. Access it with `getHotkeyManager()`:
 
 ```ts
 import { getHotkeyManager } from '@tanstack/solid-hotkeys'
@@ -16,7 +16,7 @@ const manager = getHotkeyManager()
 
 ## Register a hotkey
 
-`manager.register` accepts the same hotkeys and options as `createHotkey` and returns a registration handle:
+`manager.register` accepts the same hotkeys and options as `createHotkey` and returns a handle you can update or unregister:
 
 ```ts
 const handle = manager.register('Mod+K', () => openCommandPalette())
@@ -26,15 +26,15 @@ handle.callback = () => openSearch() // Updates callback in place
 handle.unregister() // Removes the registration
 ```
 
-Keep a few differences from `createHotkey` in mind:
+Keep these differences from `createHotkey` in mind:
 
-- **Manual cleanup.** Registrations stay active until `handle.unregister()` is called.
-- **No Solid context.** Provider `defaultOptions` and provider scopes don't apply. Registrations use the built-in defaults and `'global'` scope unless a `scope` is passed.
-- **Plain values.** The hotkey and options are plain values, not accessors. To change options later, call `handle.setOptions`.
-- **Element targets only.** Pass a DOM element, `document`, or `window` (not a signal). A `null` target, like an empty `querySelector`, returns a no-op handle and doesn't wait for the element, so call `register` again once it exists. An omitted or `undefined` target listens on `document`.
-- **SSR safe.** During server rendering, `register` returns a no-op handle.
+- **Manual cleanup:** registrations stay active until you call `handle.unregister()`.
+- **No Solid context:** `HotkeysProvider` defaults and scopes do not apply automatically; registrations use built-in defaults and `'global'` unless you pass `scope`.
+- **Plain values:** the hotkey and options are plain values, not accessors. Call `handle.setOptions` to change options later.
+- **DOM targets only:** pass a DOM element, `document`, or `window` (not a signal). A `null` target returns a no-op handle, while omitting `target` listens on `document`.
+- **SSR safe:** during server rendering, `register` returns a no-op handle.
 
-For example, wiring shortcuts inside a vanilla chart plugin:
+For example, attaching shortcuts inside a vanilla chart plugin:
 
 ```ts
 import { getHotkeyManager } from '@tanstack/solid-hotkeys'
@@ -52,7 +52,7 @@ export function attachChartHotkeys(chart: Chart, element: HTMLElement) {
 
 ## Read registrations
 
-Inside components, read registrations with `createHotkeyRegistrations` (see [List the hotkeys on screen](./cheat-sheet-ui-helpers#list-the-hotkeys-on-screen)). Outside components, query the manager directly:
+Inside components, subscribe with `createHotkeyRegistrations` (see [Cheat Sheets & Command Palettes](./cheat-sheet-ui-helpers#list-the-hotkeys-on-screen)). Outside Solid, query or subscribe to the manager directly:
 
 ```ts
 manager.getRegistrationCount() // Total registered hotkeys
@@ -60,9 +60,9 @@ manager.isRegistered('Mod+S') // Whether any registration matches
 manager.isRegistered('Escape', panelElement) // Whether one matches on that target
 ```
 
-`isRegistered` uses canonical matching just like [duplicate detection](./hotkeys#handle-duplicate-hotkeys), so `'Meta+S'` matches a `'Mod+S'` registration on macOS.
+`isRegistered` uses canonical matching just like duplicate detection, so `'Meta+S'` matches a `'Mod+S'` registration on macOS.
 
-`manager.registrations` reads and subscribes like a [TanStack Store](https://tanstack.com/store) holding a `Map` of registrations by ID:
+`manager.registrations` is a [TanStack Store](https://tanstack.com/store) holding a `Map` of registrations by ID:
 
 ```ts
 const subscription = manager.registrations.subscribe((registrations) => {
@@ -72,11 +72,11 @@ const subscription = manager.registrations.subscribe((registrations) => {
 subscription.unsubscribe()
 ```
 
-Because this store updates whenever a hotkey fires or a sequence step advances, keep subscribers lightweight. Raw registrations include `callback`. For the callback-free shape returned by `createHotkeyRegistrations`, pass a registration to `toHotkeyRegistrationView`.
+Keep subscribers lightweight because this store updates whenever a hotkey fires or a sequence step advances. Raw registrations include `callback`; pass one to `toHotkeyRegistrationView` if you want the callback-free view shape returned by `createHotkeyRegistrations`.
 
 ## Activate a scope
 
-Inside Solid, define scopes with `HotkeysProvider` (see [HotkeysProvider & Scopes](./hotkeys-provider-and-scopes)). For non-Solid UI, such as a dialog mounted by an imperative library, activate a scope directly on the manager and pass that `scope` to its registrations:
+Inside Solid, define scopes with `HotkeysProvider` (see [HotkeysProvider & Scopes](./hotkeys-provider-and-scopes)). For non-Solid UI such as an imperative dialog library, activate a scope directly on the manager and pass that `scope` to its registrations:
 
 ```ts
 const releaseScope = manager.activateScope('image-viewer', { exclusive: true })
@@ -89,24 +89,19 @@ close.unregister()
 releaseScope()
 ```
 
-`activateScope` returns a release function, and a scope remains active until every activation of it has been released. It accepts these options:
-
-- `exclusive` suspends every other scope (including `'global'`), or pass `{ allow: ['global'] }` to keep specific scopes active.
-- `parent` names an ancestor scope so this scope takes precedence over it (defaults to `'global'`).
+`activateScope` returns a release function, and a scope stays active until every activation of it is released. It accepts `exclusive` (`true` or `{ allow: [...] }`) and `parent` (to give it precedence over an ancestor scope, defaulting to `'global'`).
 
 ### Read scope state
 
-Call `manager.isScopeActive(scope)` to check whether a scope can currently fire, or inspect each registration's `status` (see [List the hotkeys on screen](./cheat-sheet-ui-helpers#list-the-hotkeys-on-screen)).
-
-`manager.scopes` is a store with these fields:
+Call `manager.isScopeActive(scope)` to check whether a scope can currently fire, or read the reactive `manager.scopes` store:
 
 - `active`: active scopes ordered lowest-to-highest precedence (`'global'` is always active and omitted here)
 - `exclusive`: currently controlling exclusive scope, or `null`
 - `allowed`: active scopes permitted by the exclusive scope
-- `suspended`: active scopes blocked by an exclusive scope (may include `'global'`)
-- `characterKeysSuspended`: whether character key shortcuts are suspended by `suspendCharacterKeys`
+- `suspended`: active scopes paused by an exclusive scope (may include `'global'`)
+- `characterKeysSuspended`: whether character-key shortcuts are suspended
 
-Inside Solid components, read the same state reactively with `createHotkeyScopesState`. It updates when scopes activate or release:
+Inside Solid components, subscribe to the same state with `createHotkeyScopesState`:
 
 ```tsx
 import { Show } from 'solid-js'
@@ -123,26 +118,24 @@ function KeyboardOwner() {
 }
 ```
 
-The [devtools](../../../devtools) display the same live scope state without writing code.
+### Suspend character-key shortcuts
 
-## Suspend character key shortcuts
-
-Call `manager.suspendCharacterKeys()` to pause document-level hotkeys made only of keys that type a character, such as `K`, `?`, or `['G', 'H']`. Hotkeys with `Control`, `Alt`, or `Meta`, non-character keys such as `Escape`, and hotkeys targeted at an element keep working. Suspensions are counted like scope activations, so character key shortcuts stay suspended until every returned resume function runs:
+Outside `HotkeysProvider`, call `manager.suspendCharacterKeys()` to pause document-level character-key shortcuts (`K`, `?`, `['G', 'H']`) until the returned resume function runs:
 
 ```ts
 const resume = manager.suspendCharacterKeys()
 resume()
 ```
 
-Read `manager.scopes.state.characterKeysSuspended` to check whether character keys are suspended. Inside components, pass `suspendCharacterKeys` to `HotkeysProvider` instead. See [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts).
+Inside Solid, pass `suspendCharacterKeys` to `HotkeysProvider` instead (see [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts)).
 
 ## Reset sequence progress
 
-Call `manager.resetSequenceProgress()` to clear partial progress on all active sequences, such as when an external UI action cancels a pending command.
+Call `manager.resetSequenceProgress()` to clear partial progress on all active sequences (for example, when an external UI action cancels a pending command).
 
 ## Match a sequence on your own
 
-To match a sequence inside your own `keydown` listener without registering on `HotkeyManager`, use `createSequenceMatcher`:
+To match a multi-step sequence inside your own `keydown` listener without registering on `HotkeyManager`, use `createSequenceMatcher`:
 
 ```ts
 import { createSequenceMatcher } from '@tanstack/solid-hotkeys'
@@ -154,14 +147,29 @@ document.addEventListener('keydown', (event) => {
 })
 ```
 
-The matcher tracks its own state via `getProgress()` and `reset()`. Standalone matchers don't check `ignoreInputs`, call `preventDefault()`, or evaluate scopes, so handle those in your listener if needed.
+The matcher tracks its own state via `getProgress()` and `reset()`. Standalone matchers do not check `ignoreInputs`, call `preventDefault()`, or evaluate scopes, so handle those in your listener if needed.
 
-## Testing
+## Core hotkey utilities
 
-For resetting `HotkeyManager` and `KeyStateTracker` between tests and pinning the platform, see [Testing](./testing).
+When building custom persistence, import/export flows, or validation outside components, `@tanstack/solid-hotkeys` re-exports the core string helpers:
 
-## Testing
+```ts
+import {
+  areHotkeysEqual,
+  normalizeHotkey,
+  parseHotkey,
+  validateHotkey,
+} from '@tanstack/solid-hotkeys'
 
-For resetting `HotkeyManager` and `KeyStateTracker` between tests and pinning the platform, see [Testing](./testing).
+const parsed = parseHotkey('Mod+[KeyS]', 'mac')
+if (parsed.code !== undefined) {
+  console.log(parsed.code) // 'KeyS' (parsed.key is undefined)
+}
+const stored = normalizeHotkey(parsed, 'mac') // 'Mod+[KeyS]'
+```
 
-See the [`HotkeyManager` reference](../../../reference/classes/HotkeyManager.md) for the full method list.
+- **Normalize before saving:** `parseHotkey` resolves `Mod` for a specific platform (`meta: true` on macOS). Pass that same platform to `normalizeHotkey` to restore `'Mod+...'` before saving portable bindings. (Keep the original string if an explicit `Meta+S` must stay platform-specific.)
+- **Compare and narrow bindings:** `areHotkeysEqual(a, b)` checks semantic equality after resolving modifiers (`'Mod+S'` equals `'Meta+S'` on macOS). `isHotkeySequence` narrows a `Hotkey` to a sequence, and `simplifyHotkey` unwraps a one-step sequence into a chord.
+- **Validate untrusted strings:** `validateHotkey` checks syntax on strings loaded from storage or user input and returns `{ valid, errors, warnings }`, where each issue includes a machine-readable `reason` (such as `'unknown-modifier'`), the offending `part`, and the zero-based `step` index for sequences.
+
+For resetting singletons in unit tests, see [Testing](./testing). For the complete method list, see the [`HotkeyManager` reference](../../../reference/classes/HotkeyManager.md).

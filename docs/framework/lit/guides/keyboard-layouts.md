@@ -1,27 +1,26 @@
 ---
 title: Type Keys from Other Keyboard Layouts in Lit
 id: keyboard-layouts
-description: Register the keyboard layouts your Lit app targets, so hotkey strings type-check with keys such as Ö, ß, and §.
+description: Register international keyboard layout key sets in TypeScript so hotkey strings type-check with keys such as Ö, ß, and §.
 ---
 
-Hotkey strings type-check against the keys of a US QWERTY keyboard, so `@hotkey('Mod+Ö')` is a type error. The hotkey itself works: it fires when a German user presses Ctrl+Ö or Command+Ö. Only TypeScript rejects it. Registering the layouts your app targets makes TypeScript accept their keys.
+By default, hotkey strings type-check against US QWERTY keys, so `@hotkey('Mod+Ö')` reports a TypeScript error even though it already matches at runtime when a German user presses `Ctrl+Ö` or `Cmd+Ö`.
 
-Registering a layout changes types only. It doesn't change how hotkeys match, and it adds no code to your bundle. Most apps don't need it. Use it when your app targets users of specific layouts and you want shortcuts on keys only those layouts have.
+Augmenting `Register.keys` tells TypeScript to accept characters from additional layouts too. It affects types only, adds zero runtime code to your bundle, and does not change how keys match. For how TanStack Hotkeys matches keys across international layouts at runtime, see [Key Matching & Layouts](../../../guides/key-matching-and-layouts.md).
 
-## Prefer keys every layout has
+## When you do not need extra layout sets
 
-A hotkey on a key that only one layout types fires only for users of that layout. US users can't press `Mod+Ö`. For a shortcut every user should have, bind A to Z or 0 to 9 instead. TanStack Hotkeys matches these on other layouts, and many US punctuation keys too:
+Most apps never need to register additional layouts. Standard A to Z, 0 to 9, and common US punctuation already match across international keyboards automatically:
 
-- `Mod+S` fires on a Russian layout, where that key types `ы`.
-- `Mod+;` fires on German Ctrl+Ö and Spanish Ctrl+Ñ, which sit in the same position.
-- On Greek, Cyrillic, and Hebrew layouts, bind `Mod+A`, not `Mod+Ф`. It fires on the same key, and keeps working after the user switches to a Latin layout.
-- A US symbol that a layout types with Shift, such as `/` on German, can't match while Command is held on macOS. [Sensible Defaults](../../../guides/sensible-defaults.md#keys-match-the-character-the-user-types) explains why, and which hotkey to add.
+- `Mod+S` matches on a Russian keyboard where that key types `ы`.
+- `Mod+;` matches on German `Ctrl+Ö` and Spanish `Ctrl+Ñ` in the same physical slot.
+- On Greek, Cyrillic, and Hebrew keyboards, prefer `Mod+A` over `Mod+Ф` so shortcuts keep working if the user switches back to Latin.
 
-Register a layout when the key itself matters, such as a single-key `ß` shortcut, or a shortcut that your German interface labels with `Ö`.
+Register layout sets only when you intentionally bind layout-specific keys (such as a single-key `ß` shortcut or shortcuts labeled `Ö` in a localized UI).
 
 ## Register layouts
 
-Augment `Register` with `keys`, a union of the sets your app targets. Each set is a type exported from `@tanstack/lit-hotkeys`:
+Augment `Register.keys` with a union of the layout sets your app targets:
 
 ```ts
 import type { GermanKeys, UsKeys } from '@tanstack/lit-hotkeys'
@@ -33,9 +32,7 @@ declare module '@tanstack/lit-hotkeys' {
 }
 ```
 
-Put this in any file of your TypeScript project, such as the file that defines your root element. If you also register [app hotkeys](./app-hotkeys), add `keys` to the same `Register` interface, or declare it in another file. TypeScript merges the two.
-
-German keys now type-check wherever a hotkey goes:
+Place this declaration anywhere in your TypeScript project (such as your app entry file). If you also declare [App (Global) Hotkeys](./app-hotkeys), add `keys` to the same `Register` block or a separate `declare module` block; TypeScript merges both.
 
 ```ts
 @hotkey('Mod+Ö')
@@ -44,26 +41,26 @@ toggleComment() {}
 @hotkey('ß')
 toggleSidebar() {}
 
-@hotkey('Mod+[') // Still accepted, because UsKeys is listed
+@hotkey('Mod+[') // Valid because UsKeys is in the union
 outdent() {}
 
-@hotkey('Mod+Ñ') // Type error: Spanish isn't registered
+@hotkey('Mod+Ñ') // Type error: SpanishKeys is not registered
 search() {}
 ```
 
-`HotkeyController`, `HotkeyHintController`, `FormatForDisplayController`, app hotkeys, custom hotkeys, and the `Hotkey` and `HotkeyChord` types all follow the registration.
+`HotkeyController`, `HotkeyHintController`, `FormatForDisplayController`, app hotkeys, custom hotkeys, and the `Hotkey` and `HotkeyChord` types all pick up the registered union automatically.
 
-## What the registration changes
+## What registration changes
 
-- The sets replace the US keys. Keep `UsKeys` in the union to keep them. With `keys: GermanKeys` alone, `Mod+[` is a type error, because German types `[` only with AltGr or Option.
-- A to Z, 0 to 9, named keys such as `Escape` and `F1`, and physical codes such as `[KeyS]` type-check under every registration.
-- Write letters in uppercase, as you do for A to Z: `Mod+Ö`, not `Mod+ö`. `ß` and the Turkish `ı` stay as typed.
-- Letters match Shift exactly. A letter that your layout types with Shift, such as Turkish `İ` or Swiss German `È`, needs Shift in the hotkey: `Shift+İ`. Symbols typed with Shift don't: German types `§` with Shift+3, and `§` matches it. The types reject `Shift+§`, as they reject `Shift` with any symbol.
-- The recorder records whatever the user presses, which can be a key outside your registered sets.
+- **Replaces `UsKeys` unless you include it.** Keep `UsKeys` in the union if you still want US punctuation like `[`. With `keys: GermanKeys` alone, `Mod+[` fails type-checking because German types `[` via `AltGr` or `Option`.
+- **Always allowed.** A to Z, 0 to 9, named keys (`Escape`, `F1`), and physical codes (`[KeyS]`) stay valid under every registration.
+- **Casing.** Write letters uppercase (`Mod+Ö`, not `Mod+ö`), leaving `ß` and Turkish dotless `ı` as typed.
+- **Shift-typed characters.** Layout letters typed with `Shift` (such as Turkish `İ` or Swiss German `È`) require `Shift+` (`Shift+İ`). Shift-typed symbols like `§` (German `Shift+3`) match without `Shift+`, and TypeScript rejects `Shift+§` just like any other `Shift+symbol` string.
+- **Recorder.** `HotkeyRecorderController` captures whatever key the user presses, even outside your registered TypeScript union.
 
 ## Available key sets
 
-Identical layouts share a set under several aliases, such as `AustrianKeys` and `GermanKeys`. Each set includes characters typed unshifted or with `Shift` across Windows, macOS, and Linux, excluding dead keys and `AltGr` or `Option` characters:
+Identical layouts share a set under multiple aliases (such as `AustrianKeys` and `GermanKeys`). Each set includes characters typed unshifted or with `Shift` across Windows, macOS, and Linux, excluding dead keys and `AltGr`/`Option` characters:
 
 | Set | Layouts |
 | --- | --- |
@@ -86,8 +83,6 @@ Identical layouts share a set under several aliases, such as `AustrianKeys` and 
 | `RomanianKeys` | Romanian (standard) |
 | `GreekKeys`, `RussianKeys`, `UkrainianKeys`, `BulgarianKeys`, `HebrewKeys` | Greek, Russian, Ukrainian, Bulgarian (BDS), and Hebrew |
 
-Polish and Latvian share US QWERTY base keys without `AltGr`, and most Dutch users use US International, so they don't need separate sets.
+Polish and Latvian share US QWERTY base keys without `AltGr`, and most Dutch users use US International, so they do not need separate sets.
 
-## Example
-
-The [Keyboard Layouts example](../examples/keyboard-layouts) registers German keys and shows which hotkeys fire on a German keyboard.
+Try German layout bindings interactively in the [Keyboard Layouts example](../examples/keyboard-layouts).

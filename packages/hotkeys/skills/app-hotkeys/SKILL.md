@@ -19,6 +19,7 @@ sources:
   - src/hotkey-recorder.ts
   - src/conflicts.ts
   - TanStack/hotkeys:docs/framework/react/guides/app-hotkeys.md
+  - TanStack/hotkeys:docs/framework/react/guides/custom-hotkeys.md
   - TanStack/hotkeys:docs/framework/react/guides/cheat-sheet-ui-helpers.md
   - TanStack/hotkeys:docs/framework/react/guides/custom-hotkey-recording.md
   - 'TanStack/hotkeys:packages/react-hotkeys/tests/skills/shortcut-settings/**'

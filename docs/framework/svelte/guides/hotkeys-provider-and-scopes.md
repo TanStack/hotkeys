@@ -1,22 +1,25 @@
 ---
 title: HotkeysProvider, Default Options, and Hotkey Scopes in Svelte
 id: hotkeys-provider-and-scopes
-description: Use HotkeysProvider in Svelte to set default options for hotkeys and recorders, provide app hotkeys, and turn groups of hotkeys on and off with the dialogs, panels, and tabs they belong to.
+description: Use HotkeysProvider and setHotkeysContext in Svelte to set default options for hotkeys and recorders, provide app hotkeys, and turn groups of hotkeys on and off with the dialogs, panels, and tabs they belong to.
 ---
 
-`HotkeysProvider` is optional. Without one, every hotkey uses the built-in defaults and belongs to the `'global'` scope, so it works whenever its component is mounted. Many apps never need more. Add a provider to:
+`HotkeysProvider` is optional. Without one, every hotkey uses the built-in defaults and belongs to the `'global'` scope, staying active whenever its component is mounted.
 
-- Override default options for hotkeys or recorders in part of your app
-- Supply [app hotkeys](./app-hotkeys) and load or save custom user bindings
-- Group shortcuts into scopes that turn on and off together, such as modals, panels, or tabs
+Add `HotkeysProvider` (or call `setHotkeysContext`) when you want to:
+
+- Override default options for hotkeys or recorders across your app or a feature subtree
+- Group shortcuts into **scopes** that turn on and off with dialogs, panels, or tabs
+- Provide centralized [App (Global) Hotkeys](./app-hotkeys) and user overrides
 
 ## Set default options
 
-Pass `defaultOptions` to change the defaults for everything inside the provider:
+Pass `defaultOptions` to configure defaults for everything nested inside the provider:
 
 ```svelte
 <script lang="ts">
   import { HotkeysProvider } from '@tanstack/svelte-hotkeys'
+  import App from './App.svelte'
 </script>
 
 <HotkeysProvider
@@ -29,38 +32,24 @@ Pass `defaultOptions` to change the defaults for everything inside the provider:
 </HotkeysProvider>
 ```
 
-- **`hotkey`.** Sets defaults for every `createHotkey`, `createHotkeys`, and attachment in the provider (`requireReset` applies to chords, and `timeout` applies to sequences). Options passed to a hotkey override these defaults. See [Hotkey options](./hotkeys#hotkey-options).
-- **`hotkeyRecorder`.** Sets defaults for every `createHotkeyRecorder` in the provider. See [Hotkey Recording](./custom-hotkey-recording).
-- **`keyboardLayout: false`.** Stops labels from asking the browser for the user's keyboard layout. See [Label physical keys for the user's keyboard](./formatting-display#label-physical-keys-for-the-users-keyboard).
+- **`hotkey`:** sets defaults for every `createHotkey`, `createHotkeys`, and attachment below the provider (`requireReset` applies to chords, `timeout` applies to sequences). Call-site options always override provider defaults.
+- **`hotkeyRecorder`:** sets defaults for every `createHotkeyRecorder` below the provider.
+- **`keyboardLayout: false`:** stops display formatters from querying the browser's keyboard layout map (see [Formatting & Display](./formatting-display#label-physical-keys-for-the-users-keyboard)).
 
-A nested provider merges its defaults over its parent's, so a provider deeper in the tree can change the defaults for one part of your app.
-
-## Provide app hotkeys
-
-Pass your [app hotkeys](./app-hotkeys) to the root provider, along with the user's saved custom hotkeys and a function that saves changes:
-
-```svelte
-<HotkeysProvider
-  {appHotkeys}
-  customHotkeys={savedHotkeys}
-  onCustomHotkeysChange={saveHotkeys}
->
-  <App />
-</HotkeysProvider>
-```
-
-Nested providers use the app hotkeys and custom hotkeys of the provider above them, so pass these only once, at the root.
+Nested providers merge their `defaultOptions` on top of their parent's, so a feature subtree can customize one setting without replacing the root configuration.
 
 ## Group hotkeys into scopes
 
-Apps constantly reuse keys. `Escape` should close the active dialog rather than the panel behind it, and `Mod+S` in a comment box should post the comment instead of saving the document. Rather than passing [`enabled`](./hotkeys#enable-and-disable-hotkeys) to every hotkey and coordinating across components, group regions of your app into scopes.
+Real apps reuse keys all the time. `Escape` should close the active dialog instead of the sidebar behind it, and `Mod+S` inside a comment drawer should post the comment instead of saving the document. Rather than threading `enabled` props through dozens of registrations, wrap each UI region in a scoped `HotkeysProvider`.
 
-Scopes group hotkeys by where they render instead. Wrap part of your tree in a `HotkeysProvider` with a `scope`, and every hotkey created inside it belongs to that scope. The scope is active while the provider is mounted and enabled, and nested scopes take precedence over the scopes around them.
+Every `createHotkey`, `createHotkeys`, and attachment call inherits the `scope` of its nearest scoped ancestor provider. Calls outside any scoped provider belong to `'global'`, which is always active:
 
 ```svelte
 <!-- App.svelte -->
 <script lang="ts">
   import { HotkeysProvider } from '@tanstack/svelte-hotkeys'
+  import Toolbar from './Toolbar.svelte'
+  import Editor from './Editor.svelte'
 </script>
 
 <HotkeysProvider>
@@ -76,14 +65,12 @@ Scopes group hotkeys by where they render instead. Wrap part of your tree in a `
 <script lang="ts">
   import { createHotkey } from '@tanstack/svelte-hotkeys'
 
-  // Created in the 'editor' scope
+  // Automatically belongs to the 'editor' scope
   createHotkey('Mod+B', () => toggleBold())
 </script>
 ```
 
-A hotkey created with `createHotkey`, `createHotkeys`, or their attachments uses the scope of the nearest provider that sets one. Hotkeys outside any scoped provider, including those under the root provider, are in the `'global'` scope, which is always active. A provider without `scope` uses its parent's scope.
-
-To make a component its own scope without wrapping its markup, call `setHotkeysContext` in its script. It takes the same options as the provider's props:
+To make a component its own scope without wrapping its markup, call `setHotkeysContext` in `<script>` before registering its hotkeys. `setHotkeysContext` reads its options once during initialization, so use `<HotkeysProvider>` whenever `enabled` or `exclusive` needs to react to state:
 
 ```svelte
 <script lang="ts">
@@ -91,119 +78,117 @@ To make a component its own scope without wrapping its markup, call `setHotkeysC
 
   setHotkeysContext({ scope: 'editor' })
 
-  // Created in the 'editor' scope this component sets
+  // Belongs to the 'editor' scope set by this component
   createHotkey('Mod+B', () => toggleBold())
 </script>
 ```
 
-`setHotkeysContext` reads its options once. Use `HotkeysProvider` when `enabled` or `exclusive` changes over time.
+Two rules keep scopes predictable:
 
-Scopes are names, not instances. Two mounted providers with `scope="editor"` share one scope, and it stays active until both unmount. Give each region its own name to turn them on and off separately.
+- **Providers without `scope` inherit.** A nested provider that only sets `defaultOptions` stays in its parent's scope.
+- **Scopes are identified by name.** Two mounted providers with `scope="editor"` share the `'editor'` scope, which remains active until both unmount. Give independent regions unique scope names so they toggle separately.
 
 ## Scopes and targets
 
-A scope and a [target](./hotkeys#hotkey-targets) both limit when a hotkey works, and a hotkey can have both:
+Scopes and [`target` / attachments](./hotkeys#hotkey-targets) both restrict when a hotkey fires, but they watch different signals:
+
+| | Scope | Target |
+| --- | --- | --- |
+| Controls | Whether the hotkey is active | Which DOM events reach the hotkey |
+| Driven by | Mounted and enabled providers | Keyboard focus location |
+| Follows | Svelte component tree | DOM hierarchy |
+| Configured via | `HotkeysProvider scope`, `setHotkeysContext`, or `scope` option | `createHotkeyAttachment` / `createHotkeysAttachment`, or `target: window` |
+| Best for | Dialogs, panels, tabs, views | Focusable widgets (lists, code editors) |
+
+You can combine both on the same shortcut:
 
 ```svelte
 <!-- Editor.svelte, rendered inside <HotkeysProvider scope="editor"> -->
 <script lang="ts">
   import { createHotkey, createHotkeyAttachment } from '@tanstack/svelte-hotkeys'
 
-  // In the 'editor' scope: works wherever focus is, while the scope is active
+  // Active anywhere while the 'editor' scope is active
   createHotkey('Mod+B', () => toggleBold())
 
-  // Also attached to the outline: works only while focus is inside it
-  const deleteHeadingOnDelete = createHotkeyAttachment('Delete', () => deleteHeading())
+  // Active in 'editor' AND only while focus is inside the outline
+  const deleteHeadingOnDelete = createHotkeyAttachment('Delete', () =>
+    deleteHeading(),
+  )
 </script>
 
 <nav tabindex="0" {@attach deleteHeadingOnDelete}>...</nav>
 ```
 
-| | Scope | Target |
-| --- | --- | --- |
-| Controls | Whether the hotkey is active | Which key presses reach the hotkey |
-| Driven by | Which providers are mounted and enabled | Where focus is |
-| Follows | The component tree, even if an element moves elsewhere in the DOM | The DOM |
-| Set with | `HotkeysProvider scope`, `setHotkeysContext`, or the `scope` option | An attachment, or `target: window` |
-| Use for | Dialogs, panes, and tabs | Focusable elements, such as a list or a code editor |
-
 ## Nested scopes win
 
-When several active scopes register the same chord, or a sequence that completes in more than one of them, only the highest-precedence scope runs:
+When two active scopes bind the same chord on the same target (or a sequence that completes in both), only the highest-precedence scope runs:
 
 1. A nested scope beats its parent scopes.
-2. Among scopes that are not nested, the most recently activated scope wins.
-
-Every matching hotkey in the winning scope runs, and hotkeys in other scopes do not.
+2. Sibling scopes resolve by activation order, so the most recently activated scope wins.
 
 ```svelte
 <!-- DocumentView.svelte, rendered inside <HotkeysProvider scope="document"> -->
 <script lang="ts">
   import { HotkeysProvider, createHotkey } from '@tanstack/svelte-hotkeys'
+  import CommentBox from './CommentBox.svelte'
 
   createHotkey('Mod+S', () => saveDocument())
 </script>
 
 <HotkeysProvider scope="comments">
-  <!-- CommentBox creates Mod+S too, and wins while mounted -->
+  <!-- CommentBox registers Mod+S too, and wins while mounted -->
   <CommentBox />
 </HotkeysProvider>
 ```
 
-When the comment box unmounts, `Mod+S` saves the document again.
-
-Precedence compares hotkeys on the same target. A hotkey [attached to an element](./hotkeys#hotkey-targets) still handles events from inside that element before document hotkeys do, as long as its scope is active.
-
-Two registrations of the same hotkey in different scopes are not a conflict, so `conflictBehavior` does not warn about them.
+When `CommentBox` unmounts, `Mod+S` immediately returns to saving the document. Because registrations in different scopes do not collide, `conflictBehavior` never warns about them. Element-attached hotkeys still fire before `document` hotkeys when focus is inside that element, as long as their scope is active.
 
 ## Turn a scope off with `enabled`
 
-Set `enabled` to deactivate a provider's scope while it stays mounted. This suits tabs, carousels, and split views that keep inactive panes rendered:
+Pass `enabled={false}` to pause a scope without unmounting its component tree. This fits tabs, split views, and background panels that need to preserve DOM state:
 
 ```svelte
 <script lang="ts">
   import { HotkeysProvider } from '@tanstack/svelte-hotkeys'
+  import FolderPane from './FolderPane.svelte'
 
   let current = $state('inbox')
 </script>
 
 {#each folders as name (name)}
   <HotkeysProvider scope={name} enabled={current === name}>
-    <!-- FolderPane creates Alt+N. Only the current folder's handler runs. -->
+    <!-- FolderPane registers Alt+N; only the active folder handles it -->
     <FolderPane {name} />
   </HotkeysProvider>
 {/each}
 ```
 
-`FolderPane` doesn't know which folder is current. Without scopes, each pane would need an `enabled` option on every hotkey it creates.
-
-`enabled` is inherited. Disabling a provider also deactivates every scope nested in it. A provider without its own `scope` has no scope to deactivate, so disabling it affects only the scoped providers inside it.
-
-Hotkeys in an inactive scope stay registered. Devtools list them under their inactive scope, and [`getAppHotkeyList`](./cheat-sheet-ui-helpers#list-every-app-hotkey) reports their app hotkeys as `'suspended'`.
+`FolderPane` does not need to know which tab is active. Disabling a provider cascades downward to every nested scope inside it (even if that provider sets no `scope` of its own, though `'global'` itself can never be disabled). Hotkeys in paused scopes stay visible in devtools and report `'suspended'` in [`getAppHotkeyList`](./cheat-sheet-ui-helpers#list-every-app-hotkey).
 
 ## Exclusive scopes
 
-An exclusive scope suspends every other scope while it is active, including `'global'`. Use it for dialogs, menus, and other overlays that should own the keyboard:
+An `exclusive` scope suspends every other scope, including `'global'`, while active. Use it for modals, command palettes, and confirmation dialogs that should own the keyboard until dismissed:
 
 ```svelte
 <!-- EditDialog.svelte -->
 <script lang="ts">
   import { HotkeysProvider } from '@tanstack/svelte-hotkeys'
+  import DialogBody from './DialogBody.svelte'
+
+  let { onClose }: { onClose: () => void } = $props()
 </script>
 
 <HotkeysProvider scope="edit-dialog" exclusive>
-  <!-- DialogBody creates Escape to close and Mod+S to save -->
-  <DialogBody />
+  <!-- DialogBody registers Escape to close and Mod+S to save -->
+  <DialogBody {onClose} />
 </HotkeysProvider>
 ```
 
-While the dialog is open, `Mod+S` saves the dialog and nothing else, even though the page behind it registers `Mod+S` too. Scopes nested inside the exclusive provider keep working, so the dialog can still be built from scoped components.
+While the dialog is open, `Mod+S` saves the dialog and background shortcuts pause. Because Svelte context follows the component tree rather than the DOM, nested scopes inside the dialog keep working even if an element is moved elsewhere in the DOM.
 
-A scope follows the component tree, not the DOM. If the dialog moves its element to `document.body`, its hotkeys still belong to `edit-dialog`.
+### Allow specific scopes alongside an exclusive one
 
-### Allow other scopes
-
-Pass `{ allow }` to keep some scopes working while an exclusive scope is active:
+Pass `exclusive={{ allow: [...] }}` to keep selected scopes active while an exclusive scope is open:
 
 ```svelte
 <HotkeysProvider
@@ -214,28 +199,42 @@ Pass `{ allow }` to keep some scopes working while an exclusive scope is active:
 </HotkeysProvider>
 ```
 
-- An allowed scope still has to be active on its own. Only `'global'` is always active.
-- Allowed scopes follow the usual precedence. A popover that opens over the dialog in an allowed scope is newer, so its `Escape` closes the popover first.
-- The `allow` array can be written inline. Providers compare it by value, so a new array with the same scopes does not reactivate the scope.
+Allowed scopes still follow normal precedence (for example, a command palette opened on top of the dialog gets `Escape` first) and only run if mounted and enabled. Inline `allow` arrays are compared by value, so passing a new array with the same scope names does not reactivate the scope.
 
 ### Stacked exclusive scopes
 
-When two exclusive scopes are active at once, such as a confirmation dialog opened from inside an edit dialog, the higher-precedence one wins and only its `allow` list applies. Give each exclusive scope a unique name. Activating the same exclusive scope twice logs a development warning, because hotkeys from both providers would fire together.
+If a second exclusive scope opens on top of the first (such as a confirmation dialog inside an edit dialog), the higher-precedence exclusive scope takes over and only its `allow` list applies. Give each exclusive dialog a distinct `scope` name, because activating the same exclusive scope twice logs a dev warning.
 
-## Choose a scope for one hotkey
+## Override the scope on one hotkey
 
-Pass `scope` to a single hotkey to register it somewhere other than the nearest provider's scope:
+Pass `scope` to an individual hotkey when one shortcut should break out of its surrounding provider:
 
 ```ts
-// Created in 'global' even when this component renders inside a scope
+// Stays in 'global' even when rendered inside a feature scope
 createHotkey('Mod+K', () => openPalette(), { scope: 'global' })
 ```
 
-A hotkey can name any scope, but it fires only while some provider has that scope active.
+A hotkey can name any scope, though it fires only while a `HotkeysProvider`, `setHotkeysContext`, or `manager.activateScope` has that scope active.
 
-## Scopes and app hotkeys
+## Provide App (Global) Hotkeys
 
-An [app hotkey](./app-hotkeys) can declare a `scope`. The declared scope wins over the provider it registers under:
+Pass your declared [App (Global) Hotkeys](./app-hotkeys) along with any saved [Custom (User) Hotkeys](./custom-hotkeys) overrides and change handler to the root `HotkeysProvider`:
+
+```svelte
+<HotkeysProvider
+  {appHotkeys}
+  customHotkeys={savedHotkeys}
+  onCustomHotkeysChange={saveHotkeys}
+>
+  <App />
+</HotkeysProvider>
+```
+
+Nested providers inherit `appHotkeys` and `customHotkeys` from above, so configure them once at the root.
+
+### Scopes with App (Global) Hotkeys
+
+An app hotkey declaration can specify a `scope`, which overrides the provider where it registers:
 
 ```ts
 export const appHotkeys = defineAppHotkeys({
@@ -245,20 +244,14 @@ export const appHotkeys = defineAppHotkeys({
 })
 ```
 
-- Declarations without a `scope` use the provider's scope, like any other hotkey.
-- **Conflict detection.** `findConflicts` and `setCustomHotkey` let app hotkeys in different named scopes share a hotkey, as `doc.save` and `comment.post` do above. An app hotkey in `'global'` or with no declared scope conflicts with every app hotkey that uses the same hotkey, so declare `scope` on bindings meant to coexist.
-- [`getAppHotkeyList`](./cheat-sheet-ui-helpers#list-every-app-hotkey) reports an app hotkey as `'suspended'` when it has enabled registrations but none in an active scope.
+Declarations without a `scope` inherit the provider's scope when mounted. Because [app-wide conflict checks](./custom-hotkeys#app-wide-conflict-detection) (`findConflicts` and `setCustomHotkey`) allow different named scopes to share keys while treating `'global'` and unscoped declarations as conflicting with everything, declare `scope` on any app hotkeys meant to reuse the same key.
 
-## Scopes outside Svelte
+## Suspend character-key shortcuts
 
-For UI that Svelte doesn't render, such as a dialog from another library, activate a scope on the hotkey manager. See [Activate a scope](./hotkey-manager#activate-a-scope).
+Pass `suspendCharacterKeys` to `HotkeysProvider` to pause document-level single-key shortcuts (`K`, `['G', 'H']`) across the app based on a user accessibility preference. See [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts).
 
-## Suspend character key shortcuts
+## Inspecting and managing scopes outside Svelte
 
-Pass `suspendCharacterKeys` to `HotkeysProvider` to pause document-level character key shortcuts, such as `K` or `['G', 'H']`, across the app while the prop is `true`. Suspended hotkeys report the status `'suspended'`, like hotkeys in an inactive scope, and the prop applies even when `enabled` is `false`. Wire it to a user setting as shown in [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts).
-
-## Inspect scopes
-
-The [devtools](../../../devtools) group registrations by scope and show which scopes are active, suspended, allowed, or exclusive. To read the same state in your own UI, see [Read scope state](./hotkey-manager#read-scope-state).
-
-See the [Scopes example](../examples/scopes) for nested, enabled, and exclusive scopes together.
+- Use the [Devtools](../../../devtools) to inspect active, suspended, allowed, and exclusive scopes live.
+- Read live scope state inside Svelte with `getHotkeyScopesState` or activate scopes for non-Svelte overlays with `manager.activateScope`. See [Activate a scope](./hotkey-manager#activate-a-scope).
+- See the [Scopes example](../examples/scopes) for nested, `enabled`, and `exclusive` scopes working together.

@@ -4,7 +4,7 @@ id: ssr
 description: Render platform-accurate shortcut labels without hydration mismatches in Fresh, Astro, and Vite server rendering.
 ---
 
-Configure platform detection for server-rendered and static Preact apps so shortcut labels match the user's operating system without hydration issues. Use the setup that matches how the app renders:
+TanStack Hotkeys works in server-rendered and static Preact apps without throwing hydration errors. Pick the setup that matches how your app renders:
 
 | App setup | What to configure |
 | --- | --- |
@@ -14,10 +14,12 @@ Configure platform detection for server-rendered and static Preact apps so short
 
 ## Format labels in server-rendered apps
 
-The server doesn't know the user's platform. Without one, a label rendered on the server uses `'linux'`, so a Mac user gets `Ctrl+S` in the server's HTML. When Preact hydrates, it replaces the label's text with `⌘ S`, so the label changes in front of the user. Preact's `hydrate()` doesn't update attributes, so a label in an attribute, such as a `title`, keeps `Ctrl+S`. To render the right label from the start:
+Because a server has no `navigator`, server-rendered shortcut labels default to `'linux'` (`Ctrl+S`). If you do not tell the provider which operating system sent the request, Preact replaces the text node with `⌘ S` during hydration, so macOS users see a flash of `Ctrl+S`. Preact's `hydrate()` does not update existing attributes such as `title`, so those stay stuck on `Ctrl+S`. In development, the server also logs a one-time warning.
 
-1. Read the request's `User-Agent` header on the server, and pass `detectPlatform(userAgent)` as the provider's `platform`.
-2. Format labels with `useFormatForDisplay()`. It reads the provider, so it uses the platform from step 1.
+To render the right platform labels from the first byte:
+
+1. Read the incoming `User-Agent` header on the server and pass `detectPlatform(userAgent)` to `HotkeysProvider`.
+2. Render shortcut labels with `useFormatForDisplay()` inside your components.
 
 ```tsx
 import { HotkeysProvider, detectPlatform } from '@tanstack/preact-hotkeys'
@@ -31,7 +33,6 @@ import { HotkeysProvider, detectPlatform } from '@tanstack/preact-hotkeys'
 import { useFormatForDisplay } from '@tanstack/preact-hotkeys'
 
 function Toolbar() {
-  // Call it at the top of the component, like any hook
   const formatForDisplay = useFormatForDisplay()
 
   return (
@@ -46,20 +47,14 @@ function Toolbar() {
 }
 ```
 
-Call the hook once at the top of the component, then call the function anywhere, including in loops and conditions. A `platform` passed to the function wins over the provider's.
-
-In the browser, `detectPlatform()` reads the browser's own `navigator`, so the server and the browser get the same platform for practically every user. The provider's `platform` is also the default platform for hotkeys and recorders inside it. The provider that holds `appHotkeys` also compares app hotkeys on its platform, such as for conflicts. An inner provider inherits it.
-
-Without a provider `platform`, `useFormatForDisplay` detects `'linux'` on the server and the user's platform in the browser. The server's label then changes at hydration, as described above. Set the provider's `platform` in every server-rendered Preact app.
-
-The provider must render on the server too. Wrap the app in it where the request is available, as the recipes below show.
+Calling `detectPlatform()` with no arguments in the browser reads `navigator` automatically. The provider's `platform` also sets the default for `useHotkey`, `useHotkeyRecorder`, and app hotkey conflict checks.
 
 > [!NOTE]
-> **Caching.** Pages that depend on the request's `User-Agent` header shouldn't be shared across users by a CDN or another shared cache, because it can serve one user's labels, and the platform that `Mod` resolves to, to other users. Keep these pages out of shared caches, or add the platform to the cache key. `Vary: User-Agent` also works, but it splits the cache into many small entries.
+> **CDN caching:** Do not share HTML personalized by `User-Agent` across users in a CDN cache unless you vary or key the cache on platform. `Vary: User-Agent` works, though keying directly on `'mac'`, `'windows'`, or `'linux'` avoids splitting cache entries by browser version.
 
 ### Fresh
 
-Each island hydrates as its own Preact app, so a provider outside the island exists only on the server. Render the provider inside the island, and pass the platform from the route. A route component receives the request as `req`:
+Each island hydrates as its own Preact root, so render `HotkeysProvider` inside the island and pass `platform` from the route component (which receives the request as `req`):
 
 ```tsx
 // routes/index.tsx
@@ -88,11 +83,11 @@ export default function Shortcuts({ platform }: { platform: HotkeyPlatform }) {
 }
 ```
 
-Fresh serializes island props, so the platform reaches the browser with the page.
+Fresh serializes island props, so the resolved platform reaches the browser with the page.
 
 ### Astro
 
-Each Preact island is its own Preact app, so render the provider inside the island and pass the platform from the page. The page must render on demand to have a request: add `export const prerender = false`, or use `output: 'server'`.
+Each Preact island is a separate Preact root, so render `HotkeysProvider` inside the island and pass `platform` from an on-demand page (`prerender = false` or `output: 'server'`):
 
 ```astro
 ---
@@ -121,11 +116,11 @@ export default function Shortcuts({ platform }: { platform: HotkeyPlatform }) {
 }
 ```
 
-The [Astro example](../examples/useFormatForDisplay-astro) shows this setup.
+See the [Astro example](../examples/useFormatForDisplay-astro).
 
 ### Vite server rendering
 
-Render the app with `preact-render-to-string` on the server, and pass the platform as a prop. In the browser, `detectPlatform()` returns the same platform, so `hydrate` gets the same props:
+Render the app with `preact-render-to-string` on the server and pass `platform` as a prop. In the browser, `detectPlatform()` returns the matching platform for `hydrate()`:
 
 ```tsx
 // src/App.tsx
@@ -161,13 +156,15 @@ import { App } from './App'
 hydrate(<App platform={detectPlatform()} />, document.getElementById('app')!)
 ```
 
-The server calls `render` with the request's `User-Agent` header: `request.headers.get('user-agent')` for a Fetch API `Request`, or `req.headers['user-agent']` in Express.
+Pass the request's `User-Agent` header into `render`: `request.headers.get('user-agent')` for a Fetch API `Request`, or `req.headers['user-agent']` in Express.
 
-The [Vite SSR example](../examples/useFormatForDisplay-vite-ssr) shows this setup.
+See the [Vite SSR example](../examples/useFormatForDisplay-vite-ssr).
 
-### Render a label only in the browser
+### Static and prerendered pages
 
-To skip server rendering for a label instead, render it after hydration. A component that first renders in the browser gets the browser's platform from `useFormatForDisplay` at once:
+Pages built at compile time (Astro's default static output or pages prerendered with `preact-render-to-string`) have no request headers.
+
+To avoid rendering `'linux'` labels on macOS and Windows (or leaving attribute labels stale during hydration), wrap the label component in a client-only boundary:
 
 ```tsx
 import { useEffect, useState } from 'preact/hooks'
@@ -175,13 +172,19 @@ import type { ComponentChildren } from 'preact'
 import { useFormatForDisplay } from '@tanstack/preact-hotkeys'
 import type { Hotkey } from '@tanstack/preact-hotkeys'
 
-function ClientOnly({ children, fallback = null }: { children: ComponentChildren; fallback?: ComponentChildren }) {
+function ClientOnly({
+  children,
+  fallback = null,
+}: {
+  children: ComponentChildren
+  fallback?: ComponentChildren
+}) {
   const [hydrated, setHydrated] = useState(false)
   useEffect(() => setHydrated(true), [])
   return <>{hydrated ? children : fallback}</>
 }
 
-// Formats when it renders, which happens only in the browser
+// Call useFormatForDisplay inside the child so it does not run during SSR
 function ShortcutLabel({ hotkey }: { hotkey: Hotkey }) {
   const formatForDisplay = useFormatForDisplay()
   return <kbd>{formatForDisplay(hotkey)}</kbd>
@@ -192,12 +195,4 @@ function ShortcutLabel({ hotkey }: { hotkey: Hotkey }) {
 </ClientOnly>
 ```
 
-The server and the first browser render both show the fallback, so hydration matches. On an Astro island, `client:only="preact"` does the same for the whole island. Fresh's `IS_BROWSER` is already `true` while an island hydrates, so use the check above for labels instead. A fallback with the label's width keeps the layout from shifting.
-
-### Static and prerendered pages
-
-A page rendered at build time has no request and no user, so `useFormatForDisplay` can't know the platform. This includes Astro's default static output and any page prerendered with `preact-render-to-string`. Render platform-specific labels in a client-only wrapper, as above.
-
-### Development warning
-
-In development, formatting a label on the server without a platform logs a warning once. Without a platform, the server renders `'linux'` labels, so macOS and Windows users see the label change after hydration. Developers on Linux never see that change, so the warning names the missing setting. The check is stripped from production builds.
+Make sure `useFormatForDisplay()` runs *inside* the child component rather than in the parent. On an Astro island, `client:only="preact"` does the same for the whole island. Fresh's `IS_BROWSER` is already `true` while an island hydrates, so use the `useEffect` check above for labels instead. Give the `fallback` a fixed-width placeholder to avoid layout shift.

@@ -4,11 +4,11 @@ id: quick-start
 description: Add keyboard shortcuts to a Preact app with TanStack Hotkeys. Register hotkeys, show them in your UI, and group them with scoped providers.
 ---
 
-This guide adds keyboard shortcuts to a Preact app. If you haven't installed TanStack Hotkeys yet, see [Installation](../../installation).
+This guide walks through adding keyboard shortcuts to a Preact app. If you have not installed `@tanstack/preact-hotkeys` yet, start with [Installation](../../installation).
 
-## Register a hotkey
+## Register your first hotkey
 
-TanStack Hotkeys needs no setup or provider to start. Call `useHotkey` in the component that owns the action:
+You do not need a provider or global setup to start. Call `useHotkey` inside the component that owns the action:
 
 ```tsx
 import { useHotkey } from '@tanstack/preact-hotkeys'
@@ -20,13 +20,13 @@ function Editor() {
 }
 ```
 
-`Mod` resolves to Command on macOS and Control on Windows and Linux. Out of the box, the browser's Save dialog stays closed, and `Mod+S` still fires while typing inside the `<textarea>`. See [Sensible Defaults](../../guides/sensible-defaults) to learn how every default works.
+With no extra options, this single call handles the common edge cases for you. `Mod` resolves to Command on macOS and Control on Windows and Linux. Pressing `Mod+S` runs `saveDocument()`, blocks the browser's Save Page dialog, and still works while the user is typing inside the `<textarea>`. When `Editor` unmounts, the listener cleans itself up.
 
-Providers, scopes, and the rest of the features below are completely optional. Add them only as your app needs them.
+See [Sensible Defaults](../../guides/sensible-defaults) for every built-in rule and how to change it.
 
-## Register several hotkeys
+## Register several hotkeys at once
 
-When a component needs multiple shortcuts, register them together with `useHotkeys`:
+When a component needs more than one shortcut, register them together with `useHotkeys`:
 
 ```tsx
 import { useHotkeys } from '@tanstack/preact-hotkeys'
@@ -42,17 +42,17 @@ function Editor() {
 }
 ```
 
-Because `useHotkeys` takes an array, the list can come from dynamic data and change length between renders, unlike calling `useHotkey` in a loop.
+Because `useHotkeys` takes an array, you can also generate shortcuts from dynamic data whose length changes between renders, which you cannot do by calling `useHotkey` in a loop.
 
-## Sequences
+## Register a sequence
 
-Pass an array of chords to register a multi-step sequence, pressed one after another:
+Pass an array of chords anywhere a hotkey is accepted to create a multi-step sequence, pressed one key after another:
 
 ```tsx
 useHotkey(['G', 'G'], () => scrollToTop())
 ```
 
-By default, each step must follow the previous one within 1 second. `useHotkeys` accepts chords and sequences in the same array:
+By default, the user has 1 second between steps. `useHotkeys` accepts chords and sequences in the same array:
 
 ```tsx
 useHotkeys([
@@ -62,9 +62,9 @@ useHotkeys([
 ])
 ```
 
-## Show the shortcut
+## Show shortcuts in your UI
 
-Format a shortcut for buttons, menus, or tooltips with `useFormatForDisplay`. Passing the same binding you register guarantees the label always stays in sync:
+Keep your UI labels in sync with your registered shortcuts by passing the same binding to `useFormatForDisplay`:
 
 ```tsx
 import { useFormatForDisplay, useHotkey } from '@tanstack/preact-hotkeys'
@@ -84,15 +84,18 @@ function SaveButton() {
 }
 ```
 
-This renders `⌘ S` on macOS and `Ctrl+S` on Windows and Linux. `HotkeyChord` type-checks the string so typos fail at compile time. Use `Hotkey` if a value can also be a sequence.
+This renders `⌘ S` on macOS and `Ctrl+S` on Windows and Linux. Typing the constant as `HotkeyChord` catches typos and invalid modifier order at compile time. Use `Hotkey` if the binding can also be a sequence.
 
-In server-rendered apps like Fresh or Astro, pass the request's platform to `HotkeysProvider` so server HTML matches the client without hydration errors. See [SSR & Hydration](./guides/ssr).
+In server-rendered apps such as Fresh, Astro, or Vite SSR, pass the request's platform to `HotkeysProvider` so server HTML matches the browser on the first paint. See [SSR & Hydration](./guides/ssr).
 
-## Hotkeys follow your components
+## Control when hotkeys run
 
-Hotkeys register when the calling component mounts and unregister when it unmounts. Put each shortcut in the component it belongs to so it's only active while rendered:
+Hotkeys follow component lifecycles. Put a shortcut inside the component it belongs to so it only exists while that UI is on screen:
 
 ```tsx
+import { useState } from 'preact/hooks'
+import { useHotkey } from '@tanstack/preact-hotkeys'
+
 function App() {
   const [isOpen, setIsOpen] = useState(false)
 
@@ -112,17 +115,15 @@ function SettingsDialog({ onClose }: { onClose: () => void }) {
 }
 ```
 
-For conditions independent of mounting, pass `enabled`:
+When a component stays mounted but its shortcut should pause under certain conditions, pass `enabled`:
 
 ```tsx
 useHotkey('Mod+S', () => save(), { enabled: hasUnsavedChanges })
 ```
 
-When a whole group of shortcuts should toggle together, use a scope instead. See [Add providers and scopes](#add-providers-and-scopes-optional).
+### Limit a hotkey to one element
 
-## Element hotkeys
-
-Hotkeys listen on `document` by default. To restrict a shortcut to a single element, pass a ref as `target`:
+Hotkeys listen on `document` by default so they work regardless of focus. To limit a shortcut to a single region of the page, pass a ref as `target`:
 
 ```tsx
 import { useRef } from 'preact/hooks'
@@ -131,7 +132,7 @@ import { useHotkey } from '@tanstack/preact-hotkeys'
 function Panel() {
   const panelRef = useRef<HTMLDivElement>(null)
 
-  // Fires only while the panel (or something inside it) has focus
+  // Fires only while the panel or something inside it has focus
   useHotkey('Escape', () => closePanel(), { target: panelRef })
 
   return (
@@ -142,29 +143,13 @@ function Panel() {
 }
 ```
 
-Element hotkeys only fire while the element or a descendant has focus. Add `tabIndex={0}` if the container isn't focusable.
-
-`useRef` works when the element renders with the component. If the target mounts later, such as inside a conditionally rendered child, store it in `useState` via a callback ref instead:
-
-```tsx
-import { useState } from 'preact/hooks'
-
-function Sidebar() {
-  const [panel, setPanel] = useState<HTMLDivElement | null>(null)
-
-  useHotkey('Escape', () => closePanel(), { target: panel })
-
-  return <CollapsiblePanel panelRef={setPanel} />
-}
-```
-
-See [Elements that mount later](./guides/hotkeys#elements-that-mount-later) for details.
+An element only receives keyboard events while it or a descendant has focus, so add `tabIndex={0}` if the container is not natively focusable. If the target mounts conditionally inside a child component, see [Elements that mount later](./guides/hotkeys#elements-that-mount-later).
 
 ## Add providers and scopes (optional)
 
-Without a provider, hotkeys use the built-in defaults and belong to the `'global'` scope.
+Everything above works without a provider. Add `HotkeysProvider` when you want to change defaults across your app or group shortcuts into scopes.
 
-To change default options across your app, add `HotkeysProvider` at the root:
+To change default options globally, wrap your app at the root:
 
 ```tsx
 import { HotkeysProvider } from '@tanstack/preact-hotkeys'
@@ -178,7 +163,7 @@ function Root() {
 }
 ```
 
-Nest `HotkeysProvider` with a `scope` deeper in your tree to group shortcuts together. Marking a scope `exclusive` suspends every other scope while it's mounted, which works well for modals and confirmation dialogs:
+To turn a group of shortcuts on and off together, nest a `HotkeysProvider` with a `scope`. Adding `exclusive` suspends every other scope while that subtree is mounted, which keeps modals and confirmation dialogs from triggering background shortcuts:
 
 ```tsx
 import { HotkeysProvider, useHotkeys } from '@tanstack/preact-hotkeys'
@@ -201,35 +186,44 @@ function ConfirmDialogBody({ onConfirm, onCancel }: ConfirmDialogProps) {
 }
 ```
 
-While the dialog is open, `Enter` and `Escape` belong exclusively to it, and background shortcuts pause until it closes.
+While `ConfirmDialog` is open, `Enter` and `Escape` belong exclusively to it, and background shortcuts resume automatically when it closes.
 
 > [!NOTE]
-> Hooks read the nearest provider *above* the component calling them, so render the dialog's hotkeys inside a child of its `HotkeysProvider`.
+> Hooks read the nearest provider *above* the component calling them, so register the dialog's hotkeys inside a child of its `HotkeysProvider`.
 
-See [HotkeysProvider & Scopes](./guides/hotkeys-provider-and-scopes) for nested scope precedence and toggling scopes via `enabled`.
+See [HotkeysProvider & Scopes](./guides/hotkeys-provider-and-scopes) for nested scope precedence and toggling scopes with `enabled`.
 
-## Next steps
+## Where to go next
 
 Core guides:
 
-- [Hotkeys](./guides/hotkeys): chords and sequences, options, and element hotkeys
-- [Sequences](./guides/sequences): Vim-style multi-key shortcuts
-- [Sensible Defaults](../../guides/sensible-defaults): what hotkeys do without options, and keyboard layouts
-- [Formatting & Display](./guides/formatting-display): labels and keycaps for every platform
-- [HotkeysProvider & Scopes](./guides/hotkeys-provider-and-scopes): set default options, and turn groups of hotkeys on and off with dialogs, panes, and tabs
-- [Devtools](../../devtools): inspect registered hotkeys, scopes, and held keys while you develop
+- [Hotkeys](./guides/hotkeys): chords, options, dynamic lists, targets, platform overrides, and alternates
+- [Sequences](./guides/sequences): multi-key shortcuts, timeouts, and overlapping prefixes
+- [HotkeysProvider & Scopes](./guides/hotkeys-provider-and-scopes): shared defaults and scoped shortcut groups
+- [Choosing Valid Hotkeys](./guides/choosing-valid-hotkeys): why some strings are type errors and which keys browsers reserve
+
+Sensible defaults:
+
+- [Defaults Overview](../../guides/sensible-defaults): what works out of the box and how to override it
+- [Inputs & Browser Behavior](../../guides/inputs-and-browser-defaults): text fields, native controls, and `preventDefault`
+- [Key Matching & Layouts](../../guides/key-matching-and-layouts): `Mod`, exact modifiers, physical keys, and layout fallbacks
 
 App Hotkeys & UI:
 
-- [App Hotkeys](./guides/app-hotkeys): declare hotkeys in one place and let users change them
-- [Hotkey Recording](./guides/custom-hotkey-recording): record the shortcut a user presses
-- [Cheat Sheets](./guides/cheat-sheet-ui-helpers): list your shortcuts in a help dialog
-- [Hotkey Hints](./guides/hotkey-hints): show a button's shortcut while the user holds its modifiers
-- [Held Keys](./guides/held-key-state-helpers): show which keys are held
+- [App (Global) Hotkeys](./guides/app-hotkeys): declare shortcuts in one place across routes
+- [Custom (User) Hotkeys](./guides/custom-hotkeys): let users rebind, reset, and persist custom shortcuts
+- [Hotkey Recording](./guides/custom-hotkey-recording): let users record custom shortcuts by pressing keys
+- [Formatting & Display](./guides/formatting-display): platform labels, keycaps, RTL pages, and `aria-keyshortcuts`
+- [Cheat Sheets & Command Palettes](./guides/cheat-sheet-ui-helpers): list shortcuts and trigger actions from a palette
+- [Hotkey Hints](./guides/hotkey-hints): reveal shortcut badges while holding a modifier
+- [Held Keys](./guides/held-key-state-helpers) & [Lock Keys](./guides/key-lock-state): track live key and lock state
+- [Accessibility](./guides/accessibility): screen readers and WCAG 2.1.4 compliance
 
 Advanced & Integration:
 
-- [SSR & Hydration](./guides/ssr): server-render platform labels and pass app hotkeys from Server Components
+- [SSR & Hydration](./guides/ssr): server-render platform labels in Fresh, Astro, and Vite SSR
 - [Keyboard Layouts](./guides/keyboard-layouts): type-check keys from international layouts
-- [Testing](./guides/testing): reset singleton state and fix the target platform in unit tests
-- [Hotkey Manager](./guides/hotkey-manager): register and inspect hotkeys outside components
+- [Testing](./guides/testing): reset singletons, pin platforms, and test lock keys
+- [Hotkey Manager](./guides/hotkey-manager): register hotkeys and use core utilities outside Preact
+- [UI Libraries & Overlays](../../guides/ui-libraries-and-overlays): coordinate with Radix, shadcn/ui, MUI, and editors
+- [Devtools](../../devtools): inspect registered hotkeys, scopes, and held keys live

@@ -1,18 +1,18 @@
 ---
 title: Track Held Keys and Modifier State in Vue
 id: held-key-state-helpers
-description: Track which keys are held down in Vue, tell left and right modifiers apart, and change your UI while a key is held.
+description: Track which keys are currently held down in Vue, distinguish left and right modifiers, and read held key state inside event handlers without extra updates.
 redirect_from:
   - framework/vue/guides/key-state-tracking
 ---
 
-These composables track which keys the user is currently holding down. They're optional UI helpers for displaying live key indicators or swapping button labels while `Shift` is held. To reveal shortcut hints when a modifier is held, see [Hotkey Hints](./hotkey-hints).
+Held-key composables let your UI react while the user holds keys down, such as swapping a button from "Move to trash" to "Delete permanently" while `Shift` is held, or rendering a live key display. To reveal shortcut badges while holding a modifier, see [Hotkey Hints](./hotkey-hints).
 
-Each composable returns a ref, which templates unwrap for you.
+Each composable returns a readonly ref, which templates unwrap automatically.
 
-## Show which keys are held
+## Show all held keys
 
-`useHeldKeys()` returns currently held keys in press order, such as `['Control', 'Shift', 'A']`:
+`useHeldKeys()` returns every currently held key in press order (for example, `['Control', 'Shift', 'A']`):
 
 ```vue
 <script setup lang="ts">
@@ -28,24 +28,26 @@ const heldKeys = useHeldKeys()
 </template>
 ```
 
-To format held keys consistently (`Shift` to `⇧` on macOS, `Escape` to `Esc`), pass `{ key }` to the function from `useFormatForDisplay`. Wrapping in `{ key }` accepts raw browser key names outside the strict `Key` type.
+To format held keys with platform labels (`Shift` to `⇧` on macOS, `Escape` to `Esc`), wrap each raw key string as `{ key }` when passing it to `formatForDisplay`.
 
-## Check whether a key is held
+## React to a single key
 
-`useKeyHold` returns whether one key is held. It updates only when that key is pressed or released, and accepts a ref or getter for a key that changes:
+When a component only cares about one key, call `useKeyHold(key)`. It returns a `ComputedRef<boolean>` that updates only when that key's state changes, and also accepts a ref or getter:
 
 ```vue
 <script setup lang="ts">
 import { useKeyHold } from '@tanstack/vue-hotkeys'
 
-const props = defineProps<{ file: File }>()
+defineProps<{ file: File }>()
 const isShiftHeld = useKeyHold('Shift')
 </script>
 
 <template>
   <div>
     <span>{{ file.name }}</span>
-    <button v-if="isShiftHeld" @click="permanentlyDelete(file)">Delete permanently</button>
+    <button v-if="isShiftHeld" @click="permanentlyDelete(file)">
+      Delete permanently
+    </button>
     <button v-else @click="moveToTrash(file)">Move to trash</button>
   </div>
 </template>
@@ -53,9 +55,9 @@ const isShiftHeld = useKeyHold('Shift')
 
 Letters match case-insensitively (`'a'` and `'A'` are identical), while named keys are case-sensitive (`'Shift'`, `'Escape'`).
 
-## Tell left and right modifiers apart
+## Distinguish left and right modifiers
 
-`useHeldKeyCodes` maps each held key to the physical key that's down, from `event.code`:
+`useHeldKeyCodes()` maps each held key name to its physical `event.code`, letting you tell `ShiftLeft` apart from `ShiftRight`:
 
 ```vue
 <script setup lang="ts">
@@ -69,9 +71,9 @@ const heldCodes = useHeldKeyCodes() // e.g. { Shift: 'ShiftLeft', Control: 'Cont
 </template>
 ```
 
-## Read held keys in an event handler
+## Read held keys without subscribing to updates
 
-To inspect held keys inside a click or canvas handler without tracking them, read the shared tracker from `getKeyStateTracker()`:
+Inside click or canvas handlers where you only need to check key state at the moment of the event, read the shared tracker from `getKeyStateTracker()`:
 
 ```vue
 <script setup lang="ts">
@@ -91,28 +93,18 @@ function onClick() {
 </template>
 ```
 
-- Call `getKeyStateTracker()` in `setup` so it starts listening before the user holds any keys.
-- The tracker also exposes `getHeldKeys()` and `areAllKeysHeld(keys)`. Never destroy the shared tracker when a component unmounts, because every helper shares the same instance.
-- For mouse or wheel handlers, `event.shiftKey`, `altKey`, `metaKey`, and `ctrlKey` already exist on the event. Browsers also set `ctrlKey` during trackpad pinch gestures, so it doesn't always mean Control is held.
+Call `getKeyStateTracker()` during `setup` so it starts listening before the user holds a key. The tracker also provides `getHeldKeys()` and `areAllKeysHeld(keys)`. Never destroy the shared tracker on unmount, because all held-key composables share the same instance. For simple modifier checks in mouse or wheel events, the native event's `shiftKey`, `altKey`, `metaKey`, and `ctrlKey` properties are already available.
 
-Held keys reset automatically when the window loses focus, so a key released after switching apps never stays stuck. See [Held keys reset when the window loses focus](../../../guides/sensible-defaults.md#held-keys-reset-when-the-window-loses-focus).
+## Automatic stuck-key protection
 
-See the [useHeldKeys example](../examples/useHeldKeys) and the [useKeyHold example](../examples/useKeyhold).
+Browsers frequently drop `keyup` events when focus leaves the page or when OS shortcuts run. TanStack Hotkeys guards against stuck held keys automatically:
 
-## Lock keys
+- **Focus loss and context menus:** switching apps (`Command+Tab`), hiding the tab, or opening a native context menu clears held state. Custom context menus that call `preventDefault()` on `contextmenu` keep held state intact.
+- **macOS `Command` release:** releasing `Command` on macOS clears other held keys, because macOS swallows `keyup` events for keys released while `Command` is down.
+- **Swallowed modifier keyups:** OS shortcuts that steal a `keyup` without blurring the window (such as macOS `Cmd+Shift+4` screenshots) resync on the next keyboard or mouse event.
 
-Caps Lock, Num Lock, and Scroll Lock toggle instead of being held. `useKeyHold('CapsLock').value` is `true` only while the key is down, not while Caps Lock is on. To read whether a lock is on, use `useKeyLockState`:
+## Need Caps Lock or Num Lock?
 
-```vue
-<script setup lang="ts">
-import { useKeyLockState } from '@tanstack/vue-hotkeys'
+Lock keys toggle on and off rather than staying physically held, so `useKeyHold('CapsLock').value` is only `true` while the key is pressed down. To check whether Caps Lock, Num Lock, or Scroll Lock is active, see [Lock Keys](./key-lock-state).
 
-const capsLock = useKeyLockState('CapsLock') // value: true, false, or null
-</script>
-
-<template>
-  <span role="status">{{ capsLock ? 'Caps Lock is on' : '' }}</span>
-</template>
-```
-
-The value is `null` until the browser reports the lock. See [Read lock key state](./key-lock-state) for when that happens and which browsers report each lock.
+See the [useHeldKeys example](../examples/useHeldKeys) and [useKeyHold example](../examples/useKeyhold).
