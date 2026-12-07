@@ -2,10 +2,11 @@ cleanupUnusedCatalogs: true
 linkWorkspacePackages: true
 preferWorkspacePackages: true
 blockExoticSubdeps: true
+# ember-modifier stays on 4.2.2: 4.3.0 has no npm provenance, unlike 4.2.2, so
+# this policy blocks it.
 trustPolicy: 'no-downgrade'
 trustPolicyExclude:
   - 'chokidar@4.0.3' # Socket score 99; popular, healthy cadence.
-  - 'express-rate-limit@8.3.0' # Socket score 100; popular, healthy cadence.
   - 'semver@5.7.2' # Socket score 100; popular npm-maintained legacy release.
   - 'semver@6.3.1' # Socket score 100; popular npm-maintained latest-6 release.
   - 'ua-parser-js@0.7.41' # Socket score 100; popular, healthy cadence.

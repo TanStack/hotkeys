@@ -1,7 +1,4 @@
 import { mount, tick, unmount } from 'svelte'
-// An app's own components import this, which sets up Svelte's DOM operations.
-// The devtools-utils panel is precompiled without it, so nothing else here would.
-import 'svelte/internal/init-operations'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { HotkeysDevtoolsPanel } from '../src/SvelteHotkeysDevtools'
 import {
@@ -9,6 +6,7 @@ import {
   hotkeysDevtoolsNoOpPlugin,
 } from '../src/noop'
 import { hotkeysDevtoolsPlugin } from '../src/plugin'
+import PanelHarness from './PanelHarness.svelte'
 import { createPanelProps } from './panel-state.svelte'
 
 const core = vi.hoisted(() => ({ mount: vi.fn(), unmount: vi.fn() }))
@@ -37,7 +35,10 @@ afterEach(async () => {
 })
 
 it('mounts a standalone panel with defaults and disposes it', async () => {
-  panel = mount(HotkeysDevtoolsPanel, { target: host })
+  panel = mount(PanelHarness, {
+    target: host,
+    props: { panel: HotkeysDevtoolsPanel },
+  })
   await tick()
   expect(core.mount).toHaveBeenCalledOnce()
   expect(core.mount.mock.calls[0]![0]).toBe(host.querySelector('div'))
@@ -53,9 +54,12 @@ it('mounts a standalone panel with defaults and disposes it', async () => {
 it('preserves props supplied by the dock', async () => {
   const plugin = hotkeysDevtoolsPlugin()
   expect(plugin.name).toBe('TanStack Hotkeys')
-  panel = mount(plugin.component, {
+  panel = mount(PanelHarness, {
     target: host,
-    props: { theme: 'light', devtoolsOpen: false },
+    props: {
+      panel: plugin.component,
+      panelProps: { theme: 'light', devtoolsOpen: false },
+    },
   })
   await tick()
   expect(core.mount.mock.calls[0]![1]).toMatchObject({
@@ -66,7 +70,10 @@ it('preserves props supplied by the dock', async () => {
 
 it('keeps live props readable by the mounted core without remounting', async () => {
   const props = createPanelProps()
-  panel = mount(HotkeysDevtoolsPanel, { target: host, props })
+  panel = mount(PanelHarness, {
+    target: host,
+    props: { panel: HotkeysDevtoolsPanel, panelProps: props },
+  })
   await tick()
   const mountedProps = core.mount.mock.calls[0]![1]
   props.theme = 'light'
@@ -113,14 +120,12 @@ it('keeps the explicit production entry functional in production', async () => {
   vi.stubEnv('NODE_ENV', 'production')
   // resetModules reloads Svelte too; mount with the same runtime as this entry.
   const runtime = await import('svelte')
-  await import('svelte/internal/init-operations')
+  const { default: Harness } = await import('./PanelHarness.svelte')
   const entry = await import('../src/production')
-  const productionPanel = runtime.mount(
-    entry.hotkeysDevtoolsPlugin().component,
-    {
-      target: host,
-    },
-  )
+  const productionPanel = runtime.mount(Harness, {
+    target: host,
+    props: { panel: entry.hotkeysDevtoolsPlugin().component },
+  })
   await runtime.tick()
   expect(core.mount).toHaveBeenCalledOnce()
   await runtime.unmount(productionPanel)

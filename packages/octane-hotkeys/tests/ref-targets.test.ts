@@ -1,7 +1,5 @@
 import { HotkeyManager, getHotkeyManager } from '@tanstack/hotkeys'
 import { createRoot, flushSync } from 'octane'
-// Octane 0.31 moved these test helpers out of the public entry
-import { delegateEvents } from 'octane/internal/client'
 import { afterEach, beforeEach, expect, it } from 'vitest'
 import {
   AncestorRefFixture,
@@ -11,7 +9,6 @@ import {
 import { flush } from './utils'
 import type { Root } from 'octane'
 
-delegateEvents(['click'])
 let root: Root
 let container: HTMLDivElement
 

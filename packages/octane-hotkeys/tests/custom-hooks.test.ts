@@ -1,9 +1,8 @@
 import { HotkeyManager } from '@tanstack/hotkeys'
 import { createRoot, flushSync } from 'octane'
-// Octane 0.31 moved these test helpers out of the public entry
-import { drainPassiveEffects } from 'octane/internal/client'
 import { afterEach, expect, it } from 'vitest'
 import { CustomHooksFixture, customHookLog } from './custom-hooks/fixture.tsrx'
+import { flush } from './utils'
 
 afterEach(() => {
   HotkeyManager.resetInstance()
@@ -16,7 +15,7 @@ it('keeps every hotkey in custom hooks from compiled modules', () => {
   document.body.append(container)
   const root = createRoot(container)
   flushSync(() => root.render(CustomHooksFixture))
-  drainPassiveEffects()
+  flush()
 
   for (const key of 'ghijkl') {
     document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
