@@ -67,7 +67,7 @@
       "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md Pitfalls"]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "759ed5700a66d9733b5101484bd5b1d69412e2c3922865f9644fe0518be159e9",
+      "fingerprint": "b83a4fb60beae18438af1d2bdc34f06687348795e104972efa61be34770ce8d0",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "475000f686c492f8c638ec27f205d98c5b2d6415bb4e9ec57fc7ee5e81e3baa2",
@@ -75,7 +75,7 @@
         "docs/framework/react/guides/custom-hotkeys.md": "9c2a2cd0b3eea9cafaa3dc5672b59638039d342e8ad5b753b7fe2953723c953f",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "79b3e835565c5ca4921814d57dbe8be6968015665d08c79cb8838010586e3742",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "9faeef79a2f46a743c243ad9c42ed5a1afa4fb5c3860c2bd455552bea1544b08",
-        "packages/hotkeys/src/app-hotkeys.ts": "903b6e8ca42541d4f9f6159a483d4eacd44b48562a6949e954fa4546c71f7ed2",
+        "packages/hotkeys/src/app-hotkeys.ts": "88fd10d3ae8ce075aadfebaccb3b0b60ebcd8bd44a912118460797715e3fc0c6",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
         "packages/hotkeys/src/hotkey-recorder.ts": "55c0e764812a4dd3907c915939904613fc3b7b66d967e09e5bedb754b143056a",
         "packages/react-hotkeys/tests/skills/shortcut-settings/fixture.tsx": "ecc6155241ebccca4ef4cd76e8925b3abeec73e9d88e6906bdf70e4c604788aa",
@@ -87,15 +87,13 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "2968dade6749f70383236b870f50fa2a24a0f1d7",
-      "outcome": "updated",
-      "reason": "The findAppHotkeyConflicts rule stays accurate after review fixes (platform dedupe, keyless hotkeys skipped, doc wording).",
-      "evidence": [
-        "packages/hotkeys/src/app-hotkeys.ts findAppHotkeyConflicts; packages/hotkeys/tests/app-hotkey-conflicts.test.ts"
-      ]
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "outcome": "no-change",
+      "reason": "The findAppHotkeyConflicts rule is unchanged; the default platform list now comes from HOTKEY_PLATFORMS with the same three platforms.",
+      "evidence": ["packages/hotkeys/src/constants.ts HOTKEY_PLATFORMS"]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "f82e3bf7f180b058b2ca744b4e361c43ecd039a39bd27f8d08455cd3b5cd1853",
+      "fingerprint": "d3a864770e59d7148f5ae7f5a440695be155efe9971a00030ac0022567a05da4",
       "snapshot": {
         "docs/framework/react/guides/choosing-valid-hotkeys.md": "b114f5b5c26cb38fb57b04f0026cbc47fbe1a80b8f1ad063ea6a868f45bb9fb0",
         "docs/guides/inputs-and-browser-defaults.md": "b8e5506b2f0cf93f3641ce32960c688d5f3c6b6cdf6a9982479953d6b6903dde",
@@ -107,7 +105,7 @@
         "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "a8daa47890fb4964ea92306f383870f304cc91734e8de95f10fed118b6684597",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "ee1674286ffb04e9799d57acf5bd5603eae58bc5646f37c2f9afb5dd1ee368c1",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
-        "packages/hotkeys/src/hotkey-manager.ts": "eab1298037c60b90d58610f8123eeca2bca32533798952bd345c7ccc2fd6ee6b",
+        "packages/hotkeys/src/hotkey-manager.ts": "d7e5c5498cc2bc74fb78b2df745eb9b9ecaa3106fb6909af71c758ce6401c877",
         "packages/hotkeys/src/match.ts": "eab4841eed7a205a2c775aaf2c58fe8671a60554333eaf8d2b1e4ad4070f8d06",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "e02718b02322cfac6d9300f5e9c16f78e4e30fd025d0fd5c7fade00ae2fc019e",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx": "613a833bb6412b600925deb4009d16cfbfe7afa9a5dc0b82d1a39b8da8c0230b",
@@ -119,11 +117,11 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "f911ad74567511bb45696492320cc422f85d35ad58dd61c8b6a85339cd1f17e2",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "db4fef23ca72bab4e93a7210651923b99d8ef2f65eea8679a127bf800f547718"
       },
-      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
-      "outcome": "updated",
-      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "outcome": "no-change",
+      "reason": "The skill does not cover normalizeHotkey signatures or internal constants. Return types are unchanged; only the error for an invalid argument changed.",
       "evidence": [
-        "Changed: packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
+        "packages/hotkeys/src/parse.ts normalizeHotkey; packages/hotkeys/tests/parse.test.ts"
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
@@ -283,7 +281,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "8339a0231509fd04dd7a71159a7387087d0bc8d4f8731eef7ceefc7312815ff6",
+      "fingerprint": "c48eedb165317d32ab385732ce3446b86fe78845ad17ece80bc08cc47390cb2d",
       "snapshot": {
         "_artifacts/domain_map.yaml": "22fa671dde9a5af5702a892f5699f1888c95d46b1b63ce126a6d5da2bb10572e",
         "_artifacts/skill_spec.md": "81ac44d448eceb1c40f5e42ecd59957c30214ca878a7a6b5116e0310e7cfa414",
@@ -352,9 +350,9 @@
         "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "a8daa47890fb4964ea92306f383870f304cc91734e8de95f10fed118b6684597",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "ee1674286ffb04e9799d57acf5bd5603eae58bc5646f37c2f9afb5dd1ee368c1",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
-        "packages/hotkeys/src/app-hotkeys.ts": "903b6e8ca42541d4f9f6159a483d4eacd44b48562a6949e954fa4546c71f7ed2",
+        "packages/hotkeys/src/app-hotkeys.ts": "88fd10d3ae8ce075aadfebaccb3b0b60ebcd8bd44a912118460797715e3fc0c6",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
-        "packages/hotkeys/src/hotkey-manager.ts": "eab1298037c60b90d58610f8123eeca2bca32533798952bd345c7ccc2fd6ee6b",
+        "packages/hotkeys/src/hotkey-manager.ts": "d7e5c5498cc2bc74fb78b2df745eb9b9ecaa3106fb6909af71c758ce6401c877",
         "packages/hotkeys/src/hotkey-recorder.ts": "55c0e764812a4dd3907c915939904613fc3b7b66d967e09e5bedb754b143056a",
         "packages/hotkeys/src/match.ts": "eab4841eed7a205a2c775aaf2c58fe8671a60554333eaf8d2b1e4ad4070f8d06",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "c528592de160d99297da60429680bcf7b53fbd65174e4e040df41931fc650aca",
@@ -422,10 +420,10 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "a13098446c305723d0e7fc87ae5d905939bcd5a6710cdd89a1fcfc8acffa3063"
       },
-      "head": "2968dade6749f70383236b870f50fa2a24a0f1d7",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
       "reason": "No skill added, removed, or split.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "evidence": ["packages/hotkeys/skills"]
     },
     "source:.changeset/intent-skills.md": {
       "fingerprint": "a3f3a7466ee28fed505a518e9cd18cfda96a2282d207d73317b00d60b4430f62",
@@ -688,25 +686,27 @@
       ]
     },
     "source:docs/reference/classes/HotkeyManager.md": {
-      "fingerprint": "27710e218b1af19014a82c0ff09ba11816f10bda0e74aea6a713204f046aa01a",
+      "fingerprint": "545a37c3501efeaf036094af0d5e8cddd1b8ca7b97aa04f34f07deb087be7b81",
       "snapshot": {
-        "docs/reference/classes/HotkeyManager.md": "e2add7f1d8295928652ac615eb8714796e9c1d6bb168c62b808f1f603f526cf8"
+        "docs/reference/classes/HotkeyManager.md": "84a98a1155d68cf3770a754eb51fe1f9ee45e4bcc7dd6aa3c415eaeefb2784ec"
       },
-      "head": "b4f356afeba8dd177c4a225551c42b6b4f7999e2",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
-      "evidence": ["Changed files: docs/reference/classes/HotkeyManager.md"]
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "outcome": "no-change",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/functions/getHotkeyManager.md": {
-      "fingerprint": "afa78a1d3b5472ce9e8c37317e43691ed4f2ff6063f51c92c6bb2ff8323c44e3",
+      "fingerprint": "533cbeb9d854601541cf00e784a9f7f26486d1238d8502557d255cd67f2c0f03",
       "snapshot": {
-        "docs/reference/functions/getHotkeyManager.md": "4e86bedab5588ee91da9af0db56f6b0f8ed97d6f69b9f34cea0167b615811947"
+        "docs/reference/functions/getHotkeyManager.md": "87ee405b6f76b02982bf25a9887f912fecd7d6fde4f43c1c85d9f7ad3a84d7ed"
       },
-      "head": "b4f356afeba8dd177c4a225551c42b6b4f7999e2",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "outcome": "no-change",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
       "evidence": [
-        "Changed files: docs/reference/functions/getHotkeyManager.md"
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
       ]
     },
     "source:examples/alpine/kitchen-sink/index.html": {
@@ -1267,15 +1267,15 @@
       ]
     },
     "source:docs/reference/interfaces/ActivateHotkeyScopeOptions.md": {
-      "fingerprint": "144b74560d924f315c5e2cc25b4fe376b6e340654da51c873468e81e96f83f07",
+      "fingerprint": "946c1f6ae95d89d1c82ff16c6c75881ca57e3626ba4e244a522ba1ecf53bb702",
       "snapshot": {
-        "docs/reference/interfaces/ActivateHotkeyScopeOptions.md": "3b5fda2620808f498b8b85f60a3ccac03a0cb86317574d3d2847cbc02f6768b9"
+        "docs/reference/interfaces/ActivateHotkeyScopeOptions.md": "1f4a04cd7be573ef48dd8cc7dd446d25667b3a60ebeb56092241bb2e7dbe3315"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "outcome": "no-change",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
       "evidence": [
-        "Changed files: docs/reference/interfaces/ActivateHotkeyScopeOptions.md"
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
       ]
     },
     "source:docs/reference/interfaces/HotkeyChordOptions.md": {
@@ -1337,15 +1337,15 @@
       ]
     },
     "source:docs/reference/interfaces/HotkeyScopesState.md": {
-      "fingerprint": "b56fd2aa124352a3b19f446bef437a359d2a86951b737e1bc2836428c9848b77",
+      "fingerprint": "0f25ff241b7aadb549af6ae34c38f2209f0c8f380e735752cf217fa2dc2f4228",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyScopesState.md": "ec523fa014869ad174ca1d413d189666e03907434b448997ae89766a9a26e805"
+        "docs/reference/interfaces/HotkeyScopesState.md": "90c9c91ebbad9a7019a70a6a06c29fc7656fbdb2bd385f70cf6a017451529cdf"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "outcome": "no-change",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
       "evidence": [
-        "Changed files: docs/reference/interfaces/HotkeyScopesState.md"
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
       ]
     },
     "source:docs/reference/interfaces/HotkeySequenceOptions.md": {
@@ -2049,14 +2049,16 @@
       "evidence": ["Changed files: docs/framework/vue/reference/index.md"]
     },
     "source:docs/reference/index.md": {
-      "fingerprint": "884b120bd6895a0d03aa083f4995559c9003afc28b7bade41383af87472ff9e9",
+      "fingerprint": "08c049861f66efa5bb1e946efcff3716d267666da86ec0c33a3d9df57d97b12d",
       "snapshot": {
-        "docs/reference/index.md": "bf671ff8dc32da533823d1b79256e2371356b7ba5d4142c2523dbe16f80a925e"
+        "docs/reference/index.md": "3d1c5d3f2e3c47e3bcfe597df6dc84d60b8c588c336d4d2b6a8e9a6c7d2a7d48"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/type-aliases/HotkeyRegistrationStatus.md": {
       "fingerprint": "7d9c38af4202d02aa3914a1aba3cf39e6272c466d21d69feb2e20a8bdd869101",
@@ -2378,134 +2380,160 @@
       ]
     },
     "source:docs/reference/classes/AppHotkeysStore.md": {
-      "fingerprint": "4f40200db8ab8b4c24e924d14c3aae8b1827f54af46de31803fd200201e6abcb",
+      "fingerprint": "f5058b7be10ac748258f614e962c4582b69cbbe09c49b87514dc6249e89949fe",
       "snapshot": {
-        "docs/reference/classes/AppHotkeysStore.md": "66f3c99513deebb50e0d129ebf60a9964396cc43e39493f139a32741c910593f"
+        "docs/reference/classes/AppHotkeysStore.md": "84827c0692f16c73d90dcde2c1a9efd99a544265700bb68c7798aa9ccd9a5412"
       },
-      "head": "2968dade6749f70383236b870f50fa2a24a0f1d7",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/functions/defineAppHotkeys.md": {
-      "fingerprint": "01362913e188d211b84f213b75ffc7b664cdc8d40be6abb9dd6c357736623f65",
+      "fingerprint": "7bfa10435e07bfcefe357c9c900683f6f2dc34833bd9d2ce5d7dce057fb33fe7",
       "snapshot": {
-        "docs/reference/functions/defineAppHotkeys.md": "9ab97271b1ff8b3075f9d05da5c3a47ad176097d1c0cee5add864facd020ae03"
+        "docs/reference/functions/defineAppHotkeys.md": "8a8b91782611f7679526b4e6dace8fd10a7598fdd2e7f68c2e508d9f555b567f"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/functions/getAppHotkeyRegistrationOptions.md": {
-      "fingerprint": "6ce4c2d258990c18de32a62c911953c308c604572219ec314985473e50186d6f",
+      "fingerprint": "89b6215530dfe0c22c0d1a6bd0bed891d368e29eae64e8a6ec98f02e1cc898e0",
       "snapshot": {
-        "docs/reference/functions/getAppHotkeyRegistrationOptions.md": "f90f6d37b4fc5dfe3de6e3bc5bd4d9b987df0dfb5cce15cd0dc6e22792099a8f"
+        "docs/reference/functions/getAppHotkeyRegistrationOptions.md": "c9f3abcd6440c7452f52e4372ba2ac11c925af0f7fe519e2be2fbe321c0e5814"
       },
-      "head": "2968dade6749f70383236b870f50fa2a24a0f1d7",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/functions/isAppHotkey.md": {
-      "fingerprint": "7979c04f75f08ae749a4a79a30069c84fac3b3625bd00fcafb4eae4eda9942b6",
+      "fingerprint": "651524d07cc472cf0d497a0c5391fdd296d45071c86846846943672d63976dcb",
       "snapshot": {
-        "docs/reference/functions/isAppHotkey.md": "76be28ca3accd72d288b89d4ae04b8140cbb7b19c9cf2e6b7297f7d39bc5ba71"
+        "docs/reference/functions/isAppHotkey.md": "a586a72f9eab37de25b727126aabc350030a56a59eb8836c4a73a0c95d6b6592"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/functions/isCustomHotkey.md": {
-      "fingerprint": "4b6ed45bee566be3cf054da4c6e64aa81414dd4eb3d629a937fe583194b02d0c",
+      "fingerprint": "2fa4f3432eaf276c1f6bac3d003863953377dac0325c02d8e37002ef60fd196b",
       "snapshot": {
-        "docs/reference/functions/isCustomHotkey.md": "9249991247459dc222e42f7e1ffd1f88b6fbaad5160956803c8257f757a7a38c"
+        "docs/reference/functions/isCustomHotkey.md": "99f90d0d7f58d4cd31264c127049221e4f4b6d807cddcbe09ee81b18bc8eec67"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/functions/provideAppHotkeys.md": {
-      "fingerprint": "103b73c1ffa660a86580bff16aa2e1ee407bd4baa4752a8f8b87c47dfb856f94",
+      "fingerprint": "46efd6302754ebc8e67595d920c3f995880a25dee4880cd66a6572c0712819d7",
       "snapshot": {
-        "docs/reference/functions/provideAppHotkeys.md": "27edff505879f479de2387c9dc8478d2b9266dea0ac0f34954f4863efc7110e6"
+        "docs/reference/functions/provideAppHotkeys.md": "53b8af6b1a3acf9be5d583eeafd34e90306210c626c71d54f4bb4ff3b1195375"
       },
-      "head": "2968dade6749f70383236b870f50fa2a24a0f1d7",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/functions/publishAppHotkeysStore.md": {
-      "fingerprint": "0fb24c1b013a985b2ea8f93de898052097966fd78d5bc49f527d22aea628a2e8",
+      "fingerprint": "ff4bc0afdff9a98893000118cbe9668a3a365a7256b76cfd991bea7dd754fd3e",
       "snapshot": {
-        "docs/reference/functions/publishAppHotkeysStore.md": "6a03dc9862683d4c4b872e8ce06ac94aad0ea76fbcb1f509df4ecc86f9b896b6"
+        "docs/reference/functions/publishAppHotkeysStore.md": "420860d9ea6f48adfc1db1bb3b4764e5d7b4c3e1c5579922ff2a77de6f5d1d61"
       },
-      "head": "2968dade6749f70383236b870f50fa2a24a0f1d7",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/functions/resolveAppHotkey.md": {
-      "fingerprint": "0749650fd551123b20768ae7f3bb67e41b3135e0c1182f4ccf3d12ba2e9400fe",
+      "fingerprint": "0d2dc406898168f1451fdedc0b1bed63783d326b6ed53f4575d1724ee1d20f0f",
       "snapshot": {
-        "docs/reference/functions/resolveAppHotkey.md": "732e7f64180a4d0fd1b06268cc906fb7f7dbc2a4df2c818c61789a4bd29300d8"
+        "docs/reference/functions/resolveAppHotkey.md": "8599a44354ea0272f2443a0d0b90b08ee4e9236019314baca2eef9ea0413ab4b"
       },
-      "head": "2968dade6749f70383236b870f50fa2a24a0f1d7",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/interfaces/AppHotkey.md": {
-      "fingerprint": "b2e0d2d6aceaa1b2d3a57644177b9dbe6ee8fb3f415709f6f6fd1d02ff171830",
+      "fingerprint": "091b3d24f20f70806aec8bb61c825dc2425350726c1420d6c4312e5da44958a8",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkey.md": "6bec876070834aa42a36b70c416125a3b8dc22ebb58234dafdc4809cc36f8c3e"
+        "docs/reference/interfaces/AppHotkey.md": "a267ca0f2810716210f8b3d214386018e150f0eb55752cefde19025740e34f34"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/interfaces/AppHotkeyInput.md": {
-      "fingerprint": "fd627622e7cd4ba973549fae34e7ef467b0da224d2e1834b6ada66eead4a6dd4",
+      "fingerprint": "ef8b202b980dc9e0e96bb0ca220c578c35e68af3a6a7d0afb1af516b4907653d",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeyInput.md": "b58daa637ec643b507cdbd342bb63b1cf2eebc3aa37e9c252abbd8086d286ded"
+        "docs/reference/interfaces/AppHotkeyInput.md": "882792ca7b208875cb7a81e02eacf46baf0a67555e5d2e249cd219286a225fce"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/interfaces/AppHotkeyListItem.md": {
-      "fingerprint": "eb53fbfe973483ecdd8d0656d616b34ae4884ecba2a8a42ff464ded9b9801fb9",
+      "fingerprint": "d752cf7731c7f257fcc3125762af95d9c2bdcd1cf3816ebaf3397efe4d2477ee",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeyListItem.md": "a1259f83e8cc65d24539ccdb5c173beffbbc5885b1b75828f4b28a51a858d963"
+        "docs/reference/interfaces/AppHotkeyListItem.md": "0bf8231999d0fa69f0e070325d300871ccb44ef698cb5aa33169998036b5c722"
       },
-      "head": "2968dade6749f70383236b870f50fa2a24a0f1d7",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/interfaces/AppHotkeysState.md": {
-      "fingerprint": "dba24e1834e876af6b9ccc54fa4deac2b78e63c52cf31e5e34658e270c9f5ed7",
+      "fingerprint": "2d6407972dd7c3d709e973b513d1acd2fd9908e8198ce8e62dc08c71608726cb",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeysState.md": "c643c0cc59bda6e1d14d26465584a5ab7c4bd7402b9c0499fdd62376c2519939"
+        "docs/reference/interfaces/AppHotkeysState.md": "2384e06adb2c0579a6bb7e5697e2a78aaa239e805be6800644d6f216bc5f5824"
       },
-      "head": "2968dade6749f70383236b870f50fa2a24a0f1d7",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/interfaces/AppHotkeysStoreOptions.md": {
-      "fingerprint": "981796a8f8a630b522318ebca35145bae89e2fda42ad0a49872ec4ab6b60e3d2",
+      "fingerprint": "70f188b6ab6aa98bfde9ea81b11edb2a66e98d1b567bde674271a74443d0f082",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeysStoreOptions.md": "bf2334bb5fe8882a83191ca8e6e5215aafea6c69c054e7eb63977ba513480e1d"
+        "docs/reference/interfaces/AppHotkeysStoreOptions.md": "92b8b452b0642d785b7b786fbe0f144c1649bbe44b67d58a62f7f6c2dcea1e6b"
       },
-      "head": "2968dade6749f70383236b870f50fa2a24a0f1d7",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/interfaces/Register.md": {
       "fingerprint": "e8327baf0e0d43563d5bcf3deffdf934f959ecda36e1e47d24ea1121cf7d8e84",
@@ -2518,104 +2546,124 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/type-aliases/AppHotkeyChordOptions.md": {
-      "fingerprint": "648930b16fc627daf26cf3b183d353a1e96f3e4dd9456c26731062308d94fb86",
+      "fingerprint": "2ce0ebdfec57fa2c012cd9518a4a2cb696465a37947d2cf4cdc6a14b8e342e6a",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyChordOptions.md": "baa4f7668e59462d976dc90e61c066d9484e5c20068bd879c1d5a1a5292aedff"
+        "docs/reference/type-aliases/AppHotkeyChordOptions.md": "bef336c2306c2c374be83bca16474b95098dd3b1f625c59c05f44e7ea08898f9"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/type-aliases/AppHotkeyDefaultKind.md": {
-      "fingerprint": "833f058376cb0a4e63712dbbb97612e4fa0319bc9b45192be112c086b8f5c4fe",
+      "fingerprint": "447376e973030ccee8135ccb1675f64c821ea54e14c7b67da6eb2f7e26966146",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyDefaultKind.md": "6ca3c5c62caeb92bcc2b6f6edf360b1c647b618134d791160628d51738af697d"
+        "docs/reference/type-aliases/AppHotkeyDefaultKind.md": "4c808a8c57d1b67506b70445942ce2be64a3cc741716134b76b3839758951c77"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/type-aliases/AppHotkeyId.md": {
-      "fingerprint": "6a579de4f8e1adf1792deb99d071ba1fdd46b2674e85fa90575407d2aafbe74b",
+      "fingerprint": "50a1b999488e3a57d467aa900be0ff5eb80fbcc0605f27566b1421711c92dd0b",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyId.md": "030e413866edf2c96c3b9f814361c672b614fab0ced27bd412f758ba72ac6696"
+        "docs/reference/type-aliases/AppHotkeyId.md": "bd2bc2482653083c169c3be326cb918a67892a8ebb7eaf6d242d63d4b577aca2"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/type-aliases/AppHotkeyOptions.md": {
-      "fingerprint": "45c5531ce8b9960200b3489aeb61fe4ce798d34432091461e25968be9b1caefe",
+      "fingerprint": "b6e9c99a9a74c9a32dc2e1c79a9d11dfbc14629fa274fb5a7e17d890d3cf5587",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyOptions.md": "831152ea2b294453428ea404616ff44b7f9a836e7b69777bac08258e9a29a206"
+        "docs/reference/type-aliases/AppHotkeyOptions.md": "3ccf5081cc8a3c5f6fd9ab1a44527fe3117f657d2d2e1d528e8045694a193ab6"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/type-aliases/AppHotkeySequenceOptions.md": {
-      "fingerprint": "5950ebdd0c976b26d562ebe8ba923ced9831ad693170d46a409a4b73a82385f7",
+      "fingerprint": "1191f41cd7228b343c18b429c3ab13297ad0c41d11faec99fd15df62c3bad2ba",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeySequenceOptions.md": "39c865e912cb239fe24bc14086548ec64786c0ec213f9596d29a4d4ae174ae18"
+        "docs/reference/type-aliases/AppHotkeySequenceOptions.md": "1bafaadf10a8edccd5d7bc333c4f9221a5afbf9514e119322fc142407cc3e740"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/type-aliases/AppHotkeyStatus.md": {
-      "fingerprint": "e641c443f85657317488b54e7b042c2877f539442442c9dd4b54b5f894657d38",
+      "fingerprint": "d27abedfe68d220eaa822d5a6da7e13659ff0447f424bc472ff1d4162e240210",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyStatus.md": "c8a78684e46ebfc0aa1befe7117ac0927c8e5b78567e65682b8449c4a0d1449b"
+        "docs/reference/type-aliases/AppHotkeyStatus.md": "d1b2726dde843b31ab062e31815b8717d79e714157e2d2c549732a11a84f24b1"
       },
-      "head": "2968dade6749f70383236b870f50fa2a24a0f1d7",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/type-aliases/AppHotkeys.md": {
-      "fingerprint": "0e92ebecc0730dc30da91685c9c370eabaa5e33fedf429ec93ead5882e3c6c42",
+      "fingerprint": "dd33ed91f4b30ddfba64a5898d3f7ca8bbfaddeefb8b1a2e7a073671e60525a0",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeys.md": "00dda75a7a5ef679e9885a24b123bd5d02e964ea57838beefa08bd679e31c236"
+        "docs/reference/type-aliases/AppHotkeys.md": "851ad471cef46e443044f5e6f5b535bf3cf9601f3a0651a718b4919f64726a27"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/type-aliases/CustomHotkeys.md": {
-      "fingerprint": "04b254edb181b8edb929f9bc33d5828f115d33451111f6fd8be7302001adbbd2",
+      "fingerprint": "efd3ad74b1ea2de8e7218ec081679697ae128e3d66424d4bbf1b1020889f89d8",
       "snapshot": {
-        "docs/reference/type-aliases/CustomHotkeys.md": "0f5416fef59c74bc33d180aaaf64da6f9a24a3eb8ce7e600644c1b73b912b685"
+        "docs/reference/type-aliases/CustomHotkeys.md": "6718ef11f8cc7ac215a3b7e58f14b22278fbe91d564ba319090691d027f6c4c0"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/type-aliases/DefinedAppHotkeys.md": {
-      "fingerprint": "404efb682d7fec4a210873a34f3c0253cc28f2a86a3cb6ed36b3d686bf17253d",
+      "fingerprint": "4a613b4e69d6e37d382f3632f0b045c724909fefeb4dd58b7e7e85562f1001a0",
       "snapshot": {
-        "docs/reference/type-aliases/DefinedAppHotkeys.md": "c1ed563feb2b0045cf5ad481d1bb7309d39a7f83736a8932d83e7c593ae3fb1b"
+        "docs/reference/type-aliases/DefinedAppHotkeys.md": "da32ce57045282de17467a701bf88b49b289f8058003f8469cd3e11b425a8237"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/type-aliases/RegisteredAppHotkeys.md": {
-      "fingerprint": "3dd85bb5f0a274d2231e18a522936c1eee471b63c058d2347bc59521200b57f5",
+      "fingerprint": "a0c419e671d33c80fc3da84612c8b558a6736c1773132db3ed415fc48e102de5",
       "snapshot": {
-        "docs/reference/type-aliases/RegisteredAppHotkeys.md": "801a02b205db747218c74ac83b22b6b7b7d9efcd8c8905badd4a65a6b9fe61d6"
+        "docs/reference/type-aliases/RegisteredAppHotkeys.md": "d580bc70d788217f915d7ffd087f325e6654b578760f13ca246564e3a8fb7864"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/type-aliases/Target.md": {
       "fingerprint": "3074b5bf531ba0ad7a6b2a266834743b06872088ec688ebe46b646264c610cbe",
@@ -5171,14 +5219,16 @@
       "evidence": ["docs/reference/adapter/type-aliases/WithTarget.md"]
     },
     "source:docs/reference/classes/KeyStateTracker.md": {
-      "fingerprint": "0e5b612b8d6ab2c662a03c5223ae223d83e2ed238032cf265f3c3aff91765945",
+      "fingerprint": "41801a497231bf39da0a5383d35333bbb70f8029221283d5925a78d9145c2d00",
       "snapshot": {
-        "docs/reference/classes/KeyStateTracker.md": "25c33404d419be98128820033b0a22450f09801fe3f618718f7fd7697f5ed0b5"
+        "docs/reference/classes/KeyStateTracker.md": "ba0945c40634845263df61ba97bbe5e6c1e03dc00be92b19ccdfbc3e82eedaad"
       },
-      "head": "473beaf979c5e4bd6b51c3b8708675588d7cca60",
-      "outcome": "out-of-scope",
-      "reason": "Generated API reference pages",
-      "evidence": ["docs/reference/classes/KeyStateTracker.md"]
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "outcome": "no-change",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/functions/checkHotkey.md": {
       "fingerprint": "b795c46d9627a330afd586eb39f0252d32ca063ec5ca61602cb3354248efe1d4",
@@ -5191,14 +5241,16 @@
       "evidence": ["docs/reference/functions/checkHotkey.md"]
     },
     "source:docs/reference/functions/getKeyStateTracker.md": {
-      "fingerprint": "7ae70e78e1c0a3247386a9a9a5665489ccf717e341f123f6539cf24701d364b7",
+      "fingerprint": "5bc4ee86fe701a166d1245db9dd62e20d94f80764d8c6994afb0359f3f614063",
       "snapshot": {
-        "docs/reference/functions/getKeyStateTracker.md": "c3110112c33809c4eabaca2c0792f78fd6cbde989993a3ae3ac2cba816def53f"
+        "docs/reference/functions/getKeyStateTracker.md": "86a21734ea27adf384218d6ea79c479133783f830bf262b0ec01dc46cfe77c12"
       },
-      "head": "473beaf979c5e4bd6b51c3b8708675588d7cca60",
-      "outcome": "out-of-scope",
-      "reason": "Generated API reference pages",
-      "evidence": ["docs/reference/functions/getKeyStateTracker.md"]
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "outcome": "no-change",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/interfaces/HotkeyChordRecorderOptions.md": {
       "fingerprint": "0b62125460cac46b34d9d048a438203be187b4eb08e2875054873325f8f51040",
@@ -5251,14 +5303,16 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/interfaces/KeyStateTrackerState.md": {
-      "fingerprint": "9d3eeb71aa5f03e9d2457a12c3dfef6a95dff234133447c353a847fb6cfd4eab",
+      "fingerprint": "1d8dfbebb7384a8d27c86790b9711d2820d724a2cae15dcc0a13afc794c2961a",
       "snapshot": {
-        "docs/reference/interfaces/KeyStateTrackerState.md": "61446a7fdb4c46b8474c072446a38b5457333c71999716703886d1183c10ba1d"
+        "docs/reference/interfaces/KeyStateTrackerState.md": "23d0d10acee18a04350123bf3c06bafd58f80d2e3fd10f0d218d3898f7fb6c7a"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
-      "outcome": "out-of-scope",
-      "reason": "Generated API reference pages regenerated after JSDoc wording fixes",
-      "evidence": ["docs/reference/interfaces/KeyStateTrackerState.md"]
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "outcome": "no-change",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/interfaces/RecorderOptions.md": {
       "fingerprint": "9ee9e95a0a6a5815d652eaaa42004505d2ae592dd99a29fec8cddfc44a28c846",
@@ -5490,14 +5544,16 @@
       "evidence": ["packages/hotkeys/src/adapter.ts"]
     },
     "source:packages/hotkeys/src/key-state-tracker.ts": {
-      "fingerprint": "c888a29cee115445c46f974b5d0608a641a5523b157b47b28f6a84695a4be10e",
+      "fingerprint": "2bca99e4e4d97315b9b99f072a9a04cac203cc97c846f2f732264b9674dbce8f",
       "snapshot": {
-        "packages/hotkeys/src/key-state-tracker.ts": "44739919fbc1b76fcc608f0ecb2bfa49aabaca3cf1407f5beab04a64384eed90"
+        "packages/hotkeys/src/key-state-tracker.ts": "81468b19f0d8b52a0eb9fd2887fad4d77ba0a4067fbee64c090d0a273372999a"
       },
-      "head": "473beaf979c5e4bd6b51c3b8708675588d7cca60",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Review fixes: keyup publishes only on change, doc imports, focus wording, wrapping top bar; skill guidance unchanged",
-      "evidence": ["packages/hotkeys/src/key-state-tracker.ts"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:packages/hotkeys/src/validate.ts": {
       "fingerprint": "efbf5c6b9a707faf30fa3b7cb805884f4ba7de8ceda7d858de8d9b08b29db8b3",
@@ -5945,24 +6001,28 @@
       "evidence": ["docs/reference/functions/assertValidHotkey.md"]
     },
     "source:docs/reference/functions/isSingleLetterKey.md": {
-      "fingerprint": "1028772f323db5016694a01866cff6c82a87aad1c372a27a120e2dbf6e5a8226",
+      "fingerprint": "355a1f5afa060dc98cfb29a6f36006f364c52a4678657f256f813db6747b5da1",
       "snapshot": {
-        "docs/reference/functions/isSingleLetterKey.md": "e7b0363f4b2bcac40af22d58c8b2880a0e17bb9f9f0967c3962b41d5e7c66c9c"
+        "docs/reference/functions/isSingleLetterKey.md": "6c2bca44cd89a9ba80e5226f2d1d06c9a9eac012687bb14262dd5d6458d8a465"
       },
-      "head": "f8a1f08596e7712addb6d514c7771fa61b78ca7e",
-      "outcome": "out-of-scope",
-      "reason": "Generated TypeDoc reference page. Source line numbers moved, the JSDoc of matchesKeyboardEvent, normalizeHotkey and isModifierKey was corrected, and the pages for the removed key Sets and the KeyboardEventMatch type are gone.",
-      "evidence": ["docs/reference/functions/isSingleLetterKey.md"]
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "outcome": "no-change",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/functions/normalizeKeyName.md": {
-      "fingerprint": "6c1979a74fcb7d328521d65c416be9c0fb590d5357f08ac476c0836ab6b97ae9",
+      "fingerprint": "f2eab3fa1ec795c741909abf29c73a03f398b8edeefd7cb788e71756f8ae955d",
       "snapshot": {
-        "docs/reference/functions/normalizeKeyName.md": "594d29d8a6fc16be6e96b726254f09bdb220ce33647fbfad9e90a8d4992b0683"
+        "docs/reference/functions/normalizeKeyName.md": "9df996e5543f165617fc8a30f903bfd3030b970cf9760c2c0c00ffca625f9b0c"
       },
-      "head": "f8a1f08596e7712addb6d514c7771fa61b78ca7e",
-      "outcome": "out-of-scope",
-      "reason": "Generated TypeDoc reference page. Source line numbers moved, the JSDoc of matchesKeyboardEvent, normalizeHotkey and isModifierKey was corrected, and the pages for the removed key Sets and the KeyboardEventMatch type are gone.",
-      "evidence": ["docs/reference/functions/normalizeKeyName.md"]
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "outcome": "no-change",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/functions/validateHotkey.md": {
       "fingerprint": "4c3f8e2b64f54c1c791f2ff7ce93bfdd6b6ea3bc85ce3fdcca7b4110c1970878",
@@ -6025,36 +6085,40 @@
       "evidence": ["docs/reference/variables/LETTER_KEYS.md"]
     },
     "source:docs/reference/variables/MODIFIER_ALIASES.md": {
-      "fingerprint": "04bf8a06e3bf56f2b3a6f5ff49af740138929c701db4167a6f5ec415810d5de8",
+      "fingerprint": "7526b4d7e7e9492dabf48af7f44e39fa9d463d5cadebe8c8a2a4e7be0857e4d8",
       "snapshot": {
-        "docs/reference/variables/MODIFIER_ALIASES.md": "36cf8ecae74424ff76b71cb9b83235c801a78578b5fdd954a88acdce9270af80"
+        "docs/reference/variables/MODIFIER_ALIASES.md": "cf44ac9856f04dceb75cb0d56463aced72516f682167765fecfea67dde874851"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
       ]
     },
     "source:docs/reference/variables/MODIFIER_KEYS.md": {
-      "fingerprint": "919a150eefb453e00cf48692df35c34700ca4effc41d2a1354972d58f4017456",
+      "fingerprint": "bb7d61de880cd4881abfcee1a0693c116db1ebb400b435dbee5ede68db3037c4",
       "snapshot": {
-        "docs/reference/variables/MODIFIER_KEYS.md": "63b4ec23fa4bb9b9b7a656f8e9aedab49c017912a4e2c6930051b01f4566addc"
+        "docs/reference/variables/MODIFIER_KEYS.md": "7453efc2a1d8357953c08ac31a11bd2dc598a79323630cde7c22704de68345df"
       },
-      "head": "f8a1f08596e7712addb6d514c7771fa61b78ca7e",
-      "outcome": "out-of-scope",
-      "reason": "Generated TypeDoc reference page. Source line numbers moved, the JSDoc of matchesKeyboardEvent, normalizeHotkey and isModifierKey was corrected, and the pages for the removed key Sets and the KeyboardEventMatch type are gone.",
-      "evidence": ["docs/reference/variables/MODIFIER_KEYS.md"]
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "outcome": "no-change",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/variables/MODIFIER_ORDER.md": {
-      "fingerprint": "2a2d1b0287ae7103071a88dd21725b56810cf0fe29629a9f1ca3bb12d1f22339",
+      "fingerprint": "6cc2b9fa36515be99d9b2d5586c08338d151d82dd1b37cb3169573cac0890f99",
       "snapshot": {
-        "docs/reference/variables/MODIFIER_ORDER.md": "5719966e753130ff141a6d4fc81f3ecb6a66eddbebc28d23f3220df03fb6abb8"
+        "docs/reference/variables/MODIFIER_ORDER.md": "1f1c4f393f6d9c071c7e81b839648f22468b2c2e8196352e13aa46daea32cbc1"
       },
-      "head": "f8a1f08596e7712addb6d514c7771fa61b78ca7e",
-      "outcome": "out-of-scope",
-      "reason": "Generated TypeDoc reference page. Source line numbers moved, the JSDoc of matchesKeyboardEvent, normalizeHotkey and isModifierKey was corrected, and the pages for the removed key Sets and the KeyboardEventMatch type are gone.",
-      "evidence": ["docs/reference/variables/MODIFIER_ORDER.md"]
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "outcome": "no-change",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/variables/NAVIGATION_KEYS.md": {
       "fingerprint": "0d67d2f3b5225856f389ed908dff0c8a34cf62f0b613b2ccedab7ea579f4e73a",
@@ -6077,14 +6141,16 @@
       "evidence": ["docs/reference/variables/NUMBER_KEYS.md"]
     },
     "source:docs/reference/variables/PUNCTUATION_CODE_MAP.md": {
-      "fingerprint": "e0104a0ab5cc7f9a98c968b79adbb7afd02debfdd2df15cb28e61909c9542eaf",
+      "fingerprint": "ab4544f5e217c4c5053ee069bcfaea376c44274498dc0b41fa068f2a08015a53",
       "snapshot": {
-        "docs/reference/variables/PUNCTUATION_CODE_MAP.md": "10181f8490160453c863b741f914c6908d1c13373d474eb0431e8e9e63384de5"
+        "docs/reference/variables/PUNCTUATION_CODE_MAP.md": "e35f8c415247825a3c9447c1755d107612da2c14db6bbc632da45499ee150582"
       },
-      "head": "f8a1f08596e7712addb6d514c7771fa61b78ca7e",
-      "outcome": "out-of-scope",
-      "reason": "Generated TypeDoc reference page. Source line numbers moved, the JSDoc of matchesKeyboardEvent, normalizeHotkey and isModifierKey was corrected, and the pages for the removed key Sets and the KeyboardEventMatch type are gone.",
-      "evidence": ["docs/reference/variables/PUNCTUATION_CODE_MAP.md"]
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "outcome": "no-change",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/variables/PUNCTUATION_KEYS.md": {
       "fingerprint": "134aa9e39e9c2a574ec785c40997d1610ef37d130aaed36324b13d1a82bc71b5",
@@ -6107,14 +6173,16 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:packages/hotkeys/src/constants.ts": {
-      "fingerprint": "cd01f9a24ea5fb3cf2ef3cd301f487f32214c77dbc53ed7e386030a0c311df40",
+      "fingerprint": "5483aebff4d5a2e98b9f89be9ca49e7dda93db78e11c2851dd9b552cfcc0c0b6",
       "snapshot": {
-        "packages/hotkeys/src/constants.ts": "e3a7c92cd01be18b0f66a4e24bc5b6ecb148b86e52e9ecc53a45134d20898bff"
+        "packages/hotkeys/src/constants.ts": "b620e3626167b08984b728c1418940f73d6760de5f3cea3bef26931f41575241"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Source for formatForAria, createFormatter, or suspendCharacterKeys. The skill's updated rows cover the change.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:packages/hotkeys/tests/key-tables.test.ts": {
       "fingerprint": "412dfb129e22bce5664b1e15eeda6fe095daf763a179a159c408598c8e45bd3c",
@@ -6667,14 +6735,16 @@
       ]
     },
     "source:packages/hotkeys/tests/parse.test.ts": {
-      "fingerprint": "e985728896fb8eda177277fe131aa051010f987aef744fdcf07a4ac08892a628",
+      "fingerprint": "a3ae52533abce84c3e1066f4d5496eadfd58b44210ebd4bfe7c21ee304db34b8",
       "snapshot": {
-        "packages/hotkeys/tests/parse.test.ts": "aa505ad0ead62f1bd84131044fcc973905087a39b9d2eb7e0ceb862adc8df7b9"
+        "packages/hotkeys/tests/parse.test.ts": "d2868b7b70f4b4945d7e1b7504d91d1d9680d65142460a9b81bfbc1d73eaef93"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
-      "evidence": ["packages/hotkeys/tests/parse.test.ts"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:packages/hotkeys/tests/typed-behavior.test.ts": {
       "fingerprint": "673a6f5599c8ee88e68edb0b8e8b77a9e3b69564a77d9a9ab7d101f40527e4d9",
@@ -7146,14 +7216,16 @@
       ]
     },
     "source:docs/reference/variables/DEFAULT_SEQUENCE_TIMEOUT.md": {
-      "fingerprint": "1f81e78de54f4f270bfec13da5d7152c01d5b697e00a723193634b01997eee67",
+      "fingerprint": "0d663f98555e88944f249eb5ba2b9acb0f85311513020bc6ac124c93c40d4c53",
       "snapshot": {
-        "docs/reference/variables/DEFAULT_SEQUENCE_TIMEOUT.md": "44cc6657a0fd41204b57488280834ce7346d726096cea9fcdbfd013dfcc2efc5"
+        "docs/reference/variables/DEFAULT_SEQUENCE_TIMEOUT.md": "2c2e2827bcd3b87d75444cdd2fe2a9661257ee281accaaa94826505c9a21db8b"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Regenerated reference page. The skills cover the formatForAria, createFormatter, and suspendCharacterKeys API changes.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:packages/alpine-hotkeys/src/createHotkeyRecorder.ts": {
       "fingerprint": "fa4414336c960632c262b4d13e54de02ef630c600024c1c5349285c4baf9546f",
@@ -11719,15 +11791,15 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:docs/reference/functions/hasNonModifierKey.md": {
-      "fingerprint": "7cf2bfe320a5601cc5a904bef64017a547edd973a7dc1240d91931eea3860c1f",
+      "fingerprint": "e0d1c65424b18b9baa9821b1975bd892e4cdebe8b0ec5c55ad1421cd7c0dcf94",
       "snapshot": {
-        "docs/reference/functions/hasNonModifierKey.md": "141cb67b11df899743a86c394d45e2d053be3ccf73789f8add6c342768c690b4"
+        "docs/reference/functions/hasNonModifierKey.md": "d6fd4e4e2690ee56d02f504bb552731904296d9b8b8a068e5420487582f27038"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
       ]
     },
     "source:docs/reference/functions/isHotkeySequence.md": {
@@ -11743,27 +11815,27 @@
       ]
     },
     "source:docs/reference/functions/isModifierKey.md": {
-      "fingerprint": "32c4dbf28586ed5ab0aa1daf7f2711b2bf8a1733f72b71d5ffe7c8e34a93c21c",
+      "fingerprint": "aeebbeb3589aea82be63b4e3a4600a875bca298863e81f60e29f9a5c72b4af9c",
       "snapshot": {
-        "docs/reference/functions/isModifierKey.md": "0505a75755086b092e451c2e542b1d0a87ec8809be5d48c52e6cfe8afb0b999e"
+        "docs/reference/functions/isModifierKey.md": "a482c44efa4da3c01b3f5a1f4a8686f8048066cb866cb11cf3079459498e0dfd"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
       ]
     },
     "source:docs/reference/functions/normalizeHotkey.md": {
-      "fingerprint": "56709ba4fc5d0f926a40fa91b0bb0f4612df8af65d8e0bb180c03c93a2a73936",
+      "fingerprint": "dfd4abe96b47d5852094a46b6cd3451de5bcbaa336a4577d4e2e1dac5aa2318e",
       "snapshot": {
-        "docs/reference/functions/normalizeHotkey.md": "8167c5674d3f8b813d918a5cb65064bd1248b109e75f1583ee9371c429134754"
+        "docs/reference/functions/normalizeHotkey.md": "8ffaae94882af62282f8691f0da9984b7cba109073be9982a1bbdb81a528720a"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
       ]
     },
     "source:docs/reference/functions/parseHotkey.md": {
@@ -11779,15 +11851,15 @@
       ]
     },
     "source:docs/reference/functions/parseKeyboardEvent.md": {
-      "fingerprint": "da0f29030c052929ca90b33d9c4fe62ea7cfeb3d39dfbf7ce7d8746fc1952510",
+      "fingerprint": "c0f76ddaeee36983b5513819f6ac29f774563b638e516f61dab40d41105a663a",
       "snapshot": {
-        "docs/reference/functions/parseKeyboardEvent.md": "dc995214649fcd2028856e476bc9676bb7dd4134dd557ebc786417bb7fb96744"
+        "docs/reference/functions/parseKeyboardEvent.md": "d8f46a7ccc1394e20bbac750e7e99544eba372ce33267f0b4365e4ff986f19c0"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
       ]
     },
     "source:docs/reference/functions/simplifyHotkey.md": {
@@ -11827,15 +11899,15 @@
       ]
     },
     "source:packages/hotkeys/src/parse.ts": {
-      "fingerprint": "340123d9b939263429cc67cc26b85108ee53f83d72879357c14b95ec2d82ae16",
+      "fingerprint": "1488b0c06c1da098b26b952315fb3a09df94fe19d78391ab7ce3dce35cf566f6",
       "snapshot": {
-        "packages/hotkeys/src/parse.ts": "2331db1102559ffa151c8705900a30ffbe5f3fa94f457d23b5903341dd2d68b6"
+        "packages/hotkeys/src/parse.ts": "8d11f7272048d5a3b1762c1b9a178e42d42afb7e4c2ca2bb6a4b9cf656df29b4"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
       ]
     },
     "source:packages/hotkeys/tests/physical-key.test.ts": {
@@ -12241,15 +12313,15 @@
       ]
     },
     "source:packages/hotkeys/src/_recorder-chord.ts": {
-      "fingerprint": "6523b4a094744b43b8d77b876782db2b2e2dfedadc33336d41687633a9b0024f",
+      "fingerprint": "38f87524c5cc0747441739317239e240f43e0513fd923275a315855ff9573ff8",
       "snapshot": {
-        "packages/hotkeys/src/_recorder-chord.ts": "11dd69d3f6399ba80c711e38c81de4e17aba03ebc297d3cd864f307bd7162454"
+        "packages/hotkeys/src/_recorder-chord.ts": "e38151253f2723e90edf5a9074eb8808ec489262e94134d5266c8b811f1297c1"
       },
-      "head": "243d225e0291f8b364274b43249cec722dad8b17",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Recorder keeps symbols macOS reports with Command only when Shift typed them, verified against all 49 macOS fixture layouts, and ShiftableKey excludes only built-in symbols so custom uncased letters go with Shift. Covered by tests; the skills need no change.",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
       "evidence": [
-        "tests/invariants/recorder-layouts.test.ts Shift invariant in auto and key modes; tests/register-keys Mod+Shift+ا; tests/key-sets.test.ts BuiltInLayoutKey coverage."
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
       ]
     },
     "source:packages/hotkeys/tests/recording-and-display.test.ts": {
@@ -19866,14 +19938,16 @@
       "evidence": ["packages/vue-hotkeys/tests/provider-types.test.ts"]
     },
     "source:docs/reference/interfaces/RecordedKeyPresses.md": {
-      "fingerprint": "10cb24e34ba56c2b8bfdf8a8d6bc849b170a84aecbc3e08893eaf44c3b4de562",
+      "fingerprint": "6d7fa04d3f5e67edc72792b3805519a68e0d9f58a0260eef43cfecd63c4e5f11",
       "snapshot": {
-        "docs/reference/interfaces/RecordedKeyPresses.md": "34d21ae2e06875d678d9791364cdb02f79ed89c0c0262c5a3ec5a92a7ca17e70"
+        "docs/reference/interfaces/RecordedKeyPresses.md": "a7f900d30e888e529dd11f57f3fb73afaabecb566e15dcea32c7e41601127cd7"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:e2e/layouts/alt-graph.spec.ts": {
       "fingerprint": "1d818886e7a3303a598c6cee6dade34a01bdda7891c28ad9c695395a6745fb83",
@@ -21259,14 +21333,16 @@
       "evidence": ["docs/reference/adapter/type-aliases/RefTarget.md"]
     },
     "source:docs/reference/interfaces/CustomHotkeyActions.md": {
-      "fingerprint": "a1ccb104e75cc6707a7c0d695c1d5fea5dbbd53ec256be23a5f47358d21cc693",
+      "fingerprint": "c3df111d88ca451cadb7d867942dadb0712b39ba41dc750ac9c111b74c7340ed",
       "snapshot": {
-        "docs/reference/interfaces/CustomHotkeyActions.md": "b1775fac1f9e48fd1fc5ea03e77f75c97edc4197377bbe52acf0fe5b66f9b49d"
+        "docs/reference/interfaces/CustomHotkeyActions.md": "8fcac6a973c5ac7e9ae564dac5ffcc869237ad9060fa57632b6cc407f6ef6a3f"
       },
-      "head": "2968dade6749f70383236b870f50fa2a24a0f1d7",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/interfaces/HotkeyRecorderActions.md": {
       "fingerprint": "955f42613a83bea5ae8d0b8f748806037e5098601b312048fb93579461e1defc",
@@ -21339,14 +21415,16 @@
       ]
     },
     "source:docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": {
-      "fingerprint": "b735efea7327618ddbf185b18447a9884abbfa364037b311581bd39c78bfe874",
+      "fingerprint": "03fd6d9fe59f817f1c0b3f76256a88012d2d43357de1028af7d163567dc82513",
       "snapshot": {
-        "docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": "baa284b3fbdf892d78ce4cc175afa52db21e4142bb61ee8260f3c918a7b3dc1a"
+        "docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": "5907149d01c6a77c53f9514b3df75023b0eac3713f47a66fdee80c727344aba8"
       },
-      "head": "2968dade6749f70383236b870f50fa2a24a0f1d7",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/type-aliases/ResolvableModifier.md": {
       "fingerprint": "fcb4596a0b2b6fea6a50fc233100d68908142fd1c1c40254655601e6cce29489",
@@ -21611,24 +21689,28 @@
       ]
     },
     "source:docs/reference/adapter/functions/installAppHotkeysStore.md": {
-      "fingerprint": "eab398d1794b7b115591c3f4ee2ef7c8c31f6d6fdf1ad191ce4f0c3f8f6101a9",
+      "fingerprint": "4bb60c2d9e83f036f0c011d2bf8ded10a4836b5ae58c0f0b6f7cc9ce4d944137",
       "snapshot": {
-        "docs/reference/adapter/functions/installAppHotkeysStore.md": "60627e2053c5867a537250a0d7ad75d0c942faa0bcf183453a5e76cf396773e5"
+        "docs/reference/adapter/functions/installAppHotkeysStore.md": "f492d9249bccbd64e39f2cba263391ca25def9d7e9f954661aaf9c0bcd8a42af"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/functions/installAppHotkeysStore.md": {
-      "fingerprint": "e3a94df196a6394fcbc48a5b00e2b7cd5859c56a785a1d47dd863bef156cfb1e",
+      "fingerprint": "e95437652af877fc4c653668c64b1e45ea1730137c0c1cb421e9920965b000af",
       "snapshot": {
-        "docs/reference/functions/installAppHotkeysStore.md": "60627e2053c5867a537250a0d7ad75d0c942faa0bcf183453a5e76cf396773e5"
+        "docs/reference/functions/installAppHotkeysStore.md": "f492d9249bccbd64e39f2cba263391ca25def9d7e9f954661aaf9c0bcd8a42af"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:packages/hotkeys/tests/app-hotkeys-factory.test.ts": {
       "fingerprint": "266f273049ca09c4daaa812832ed904aee0b83462824d70d2d473be45f50c51b",
@@ -24517,15 +24599,15 @@
       "evidence": ["packages/hotkeys-devtools/tests/scopes.test.ts"]
     },
     "source:packages/hotkeys/src/_constants.ts": {
-      "fingerprint": "7a4c899dbcf7bb7b6f1fd8143e6c2f5ce48b6ba6bd17a5525d96a355068355e9",
+      "fingerprint": "331d41c2e7e45d1652700b13b29483acb086ec50ae9f04f4c2d24a722ba9853d",
       "snapshot": {
-        "packages/hotkeys/src/_constants.ts": "3528d063d056ca8d826040db307208b5d1c67ae7e7f3d3bd4a852d1600059156"
+        "packages/hotkeys/src/_constants.ts": "565ec1c3a9bf5558a9cb4d7771012ac24519d8dc7805c49715ad6c7e72ed808e"
       },
-      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
       "evidence": [
-        "Changed: packages/hotkeys/src/_constants.ts at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
       ]
     },
     "source:packages/hotkeys/tests/character-keys.test.ts": {
@@ -24999,14 +25081,16 @@
       "evidence": ["docs/framework/vue/reference/functions/useKeyLockState.md"]
     },
     "source:docs/reference/type-aliases/LockKey.md": {
-      "fingerprint": "a860fe36f80fd3fa21a6c9096257b3c37ae6b7f40afb2f7b8f01507d6dd1f3d2",
+      "fingerprint": "c9924133814dc724f89b6a3ca72cbc7535e6538bf94dbf4fb47138cfc3c0c8e2",
       "snapshot": {
-        "docs/reference/type-aliases/LockKey.md": "313f3ec71d72cec0ea53cf3c2f6bdfb672847ce4b4fa24454fc3d4ed00f69564"
+        "docs/reference/type-aliases/LockKey.md": "beaed02ddc652a4c320d2690de9a9cd08ceddbdd902d60dec9a64830de41202b"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
-      "outcome": "out-of-scope",
-      "reason": "Generated API reference pages; the skills cite guides and source, not reference pages",
-      "evidence": ["docs/reference/type-aliases/LockKey.md"]
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "outcome": "no-change",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:e2e/.gitignore": {
       "fingerprint": "4a13c3ccc4b11d8b9ebcf939356fcf80de46625296dd7248d3469fab25d82172",
@@ -26118,14 +26202,16 @@
       ]
     },
     "source:docs/reference/interfaces/AppHotkeyDeclaration.md": {
-      "fingerprint": "6a74c4e494585cdb8b1925568e5967fa46a05b8a5f7f98ca9a2be8d294e057cb",
+      "fingerprint": "ec93d139ac6663ce9a3413cbde554970624015b002312cbd1157e68686c7f7a8",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeyDeclaration.md": "ded0f98981ce22dd3bf94f7bcbb69475dd65b41112f8949a432fbca354317c95"
+        "docs/reference/interfaces/AppHotkeyDeclaration.md": "924e992f8457debd9c075ff0064d3e1be500a9db34f860d3c78f426c76097a61"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:packages/hotkeys/tests/app-hotkeys-editor-latency.test.ts": {
       "fingerprint": "9f0c800b66e1cc4e2fd9a65a898a06dadea0b8e0f062c317a05245ffcfc0f5e0",
@@ -26405,14 +26491,16 @@
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeyBinding.md": {
-      "fingerprint": "131f1f2fd759cd624f5661b3e2f5edd220e86cb539da106aad5485ca6c6342a0",
+      "fingerprint": "210c6e3f456da23a99f18b26552a93e01b87aed8812ceab9f7426a36cd170f13",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyBinding.md": "afd2886e897c29e173cc1750a9a4209e37e5ae37908477a2aa5a7656db9838fc"
+        "docs/reference/type-aliases/AppHotkeyBinding.md": "776c6d1b5f89f345bbbb293b1bd5d3a943187a31871599ce4be0fb8535920b42"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/type-aliases/PlatformHotkeyEntries.md": {
       "fingerprint": "7b6dece8b5a60ff8ce5fff5eaad5c3b1de31f4dd8784ef5f56fc3fd68a4620a7",
@@ -30637,44 +30725,52 @@
       ]
     },
     "source:docs/reference/functions/findAppHotkeyConflicts.md": {
-      "fingerprint": "73db3c8236c89f0c00f539dabf1bb09111090330a233d5e895223fe87643ba91",
+      "fingerprint": "4ba113855224aa7cc6ee44ef4dab2bcdceb0ea888830d2b2f0cfa9be8ff87e0d",
       "snapshot": {
-        "docs/reference/functions/findAppHotkeyConflicts.md": "30f8f5ec182090eb25bdf452b9b82cef0108850cc4d699a70a2dda53615a0804"
+        "docs/reference/functions/findAppHotkeyConflicts.md": "494eb0a735ea028a7436e27dccab6cbb3d30326f16e959597ec2709cd135f36e"
       },
-      "head": "2968dade6749f70383236b870f50fa2a24a0f1d7",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/interfaces/AppHotkeyConflict.md": {
-      "fingerprint": "f4298b16d3fb9c9ffbf2489bfab1407a85036bbfac255fcbac8f1e0f8d2a213b",
+      "fingerprint": "6f991dc4717421d7b1a195b09d643020fdab835028755a6f32d357c1f9c37838",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeyConflict.md": "4d84864183ca753062249566fee32b2ef05a7b80bb6e86a0b35f49afacfac7c3"
+        "docs/reference/interfaces/AppHotkeyConflict.md": "e9f5afed2a5988ded43bcf9834eb282890c82614e0292c1dc349a9aed30e5b9d"
       },
-      "head": "2968dade6749f70383236b870f50fa2a24a0f1d7",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/interfaces/AppHotkeyConflictInput.md": {
-      "fingerprint": "39245439013624538ba12f30fecd13bf0c827423fd7f4fdb54be68cd4f13df12",
+      "fingerprint": "adbf32b6bfdf10dc5b89a1956bcc910e234bc5c22664957d0127981dcb48fb91",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeyConflictInput.md": "2aaa31d856c2e501035e410b69f86e18ecf9ed9dd49b19562463c172def9a563"
+        "docs/reference/interfaces/AppHotkeyConflictInput.md": "ec12282127aac23668319837e14f2a0eb861550b48df65bf820c02517011f619"
       },
-      "head": "2968dade6749f70383236b870f50fa2a24a0f1d7",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:docs/reference/interfaces/FindAppHotkeyConflictsOptions.md": {
-      "fingerprint": "ee315c14c247e000a1a9e69e9eaebf6d22e8394808e846f2d8e8e963bf4b16b2",
+      "fingerprint": "d8f5fe0419964e40f31269858e256cffdb0270cfb6769e04aaa3bf296dd9f7ac",
       "snapshot": {
-        "docs/reference/interfaces/FindAppHotkeyConflictsOptions.md": "e38f404f66defc7bfed8dc6f167d6ec587f67a5a8e4957ba1a65f4c36fd9c714"
+        "docs/reference/interfaces/FindAppHotkeyConflictsOptions.md": "459de59cc9b309a90f695314cfd70c6582bda788d582629e037c5a73485d2d70"
       },
-      "head": "c9c726eb8e2566daa40bfb8fdaecb339545011fc",
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill update.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     },
     "source:packages/hotkeys/tests/app-hotkey-conflicts.test.ts": {
       "fingerprint": "2924777d0acc359ca27e8a913657eaa0311327d816b09f041f0562544025fcb0",
@@ -30685,6 +30781,30 @@
       "outcome": "no-change",
       "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill.",
       "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+    },
+    "source:docs/reference/variables/HOTKEY_PLATFORMS.md": {
+      "fingerprint": "a04c4b45087ccf26b23c662c67286240c347a883eefc7453972383a5913fd689",
+      "snapshot": {
+        "docs/reference/variables/HOTKEY_PLATFORMS.md": "0afaa9935cedc92bc2a5d9fd73d7efb123dce51bc1d3758205db645dddc02b0e"
+      },
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "outcome": "no-change",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
+    },
+    "source:packages/hotkeys/tests/constants.test.ts": {
+      "fingerprint": "babd0a98979fbde6610ad64d9c26314f55185896cfa3d1bbe845eea2204296cf",
+      "snapshot": {
+        "packages/hotkeys/tests/constants.test.ts": "bb93437c794c27f4393a876c7c4b3e6d15be08647c7317b90a66dd07bdf2b759"
+      },
+      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "outcome": "no-change",
+      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "evidence": [
+        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+      ]
     }
   }
 }

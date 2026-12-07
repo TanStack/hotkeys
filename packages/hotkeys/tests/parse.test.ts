@@ -10,7 +10,14 @@ import {
   parseHotkey,
   parseKeyboardEvent,
 } from '../src/parse'
-import type { ParsedHotkeyChord } from '../src/hotkey.types'
+import type {
+  Hotkey,
+  HotkeyChord,
+  ParsedHotkeyChord,
+  RegisterableHotkey,
+  RegisterableHotkeyChord,
+  RegisterableHotkeySequence,
+} from '../src/hotkey.types'
 import type { LogicalKey } from '../src/key.types'
 
 describe('parseHotkey', () => {
@@ -190,6 +197,38 @@ describe('parseHotkey', () => {
 })
 
 describe('normalizeHotkey', () => {
+  it('returns a chord for a chord and a hotkey for a sequence', () => {
+    // Assignments, not expectTypeOf: comparing these unions of thousands of
+    // template literals for equality takes TypeScript minutes.
+    const chord = 'Mod+S' as RegisterableHotkeyChord
+    const sequence = ['G', 'H'] as RegisterableHotkeySequence
+    const fromString: HotkeyChord = normalizeHotkey('mod+s')
+    const fromObject: HotkeyChord = normalizeHotkey({ key: 'S', mod: true })
+    const fromChord: HotkeyChord = normalizeHotkey(chord)
+    // @ts-expect-error A sequence can normalize to a sequence
+    const fromSequence: HotkeyChord = normalizeHotkey(sequence)
+    // @ts-expect-error A hotkey can be a sequence
+    const fromHotkey: HotkeyChord = normalizeHotkey('Mod+S' as Hotkey)
+    expect([fromString, fromObject, fromChord]).toEqual([
+      'Mod+S',
+      'Mod+S',
+      'Mod+S',
+    ])
+    expect([fromSequence, fromHotkey]).toEqual([['G', 'H'], 'Mod+S'])
+  })
+
+  it('rejects a per-platform hotkey object, which resolveHotkeys reads', () => {
+    const registerable = {
+      default: 'Mod+Y',
+      mac: 'Mod+Shift+Z',
+    } as RegisterableHotkey
+    // A plain "not assignable" error. With two overloads, TypeScript unioned
+    // their return types to report the failure, and that union of two large
+    // template literal unions failed with TS2590 ("too complex to represent").
+    // @ts-expect-error A hotkey object has no single hotkey to normalize
+    expect(() => normalizeHotkey(registerable, 'mac')).toThrow()
+  })
+
   it('should keep Control literal on Mac when Meta is not used', () => {
     expect(normalizeHotkey('ctrl+a', 'mac')).toBe('Control+A')
     expect(normalizeHotkey('Ctrl+Shift+S', 'mac')).toBe('Control+Shift+S')

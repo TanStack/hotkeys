@@ -228,6 +228,10 @@ export function parseHotkey(
  * - Resolves modifier aliases and uppercases single letters (e.g. `ctrl` → `Control`,
  *   `a` → `A`). Other key names are case-sensitive and stay as written.
  *
+ * A hotkey object with per-platform hotkeys or alternates has no single
+ * hotkey to normalize. Read its hotkeys for a platform with `resolveHotkeys`,
+ * then normalize each one.
+ *
  * @param hotkey - The hotkey to normalize
  * @param platform - The target platform for resolving `Mod` (defaults to auto-detection)
  *
@@ -240,14 +244,16 @@ export function parseHotkey(
  * normalizeHotkey(parseKeyboardEvent(event)) // The chord the event pressed
  * ```
  */
-export function normalizeHotkey(
-  hotkey: AnyChord,
+// One signature, not overloads: when no overload matches, TypeScript unions
+// the overloads' return types to report the error, and the union of
+// `HotkeyChord` and `Hotkey` fails with "too complex to represent" (TS2590)
+// instead of naming the argument that is wrong.
+export function normalizeHotkey<
+  const T extends AnyChord | ReadonlyArray<AnyChord>,
+>(
+  hotkey: T,
   platform?: HotkeyPlatform,
-): HotkeyChord
-export function normalizeHotkey(
-  hotkey: AnyChord | ReadonlyArray<AnyChord>,
-  platform?: HotkeyPlatform,
-): Hotkey
+): T extends ReadonlyArray<unknown> ? Hotkey : HotkeyChord
 export function normalizeHotkey(
   hotkey: AnyChord | ReadonlyArray<AnyChord>,
   platform: HotkeyPlatform = detectPlatform(),

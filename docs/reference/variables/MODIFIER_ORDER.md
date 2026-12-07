@@ -9,7 +9,7 @@ title: MODIFIER_ORDER
 const MODIFIER_ORDER: CanonicalModifier[];
 ```
 
-Defined in: [constants.ts:17](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/constants.ts#L17)
+Defined in: [constants.ts:18](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/constants.ts#L18)
 
 Canonical order for modifiers in normalized hotkey strings.
 

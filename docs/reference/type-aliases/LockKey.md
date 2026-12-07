@@ -9,6 +9,6 @@ title: LockKey
 type LockKey = "CapsLock" | "NumLock" | "ScrollLock";
 ```
 
-Defined in: [key-state-tracker.ts:30](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key-state-tracker.ts#L30)
+Defined in: [key-state-tracker.ts:31](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key-state-tracker.ts#L31)
 
 A lock key that browsers report through `getModifierState()`.

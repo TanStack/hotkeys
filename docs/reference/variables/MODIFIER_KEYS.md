@@ -9,7 +9,7 @@ title: MODIFIER_KEYS
 const MODIFIER_KEYS: Set<string>;
 ```
 
-Defined in: [constants.ts:31](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/constants.ts#L31)
+Defined in: [constants.ts:32](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/constants.ts#L32)
 
 Set of canonical modifier key names for fast lookup.
 

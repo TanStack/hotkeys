@@ -9,7 +9,7 @@ title: findAppHotkeyConflicts
 function findAppHotkeyConflicts<TId>(appHotkeys, options?): AppHotkeyConflict<TId>[];
 ```
 
-Defined in: [app-hotkeys.ts:767](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L767)
+Defined in: [app-hotkeys.ts:766](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L766)
 
 Finds every pair of hotkeys that collide, on each platform. Two hotkeys
 collide by the rules `setCustomHotkey` enforces: their scopes match or
