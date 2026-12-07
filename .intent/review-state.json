@@ -3,10 +3,10 @@
   "baseline": "ad56a4b0dbf3c34d8552eca2cc88c5c7000d520a",
   "items": {
     "skill:packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": {
-      "fingerprint": "12893e6b362a6fd6777dd9a334c55b198d56c3a601748ae24d671c72f114bb4e",
+      "fingerprint": "0558ee6dedfcf828c9cc8dd39fd27c11fef6a4da14b80cd4b5277e6e91c89d19",
       "snapshot": {
         "docs/framework/alpine/guides/app-hotkeys.md": "ebb41d3c4b3361221520f38cd1992e9ba483a9becb09fef36c5c48f3dee455a1",
-        "docs/framework/alpine/guides/custom-hotkeys.md": "98edc23eaa3b7ef1c93d25d8e01252b2922273de7546c171c0f0d0247390b3a3",
+        "docs/framework/alpine/guides/custom-hotkeys.md": "77a7209438235e5725cfa49bc01876a7288b811aa024fc010c68dd9edc2cbf0d",
         "docs/framework/alpine/quick-start.md": "c391d34f2ddc1901348a6eb425b309809c1181f302ea4e1683f007f3db18bebb",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "e2c81686e13c2c6ef561aa2c3438f38702ea6e3b446626daa2b27c83227e4266",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "29777d04033b7031a070c8020dc483d137d21dbcc73b1de8427bfaf6d7941e47",
@@ -18,11 +18,11 @@
         "packages/alpine-hotkeys/src/hotkeysPlugin.ts": "35ffb8b772a178690d956f3b3a165b577c40d1723e186f5ffdef4a985f7be90b",
         "packages/alpine-hotkeys/src/scope.ts": "4521cc6c2abb1706bdd2b73e158e67b2eef7f5d325e22b1f50b65cf473b56905"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "70ce480c7cd2950a89cad692214a17ffde5936f6",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs add an account-switch note to custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/custom-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/alpine/guides/custom-hotkeys.md at 70ce480c7cd2950a89cad692214a17ffde5936f6"
       ]
     },
     "skill:packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": {
@@ -46,10 +46,10 @@
       ]
     },
     "skill:packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": {
-      "fingerprint": "e3993fb61e6a97c25b8098ddc5374ca727d4e1267b9bbac647f0bb246d9e3e43",
+      "fingerprint": "bed4e5d643305da65427f7293af4264747a9c283d34dc298c1b94602dcf34a53",
       "snapshot": {
         "docs/framework/ember/guides/app-hotkeys.md": "80c2654ecf1d5f77e13fde564a1e862eb0e12fbf3801054d2c8570bef1814dc3",
-        "docs/framework/ember/guides/custom-hotkeys.md": "892f2c9116fad3a024e60bb0c0ace66f9c8c5fe3583e43d72427876a7be6ecbf",
+        "docs/framework/ember/guides/custom-hotkeys.md": "c4a22f8dea415b0274152eaf5b748778fe58f447c5ff5ec1c3487c99f36bc828",
         "docs/framework/ember/quick-start.md": "30c35e38de226119838e0fbfe20ed88a14d7d2ec6c65cec1101de16262431e6e",
         "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "c2b99898fdfc579a283f33db6b3cc385f21d272a0f541dbfef1c271782b4bcf8",
         "packages/ember-hotkeys/skills/ember-hotkeys/references/app-hotkeys.md": "c05e28c04a262a096adc28cf0fd3fdcc108d8e0c5740dda41a53a00f11f7e038",
@@ -61,20 +61,20 @@
         "packages/ember-hotkeys/src/useHotkeyRecorder.ts": "67e6ac60574e3d510f8d6199a5eb92303b6315051d1fb8a42decf75dcebc070b",
         "packages/ember-hotkeys/src/useHotkeys.ts": "963345b3720ddefec8677b9b9d9dfa2b6346e22b32f9f2034d406b43e5c5ccf8"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "70ce480c7cd2950a89cad692214a17ffde5936f6",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs add an account-switch note to custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/custom-hotkeys.md, docs/framework/ember/quick-start.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/ember/guides/custom-hotkeys.md at 70ce480c7cd2950a89cad692214a17ffde5936f6"
       ]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "d9f295a5769984697be021617a96283c854b9a5254c7a285a7f3e1275f986072",
+      "fingerprint": "edcabba5743683b0023dbf561638a718dbc39ac75f17c1cc316e92292b81335d",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "475000f686c492f8c638ec27f205d98c5b2d6415bb4e9ec57fc7ee5e81e3baa2",
         "docs/framework/react/guides/custom-hotkey-recording.md": "11f9da6b28d133394cded20dd997b7eb0dcba3c6da6e7cb04e5d623fffa5d29a",
-        "docs/framework/react/guides/custom-hotkeys.md": "4cadd4d0347929f85ce80eb6798ee0e4bb9cd8eed98a54e906c14c7f14dd943c",
+        "docs/framework/react/guides/custom-hotkeys.md": "f7b2e87c316351c913a012fb9646d2136738ea5457fec425c87bd3b1546769bf",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "0f3f584128de841a3379b299bf51f267c5fb8caee0d8e222c6588ed8527cf6ab",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "b77809c9b99f7b90917b57bc7b0baa999ad346ed82e6ad39d476438e504b40a1",
         "packages/hotkeys/src/app-hotkeys.ts": "c483bb3a44600cf8f6454b60a083107297f1f0a6c306eca9f2a9a62a1c58d4c3",
@@ -89,11 +89,11 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "70ce480c7cd2950a89cad692214a17ffde5936f6",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs add an account-switch note to custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/react/guides/cheat-sheet-ui-helpers.md, docs/framework/react/guides/custom-hotkey-recording.md, docs/framework/react/guides/custom-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/react/guides/custom-hotkeys.md at 70ce480c7cd2950a89cad692214a17ffde5936f6"
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
@@ -126,10 +126,10 @@
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
-      "fingerprint": "7b6dffcb945016929762a560222e8a6c2dba4f916375baee6d4cb1f8c8fa3b33",
+      "fingerprint": "fd21f79b41d0f5ec377b26dc973114f4cc9bea67438e4654a8cecf9de4a6c74b",
       "snapshot": {
         "docs/framework/lit/guides/app-hotkeys.md": "fabf73516f7ad85606a6366384a50f7ff2414346f55cab1febe8ccb3abd3fc1e",
-        "docs/framework/lit/guides/custom-hotkeys.md": "3f7dbcb9ed8f08c320cca6b563f6c75ca104f8ce8f4c8952120f718ede5e2be3",
+        "docs/framework/lit/guides/custom-hotkeys.md": "1057500e6bfde9c4c3ab80043ebeef657078b13f49b037ba96c47d240c636216",
         "docs/framework/lit/quick-start.md": "296baf5038d0143c4b8511b4c59e5a2856d345226511da1a5aab57846c39b9be",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "99df97af0605944f5ab786f5ca27791d31863fbaa6bc418bf7e0d9d5a0da6211",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "9bd9074479f713e49acf4352b173f8fdeda2fdfc4b26d4e8ce26969d56e6cc8c",
@@ -138,11 +138,11 @@
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "c61f0f728f1499ff2be3071d0a1a693de5d475031d76bc674d8ab6eb39a4ed8e",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "42dc8f8ba25660a07819fc7754589246f73d2fa05f4a4deadcde78b5541c13f5"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "70ce480c7cd2950a89cad692214a17ffde5936f6",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs add an account-switch note to custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/lit/guides/custom-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/lit/guides/custom-hotkeys.md at 70ce480c7cd2950a89cad692214a17ffde5936f6"
       ]
     },
     "skill:packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": {
@@ -282,21 +282,21 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "a85f44b38472727017383a18d30af734207edba4716173581f5ecc134d5dc7ad",
+      "fingerprint": "23604439349ee9d63d5af948253365e9d59fef3ab554b688eddfc596174fc55e",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a2a642e6d4870485210bda93518dd74564757b387afb9526fefaf43b5127fce8",
         "_artifacts/skill_spec.md": "fa4d4072fea3ba4de7aad126caae39ec88c659092ea1435da9c6bc279bfa628d",
         "_artifacts/skill_tree.yaml": "22555a8dd1cbb41e2b61907f43bf78f0c180bee2dfbe37eae2fb640bb6a71830",
         "docs/framework/alpine/guides/app-hotkeys.md": "ebb41d3c4b3361221520f38cd1992e9ba483a9becb09fef36c5c48f3dee455a1",
-        "docs/framework/alpine/guides/custom-hotkeys.md": "98edc23eaa3b7ef1c93d25d8e01252b2922273de7546c171c0f0d0247390b3a3",
+        "docs/framework/alpine/guides/custom-hotkeys.md": "77a7209438235e5725cfa49bc01876a7288b811aa024fc010c68dd9edc2cbf0d",
         "docs/framework/alpine/quick-start.md": "c391d34f2ddc1901348a6eb425b309809c1181f302ea4e1683f007f3db18bebb",
         "docs/framework/angular/guides/provide-hotkeys-and-scopes.md": "0887b2cc3cba716853f1c11d3d4ecad81a57c53a14c4fdee7fa520b3fb94ebb6",
         "docs/framework/angular/quick-start.md": "73e7df201f9ade02edb29c912769b144aa00f13f09e041f8d887cc6d3edfbbc1",
         "docs/framework/ember/guides/app-hotkeys.md": "80c2654ecf1d5f77e13fde564a1e862eb0e12fbf3801054d2c8570bef1814dc3",
-        "docs/framework/ember/guides/custom-hotkeys.md": "892f2c9116fad3a024e60bb0c0ace66f9c8c5fe3583e43d72427876a7be6ecbf",
+        "docs/framework/ember/guides/custom-hotkeys.md": "c4a22f8dea415b0274152eaf5b748778fe58f447c5ff5ec1c3487c99f36bc828",
         "docs/framework/ember/quick-start.md": "30c35e38de226119838e0fbfe20ed88a14d7d2ec6c65cec1101de16262431e6e",
         "docs/framework/lit/guides/app-hotkeys.md": "fabf73516f7ad85606a6366384a50f7ff2414346f55cab1febe8ccb3abd3fc1e",
-        "docs/framework/lit/guides/custom-hotkeys.md": "3f7dbcb9ed8f08c320cca6b563f6c75ca104f8ce8f4c8952120f718ede5e2be3",
+        "docs/framework/lit/guides/custom-hotkeys.md": "1057500e6bfde9c4c3ab80043ebeef657078b13f49b037ba96c47d240c636216",
         "docs/framework/lit/quick-start.md": "296baf5038d0143c4b8511b4c59e5a2856d345226511da1a5aab57846c39b9be",
         "docs/framework/octane/guides/hotkeys-provider-and-scopes.md": "4e7c6ac0b11de07914ee0d9666128085f6881c1055c8b3c0631df14d825e5410",
         "docs/framework/octane/quick-start.md": "810790438dc82fd55458fc74b5ed514845a95ae71f0eca25de21d181c2479140",
@@ -305,7 +305,7 @@
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "475000f686c492f8c638ec27f205d98c5b2d6415bb4e9ec57fc7ee5e81e3baa2",
         "docs/framework/react/guides/custom-hotkey-recording.md": "11f9da6b28d133394cded20dd997b7eb0dcba3c6da6e7cb04e5d623fffa5d29a",
-        "docs/framework/react/guides/custom-hotkeys.md": "4cadd4d0347929f85ce80eb6798ee0e4bb9cd8eed98a54e906c14c7f14dd943c",
+        "docs/framework/react/guides/custom-hotkeys.md": "f7b2e87c316351c913a012fb9646d2136738ea5457fec425c87bd3b1546769bf",
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "95fad981e56ee42b72f1d71e7860c8840682a8265c99ee0e88e71ad38f756353",
         "docs/framework/react/guides/hotkeys.md": "b22dbfa38a3fc756ac1660b1972dac7e7111715b8a62feaa424be4b49ba11cb5",
         "docs/framework/react/guides/sequences.md": "a2e9b5f3260d67bde0845fe9657adb941594c4d8a71b95cfa79f2e966f359641",
@@ -417,11 +417,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "a13098446c305723d0e7fc87ae5d905939bcd5a6710cdd89a1fcfc8acffa3063"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "70ce480c7cd2950a89cad692214a17ffde5936f6",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs add an account-switch note to custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/custom-hotkeys.md, docs/framework/ember/guides/custom-hotkeys.md, docs/framework/ember/quick-start.md, docs/framework/lit/guides/custom-hotkeys.md, docs/framework/react/guides/cheat-sheet-ui-helpers.md, docs/framework/react/guides/custom-hotkey-recording.md, docs/framework/react/guides/custom-hotkeys.md, docs/framework/react/guides/hotkeys.md, docs/framework/react/guides/sequences.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/alpine/guides/custom-hotkeys.md, docs/framework/ember/guides/custom-hotkeys.md, docs/framework/lit/guides/custom-hotkeys.md, docs/framework/react/guides/custom-hotkeys.md at 70ce480c7cd2950a89cad692214a17ffde5936f6"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -30527,75 +30527,75 @@
       ]
     },
     "source:docs/framework/angular/guides/custom-hotkeys.md": {
-      "fingerprint": "ec5c9bb1af4a858e9e0a2eef68b57967cef0bc04146e8bc733a82189e95c61bf",
+      "fingerprint": "2e52ff641c15d468bca56a8f1c33269dbb8dd74948e5912d9248355962411692",
       "snapshot": {
-        "docs/framework/angular/guides/custom-hotkeys.md": "bbfda68458d24e57a0ba0779c8538e82bceebcc45c16007d5d6df154eeb97f07"
+        "docs/framework/angular/guides/custom-hotkeys.md": "1955bab650cd01f6403cf387619fa78bf21a19b612f654b3d8cb8e4adbb8d5f6"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "70ce480c7cd2950a89cad692214a17ffde5936f6",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs add an account-switch note to custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/custom-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/angular/guides/custom-hotkeys.md at 70ce480c7cd2950a89cad692214a17ffde5936f6"
       ]
     },
     "source:docs/framework/octane/guides/custom-hotkeys.md": {
-      "fingerprint": "a693dbd3aa6aca97a84ab374e0e4211a1327e64fdf4e844c8427720247cb945d",
+      "fingerprint": "511e8eaa7d4478a50b199a5bb6fd316bbaed04f865edc3f20fd93ab775215d7b",
       "snapshot": {
-        "docs/framework/octane/guides/custom-hotkeys.md": "6e1ac702c2748bc2c6668a479eae59dd505b2e3c13f714d3da7532c346b2bbff"
+        "docs/framework/octane/guides/custom-hotkeys.md": "03c1642738b728a9c00a1ffdfcbfbaffd410b9cefbf85ad8fdd370e843687632"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "70ce480c7cd2950a89cad692214a17ffde5936f6",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs add an account-switch note to custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/custom-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/octane/guides/custom-hotkeys.md at 70ce480c7cd2950a89cad692214a17ffde5936f6"
       ]
     },
     "source:docs/framework/preact/guides/custom-hotkeys.md": {
-      "fingerprint": "2a354b61893a641e4a4cbf7920ddc2a8d5436fc5178e70034a0c7728d3bbd734",
+      "fingerprint": "df51eb2f6594a959054dfa029ccbef99c19495c2765114003e98efe971c29e7e",
       "snapshot": {
-        "docs/framework/preact/guides/custom-hotkeys.md": "f7f9b94fdfb7aecef6a5ca5c46debc9c9edc849fd17d26c616c88ff1f054e85f"
+        "docs/framework/preact/guides/custom-hotkeys.md": "00c2f33c6e4b62ba38ceb73b283fc131ffbd6265f95faae61b8f2b177e0523b8"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "70ce480c7cd2950a89cad692214a17ffde5936f6",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs add an account-switch note to custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/custom-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/preact/guides/custom-hotkeys.md at 70ce480c7cd2950a89cad692214a17ffde5936f6"
       ]
     },
     "source:docs/framework/solid/guides/custom-hotkeys.md": {
-      "fingerprint": "576af2ee1268a969600bef58ace0ec22d076d120689dd1875f5b1e24e3f7a306",
+      "fingerprint": "31c0cbd09db9fdd66ba07f57676a35263a788aff26627a11d65affb586698b4e",
       "snapshot": {
-        "docs/framework/solid/guides/custom-hotkeys.md": "da3f263f83969e5a402b1066b1b7ac4aece7b07d6b4bc9901649d859f6824c77"
+        "docs/framework/solid/guides/custom-hotkeys.md": "75806b1fd44e6cdf0a1ad96388c866a10974d6b2b36f7ea40de189046056d1d1"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "70ce480c7cd2950a89cad692214a17ffde5936f6",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs add an account-switch note to custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/custom-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/solid/guides/custom-hotkeys.md at 70ce480c7cd2950a89cad692214a17ffde5936f6"
       ]
     },
     "source:docs/framework/svelte/guides/custom-hotkeys.md": {
-      "fingerprint": "989a2f913f71f477ca4327c1c5661767e70d7005505c2622468a668822773ecf",
+      "fingerprint": "c0fd3df0390f5333cc313ba4af228f9e0f4be056078aeaf7a895bc38612b8ced",
       "snapshot": {
-        "docs/framework/svelte/guides/custom-hotkeys.md": "49308a7edf176ab75b6244fee929cfec207dabae06d6559533797ddb32921a7a"
+        "docs/framework/svelte/guides/custom-hotkeys.md": "9b332bf41b11bb7f7294ec9e1a1fa36966e28f8e500e692c314c4dca2283d765"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "70ce480c7cd2950a89cad692214a17ffde5936f6",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs add an account-switch note to custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/custom-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/svelte/guides/custom-hotkeys.md at 70ce480c7cd2950a89cad692214a17ffde5936f6"
       ]
     },
     "source:docs/framework/vue/guides/custom-hotkeys.md": {
-      "fingerprint": "d7f30e6066f0178ac9dac3d823a33a130ab8c06590d9888ceee36a742dc266b6",
+      "fingerprint": "d6fa21fae7055a1f27b67edf3e26f89ce82b0502c94b5a5cd60ede452417a918",
       "snapshot": {
-        "docs/framework/vue/guides/custom-hotkeys.md": "ac478532cc849e20ea7d266f57ba6f1ebc38c1cdee8ba6f2401e292ec698f5e5"
+        "docs/framework/vue/guides/custom-hotkeys.md": "3fb2f34472998c95b74092b04f11c8a10b755d5903377523a0a6e8b6dc3a693f"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "70ce480c7cd2950a89cad692214a17ffde5936f6",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Docs add an account-switch note to custom hotkeys; the skill's sign-out note is still accurate.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/custom-hotkeys.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/vue/guides/custom-hotkeys.md at 70ce480c7cd2950a89cad692214a17ffde5936f6"
       ]
     }
   }

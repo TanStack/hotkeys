@@ -50,7 +50,7 @@ Incoming updates to the `customHotkeys` prop follow predictable rules so async f
 - **New data (async fetch finishes, or the user switches accounts):** replaces current overrides without firing `onCustomHotkeysChange`.
 - **Deeply equal data:** ignored, so re-parsing `localStorage` does not wipe in-memory edits.
 - **`undefined`:** leaves current overrides untouched while async settings are still loading.
-- **`null` or `{}`:** clears overrides without firing `onCustomHotkeysChange` when it differs from the last value you passed. Edits the user makes don't change that last value, so pass `null` whenever no one is signed in and `{}` for an account with no saved hotkeys. Each sign-in and sign-out then passes a new value and starts clean. For user-initiated resets that *should* persist to storage, call `resetCustomHotkeys()` instead.
+- **`null` or `{}`:** clears overrides without firing `onCustomHotkeysChange` when it differs from the last value you passed. Edits the user makes don't change that last value, so pass `null` whenever no one is signed in and `{}` for an account with no saved hotkeys. Each sign-in and sign-out then passes a new value and starts clean. When switching accounts directly, pass `null` while the next account's hotkeys load. For user-initiated resets that *should* persist to storage, call `resetCustomHotkeys()` instead.
 
 ## Edit and reset bindings with `getCustomHotkeys`
 
