@@ -23791,15 +23791,15 @@
       ]
     },
     "source:docs/overview.md": {
-      "fingerprint": "e6505f9715e5d15cad3a69a9add7dc8011c2b000070356217392657f3bc82869",
+      "fingerprint": "83d44b08c7665eea117d884d90296c58686de61bf15b3e64c3b06324a3803fde",
       "snapshot": {
-        "docs/overview.md": "e1bd221a0f587779d516ef9e30078d5a718290ff65519b9472d83abff0835a9c"
+        "docs/overview.md": "b472717743b31f59de0e67d08f434877a7291891b9b6cddcd2fa13623bc361b7"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "d9de4504e98971278334d9a2d5fe80bc22fd924e",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "The overview edit rewords the introduction and the closing of the feature list. It changes no API, default, or behavior that a shipped skill describes.",
       "evidence": [
-        "Changed: docs/overview.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Diff of docs/overview.md touches only marketing prose; no skill under packages/*/skills quotes the overview introduction."
       ]
     },
     "source:packages/angular-hotkeys-devtools/src/noop.ts": {
