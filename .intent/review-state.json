@@ -23765,15 +23765,15 @@
       ]
     },
     "source:docs/overview.md": {
-      "fingerprint": "e6505f9715e5d15cad3a69a9add7dc8011c2b000070356217392657f3bc82869",
+      "fingerprint": "dd39325e72f9dad86b0afb4d4519144614b8400459401b8b93c0a829717b5e77",
       "snapshot": {
-        "docs/overview.md": "e1bd221a0f587779d516ef9e30078d5a718290ff65519b9472d83abff0835a9c"
+        "docs/overview.md": "4b3496b4f6e263628400ce28eb10e7eebe7bb0989be223b26bfffd94e4cb7c7d"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "effbb866509d646e5437dadfa991bc9df98b57ce",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "The overview edit rewords the introduction and the closing of the feature list. It changes no API, default, or behavior that a shipped skill describes.",
       "evidence": [
-        "Changed: docs/overview.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/overview.md at effbb866509d646e5437dadfa991bc9df98b57ce"
       ]
     },
     "source:packages/angular-hotkeys-devtools/src/noop.ts": {
