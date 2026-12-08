@@ -9,7 +9,7 @@ title: formatForAria
 function formatForAria(input, options?): string | undefined;
 ```
 
-Defined in: [format.ts:491](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L491)
+Defined in: [format.ts:493](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L493)
 
 Formats a hotkey for an `aria-keyshortcuts` attribute so screen readers can
 announce the shortcut. `Mod+K` becomes `Meta+K` on macOS and `Control+K`

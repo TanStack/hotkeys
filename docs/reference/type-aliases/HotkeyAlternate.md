@@ -9,7 +9,7 @@ title: HotkeyAlternate
 type HotkeyAlternate<T> = T | PlatformEntries<T> & object;
 ```
 
-Defined in: [hotkey.types.ts:259](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L259)
+Defined in: [hotkey.types.ts:266](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L266)
 
 One more hotkey for the same action: a chord, a sequence, or one of those
 per platform. It can't have alternates of its own.

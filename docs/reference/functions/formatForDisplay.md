@@ -11,7 +11,7 @@ title: formatForDisplay
 function formatForDisplay(hotkey, options): string[][];
 ```
 
-Defined in: [format.ts:168](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L168)
+Defined in: [format.ts:170](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L170)
 
 Formats a hotkey for display in a user interface.
 
@@ -101,7 +101,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options): string[];
 ```
 
-Defined in: [format.ts:172](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L172)
+Defined in: [format.ts:174](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L174)
 
 Formats a hotkey for display in a user interface.
 
@@ -191,7 +191,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options): string[];
 ```
 
-Defined in: [format.ts:176](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L176)
+Defined in: [format.ts:178](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L178)
 
 Formats a hotkey for display in a user interface.
 
@@ -281,7 +281,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options): string[][];
 ```
 
-Defined in: [format.ts:180](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L180)
+Defined in: [format.ts:182](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L182)
 
 Formats a hotkey for display in a user interface.
 
@@ -371,7 +371,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options): string[] | string[][];
 ```
 
-Defined in: [format.ts:184](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L184)
+Defined in: [format.ts:186](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L186)
 
 Formats a hotkey for display in a user interface.
 
@@ -461,7 +461,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options?): string;
 ```
 
-Defined in: [format.ts:188](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L188)
+Defined in: [format.ts:190](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L190)
 
 Formats a hotkey for display in a user interface.
 
@@ -551,7 +551,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options): string | string[] | string[][];
 ```
 
-Defined in: [format.ts:192](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L192)
+Defined in: [format.ts:194](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L194)
 
 Formats a hotkey for display in a user interface.
 

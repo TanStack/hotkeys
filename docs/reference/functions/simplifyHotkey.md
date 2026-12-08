@@ -9,7 +9,7 @@ title: simplifyHotkey
 function simplifyHotkey<T>(hotkey): T extends HotkeySequence ? Hotkey : T extends RegisterableHotkeySequence ? RegisterableChordOrSequence : T;
 ```
 
-Defined in: [parse.ts:101](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L101)
+Defined in: [parse.ts:105](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L105)
 
 Collapses a one-step sequence to its chord without otherwise changing the hotkey.
 Registration APIs treat `['Mod+S']` exactly like `'Mod+S'`.

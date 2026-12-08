@@ -70,6 +70,8 @@ manager.register('Mod+Shift+§', noop)
 const chord: HotkeyChord = 'Control+Alt+Ö'
 const key: Key = 'Ä'
 const raw: RawHotkeyChord = { key: 'Ü', shift: true }
+// @ts-expect-error chord objects follow the registered keys too
+const unregisteredRaw: RawHotkeyChord = { key: 'Ñ', mod: true }
 
 const appHotkeys = defineAppHotkeys({
   'doc.save': { hotkey: 'Mod+Ö', meta: { name: 'Save' } },
@@ -81,4 +83,13 @@ const unsaved: CustomHotkeys<typeof appHotkeys> = { 'doc.save': 'Mod+[' }
 
 formatForDisplay('Mod+Ö')
 
-export { appHotkeys, chord, key, layoutKeysAreRegistered, raw, saved, unsaved }
+export {
+  appHotkeys,
+  chord,
+  key,
+  layoutKeysAreRegistered,
+  raw,
+  saved,
+  unregisteredRaw,
+  unsaved,
+}

@@ -11,7 +11,7 @@ title: parseHotkey
 function parseHotkey(hotkey, platform?): ParsedHotkeyChord;
 ```
 
-Defined in: [parse.ts:238](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L238)
+Defined in: [parse.ts:242](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L242)
 
 Parses a hotkey, resolving `Mod` for the platform. A chord, written as a
 string or an object, returns one parsed chord. A sequence returns one
@@ -50,7 +50,7 @@ parseHotkey(['G', 'Shift+G']) // [{ key: 'G', ... }, { key: 'G', shift: true, ..
 function parseHotkey(hotkey, platform?): ParsedHotkeyChord[];
 ```
 
-Defined in: [parse.ts:242](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L242)
+Defined in: [parse.ts:246](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L246)
 
 Parses a hotkey, resolving `Mod` for the platform. A chord, written as a
 string or an object, returns one parsed chord. A sequence returns one
@@ -91,7 +91,7 @@ function parseHotkey(hotkey, platform?):
   | ParsedHotkeyChord[];
 ```
 
-Defined in: [parse.ts:246](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L246)
+Defined in: [parse.ts:250](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L250)
 
 Parses a hotkey, resolving `Mod` for the platform. A chord, written as a
 string or an object, returns one parsed chord. A sequence returns one

@@ -13,7 +13,7 @@ type KnownHotkey<T, TParam> = [
   | UnknownAlternateKeys<T>] extends [never] ? TParam : [T] extends [infer THotkey] ? [THotkey] extends [ReadonlyArray<unknown>] ? KnownSteps<THotkey> : THotkey & { [K in UnknownHotkeyKeys<THotkey>]: never } & [UnknownEntryKeys<THotkey>] extends [never] ? unknown : KnownEntries<THotkey> & [UnknownAlternateKeys<THotkey>] extends [never] ? unknown : object : never;
 ```
 
-Defined in: [hotkey.types.ts:321](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L321)
+Defined in: [hotkey.types.ts:328](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L328)
 
 The parameter type for a function that infers its hotkey's type `T`. It is
 `TParam`, unless the hotkey is an object with a key that no hotkey object

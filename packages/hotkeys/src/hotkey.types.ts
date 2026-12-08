@@ -2,6 +2,7 @@ import type {
   CanonicalModifier,
   Key,
   LogicalKey,
+  PhysicalKeyCode,
   ShiftableKey,
 } from './key.types'
 import type { HotkeyPlatform } from './platform'
@@ -190,6 +191,12 @@ export interface RawModifiers {
  * data. Set `key` for a logical key or `code` for a physical one, and set a
  * boolean for each modifier. Omitted modifiers default to `false`.
  *
+ * `key` and `code` accept the same names as a chord string, so a key typed only
+ * as `string` is a type error. Check a key from storage or user input against
+ * the keys your app offers before casting it to `LogicalKey`. Modifier rules
+ * aren't checked: `{ key: '/', shift: true }` compiles, though `'Shift+/'`
+ * doesn't.
+ *
  * The `mod` modifier is platform-adaptive: Command on macOS, Control on Windows/Linux.
  * Sequence steps can be objects too: `[{ key: 'K', mod: true }, 'C']`.
  *
@@ -205,8 +212,8 @@ export interface RawModifiers {
  * ```
  */
 export type RawHotkeyChord = (
-  | ({ key: LogicalKey | (string & {}); code?: never } & RawModifiers)
-  | ({ code: string; key?: never } & RawModifiers)
+  | ({ key: LogicalKey; code?: never } & RawModifiers)
+  | ({ code: PhysicalKeyCode; key?: never } & RawModifiers)
 ) &
   // A chord object can't also name platforms. See `PlatformHotkeys`.
   { [K in HotkeyPlatform | 'default' | 'alternates']?: never }

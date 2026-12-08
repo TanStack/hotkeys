@@ -9,7 +9,7 @@ title: PlatformHotkeys
 type PlatformHotkeys<T> = PlatformEntries<T> & object;
 ```
 
-Defined in: [hotkey.types.ts:295](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L295)
+Defined in: [hotkey.types.ts:302](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L302)
 
 A hotkey object, for a shortcut that follows each platform's convention or
 has more than one hotkey.

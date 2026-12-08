@@ -25,6 +25,7 @@ import {
 } from './display-labels'
 import { normalizeHotkey, parseHotkey } from './parse'
 import { detectPlatform, isPlatformHotkeys } from './platform'
+import type { UncheckedChordObject } from './_chord'
 import type {
   ParsedHotkeyChord,
   PlatformHotkeys,
@@ -88,6 +89,7 @@ function formatParsedChord(parsed: ParsedHotkeyChord): string {
 export type DisplayHotkeyChord =
   | RegisterableHotkeyChord
   | ParsedHotkeyChord
+  | UncheckedChordObject
   | ResolvableModifier
 
 /**

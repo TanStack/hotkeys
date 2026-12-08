@@ -642,6 +642,7 @@ describe('physical tokens in logical fields', () => {
       expect(() => normalizeHotkey(raw)).toThrow('code field')
       expect(() => formatForDisplay(raw)).toThrow('code field')
       const manager = HotkeyManager.getInstance()
+      // @ts-expect-error a bracketed code belongs in the code field
       expect(() => manager.register(raw, vi.fn())).toThrow('code field')
       expect(manager.registrations.state.size).toBe(0)
       const parsed: ParsedHotkeyChord = {
