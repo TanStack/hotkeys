@@ -1,5 +1,10 @@
 import { expect, expectTypeOf, it } from 'vitest'
-import { formatForDisplay, getHotkeyManager, normalizeHotkey } from '../src'
+import {
+  formatForAria,
+  formatForDisplay,
+  getHotkeyManager,
+  normalizeHotkey,
+} from '../src'
 import type { LogicalKey, RawHotkeyChord } from '../src'
 
 const noop = () => {}
@@ -62,4 +67,24 @@ it('keeps parsing and display loose about keys, not about platforms', () => {
   normalizeHotkey({ key: 'S', default: 'Mod+K' })
   // @ts-expect-error a chord object can't also name platforms
   formatForDisplay({ key: heldKey, mac: 'Mod+K' })
+})
+
+it('displays a platform hotkey whose chord objects have any key', () => {
+  const heldKey: string = 'Escape'
+  const platformHotkey = {
+    default: { key: heldKey },
+    alternates: [{ key: heldKey, mod: true }],
+  }
+  expect(
+    formatForDisplay(platformHotkey, {
+      platform: 'windows',
+      alternatesSeparator: ' or ',
+    }),
+  ).toContain('Esc')
+  expect(formatForAria(platformHotkey, { platform: 'windows' })).toBe(
+    'Escape Control+Escape',
+  )
+  expect(
+    formatForDisplay({ default: [{ key: heldKey }, 'G'] }, { parts: true }),
+  ).toHaveLength(2)
 })

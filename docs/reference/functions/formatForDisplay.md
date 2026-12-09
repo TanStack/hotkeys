@@ -11,7 +11,7 @@ title: formatForDisplay
 function formatForDisplay(hotkey, options): string[][];
 ```
 
-Defined in: [format.ts:170](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L170)
+Defined in: [format.ts:177](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L177)
 
 Formats a hotkey for display in a user interface.
 
@@ -101,7 +101,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options): string[];
 ```
 
-Defined in: [format.ts:174](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L174)
+Defined in: [format.ts:181](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L181)
 
 Formats a hotkey for display in a user interface.
 
@@ -191,7 +191,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options): string[];
 ```
 
-Defined in: [format.ts:178](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L178)
+Defined in: [format.ts:185](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L185)
 
 Formats a hotkey for display in a user interface.
 
@@ -228,7 +228,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 #### hotkey
 
-[`PlatformHotkeys`](../type-aliases/PlatformHotkeys.md)\<[`RegisterableHotkeyChord`](../type-aliases/RegisterableHotkeyChord.md)\>
+[`PlatformHotkeys`](../type-aliases/PlatformHotkeys.md)\<`DisplayPlatformChord`\>
 
 A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
@@ -281,7 +281,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options): string[][];
 ```
 
-Defined in: [format.ts:182](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L182)
+Defined in: [format.ts:189](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L189)
 
 Formats a hotkey for display in a user interface.
 
@@ -318,7 +318,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 #### hotkey
 
-[`PlatformHotkeys`](../type-aliases/PlatformHotkeys.md)\<[`RegisterableHotkeySequence`](../type-aliases/RegisterableHotkeySequence.md)\>
+[`PlatformHotkeys`](../type-aliases/PlatformHotkeys.md)\<readonly `DisplayPlatformChord`[]\>
 
 A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
@@ -371,7 +371,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options): string[] | string[][];
 ```
 
-Defined in: [format.ts:186](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L186)
+Defined in: [format.ts:193](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L193)
 
 Formats a hotkey for display in a user interface.
 
@@ -408,7 +408,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 #### hotkey
 
-[`PlatformHotkeys`](../type-aliases/PlatformHotkeys.md)
+[`PlatformHotkeys`](../type-aliases/PlatformHotkeys.md)\<`DisplayPlatformEntry`\>
 
 A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
@@ -461,7 +461,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options?): string;
 ```
 
-Defined in: [format.ts:190](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L190)
+Defined in: [format.ts:197](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L197)
 
 Formats a hotkey for display in a user interface.
 
@@ -551,7 +551,7 @@ formatForDisplay('Mod+[', { platform: 'windows', isolate: true })
 function formatForDisplay(hotkey, options): string | string[] | string[][];
 ```
 
-Defined in: [format.ts:194](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L194)
+Defined in: [format.ts:201](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L201)
 
 Formats a hotkey for display in a user interface.
 

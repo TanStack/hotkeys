@@ -1539,15 +1539,15 @@
       ]
     },
     "source:docs/framework/alpine/reference/interfaces/AlpineHotkeys.md": {
-      "fingerprint": "76416d7f5e63f08e263b7b945f526cdf202afc4eb5896929bb1cde16541ccf57",
+      "fingerprint": "6af8035b21b2a39535c9f34236bdb2ff7a053ab72e42f2259cab27fb8d7f4532",
       "snapshot": {
-        "docs/framework/alpine/reference/interfaces/AlpineHotkeys.md": "62153bbace377c9d213f9a6135c3d30581da7f84a6a2c339da28c89b6fdad137"
+        "docs/framework/alpine/reference/interfaces/AlpineHotkeys.md": "fbbeaefcf4ddeb30667cced2581e9d9f538b9210ce09fe2506b9049e53f28616"
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "docs/framework/alpine/reference/interfaces/AlpineHotkeys.md"
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:docs/framework/alpine/reference/interfaces/DefaultHotkeysOptions.md": {
@@ -6407,15 +6407,15 @@
       ]
     },
     "source:docs/reference/functions/formatForDisplay.md": {
-      "fingerprint": "4fe864bf23c1d3ce15a31c9005651b0d1f3e1e79fadcb2354c988efb2ec42cc7",
+      "fingerprint": "f12194e85cffbf8c73237193fdca7ed1b238df2e3e2d117e382deb985cd1dc69",
       "snapshot": {
-        "docs/reference/functions/formatForDisplay.md": "ee0744cf55493cbeaa4ab8623d8a05196a202301cfdfad59657822b07fca9b3a"
+        "docs/reference/functions/formatForDisplay.md": "1e7a480bac03125a8c61f6ad7e16475803eacf8821cbce6b5280b54cef4f360c"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:docs/reference/functions/formatKeyForDisplay.md": {
@@ -6431,39 +6431,39 @@
       ]
     },
     "source:docs/reference/interfaces/FormatDisplayOptions.md": {
-      "fingerprint": "c372baf7074fa5a7b232f6ac2d502d67c8bf4cd8b97134c5f723b85bfe198562",
+      "fingerprint": "c04950b9ee061990bf37c266ac7974cd78c77b1b117e3fc09dfbb5a17aed9fb6",
       "snapshot": {
-        "docs/reference/interfaces/FormatDisplayOptions.md": "518ea3098601f197444ee14c46fa9f8f5a3a01b6e235a912ef64e563af752b4d"
+        "docs/reference/interfaces/FormatDisplayOptions.md": "48af8e27cc7ad1da3c7d2a031dd468b89fa6fc10eef216687d80b343e65d48e2"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:docs/reference/type-aliases/DisplayHotkey.md": {
-      "fingerprint": "b907a809d94ba7325d1cc3d08e82e580f7dacbb1fe4263e6d0071f59bdddee77",
+      "fingerprint": "3eed6b1c618f35dbdeacd5cf262c25c76e9aceb5f7cee6c8d411065de48640a3",
       "snapshot": {
-        "docs/reference/type-aliases/DisplayHotkey.md": "c9b7ef71412c5c6017937bce3be9e1fda92a61f55e17a468866790e5a715cd9c"
+        "docs/reference/type-aliases/DisplayHotkey.md": "76e3463c29733a8c53d8ef35666ec91fb2caeee3bcca35e641eba6cf8ab1b2a4"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:docs/reference/type-aliases/DisplayHotkeyChord.md": {
-      "fingerprint": "bf444fdeee8c585017e74a7211d2711844d2d5b8b1e9a5f20578e3b50627f78e",
+      "fingerprint": "6fe2662d6e27b2f2e86b96cec6c69cdd47c1f02b4e25fc3c8c05434f4b701a63",
       "snapshot": {
-        "docs/reference/type-aliases/DisplayHotkeyChord.md": "8d27d35785cd61aa54158cc4d6fbfffc3b572e46b41388ce7fadccc100cc0e5f"
+        "docs/reference/type-aliases/DisplayHotkeyChord.md": "669c6b444677543ae1bd55d522f94cb9d8b5f7cfb0c6627958c218ed91762758"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:examples/alpine/createHeldKeys/index.html": {
@@ -6703,15 +6703,15 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:packages/hotkeys/src/format.ts": {
-      "fingerprint": "d21351fdf2a2df21c005fabce5d5b592027ce457704bdbb4e376e4fc379421ae",
+      "fingerprint": "3ad601d4e7903c96d42a1cf9937618a939748ef8052aeab62119f2c8ba65f31b",
       "snapshot": {
-        "packages/hotkeys/src/format.ts": "3112a6b8f21824ae14d1126f448de5c7d7289ac80fce53e3a1a100d465231c44"
+        "packages/hotkeys/src/format.ts": "ccf53e07cb27cff471f124ba18fa529fb7c0417e70e6a8957ed15a4c05cc6579"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:packages/hotkeys/tests/format.test.ts": {
@@ -8089,27 +8089,27 @@
       ]
     },
     "source:docs/framework/angular/reference/functions/injectFormatForDisplay.md": {
-      "fingerprint": "a3d379b3e11834404c73f4d624f89c5be6ad63087e62257fba5275aaa6073353",
+      "fingerprint": "4ca6d2d61b451fd411f9a5acf6284df213cfb9aa68d7df519ff89175c006200a",
       "snapshot": {
-        "docs/framework/angular/reference/functions/injectFormatForDisplay.md": "61a6091fb581cea3c7795d042472485394cfa93718623b20975bfa21cc8fae1c"
+        "docs/framework/angular/reference/functions/injectFormatForDisplay.md": "bba037774d5672f28b66e47f2378c2bd19bd6e11af6d5623896a3c8d6c8081cf"
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "docs/framework/angular/reference/functions/injectFormatForDisplay.md"
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:docs/framework/ember/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "880de6ac4983bece6e89417686a81501e21d8f567a5d2220cd05a2f6b6b55263",
+      "fingerprint": "1f977aa4efeb900491cb68620e45161aa369b7f4dc9a2e332c3e0e56b7f6ee14",
       "snapshot": {
-        "docs/framework/ember/reference/functions/useFormatForDisplay.md": "4f7a28b85169e0d4cc8d6db7e617803be0a666385d64a5152d7fac216568426e"
+        "docs/framework/ember/reference/functions/useFormatForDisplay.md": "2291fff4fa06812e07d70d85da1ec96541ea5b28c414faabe5edb4db757f4503"
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "docs/framework/ember/reference/functions/useFormatForDisplay.md"
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:docs/framework/ember/reference/interfaces/DefaultHotkeysOptions.md": {
@@ -8125,75 +8125,75 @@
       ]
     },
     "source:docs/framework/octane/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "c616e9e384c7df15f0e69bae938cf82cccbdbb9ab2be390118c45f76a1a9d9d3",
+      "fingerprint": "acef63ef5b41488e017b0742faa4cffa47e6d4d337d0560af200f2b19ee98e6b",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useFormatForDisplay.md": "3e88740c80cef9fdf15d172412ca8b96b03e8cd3c0803f7d4a6a1c54eaf63245"
+        "docs/framework/octane/reference/functions/useFormatForDisplay.md": "2e73ce9a5083dd8f051ed9fb395959f891caffcc90ea8e1d3315c12a78655a19"
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "docs/framework/octane/reference/functions/useFormatForDisplay.md"
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:docs/framework/preact/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "c46276100708229c80f6ed6824c748bc1956b8209fb1405363e88bfbe044aae9",
+      "fingerprint": "be3b6e86a61b7e467e2c519b8953dd1b4306d388622b3828b895d33545043278",
       "snapshot": {
-        "docs/framework/preact/reference/functions/useFormatForDisplay.md": "273b58213067628b9907a4b48d4a222d79d832932c001c28e3d207039efc8cb3"
+        "docs/framework/preact/reference/functions/useFormatForDisplay.md": "8803d424183576833e2123bfaa99c94c549e34c51a95d1a10d155930a1511e52"
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "docs/framework/preact/reference/functions/useFormatForDisplay.md"
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:docs/framework/react/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "d0e3319a1cea000bbb7789ff648b7a3337b90e2e36ca6dd162e445c51e12ed7a",
+      "fingerprint": "dbc63104e4bf3990105d3288ecdcc62fceb8b3b33e3cc43a37c26c56ca63eb43",
       "snapshot": {
-        "docs/framework/react/reference/functions/useFormatForDisplay.md": "a4e73fae39ade1e7a42531fde03d9187e9ad30ca91a16bd2dff674618574b2db"
+        "docs/framework/react/reference/functions/useFormatForDisplay.md": "e8fa5a4b9304cd0f785340deece01331291053bae0b1eaaff82c8663753d2a15"
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "docs/framework/react/reference/functions/useFormatForDisplay.md"
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:docs/framework/solid/reference/functions/createFormatForDisplay.md": {
-      "fingerprint": "3ba71e772076e2872b3f96c616af3707a25a0cee77ab179625b32a930c7984d7",
+      "fingerprint": "2b8286969aadd5b9f2a29359fa136307d6ad5f0643dd627d3968091d370f5ff1",
       "snapshot": {
-        "docs/framework/solid/reference/functions/createFormatForDisplay.md": "1c8a1f9d8541d96865e93b716704a52600b28fa7c882ecd664f06ec3cb39929e"
+        "docs/framework/solid/reference/functions/createFormatForDisplay.md": "53f04a341e3ae99611414411599192cb8d7a16ad492040d28975accefdc84afc"
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "docs/framework/solid/reference/functions/createFormatForDisplay.md"
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:docs/framework/svelte/reference/functions/getFormatForDisplay.md": {
-      "fingerprint": "3c385b1b64424cfbbf599741a480f8d4001fc0fc3a9c8d8b417de0123f00d3d5",
+      "fingerprint": "5dd76544add3760dc0133a73cb62b1f8d24a3c51540dd562d1d0146cf6b5cc74",
       "snapshot": {
-        "docs/framework/svelte/reference/functions/getFormatForDisplay.md": "01eacff45c6c663b6a4f108a11d8087b73210c6f918be79f57f25a9ff7de0bbd"
+        "docs/framework/svelte/reference/functions/getFormatForDisplay.md": "47a496beb99901920fadfab812cc8e0ed63fa668aaf8355f9324b9f61f9b2a25"
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "docs/framework/svelte/reference/functions/getFormatForDisplay.md"
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:docs/framework/vue/reference/functions/useFormatForDisplay.md": {
-      "fingerprint": "25b045c23376760aa79982e015232220a3d1dd0049198e3a809d79fd8a48ffd9",
+      "fingerprint": "8ec36bf3e1cf0eef7b5a4df519269d23943773a088ba90e6d6b66515e0684f82",
       "snapshot": {
-        "docs/framework/vue/reference/functions/useFormatForDisplay.md": "35169f33d609eea1975a0f00a93675f644b66918e278004062cbeb1c6571c7ac"
+        "docs/framework/vue/reference/functions/useFormatForDisplay.md": "092f33afbc3bd2b860a3a61ae63de8a9c97515d123fc1386960de220e10a131b"
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "docs/framework/vue/reference/functions/useFormatForDisplay.md"
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:docs/reference/adapter/functions/getServerPlatformSnapshot.md": {
@@ -8221,15 +8221,15 @@
       ]
     },
     "source:docs/reference/functions/formatHotkey.md": {
-      "fingerprint": "9193891d5bd6d4f1ec68555d1ac87467c2ba08d183be04e336a13141deec7b85",
+      "fingerprint": "414f1b416ade1277f75e4fe04272b690c18fbacbc179712128b0700e85358196",
       "snapshot": {
-        "docs/reference/functions/formatHotkey.md": "eeed5e6644837d05b01b8fb801ecb796f7ffc7fa17ac4dfe8beb9b7c2f00ff10"
+        "docs/reference/functions/formatHotkey.md": "cc0074901c52dd9dce152a08ed1aea5ba46b0f9f295cd72a2780517c54dc3bfa"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:docs/reference/functions/resolveModifier.md": {
@@ -20637,15 +20637,15 @@
       ]
     },
     "source:docs/framework/lit/reference/classes/FormatForDisplayController.md": {
-      "fingerprint": "9bae5a6a5d8df796bb4f05226dc73b4b81202fd98344698f46d0fd241b6862b7",
+      "fingerprint": "4938012e4c8372a8294bc758af80042d9a7d01de61edf0bb6d373988109a0f61",
       "snapshot": {
-        "docs/framework/lit/reference/classes/FormatForDisplayController.md": "e8a2437a4e6f9d7ba367ebd0f11614c99c429bff7151893d18bf0be4a540381d"
+        "docs/framework/lit/reference/classes/FormatForDisplayController.md": "66684d01782b7fd6042bf728c469490926ee664882aeead159c3ea04cc22ec0e"
       },
-      "head": "6aab27c62f9c88084ad6b365d932cf4f0ce70e51",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "outcome": "no-change",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "Changed files: docs/framework/lit/reference/classes/FormatForDisplayController.md"
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:docs/framework/lit/reference/interfaces/FormatForDisplayControllerOptions.md": {
@@ -21213,14 +21213,16 @@
       ]
     },
     "source:docs/reference/adapter/functions/createFormatForDisplay.md": {
-      "fingerprint": "b0c7ecd17e87784b3dc9c948ec95b865959d3b307f409f565677f00dcda44f7f",
+      "fingerprint": "2299bd37823227763fa7a0b84a0ee8a58b73ca8b0a318a96cbfa57accf665a6f",
       "snapshot": {
-        "docs/reference/adapter/functions/createFormatForDisplay.md": "e69460d4c07edf6e2fd10eb4e72725b6db891bb83fee0ab9ab9c3d9539d8040c"
+        "docs/reference/adapter/functions/createFormatForDisplay.md": "1fc94fdf57b87360dcb7c4d08911bac52e214cb57f9d16540aea9c967d2a5147"
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
-      "evidence": ["docs/reference/adapter/functions/createFormatForDisplay.md"]
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "evidence": [
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+      ]
     },
     "source:docs/reference/adapter/functions/followKeyboardLayout.md": {
       "fingerprint": "38cd91c30e946283428784b115a347a4f859e5711dcb44776f6c3cc8236fb02c",
@@ -24507,27 +24509,27 @@
       "evidence": ["docs/reference/adapter/functions/createFormatter.md"]
     },
     "source:docs/reference/functions/formatForAria.md": {
-      "fingerprint": "d33701b29a8c0cb1ca4b11900fa12c50f3f62c0754abab46792bebaae62bd2d4",
+      "fingerprint": "d4f3fc7bcef81ff08cd0e32d476f13347100e2a344e44cb9fa62e4c81d65a0b5",
       "snapshot": {
-        "docs/reference/functions/formatForAria.md": "0e337545cfe8ff0bbe2c9fc0aa5a123ebe5add73d8f9d01d9dd55699f115a15d"
+        "docs/reference/functions/formatForAria.md": "f0d81fbe039a1d3a02b1a87ab188cae1a1c6ea812e76273b85c8060ccd197d3b"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:docs/reference/interfaces/FormatAriaOptions.md": {
-      "fingerprint": "58d9dde40033f6cde6b9016dbea5cb9ca5760ac7acdb49d7f8b3d9c5a3bcc585",
+      "fingerprint": "42f78a791c8f24bee87463469dcdf334cab9608c567a99251e28a2f7fbfbb5ec",
       "snapshot": {
-        "docs/reference/interfaces/FormatAriaOptions.md": "2f03c216e510c75b609d32079c498f2007d5475a08c6acbae934032f6df3f008"
+        "docs/reference/interfaces/FormatAriaOptions.md": "231af63a89d9af04ec05938488e8cdd8e727d1c15129bb0f1656e9f561c02602"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:packages/alpine-hotkeys/src/createFormatForAria.ts": {
@@ -26721,15 +26723,15 @@
       "evidence": ["Changed files: packages/hotkeys/src/alternates.ts"]
     },
     "source:packages/hotkeys/tests/alternate-hotkeys.test.ts": {
-      "fingerprint": "df2882e729e3e853776baca347eadd8ded1e0f6f33d8d0472c0775f5857f9b3c",
+      "fingerprint": "f3eab923eb33633db953045c43104ba84cbaaac9b05de9322ed7b7945bb587bb",
       "snapshot": {
-        "packages/hotkeys/tests/alternate-hotkeys.test.ts": "1f0d69cff6fe4eaeef3871ac468606cf893d9b42f40a6c34cdc2af8fffbb01fb"
+        "packages/hotkeys/tests/alternate-hotkeys.test.ts": "6725a5b6a717bd1cf6ebc1d0b4b690f088bfc5c857206451a2a4c69c65c1c652"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:packages/react-hotkeys/tests/alternateHotkeys.test.tsx": {
@@ -30615,15 +30617,15 @@
       "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
     },
     "source:docs/reference/adapter/functions/withFormatDisplayDefaults.md": {
-      "fingerprint": "2836ed1c8b3a99ac5cc374ec64fd6c62d57966a125b4f0b02678e60854b68d46",
+      "fingerprint": "03ccbe203cb013414ac949e0e83c6d66c808c2abf5aead4b18d10b397b79de16",
       "snapshot": {
-        "docs/reference/adapter/functions/withFormatDisplayDefaults.md": "1f1e421991f8ee32b3507c2aa8d2fed223f002b022f64cf73ccc5b03460abc10"
+        "docs/reference/adapter/functions/withFormatDisplayDefaults.md": "c4bbf3beb86eefe11ede09d20849d2102533f010fe79dca670c7af35ae565aa9"
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "docs/reference/adapter/functions/withFormatDisplayDefaults.md"
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     },
     "source:docs/reference/adapter/type-aliases/FormatDisplayDefaults.md": {
@@ -30821,15 +30823,15 @@
       ]
     },
     "source:packages/hotkeys/tests/raw-chord-types.test.ts": {
-      "fingerprint": "2574f8e1ff488e1c9fd3452bf5462b788f9a31a9473bf1e0eb3c3c088eee97d4",
+      "fingerprint": "8b97b02cc7db92a52d1602dd02ab588b0a5f1806e95c212f852c4aec9a8fd958",
       "snapshot": {
-        "packages/hotkeys/tests/raw-chord-types.test.ts": "d04be9b876bb014c80456fe40d98cb8dc0dca5c51c3c38774187540ef14c74c3"
+        "packages/hotkeys/tests/raw-chord-types.test.ts": "1f1552c65880d37c3cd9868fcc414d76beb6faeeffc1351ddf9f0324b46713b9"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
       ]
     }
   }

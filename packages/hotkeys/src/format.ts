@@ -30,7 +30,6 @@ import type {
   ParsedHotkeyChord,
   PlatformHotkeys,
   RegisterableHotkeyChord,
-  RegisterableHotkeySequence,
 } from './hotkey.types'
 import type { CanonicalModifier, ResolvableModifier } from './key.types'
 import type { HotkeyPlatform } from './platform'
@@ -99,7 +98,15 @@ export type DisplayHotkeyChord =
 export type DisplayHotkey =
   | DisplayHotkeyChord
   | ReadonlyArray<DisplayHotkeyChord>
-  | PlatformHotkeys
+  | PlatformHotkeys<DisplayPlatformEntry>
+
+/** A chord in a platform entry to display. Its key or code can be any string. */
+type DisplayPlatformChord = RegisterableHotkeyChord | UncheckedChordObject
+
+/** A platform entry to display: a chord or a sequence. */
+type DisplayPlatformEntry =
+  | DisplayPlatformChord
+  | ReadonlyArray<DisplayPlatformChord>
 
 /**
  * Formats a hotkey for display in a user interface.
@@ -176,15 +183,15 @@ export function formatForDisplay(
   options: FormatDisplayOptions & { parts: true },
 ): Array<string>
 export function formatForDisplay(
-  hotkey: PlatformHotkeys<RegisterableHotkeyChord>,
+  hotkey: PlatformHotkeys<DisplayPlatformChord>,
   options: FormatDisplayOptions & { parts: true },
 ): Array<string>
 export function formatForDisplay(
-  hotkey: PlatformHotkeys<RegisterableHotkeySequence>,
+  hotkey: PlatformHotkeys<ReadonlyArray<DisplayPlatformChord>>,
   options: FormatDisplayOptions & { parts: true },
 ): Array<Array<string>>
 export function formatForDisplay(
-  hotkey: PlatformHotkeys,
+  hotkey: PlatformHotkeys<DisplayPlatformEntry>,
   options: FormatDisplayOptions & { parts: true },
 ): Array<string> | Array<Array<string>>
 export function formatForDisplay(
@@ -203,7 +210,7 @@ export function formatForDisplay(
     const hotkeys = resolveHotkeys(
       hotkey,
       options.platform ?? detectDisplayPlatform(),
-    ) as Array<Exclude<DisplayHotkey, PlatformHotkeys>>
+    ) as Array<Exclude<DisplayHotkey, PlatformHotkeys<DisplayPlatformEntry>>>
     const separator = options.alternatesSeparator
     if (options.parts || separator == null || hotkeys.length < 2) {
       // The first hotkey, or the first alternate where the platform has
@@ -499,7 +506,7 @@ export function formatForAria(
   // The attribute takes a list of shortcuts, so alternates are listed too.
   const hotkeys = isPlatformHotkeys(input)
     ? (resolveHotkeys(input, platform) as Array<
-        Exclude<DisplayHotkey, PlatformHotkeys>
+        Exclude<DisplayHotkey, PlatformHotkeys<DisplayPlatformEntry>>
       >)
     : [input]
   const shortcuts = new Set<string>()
