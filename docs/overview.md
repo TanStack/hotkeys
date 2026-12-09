@@ -210,7 +210,7 @@ Here is what TanStack Hotkeys handles for you under the hood:
 
 ...and much, much more that you do not even want to think about. Did your eyes start to glaze over while reading this? 😴
 
-These are the types of problems that you shouldn't have to think about, but the current browser landscape makes them unavoidable. Let TanStack Hotkeys help you handle these edge cases so that you can focus on building your app instead of debugging keyboard shortcuts.
+You should not have to think about problems like these, but today's browsers make them unavoidable. Let TanStack Hotkeys handle these edge cases so you can focus on building your app instead of debugging keyboard shortcuts.
 
 See [Sensible Defaults](./guides/sensible-defaults) to read the reasoning behind every default.
 

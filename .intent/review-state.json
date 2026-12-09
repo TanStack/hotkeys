@@ -1151,11 +1151,11 @@
       "snapshot": {
         "docs/framework/alpine/guides/hotkeys.md": "e7a1fea80ecc3b8bd61d7f47e893e1869293d93cd7d4aec2f293a31f7155e024"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/framework/angular/guides/hotkeys.md": {
@@ -1163,11 +1163,11 @@
       "snapshot": {
         "docs/framework/angular/guides/hotkeys.md": "c2aab3f2032b9d1e75e6bb31cf9ffa4f160dd09df98866f6422792cc6b2f2ec4"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/framework/ember/guides/hotkeys.md": {
@@ -1175,11 +1175,11 @@
       "snapshot": {
         "docs/framework/ember/guides/hotkeys.md": "de79167f63ef6d96bf26a5f92b39e4c3aaff1eadec67c44ddbd5003c81fac4df"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/framework/lit/guides/hotkeys.md": {
@@ -1187,11 +1187,11 @@
       "snapshot": {
         "docs/framework/lit/guides/hotkeys.md": "ed7d8bc7023446b474a670704482cbb8ebecae622334f2ff70e04bed7637d49d"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/framework/octane/guides/hotkeys.md": {
@@ -1199,11 +1199,11 @@
       "snapshot": {
         "docs/framework/octane/guides/hotkeys.md": "9f191cf27af5d164d98fe0cd098d504aff0631d6a4cd2d26ebddf9230fe1fee0"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/framework/preact/guides/hotkeys.md": {
@@ -1211,11 +1211,11 @@
       "snapshot": {
         "docs/framework/preact/guides/hotkeys.md": "edbfec68abea72e758622f5d66cd342b27708bbc091bd163f47807f060fb8298"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/framework/solid/guides/hotkeys.md": {
@@ -1223,11 +1223,11 @@
       "snapshot": {
         "docs/framework/solid/guides/hotkeys.md": "d251d037353c4e809b95ae80ca53c01fe53949f509272c1e1571c4f9e2254adb"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/framework/svelte/guides/hotkeys.md": {
@@ -1235,11 +1235,11 @@
       "snapshot": {
         "docs/framework/svelte/guides/hotkeys.md": "d509bf9e81c6c9a62f2581a8f75c0cbcf81bb2f815917c805b09f40c06342e94"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/framework/vue/guides/hotkeys.md": {
@@ -1247,11 +1247,11 @@
       "snapshot": {
         "docs/framework/vue/guides/hotkeys.md": "8109d2dadfa0ae6ab0223848435f6881d883212b7e37bb652363cd29cf18bfae"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/functions/toHotkeyRegistrationView.md": {
@@ -1543,11 +1543,11 @@
       "snapshot": {
         "docs/framework/alpine/reference/interfaces/AlpineHotkeys.md": "fbbeaefcf4ddeb30667cced2581e9d9f538b9210ce09fe2506b9049e53f28616"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/framework/alpine/reference/interfaces/DefaultHotkeysOptions.md": {
@@ -2670,11 +2670,11 @@
       "snapshot": {
         "docs/reference/type-aliases/Target.md": "b96a6c95c3dccdc8c63cc58c9d6d8542b0da51a2f589d26038d024454915e063"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:packages/hotkeys/src/_event-target.ts": {
@@ -4435,11 +4435,11 @@
       "snapshot": {
         "packages/hotkeys/tests/match.test.ts": "68d83fae0c30ab340a8b1d16989c35eb06bd235a9ec95df2d2a0efbfa395c70d"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:packages/hotkeys/tests/sequence-regressions.test.ts": {
@@ -6411,11 +6411,11 @@
       "snapshot": {
         "docs/reference/functions/formatForDisplay.md": "1e7a480bac03125a8c61f6ad7e16475803eacf8821cbce6b5280b54cef4f360c"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/functions/formatKeyForDisplay.md": {
@@ -6435,11 +6435,11 @@
       "snapshot": {
         "docs/reference/interfaces/FormatDisplayOptions.md": "48af8e27cc7ad1da3c7d2a031dd468b89fa6fc10eef216687d80b343e65d48e2"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/DisplayHotkey.md": {
@@ -6447,11 +6447,11 @@
       "snapshot": {
         "docs/reference/type-aliases/DisplayHotkey.md": "76e3463c29733a8c53d8ef35666ec91fb2caeee3bcca35e641eba6cf8ab1b2a4"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/DisplayHotkeyChord.md": {
@@ -6459,11 +6459,11 @@
       "snapshot": {
         "docs/reference/type-aliases/DisplayHotkeyChord.md": "669c6b444677543ae1bd55d522f94cb9d8b5f7cfb0c6627958c218ed91762758"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:examples/alpine/createHeldKeys/index.html": {
@@ -6707,11 +6707,11 @@
       "snapshot": {
         "packages/hotkeys/src/format.ts": "ccf53e07cb27cff471f124ba18fa529fb7c0417e70e6a8957ed15a4c05cc6579"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:packages/hotkeys/tests/format.test.ts": {
@@ -6743,11 +6743,11 @@
       "snapshot": {
         "packages/hotkeys/tests/parse.test.ts": "e3f9f0311c716f62054bcc0eb63896b5139d81b9320dc5cccde3797ce9b29870"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:packages/hotkeys/tests/typed-behavior.test.ts": {
@@ -6838,11 +6838,11 @@
       "snapshot": {
         "packages/hotkeys/tests/parsed-identity.test.ts": "f13e6fcf62bf8dbd71672ccfd8b4c2f113d4681bc362ae14657ea77f32a1817b"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:packages/hotkeys/tests/sequence-manager.test.ts": {
@@ -8093,11 +8093,11 @@
       "snapshot": {
         "docs/framework/angular/reference/functions/injectFormatForDisplay.md": "bba037774d5672f28b66e47f2378c2bd19bd6e11af6d5623896a3c8d6c8081cf"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/framework/ember/reference/functions/useFormatForDisplay.md": {
@@ -8105,11 +8105,11 @@
       "snapshot": {
         "docs/framework/ember/reference/functions/useFormatForDisplay.md": "2291fff4fa06812e07d70d85da1ec96541ea5b28c414faabe5edb4db757f4503"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/framework/ember/reference/interfaces/DefaultHotkeysOptions.md": {
@@ -8129,11 +8129,11 @@
       "snapshot": {
         "docs/framework/octane/reference/functions/useFormatForDisplay.md": "2e73ce9a5083dd8f051ed9fb395959f891caffcc90ea8e1d3315c12a78655a19"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/framework/preact/reference/functions/useFormatForDisplay.md": {
@@ -8141,11 +8141,11 @@
       "snapshot": {
         "docs/framework/preact/reference/functions/useFormatForDisplay.md": "8803d424183576833e2123bfaa99c94c549e34c51a95d1a10d155930a1511e52"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/framework/react/reference/functions/useFormatForDisplay.md": {
@@ -8153,11 +8153,11 @@
       "snapshot": {
         "docs/framework/react/reference/functions/useFormatForDisplay.md": "e8fa5a4b9304cd0f785340deece01331291053bae0b1eaaff82c8663753d2a15"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/framework/solid/reference/functions/createFormatForDisplay.md": {
@@ -8165,11 +8165,11 @@
       "snapshot": {
         "docs/framework/solid/reference/functions/createFormatForDisplay.md": "53f04a341e3ae99611414411599192cb8d7a16ad492040d28975accefdc84afc"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/framework/svelte/reference/functions/getFormatForDisplay.md": {
@@ -8177,11 +8177,11 @@
       "snapshot": {
         "docs/framework/svelte/reference/functions/getFormatForDisplay.md": "47a496beb99901920fadfab812cc8e0ed63fa668aaf8355f9324b9f61f9b2a25"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/framework/vue/reference/functions/useFormatForDisplay.md": {
@@ -8189,11 +8189,11 @@
       "snapshot": {
         "docs/framework/vue/reference/functions/useFormatForDisplay.md": "092f33afbc3bd2b860a3a61ae63de8a9c97515d123fc1386960de220e10a131b"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/adapter/functions/getServerPlatformSnapshot.md": {
@@ -8225,12 +8225,10 @@
       "snapshot": {
         "docs/reference/functions/formatHotkey.md": "cc0074901c52dd9dce152a08ed1aea5ba46b0f9f295cd72a2780517c54dc3bfa"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
-      "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
-      "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
-      ]
+      "head": "c537a82325650e85325980822641413efc8f7619",
+      "outcome": "out-of-scope",
+      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "evidence": ["Changed files: docs/reference/functions/formatHotkey.md"]
     },
     "source:docs/reference/functions/resolveModifier.md": {
       "fingerprint": "9df31c117a1e6d024c0a4c4bb74e6ded0666ef030ea30084db8fc420f58d43d1",
@@ -11803,11 +11801,11 @@
       "snapshot": {
         "docs/reference/functions/hasNonModifierKey.md": "7f5e0d2be5f7f90d131104a56ccd540774b56272f720a42e8b70d0511c37a4cc"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/functions/isHotkeySequence.md": {
@@ -11815,11 +11813,11 @@
       "snapshot": {
         "docs/reference/functions/isHotkeySequence.md": "b3d50ee1e9d385db6ca2a54f217d03676b717dd43bed2eace29a0f63d89a8da9"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/functions/isModifierKey.md": {
@@ -11827,11 +11825,11 @@
       "snapshot": {
         "docs/reference/functions/isModifierKey.md": "f51337becb4f9b1cf1bdddcf7bbdd4bd2b23d58d70df18145cbe073479ffbefe"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/functions/normalizeHotkey.md": {
@@ -11839,11 +11837,11 @@
       "snapshot": {
         "docs/reference/functions/normalizeHotkey.md": "ce79addb07ef28af27a2c0cd515743dbc16b0acc76063876cb131ca67bbf6cac"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/functions/parseHotkey.md": {
@@ -11851,11 +11849,11 @@
       "snapshot": {
         "docs/reference/functions/parseHotkey.md": "c56847c98a03bf09cbb9eb6b8ff8d646f5b301b1b03efacd25910b008fbddc88"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/functions/parseKeyboardEvent.md": {
@@ -11863,11 +11861,11 @@
       "snapshot": {
         "docs/reference/functions/parseKeyboardEvent.md": "10e7ce416edfbaae88454ea6c432101648d1d3f89f98030975203afe8c5ee2d9"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/functions/simplifyHotkey.md": {
@@ -11875,11 +11873,11 @@
       "snapshot": {
         "docs/reference/functions/simplifyHotkey.md": "12b0d1feec5c0ffa66eca64baf4b9ef3ee377ae99118d43a52690aa5cf2232fa"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/PhysicalKeyCode.md": {
@@ -11911,11 +11909,11 @@
       "snapshot": {
         "packages/hotkeys/src/parse.ts": "c29d54a1095dd37705107ef0eb735ab1e93e2065269aeb36f1e1d744fa753b56"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:packages/hotkeys/tests/physical-key.test.ts": {
@@ -13241,11 +13239,11 @@
       "snapshot": {
         "docs/reference/interfaces/HotkeyChordCallbackContext.md": "2313b9d1280c052fdb40555985d3b199853d3898b7744dc1adf5db0f94d7c6ed"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/interfaces/HotkeyConflict.md": {
@@ -13265,11 +13263,11 @@
       "snapshot": {
         "docs/reference/interfaces/HotkeyMeta.md": "f55f842152ab5b79d3e2362bd1f6a9a6274d6fb9a72768b3fd1789811d3eedb6"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/interfaces/HotkeySequenceCallbackContext.md": {
@@ -13277,11 +13275,11 @@
       "snapshot": {
         "docs/reference/interfaces/HotkeySequenceCallbackContext.md": "0ade6376a15f21c46faab5bbbefc231892b70da958ccbcb5d879de1d4084fc93"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/interfaces/NormalizedKeyboardEvent.md": {
@@ -13301,11 +13299,11 @@
       "snapshot": {
         "docs/reference/interfaces/ParsedModifiers.md": "dbd30a1d3c5a7114954aa4c8cacf9e733e8cb149a99820d4a32c03ffe0cbff9a"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/interfaces/RawModifiers.md": {
@@ -13313,11 +13311,11 @@
       "snapshot": {
         "docs/reference/interfaces/RawModifiers.md": "3768a5770a7e1f0e986c57f63f157b0d36cb2f6f8728b5c5795c86bf4a9b1488"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/CanonicalModifier.md": {
@@ -13337,11 +13335,11 @@
       "snapshot": {
         "docs/reference/type-aliases/ConflictBehavior.md": "fee120e66e29b6fb87c1decfbc871a0bb66ff5d204f3aa2095280678a2e90180"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/EditingKey.md": {
@@ -13361,11 +13359,11 @@
       "snapshot": {
         "docs/reference/type-aliases/FourModifierHotkeyChord.md": "d5142303027f56a3b3280151a5e99a3c8772ffe6e68d89f37333435b3f7d0b98"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/FunctionKey.md": {
@@ -13385,11 +13383,11 @@
       "snapshot": {
         "docs/reference/type-aliases/Hotkey.md": "40ce19655061186ce089132f00fd367acbdc3cebb824fa728d1e76e91e9b1fe8"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/HotkeyCallback.md": {
@@ -13397,11 +13395,11 @@
       "snapshot": {
         "docs/reference/type-aliases/HotkeyCallback.md": "03debf4905b7de8eda3514b0143c5fac520d88737c41f445a782774014d2d1eb"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/HotkeyCallbackContext.md": {
@@ -13409,11 +13407,11 @@
       "snapshot": {
         "docs/reference/type-aliases/HotkeyCallbackContext.md": "120bccd2e3637a1c2d28623320b43c88bf7f97cb36a4a5774a2fa1e535253868"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/HotkeyCallbackContextFor.md": {
@@ -13421,11 +13419,11 @@
       "snapshot": {
         "docs/reference/type-aliases/HotkeyCallbackContextFor.md": "e2133f221a9c2f33f5f8024c048a69551bd250c44e12b0a49138c1cb3b51a96b"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/HotkeyChord.md": {
@@ -13433,11 +13431,11 @@
       "snapshot": {
         "docs/reference/type-aliases/HotkeyChord.md": "155144e9f5f94f8c49ca739cba7346fa050587ffc40426f8989769b632c82399"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/HotkeySequence.md": {
@@ -13445,11 +13443,11 @@
       "snapshot": {
         "docs/reference/type-aliases/HotkeySequence.md": "923f21fe15263fb4eeb34ac85e20d886cd31e732acc1bf5e25b913a715adb0bd"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/IndividualKey.md": {
@@ -13565,11 +13563,11 @@
       "snapshot": {
         "docs/reference/type-aliases/ParsedHotkeyChord.md": "340363fd7396187ed5172205e22235dc589e34b7bf202b1d2ef430e99b53d464"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/PhysicalKey.md": {
@@ -13601,11 +13599,11 @@
       "snapshot": {
         "docs/reference/type-aliases/RawHotkeyChord.md": "cce6cd5725727a400184c8e06e025c07c0547c5f93f5a5a3da41cf9453389d30"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/RegisterableHotkey.md": {
@@ -13613,11 +13611,11 @@
       "snapshot": {
         "docs/reference/type-aliases/RegisterableHotkey.md": "6a58201d3b648266e4f708465a0dfd8dc7ba7fb558e0c992922e90ad102d4ca9"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/RegisterableHotkeyChord.md": {
@@ -13625,11 +13623,11 @@
       "snapshot": {
         "docs/reference/type-aliases/RegisterableHotkeyChord.md": "566cccd5e08004799ba86d176381804f6dc0161593de0649b7c8fbb0018e3b84"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/RegisterableHotkeySequence.md": {
@@ -13637,11 +13635,11 @@
       "snapshot": {
         "docs/reference/type-aliases/RegisterableHotkeySequence.md": "e7d0ab4c2f92041a7c4f0a62f3de2fb8c9e12f47d3767d9dff574adc4652992c"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/SingleModifierHotkeyChord.md": {
@@ -13649,11 +13647,11 @@
       "snapshot": {
         "docs/reference/type-aliases/SingleModifierHotkeyChord.md": "32396a15b8ad5ed3e874437f78c8042b730155dc315a77c9fc046f34058ed677"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/ThreeModifierHotkeyChord.md": {
@@ -13661,11 +13659,11 @@
       "snapshot": {
         "docs/reference/type-aliases/ThreeModifierHotkeyChord.md": "28bb0e1b6598a3726794a32c4dc673fc08c05f666b95a9f1ef36f267182055a9"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/TwoModifierHotkeyChord.md": {
@@ -13673,11 +13671,11 @@
       "snapshot": {
         "docs/reference/type-aliases/TwoModifierHotkeyChord.md": "10ac5060f2fb0a28a6fb9c48d90bb07b2f7a889158689754cd0c725ff49c687a"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/variables/KEY_DISPLAY_SYMBOLS.md": {
@@ -17203,11 +17201,11 @@
       "snapshot": {
         "packages/hotkeys/src/hotkey.types.ts": "4e690dddb8727b030e011583ee61911668bc701c3a26b59d460ddb668df789d5"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:packages/lit-hotkeys/eslint.config.js": {
@@ -19872,11 +19870,11 @@
       "snapshot": {
         "packages/hotkeys/src/_chord.ts": "74a9c0b2c9a756bf19a05e40deccd289733c7140dbadac537dec444f61620962"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:packages/hotkeys/src/_keys.ts": {
@@ -20641,11 +20639,11 @@
       "snapshot": {
         "docs/framework/lit/reference/classes/FormatForDisplayController.md": "66684d01782b7fd6042bf728c469490926ee664882aeead159c3ea04cc22ec0e"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/framework/lit/reference/interfaces/FormatForDisplayControllerOptions.md": {
@@ -21217,11 +21215,11 @@
       "snapshot": {
         "docs/reference/adapter/functions/createFormatForDisplay.md": "1fc94fdf57b87360dcb7c4d08911bac52e214cb57f9d16540aea9c967d2a5147"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/adapter/functions/followKeyboardLayout.md": {
@@ -21405,11 +21403,11 @@
       "snapshot": {
         "docs/reference/type-aliases/HotkeyEventType.md": "37b03a00efa2541cef8b34abe991eefd81a48a27dcb6cf7fbb7b1cfe460e4c05"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/MaybeGetter.md": {
@@ -21417,11 +21415,11 @@
       "snapshot": {
         "docs/reference/type-aliases/MaybeGetter.md": "0e49fc12dff1e456caf348470d2d279451bedd641f8c4c68ede498492ef9064c"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": {
@@ -23227,11 +23225,11 @@
       "snapshot": {
         "packages/hotkeys/tests/register-keys/register-keys.test-d.ts": "a7fa4b4107720312a1ad20e0f8ab321a648db8dc8ec4a8581c71fb630bcdf77b"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:packages/hotkeys/tests/register-keys/tsconfig.json": {
@@ -23793,15 +23791,15 @@
       ]
     },
     "source:docs/overview.md": {
-      "fingerprint": "83d44b08c7665eea117d884d90296c58686de61bf15b3e64c3b06324a3803fde",
+      "fingerprint": "dd39325e72f9dad86b0afb4d4519144614b8400459401b8b93c0a829717b5e77",
       "snapshot": {
-        "docs/overview.md": "b472717743b31f59de0e67d08f434877a7291891b9b6cddcd2fa13623bc361b7"
+        "docs/overview.md": "4b3496b4f6e263628400ce28eb10e7eebe7bb0989be223b26bfffd94e4cb7c7d"
       },
-      "head": "d9de4504e98971278334d9a2d5fe80bc22fd924e",
+      "head": "effbb866509d646e5437dadfa991bc9df98b57ce",
       "outcome": "no-change",
       "reason": "The overview edit rewords the introduction and the closing of the feature list. It changes no API, default, or behavior that a shipped skill describes.",
       "evidence": [
-        "Diff of docs/overview.md touches only marketing prose; no skill under packages/*/skills quotes the overview introduction."
+        "Changed: docs/overview.md at effbb866509d646e5437dadfa991bc9df98b57ce"
       ]
     },
     "source:packages/angular-hotkeys-devtools/src/noop.ts": {
@@ -24513,11 +24511,11 @@
       "snapshot": {
         "docs/reference/functions/formatForAria.md": "f0d81fbe039a1d3a02b1a87ab188cae1a1c6ea812e76273b85c8060ccd197d3b"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/interfaces/FormatAriaOptions.md": {
@@ -24525,11 +24523,11 @@
       "snapshot": {
         "docs/reference/interfaces/FormatAriaOptions.md": "231af63a89d9af04ec05938488e8cdd8e727d1c15129bb0f1656e9f561c02602"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:packages/alpine-hotkeys/src/createFormatForAria.ts": {
@@ -26521,11 +26519,11 @@
       "snapshot": {
         "docs/reference/type-aliases/PlatformHotkeyEntries.md": "0afb6d934c7a9846c75784d43b99fafc5905b0d4a9c0a526d2e75182a9ec33d3"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/PlatformHotkeys.md": {
@@ -26533,11 +26531,11 @@
       "snapshot": {
         "docs/reference/type-aliases/PlatformHotkeys.md": "354820b7309245bd1f70ec1334b427103da500e9489fd6abfd32f328da6f87ac"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/RegisterableChordOrSequence.md": {
@@ -26545,11 +26543,11 @@
       "snapshot": {
         "docs/reference/type-aliases/RegisterableChordOrSequence.md": "d11015c5292557b47c3af2bc1d4b756847cde55be5e353efdd708d3e38952175"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:packages/hotkeys/tests/platform-hotkeys.test.ts": {
@@ -26581,11 +26579,11 @@
       "snapshot": {
         "docs/reference/type-aliases/KnownHotkey.md": "065c785b13fbac8a1df8cf2339782edbecb32271c2c099b96385e6b581deaa04"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:packages/hotkeys-devtools/src/_platforms.ts": {
@@ -26637,11 +26635,11 @@
       "snapshot": {
         "docs/reference/type-aliases/HotkeyAlternate.md": "1bdaf3249485042ecb39dac636ecdaba1b691e3d0d92761194bfcaf598f686a2"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:examples/react/useHotkey-alternates/index.html": {
@@ -26727,11 +26725,11 @@
       "snapshot": {
         "packages/hotkeys/tests/alternate-hotkeys.test.ts": "6725a5b6a717bd1cf6ebc1d0b4b690f088bfc5c857206451a2a4c69c65c1c652"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:packages/react-hotkeys/tests/alternateHotkeys.test.tsx": {
@@ -27439,11 +27437,11 @@
       "snapshot": {
         "docs/reference/type-aliases/PlatformHotkeyEntry.md": "5d2f43e2eca95ba2f3f31190660993f4b4d0d605e954ded46cc18e1365dd7b05"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/type-aliases/IfTypeParameter.md": {
@@ -27451,11 +27449,11 @@
       "snapshot": {
         "docs/reference/type-aliases/IfTypeParameter.md": "3b8aac8a80505e80091c088a273ca0911a67e54bc3cd11a6abbfe913dc44210a"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/adapter/functions/canHintedHotkeyFire.md": {
@@ -30621,11 +30619,11 @@
       "snapshot": {
         "docs/reference/adapter/functions/withFormatDisplayDefaults.md": "c4bbf3beb86eefe11ede09d20849d2102533f010fe79dca670c7af35ae565aa9"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/reference/adapter/type-aliases/FormatDisplayDefaults.md": {
@@ -30705,11 +30703,11 @@
       "snapshot": {
         "docs/framework/react/guides/hotkeys.md": "9240778baba1bdb3d54dda28359869fe9f74daf89af2f2ecb2d05fe5e008a1cb"
       },
-      "head": "5c8f92fd04b2c3adf72de350d818fcd0416f3af9",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     },
     "source:docs/framework/react/guides/sequences.md": {
@@ -30827,11 +30825,11 @@
       "snapshot": {
         "packages/hotkeys/tests/raw-chord-types.test.ts": "1f1552c65880d37c3cd9868fcc414d76beb6faeeffc1351ddf9f0324b46713b9"
       },
-      "head": "259efe83c8554f1a13f6eef679ce0525b048503f",
+      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
       "outcome": "no-change",
-      "reason": "Display types now accept chord objects with any key inside platform entries and alternates, as they already did for plain chords. No shipped skill describes these display types.",
+      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
-        "grep for DisplayHotkey, PlatformHotkeys and formatForDisplay platform objects in packages/*/skills finds no typing guidance."
+        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
     }
   }
