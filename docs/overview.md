@@ -6,7 +6,7 @@ description: TanStack Hotkeys is a type-safe keyboard shortcut library for React
 
 TanStack Hotkeys is a type-safe, framework-agnostic keyboard shortcut library for modern web apps. It handles cross-platform modifiers, multi-key sequences, scopes, centralized app hotkeys, shortcut recording, display formatting, and live key state through one shared core, with first-class adapters for React, Preact, Solid, Angular, Vue, Svelte, Lit, Alpine, Ember, Octane, and vanilla JavaScript.
 
-Keyboard shortcuts sound like a small problem until you try to ship them properly. We have spent nearly a year working to get keyboard shortcuts right across operating systems, international keyboard layouts, browsers, and assistive technology, even with AI assistance. The problem goes much deeper than a `keydown` handler, and even AI coding tools routinely miss the subtle browser quirks and accessibility rules that break shortcuts for real users.
+Keyboard shortcuts sound like a small problem until you try to ship them properly. We have spent nearly a year working to get keyboard shortcuts right across operating systems, international keyboard layouts, browsers, and assistive technology. The problem goes much deeper than a `keydown` handler, and even AI coding tools routinely miss the subtle browser quirks and accessibility rules that break shortcuts for real users.
 
 TanStack Hotkeys exists so you do not have to rediscover those edge cases yourself. You can start with a single shortcut and zero configuration, and get sensible behavior out of the box:
 
@@ -208,7 +208,11 @@ Here is what TanStack Hotkeys handles for you under the hood:
 18. **Single shared DOM listeners and fresh closures:** attaches at most one `keydown` and `keyup` listener per target regardless of how many shortcuts you register, and always calls your latest framework callback without dependency arrays.
 19. **App-wide registries and user rebinding:** keeps cheat sheets, command palettes, and conflict checks accurate even for shortcuts on routes that have not mounted yet.
 
-...and much, much more that you do not even want to think about. See [Sensible Defaults](./guides/sensible-defaults) to read the reasoning behind every default.
+...and much, much more that you do not even want to think about. Did your eyes start to glaze over while reading this? 😴
+
+You should not have to think about problems like these, but today's browsers make them unavoidable. Let TanStack Hotkeys handle these edge cases so you can focus on building your app instead of debugging keyboard shortcuts.
+
+See [Sensible Defaults](./guides/sensible-defaults) to read the reasoning behind every default.
 
 ## Start small, add more when you need it
 
