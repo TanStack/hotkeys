@@ -1,5 +1,12 @@
 # @tanstack/hotkeys-devtools
 
+## 1.14.6
+
+### Patch Changes
+
+- Updated dependencies [[`78116a8`](https://github.com/TanStack/hotkeys/commit/78116a8d5ff82c17a803986f4feb8f96fbe95094)]:
+  - @tanstack/hotkeys@0.48.0
+
 ## 1.14.5
 
 ### Patch Changes
