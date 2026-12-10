@@ -190,6 +190,7 @@ describe('matchesKeyboardEvent', () => {
       expect(matchesKeyboardEvent(event, { key: 'S', mod: true }, 'mac')).toBe(
         true,
       )
+      // @ts-expect-error key names are case-sensitive; this checks untyped input
       expect(matchesKeyboardEvent(event, { key: 's', meta: true }, 'mac')).toBe(
         true,
       )
@@ -2278,6 +2279,7 @@ describe('createHotkeyChordHandler', () => {
   it('accepts a chord object and reports it as register does', () => {
     const callback = vi.fn()
     const handler = createHotkeyChordHandler(
+      // @ts-expect-error key names are case-sensitive; this checks untyped input
       { key: 's', mod: true },
       callback,
       {

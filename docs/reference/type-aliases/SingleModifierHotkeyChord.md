@@ -14,7 +14,7 @@ type SingleModifierHotkeyChord =
   | `Mod+${Key}`;
 ```
 
-Defined in: [hotkey.types.ts:30](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L30)
+Defined in: [hotkey.types.ts:31](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L31)
 
 Single modifier + key combinations.
 Uses canonical modifiers (4) + Mod (1) = 5 modifiers.

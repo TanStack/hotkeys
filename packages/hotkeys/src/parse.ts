@@ -8,12 +8,12 @@ import {
 import { normalizeKeyboardEvent } from './_keyboard-event'
 import { MODIFIER_ORDER, normalizeKeyName } from './constants'
 import { detectPlatform, resolveModifier } from './platform'
+import type { UncheckedChordObject } from './_chord'
 import type {
   Hotkey,
   HotkeyChord,
   HotkeySequence,
   ParsedHotkeyChord,
-  RawHotkeyChord,
   RawModifiers,
   RegisterableChordOrSequence,
   RegisterableHotkey,
@@ -24,7 +24,11 @@ import type { CanonicalModifier, Key } from './key.types'
 import type { HotkeyPlatform } from './platform'
 
 /** A chord in any form: a string, a chord object, or an already-parsed chord. */
-type AnyChord = RegisterableHotkeyChord | ParsedHotkeyChord | (string & {})
+type AnyChord =
+  | RegisterableHotkeyChord
+  | ParsedHotkeyChord
+  | UncheckedChordObject
+  | (string & {})
 
 /**
  * Keys of a chord object other than those of a raw or parsed chord. Chord
@@ -140,7 +144,7 @@ function parseChordString(
 
 /** Resolves a chord object's modifiers. Omitted modifiers are false. */
 function parseChordObject(
-  chord: RawHotkeyChord,
+  chord: UncheckedChordObject,
   platform: HotkeyPlatform,
 ): ParsedHotkeyChord {
   if (chord.code === undefined) assertLogicalKey(chord.key)

@@ -9,6 +9,7 @@ title: DisplayHotkeyChord
 type DisplayHotkeyChord = 
   | RegisterableHotkeyChord
   | ParsedHotkeyChord
+  | UncheckedChordObject
   | ResolvableModifier;
 ```
 

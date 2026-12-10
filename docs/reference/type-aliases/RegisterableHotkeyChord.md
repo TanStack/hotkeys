@@ -9,6 +9,6 @@ title: RegisterableHotkeyChord
 type RegisterableHotkeyChord = HotkeyChord | RawHotkeyChord;
 ```
 
-Defined in: [hotkey.types.ts:232](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L232)
+Defined in: [hotkey.types.ts:239](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L239)
 
 A single chord as a type-safe string (`HotkeyChord`) or an object (`RawHotkeyChord`).

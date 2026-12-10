@@ -393,6 +393,7 @@ describe('formatting a hotkey with alternates', () => {
     const hotkey = { default: { key: '' }, alternates: ['Alt+K'] } as const
     expect(resolveHotkeys(hotkey, 'windows')).toEqual(['Alt+K'])
     expect(formatForDisplay(hotkey, { platform: 'windows' })).toBe('Alt+K')
+    // @ts-expect-error an empty key is not a key
     expect(matchesHeldModifiers(hotkey, ['Alt'], { platform: 'windows' })).toBe(
       true,
     )

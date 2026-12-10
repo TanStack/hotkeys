@@ -2,13 +2,25 @@ import { keysEqual, ownValue } from './_keys'
 import { MODIFIER_ALIASES } from './constants'
 import type {
   ParsedHotkeyChord,
+  RawModifiers,
   RegisterableChordOrSequence,
   RegisterableHotkeyChord,
 } from './hotkey.types'
 import type { ResolvableModifier } from './key.types'
+import type { HotkeyPlatform } from './platform'
 
 // How a hotkey is written, and what a parsed chord means. Nothing here reads
 // a keyboard event.
+
+/**
+ * A chord object with any key or code, such as a held key from a keyboard
+ * event or a chord read from storage. Parsing and display accept it as they
+ * accept any key; registering takes `RawHotkeyChord`.
+ */
+export type UncheckedChordObject = RawModifiers &
+  ({ key: string; code?: never } | { code: string; key?: never }) &
+  // A chord object can't also name platforms. See `RawHotkeyChord`.
+  { [K in HotkeyPlatform | 'default' | 'alternates']?: never }
 
 /**
  * Resolves a modifier token or alias case-insensitively: `ctrl` → `Control`,

@@ -114,7 +114,13 @@ it('recognizes physical action keys and preserves Escape input defaults', () => 
 })
 
 it('retains code identity through raw, string and parsed serialization', () => {
-  for (const code of ['KeyQ', 'Digit2', 'Enter', 'NumpadEnter', 'Slash']) {
+  for (const code of [
+    'KeyQ',
+    'Digit2',
+    'Enter',
+    'NumpadEnter',
+    'Slash',
+  ] as const) {
     const raw = { code, alt: true }
     const string = normalizeHotkey(raw, 'mac')
     expect(parseHotkey(string).code).toBe(code)

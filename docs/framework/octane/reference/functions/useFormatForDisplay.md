@@ -252,7 +252,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 #### hotkey
 
-`PlatformHotkeys`\<`RegisterableHotkeyChord`\>
+`PlatformHotkeys`\<`DisplayPlatformChord`\>
 
 A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
@@ -338,7 +338,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 #### hotkey
 
-`PlatformHotkeys`\<`RegisterableHotkeySequence`\>
+`PlatformHotkeys`\<readonly `DisplayPlatformChord`[]\>
 
 A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 
@@ -424,7 +424,7 @@ A key reported by a `KeyboardEvent`, such as a held key from
 
 #### hotkey
 
-`PlatformHotkeys`
+`PlatformHotkeys`\<`DisplayPlatformEntry`\>
 
 A logical or physical hotkey string, raw object, ParsedHotkeyChord, sequence, or hotkey object
 

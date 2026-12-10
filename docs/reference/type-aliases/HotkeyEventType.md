@@ -9,6 +9,6 @@ title: HotkeyEventType
 type HotkeyEventType = "keydown" | "keyup";
 ```
 
-Defined in: [hotkey.types.ts:13](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L13)
+Defined in: [hotkey.types.ts:14](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L14)
 
 The keyboard event a hotkey listens for.

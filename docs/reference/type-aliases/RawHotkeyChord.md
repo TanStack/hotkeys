@@ -11,11 +11,17 @@ type RawHotkeyChord =
 | object & RawModifiers & { [K in HotkeyPlatform | "default" | "alternates"]?: never };
 ```
 
-Defined in: [hotkey.types.ts:207](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L207)
+Defined in: [hotkey.types.ts:214](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L214)
 
 A chord written as an object instead of a string, for building chords from
 data. Set `key` for a logical key or `code` for a physical one, and set a
 boolean for each modifier. Omitted modifiers default to `false`.
+
+`key` and `code` accept the same names as a chord string, so a key typed only
+as `string` is a type error. Check a key from storage or user input against
+the keys your app offers before casting it to `LogicalKey`. Modifier rules
+aren't checked: `{ key: '/', shift: true }` compiles, though `'Shift+/'`
+doesn't.
 
 The `mod` modifier is platform-adaptive: Command on macOS, Control on Windows/Linux.
 Sequence steps can be objects too: `[{ key: 'K', mod: true }, 'C']`.

@@ -9,7 +9,7 @@ title: isHotkeySequence
 function isHotkeySequence<T>(hotkey): hotkey is Extract<T, readonly unknown[]>;
 ```
 
-Defined in: [parse.ts:91](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L91)
+Defined in: [parse.ts:95](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/parse.ts#L95)
 
 Whether a hotkey is a sequence. Use this instead of `Array.isArray`, which
 does not narrow readonly arrays.

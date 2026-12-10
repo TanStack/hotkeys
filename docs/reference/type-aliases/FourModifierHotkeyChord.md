@@ -9,7 +9,7 @@ title: FourModifierHotkeyChord
 type FourModifierHotkeyChord = `Control+Alt+Shift+Meta+${ShiftableKey}`;
 ```
 
-Defined in: [hotkey.types.ts:84](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L84)
+Defined in: [hotkey.types.ts:85](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L85)
 
 Four modifier + key combinations.
 
