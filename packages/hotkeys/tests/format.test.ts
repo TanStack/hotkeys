@@ -648,14 +648,45 @@ describe('formatForDisplay with single keys', () => {
     expect(formatForDisplay({ key: 'Shift' }, { platform: 'mac' })).toBe('⇧')
   })
 
-  it('applies keyLabels to keys, and platform labels to modifiers', () => {
+  it('applies keyLabels to keys and modifiers', () => {
     expect(formatForDisplay('A', { keyLabels: { A: 'Alpha' } })).toBe('Alpha')
     expect(
       formatForDisplay('Shift', {
         platform: 'mac',
         keyLabels: { Shift: 'Sh' },
       }),
-    ).toBe('⇧')
+    ).toBe('Sh')
+  })
+
+  it('matches modifier keyLabels by canonical name, after Mod resolves', () => {
+    const keyLabels = { Control: 'Strg', Shift: 'Umschalt', Meta: 'Befehl' }
+    expect(
+      formatForDisplay('Mod+Shift+Z', { platform: 'windows', keyLabels }),
+    ).toBe('Strg+Umschalt+Z')
+    expect(
+      formatForDisplay('Control+Alt+Z', { platform: 'linux', keyLabels }),
+    ).toBe('Strg+Alt+Z')
+    // Mod is Command on macOS.
+    expect(formatForDisplay('Mod+Z', { platform: 'mac', keyLabels })).toBe(
+      'Befehl Z',
+    )
+    expect(
+      formatForDisplay({ key: 'Control' }, { platform: 'windows', keyLabels }),
+    ).toBe('Strg')
+    expect(
+      formatForDisplay('Mod+Shift+Z', {
+        platform: 'windows',
+        keyLabels,
+        parts: true,
+      }),
+    ).toEqual(['Strg', 'Umschalt', 'Z'])
+    // An alias or Mod is not a key of keyLabels.
+    expect(
+      formatForDisplay('Mod+Z', {
+        platform: 'windows',
+        keyLabels: { Mod: 'M', Ctrl: 'C' },
+      }),
+    ).toBe('Ctrl+Z')
   })
 })
 

@@ -113,9 +113,14 @@ formatForDisplay('Mod+[KeyQ]', {
   platform: 'mac',
   keyLabels: { KeyQ: 'Action' },
 }) // '⌘ Action'
+
+formatForDisplay('Mod+Shift+Z', {
+  platform: 'windows',
+  keyLabels: { Control: 'Strg', Shift: 'Umschalt' },
+}) // 'Strg+Umschalt+Z'
 ```
 
-`useSymbols` accepts a boolean or `{ modifiers?, keys? }` (omitted fields default to `true`; `modifiers` affects macOS only). `keyLabels` matches physical codes or logical key names, works during SSR, and overrides both browser layout maps and built-in labels for non-modifier keys.
+`useSymbols` accepts a boolean or `{ modifiers?, keys? }` (omitted fields default to `true`; `modifiers` affects macOS only). `keyLabels` matches physical codes or logical key names, works during SSR, and overrides both browser layout maps and built-in labels. Modifiers match by their canonical names, `Control`, `Shift`, `Alt`, and `Meta`, so `Mod` takes the `Control` label on Windows and Linux and the `Meta` label on macOS. A modifier label also replaces the macOS symbol, so to localize modifiers on Windows and Linux only, pass different `keyLabels` for each platform.
 
 To use the same options for every label, set them once in the provider's `defaultOptions.formatForDisplay`. Every formatter from `useFormatForDisplay()` applies them. Options passed to a call replace the provider's value whole, including a `keyLabels` or `useSymbols` object. To show only the first hotkey in one call when the provider sets `alternatesSeparator`, pass `alternatesSeparator: null`. A nested provider's options replace its parent's one at a time.
 

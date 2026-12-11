@@ -521,7 +521,7 @@ describe('typed hotkeys and real events', { timeout: 120_000 }, () => {
           for (const option of options)
             record(attempt(() => formatForDisplay({ key }, option)))
       }),
-    ).toMatchInlineSnapshot(`"6906c15120c253ac"`)
+    ).toMatchInlineSnapshot(`"3d535594d9298def"`)
     expect(formatForDisplay({ key: ' ' }, { platform: 'mac' })).toBe('␣')
     expect(formatForDisplay({ key: '\u00a0' }, { platform: 'mac' })).toBe(
       '\u00a0',
