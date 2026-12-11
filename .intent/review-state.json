@@ -6451,15 +6451,15 @@
       ]
     },
     "source:docs/reference/interfaces/FormatDisplayOptions.md": {
-      "fingerprint": "c04950b9ee061990bf37c266ac7974cd78c77b1b117e3fc09dfbb5a17aed9fb6",
+      "fingerprint": "00c88b18c5a7b51d4a9fdcc0f2b3325d6fbbeac01e72703fab01fb4fa397d67d",
       "snapshot": {
-        "docs/reference/interfaces/FormatDisplayOptions.md": "48af8e27cc7ad1da3c7d2a031dd468b89fa6fc10eef216687d80b343e65d48e2"
+        "docs/reference/interfaces/FormatDisplayOptions.md": "53474ee8bf4f57851a6b96875589b7eb068ead7e8ef20aced104b65b973755b7"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "b46042e15f945e89e61a7fa59d6ac3d8a450c4bd",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Regenerated reference pages for the keyLabels JSDoc and shifted line links; display-and-accessibility.md already covers modifier keyLabels",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "Changed: docs/reference/interfaces/FormatDisplayOptions.md at b46042e15f945e89e61a7fa59d6ac3d8a450c4bd"
       ]
     },
     "source:docs/reference/type-aliases/DisplayHotkey.md": {
@@ -24527,27 +24527,27 @@
       "evidence": ["docs/reference/adapter/functions/createFormatter.md"]
     },
     "source:docs/reference/functions/formatForAria.md": {
-      "fingerprint": "d4f3fc7bcef81ff08cd0e32d476f13347100e2a344e44cb9fa62e4c81d65a0b5",
+      "fingerprint": "626d565e26a682f39a4a93dd67bd76e04422aef56f199fc8a4fcf14cb4c6228c",
       "snapshot": {
-        "docs/reference/functions/formatForAria.md": "f0d81fbe039a1d3a02b1a87ab188cae1a1c6ea812e76273b85c8060ccd197d3b"
+        "docs/reference/functions/formatForAria.md": "ece050f186b94e642ee110d8ed9d40c2a1f11cb4e9763aa9e2b41f76f3094a3b"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "b46042e15f945e89e61a7fa59d6ac3d8a450c4bd",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Regenerated reference pages for the keyLabels JSDoc and shifted line links; display-and-accessibility.md already covers modifier keyLabels",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "Changed: docs/reference/functions/formatForAria.md at b46042e15f945e89e61a7fa59d6ac3d8a450c4bd"
       ]
     },
     "source:docs/reference/interfaces/FormatAriaOptions.md": {
-      "fingerprint": "42f78a791c8f24bee87463469dcdf334cab9608c567a99251e28a2f7fbfbb5ec",
+      "fingerprint": "be1455c75478301e20ca294781a607061ca02d1241b760be8dc865e4866696de",
       "snapshot": {
-        "docs/reference/interfaces/FormatAriaOptions.md": "231af63a89d9af04ec05938488e8cdd8e727d1c15129bb0f1656e9f561c02602"
+        "docs/reference/interfaces/FormatAriaOptions.md": "ef17510a970999245ecb60dee3bbbf629f79d3097e36ef4aa66cca8b0eb59882"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "b46042e15f945e89e61a7fa59d6ac3d8a450c4bd",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Regenerated reference pages for the keyLabels JSDoc and shifted line links; display-and-accessibility.md already covers modifier keyLabels",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "Changed: docs/reference/interfaces/FormatAriaOptions.md at b46042e15f945e89e61a7fa59d6ac3d8a450c4bd"
       ]
     },
     "source:packages/alpine-hotkeys/src/createFormatForAria.ts": {
