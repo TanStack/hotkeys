@@ -680,6 +680,23 @@ describe('formatForDisplay with single keys', () => {
         parts: true,
       }),
     ).toEqual(['Strg', 'Umschalt', 'Z'])
+    expect(
+      formatForDisplay(['Mod+K', 'Shift+G'], {
+        platform: 'windows',
+        keyLabels,
+      }),
+    ).toBe('Strg+K Umschalt+G')
+    // On macOS the separator follows useSymbols, not the labels.
+    expect(
+      formatForDisplay('Mod+Shift+Z', { platform: 'mac', keyLabels }),
+    ).toBe('Umschalt Befehl Z')
+    expect(
+      formatForDisplay('Mod+Shift+Z', {
+        platform: 'mac',
+        keyLabels,
+        useSymbols: { modifiers: false },
+      }),
+    ).toBe('Umschalt+Befehl+Z')
     // An alias or Mod is not a key of keyLabels.
     expect(
       formatForDisplay('Mod+Z', {

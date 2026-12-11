@@ -4,7 +4,7 @@
 
 - **Use your adapter's label formatter in components.** It fills in the provider's `platform`, applies shared `formatForDisplay` defaults (`useSymbols`, `keyLabels`), and adapts physical bindings (`[KeyQ]`) to the user's keyboard layout in Chromium browsers (Firefox and Safari keep US labels).
 - **Outside components**, call plain `formatForDisplay(hotkey, { platform })` and pass `platform` explicitly. Plain `formatForDisplay` exports on adapters are deprecated for component code.
-- **Localize key and modifier names with `keyLabels`.** Key modifiers by canonical name: `keyLabels: { Control: 'Strg', Shift: 'Umschalt' }`. `Mod` uses the `Meta` label on macOS and `Control` elsewhere. A modifier label also replaces the macOS symbol, so pass Windows and Linux labels only when the platform isn't `'mac'`.
+- **Localize key and modifier names with `keyLabels`.** Key modifiers by canonical name: `keyLabels: { Control: 'Strg', Shift: 'Umschalt' }`. `Mod` uses the `Meta` label on macOS and `Control` elsewhere. A modifier label also replaces the macOS symbol, so pass Windows and Linux labels only when the platform isn't `'mac'`. Word labels on macOS also need `useSymbols: { modifiers: false }` or `separatorToken: '+'`, or they join with spaces.
 - **Alternates in labels.** `formatForDisplay` shows the primary hotkey for the platform by default; pass `alternatesSeparator: ' or '` to display all alternates.
 
 ## `aria-keyshortcuts`

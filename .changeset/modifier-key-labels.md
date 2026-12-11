@@ -21,4 +21,4 @@ formatForDisplay('Mod+Shift+Z', {
 }) // 'Strg+Umschalt+Z'
 ```
 
-Modifiers match by their canonical names, `Control`, `Shift`, `Alt`, and `Meta`. `Mod` takes the `Meta` label on macOS and the `Control` label elsewhere. A modifier label replaces the macOS symbol too, so pass different `keyLabels` per platform to keep `⌃` and `⇧` on macOS. Before, `keyLabels` entries for modifiers were ignored. `aria-keyshortcuts` output is unchanged.
+Modifiers match by their canonical names, `Control`, `Shift`, `Alt`, and `Meta`. `Mod` takes the `Meta` label on macOS and the `Control` label elsewhere. A modifier label replaces the macOS symbol too, so pass different `keyLabels` per platform to keep `⌃` and `⇧` on macOS. Word labels on macOS join with a space unless you also pass `useSymbols: { modifiers: false }` or `separatorToken: '+'`. Before, `keyLabels` entries for modifiers were ignored. `aria-keyshortcuts` output is unchanged.

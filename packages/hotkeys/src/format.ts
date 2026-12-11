@@ -24,7 +24,7 @@ import {
   WINDOWS_MODIFIER_LABELS,
 } from './display-labels'
 import { normalizeHotkey, parseHotkey } from './parse'
-import { detectPlatform, isPlatformHotkeys } from './platform'
+import { detectPlatform, isPlatformHotkeys, resolveModifier } from './platform'
 import type { UncheckedChordObject } from './_chord'
 import type {
   ParsedHotkeyChord,
@@ -300,9 +300,7 @@ function formatChordParts(
   const modifierIndex = (segment: string) => {
     const index = MODIFIER_ORDER.indexOf(
       (segment === 'Mod'
-        ? platform === 'mac'
-          ? 'Meta'
-          : 'Control'
+        ? resolveModifier(segment, platform)
         : segment) as CanonicalModifier,
     )
     return index === -1 ? MODIFIER_ORDER.length : index
@@ -336,9 +334,10 @@ function formatKey(
   const modifier = modifierAlias(segment)
   if (modifier) {
     // keyLabels names modifiers canonically, so Mod resolves first.
-    const canonical =
-      modifier === 'Mod' ? (platform === 'mac' ? 'Meta' : 'Control') : modifier
-    const label = ownValue(options.keyLabels, canonical)
+    const label = ownValue(
+      options.keyLabels,
+      resolveModifier(modifier, platform),
+    )
     if (label !== undefined) return label
     return platform === 'mac'
       ? modifierSymbols
