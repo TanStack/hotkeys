@@ -20,7 +20,7 @@
     }
   },
   "dependencies": {
-    "@tanstack/vue-hotkeys": "^0.34.0",
+    "@tanstack/vue-hotkeys": "^0.35.0",
     "nuxt": "^4.7.1",
     "vue": "^3.5.47"
   },

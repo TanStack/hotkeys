@@ -17,8 +17,8 @@
     "@angular/platform-browser": "^22.3.2",
     "@angular/router": "^22.3.2",
     "@tanstack/angular-devtools": "^0.0.14",
-    "@tanstack/angular-hotkeys": "^0.34.0",
-    "@tanstack/angular-hotkeys-devtools": "^0.5.37",
+    "@tanstack/angular-hotkeys": "^0.35.0",
+    "@tanstack/angular-hotkeys-devtools": "^0.5.38",
     "rxjs": "~7.8.2",
     "tslib": "^2.9.1",
     "zone.js": "~0.16.3"
