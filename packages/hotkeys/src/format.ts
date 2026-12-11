@@ -24,7 +24,7 @@ import {
   WINDOWS_MODIFIER_LABELS,
 } from './display-labels'
 import { normalizeHotkey, parseHotkey } from './parse'
-import { detectPlatform, isPlatformHotkeys } from './platform'
+import { detectPlatform, isPlatformHotkeys, resolveModifier } from './platform'
 import type { UncheckedChordObject } from './_chord'
 import type {
   ParsedHotkeyChord,
@@ -300,9 +300,7 @@ function formatChordParts(
   const modifierIndex = (segment: string) => {
     const index = MODIFIER_ORDER.indexOf(
       (segment === 'Mod'
-        ? platform === 'mac'
-          ? 'Meta'
-          : 'Control'
+        ? resolveModifier(segment, platform)
         : segment) as CanonicalModifier,
     )
     return index === -1 ? MODIFIER_ORDER.length : index
@@ -335,6 +333,12 @@ function formatKey(
 ): string {
   const modifier = modifierAlias(segment)
   if (modifier) {
+    // keyLabels names modifiers canonically, so Mod resolves first.
+    const label = ownValue(
+      options.keyLabels,
+      resolveModifier(modifier, platform),
+    )
+    if (label !== undefined) return label
     return platform === 'mac'
       ? modifierSymbols
         ? MAC_MODIFIER_SYMBOLS[modifier]
@@ -390,7 +394,13 @@ export interface FormatDisplayOptions {
    * loading and refreshing the map; this formatter never calls browser APIs.
    */
   layoutMap?: { get: (code: string) => string | undefined }
-  /** Final display overrides for logical keys or physical codes; take precedence over layoutMap. Never changes matching. */
+  /**
+   * Final display overrides for logical keys, physical codes, or modifiers;
+   * take precedence over layoutMap and the platform's modifier labels and
+   * symbols. Modifiers match by canonical name (`Control`, `Shift`, `Alt`,
+   * `Meta`), so `Mod` uses the `Meta` label on macOS and the `Control` label
+   * elsewhere. Never changes matching.
+   */
   keyLabels?: Readonly<Record<string, string>>
   /** Override the separator between display tokens. Defaults to platform-specific formatting when null/undefined. */
   separatorToken?: string | null

@@ -93,7 +93,7 @@
       "evidence": ["packages/hotkeys/src/constants.ts HOTKEY_PLATFORMS"]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "d3a864770e59d7148f5ae7f5a440695be155efe9971a00030ac0022567a05da4",
+      "fingerprint": "37e578370ded54ef3ff809849c3dc8cdaa32c273e0e0db42c2a23c49468e5085",
       "snapshot": {
         "docs/framework/react/guides/choosing-valid-hotkeys.md": "b114f5b5c26cb38fb57b04f0026cbc47fbe1a80b8f1ad063ea6a868f45bb9fb0",
         "docs/guides/inputs-and-browser-defaults.md": "b8e5506b2f0cf93f3641ce32960c688d5f3c6b6cdf6a9982479953d6b6903dde",
@@ -102,7 +102,7 @@
         "docs/guides/ui-libraries-and-overlays.md": "9eab78fce1076257ce8f11d9c3107d92adc91f90ec930774d5c9130309f98edb",
         "packages/hotkeys/skills/hotkeys-core/SKILL.md": "3b013d3781eac077d830b80d96e4b3ae7d716032f5867ee9481a52df5c4bad3f",
         "packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md": "67d2dce81a07adcdaad8c85ad256ef063bfefe0bd81981959445fc8505182def",
-        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "a8daa47890fb4964ea92306f383870f304cc91734e8de95f10fed118b6684597",
+        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "f9dc1edafbf9e7618d9c4e9f4bd41f79341538d138a37fdca144ad726232e073",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "ee1674286ffb04e9799d57acf5bd5603eae58bc5646f37c2f9afb5dd1ee368c1",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
         "packages/hotkeys/src/hotkey-manager.ts": "d7e5c5498cc2bc74fb78b2df745eb9b9ecaa3106fb6909af71c758ce6401c877",
@@ -117,11 +117,11 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "f911ad74567511bb45696492320cc422f85d35ad58dd61c8b6a85339cd1f17e2",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "db4fef23ca72bab4e93a7210651923b99d8ef2f65eea8679a127bf800f547718"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
-      "outcome": "no-change",
-      "reason": "The skill does not cover normalizeHotkey signatures or internal constants. Return types are unchanged; only the error for an invalid argument changed.",
+      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
+      "outcome": "updated",
+      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
       "evidence": [
-        "packages/hotkeys/src/parse.ts normalizeHotkey; packages/hotkeys/tests/parse.test.ts"
+        "Changed: packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
@@ -281,7 +281,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "c48eedb165317d32ab385732ce3446b86fe78845ad17ece80bc08cc47390cb2d",
+      "fingerprint": "099be1dd8fedf870a50c60c3c4998f7c3aee466ca4dcd5c18976102d8a18c53c",
       "snapshot": {
         "_artifacts/domain_map.yaml": "22fa671dde9a5af5702a892f5699f1888c95d46b1b63ce126a6d5da2bb10572e",
         "_artifacts/skill_spec.md": "81ac44d448eceb1c40f5e42ecd59957c30214ca878a7a6b5116e0310e7cfa414",
@@ -347,7 +347,7 @@
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "9faeef79a2f46a743c243ad9c42ed5a1afa4fb5c3860c2bd455552bea1544b08",
         "packages/hotkeys/skills/hotkeys-core/SKILL.md": "3b013d3781eac077d830b80d96e4b3ae7d716032f5867ee9481a52df5c4bad3f",
         "packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md": "67d2dce81a07adcdaad8c85ad256ef063bfefe0bd81981959445fc8505182def",
-        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "a8daa47890fb4964ea92306f383870f304cc91734e8de95f10fed118b6684597",
+        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "f9dc1edafbf9e7618d9c4e9f4bd41f79341538d138a37fdca144ad726232e073",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "ee1674286ffb04e9799d57acf5bd5603eae58bc5646f37c2f9afb5dd1ee368c1",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
         "packages/hotkeys/src/app-hotkeys.ts": "88fd10d3ae8ce075aadfebaccb3b0b60ebcd8bd44a912118460797715e3fc0c6",
@@ -420,10 +420,12 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "a13098446c305723d0e7fc87ae5d905939bcd5a6710cdd89a1fcfc8acffa3063"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
-      "outcome": "no-change",
-      "reason": "No skill added, removed, or split.",
-      "evidence": ["packages/hotkeys/skills"]
+      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
+      "outcome": "updated",
+      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "evidence": [
+        "Changed: packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+      ]
     },
     "source:.changeset/intent-skills.md": {
       "fingerprint": "a3f3a7466ee28fed505a518e9cd18cfda96a2282d207d73317b00d60b4430f62",
@@ -6197,14 +6199,16 @@
       ]
     },
     "source:docs/framework/alpine/guides/formatting-display.md": {
-      "fingerprint": "30677fefa70156a8fdaaefbce4861d7e6afcf884eeff89c6a29aab87b39414ce",
+      "fingerprint": "22cf12c211c8155017a8238609e77b22ea625583b9ead918f65e78d15c6d0fcc",
       "snapshot": {
-        "docs/framework/alpine/guides/formatting-display.md": "f8d5a55e930642b4d398313cd7b6122a5dbb72b4605fac837bfd22f65ef305cf"
+        "docs/framework/alpine/guides/formatting-display.md": "db7e955c15eaf568536098f021d06a772acba0c4270122a8c9a92ed35f552cba"
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
-      "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
-      "evidence": ["docs/framework/alpine/guides/formatting-display.md"]
+      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
+      "outcome": "updated",
+      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "evidence": [
+        "Changed: docs/framework/alpine/guides/formatting-display.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+      ]
     },
     "source:docs/framework/alpine/guides/held-key-state-helpers.md": {
       "fingerprint": "21b6719b0ed67e6643786898644b6df1af125bb6f9ad4a43081bca0839c5c218",
@@ -6219,14 +6223,16 @@
       ]
     },
     "source:docs/framework/angular/guides/formatting-display.md": {
-      "fingerprint": "aa40f40a3a47f842df13b7822efb2e530fe3e2ea04b332188ffffc9f4d71dc29",
+      "fingerprint": "888b6f965c31c32234c2d0800c9d318779e7e3893a3305c043a93bf477796ca3",
       "snapshot": {
-        "docs/framework/angular/guides/formatting-display.md": "ddbc9286a231aa259a41bf968b4e6352cd2bf3b8efb9f568f900e5cd4db6fb17"
+        "docs/framework/angular/guides/formatting-display.md": "fc0bde948c5ae287b15d23a872b2fcded2be693ee0171307dd55f0d56ec36197"
       },
-      "head": "3423d6b65d7de40c966af9f8d4916809af36e77b",
-      "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
-      "evidence": ["docs/framework/angular/guides/formatting-display.md"]
+      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
+      "outcome": "updated",
+      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "evidence": [
+        "Changed: docs/framework/angular/guides/formatting-display.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+      ]
     },
     "source:docs/framework/angular/guides/held-key-state-helpers.md": {
       "fingerprint": "79457ed1ead5820f5ded88ba4b3e3323d41fb6e627e0620f1b8a03c562c8ecb9",
@@ -6241,14 +6247,16 @@
       ]
     },
     "source:docs/framework/ember/guides/formatting-display.md": {
-      "fingerprint": "56734b9367ac7660eb7a5c48e504807c117aaaebae9247017803eb6f0b9b2aaa",
+      "fingerprint": "0990828b5688db884cbdd21a5708a265501b9891ec2f34ec94488d9e86f32be5",
       "snapshot": {
-        "docs/framework/ember/guides/formatting-display.md": "6157b385d2c94c54b915edbcfccb231071e2389a2202702ff96f9f2662f827e7"
+        "docs/framework/ember/guides/formatting-display.md": "fcd0671e0bc5ed5c1b4c02a3176a2b13fa3c13574d297da35bba588bbc28795c"
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
-      "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
-      "evidence": ["docs/framework/ember/guides/formatting-display.md"]
+      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
+      "outcome": "updated",
+      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "evidence": [
+        "Changed: docs/framework/ember/guides/formatting-display.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+      ]
     },
     "source:docs/framework/ember/guides/held-key-state-helpers.md": {
       "fingerprint": "ccdd8b04e8d2e05c661739223a53e4498aefc22c2ec534bef9b30eac4f859ade",
@@ -6263,26 +6271,28 @@
       ]
     },
     "source:docs/framework/lit/guides/formatting-display.md": {
-      "fingerprint": "0011dadc1298486fe7cd0c55c68662c4f751f5b6b99fa38d91fd63290b61742b",
+      "fingerprint": "1541ac10b84c720d485419c92e00d00d9eb15f5069a593aa10278ae28cc7ae07",
       "snapshot": {
-        "docs/framework/lit/guides/formatting-display.md": "7aeec0f771cc62e5a5978779180252db20e179ae4e975be8123ca98f3a4511c3"
+        "docs/framework/lit/guides/formatting-display.md": "bc07fbcf2e46969dff8f0b0e8ffb422df4120a84067f2b9c4b772df950dd02f9"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
-      "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
+      "outcome": "updated",
+      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
       "evidence": [
-        "Changed: docs/framework/lit/guides/formatting-display.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/lit/guides/formatting-display.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
       ]
     },
     "source:docs/framework/octane/guides/formatting-display.md": {
-      "fingerprint": "618ba8eb246673ebaaf06eaa681729433bea081b35f10ebe2ac843bd0757ea59",
+      "fingerprint": "0a23315f11aec1a3b8fb2bc45ba5b97c7b51625bdccca6d31fa8a1da4fc28e61",
       "snapshot": {
-        "docs/framework/octane/guides/formatting-display.md": "ce7aaa476cc6f72edf5de0643a27d7a9dc56ce88df61bf40514b73b4602358a5"
+        "docs/framework/octane/guides/formatting-display.md": "8445053e8f3aadbc53702d7f818cef5c47d02854722d63e9f87e11ea4382dfb2"
       },
-      "head": "3423d6b65d7de40c966af9f8d4916809af36e77b",
-      "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
-      "evidence": ["docs/framework/octane/guides/formatting-display.md"]
+      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
+      "outcome": "updated",
+      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "evidence": [
+        "Changed: docs/framework/octane/guides/formatting-display.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+      ]
     },
     "source:docs/framework/octane/guides/held-key-state-helpers.md": {
       "fingerprint": "27c1d170df28ea15e53bbe9e60ea24d7d5f36acf9595eea373d88b07ae5d5057",
@@ -6297,14 +6307,16 @@
       ]
     },
     "source:docs/framework/preact/guides/formatting-display.md": {
-      "fingerprint": "c0f58e756da76296fa169b5df0bbe61231d1d1ba8757a31a5a760c6db344bf5d",
+      "fingerprint": "23a9df2cd27ec5f1a62f50813111317ac6c6c23ddde9a599573d0857cea91cd1",
       "snapshot": {
-        "docs/framework/preact/guides/formatting-display.md": "0dfa6e03f1bb745aa8a7a0c5d99a89b50b8a9fc1e483a20328a9412e859e142c"
+        "docs/framework/preact/guides/formatting-display.md": "553ab058dbebc71fc4a330441faaada317f6b1ad71f9ffe23c4263d2203124b7"
       },
-      "head": "3423d6b65d7de40c966af9f8d4916809af36e77b",
-      "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
-      "evidence": ["docs/framework/preact/guides/formatting-display.md"]
+      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
+      "outcome": "updated",
+      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "evidence": [
+        "Changed: docs/framework/preact/guides/formatting-display.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+      ]
     },
     "source:docs/framework/preact/guides/held-key-state-helpers.md": {
       "fingerprint": "36185303be1cb71168dcb288890d9444f7b2f21dd0c9fbd203850a434c224143",
@@ -6319,14 +6331,16 @@
       ]
     },
     "source:docs/framework/react/guides/formatting-display.md": {
-      "fingerprint": "bd1b1c422b634c0effd7fa4252c389f1792e876b5e6c143e0bef15ef5ea09089",
+      "fingerprint": "acac53c7d77db3ba17a0ddacea8805da9d08f530ef5a16c38f0aab9289359082",
       "snapshot": {
-        "docs/framework/react/guides/formatting-display.md": "3b534a72d9c4f939a40b1c60b55370629b5f2cc4f504fb07203f978eea08eb52"
+        "docs/framework/react/guides/formatting-display.md": "a2a47e8380c957f00f3511f1836f6f53799c190e49095ad455cf590551f9344b"
       },
-      "head": "3423d6b65d7de40c966af9f8d4916809af36e77b",
-      "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
-      "evidence": ["docs/framework/react/guides/formatting-display.md"]
+      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
+      "outcome": "updated",
+      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "evidence": [
+        "Changed: docs/framework/react/guides/formatting-display.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+      ]
     },
     "source:docs/framework/react/guides/held-key-state-helpers.md": {
       "fingerprint": "4d72f75264f4c0157598601aaf0ed6731611a51fd41c889b60887067a8e872d2",
@@ -6341,14 +6355,16 @@
       ]
     },
     "source:docs/framework/solid/guides/formatting-display.md": {
-      "fingerprint": "9f33d89473023f4145415cfc81b6911fb15f9f3e646a2aaac22e42940edb64cb",
+      "fingerprint": "278cb99b4b60f8cae45c80d0e38c4cad8b4c301428b1bb099ef9530d7ac65b0d",
       "snapshot": {
-        "docs/framework/solid/guides/formatting-display.md": "6c060a1057d2dda1e18fca4034d9970b3d7ea71f68f0dfadb7471863ac48c3a7"
+        "docs/framework/solid/guides/formatting-display.md": "d4a3e2538992ee11f610f47e3b20670c5edcca65b8a16014d0064a2443b10832"
       },
-      "head": "3423d6b65d7de40c966af9f8d4916809af36e77b",
-      "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
-      "evidence": ["docs/framework/solid/guides/formatting-display.md"]
+      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
+      "outcome": "updated",
+      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "evidence": [
+        "Changed: docs/framework/solid/guides/formatting-display.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+      ]
     },
     "source:docs/framework/solid/guides/held-key-state-helpers.md": {
       "fingerprint": "de382ec0bdb0eaeaadaff175a7b13f7f2f80ac305b1ebda2eae48a4f2a7e73d6",
@@ -6363,14 +6379,16 @@
       ]
     },
     "source:docs/framework/svelte/guides/formatting-display.md": {
-      "fingerprint": "d173c6bf8e97674ace9a28b1d65d10393e3f8356f72fcdc31710df7fa0b25f44",
+      "fingerprint": "c389694dbd02b4e9dcb157f43a7dea57b724d84d2b360d315966adf79665abf5",
       "snapshot": {
-        "docs/framework/svelte/guides/formatting-display.md": "8cff78782fa29bae3092ac56d95f56da18bcf75ce04e91cec84d0fc107527ad2"
+        "docs/framework/svelte/guides/formatting-display.md": "78bfc4b84210ea7c3b1e209e0e965275d6c6137aff3fd8b60b0eb87c5d732a8a"
       },
-      "head": "3423d6b65d7de40c966af9f8d4916809af36e77b",
-      "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
-      "evidence": ["docs/framework/svelte/guides/formatting-display.md"]
+      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
+      "outcome": "updated",
+      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "evidence": [
+        "Changed: docs/framework/svelte/guides/formatting-display.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+      ]
     },
     "source:docs/framework/svelte/guides/held-key-state-helpers.md": {
       "fingerprint": "45305d599777669fc926c79b8945e3ab7a9d27081b1835f2ff6a79b24f816241",
@@ -6385,14 +6403,16 @@
       ]
     },
     "source:docs/framework/vue/guides/formatting-display.md": {
-      "fingerprint": "c20c83d014d5baa724a3939ca0dd33db850512463765ff974822feeb87b50fb9",
+      "fingerprint": "a26f624a1e72f07751ef0346bfc5757c80e301c0b7bc77314ba0df6f92cf9dc9",
       "snapshot": {
-        "docs/framework/vue/guides/formatting-display.md": "2bc5d2e13c95d16bf6a9b2c579149fc1958e635a0284c28a72f08786fb4caf97"
+        "docs/framework/vue/guides/formatting-display.md": "2335fe56226da161fe43ed90df775d23e391037f4c5fab82a23b5c3364d4c412"
       },
-      "head": "3423d6b65d7de40c966af9f8d4916809af36e77b",
-      "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
-      "evidence": ["docs/framework/vue/guides/formatting-display.md"]
+      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
+      "outcome": "updated",
+      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "evidence": [
+        "Changed: docs/framework/vue/guides/formatting-display.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+      ]
     },
     "source:docs/framework/vue/guides/held-key-state-helpers.md": {
       "fingerprint": "0d7979dd175faaa74d8e86364952e71fe075a063526d80fdc4e48ae698749816",
@@ -6431,15 +6451,15 @@
       ]
     },
     "source:docs/reference/interfaces/FormatDisplayOptions.md": {
-      "fingerprint": "c04950b9ee061990bf37c266ac7974cd78c77b1b117e3fc09dfbb5a17aed9fb6",
+      "fingerprint": "00c88b18c5a7b51d4a9fdcc0f2b3325d6fbbeac01e72703fab01fb4fa397d67d",
       "snapshot": {
-        "docs/reference/interfaces/FormatDisplayOptions.md": "48af8e27cc7ad1da3c7d2a031dd468b89fa6fc10eef216687d80b343e65d48e2"
+        "docs/reference/interfaces/FormatDisplayOptions.md": "53474ee8bf4f57851a6b96875589b7eb068ead7e8ef20aced104b65b973755b7"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "b46042e15f945e89e61a7fa59d6ac3d8a450c4bd",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Regenerated reference pages for the keyLabels JSDoc and shifted line links; display-and-accessibility.md already covers modifier keyLabels",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "Changed: docs/reference/interfaces/FormatDisplayOptions.md at b46042e15f945e89e61a7fa59d6ac3d8a450c4bd"
       ]
     },
     "source:docs/reference/type-aliases/DisplayHotkey.md": {
@@ -6703,27 +6723,27 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:packages/hotkeys/src/format.ts": {
-      "fingerprint": "3ad601d4e7903c96d42a1cf9937618a939748ef8052aeab62119f2c8ba65f31b",
+      "fingerprint": "5b3439a721eb61ee1c11ea45989f4b1c9385ab44216f2573e4e379c4c2f02e5f",
       "snapshot": {
-        "packages/hotkeys/src/format.ts": "ccf53e07cb27cff471f124ba18fa529fb7c0417e70e6a8957ed15a4c05cc6579"
+        "packages/hotkeys/src/format.ts": "7aa09de541370f8d27e22d9da6f9c7fd5b705a62553f6aa8f57ceaea9d9f4798"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
-      "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
+      "outcome": "updated",
+      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "Changed: packages/hotkeys/src/format.ts at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
       ]
     },
     "source:packages/hotkeys/tests/format.test.ts": {
-      "fingerprint": "ad213561e48eb29711221cb36dd2aa8e2da8690581ec4bf32a472c4f8ff46787",
+      "fingerprint": "7a500f50f65dcb225bc5c5e7977fd8bb3fab7ff5aeca74995e331ccaa7a6b5de",
       "snapshot": {
-        "packages/hotkeys/tests/format.test.ts": "dfd8cfda062805ab57ed26a0c608b9c5db03e1cac46bd10b50a3b13eabfbf941"
+        "packages/hotkeys/tests/format.test.ts": "963256813da46620b1b1626b3561880b8978df6e756d60c0bfe847080bfb40e2"
       },
-      "head": "4feeb216b6125804c55d949363dcbe5f301d172a",
+      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
       "outcome": "updated",
-      "reason": "Review round: isolate: true now also wraps each sequence separator, so a right-to-left separator keeps the step order. The hotkeys-core pitfall now says to pass isolate: true for sequences whose steps a layout can label with right-to-left letters. Checked in Chromium, Firefox, and WebKit.",
+      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
       "evidence": [
-        "Changed: packages/hotkeys/tests/format.test.ts at 4feeb216b6125804c55d949363dcbe5f301d172a"
+        "Changed: packages/hotkeys/tests/format.test.ts at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
       ]
     },
     "source:packages/hotkeys/tests/key-coverage.test.ts": {
@@ -6751,15 +6771,15 @@
       ]
     },
     "source:packages/hotkeys/tests/typed-behavior.test.ts": {
-      "fingerprint": "673a6f5599c8ee88e68edb0b8e8b77a9e3b69564a77d9a9ab7d101f40527e4d9",
+      "fingerprint": "f1d7a11254cf1d488b77d37592d1a37b06c67cbd5f7006b0d94291f6ca7c7c35",
       "snapshot": {
-        "packages/hotkeys/tests/typed-behavior.test.ts": "fad0ad9ce98e5c4542ddc2fe6d1815aba988568b071943d7a9f5b4a491bd3c4d"
+        "packages/hotkeys/tests/typed-behavior.test.ts": "c6c293caa8eeed4117ecd96de2df1efd157761e290a5c6bbc11be25e3f048405"
       },
-      "head": "e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64",
-      "outcome": "no-change",
-      "reason": "Removes OS- and firmware-handled keys (PrintScreen, Fn, FnLock, Super, Hyper, Power, WakeUp, Standby, Eject, Sleep) from the hotkey types, and writes NamedKey as two plain unions instead of deriving it from internal arrays. Runtime behavior is unchanged. No skill names these keys or the removed arrays.",
+      "head": "5b07f09896d25136b9cbfbd74f6ab0ae99c0d145",
+      "outcome": "updated",
+      "reason": "keyLabels now labels modifiers; display-and-accessibility.md documents canonical modifier keys and per-platform labels",
       "evidence": [
-        "Changed: packages/hotkeys/tests/typed-behavior.test.ts at e4a6f9cf1d7c5bd98b2bf7a4d14b4f4b78745e64"
+        "Changed: packages/hotkeys/tests/typed-behavior.test.ts at 5b07f09896d25136b9cbfbd74f6ab0ae99c0d145"
       ]
     },
     "source:packages/hotkeys/tests/unified-hotkeys.test.ts": {
@@ -24507,27 +24527,27 @@
       "evidence": ["docs/reference/adapter/functions/createFormatter.md"]
     },
     "source:docs/reference/functions/formatForAria.md": {
-      "fingerprint": "d4f3fc7bcef81ff08cd0e32d476f13347100e2a344e44cb9fa62e4c81d65a0b5",
+      "fingerprint": "626d565e26a682f39a4a93dd67bd76e04422aef56f199fc8a4fcf14cb4c6228c",
       "snapshot": {
-        "docs/reference/functions/formatForAria.md": "f0d81fbe039a1d3a02b1a87ab188cae1a1c6ea812e76273b85c8060ccd197d3b"
+        "docs/reference/functions/formatForAria.md": "ece050f186b94e642ee110d8ed9d40c2a1f11cb4e9763aa9e2b41f76f3094a3b"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "b46042e15f945e89e61a7fa59d6ac3d8a450c4bd",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Regenerated reference pages for the keyLabels JSDoc and shifted line links; display-and-accessibility.md already covers modifier keyLabels",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "Changed: docs/reference/functions/formatForAria.md at b46042e15f945e89e61a7fa59d6ac3d8a450c4bd"
       ]
     },
     "source:docs/reference/interfaces/FormatAriaOptions.md": {
-      "fingerprint": "42f78a791c8f24bee87463469dcdf334cab9608c567a99251e28a2f7fbfbb5ec",
+      "fingerprint": "be1455c75478301e20ca294781a607061ca02d1241b760be8dc865e4866696de",
       "snapshot": {
-        "docs/reference/interfaces/FormatAriaOptions.md": "231af63a89d9af04ec05938488e8cdd8e727d1c15129bb0f1656e9f561c02602"
+        "docs/reference/interfaces/FormatAriaOptions.md": "ef17510a970999245ecb60dee3bbbf629f79d3097e36ef4aa66cca8b0eb59882"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "b46042e15f945e89e61a7fa59d6ac3d8a450c4bd",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Regenerated reference pages for the keyLabels JSDoc and shifted line links; display-and-accessibility.md already covers modifier keyLabels",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "Changed: docs/reference/interfaces/FormatAriaOptions.md at b46042e15f945e89e61a7fa59d6ac3d8a450c4bd"
       ]
     },
     "source:packages/alpine-hotkeys/src/createFormatForAria.ts": {
