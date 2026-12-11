@@ -11,14 +11,14 @@
     "test:types": "tsc"
   },
   "dependencies": {
-    "@tanstack/react-hotkeys": "^0.35.0",
+    "@tanstack/react-hotkeys": "^0.36.0",
     "@tanstack/react-router": "^1.171.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@tanstack/react-devtools": "0.10.15",
-    "@tanstack/react-hotkeys-devtools": "^0.14.36",
+    "@tanstack/react-hotkeys-devtools": "^0.14.37",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
