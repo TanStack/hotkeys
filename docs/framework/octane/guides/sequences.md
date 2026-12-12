@@ -156,7 +156,7 @@ import type { HotkeySequenceRegistrationView } from '@tanstack/octane-hotkeys'
 
 function PendingKeys() @{
   const formatForDisplay = useFormatForDisplay()
-  const { hotkeys } = useHotkeyRegistrations()
+  const hotkeys = useHotkeyRegistrations()
   const longest = hotkeys
     .filter(
       (reg): reg is HotkeySequenceRegistrationView =>

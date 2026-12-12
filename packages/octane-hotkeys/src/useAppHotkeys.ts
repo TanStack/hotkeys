@@ -7,10 +7,11 @@ import { subSlot, useAppHotkeysStore } from './internal'
 import { useHotkeyRegistrations } from './useHotkeyRegistrations'
 import type {
   AppHotkeysStore,
+  HotkeyRegistrationView,
   RegisteredAppHotkeyListItem,
   RegisteredAppHotkeys,
 } from '@tanstack/hotkeys'
-import type { HotkeyRegistrationsResult, UseCustomHotkeysResult } from './types'
+import type { UseCustomHotkeysResult } from './types'
 
 function useRequiredStore(
   name: string,
@@ -45,9 +46,9 @@ export function useAppHotkeyList(
 ): Array<RegisteredAppHotkeyListItem> {
   const store = useRequiredStore('useAppHotkeyList', slot)
   const registrations = (
-    useHotkeyRegistrations as (slot: symbol) => HotkeyRegistrationsResult
+    useHotkeyRegistrations as (slot: symbol) => Array<HotkeyRegistrationView>
   )(subSlot(slot, 'registrations'))
-  return store.getList(registrations.hotkeys)
+  return store.getList(registrations)
 }
 
 /**

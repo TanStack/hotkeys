@@ -149,8 +149,8 @@ Sequence steps accept strings, objects, or a mix of both (`['G', { key: 'H', shi
 Pass an options object (or getter returning one) as the third argument to `injectHotkey`:
 
 ```ts
-// Submit with Enter even while focused inside a text input
-injectHotkey('Enter', () => this.submit(), { ignoreInputs: false })
+// Send with Enter from the message box. Shift+Enter still adds a line.
+injectHotkey('Enter', () => this.send(), { target: this.messageBox })
 ```
 
 | Option | Default | Description |

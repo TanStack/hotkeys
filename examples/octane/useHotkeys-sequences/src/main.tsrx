@@ -81,7 +81,7 @@ function App() @{
 
   // Every registration on the page. Sequence views also carry
   // matchedStepCount, the steps pressed so far in the current attempt.
-  const { hotkeys } = useHotkeyRegistrations()
+  const hotkeys = useHotkeyRegistrations()
 
   <div className="app">
     <header>

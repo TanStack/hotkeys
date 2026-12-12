@@ -1,7 +1,7 @@
 import { HotkeyRecorder } from '@tanstack/hotkeys'
 import { syncRecorderOptions, withDefaults } from '@tanstack/hotkeys/adapter'
-import { getCurrentInstance, onScopeDispose, toValue, watch } from 'vue'
-import { useLive } from './_useLive'
+import { onScopeDispose, toValue, watch } from 'vue'
+import { getOwnerInstance, useLive } from './_useLive'
 import { useDefaultHotkeysOptionsSource } from './defaultOptions'
 import { useStoreSelector } from './useStoreSelector'
 import type {
@@ -88,7 +88,7 @@ export function useHotkeyRecorder(
   // A page cached by <KeepAlive> stops recording when hidden, and can't
   // start again until shown. The start check reads Vue's own flag, because
   // a descendant's onActivated hook can run before useLive's ref updates.
-  const instance = getCurrentInstance()
+  const instance = getOwnerInstance()
   const hidden = () => {
     for (let i: any = instance; i; i = i.parent)
       if (i.isDeactivated) return true

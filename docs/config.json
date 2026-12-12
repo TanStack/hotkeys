@@ -1968,10 +1968,6 @@
               "to": "framework/octane/reference/interfaces/DefaultHotkeysOptions"
             },
             {
-              "label": "HotkeyRegistrationsResult",
-              "to": "framework/octane/reference/interfaces/HotkeyRegistrationsResult"
-            },
-            {
               "label": "HotkeysProviderProps",
               "to": "framework/octane/reference/interfaces/HotkeysProviderProps"
             },

@@ -1,7 +1,15 @@
 import { HotkeyManager, getHotkeyManager } from '@tanstack/hotkeys'
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { KeepAlive, defineComponent, h, nextTick, onActivated, ref } from 'vue'
+import {
+  KeepAlive,
+  defineComponent,
+  effectScope,
+  h,
+  nextTick,
+  onActivated,
+  ref,
+} from 'vue'
 import { HotkeysProvider } from '../src/HotkeysProvider'
 import { useHotkey } from '../src/useHotkey'
 import { useHotkeyRecorder } from '../src/useHotkeyRecorder'
@@ -53,6 +61,8 @@ function mountPages(pages: Record<string, Component>, cache = true) {
   }
   return { show }
 }
+
+const moduleScope = effectScope()
 
 const scopes = () => getHotkeyManager().scopes.state
 
@@ -182,6 +192,60 @@ describe('<KeepAlive>', () => {
     await show('b')
     await show('a')
     expect(recorder.isRecording.value).toBe(true)
+  })
+
+  // A Pinia setup store runs in a detached scope, the first time a component
+  // asks for it.
+  it.each([
+    ['a detached scope', () => effectScope(true)],
+    ['a scope made outside any component', () => moduleScope],
+  ])(
+    'keeps hotkeys and recorders in %s going while the page that ran it is hidden',
+    async (_name, createScope) => {
+      const onK = vi.fn()
+      let store!: ReturnType<typeof effectScope>
+      let recorder!: ReturnType<typeof useHotkeyRecorder>
+      const { show } = mountPages({
+        a: page(
+          () => null,
+          () => {
+            store = createScope()
+            store.run(() =>
+              effectScope().run(() => {
+                useHotkey('K', onK)
+                recorder = useHotkeyRecorder({ onRecord() {} })
+              }),
+            )
+          },
+        ),
+        b: page(() => null),
+      })
+      await show('b')
+      press('k')
+      expect(onK).toHaveBeenCalledTimes(1)
+      recorder.startRecording()
+      expect(recorder.isRecording.value).toBe(true)
+
+      store.stop()
+      expect(getHotkeyManager().registrations.state.size).toBe(0)
+    },
+  )
+
+  it('stops a hotkey in a nested scope while its page is hidden', async () => {
+    const onK = vi.fn()
+    const { show } = mountPages({
+      a: page(
+        () => null,
+        () => effectScope().run(() => useHotkey('K', onK)),
+      ),
+      b: page(() => null),
+    })
+    await show('b')
+    press('k')
+    expect(onK).not.toHaveBeenCalled()
+    await show('a')
+    press('k')
+    expect(onK).toHaveBeenCalledTimes(1)
   })
 
   it('keeps hotkeys and scopes of pages outside <KeepAlive> as before', async () => {

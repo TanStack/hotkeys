@@ -110,8 +110,8 @@ Sequence steps accept strings, objects, or a mix of both (`['G', { key: 'H', shi
 Pass an options object as the third argument to `useHotkey`:
 
 ```tsx
-// Submit with Enter even while focused inside a text input
-useHotkey('Enter', () => submit(), { ignoreInputs: false })
+// Send with Enter from the message box. Shift+Enter still adds a line.
+useHotkey('Enter', () => send(), { target: messageRef })
 ```
 
 | Option | Default | Description |

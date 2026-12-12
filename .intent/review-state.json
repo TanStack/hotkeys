@@ -143,22 +143,22 @@
       "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md Pitfalls"]
     },
     "skill:packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": {
-      "fingerprint": "99eba717c568c2e0445484ce8c093b6fb596454c8c560cea4eb7813cbf543737",
+      "fingerprint": "85239f2a75c5decd23b49315f53da57121b3908675f686f6e81f952018525948",
       "snapshot": {
         "docs/framework/octane/guides/hotkeys-provider-and-scopes.md": "11523c680a3023f17678501c9731e0f00308866ad50714abaf1369b47c9376d5",
         "docs/framework/octane/quick-start.md": "810790438dc82fd55458fc74b5ed514845a95ae71f0eca25de21d181c2479140",
         "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "88014530970b816f1aeae042dd56a4d64f539517ff661bfef74f781a2e762638",
         "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "34b1019106db25bccb228a58c353354b4fcdb7b2b70b9ff31dbad964d5f1b290",
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "5a2085424a57e0391a58a2fe49e31540b904f1c36c6ae5b7023624932ebc60fa",
-        "packages/octane-hotkeys/src/useAppHotkeys.ts": "e8b50b1c87560fd3d0169596405121326bd64b3f99108f83cf87c4d18802eed8",
+        "packages/octane-hotkeys/src/useAppHotkeys.ts": "e770a95844a64f31bcb2abe3fd9c28a282915e2e7f6412e8438d4786522dfd6b",
         "packages/octane-hotkeys/src/useHotkey.ts": "485fe20b738f5bc4ae336d3c62d3c957a8d05ed626978b0f502cac858314a608",
         "packages/octane-hotkeys/src/useHotkeys.ts": "b7b984b8bce32325b037775d6dee6a0a44d9c174090f8a889709325950dab727"
       },
-      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
-      "outcome": "updated",
-      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
+      "outcome": "no-change",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Changed: packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
+        "Changed: packages/octane-hotkeys/src/useAppHotkeys.ts at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "skill:packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": {
@@ -281,7 +281,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "099be1dd8fedf870a50c60c3c4998f7c3aee466ca4dcd5c18976102d8a18c53c",
+      "fingerprint": "c6b6a6bb728b7be722a4cf7a20ffeae201f938f470dfd408a3d4154416fa249d",
       "snapshot": {
         "_artifacts/domain_map.yaml": "22fa671dde9a5af5702a892f5699f1888c95d46b1b63ce126a6d5da2bb10572e",
         "_artifacts/skill_spec.md": "81ac44d448eceb1c40f5e42ecd59957c30214ca878a7a6b5116e0310e7cfa414",
@@ -364,7 +364,7 @@
         "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "88014530970b816f1aeae042dd56a4d64f539517ff661bfef74f781a2e762638",
         "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "34b1019106db25bccb228a58c353354b4fcdb7b2b70b9ff31dbad964d5f1b290",
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "5a2085424a57e0391a58a2fe49e31540b904f1c36c6ae5b7023624932ebc60fa",
-        "packages/octane-hotkeys/src/useAppHotkeys.ts": "e8b50b1c87560fd3d0169596405121326bd64b3f99108f83cf87c4d18802eed8",
+        "packages/octane-hotkeys/src/useAppHotkeys.ts": "e770a95844a64f31bcb2abe3fd9c28a282915e2e7f6412e8438d4786522dfd6b",
         "packages/octane-hotkeys/src/useHotkey.ts": "485fe20b738f5bc4ae336d3c62d3c957a8d05ed626978b0f502cac858314a608",
         "packages/octane-hotkeys/src/useHotkeys.ts": "b7b984b8bce32325b037775d6dee6a0a44d9c174090f8a889709325950dab727",
         "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "0d8c6c796d54ea63301defe6cc68f7c75e42bde2c52c37adf4b335afe7a74f4b",
@@ -420,11 +420,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
         "packages/vue-hotkeys/src/useHotkeys.ts": "a13098446c305723d0e7fc87ae5d905939bcd5a6710cdd89a1fcfc8acffa3063"
       },
-      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
-      "outcome": "updated",
-      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
+      "outcome": "no-change",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Changed: packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+        "Changed: packages/octane-hotkeys/src/useAppHotkeys.ts at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -766,14 +766,16 @@
       "evidence": ["examples/lit/kitchen-sink/src/app.ts"]
     },
     "source:examples/octane/kitchen-sink/src/main.tsrx": {
-      "fingerprint": "66d63475e93466b824097164b6f33ee67d766ffedf8fe4fcf36431f1759c594f",
+      "fingerprint": "c78a78a6bc50462720a1f2f7800df8d07b760dab105d2df678b5e3e681c1bb89",
       "snapshot": {
-        "examples/octane/kitchen-sink/src/main.tsrx": "f31c06f985bea47b871e2ff8ec349140066785a3b65e03537b18fa28bc711f8e"
+        "examples/octane/kitchen-sink/src/main.tsrx": "fbfddb04adae6a2b444824205df6462d6266555036048707d5017a1d68abcc64"
       },
-      "head": "2ce11095eb91395b30f5ef13a42a0326720c1d66",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Kitchen sink example that uses the ARIA formatter and the character key setting; the framework skill already covers both.",
-      "evidence": ["examples/octane/kitchen-sink/src/main.tsrx"]
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
+      "evidence": [
+        "Changed: examples/octane/kitchen-sink/src/main.tsrx at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
+      ]
     },
     "source:examples/preact/kitchen-sink/src/index.tsx": {
       "fingerprint": "9935f3d7d6d27264ac355132162b7534326f957c9e0111d59b685d5b4147e1bf",
@@ -1785,15 +1787,15 @@
       "evidence": ["docs/framework/lit/reference/index.md"]
     },
     "source:docs/framework/octane/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "ce289c228aa859b7a1067e1261e66b8eb44d8d7a676a51370552c37b12699cba",
+      "fingerprint": "6b00abbe7360d506ec4e65cf8093ec7adc82c071b9b74d857640479953e4a14e",
       "snapshot": {
-        "docs/framework/octane/guides/cheat-sheet-ui-helpers.md": "db08ef7b1d445f33e8b5eaf3a8dcd61b46fd541d6abd8bcb5716c775d4f67ee9"
+        "docs/framework/octane/guides/cheat-sheet-ui-helpers.md": "7eb86ea1f0d86f9cf2582214c190aa651ceb319348c322e038eabe9beb7f1322"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/cheat-sheet-ui-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/octane/guides/cheat-sheet-ui-helpers.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/framework/octane/guides/hotkey-manager.md": {
@@ -1819,14 +1821,16 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/framework/octane/reference/index.md": {
-      "fingerprint": "1698dc58258b54cbc4f1a707f1da3f7bf80a23732b1961691fc41fdb8682938d",
+      "fingerprint": "7d51a83cc0e351feb78564197f0a02ecc245a5ff2bb8b2118cfbfb89d0081990",
       "snapshot": {
-        "docs/framework/octane/reference/index.md": "000ca0cf7ac4aab69e51407d475567496191b15b847bb0b6d8ad14962bd543fb"
+        "docs/framework/octane/reference/index.md": "7a85030d5fac4859e27a59f9dced368aa1b33930ab45c1541176dad1692f3373"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, and adapter signatures. No skill describes them.",
-      "evidence": ["Changed files: docs/framework/octane/reference/index.md"]
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
+      "outcome": "no-change",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
+      "evidence": [
+        "Changed: docs/framework/octane/reference/index.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
+      ]
     },
     "source:docs/framework/preact/guides/cheat-sheet-ui-helpers.md": {
       "fingerprint": "f12865cde8a6e34bab1c04ba0799b5016e3a2053c8c365f08138af68bedc1d9c",
@@ -2170,14 +2174,16 @@
       "evidence": ["packages/lit-hotkeys/src/controllers/index.ts"]
     },
     "source:packages/octane-hotkeys/src/index.ts": {
-      "fingerprint": "01de911812cc6001c83e228b39ace7a2f20508ed227a5afc44cf7816c20f7ecb",
+      "fingerprint": "f87fea8f323e41d6f3001dc6bb3add8eea97f3cd916d64858f2616b6264d5f04",
       "snapshot": {
-        "packages/octane-hotkeys/src/index.ts": "4a168bfd7c285e356eb29fd8916c0c82703980e71387b7c1a2c5d7ab8051ff5e"
+        "packages/octane-hotkeys/src/index.ts": "3c431cc6e4d028617b4b960e26c8fbb5e7442b64445082f204d9ead665b6c276"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/octane-hotkeys/src/index.ts"]
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/octane-hotkeys/src/index.ts at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
+      ]
     },
     "source:packages/octane-hotkeys/src/useHotkeyScopesState.ts": {
       "fingerprint": "3b29279a2a81b4c22b625c71cbfa488641d4c28ef5f6b1b90513ac7927e03c9d",
@@ -2192,14 +2198,16 @@
       ]
     },
     "source:packages/octane-hotkeys/tests/fixture.tsrx": {
-      "fingerprint": "33d22c872e41d524b431f8745d87c1d32447f176de8132d68f83f507a10ae395",
+      "fingerprint": "a9974b3d620aa8acfc57eb861582afc7c4752ef02b51fc4c1bdef56b877d83a1",
       "snapshot": {
-        "packages/octane-hotkeys/tests/fixture.tsrx": "e875dfd0ce5a5b4a9113ca6a19ffb9c631e3ec13da7a62fe28649721a84ab769"
+        "packages/octane-hotkeys/tests/fixture.tsrx": "8abbd61c6d6fb5172658f4b23878f25daadc90d8129b68b99101d5a283e40d4d"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
-      "evidence": ["packages/octane-hotkeys/tests/fixture.tsrx"]
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/octane-hotkeys/tests/fixture.tsrx at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
+      ]
     },
     "source:packages/preact-hotkeys/src/index.ts": {
       "fingerprint": "cff2a58762a9a89e08a53b16e5670d4a3bcc17118f85541f6ba881ea81e7f8b0",
@@ -2692,15 +2700,15 @@
       ]
     },
     "source:docs/config.json": {
-      "fingerprint": "5d0e934de4560ea6f8a49ffb8d001f752fdd8a33ea36601a38b48d33e0559f94",
+      "fingerprint": "006681cb2af251583ee4d465b49146b2f0f70bfa4406799c82b277fd6bc66894",
       "snapshot": {
-        "docs/config.json": "2172789118a4d04a8c60f83f43b6deb5d8a01f90acb270b9c40f0f9ad6b1dabe"
+        "docs/config.json": "99e41e6e2e79beddae6508d9f5c30b86aec1d617d0f26d7def7b15f856442672"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
+      "outcome": "no-change",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Changed: docs/config.json at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/config.json at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/devtools.md": {
@@ -5677,15 +5685,15 @@
       "evidence": ["Core 2,001 tests, adapter suites, e2e"]
     },
     "source:packages/octane-hotkeys/src/useHotkeyRegistrations.ts": {
-      "fingerprint": "2cfa20e5c317799192f760a325ecb8f64a66d3e262d3c9d308a58859c5bfc1a2",
+      "fingerprint": "935adbd21da19060f343effeff4828112b22b0649e57042913a41c975b37e346",
       "snapshot": {
-        "packages/octane-hotkeys/src/useHotkeyRegistrations.ts": "91d8029e59e4884cb0747bd581a867eca331831890a740eeb582bcd6ac164217"
+        "packages/octane-hotkeys/src/useHotkeyRegistrations.ts": "fcadba9f2fb6e7b8a07b40fa9db30b3bc3e061c75dc9beba8f446e01393f79a3"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: packages/octane-hotkeys/src/useHotkeyRegistrations.ts at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:packages/octane-hotkeys/src/useKeyHold.ts": {
@@ -11725,15 +11733,15 @@
       ]
     },
     "source:docs/framework/octane/guides/sequences.md": {
-      "fingerprint": "6e63c084b7b2a1d4f499e2dd66be87f35e3ddbb42e690eadc0d3234f728bd481",
+      "fingerprint": "4743f4efd5600ea037028436d08f34d90bd5f51bac042fb28abd102786391299",
       "snapshot": {
-        "docs/framework/octane/guides/sequences.md": "a991d09cd6dd80b564ca2ccdeed7eba169739e5de01a7564fcec54288f9aeeb0"
+        "docs/framework/octane/guides/sequences.md": "af4e4134ff7b7b649431c0a52b1285bfe03cfeddae44e385fd5490fb44efc09f"
       },
-      "head": "9636e498df06958c9300167954d34bc10df955bb",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/sequences.md at 9636e498df06958c9300167954d34bc10df955bb"
+        "Changed: docs/framework/octane/guides/sequences.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/framework/preact/guides/sequences.md": {
@@ -12007,39 +12015,39 @@
       ]
     },
     "source:docs/framework/octane/reference/functions/useAppHotkeyList.md": {
-      "fingerprint": "ff7e221e6129f28058dff7f07a65181459e9c3d92f896c46fe95a1f60911008a",
+      "fingerprint": "2cbaafd6fcf578d6c277dc2daecc6758547413224dbe25a8761b51678a9dfff5",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useAppHotkeyList.md": "67c0c80b3f6c0b0a1c229a3cf6859068b75079954240f5eb961ee2197cf0a301"
+        "docs/framework/octane/reference/functions/useAppHotkeyList.md": "de4c9e0601b384d6569d3066cbd6eecc0da241e3b43aaa93cbdfe4dd58aad374"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: docs/framework/octane/reference/functions/useAppHotkeyList.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/framework/octane/reference/functions/useAppHotkeys.md": {
-      "fingerprint": "55666695a8663ffc2a3968ae242368ce0df0a33bdff277ade005f8df22d4d374",
+      "fingerprint": "18a78784f18fd905b1e576c7f48f1874c511478ec6b5b18f2b8295638c9bea3f",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useAppHotkeys.md": "7d04ac36920637c566703416ab04c3b34b0f1cbd6da108ddfb6647fe3bf93c3a"
+        "docs/framework/octane/reference/functions/useAppHotkeys.md": "950a4747a78d70ef94c7f95cbcbdcaae432cf4c1868d7dfc1f7fa5a9ac240bc0"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: docs/framework/octane/reference/functions/useAppHotkeys.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/framework/octane/reference/functions/useCustomHotkeys.md": {
-      "fingerprint": "6b19037cf6da05407c9ccd2c9c35360b28723355f34198e8182b333026c92a8c",
+      "fingerprint": "f5b00c03bde27bdab94ade26599d662946fcfcc25d1dce1350fd75ba46faf76d",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useCustomHotkeys.md": "1ec776543efaa5e4f8e317a37cc88173e47555bc3762f42eb1e5b4ca7e71b937"
+        "docs/framework/octane/reference/functions/useCustomHotkeys.md": "5227f731247b890d259d4f658984261ee8ef38a7b40ddceee5941e523784f295"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: docs/framework/octane/reference/functions/useCustomHotkeys.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/framework/preact/guides/custom-hotkey-recording.md": {
@@ -12251,15 +12259,15 @@
       ]
     },
     "source:examples/octane/useHotkeys/src/main.tsrx": {
-      "fingerprint": "e2487718c8ffe06cde67e38cef9c52a1807df36687869c04800ce6c3ba6c5d78",
+      "fingerprint": "7a8095f564cea032cdc390fe750639e74d7dd284d8c9a4e47bf301601f69ebf5",
       "snapshot": {
-        "examples/octane/useHotkeys/src/main.tsrx": "ce2b43e4a2c5e470501987f92cc9a3287bcd1771c27129683ddf14d7ab67131b"
+        "examples/octane/useHotkeys/src/main.tsrx": "f54be9c1f935a3f5c648651a0ecf9a38bd5686a8c5ec9f66197342b7c344c11e"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Changed: examples/octane/useHotkeys/src/main.tsrx at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: examples/octane/useHotkeys/src/main.tsrx at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:examples/react/kitchen-sink/src/routes/shortcuts.tsx": {
@@ -12523,15 +12531,15 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/framework/octane/reference/functions/useHotkeyRegistrations.md": {
-      "fingerprint": "fb028b8b88c4b187f2a2fec7a17a85d9fc9a374f7449cbd1f763f9b0fcf799fb",
+      "fingerprint": "dd8debcd49b0063bbb071f79004b25885bf2ccfd4f33afe32b37c74df48d080c",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useHotkeyRegistrations.md": "e7655b49f13489cf73bff7dd793ba78d36621f607f82f832e10cf4b73ad524bb"
+        "docs/framework/octane/reference/functions/useHotkeyRegistrations.md": "98a4b668d9b290c69e4c8c0b912b78c1625ff03347220667b5d4a22007ba4418"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: docs/framework/octane/reference/functions/useHotkeyRegistrations.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/framework/octane/reference/functions/useHotkeys.md": {
@@ -12557,39 +12565,39 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/framework/octane/reference/interfaces/HotkeyRegistrationsResult.md": {
-      "fingerprint": "efd7b3e493d6d343865b0887b01c6221ff219e072ab3e3d660e29bbb21c8266a",
+      "fingerprint": "dad3da7446ab9f176cac037797fbc438773d7e570cc2eb52b465ec8c06ba8450",
       "snapshot": {
-        "docs/framework/octane/reference/interfaces/HotkeyRegistrationsResult.md": "ce6c614794f3006e7fcf816b9c2abe5bc23917703153b08062f3f1a806dfd984"
+        "docs/framework/octane/reference/interfaces/HotkeyRegistrationsResult.md": null
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: docs/framework/octane/reference/interfaces/HotkeyRegistrationsResult.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/framework/octane/reference/interfaces/OctaneHotkeyRecorder.md": {
-      "fingerprint": "ed5ec896d133438d1f93fd0b2f82d18bddef3503f74415388206db8e793cf4ff",
+      "fingerprint": "b24ca405975f291b1a4014b181505df3ce2b7b46c004b2d1aaa39ec5f29b2588",
       "snapshot": {
-        "docs/framework/octane/reference/interfaces/OctaneHotkeyRecorder.md": "4ac1dc8f5f5b2a6289fcadcc2976335918b45dc6dd5528c44a8f1fa969fcdae9"
+        "docs/framework/octane/reference/interfaces/OctaneHotkeyRecorder.md": "7473ef67eadd9040bb4392826272560a6f041a3adc3e10539bfa66961d22a537"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: docs/framework/octane/reference/interfaces/OctaneHotkeyRecorder.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/framework/octane/reference/interfaces/UseCustomHotkeysResult.md": {
-      "fingerprint": "e721ea3c73309eef86fad06f6babba3a447d7f2200ce12c4bb8b5078f10c6957",
+      "fingerprint": "3056b68b612e493feffddd427258c28709c997fd22498f3fa91602ea245f41af",
       "snapshot": {
-        "docs/framework/octane/reference/interfaces/UseCustomHotkeysResult.md": "29bbd3dbeaa3815257c332cf3e59a8dd30bfa5891d1ea513cb1ed0b3ebeb8a80"
+        "docs/framework/octane/reference/interfaces/UseCustomHotkeysResult.md": "c296299bac796bf78649cc371e03b6e07e08b1f284d3abc0b6f656cc144c9627"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: docs/framework/octane/reference/interfaces/UseCustomHotkeysResult.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/framework/octane/reference/type-aliases/UseAppHotkeyOptions.md": {
@@ -19434,14 +19442,16 @@
       "evidence": ["packages/octane-hotkeys/tests/conformance.test.ts"]
     },
     "source:packages/octane-hotkeys/tests/conformance.tsrx": {
-      "fingerprint": "cd27fe9f63e700feecda0a87cd3f5fd6decb31ced8d23203e0372e8f7a197d7a",
+      "fingerprint": "6ceb00e7b481892b4e3da0b3208b2739367253834f9f14fa43b45e87b5c50783",
       "snapshot": {
-        "packages/octane-hotkeys/tests/conformance.tsrx": "2e977a748a459f62a3917d5d2c323ce1c5a3151e5ee9d437970cc38eaa2672c4"
+        "packages/octane-hotkeys/tests/conformance.tsrx": "207409c5ded284a6e3095c0a2235758ce0daadfa77bdb2ea9c2d3aa8932740fd"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
-      "evidence": ["packages/octane-hotkeys/tests/conformance.tsrx"]
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/octane-hotkeys/tests/conformance.tsrx at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
+      ]
     },
     "source:packages/preact-hotkeys/tests/conformance.test.tsx": {
       "fingerprint": "19e09ab73e6391e91bee7058436103a42cd04a2597957d60cbf36bc4bda66dd7",
@@ -20034,15 +20044,15 @@
       ]
     },
     "source:packages/octane-hotkeys/src/types.ts": {
-      "fingerprint": "7ba9abda31b96b8389f91beec55a07210b5ee0bf21d3c522c9f0628c3ab2b59b",
+      "fingerprint": "d8f53512375f0d23e6343f6c27602cc50a603e44a4723783248d0f15a5265991",
       "snapshot": {
-        "packages/octane-hotkeys/src/types.ts": "d9ca15320651ffe35a7534b5da3f283d7807033aa390230ed07d4b1ce8ecefaa"
+        "packages/octane-hotkeys/src/types.ts": "48c0d1af020b390ca3ffd39d2e10c1ae666ce6433ff78b24e56313b57392179b"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: packages/octane-hotkeys/src/types.ts at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:packages/svelte-hotkeys/tests/recorders.test.ts": {
@@ -20895,15 +20905,15 @@
       ]
     },
     "source:examples/octane/useHotkeys-sequences/src/main.tsrx": {
-      "fingerprint": "5e92bdd8273384aa9ccfc614be95b39c611cc8372732ec954c72a201299b7bf5",
+      "fingerprint": "a6418e7cd924778bd7d7ef7e9d1358b74a29b1b7df0df86bbba93d606d898d26",
       "snapshot": {
-        "examples/octane/useHotkeys-sequences/src/main.tsrx": "24973078774ec91a4aa272439dddc9cbc2914549503ddb237f64085a0ef386f7"
+        "examples/octane/useHotkeys-sequences/src/main.tsrx": "7103b2b49c24b31e2397d1f995340894ca8c8ad33c8085a436593d30373f729e"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Changed: examples/octane/useHotkeys-sequences/src/main.tsrx at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: examples/octane/useHotkeys-sequences/src/main.tsrx at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:examples/svelte/create-hotkey-recorder-sequences/src/ShortcutListItem.svelte": {
@@ -24715,14 +24725,16 @@
       "evidence": ["packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md"]
     },
     "source:packages/octane-hotkeys/src/useFormatForAria.ts": {
-      "fingerprint": "81ca40685a4c71444ae18fba91036a2b503d404161fa8e2bd83f9e98b3642063",
+      "fingerprint": "0e8dac1a3330c2b569c114ef0c9ab5eec0c672f50d7f98f5b8e9b016a2ada3e8",
       "snapshot": {
-        "packages/octane-hotkeys/src/useFormatForAria.ts": "58d0a35c051fa417be91b4dae1b39ac62df50a5accba90c92341996df67c368d"
+        "packages/octane-hotkeys/src/useFormatForAria.ts": "444bab82a72fa758a22b218a20b57e3b780f29eea822dff69b48138f9f464019"
       },
-      "head": "95c311c273b9eb8df7854d28123f76b64fef478a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Source for the live-only ARIA formatters or the suspension fixes. The skill's rows cover the change.",
-      "evidence": ["packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md"]
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/octane-hotkeys/src/useFormatForAria.ts at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
+      ]
     },
     "source:packages/preact-hotkeys/src/formatForAria.ts": {
       "fingerprint": "4d109e51e1d68403460d4b58de1fab61fd4b6ed45c8142cfab2c5f17c307eacf",
@@ -29041,15 +29053,15 @@
       ]
     },
     "source:examples/octane/app-hotkeys/src/main.tsrx": {
-      "fingerprint": "feea2e56e1bb619478d0aae6899c9ac127750bf49e17c1665db1748b9ee523e2",
+      "fingerprint": "f04aba4f8b60dac2acdfbc886d60ceb123702b21fdb0a57a0d5d56d9ff47ad14",
       "snapshot": {
-        "examples/octane/app-hotkeys/src/main.tsrx": "51c42fe3599aa53f66b7d880055382bf354a97e28a0f5c1477e6aac1db095cf9"
+        "examples/octane/app-hotkeys/src/main.tsrx": "f174d71d666c9bddac491782a2c758403c4f87feb716f1b3aa051e1bde6cf0a1"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Changed: examples/octane/app-hotkeys/src/main.tsrx at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: examples/octane/app-hotkeys/src/main.tsrx at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:examples/octane/app-hotkeys/tsconfig.json": {
@@ -29077,15 +29089,15 @@
       ]
     },
     "source:examples/octane/useHotkey-sequences/src/main.tsrx": {
-      "fingerprint": "820ea76f4be8015602a1e7240aaa9220a9af8d85d87e24b975954b5ec07db7ea",
+      "fingerprint": "39ceaadfef2f05d7c5e4c8f20842de47f7d078422511d0e212d37961fc89e4de",
       "snapshot": {
-        "examples/octane/useHotkey-sequences/src/main.tsrx": "36cf9c406e769768605cb4b0d20b49e81403ddd4f34837288ed745681e24bbc8"
+        "examples/octane/useHotkey-sequences/src/main.tsrx": "5cc48305a65d298c2ccfdc294b19215b162e501387378732780c6468e47ce969"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Changed: examples/octane/useHotkey-sequences/src/main.tsrx at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: examples/octane/useHotkey-sequences/src/main.tsrx at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:examples/octane/useHotkeyRecorder/index.html": {

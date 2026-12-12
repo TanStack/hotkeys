@@ -4,7 +4,7 @@ import { useCallback } from 'octane'
 import { useFormatter } from './_useFormatter'
 import { subSlot } from './internal'
 import { useHotkeyRegistrations } from './useHotkeyRegistrations'
-import type { HotkeyRegistrationsResult } from './types'
+import type { HotkeyRegistrationView } from '@tanstack/hotkeys'
 
 /**
  * Returns `formatForAria` with the platform from `HotkeysProvider`, or the
@@ -39,8 +39,8 @@ export function useFormatForAria(slot?: symbol): typeof formatForAria {
   const format = useFormatter(formatForAria, 'aria-', slot)
   // Re-renders when a registration changes, so the value follows whether the
   // hotkey can fire.
-  const { hotkeys } = (
-    useHotkeyRegistrations as (slot: symbol) => HotkeyRegistrationsResult
+  const hotkeys = (
+    useHotkeyRegistrations as (slot: symbol) => Array<HotkeyRegistrationView>
   )(subSlot(slot, 'aria-registrations'))
   return useCallback(
     announceLiveHotkeys(format, () => hotkeys),

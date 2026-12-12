@@ -247,7 +247,7 @@ HotkeyRecorderState.steps
 cancelRecording(): void;
 ```
 
-Defined in: [controllers/hotkey-recorder.ts:185](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey-recorder.ts#L185)
+Defined in: [controllers/hotkey-recorder.ts:190](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey-recorder.ts#L190)
 
 Cancel recording without saving.
 
@@ -269,7 +269,7 @@ HotkeyRecorderActions.cancelRecording
 commitRecording(): void;
 ```
 
-Defined in: [controllers/hotkey-recorder.ts:190](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey-recorder.ts#L190)
+Defined in: [controllers/hotkey-recorder.ts:195](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey-recorder.ts#L195)
 
 Commit the recorded steps now (multi-step recordings).
 
@@ -291,7 +291,7 @@ HotkeyRecorderActions.commitRecording
 dispose(): void;
 ```
 
-Defined in: [controllers/hotkey-recorder.ts:161](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey-recorder.ts#L161)
+Defined in: [controllers/hotkey-recorder.ts:164](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey-recorder.ts#L164)
 
 Releases the controller now and removes it from its host. Use it to
 remove a controller early: Lit's `removeController` alone leaves it active.
@@ -330,9 +330,10 @@ ReactiveController.hostConnected
 hostDisconnected(): void;
 ```
 
-Defined in: [controllers/hotkey-recorder.ts:148](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey-recorder.ts#L148)
+Defined in: [controllers/hotkey-recorder.ts:139](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey-recorder.ts#L139)
 
-Unsubscribes from the recorder store and destroys the recorder instance to prevent memory leaks.
+Stops recording and unsubscribes. The last recorded hotkey stays, because
+a host that moves in the DOM, such as a reordered row, disconnects too.
 
 #### Returns
 
@@ -352,7 +353,7 @@ ReactiveController.hostDisconnected
 setOptions(options): void;
 ```
 
-Defined in: [controllers/hotkey-recorder.ts:167](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey-recorder.ts#L167)
+Defined in: [controllers/hotkey-recorder.ts:172](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey-recorder.ts#L172)
 
 Updates the recorder options (e.g. callbacks).
 
@@ -374,7 +375,7 @@ Updates the recorder options (e.g. callbacks).
 startRecording(): void;
 ```
 
-Defined in: [controllers/hotkey-recorder.ts:175](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey-recorder.ts#L175)
+Defined in: [controllers/hotkey-recorder.ts:180](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey-recorder.ts#L180)
 
 Start recording a new hotkey.
 
@@ -396,7 +397,7 @@ HotkeyRecorderActions.startRecording
 stopRecording(): void;
 ```
 
-Defined in: [controllers/hotkey-recorder.ts:180](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey-recorder.ts#L180)
+Defined in: [controllers/hotkey-recorder.ts:185](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey-recorder.ts#L185)
 
 Stop recording (same as cancel but without calling onCancel).
 

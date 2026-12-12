@@ -9,7 +9,7 @@ title: useAppHotkeyList
 function useAppHotkeyList(): RegisteredAppHotkeyListItem[];
 ```
 
-Defined in: [useAppHotkeys.ts:42](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useAppHotkeys.ts#L42)
+Defined in: [useAppHotkeys.ts:43](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useAppHotkeys.ts#L43)
 
 Lists every app hotkey with its live status, in declaration order, for
 cheat sheets and settings screens. App hotkeys whose components have not

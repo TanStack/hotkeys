@@ -2,8 +2,8 @@ import {
   createHotkeyBindings,
   prepareHotkeyDefinitions,
 } from '@tanstack/hotkeys/adapter'
-import { onScopeDispose, toValue, watch } from 'vue'
-import { useLive } from './_useLive'
+import { onMounted, onScopeDispose, toValue, watch } from 'vue'
+import { getOwnerInstance, useLive } from './_useLive'
 import {
   useAppHotkeysStoreSource,
   useDefaultHotkeysOptionsSource,
@@ -166,42 +166,56 @@ export function useHotkeys(
   const bindings = createHotkeyBindings()
   const live = useLive()
 
-  const stopWatcher = watch(
-    () => {
-      // A page cached by <KeepAlive> unregisters while hidden.
-      if (!live.value) return []
-      // Track app hotkeys so registrations move with custom hotkeys.
-      void appHotkeys.state.value
-      const definitions: Array<AdapterHotkeyDefinition<UseHotkeyTarget>> =
-        toValue(hotkeys).map(
-          (definition) =>
-            ({
-              hotkey: toValue(definition.hotkey),
-              callback: definition.callback,
-              options: resolveEnabled(toValue(definition.options)),
-            }) as AdapterHotkeyDefinition<UseHotkeyTarget>,
-        )
-      return prepareHotkeyDefinitions(definitions, {
-        appHotkeysStore: appHotkeys.store,
-        defaults: resolveEnabled(defaultOptions().hotkey),
-        commonOptions: resolveEnabled(toValue(commonOptions)),
-        // A target that resolves to null skips registration until it is set.
-        resolveTarget: (target) => {
-          const value = toValue(target)
-          if (!value || !('$el' in value)) return value
-          // A component listens on its root element. A fragment or text root
-          // has no single element, so it waits.
-          const element = value.$el as Node | null
-          return element?.nodeType === 1 ? (element as HTMLElement) : null
-        },
-      })
-    },
-    (definitions) => bindings.update(definitions),
-    { immediate: true },
-  )
+  let stopWatcher: (() => void) | undefined
+  let stopped = false
+
+  const start = () => {
+    stopWatcher = watch(
+      () => {
+        // A page cached by <KeepAlive> unregisters while hidden.
+        if (!live.value) return []
+        // Track app hotkeys so registrations move with custom hotkeys.
+        void appHotkeys.state.value
+        const definitions: Array<AdapterHotkeyDefinition<UseHotkeyTarget>> =
+          toValue(hotkeys).map(
+            (definition) =>
+              ({
+                hotkey: toValue(definition.hotkey),
+                callback: definition.callback,
+                options: resolveEnabled(toValue(definition.options)),
+              }) as AdapterHotkeyDefinition<UseHotkeyTarget>,
+          )
+        return prepareHotkeyDefinitions(definitions, {
+          appHotkeysStore: appHotkeys.store,
+          defaults: resolveEnabled(defaultOptions().hotkey),
+          commonOptions: resolveEnabled(toValue(commonOptions)),
+          // A target that resolves to null skips registration until it is set.
+          resolveTarget: (target) => {
+            const value = toValue(target)
+            if (!value || !('$el' in value)) return value
+            // A component listens on its root element. A fragment or text root
+            // has no single element, so it waits.
+            const element = value.$el as Node | null
+            return element?.nodeType === 1 ? (element as HTMLElement) : null
+          },
+        })
+      },
+      (definitions) => bindings.update(definitions),
+      { immediate: true },
+    )
+  }
+
+  // `<Suspense>` runs setup for a page that isn't on screen yet, so a
+  // component registers once it mounts. `render` is set after setup. From then
+  // on, such as in `onBeforeMount`, Vue may ignore a new mounted hook.
+  const instance: any = getOwnerInstance()
+  if (instance && !instance.isMounted && !instance.render) {
+    onMounted(() => stopped || start())
+  } else start()
 
   onScopeDispose(() => {
-    stopWatcher()
+    stopped = true
+    stopWatcher?.()
     bindings.destroy()
   })
 }

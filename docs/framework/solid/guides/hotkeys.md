@@ -143,8 +143,8 @@ Sequence steps accept strings, objects, or a mix of both (`['G', { key: 'H', shi
 Pass an options object (or an accessor returning one) as the third argument to `createHotkey`:
 
 ```tsx
-// Submit with Enter even while focused inside a text input
-createHotkey('Enter', () => submit(), { ignoreInputs: false })
+// Send with Enter from the message box. Shift+Enter still adds a line.
+createHotkey('Enter', () => send(), () => ({ target: messageBox() }))
 ```
 
 | Option | Default | Description |

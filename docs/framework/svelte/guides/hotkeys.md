@@ -121,8 +121,8 @@ Sequence steps accept strings, objects, or a mix of both (`['G', { key: 'H', shi
 Pass an options object (or a getter returning one) as the third argument to `createHotkey`:
 
 ```ts
-// Submit with Enter even while focused inside a text input
-createHotkey('Enter', () => submit(), { ignoreInputs: false })
+// Toggle once per press, not again and again while the keys are held
+createHotkey('Mod+B', () => toggleSidebar(), { requireReset: true })
 ```
 
 | Option | Default | Description |

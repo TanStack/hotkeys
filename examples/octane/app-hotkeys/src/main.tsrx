@@ -175,7 +175,7 @@ function Toolbar() @{
   const [result, setResult] = useState('')
   // Mounted registrations of app hotkeys. A registration's meta includes
   // call-site meta, so Publish shows as "Publish note".
-  const registrations = useHotkeyRegistrations().hotkeys.filter(
+  const registrations = useHotkeyRegistrations().filter(
     (reg) => reg.options.appHotkeyId !== undefined,
   )
 

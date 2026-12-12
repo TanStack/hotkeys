@@ -190,7 +190,7 @@ const current = ref('inbox')
 
 ### Pages cached by `<KeepAlive>`
 
-Components cached by `<KeepAlive>` automatically unregister their hotkeys and release their provider scopes while deactivated, so a hidden dialog's exclusive scope cannot block the active view. Everything restores automatically when the view activates again. This also applies to `<RouterView>` and `<NuxtPage keepalive>` pages that use `<KeepAlive>`.
+Components cached by `<KeepAlive>` automatically unregister their hotkeys and release their provider scopes while deactivated, so a hidden dialog's exclusive scope cannot block the active view. Everything restores automatically when the view activates again. This also applies to `<RouterView>` and `<NuxtPage keepalive>` pages that use `<KeepAlive>`. A hotkey created in a Pinia store or another `effectScope` made outside the component belongs to that scope, so it stays on.
 
 ## Exclusive scopes
 

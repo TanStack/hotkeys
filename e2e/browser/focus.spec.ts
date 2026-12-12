@@ -102,6 +102,37 @@ test.describe('typing in inputs (ignoreInputs: auto)', () => {
     expect(await hk.firedNames()).toEqual([])
   })
 
+  // The guides show this for a message box that sends on Enter.
+  test('an Enter hotkey on a textarea sends, Shift+Enter adds a line, and the button beside it still clicks', async ({
+    page,
+    harness,
+  }) => {
+    const hk = await harness(
+      '<textarea id="message"></textarea><button id="cancel">Cancel</button>',
+    )
+    await hk.register('send', 'Enter', { target: '#message' })
+    await page.evaluate(() =>
+      document
+        .getElementById('cancel')!
+        .addEventListener('click', (event) =>
+          (event.target as HTMLElement).setAttribute('data-clicked', ''),
+        ),
+    )
+    const message = page.locator('#message')
+    await message.focus()
+    await page.keyboard.type('a')
+    await page.keyboard.press('Shift+Enter')
+    await page.keyboard.type('b')
+    await page.keyboard.press('Enter')
+    expect(await message.inputValue()).toBe('a\nb')
+    expect(await hk.firedNames()).toEqual(['send'])
+
+    await page.locator('#cancel').focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('#cancel')).toHaveAttribute('data-clicked', '')
+    expect(await hk.firedNames()).toEqual(['send'])
+  })
+
   test('buttons and links keep Enter; Space on a checkbox toggles it', async ({
     page,
     harness,

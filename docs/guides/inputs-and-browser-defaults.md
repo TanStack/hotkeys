@@ -35,11 +35,11 @@ Non-text controls (checkboxes, radio buttons, sliders, color pickers, file input
 
 ### Overriding `ignoreInputs`
 
-A hotkey whose `target` is the input element itself always receives its events, because targeting the input explicitly opts into handling its keys.
+A hotkey whose `target` is the input element itself always receives its events, because targeting the input explicitly opts into handling its keys. Use this for a message box that sends on `Enter`: set `target` to the `<textarea>` and leave `ignoreInputs` alone. `Shift+Enter` still adds a line, and `Enter` still works on the buttons and links around it. To submit a `<form>` that has a submit button, you don't need a hotkey, because `Enter` in a single-line field already fires the form's `submit` event.
 
 For document-level hotkeys, you can override `'auto'` in either direction:
 
-- Set `ignoreInputs: false` when a typing or navigation key should fire inside inputs, such as letting `Enter` submit a form from its fields.
+- Set `ignoreInputs: false` when a typing or navigation key should fire wherever focus is. It turns off protection for buttons, links, and widgets too, so a document-level `Enter` hotkey fires instead of clicking a focused Cancel button.
 - Set `ignoreInputs: true` when even `Mod` shortcuts should stay out of text fields.
 
 ## When `Mod` chords conflict with text editing

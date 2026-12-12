@@ -194,6 +194,19 @@ describe.each(['key', 'code', undefined] as const)(
       expect(idleRecorded).toEqual(recordBy !== 'code' ? 'G' : '[KeyG]')
     })
 
+    it('idleTimeoutMs: Infinity starts no timer', () => {
+      vi.useFakeTimers()
+      const r = createRecorder({
+        recordBy,
+        onRecord() {},
+        idleTimeoutMs: Infinity,
+      })
+      r.start()
+      document.dispatchEvent(createKeyboardEvent('keydown', 'g'))
+      expect(vi.getTimerCount()).toBe(0)
+      expect(r.store.state.isRecording).toBe(true)
+    })
+
     it('stop does not call onRecord or onCancel', () => {
       const onRecord = vi.fn()
       const onCancel = vi.fn()
