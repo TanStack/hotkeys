@@ -123,6 +123,32 @@ describe('hotkeys register when their component mounts', () => {
     expect(size()).toBe(0)
   })
 
+  it('pausing a nested scope pauses its hotkey updates', async () => {
+    const hotkey = shallowRef<'K' | 'J'>('K')
+    let own!: ReturnType<typeof effectScope>
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          own = effectScope()
+          own.run(() => useHotkey(hotkey, () => fired.push(hotkey.value)))
+          return () => null
+        },
+      }),
+    )
+    unmount = () => wrapper.unmount()
+    own.pause()
+    hotkey.value = 'J'
+    await nextTick()
+    const registered = () =>
+      [...getHotkeyManager().registrations.state.values()].map(
+        (registration) => registration.hotkey,
+      )
+    expect(registered()).toEqual(['K'])
+    own.resume()
+    await nextTick()
+    expect(registered()).toEqual(['J'])
+  })
+
   // Vue ignores an onMounted hook added this late.
   it('registers from onBeforeMount', () => {
     const wrapper = mount(

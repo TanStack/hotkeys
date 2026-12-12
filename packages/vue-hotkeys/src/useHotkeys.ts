@@ -2,7 +2,7 @@ import {
   createHotkeyBindings,
   prepareHotkeyDefinitions,
 } from '@tanstack/hotkeys/adapter'
-import { onMounted, onScopeDispose, toValue, watch } from 'vue'
+import { getCurrentScope, onMounted, onScopeDispose, toValue, watch } from 'vue'
 import { getOwnerInstance, useLive } from './_useLive'
 import {
   useAppHotkeysStoreSource,
@@ -166,11 +166,8 @@ export function useHotkeys(
   const bindings = createHotkeyBindings()
   const live = useLive()
 
-  let stopWatcher: (() => void) | undefined
-  let stopped = false
-
   const start = () => {
-    stopWatcher = watch(
+    watch(
       () => {
         // A page cached by <KeepAlive> unregisters while hidden.
         if (!live.value) return []
@@ -210,12 +207,12 @@ export function useHotkeys(
   // on, such as in `onBeforeMount`, Vue may ignore a new mounted hook.
   const instance: any = getOwnerInstance()
   if (instance && !instance.isMounted && !instance.render) {
-    onMounted(() => stopped || start())
+    // The watcher belongs to the calling scope, which may be a nested one.
+    const scope = getCurrentScope()
+    onMounted(() => scope?.active && scope.run(start))
   } else start()
 
   onScopeDispose(() => {
-    stopped = true
-    stopWatcher?.()
     bindings.destroy()
   })
 }
