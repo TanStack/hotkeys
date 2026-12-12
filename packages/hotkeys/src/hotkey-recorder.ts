@@ -354,7 +354,13 @@ export class HotkeyRecorder {
   #scheduleIdleTimer(): void {
     this.#clearIdleTimer()
     const ms = this.#maxSteps > 1 ? this.#options.idleTimeoutMs : undefined
-    if (ms === undefined || ms <= 0 || this.store.state.steps.length === 0) {
+    // Browsers run a delay over 0x7fffffff at once, `Infinity` included.
+    if (
+      ms === undefined ||
+      ms <= 0 ||
+      ms > 0x7fffffff ||
+      this.store.state.steps.length === 0
+    ) {
       return
     }
     // Ending a recording or emptying its steps clears the timer, so it only

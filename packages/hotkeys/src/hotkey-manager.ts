@@ -1558,6 +1558,8 @@ export class HotkeyManager {
    */
   #scheduleSequenceReset(id: string, delay: number): void {
     this.#clearSequenceReset(id)
+    // Browsers run a longer delay at once, `Infinity` included.
+    if (delay > 0x7fffffff) return
     this.#sequenceResetTimers.set(
       id,
       setTimeout(() => {

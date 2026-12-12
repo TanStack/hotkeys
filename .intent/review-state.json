@@ -67,7 +67,7 @@
       "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md Pitfalls"]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "b83a4fb60beae18438af1d2bdc34f06687348795e104972efa61be34770ce8d0",
+      "fingerprint": "f35484939e87434f1a44f137f1910a581f9c1dbc23c85fa14c17edfc0edb97df",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "475000f686c492f8c638ec27f205d98c5b2d6415bb4e9ec57fc7ee5e81e3baa2",
@@ -77,7 +77,7 @@
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "9faeef79a2f46a743c243ad9c42ed5a1afa4fb5c3860c2bd455552bea1544b08",
         "packages/hotkeys/src/app-hotkeys.ts": "88fd10d3ae8ce075aadfebaccb3b0b60ebcd8bd44a912118460797715e3fc0c6",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
-        "packages/hotkeys/src/hotkey-recorder.ts": "55c0e764812a4dd3907c915939904613fc3b7b66d967e09e5bedb754b143056a",
+        "packages/hotkeys/src/hotkey-recorder.ts": "403be692350074ede3eb29757ee1555d26447442b0497e2a656d7730b85ded92",
         "packages/react-hotkeys/tests/skills/shortcut-settings/fixture.tsx": "ecc6155241ebccca4ef4cd76e8925b3abeec73e9d88e6906bdf70e4c604788aa",
         "packages/react-hotkeys/tests/skills/shortcut-settings/grade.tsx": "c3538737712f00d52a4b6290d078a37f4c4d8881b9ce512f205f9e531b982f5e",
         "packages/react-hotkeys/tests/skills/shortcut-settings/mistakes/full-list-storage.tsx": "1d40680b6046115e8c7c71f474e3487fc953b82220e0f5809b01f39c0ca12206",
@@ -87,25 +87,25 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "The findAppHotkeyConflicts rule is unchanged; the default platform list now comes from HOTKEY_PLATFORMS with the same three platforms.",
-      "evidence": ["packages/hotkeys/src/constants.ts HOTKEY_PLATFORMS"]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["packages/hotkeys/src/hotkey-recorder.ts"]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "37e578370ded54ef3ff809849c3dc8cdaa32c273e0e0db42c2a23c49468e5085",
+      "fingerprint": "5d41ae8f362823fa6a3cd83a1e6c2893576cd6cffa69ce65767a6f45bb55d1a2",
       "snapshot": {
         "docs/framework/react/guides/choosing-valid-hotkeys.md": "b114f5b5c26cb38fb57b04f0026cbc47fbe1a80b8f1ad063ea6a868f45bb9fb0",
-        "docs/guides/inputs-and-browser-defaults.md": "b8e5506b2f0cf93f3641ce32960c688d5f3c6b6cdf6a9982479953d6b6903dde",
+        "docs/guides/inputs-and-browser-defaults.md": "693be54fe5957e78b04476f297e8a7c29dd174d622f139ab1efd4f454b52899c",
         "docs/guides/key-matching-and-layouts.md": "155b1cb1bd5e61e64b9c8b2508a9df49c1a836b4a8f02f6e3b86ada26d659d50",
         "docs/guides/sensible-defaults.md": "2ca82a5115e6f2b917405ebe0d8fe44be0d3f8b1af4033e855b7785b3d11d565",
-        "docs/guides/ui-libraries-and-overlays.md": "9eab78fce1076257ce8f11d9c3107d92adc91f90ec930774d5c9130309f98edb",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "3b013d3781eac077d830b80d96e4b3ae7d716032f5867ee9481a52df5c4bad3f",
+        "docs/guides/ui-libraries-and-overlays.md": "5e38908ec37b2cf80323eab445220445f3297e3d278e6b6842a091eab9ac6222",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "5febad54ff7c9b686ddb85615aa8441e7eebfb10c2d0d2cb8f4e819f5525ae9b",
         "packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md": "67d2dce81a07adcdaad8c85ad256ef063bfefe0bd81981959445fc8505182def",
         "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "f9dc1edafbf9e7618d9c4e9f4bd41f79341538d138a37fdca144ad726232e073",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "ee1674286ffb04e9799d57acf5bd5603eae58bc5646f37c2f9afb5dd1ee368c1",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
-        "packages/hotkeys/src/hotkey-manager.ts": "d7e5c5498cc2bc74fb78b2df745eb9b9ecaa3106fb6909af71c758ce6401c877",
+        "packages/hotkeys/src/hotkey-manager.ts": "83aab68e0381bab68c2930479f98f1c8ace997217b5f409f2e0909859a659468",
         "packages/hotkeys/src/match.ts": "eab4841eed7a205a2c775aaf2c58fe8671a60554333eaf8d2b1e4ad4070f8d06",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "e02718b02322cfac6d9300f5e9c16f78e4e30fd025d0fd5c7fade00ae2fc019e",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx": "613a833bb6412b600925deb4009d16cfbfe7afa9a5dc0b82d1a39b8da8c0230b",
@@ -117,15 +117,16 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "f911ad74567511bb45696492320cc422f85d35ad58dd61c8b6a85339cd1f17e2",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "db4fef23ca72bab4e93a7210651923b99d8ef2f65eea8679a127bf800f547718"
       },
-      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "updated",
-      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "reason": "The ignoreInputs: false entry now says it takes keys from focused buttons and links, and to use target for Enter in one text box.",
       "evidence": [
-        "Changed: packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+        "docs/guides/inputs-and-browser-defaults.md",
+        "e2e/browser/focus.spec.ts"
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
-      "fingerprint": "b9219ec208687ddf8bc24772c32de9f88813069b005b08592cb0e845db248908",
+      "fingerprint": "6cd24682adfca737eb020f5de995b8e0fbb73befc29388a22c2ed122393f19da",
       "snapshot": {
         "docs/framework/lit/guides/app-hotkeys.md": "fabf73516f7ad85606a6366384a50f7ff2414346f55cab1febe8ccb3abd3fc1e",
         "docs/framework/lit/guides/custom-hotkeys.md": "e9e1271d5b8367d2531c36817be4e87628f02a117759ae122a027bb8a2d9bb59",
@@ -133,32 +134,32 @@
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "c528592de160d99297da60429680bcf7b53fbd65174e4e040df41931fc650aca",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "9bd9074479f713e49acf4352b173f8fdeda2fdfc4b26d4e8ce26969d56e6cc8c",
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "b597a0682f4b4168794cef6a0f3f512649b01cd1796d059e220d73bee58968a4",
-        "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "3ae6eb222ff71822af4d9c32a8b02797f227ce884320f4e528bcd35edb3d37c5",
+        "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "ac4adc738108631eda84558cf6ce6cd4df325132d74d0dac12ac2cbac39ea732",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "c61f0f728f1499ff2be3071d0a1a693de5d475031d76bc674d8ab6eb39a4ed8e",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "42dc8f8ba25660a07819fc7754589246f73d2fa05f4a4deadcde78b5541c13f5"
       },
-      "head": "2968dade6749f70383236b870f50fa2a24a0f1d7",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "The framework skill defers conflict checking to the core app-hotkeys skill. The guide change documents only the core function.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md Pitfalls"]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["packages/lit-hotkeys/src/controllers/hotkey-recorder.ts"]
     },
     "skill:packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": {
-      "fingerprint": "99eba717c568c2e0445484ce8c093b6fb596454c8c560cea4eb7813cbf543737",
+      "fingerprint": "85239f2a75c5decd23b49315f53da57121b3908675f686f6e81f952018525948",
       "snapshot": {
         "docs/framework/octane/guides/hotkeys-provider-and-scopes.md": "11523c680a3023f17678501c9731e0f00308866ad50714abaf1369b47c9376d5",
         "docs/framework/octane/quick-start.md": "810790438dc82fd55458fc74b5ed514845a95ae71f0eca25de21d181c2479140",
         "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "88014530970b816f1aeae042dd56a4d64f539517ff661bfef74f781a2e762638",
         "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "34b1019106db25bccb228a58c353354b4fcdb7b2b70b9ff31dbad964d5f1b290",
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "5a2085424a57e0391a58a2fe49e31540b904f1c36c6ae5b7023624932ebc60fa",
-        "packages/octane-hotkeys/src/useAppHotkeys.ts": "e8b50b1c87560fd3d0169596405121326bd64b3f99108f83cf87c4d18802eed8",
+        "packages/octane-hotkeys/src/useAppHotkeys.ts": "e770a95844a64f31bcb2abe3fd9c28a282915e2e7f6412e8438d4786522dfd6b",
         "packages/octane-hotkeys/src/useHotkey.ts": "485fe20b738f5bc4ae336d3c62d3c957a8d05ed626978b0f502cac858314a608",
         "packages/octane-hotkeys/src/useHotkeys.ts": "b7b984b8bce32325b037775d6dee6a0a44d9c174090f8a889709325950dab727"
       },
-      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
-      "outcome": "updated",
-      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
+      "outcome": "no-change",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Changed: packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
+        "Changed: packages/octane-hotkeys/src/useAppHotkeys.ts at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "skill:packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": {
@@ -260,9 +261,9 @@
       ]
     },
     "skill:packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": {
-      "fingerprint": "2cfa8bd691c5e315f11c96bc075379e775865faa9d9b97d038aa89f913fdb202",
+      "fingerprint": "78413478000a7a6eb1ecc359df04eaf96b85f491c40facd0e3b7db52de2f3684",
       "snapshot": {
-        "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "3dada2c50690ae2f6ab0343da6e1df6415a367007aa83ccebe99d321bbe4806e",
+        "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "61dc7209dd679187272e0c203368836443e6785b513229740f9508de7a99c252",
         "docs/framework/vue/quick-start.md": "db7dfaed2a234be065f14e4a2b118260bf5be63a3a20ca5a9b74ed49a12022b2",
         "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "e3d70fcdb5390887066a4878867f159c3cdf4f637b83a6080b47fdcd55e4d748",
         "packages/vue-hotkeys/skills/vue-hotkeys/references/app-hotkeys.md": "ce819188202687967b789a1c6a4fc080fcc83780eafd5203706da3a5aa92035c",
@@ -270,18 +271,18 @@
         "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "2239f2835dadbaaf11c9514ac1390d70711dbd4dc8140a4c88e83c8e6c4ea3f9",
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "b89d4a02c1b08fb51999e1b28bec8b911267375eca5cf39c73e04955511a5f17",
         "packages/vue-hotkeys/src/useHotkey.ts": "770587241ffd3c75eb5ac9fcfd71a7ada6a7b25f6e1789e54ebfa13336536f95",
-        "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
-        "packages/vue-hotkeys/src/useHotkeys.ts": "a13098446c305723d0e7fc87ae5d905939bcd5a6710cdd89a1fcfc8acffa3063"
+        "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
+        "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
-      "outcome": "updated",
-      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
+      "head": "566920284039ca9c45a5c5135910ab7471ca4827",
+      "outcome": "no-change",
+      "reason": "useHotkeys creates its watcher in the calling effect scope after mount. No API or documented usage changes.",
       "evidence": [
-        "Changed: packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
+        "Changed: packages/vue-hotkeys/src/useHotkeys.ts at 566920284039ca9c45a5c5135910ab7471ca4827"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "099be1dd8fedf870a50c60c3c4998f7c3aee466ca4dcd5c18976102d8a18c53c",
+      "fingerprint": "c25c25a8c3416045ef19620d1ed754f38420c13234c37344a398fbaad6132149",
       "snapshot": {
         "_artifacts/domain_map.yaml": "22fa671dde9a5af5702a892f5699f1888c95d46b1b63ce126a6d5da2bb10572e",
         "_artifacts/skill_spec.md": "81ac44d448eceb1c40f5e42ecd59957c30214ca878a7a6b5116e0310e7cfa414",
@@ -312,12 +313,12 @@
         "docs/framework/solid/quick-start.md": "04ffcb24035cc2139f5ac053e2962944589f01043d3a5d9d8ff3ac8a224bb0b3",
         "docs/framework/svelte/guides/hotkeys-provider-and-scopes.md": "d8ab188a74c838ba04e166a971c9d3214f65ece0f6120b6a24368d1f4ceefcec",
         "docs/framework/svelte/quick-start.md": "f4e266816a868362653c6b74c525c28f360cc94ee8a65c24559b6f5af9ad69ec",
-        "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "3dada2c50690ae2f6ab0343da6e1df6415a367007aa83ccebe99d321bbe4806e",
+        "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "61dc7209dd679187272e0c203368836443e6785b513229740f9508de7a99c252",
         "docs/framework/vue/quick-start.md": "db7dfaed2a234be065f14e4a2b118260bf5be63a3a20ca5a9b74ed49a12022b2",
-        "docs/guides/inputs-and-browser-defaults.md": "b8e5506b2f0cf93f3641ce32960c688d5f3c6b6cdf6a9982479953d6b6903dde",
+        "docs/guides/inputs-and-browser-defaults.md": "693be54fe5957e78b04476f297e8a7c29dd174d622f139ab1efd4f454b52899c",
         "docs/guides/key-matching-and-layouts.md": "155b1cb1bd5e61e64b9c8b2508a9df49c1a836b4a8f02f6e3b86ada26d659d50",
         "docs/guides/sensible-defaults.md": "2ca82a5115e6f2b917405ebe0d8fe44be0d3f8b1af4033e855b7785b3d11d565",
-        "docs/guides/ui-libraries-and-overlays.md": "9eab78fce1076257ce8f11d9c3107d92adc91f90ec930774d5c9130309f98edb",
+        "docs/guides/ui-libraries-and-overlays.md": "5e38908ec37b2cf80323eab445220445f3297e3d278e6b6842a091eab9ac6222",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "2a968e5b498b31d5413fa5ac9157c0ed32267b3d7e4fc02f71ae4cb06deae099",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "29777d04033b7031a070c8020dc483d137d21dbcc73b1de8427bfaf6d7941e47",
         "packages/alpine-hotkeys/src/createAppHotkeys.ts": "4b3745b96bdbf7971347bd930b9525b740abfffbd72dfed556d36cc0cbfa6757",
@@ -345,26 +346,26 @@
         "packages/ember-hotkeys/src/useHotkeys.ts": "963345b3720ddefec8677b9b9d9dfa2b6346e22b32f9f2034d406b43e5c5ccf8",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "79b3e835565c5ca4921814d57dbe8be6968015665d08c79cb8838010586e3742",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "9faeef79a2f46a743c243ad9c42ed5a1afa4fb5c3860c2bd455552bea1544b08",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "3b013d3781eac077d830b80d96e4b3ae7d716032f5867ee9481a52df5c4bad3f",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "5febad54ff7c9b686ddb85615aa8441e7eebfb10c2d0d2cb8f4e819f5525ae9b",
         "packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md": "67d2dce81a07adcdaad8c85ad256ef063bfefe0bd81981959445fc8505182def",
         "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "f9dc1edafbf9e7618d9c4e9f4bd41f79341538d138a37fdca144ad726232e073",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "ee1674286ffb04e9799d57acf5bd5603eae58bc5646f37c2f9afb5dd1ee368c1",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
         "packages/hotkeys/src/app-hotkeys.ts": "88fd10d3ae8ce075aadfebaccb3b0b60ebcd8bd44a912118460797715e3fc0c6",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
-        "packages/hotkeys/src/hotkey-manager.ts": "d7e5c5498cc2bc74fb78b2df745eb9b9ecaa3106fb6909af71c758ce6401c877",
-        "packages/hotkeys/src/hotkey-recorder.ts": "55c0e764812a4dd3907c915939904613fc3b7b66d967e09e5bedb754b143056a",
+        "packages/hotkeys/src/hotkey-manager.ts": "83aab68e0381bab68c2930479f98f1c8ace997217b5f409f2e0909859a659468",
+        "packages/hotkeys/src/hotkey-recorder.ts": "403be692350074ede3eb29757ee1555d26447442b0497e2a656d7730b85ded92",
         "packages/hotkeys/src/match.ts": "eab4841eed7a205a2c775aaf2c58fe8671a60554333eaf8d2b1e4ad4070f8d06",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "c528592de160d99297da60429680bcf7b53fbd65174e4e040df41931fc650aca",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "9bd9074479f713e49acf4352b173f8fdeda2fdfc4b26d4e8ce26969d56e6cc8c",
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "b597a0682f4b4168794cef6a0f3f512649b01cd1796d059e220d73bee58968a4",
-        "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "3ae6eb222ff71822af4d9c32a8b02797f227ce884320f4e528bcd35edb3d37c5",
+        "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "ac4adc738108631eda84558cf6ce6cd4df325132d74d0dac12ac2cbac39ea732",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "c61f0f728f1499ff2be3071d0a1a693de5d475031d76bc674d8ab6eb39a4ed8e",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "42dc8f8ba25660a07819fc7754589246f73d2fa05f4a4deadcde78b5541c13f5",
         "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "88014530970b816f1aeae042dd56a4d64f539517ff661bfef74f781a2e762638",
         "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "34b1019106db25bccb228a58c353354b4fcdb7b2b70b9ff31dbad964d5f1b290",
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "5a2085424a57e0391a58a2fe49e31540b904f1c36c6ae5b7023624932ebc60fa",
-        "packages/octane-hotkeys/src/useAppHotkeys.ts": "e8b50b1c87560fd3d0169596405121326bd64b3f99108f83cf87c4d18802eed8",
+        "packages/octane-hotkeys/src/useAppHotkeys.ts": "e770a95844a64f31bcb2abe3fd9c28a282915e2e7f6412e8438d4786522dfd6b",
         "packages/octane-hotkeys/src/useHotkey.ts": "485fe20b738f5bc4ae336d3c62d3c957a8d05ed626978b0f502cac858314a608",
         "packages/octane-hotkeys/src/useHotkeys.ts": "b7b984b8bce32325b037775d6dee6a0a44d9c174090f8a889709325950dab727",
         "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "0d8c6c796d54ea63301defe6cc68f7c75e42bde2c52c37adf4b335afe7a74f4b",
@@ -417,14 +418,14 @@
         "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "2239f2835dadbaaf11c9514ac1390d70711dbd4dc8140a4c88e83c8e6c4ea3f9",
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "b89d4a02c1b08fb51999e1b28bec8b911267375eca5cf39c73e04955511a5f17",
         "packages/vue-hotkeys/src/useHotkey.ts": "770587241ffd3c75eb5ac9fcfd71a7ada6a7b25f6e1789e54ebfa13336536f95",
-        "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
-        "packages/vue-hotkeys/src/useHotkeys.ts": "a13098446c305723d0e7fc87ae5d905939bcd5a6710cdd89a1fcfc8acffa3063"
+        "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
+        "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
-      "outcome": "updated",
-      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "head": "566920284039ca9c45a5c5135910ab7471ca4827",
+      "outcome": "no-change",
+      "reason": "useHotkeys creates its watcher in the calling effect scope after mount. No API or documented usage changes.",
       "evidence": [
-        "Changed: packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+        "Changed: packages/vue-hotkeys/src/useHotkeys.ts at 566920284039ca9c45a5c5135910ab7471ca4827"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -688,28 +689,24 @@
       ]
     },
     "source:docs/reference/classes/HotkeyManager.md": {
-      "fingerprint": "545a37c3501efeaf036094af0d5e8cddd1b8ca7b97aa04f34f07deb087be7b81",
+      "fingerprint": "34f2c177cd03dab07de1034e1c0ecdddac16caf4b3f7b39390a8e6cbf7c2e45b",
       "snapshot": {
-        "docs/reference/classes/HotkeyManager.md": "84a98a1155d68cf3770a754eb51fe1f9ee45e4bcc7dd6aa3c415eaeefb2784ec"
+        "docs/reference/classes/HotkeyManager.md": "0341160075dfd423acd036bfee02e5bf6f738feb064fccbeff7c8e10ac61cb9e"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
-      "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/reference/classes/HotkeyManager.md"]
     },
     "source:docs/reference/functions/getHotkeyManager.md": {
-      "fingerprint": "533cbeb9d854601541cf00e784a9f7f26486d1238d8502557d255cd67f2c0f03",
+      "fingerprint": "4ed88c72a868b3a449cba5f19c0b8393c574aea790bef8ebbb210f837bcd7f42",
       "snapshot": {
-        "docs/reference/functions/getHotkeyManager.md": "87ee405b6f76b02982bf25a9887f912fecd7d6fde4f43c1c85d9f7ad3a84d7ed"
+        "docs/reference/functions/getHotkeyManager.md": "06b987bcba2cff19841547c4240e9d9bc8d2c43b5bcd93cf1d8e87911ded1cd5"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
-      "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/reference/functions/getHotkeyManager.md"]
     },
     "source:examples/alpine/kitchen-sink/index.html": {
       "fingerprint": "6a5899aad11558b08eada5b886aedaac705a12957d2c414e7b72b9bab7830ecc",
@@ -766,14 +763,16 @@
       "evidence": ["examples/lit/kitchen-sink/src/app.ts"]
     },
     "source:examples/octane/kitchen-sink/src/main.tsrx": {
-      "fingerprint": "66d63475e93466b824097164b6f33ee67d766ffedf8fe4fcf36431f1759c594f",
+      "fingerprint": "c78a78a6bc50462720a1f2f7800df8d07b760dab105d2df678b5e3e681c1bb89",
       "snapshot": {
-        "examples/octane/kitchen-sink/src/main.tsrx": "f31c06f985bea47b871e2ff8ec349140066785a3b65e03537b18fa28bc711f8e"
+        "examples/octane/kitchen-sink/src/main.tsrx": "fbfddb04adae6a2b444824205df6462d6266555036048707d5017a1d68abcc64"
       },
-      "head": "2ce11095eb91395b30f5ef13a42a0326720c1d66",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Kitchen sink example that uses the ARIA formatter and the character key setting; the framework skill already covers both.",
-      "evidence": ["examples/octane/kitchen-sink/src/main.tsrx"]
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
+      "evidence": [
+        "Changed: examples/octane/kitchen-sink/src/main.tsrx at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
+      ]
     },
     "source:examples/preact/kitchen-sink/src/index.tsx": {
       "fingerprint": "9935f3d7d6d27264ac355132162b7534326f957c9e0111d59b685d5b4147e1bf",
@@ -1149,112 +1148,94 @@
       ]
     },
     "source:docs/framework/alpine/guides/hotkeys.md": {
-      "fingerprint": "5e36e12134eb48edb71bfa92172d74ea1ac63c3cce6ab3a88e6cb412b9f09828",
+      "fingerprint": "4f41ccda49317569c2770ee0311853eb6e7cb23f93e612f9ab85508e62ad3eb0",
       "snapshot": {
-        "docs/framework/alpine/guides/hotkeys.md": "e7a1fea80ecc3b8bd61d7f47e893e1869293d93cd7d4aec2f293a31f7155e024"
+        "docs/framework/alpine/guides/hotkeys.md": "db789420337566f9c5642829b82dbcc01bacf12e22069ee9debe32d8fe43ceb0"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/alpine/guides/hotkeys.md"]
     },
     "source:docs/framework/angular/guides/hotkeys.md": {
-      "fingerprint": "0f9c06e83366365a1578bf5c268c15ddb5f53beb9cf83e4f4bb3d4e7534281e4",
+      "fingerprint": "584b04d300258310d9eda0c1db0f6c9c0c7eb72c71202f50c0b97f441136f1f0",
       "snapshot": {
-        "docs/framework/angular/guides/hotkeys.md": "c2aab3f2032b9d1e75e6bb31cf9ffa4f160dd09df98866f6422792cc6b2f2ec4"
+        "docs/framework/angular/guides/hotkeys.md": "ce2b9153c25e12df2bd6db772971af0a246379d96e8be8354125c4f8f14a32e0"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/angular/guides/hotkeys.md"]
     },
     "source:docs/framework/ember/guides/hotkeys.md": {
-      "fingerprint": "37b7ef6f5aae3a643b6e603200e2912b5b89110842f75129987923bb4579be84",
+      "fingerprint": "f3ba71161c5283295b6d3515386167873affa6b9499c000c76d732e698d1afa2",
       "snapshot": {
-        "docs/framework/ember/guides/hotkeys.md": "de79167f63ef6d96bf26a5f92b39e4c3aaff1eadec67c44ddbd5003c81fac4df"
+        "docs/framework/ember/guides/hotkeys.md": "6784e8df465ac5f4628189b6997ff85c915835b9416a128adb3fb3f08a90d9f2"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/ember/guides/hotkeys.md"]
     },
     "source:docs/framework/lit/guides/hotkeys.md": {
-      "fingerprint": "5989f6fc582d0ad513c4c67cb7c7c3e607fa4c9b39ad840393607b93cfdb0380",
+      "fingerprint": "18e776ac355829bc7f5d4ccfc8afc6e1eb5c55ca050994a47bed2c33446df9b3",
       "snapshot": {
-        "docs/framework/lit/guides/hotkeys.md": "ed7d8bc7023446b474a670704482cbb8ebecae622334f2ff70e04bed7637d49d"
+        "docs/framework/lit/guides/hotkeys.md": "b765dfed0a3b2d0471baf2c40449cb7c6856834431e76ba83c1a5bc3d21b6fc8"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/lit/guides/hotkeys.md"]
     },
     "source:docs/framework/octane/guides/hotkeys.md": {
-      "fingerprint": "d3f77312bd0aeeb9b3ed2814aaa1a45ca272f423fbbcb502ecf35b1c6ea8d8a5",
+      "fingerprint": "813ce63b62411a359b154939142751b72bab2f1062a74d17b655e39ac7a74718",
       "snapshot": {
-        "docs/framework/octane/guides/hotkeys.md": "9f191cf27af5d164d98fe0cd098d504aff0631d6a4cd2d26ebddf9230fe1fee0"
+        "docs/framework/octane/guides/hotkeys.md": "e51ba72ba47a61cfcb7399e5f6257eb2f64a720a5a4c1cd7e09e535b37162970"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/octane/guides/hotkeys.md"]
     },
     "source:docs/framework/preact/guides/hotkeys.md": {
-      "fingerprint": "e9e345f2899373d773a99788487f1e70c34ab595700604f4d4112215dde86222",
+      "fingerprint": "380487987b2ea7875b47213860a974fdc998776680053bcaa1bdeb8c594c833c",
       "snapshot": {
-        "docs/framework/preact/guides/hotkeys.md": "edbfec68abea72e758622f5d66cd342b27708bbc091bd163f47807f060fb8298"
+        "docs/framework/preact/guides/hotkeys.md": "5335cd057fbf0f0138e043643fe98627f49b2a5da5c963a0ba3742eeac04e1ff"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/preact/guides/hotkeys.md"]
     },
     "source:docs/framework/solid/guides/hotkeys.md": {
-      "fingerprint": "33ddef8e93fe34baed262efbd661b07f5ad4f9a622c6814a8d5248b24cfc750b",
+      "fingerprint": "03cd00a0c83a42dd59614727c7dc7a1e6902ef80faab77433080d9dcabb401eb",
       "snapshot": {
-        "docs/framework/solid/guides/hotkeys.md": "d251d037353c4e809b95ae80ca53c01fe53949f509272c1e1571c4f9e2254adb"
+        "docs/framework/solid/guides/hotkeys.md": "f9caee5e3c1b3ccfccac11ab233f8a97c66e76e687ce9afcf18469c44de512af"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/solid/guides/hotkeys.md"]
     },
     "source:docs/framework/svelte/guides/hotkeys.md": {
-      "fingerprint": "75ed2d6ff5766479553fb497489d3d79328d3bbc3b9d29fdded42ebfa0684751",
+      "fingerprint": "735d9fe1152eda28528f073953009f4daa498c523bb63ebbee2904deea2e0586",
       "snapshot": {
-        "docs/framework/svelte/guides/hotkeys.md": "d509bf9e81c6c9a62f2581a8f75c0cbcf81bb2f815917c805b09f40c06342e94"
+        "docs/framework/svelte/guides/hotkeys.md": "997dac81474491221e26ece33d8372f7c307025bbf8ffbbab9a6cbbf23ee68f6"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/svelte/guides/hotkeys.md"]
     },
     "source:docs/framework/vue/guides/hotkeys.md": {
-      "fingerprint": "6f003713942577951cdd514ff9ebbaa6c512662ad9f42ca5bd0dd7f55cacff96",
+      "fingerprint": "aab334711038dee214abd35d8a63dcf90eb6c6ef4cb1f8b6f66264131c9b60c3",
       "snapshot": {
-        "docs/framework/vue/guides/hotkeys.md": "8109d2dadfa0ae6ab0223848435f6881d883212b7e37bb652363cd29cf18bfae"
+        "docs/framework/vue/guides/hotkeys.md": "b3f623758f7aec254c322db36a73db28364b616298e2e5713753c37aa0d8b7d1"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/vue/guides/hotkeys.md"]
     },
     "source:docs/reference/functions/toHotkeyRegistrationView.md": {
       "fingerprint": "0dfe7605b28e34a30a5b07a98df6b9a50f8641fb4fc193e66a3192cd19a580fc",
@@ -1785,15 +1766,15 @@
       "evidence": ["docs/framework/lit/reference/index.md"]
     },
     "source:docs/framework/octane/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "ce289c228aa859b7a1067e1261e66b8eb44d8d7a676a51370552c37b12699cba",
+      "fingerprint": "6b00abbe7360d506ec4e65cf8093ec7adc82c071b9b74d857640479953e4a14e",
       "snapshot": {
-        "docs/framework/octane/guides/cheat-sheet-ui-helpers.md": "db08ef7b1d445f33e8b5eaf3a8dcd61b46fd541d6abd8bcb5716c775d4f67ee9"
+        "docs/framework/octane/guides/cheat-sheet-ui-helpers.md": "7eb86ea1f0d86f9cf2582214c190aa651ceb319348c322e038eabe9beb7f1322"
       },
-      "head": "e608f44ddcc744eb6af9405b547278caef7140f4",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Docs wording fixes from PR review: module augmentation files, overlay Escape, recorder Tab, sequence and formatter details. Skills already state these correctly.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/cheat-sheet-ui-helpers.md at e608f44ddcc744eb6af9405b547278caef7140f4"
+        "Changed: docs/framework/octane/guides/cheat-sheet-ui-helpers.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/framework/octane/guides/hotkey-manager.md": {
@@ -1819,14 +1800,16 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/framework/octane/reference/index.md": {
-      "fingerprint": "1698dc58258b54cbc4f1a707f1da3f7bf80a23732b1961691fc41fdb8682938d",
+      "fingerprint": "7d51a83cc0e351feb78564197f0a02ecc245a5ff2bb8b2118cfbfb89d0081990",
       "snapshot": {
-        "docs/framework/octane/reference/index.md": "000ca0cf7ac4aab69e51407d475567496191b15b847bb0b6d8ad14962bd543fb"
+        "docs/framework/octane/reference/index.md": "7a85030d5fac4859e27a59f9dced368aa1b33930ab45c1541176dad1692f3373"
       },
-      "head": "2df4f17eb8f6d90184170f1c59ded5f77a4ef7fc",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, and adapter signatures. No skill describes them.",
-      "evidence": ["Changed files: docs/framework/octane/reference/index.md"]
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
+      "outcome": "no-change",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
+      "evidence": [
+        "Changed: docs/framework/octane/reference/index.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
+      ]
     },
     "source:docs/framework/preact/guides/cheat-sheet-ui-helpers.md": {
       "fingerprint": "f12865cde8a6e34bab1c04ba0799b5016e3a2053c8c365f08138af68bedc1d9c",
@@ -2170,14 +2153,16 @@
       "evidence": ["packages/lit-hotkeys/src/controllers/index.ts"]
     },
     "source:packages/octane-hotkeys/src/index.ts": {
-      "fingerprint": "01de911812cc6001c83e228b39ace7a2f20508ed227a5afc44cf7816c20f7ecb",
+      "fingerprint": "f87fea8f323e41d6f3001dc6bb3add8eea97f3cd916d64858f2616b6264d5f04",
       "snapshot": {
-        "packages/octane-hotkeys/src/index.ts": "4a168bfd7c285e356eb29fd8916c0c82703980e71387b7c1a2c5d7ab8051ff5e"
+        "packages/octane-hotkeys/src/index.ts": "3c431cc6e4d028617b4b960e26c8fbb5e7442b64445082f204d9ead665b6c276"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/octane-hotkeys/src/index.ts"]
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/octane-hotkeys/src/index.ts at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
+      ]
     },
     "source:packages/octane-hotkeys/src/useHotkeyScopesState.ts": {
       "fingerprint": "3b29279a2a81b4c22b625c71cbfa488641d4c28ef5f6b1b90513ac7927e03c9d",
@@ -2192,14 +2177,16 @@
       ]
     },
     "source:packages/octane-hotkeys/tests/fixture.tsrx": {
-      "fingerprint": "33d22c872e41d524b431f8745d87c1d32447f176de8132d68f83f507a10ae395",
+      "fingerprint": "a9974b3d620aa8acfc57eb861582afc7c4752ef02b51fc4c1bdef56b877d83a1",
       "snapshot": {
-        "packages/octane-hotkeys/tests/fixture.tsrx": "e875dfd0ce5a5b4a9113ca6a19ffb9c631e3ec13da7a62fe28649721a84ab769"
+        "packages/octane-hotkeys/tests/fixture.tsrx": "8abbd61c6d6fb5172658f4b23878f25daadc90d8129b68b99101d5a283e40d4d"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
-      "evidence": ["packages/octane-hotkeys/tests/fixture.tsrx"]
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/octane-hotkeys/tests/fixture.tsrx at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
+      ]
     },
     "source:packages/preact-hotkeys/src/index.ts": {
       "fingerprint": "cff2a58762a9a89e08a53b16e5670d4a3bcc17118f85541f6ba881ea81e7f8b0",
@@ -2680,27 +2667,25 @@
       ]
     },
     "source:packages/hotkeys/src/_event-target.ts": {
-      "fingerprint": "358890ddbc6fdd21059c20b121051227e2cecd6ea1f1bda6040b0efe9453547d",
+      "fingerprint": "c8de01e0a358c11195724f3b6cf7963af3ccc266313d9a77f97c5f8bc4e7b16c",
       "snapshot": {
-        "packages/hotkeys/src/_event-target.ts": "3092b6b0807042f8c0c1dceea455980d301557263f336d078ad0c2e6d7f99b04"
+        "packages/hotkeys/src/_event-target.ts": "c41180f563b8c47e6a7178ee3c198a57bad9b8d372112c3f342e47c4d4021e53"
       },
-      "head": "1158bb1a4329b65c5fdb305cd795a62d7baeffce",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "targetHasFocus now calls the existing isInside check in place of its own copy of the same loop. No exported behavior changes, so no skill guidance is affected.",
-      "evidence": [
-        "git diff of packages/hotkeys/src/_event-target.ts on 1158bb1a. pnpm test:pr passed; 2,238 unit tests in packages/hotkeys passed; pnpm test:e2e passed 333 checks; pnpm test:e2e:adapters passed 345 checks, 6 of them the new overlays spec in Chromium, Firefox and WebKit."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["packages/hotkeys/src/_event-target.ts"]
     },
     "source:docs/config.json": {
-      "fingerprint": "5d0e934de4560ea6f8a49ffb8d001f752fdd8a33ea36601a38b48d33e0559f94",
+      "fingerprint": "006681cb2af251583ee4d465b49146b2f0f70bfa4406799c82b277fd6bc66894",
       "snapshot": {
-        "docs/config.json": "2172789118a4d04a8c60f83f43b6deb5d8a01f90acb270b9c40f0f9ad6b1dabe"
+        "docs/config.json": "99e41e6e2e79beddae6508d9f5c30b86aec1d617d0f26d7def7b15f856442672"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
-      "outcome": "updated",
-      "reason": "Docs readability pass and port of the React rewrite to all adapters. The app-hotkeys guide split into app-hotkeys and custom-hotkeys, so the app-hotkeys, Lit, Alpine, and Ember skills now also source custom-hotkeys.md. Skill guidance itself is unchanged: no API or behavior changed, and the corrected doc claims do not appear in any skill.",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
+      "outcome": "no-change",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Changed: docs/config.json at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/config.json at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/devtools.md": {
@@ -4052,13 +4037,13 @@
       ]
     },
     "source:docs/framework/lit/reference/classes/HotkeyRecorderController.md": {
-      "fingerprint": "3f19217b41b6d165014f90cb69eecf990b6ef4d0eb7f44c73cde9ef1023d85be",
+      "fingerprint": "3cf0f04ac24e29b524579b20a4b0336440de7fe860e303882697016a4f1b7a26",
       "snapshot": {
-        "docs/framework/lit/reference/classes/HotkeyRecorderController.md": "c1d481805be4ad80d64645d4cf4ce822ca8bdcf31aeb5eb6f00b51e83fdcbb47"
+        "docs/framework/lit/reference/classes/HotkeyRecorderController.md": "2beede446168147cc3fc6f73cb4a49b0b23f9d03f77978531b3a53f5588f6383"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
       "evidence": [
         "docs/framework/lit/reference/classes/HotkeyRecorderController.md"
       ]
@@ -4332,14 +4317,14 @@
       ]
     },
     "source:docs/reference/classes/HotkeyRecorder.md": {
-      "fingerprint": "4782d079980dedb33824be83d8aa62405dd0cd47648dc29a3204e7a41d31d11e",
+      "fingerprint": "cb38b3de7e008aa3a880a8324e4a533a7af4259e9f7d061ad5305559c3fe658d",
       "snapshot": {
-        "docs/reference/classes/HotkeyRecorder.md": "2342d67536f1847184382158031c975b050e85f2afa1467581edd8eaa3fc37f8"
+        "docs/reference/classes/HotkeyRecorder.md": "1e4e4d6bde327a1dfb065a38a111790e6c16f0a0783e2ee143ecbcdee7411187"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
+      "outcome": "no-change",
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/reference/classes/HotkeyRecorder.md"]
     },
     "source:packages/hotkeys/tests/hotkey-recorder-ssr.test.ts": {
       "fingerprint": "394b648ffc52be332ca1ab001ee62311b653f8162c126029f9856e8728ebdbc4",
@@ -4367,16 +4352,14 @@
       ]
     },
     "source:e2e/browser/focus.spec.ts": {
-      "fingerprint": "cf7515424fd4ecccd92208ac31e43005207b2dca9691835f43d7d84157451490",
+      "fingerprint": "753c3839fd9af53c5e012f6349f57b472b25dc0bf8e3f4fe0301460524acbf1b",
       "snapshot": {
-        "e2e/browser/focus.spec.ts": "b76de2dc69c752fb7891d0706c8339fe0cfdb556669a8a699740f23b9dd1d88e"
+        "e2e/browser/focus.spec.ts": "af292257f775b6d322bc72c023941a4872771474855a85ead2aa1f268e599ed6"
       },
-      "head": "75b6c798a9a07d3f902d5899b5536220ea30ceec",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "Docs, tests, and the ignoreInputs auto resolution for function and media keys; the core skill covers the rule.",
-      "evidence": [
-        "hotkeys-core SKILL.md defaults row updated in the same change"
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["e2e/browser/focus.spec.ts"]
     },
     "source:packages/hotkeys/tests/input-detection.test.ts": {
       "fingerprint": "391c24c5dfdac3431d64ccfefcaeef67527d84734537256f5bfd394b2598b893",
@@ -5677,15 +5660,15 @@
       "evidence": ["Core 2,001 tests, adapter suites, e2e"]
     },
     "source:packages/octane-hotkeys/src/useHotkeyRegistrations.ts": {
-      "fingerprint": "2cfa20e5c317799192f760a325ecb8f64a66d3e262d3c9d308a58859c5bfc1a2",
+      "fingerprint": "935adbd21da19060f343effeff4828112b22b0649e57042913a41c975b37e346",
       "snapshot": {
-        "packages/octane-hotkeys/src/useHotkeyRegistrations.ts": "91d8029e59e4884cb0747bd581a867eca331831890a740eeb582bcd6ac164217"
+        "packages/octane-hotkeys/src/useHotkeyRegistrations.ts": "fcadba9f2fb6e7b8a07b40fa9db30b3bc3e061c75dc9beba8f446e01393f79a3"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: packages/octane-hotkeys/src/useHotkeyRegistrations.ts at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:packages/octane-hotkeys/src/useKeyHold.ts": {
@@ -6866,14 +6849,14 @@
       ]
     },
     "source:packages/hotkeys/tests/sequence-manager.test.ts": {
-      "fingerprint": "ce1b418a784155a68b554bf020aab89d3e938e60701eb6ae835fd72f20d44320",
+      "fingerprint": "9f65c1bf73ca99c0fe72c1c6ed998042c58b21aac1e4e5decc06172dccd9ec08",
       "snapshot": {
-        "packages/hotkeys/tests/sequence-manager.test.ts": "ef5067864a9fc6b718c076cd6c2ba2213f124f593b256c4f6df8913533ec841b"
+        "packages/hotkeys/tests/sequence-manager.test.ts": "ae85946abf80d2f8c132648673f92b32d274034031739dbcbc5aac21c72e4d14"
       },
-      "head": "1a7f595fd145e732f18293cbf39856b7f8f27017",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "Dispatch and sequence fixes, replace removal, and guide updates; no skill guidance changes.",
-      "evidence": ["Core, adapter and e2e suites; battery 159/159"]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["packages/hotkeys/tests/sequence-manager.test.ts"]
     },
     "source:docs/framework/angular/reference/functions/injectHotkey.md": {
       "fingerprint": "a95292eb5bc206d2910ad3c6e09b6a4fba0bf250aa91fcee01c998d398299fc3",
@@ -7944,13 +7927,13 @@
       "evidence": ["packages/lit-hotkeys/tests/fixtures/decorated.ts"]
     },
     "source:packages/lit-hotkeys/tests/lifecycle.test.ts": {
-      "fingerprint": "5ea7915fbac92eaa321bb7eb28d9506e39a937a0ec32e9c13ab0aff516e36e78",
+      "fingerprint": "ce076407c0b55d486a6d86d4f814760392222705516d76a574cdc34ad399422f",
       "snapshot": {
-        "packages/lit-hotkeys/tests/lifecycle.test.ts": "c4715f69d3b5963efdf4ce208e120ffd595ae82819bd7c9d4e2c2432c40890b8"
+        "packages/lit-hotkeys/tests/lifecycle.test.ts": "a37446da8c7525a0b9fe596dea2f58646fc792ef342f38ae729c79def055be51"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
       "evidence": ["packages/lit-hotkeys/tests/lifecycle.test.ts"]
     },
     "source:packages/octane-hotkeys/tests/custom-hooks.test.ts": {
@@ -8077,23 +8060,23 @@
       "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
     },
     "source:packages/vue-hotkeys/src/_useLive.ts": {
-      "fingerprint": "90a824fed7a72e361fd984e1128b8ff0f70823dc6736a458335ffb5cfe5b4836",
+      "fingerprint": "07c77fff1e6c58d98c2f3bb3c91234edda1c71eaf954838d27d27855747f5fde",
       "snapshot": {
-        "packages/vue-hotkeys/src/_useLive.ts": "b2c7fda990df6dd077152263ec580e3da6d4c3ba9c34ae072cb9479e2df18b51"
+        "packages/vue-hotkeys/src/_useLive.ts": "8da3451f0c5c25c8ecebb61f98c8ee47e60208b825f623163d9e79476ed93e2c"
       },
-      "head": "e56edd6b54a755f8bc9a34243d3a497c56560840",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "Covered by the skill reviews for the affected adapters in this PR.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["packages/vue-hotkeys/src/_useLive.ts"]
     },
     "source:packages/vue-hotkeys/tests/keep-alive.test.ts": {
-      "fingerprint": "878ce9af26849fa97d96ac60186cdef7863e39bb7aefa72dbcd798e2f76ced59",
+      "fingerprint": "d2ab42f37087f2d20399942eb90afec49f964389ac9fb03b9e9fdcb215518ab5",
       "snapshot": {
-        "packages/vue-hotkeys/tests/keep-alive.test.ts": "9b2fb0850a35b1eb2a5bd10b5259a8f4165cac34a378deb11f2a5fb15bab01e9"
+        "packages/vue-hotkeys/tests/keep-alive.test.ts": "0ee12cad74e9561c5c9c7f73c34c7e7abc5a24fb21c2ef594e22d4c9f3a52ef2"
       },
-      "head": "94358d54fd72a38952b6fb68560b48043a3f8277",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "Tests for the recorder's new default and the conflict check context. Skills don't describe the test suites.",
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
       "evidence": ["packages/vue-hotkeys/tests/keep-alive.test.ts"]
     },
     "source:packages/alpine-hotkeys/src/createHotkeys.ts": {
@@ -11725,15 +11708,15 @@
       ]
     },
     "source:docs/framework/octane/guides/sequences.md": {
-      "fingerprint": "6e63c084b7b2a1d4f499e2dd66be87f35e3ddbb42e690eadc0d3234f728bd481",
+      "fingerprint": "4743f4efd5600ea037028436d08f34d90bd5f51bac042fb28abd102786391299",
       "snapshot": {
-        "docs/framework/octane/guides/sequences.md": "a991d09cd6dd80b564ca2ccdeed7eba169739e5de01a7564fcec54288f9aeeb0"
+        "docs/framework/octane/guides/sequences.md": "af4e4134ff7b7b649431c0a52b1285bfe03cfeddae44e385fd5490fb44efc09f"
       },
-      "head": "9636e498df06958c9300167954d34bc10df955bb",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Docs wording fixes: cancel while idle, modal dialogs and Escape, WCAG remap needs a modifier. Skills unaffected.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/sequences.md at 9636e498df06958c9300167954d34bc10df955bb"
+        "Changed: docs/framework/octane/guides/sequences.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/framework/preact/guides/sequences.md": {
@@ -11807,14 +11790,14 @@
       ]
     },
     "source:e2e/browser/native-overlays.spec.ts": {
-      "fingerprint": "caa6ab54a1cd2dcdfef485e2b25649c280b7dbe022a6f67de67287b5e17857a1",
+      "fingerprint": "bf32836dd3882924834e89214cfbc8a46809f491ea90b2c4f87572e80a94c725",
       "snapshot": {
-        "e2e/browser/native-overlays.spec.ts": "5e17a4577ed311c55d1739a253f1b64134a0b3b1ca1a53747ed21429c2c9be69"
+        "e2e/browser/native-overlays.spec.ts": "4517a43439f9019196589601849c8a217d92733194c1ab7071b1cc0b52b4fdd0"
       },
-      "head": "dde7a29dd668cd9af190d7b11751b36ba62f8805",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "A <dialog> element is judged only by native closing rules, whatever its role. Covered by the core skill.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["e2e/browser/native-overlays.spec.ts"]
     },
     "source:docs/reference/functions/hasNonModifierKey.md": {
       "fingerprint": "ea7a161968327f39e92c2180ed6304b0bd5994e859a8e11cd5dceeeafefdfd24",
@@ -12007,39 +11990,39 @@
       ]
     },
     "source:docs/framework/octane/reference/functions/useAppHotkeyList.md": {
-      "fingerprint": "ff7e221e6129f28058dff7f07a65181459e9c3d92f896c46fe95a1f60911008a",
+      "fingerprint": "2cbaafd6fcf578d6c277dc2daecc6758547413224dbe25a8761b51678a9dfff5",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useAppHotkeyList.md": "67c0c80b3f6c0b0a1c229a3cf6859068b75079954240f5eb961ee2197cf0a301"
+        "docs/framework/octane/reference/functions/useAppHotkeyList.md": "de4c9e0601b384d6569d3066cbd6eecc0da241e3b43aaa93cbdfe4dd58aad374"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: docs/framework/octane/reference/functions/useAppHotkeyList.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/framework/octane/reference/functions/useAppHotkeys.md": {
-      "fingerprint": "55666695a8663ffc2a3968ae242368ce0df0a33bdff277ade005f8df22d4d374",
+      "fingerprint": "18a78784f18fd905b1e576c7f48f1874c511478ec6b5b18f2b8295638c9bea3f",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useAppHotkeys.md": "7d04ac36920637c566703416ab04c3b34b0f1cbd6da108ddfb6647fe3bf93c3a"
+        "docs/framework/octane/reference/functions/useAppHotkeys.md": "950a4747a78d70ef94c7f95cbcbdcaae432cf4c1868d7dfc1f7fa5a9ac240bc0"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: docs/framework/octane/reference/functions/useAppHotkeys.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/framework/octane/reference/functions/useCustomHotkeys.md": {
-      "fingerprint": "6b19037cf6da05407c9ccd2c9c35360b28723355f34198e8182b333026c92a8c",
+      "fingerprint": "f5b00c03bde27bdab94ade26599d662946fcfcc25d1dce1350fd75ba46faf76d",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useCustomHotkeys.md": "1ec776543efaa5e4f8e317a37cc88173e47555bc3762f42eb1e5b4ca7e71b937"
+        "docs/framework/octane/reference/functions/useCustomHotkeys.md": "5227f731247b890d259d4f658984261ee8ef38a7b40ddceee5941e523784f295"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: docs/framework/octane/reference/functions/useCustomHotkeys.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/framework/preact/guides/custom-hotkey-recording.md": {
@@ -12251,15 +12234,15 @@
       ]
     },
     "source:examples/octane/useHotkeys/src/main.tsrx": {
-      "fingerprint": "e2487718c8ffe06cde67e38cef9c52a1807df36687869c04800ce6c3ba6c5d78",
+      "fingerprint": "7a8095f564cea032cdc390fe750639e74d7dd284d8c9a4e47bf301601f69ebf5",
       "snapshot": {
-        "examples/octane/useHotkeys/src/main.tsrx": "ce2b43e4a2c5e470501987f92cc9a3287bcd1771c27129683ddf14d7ab67131b"
+        "examples/octane/useHotkeys/src/main.tsrx": "f54be9c1f935a3f5c648651a0ecf9a38bd5686a8c5ec9f66197342b7c344c11e"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Changed: examples/octane/useHotkeys/src/main.tsrx at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: examples/octane/useHotkeys/src/main.tsrx at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:examples/react/kitchen-sink/src/routes/shortcuts.tsx": {
@@ -12523,15 +12506,15 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/framework/octane/reference/functions/useHotkeyRegistrations.md": {
-      "fingerprint": "fb028b8b88c4b187f2a2fec7a17a85d9fc9a374f7449cbd1f763f9b0fcf799fb",
+      "fingerprint": "dd8debcd49b0063bbb071f79004b25885bf2ccfd4f33afe32b37c74df48d080c",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useHotkeyRegistrations.md": "e7655b49f13489cf73bff7dd793ba78d36621f607f82f832e10cf4b73ad524bb"
+        "docs/framework/octane/reference/functions/useHotkeyRegistrations.md": "98a4b668d9b290c69e4c8c0b912b78c1625ff03347220667b5d4a22007ba4418"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: docs/framework/octane/reference/functions/useHotkeyRegistrations.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/framework/octane/reference/functions/useHotkeys.md": {
@@ -12557,39 +12540,39 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/framework/octane/reference/interfaces/HotkeyRegistrationsResult.md": {
-      "fingerprint": "efd7b3e493d6d343865b0887b01c6221ff219e072ab3e3d660e29bbb21c8266a",
+      "fingerprint": "dad3da7446ab9f176cac037797fbc438773d7e570cc2eb52b465ec8c06ba8450",
       "snapshot": {
-        "docs/framework/octane/reference/interfaces/HotkeyRegistrationsResult.md": "ce6c614794f3006e7fcf816b9c2abe5bc23917703153b08062f3f1a806dfd984"
+        "docs/framework/octane/reference/interfaces/HotkeyRegistrationsResult.md": null
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: docs/framework/octane/reference/interfaces/HotkeyRegistrationsResult.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/framework/octane/reference/interfaces/OctaneHotkeyRecorder.md": {
-      "fingerprint": "ed5ec896d133438d1f93fd0b2f82d18bddef3503f74415388206db8e793cf4ff",
+      "fingerprint": "b24ca405975f291b1a4014b181505df3ce2b7b46c004b2d1aaa39ec5f29b2588",
       "snapshot": {
-        "docs/framework/octane/reference/interfaces/OctaneHotkeyRecorder.md": "4ac1dc8f5f5b2a6289fcadcc2976335918b45dc6dd5528c44a8f1fa969fcdae9"
+        "docs/framework/octane/reference/interfaces/OctaneHotkeyRecorder.md": "7473ef67eadd9040bb4392826272560a6f041a3adc3e10539bfa66961d22a537"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: docs/framework/octane/reference/interfaces/OctaneHotkeyRecorder.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/framework/octane/reference/interfaces/UseCustomHotkeysResult.md": {
-      "fingerprint": "e721ea3c73309eef86fad06f6babba3a447d7f2200ce12c4bb8b5078f10c6957",
+      "fingerprint": "3056b68b612e493feffddd427258c28709c997fd22498f3fa91602ea245f41af",
       "snapshot": {
-        "docs/framework/octane/reference/interfaces/UseCustomHotkeysResult.md": "29bbd3dbeaa3815257c332cf3e59a8dd30bfa5891d1ea513cb1ed0b3ebeb8a80"
+        "docs/framework/octane/reference/interfaces/UseCustomHotkeysResult.md": "c296299bac796bf78649cc371e03b6e07e08b1f284d3abc0b6f656cc144c9627"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: docs/framework/octane/reference/interfaces/UseCustomHotkeysResult.md at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:docs/framework/octane/reference/type-aliases/UseAppHotkeyOptions.md": {
@@ -18996,13 +18979,13 @@
       ]
     },
     "source:packages/hotkeys/tests/hotkey-recorder-steps.test.ts": {
-      "fingerprint": "1e1a1231d15c6803cbeccfb2f85feb5b2fcbacf6e5e47d90e941713d074b6087",
+      "fingerprint": "cfa83c4f21c3722a1ec4c8836a66ac8fe03a575a968443cf856f5f2732bfc19c",
       "snapshot": {
-        "packages/hotkeys/tests/hotkey-recorder-steps.test.ts": "4f71090d6d9b5fb00e531a5d917ab99a87ac4ca9b0186c8bfe218803e0411526"
+        "packages/hotkeys/tests/hotkey-recorder-steps.test.ts": "b1d8975e55e33379aac3206d47cd9fa7905dba9211e982f1c3de54e8aa40bec2"
       },
-      "head": "94358d54fd72a38952b6fb68560b48043a3f8277",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "Tests for the recorder's new default and the conflict check context. Skills don't describe the test suites.",
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
       "evidence": ["packages/hotkeys/tests/hotkey-recorder-steps.test.ts"]
     },
     "source:packages/hotkeys/tests/hotkey-recorder.test.ts": {
@@ -19434,14 +19417,16 @@
       "evidence": ["packages/octane-hotkeys/tests/conformance.test.ts"]
     },
     "source:packages/octane-hotkeys/tests/conformance.tsrx": {
-      "fingerprint": "cd27fe9f63e700feecda0a87cd3f5fd6decb31ced8d23203e0372e8f7a197d7a",
+      "fingerprint": "6ceb00e7b481892b4e3da0b3208b2739367253834f9f14fa43b45e87b5c50783",
       "snapshot": {
-        "packages/octane-hotkeys/tests/conformance.tsrx": "2e977a748a459f62a3917d5d2c323ce1c5a3151e5ee9d437970cc38eaa2672c4"
+        "packages/octane-hotkeys/tests/conformance.tsrx": "207409c5ded284a6e3095c0a2235758ce0daadfa77bdb2ea9c2d3aa8932740fd"
       },
-      "head": "388db35431711eeb4068d6abc3412973fd478214",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
-      "evidence": ["packages/octane-hotkeys/tests/conformance.tsrx"]
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/octane-hotkeys/tests/conformance.tsrx at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
+      ]
     },
     "source:packages/preact-hotkeys/tests/conformance.test.tsx": {
       "fingerprint": "19e09ab73e6391e91bee7058436103a42cd04a2597957d60cbf36bc4bda66dd7",
@@ -20034,15 +20019,15 @@
       ]
     },
     "source:packages/octane-hotkeys/src/types.ts": {
-      "fingerprint": "7ba9abda31b96b8389f91beec55a07210b5ee0bf21d3c522c9f0628c3ab2b59b",
+      "fingerprint": "d8f53512375f0d23e6343f6c27602cc50a603e44a4723783248d0f15a5265991",
       "snapshot": {
-        "packages/octane-hotkeys/src/types.ts": "d9ca15320651ffe35a7534b5da3f283d7807033aa390230ed07d4b1ce8ecefaa"
+        "packages/octane-hotkeys/src/types.ts": "48c0d1af020b390ca3ffd39d2e10c1ae666ce6433ff78b24e56313b57392179b"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: packages/octane-hotkeys/src/types.ts at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:packages/svelte-hotkeys/tests/recorders.test.ts": {
@@ -20895,15 +20880,15 @@
       ]
     },
     "source:examples/octane/useHotkeys-sequences/src/main.tsrx": {
-      "fingerprint": "5e92bdd8273384aa9ccfc614be95b39c611cc8372732ec954c72a201299b7bf5",
+      "fingerprint": "a6418e7cd924778bd7d7ef7e9d1358b74a29b1b7df0df86bbba93d606d898d26",
       "snapshot": {
-        "examples/octane/useHotkeys-sequences/src/main.tsrx": "24973078774ec91a4aa272439dddc9cbc2914549503ddb237f64085a0ef386f7"
+        "examples/octane/useHotkeys-sequences/src/main.tsrx": "7103b2b49c24b31e2397d1f995340894ca8c8ad33c8085a436593d30373f729e"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Changed: examples/octane/useHotkeys-sequences/src/main.tsrx at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: examples/octane/useHotkeys-sequences/src/main.tsrx at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:examples/svelte/create-hotkey-recorder-sequences/src/ShortcutListItem.svelte": {
@@ -24715,14 +24700,16 @@
       "evidence": ["packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md"]
     },
     "source:packages/octane-hotkeys/src/useFormatForAria.ts": {
-      "fingerprint": "81ca40685a4c71444ae18fba91036a2b503d404161fa8e2bd83f9e98b3642063",
+      "fingerprint": "0e8dac1a3330c2b569c114ef0c9ab5eec0c672f50d7f98f5b8e9b016a2ada3e8",
       "snapshot": {
-        "packages/octane-hotkeys/src/useFormatForAria.ts": "58d0a35c051fa417be91b4dae1b39ac62df50a5accba90c92341996df67c368d"
+        "packages/octane-hotkeys/src/useFormatForAria.ts": "444bab82a72fa758a22b218a20b57e3b780f29eea822dff69b48138f9f464019"
       },
-      "head": "95c311c273b9eb8df7854d28123f76b64fef478a",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Source for the live-only ARIA formatters or the suspension fixes. The skill's rows cover the change.",
-      "evidence": ["packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md"]
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/octane-hotkeys/src/useFormatForAria.ts at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
+      ]
     },
     "source:packages/preact-hotkeys/src/formatForAria.ts": {
       "fingerprint": "4d109e51e1d68403460d4b58de1fab61fd4b6ed45c8142cfab2c5f17c307eacf",
@@ -29041,15 +29028,15 @@
       ]
     },
     "source:examples/octane/app-hotkeys/src/main.tsrx": {
-      "fingerprint": "feea2e56e1bb619478d0aae6899c9ac127750bf49e17c1665db1748b9ee523e2",
+      "fingerprint": "f04aba4f8b60dac2acdfbc886d60ceb123702b21fdb0a57a0d5d56d9ff47ad14",
       "snapshot": {
-        "examples/octane/app-hotkeys/src/main.tsrx": "51c42fe3599aa53f66b7d880055382bf354a97e28a0f5c1477e6aac1db095cf9"
+        "examples/octane/app-hotkeys/src/main.tsrx": "f174d71d666c9bddac491782a2c758403c4f87feb716f1b3aa051e1bde6cf0a1"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Changed: examples/octane/app-hotkeys/src/main.tsrx at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: examples/octane/app-hotkeys/src/main.tsrx at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:examples/octane/app-hotkeys/tsconfig.json": {
@@ -29077,15 +29064,15 @@
       ]
     },
     "source:examples/octane/useHotkey-sequences/src/main.tsrx": {
-      "fingerprint": "820ea76f4be8015602a1e7240aaa9220a9af8d85d87e24b975954b5ec07db7ea",
+      "fingerprint": "39ceaadfef2f05d7c5e4c8f20842de47f7d078422511d0e212d37961fc89e4de",
       "snapshot": {
-        "examples/octane/useHotkey-sequences/src/main.tsrx": "36cf9c406e769768605cb4b0d20b49e81403ddd4f34837288ed745681e24bbc8"
+        "examples/octane/useHotkey-sequences/src/main.tsrx": "5cc48305a65d298c2ccfdc294b19215b162e501387378732780c6468e47ce969"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
       "evidence": [
-        "Changed: examples/octane/useHotkey-sequences/src/main.tsrx at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: examples/octane/useHotkey-sequences/src/main.tsrx at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
       ]
     },
     "source:examples/octane/useHotkeyRecorder/index.html": {
@@ -30719,16 +30706,14 @@
       ]
     },
     "source:docs/framework/react/guides/hotkeys.md": {
-      "fingerprint": "ff8745e2f2eeef73e7b3f56db956a510152177cb1a34c4cc73899a3665bfeb2a",
+      "fingerprint": "1f18bfd076fe8c3c9b8a7e340fcb84e8a17a28bca9c4dc6a12372627fbb01d77",
       "snapshot": {
-        "docs/framework/react/guides/hotkeys.md": "9240778baba1bdb3d54dda28359869fe9f74daf89af2f2ecb2d05fe5e008a1cb"
+        "docs/framework/react/guides/hotkeys.md": "8b6887403b2cad3d2e69cac57214aa1f98f37a9ae509e981bd38f0bcdda239eb"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/react/guides/hotkeys.md"]
     },
     "source:docs/framework/react/guides/sequences.md": {
       "fingerprint": "cae4b2bfc9330da2991a470a6326a01753fcdf259ad0f7c6cf043f48253e2a10",
@@ -30850,6 +30835,18 @@
       "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
       "evidence": [
         "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+      ]
+    },
+    "source:packages/vue-hotkeys/tests/suspense.test.ts": {
+      "fingerprint": "b46cdca4df4ffdb517d24028aaeee1f5058c6b2d55cd23bcff644dfb089e99f7",
+      "snapshot": {
+        "packages/vue-hotkeys/tests/suspense.test.ts": "5a1b5fbd17053afdc32abb30a87965c97abdac1b15f3c4825b09c38cfc33733d"
+      },
+      "head": "566920284039ca9c45a5c5135910ab7471ca4827",
+      "outcome": "no-change",
+      "reason": "useHotkeys creates its watcher in the calling effect scope after mount. No API or documented usage changes.",
+      "evidence": [
+        "Changed: packages/vue-hotkeys/tests/suspense.test.ts at 566920284039ca9c45a5c5135910ab7471ca4827"
       ]
     }
   }

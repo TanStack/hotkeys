@@ -133,8 +133,10 @@ Sequence steps accept strings, objects, or a mix of both (`['G', { key: 'H', shi
 Pass an options object (or a getter returning one) as the third argument to `createHotkey`:
 
 ```ts
-// Submit with Enter even while focused inside a text input
-this.hotkeys.createHotkey('Enter', () => submit(), { ignoreInputs: false })
+// Send with Enter from the message box. Shift+Enter still adds a line.
+this.hotkeys.createHotkey('Enter', () => send(), () => ({
+  target: this.$refs.messageBox,
+}))
 ```
 
 | Option | Default | Description |

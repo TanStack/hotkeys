@@ -69,7 +69,7 @@ function App() @{
   // most steps matched. matchedStepCount is 0 when a sequence is idle, and
   // resets on completion, a wrong key, or a timeout.
   const pending = useHotkeyRegistrations()
-    .hotkeys.filter((reg) => reg.kind === 'sequence')
+    .filter((reg) => reg.kind === 'sequence')
     .sort((a, b) => b.matchedStepCount - a.matchedStepCount)
     .at(0)
   const pendingKeys = pending?.matchedStepCount

@@ -54,7 +54,7 @@ export function Fixture() @{
     <output id="held">{held.join(',')}</output>
     <output id="codes">{JSON.stringify(codes)}</output>
     <output id="hold">{String(hold)}</output>
-    <output id="registrations">{registrations.hotkeys.filter((reg) => reg.kind === 'chord').length + ':' + registrations.hotkeys.filter((reg) => reg.kind === 'sequence').length}</output>
+    <output id="registrations">{registrations.filter((reg) => reg.kind === 'chord').length + ':' + registrations.filter((reg) => reg.kind === 'sequence').length}</output>
     <output id="scopes">{(scopes.exclusive ?? 'none') + ':' + scopes.suspended.join(',')}</output>
     <output id="recording">{String(recorder.isRecording)}</output>
     <output id="steps">{sequenceRecorder.steps.join(',')}</output>
@@ -301,5 +301,5 @@ export function InlineMetaFixture() @{
     meta: { name: 'Save', ...({ keywords: ['file', 'write'], icon: <svg />, run: () => {} } as object) },
   });
   const registrations = useHotkeyRegistrations();
-  <output id="inline-meta">{registrations.hotkeys.map((reg) => reg.options.meta?.name).join(',')}</output>
+  <output id="inline-meta">{registrations.map((reg) => reg.options.meta?.name).join(',')}</output>
 }

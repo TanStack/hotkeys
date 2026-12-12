@@ -125,6 +125,48 @@ it('dispose() unregisters a HotkeyController and removes it from its host', asyn
   expect(registrations()).toEqual([])
 })
 
+it('keeps the recorded hotkey when the host moves, and clears it on dispose()', async () => {
+  const host = new PlainHost()
+  document.body.append(host)
+  const recorder = new HotkeyRecorderController(host, { onRecord() {} })
+  recorder.startRecording()
+  press('k', 'KeyK')
+  expect(recorder.recordedHotkey).toBe('K')
+
+  const parent = document.createElement('div')
+  document.body.append(parent)
+  parent.append(host)
+  expect(recorder.recordedHotkey).toBe('K')
+
+  recorder.dispose()
+  expect(recorder.recordedHotkey).toBeNull()
+})
+
+it('stops a recording in progress when the host disconnects', async () => {
+  const host = new PlainHost()
+  document.body.append(host)
+  await host.updateComplete
+  const onRecord = vi.fn()
+  const recorder = new HotkeyRecorderController(host, {
+    onRecord,
+    maxSteps: Infinity,
+  })
+  recorder.startRecording()
+  press('g', 'KeyG')
+  expect(recorder.steps).toEqual(['G'])
+
+  await host.updateComplete
+  const requestUpdate = vi.spyOn(host, 'requestUpdate')
+  host.remove()
+  expect(recorder.isRecording).toBe(false)
+  expect(recorder.steps).toEqual([])
+  // A host that moved renders the stopped state.
+  expect(requestUpdate).toHaveBeenCalled()
+  press('k', 'KeyK')
+  press('Enter', 'Enter')
+  expect(onRecord).not.toHaveBeenCalled()
+})
+
 const readControllers: Array<
   [string, (host: LitElement) => ReactiveController, () => void]
 > = [

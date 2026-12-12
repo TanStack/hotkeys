@@ -56,7 +56,7 @@ The defaults (`preventDefault: true`, `stopPropagation: true`, `ignoreInputs: 'a
 When overriding an option IS warranted:
 
 - `ignoreInputs: true`: a document-level `Mod` chord collides with native text editing (`Mod+Z`, `Mod+Shift+Z`, `Mod+A`, `Mod+C`, `Mod+X`, `Mod+V`, `Mod+B`) and inputs should keep native behavior. (For one editor or canvas area, set `target` to that element instead.)
-- `ignoreInputs: false`: a typing or navigation key (such as `Enter`) intentionally needs to fire inside text inputs.
+- `ignoreInputs: false`: a typing or navigation key intentionally needs to fire wherever focus is. It also takes the key from focused buttons and links, so for `Enter` in one text box set `target` to that box instead and leave `ignoreInputs` alone.
 - `preventDefault: 'always'`: a disabled or out-of-scope chord like `Mod+S` must still block the browser action (Save Page) without running the callback. Keep default `true` for keys disabled to hand back to the browser (`Mod+C`, `Mod+Z`, `Tab`, or single-key shortcuts behind a user off switch). Do not leave a hotkey enabled and return early, or it stays `'active'` in lists and hints.
 - `preventDefault: false` or `stopPropagation: false`: purely observing a keypress without blocking the browser or other listeners.
 - `requireReset: true`: toggles (sidebars, panels) so holding the keys does not flicker.

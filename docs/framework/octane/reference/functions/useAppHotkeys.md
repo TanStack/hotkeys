@@ -9,7 +9,7 @@ title: useAppHotkeys
 function useAppHotkeys(): RegisteredAppHotkeys;
 ```
 
-Defined in: [useAppHotkeys.ts:32](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useAppHotkeys.ts#L32)
+Defined in: [useAppHotkeys.ts:33](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useAppHotkeys.ts#L33)
 
 Returns the effective app hotkeys from `HotkeysProvider`, typed by
 `Register`: each declaration with the user's custom hotkey applied.

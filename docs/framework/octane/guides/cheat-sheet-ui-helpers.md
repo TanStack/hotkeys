@@ -8,7 +8,7 @@ Hand-maintained shortcut tables almost always drift out of sync with real handle
 
 Two hooks cover the two common setups:
 
-- **`useHotkeyRegistrations()`** returns currently mounted registrations from `useHotkey` and `useHotkeys` in its `hotkeys` array. Use it for smaller apps, context-sensitive help lists, and command palettes that run active actions.
+- **`useHotkeyRegistrations()`** returns currently mounted registrations from `useHotkey` and `useHotkeys`. Use it for smaller apps, context-sensitive help lists, and command palettes that run active actions.
 - **`useAppHotkeyList()`** returns every declared [App (Global) Hotkey](./app-hotkeys), including shortcuts on routes that have not mounted yet. Use it for app-wide cheat sheets and settings screens.
 
 ## Add display metadata with `meta`
@@ -61,7 +61,7 @@ import {
 
 function ShortcutList() @{
   const formatForDisplay = useFormatForDisplay()
-  const registrations = useHotkeyRegistrations().hotkeys.filter(
+  const registrations = useHotkeyRegistrations().filter(
     (reg) => reg.options.meta?.name && reg.status === 'active',
   )
 
@@ -136,7 +136,7 @@ function CheatSheet() @{
 `useAppHotkeyList` reads declarations from `HotkeysProvider`. If your app mixes declared app hotkeys with local component hotkeys, combine both lists by filtering out registrations that already have an `appHotkeyId`:
 
 ```tsx
-const localOnly = useHotkeyRegistrations().hotkeys.filter(
+const localOnly = useHotkeyRegistrations().filter(
   (reg) => reg.options.appHotkeyId === undefined && reg.options.meta?.name,
 )
 ```
@@ -218,13 +218,13 @@ While the dialog is open, `useAppHotkeyList` still lists every shortcut (marking
 
 ## Build a command palette with `trigger()`
 
-Every entry from `useHotkeyRegistrations().hotkeys` includes a `trigger()` method that runs its registered callback programmatically without a keypress. That lets you build a command palette directly from your mounted hotkeys:
+Every entry from `useHotkeyRegistrations()` includes a `trigger()` method that runs its registered callback programmatically without a keypress. That lets you build a command palette directly from your mounted hotkeys:
 
 ```tsx
 import { useHotkeyRegistrations } from '@tanstack/octane-hotkeys'
 
 function PaletteCommands() @{
-  const commands = useHotkeyRegistrations().hotkeys.filter(
+  const commands = useHotkeyRegistrations().filter(
     (reg) => reg.options.meta?.name && reg.status !== 'disabled',
   )
 

@@ -126,32 +126,35 @@ export class HotkeyRecorderController
     if (this._unsubscribe) return
     if (isServer()) return
     const subscription = this._recorder.store.subscribe(() => {
-      const { isRecording, recordedHotkey, steps } = this._recorder.store.state
-
-      const hasChanged: boolean =
-        isRecording !== this._isRecording ||
-        recordedHotkey !== this._recordedHotkey ||
-        steps !== this._steps
-
-      if (hasChanged) {
-        this._isRecording = isRecording
-        this._recordedHotkey = recordedHotkey
-        this._steps = steps
-        this._host.requestUpdate()
-      }
+      if (this._readState()) this._host.requestUpdate()
     })
 
     this._unsubscribe = () => subscription.unsubscribe()
   }
 
-  /** Unsubscribes from the recorder store and destroys the recorder instance to prevent memory leaks. */
+  /**
+   * Stops recording and unsubscribes. The last recorded hotkey stays, because
+   * a host that moves in the DOM, such as a reordered row, disconnects too.
+   */
   public hostDisconnected(): void {
     this._unsubscribe?.()
     this._unsubscribe = undefined
-    this._recorder.stop()
-    this._isRecording = false
-    this._recordedHotkey = null
-    this._steps = []
+    // Stopping an idle recorder would clear the hotkey.
+    if (this._recorder.store.state.isRecording) this._recorder.stop()
+    if (this._readState()) this._host.requestUpdate()
+  }
+
+  /** Copies the recorder's state. Returns whether anything changed. */
+  private _readState(): boolean {
+    const { isRecording, recordedHotkey, steps } = this._recorder.store.state
+    const changed =
+      isRecording !== this._isRecording ||
+      recordedHotkey !== this._recordedHotkey ||
+      steps !== this._steps
+    this._isRecording = isRecording
+    this._recordedHotkey = recordedHotkey
+    this._steps = steps
+    return changed
   }
 
   /**
@@ -160,6 +163,8 @@ export class HotkeyRecorderController
    */
   public dispose(): void {
     this.hostDisconnected()
+    this._recorder.stop()
+    this._readState()
     this._host.removeController(this)
   }
 

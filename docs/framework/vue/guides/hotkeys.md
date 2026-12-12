@@ -129,8 +129,8 @@ Sequence steps accept strings, objects, or a mix of both (`['G', { key: 'H', shi
 Pass an options object (or a ref/getter returning one) as the third argument to `useHotkey`:
 
 ```ts
-// Submit with Enter even while focused inside a text input
-useHotkey('Enter', () => submit(), { ignoreInputs: false })
+// Send with Enter from the message box. Shift+Enter still adds a line.
+useHotkey('Enter', () => send(), { target: messageBox })
 ```
 
 | Option | Default | Description |
@@ -289,7 +289,7 @@ useHotkeys([
 
 ## Enable and disable hotkeys
 
-When a shortcut belongs to conditional UI like a dialog, call the composable inside that component so mounting and unmounting handle registration automatically. Components cached by `<KeepAlive>` also unregister while deactivated and re-register when activated again.
+When a shortcut belongs to conditional UI like a dialog, call the composable inside that component so mounting and unmounting handle registration automatically. Hotkeys register when the component mounts, so a page that `<Suspense>` is still loading doesn't answer keys. Components cached by `<KeepAlive>` also unregister while deactivated and re-register when activated again.
 
 When the component stays mounted and the shortcut depends on reactive state, pass `enabled` as a ref or getter:
 

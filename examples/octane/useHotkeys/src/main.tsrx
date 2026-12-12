@@ -306,7 +306,7 @@ function RegistrationsTable() @{
   const formatForDisplay = useFormatForDisplay()
   // Every registration on the page, chords and sequences. It updates when a
   // hotkey registers, unregisters, changes `enabled`, or fires.
-  const { hotkeys } = useHotkeyRegistrations()
+  const hotkeys = useHotkeyRegistrations()
 
   <section className="demo-section">
     <h2>List the registrations</h2>

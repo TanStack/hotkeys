@@ -245,6 +245,18 @@ describe('HotkeyManager', () => {
       expect(callback).not.toHaveBeenCalled()
     })
 
+    it.each([Infinity, 2 ** 31])('timeout: %s starts no timer', (timeout) => {
+      const manager = HotkeyManager.getInstance()
+      const callback = vi.fn()
+      manager.register(['G', 'G'], callback, { timeout })
+
+      keydown({ key: 'g', target: document })
+      expect(vi.getTimerCount()).toBe(0)
+      vi.advanceTimersByTime(86_400_000)
+      keydown({ key: 'g', target: document })
+      expect(callback).toHaveBeenCalledTimes(1)
+    })
+
     it('should complete sequence within timeout', () => {
       const manager = HotkeyManager.getInstance()
       const callback = vi.fn()

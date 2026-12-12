@@ -8,7 +8,6 @@ title: "@tanstack/octane-hotkeys"
 ## Interfaces
 
 - [DefaultHotkeysOptions](interfaces/DefaultHotkeysOptions.md)
-- [HotkeyRegistrationsResult](interfaces/HotkeyRegistrationsResult.md)
 - [HotkeysProviderProps](interfaces/HotkeysProviderProps.md)
 - [OctaneHotkeyRecorder](interfaces/OctaneHotkeyRecorder.md)
 - [UseCustomHotkeysResult](interfaces/UseCustomHotkeysResult.md)

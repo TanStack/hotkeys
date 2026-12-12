@@ -251,6 +251,46 @@ test.describe('native overlays', () => {
     expect(await hk.firedNames()).toEqual([])
   })
 
+  // A Lit component that renders a button and its popover looks like this:
+  // focus stays on the button, so the key event never passes through the
+  // popover.
+  for (const [type, remaining] of [
+    ['auto', []],
+    ['manual', ['escape']],
+  ] as const) {
+    test(`a popover="${type}" beside its focused button in nested shadow roots`, async ({
+      page,
+      harness,
+    }) => {
+      const hk = await harness('<div id="host"></div>')
+      await hk.register('escape', 'Escape')
+      await page.evaluate((popover) => {
+        const outer = document
+          .getElementById('host')!
+          .attachShadow({ mode: 'open' })
+        outer.innerHTML = `<my-button></my-button><div id="menu" popover="${popover}">Menu</div>`
+        const inner = outer
+          .querySelector('my-button')!
+          .attachShadow({ mode: 'open' })
+        inner.innerHTML = '<button>Open</button>'
+        inner.querySelector('button')!.focus()
+        outer.querySelector<HTMLElement>('#menu')!.showPopover()
+      }, type)
+      await page.keyboard.press('Escape')
+      expect(
+        await page.evaluate(() =>
+          document
+            .getElementById('host')!
+            .shadowRoot!.querySelector('#menu')!
+            .matches(':popover-open'),
+        ),
+      ).toBe(type === 'manual')
+      expect(await hk.firedNames()).toEqual(remaining)
+      await page.keyboard.press('Escape')
+      expect(await hk.firedNames()).toEqual([...remaining, 'escape'])
+    })
+  }
+
   test('a manual popover leaves Escape to the hotkey', async ({
     page,
     harness,

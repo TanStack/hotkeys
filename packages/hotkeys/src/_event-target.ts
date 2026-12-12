@@ -344,18 +344,16 @@ export function getEscapeLayers(
   if (layers) return layers
   const focused = getDeepActiveElement(doc)
   // A document search doesn't reach into shadow roots, where component
-  // libraries keep their dialogs. The event's path does, for the layers
-  // that hold focus.
-  const path = event.composedPath().filter(isElement)
+  // libraries keep their dialogs and menus. So also search every open shadow
+  // root around focus, which the event passes through.
+  const roots = [
+    doc,
+    ...event.composedPath().filter((node) => (node as Node).nodeType === 11),
+  ] as Array<ParentNode>
   const query = (selector: string): Array<Element> => {
     // Browsers without popovers reject the selector.
     try {
-      const found = [...doc.querySelectorAll(selector)]
-      return found.concat(
-        path.filter(
-          (element) => element.matches(selector) && !found.includes(element),
-        ),
-      )
+      return roots.flatMap((root) => [...root.querySelectorAll(selector)])
     } catch {
       return []
     }

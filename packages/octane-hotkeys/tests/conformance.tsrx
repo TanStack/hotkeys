@@ -85,8 +85,8 @@ export function KeyLockStateView({ watch }: { watch: LockKey }) @{
 
 export function RegistrationsView({ onValue }: { onValue: (value: Array<HotkeyRegistrationView>) => void }) @{
   const registrations = useHotkeyRegistrations();
-  onValue(registrations.hotkeys);
-  <output data-testid="count">{registrations.hotkeys.length}</output>
+  onValue(registrations);
+  <output data-testid="count">{registrations.length}</output>
 }
 
 export function HintView({ hotkey, options: hintOptions }: { hotkey: RegisterableHotkey | null | undefined; options?: HeldModifierOptions }) @{

@@ -152,9 +152,9 @@ Sequence steps accept strings, objects, or a mix of both (`['G', { key: 'H', shi
 Pass an options object as the second argument to `@hotkey`, or as the fourth argument (or getter) to `HotkeyController`:
 
 ```ts
-// Submit with Enter even while focused inside a text input
-@hotkey('Enter', { ignoreInputs: false })
-submit() {}
+// Toggle once per press, not again and again while the keys are held
+@hotkey('Mod+B', { requireReset: true })
+toggleSidebar() {}
 ```
 
 | Option | Default | Description |

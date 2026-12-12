@@ -108,9 +108,9 @@ Native `<dialog>` and `popover` overlays take `Escape` before any hotkey outside
 2. **Target custom overlays directly.** If you build your own ARIA dialog, pass the overlay element as `target` on its `Escape` hotkey instead of registering a global `Escape`.
 3. **Keep `Escape` out of page sections and sequences.** A named page section with an `Escape` hotkey can steal `Escape` from a library's ARIA dialog, and putting `Escape` in a sequence competes with every overlay on the page.
 4. **Guard global `Escape` when automatic detection cannot see an overlay.** Automatic detection cannot see:
-   - An overlay that lost focus (for example, when the focused button inside it was removed from the DOM and the browser moved focus to `<body>`, or a shadow-DOM popover while its trigger keeps focus)
+   - An overlay that lost focus (for example, when the focused button inside it was removed from the DOM and the browser moved focus to `<body>`, or a click opened a popover in a shadow root in Safari, which doesn't focus the clicked button)
    - An overlay that renders none of the native or ARIA roles above (such as an Alpine `@keydown.escape.window` modal)
-   - An overlay inside a closed shadow root
+   - An overlay inside a closed shadow root, or a popover in another component's shadow root while focus stays outside that component
    - An overlay closed by a `window` capture listener registered before your first hotkey
 
    In those cases, either wrap the overlay in an `exclusive` scope while it is open, or pass `enabled: !isOpen` on your global `Escape` hotkey (keeping `preventDefault: true`, not `'always'`).

@@ -83,7 +83,7 @@ function Layout() @{
   const keys = useHeldKeys()
   const codes = useHeldKeyCodes()
   const shift = useKeyHold('Shift')
-  const { hotkeys: registrations } = useHotkeyRegistrations()
+  const registrations = useHotkeyRegistrations()
   const groups = [
     ...new Set(registrations.map((reg) => reg.options.meta?.group ?? 'Other')),
   ]
@@ -376,7 +376,7 @@ function Sequences() @{
     ],
     { timeout },
   )
-  const sequences = useHotkeyRegistrations().hotkeys.filter(
+  const sequences = useHotkeyRegistrations().filter(
     (reg) => reg.kind === 'sequence',
   )
   <section>

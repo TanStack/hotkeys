@@ -155,8 +155,8 @@ Sequence steps accept strings, objects, or a mix of both (`(array 'G' (hash key=
 Pass options as named arguments to `useHotkey` (or `onHotkey`):
 
 ```hbs
-{{! Submit with Enter even while focused inside a text input }}
-{{useHotkey 'Enter' this.submit ignoreInputs=false}}
+{{! Toggle once per press, not again and again while the keys are held }}
+{{useHotkey 'Mod+B' this.toggleSidebar requireReset=true}}
 ```
 
 | Option | Default | Description |
