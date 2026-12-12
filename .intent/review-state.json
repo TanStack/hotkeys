@@ -67,7 +67,7 @@
       "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md Pitfalls"]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "b83a4fb60beae18438af1d2bdc34f06687348795e104972efa61be34770ce8d0",
+      "fingerprint": "f35484939e87434f1a44f137f1910a581f9c1dbc23c85fa14c17edfc0edb97df",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "475000f686c492f8c638ec27f205d98c5b2d6415bb4e9ec57fc7ee5e81e3baa2",
@@ -77,7 +77,7 @@
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "9faeef79a2f46a743c243ad9c42ed5a1afa4fb5c3860c2bd455552bea1544b08",
         "packages/hotkeys/src/app-hotkeys.ts": "88fd10d3ae8ce075aadfebaccb3b0b60ebcd8bd44a912118460797715e3fc0c6",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
-        "packages/hotkeys/src/hotkey-recorder.ts": "55c0e764812a4dd3907c915939904613fc3b7b66d967e09e5bedb754b143056a",
+        "packages/hotkeys/src/hotkey-recorder.ts": "403be692350074ede3eb29757ee1555d26447442b0497e2a656d7730b85ded92",
         "packages/react-hotkeys/tests/skills/shortcut-settings/fixture.tsx": "ecc6155241ebccca4ef4cd76e8925b3abeec73e9d88e6906bdf70e4c604788aa",
         "packages/react-hotkeys/tests/skills/shortcut-settings/grade.tsx": "c3538737712f00d52a4b6290d078a37f4c4d8881b9ce512f205f9e531b982f5e",
         "packages/react-hotkeys/tests/skills/shortcut-settings/mistakes/full-list-storage.tsx": "1d40680b6046115e8c7c71f474e3487fc953b82220e0f5809b01f39c0ca12206",
@@ -87,25 +87,25 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "7163ed96e6694c745461f0edaf296b353906cfdb868f9c5df7d08ee01a4ba0ea"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "The findAppHotkeyConflicts rule is unchanged; the default platform list now comes from HOTKEY_PLATFORMS with the same three platforms.",
-      "evidence": ["packages/hotkeys/src/constants.ts HOTKEY_PLATFORMS"]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["packages/hotkeys/src/hotkey-recorder.ts"]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "37e578370ded54ef3ff809849c3dc8cdaa32c273e0e0db42c2a23c49468e5085",
+      "fingerprint": "5d41ae8f362823fa6a3cd83a1e6c2893576cd6cffa69ce65767a6f45bb55d1a2",
       "snapshot": {
         "docs/framework/react/guides/choosing-valid-hotkeys.md": "b114f5b5c26cb38fb57b04f0026cbc47fbe1a80b8f1ad063ea6a868f45bb9fb0",
-        "docs/guides/inputs-and-browser-defaults.md": "b8e5506b2f0cf93f3641ce32960c688d5f3c6b6cdf6a9982479953d6b6903dde",
+        "docs/guides/inputs-and-browser-defaults.md": "693be54fe5957e78b04476f297e8a7c29dd174d622f139ab1efd4f454b52899c",
         "docs/guides/key-matching-and-layouts.md": "155b1cb1bd5e61e64b9c8b2508a9df49c1a836b4a8f02f6e3b86ada26d659d50",
         "docs/guides/sensible-defaults.md": "2ca82a5115e6f2b917405ebe0d8fe44be0d3f8b1af4033e855b7785b3d11d565",
-        "docs/guides/ui-libraries-and-overlays.md": "9eab78fce1076257ce8f11d9c3107d92adc91f90ec930774d5c9130309f98edb",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "3b013d3781eac077d830b80d96e4b3ae7d716032f5867ee9481a52df5c4bad3f",
+        "docs/guides/ui-libraries-and-overlays.md": "5e38908ec37b2cf80323eab445220445f3297e3d278e6b6842a091eab9ac6222",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "5febad54ff7c9b686ddb85615aa8441e7eebfb10c2d0d2cb8f4e819f5525ae9b",
         "packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md": "67d2dce81a07adcdaad8c85ad256ef063bfefe0bd81981959445fc8505182def",
         "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "f9dc1edafbf9e7618d9c4e9f4bd41f79341538d138a37fdca144ad726232e073",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "ee1674286ffb04e9799d57acf5bd5603eae58bc5646f37c2f9afb5dd1ee368c1",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
-        "packages/hotkeys/src/hotkey-manager.ts": "d7e5c5498cc2bc74fb78b2df745eb9b9ecaa3106fb6909af71c758ce6401c877",
+        "packages/hotkeys/src/hotkey-manager.ts": "83aab68e0381bab68c2930479f98f1c8ace997217b5f409f2e0909859a659468",
         "packages/hotkeys/src/match.ts": "eab4841eed7a205a2c775aaf2c58fe8671a60554333eaf8d2b1e4ad4070f8d06",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "e02718b02322cfac6d9300f5e9c16f78e4e30fd025d0fd5c7fade00ae2fc019e",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx": "613a833bb6412b600925deb4009d16cfbfe7afa9a5dc0b82d1a39b8da8c0230b",
@@ -117,15 +117,16 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "f911ad74567511bb45696492320cc422f85d35ad58dd61c8b6a85339cd1f17e2",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "db4fef23ca72bab4e93a7210651923b99d8ef2f65eea8679a127bf800f547718"
       },
-      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "updated",
-      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "reason": "The ignoreInputs: false entry now says it takes keys from focused buttons and links, and to use target for Enter in one text box.",
       "evidence": [
-        "Changed: packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+        "docs/guides/inputs-and-browser-defaults.md",
+        "e2e/browser/focus.spec.ts"
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
-      "fingerprint": "b9219ec208687ddf8bc24772c32de9f88813069b005b08592cb0e845db248908",
+      "fingerprint": "6cd24682adfca737eb020f5de995b8e0fbb73befc29388a22c2ed122393f19da",
       "snapshot": {
         "docs/framework/lit/guides/app-hotkeys.md": "fabf73516f7ad85606a6366384a50f7ff2414346f55cab1febe8ccb3abd3fc1e",
         "docs/framework/lit/guides/custom-hotkeys.md": "e9e1271d5b8367d2531c36817be4e87628f02a117759ae122a027bb8a2d9bb59",
@@ -133,14 +134,14 @@
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "c528592de160d99297da60429680bcf7b53fbd65174e4e040df41931fc650aca",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "9bd9074479f713e49acf4352b173f8fdeda2fdfc4b26d4e8ce26969d56e6cc8c",
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "b597a0682f4b4168794cef6a0f3f512649b01cd1796d059e220d73bee58968a4",
-        "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "3ae6eb222ff71822af4d9c32a8b02797f227ce884320f4e528bcd35edb3d37c5",
+        "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "ac4adc738108631eda84558cf6ce6cd4df325132d74d0dac12ac2cbac39ea732",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "c61f0f728f1499ff2be3071d0a1a693de5d475031d76bc674d8ab6eb39a4ed8e",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "42dc8f8ba25660a07819fc7754589246f73d2fa05f4a4deadcde78b5541c13f5"
       },
-      "head": "2968dade6749f70383236b870f50fa2a24a0f1d7",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "The framework skill defers conflict checking to the core app-hotkeys skill. The guide change documents only the core function.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md Pitfalls"]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["packages/lit-hotkeys/src/controllers/hotkey-recorder.ts"]
     },
     "skill:packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": {
       "fingerprint": "85239f2a75c5decd23b49315f53da57121b3908675f686f6e81f952018525948",
@@ -260,9 +261,9 @@
       ]
     },
     "skill:packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": {
-      "fingerprint": "2cfa8bd691c5e315f11c96bc075379e775865faa9d9b97d038aa89f913fdb202",
+      "fingerprint": "eddea88808485162345ad21cb944491d6e1d3ba2fbdb070e9ff9889d358a30fe",
       "snapshot": {
-        "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "3dada2c50690ae2f6ab0343da6e1df6415a367007aa83ccebe99d321bbe4806e",
+        "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "61dc7209dd679187272e0c203368836443e6785b513229740f9508de7a99c252",
         "docs/framework/vue/quick-start.md": "db7dfaed2a234be065f14e4a2b118260bf5be63a3a20ca5a9b74ed49a12022b2",
         "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "e3d70fcdb5390887066a4878867f159c3cdf4f637b83a6080b47fdcd55e4d748",
         "packages/vue-hotkeys/skills/vue-hotkeys/references/app-hotkeys.md": "ce819188202687967b789a1c6a4fc080fcc83780eafd5203706da3a5aa92035c",
@@ -270,18 +271,20 @@
         "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "2239f2835dadbaaf11c9514ac1390d70711dbd4dc8140a4c88e83c8e6c4ea3f9",
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "b89d4a02c1b08fb51999e1b28bec8b911267375eca5cf39c73e04955511a5f17",
         "packages/vue-hotkeys/src/useHotkey.ts": "770587241ffd3c75eb5ac9fcfd71a7ada6a7b25f6e1789e54ebfa13336536f95",
-        "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
-        "packages/vue-hotkeys/src/useHotkeys.ts": "a13098446c305723d0e7fc87ae5d905939bcd5a6710cdd89a1fcfc8acffa3063"
+        "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
+        "packages/vue-hotkeys/src/useHotkeys.ts": "76127ec42ad6c1515ed2fc5ef555d5b2e0853412b9879680e97a230579cdb562"
       },
-      "head": "3c0dc752008de1bfeafa6f3678d09d629b9fce21",
-      "outcome": "updated",
-      "reason": "Addressed factual precision points from PR #358 review without adding bloat.",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
+      "outcome": "no-change",
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
       "evidence": [
-        "Changed: packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md at 3c0dc752008de1bfeafa6f3678d09d629b9fce21"
+        "docs/framework/vue/guides/hotkeys-provider-and-scopes.md",
+        "packages/vue-hotkeys/src/useHotkeyRecorder.ts",
+        "packages/vue-hotkeys/src/useHotkeys.ts"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "c6b6a6bb728b7be722a4cf7a20ffeae201f938f470dfd408a3d4154416fa249d",
+      "fingerprint": "eb5d40730a9491a0d78084263e2dfa55063b6942bd50c47cd1f554ef3c57ac9a",
       "snapshot": {
         "_artifacts/domain_map.yaml": "22fa671dde9a5af5702a892f5699f1888c95d46b1b63ce126a6d5da2bb10572e",
         "_artifacts/skill_spec.md": "81ac44d448eceb1c40f5e42ecd59957c30214ca878a7a6b5116e0310e7cfa414",
@@ -312,12 +315,12 @@
         "docs/framework/solid/quick-start.md": "04ffcb24035cc2139f5ac053e2962944589f01043d3a5d9d8ff3ac8a224bb0b3",
         "docs/framework/svelte/guides/hotkeys-provider-and-scopes.md": "d8ab188a74c838ba04e166a971c9d3214f65ece0f6120b6a24368d1f4ceefcec",
         "docs/framework/svelte/quick-start.md": "f4e266816a868362653c6b74c525c28f360cc94ee8a65c24559b6f5af9ad69ec",
-        "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "3dada2c50690ae2f6ab0343da6e1df6415a367007aa83ccebe99d321bbe4806e",
+        "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "61dc7209dd679187272e0c203368836443e6785b513229740f9508de7a99c252",
         "docs/framework/vue/quick-start.md": "db7dfaed2a234be065f14e4a2b118260bf5be63a3a20ca5a9b74ed49a12022b2",
-        "docs/guides/inputs-and-browser-defaults.md": "b8e5506b2f0cf93f3641ce32960c688d5f3c6b6cdf6a9982479953d6b6903dde",
+        "docs/guides/inputs-and-browser-defaults.md": "693be54fe5957e78b04476f297e8a7c29dd174d622f139ab1efd4f454b52899c",
         "docs/guides/key-matching-and-layouts.md": "155b1cb1bd5e61e64b9c8b2508a9df49c1a836b4a8f02f6e3b86ada26d659d50",
         "docs/guides/sensible-defaults.md": "2ca82a5115e6f2b917405ebe0d8fe44be0d3f8b1af4033e855b7785b3d11d565",
-        "docs/guides/ui-libraries-and-overlays.md": "9eab78fce1076257ce8f11d9c3107d92adc91f90ec930774d5c9130309f98edb",
+        "docs/guides/ui-libraries-and-overlays.md": "5e38908ec37b2cf80323eab445220445f3297e3d278e6b6842a091eab9ac6222",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "2a968e5b498b31d5413fa5ac9157c0ed32267b3d7e4fc02f71ae4cb06deae099",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "29777d04033b7031a070c8020dc483d137d21dbcc73b1de8427bfaf6d7941e47",
         "packages/alpine-hotkeys/src/createAppHotkeys.ts": "4b3745b96bdbf7971347bd930b9525b740abfffbd72dfed556d36cc0cbfa6757",
@@ -345,20 +348,20 @@
         "packages/ember-hotkeys/src/useHotkeys.ts": "963345b3720ddefec8677b9b9d9dfa2b6346e22b32f9f2034d406b43e5c5ccf8",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "79b3e835565c5ca4921814d57dbe8be6968015665d08c79cb8838010586e3742",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "9faeef79a2f46a743c243ad9c42ed5a1afa4fb5c3860c2bd455552bea1544b08",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "3b013d3781eac077d830b80d96e4b3ae7d716032f5867ee9481a52df5c4bad3f",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "5febad54ff7c9b686ddb85615aa8441e7eebfb10c2d0d2cb8f4e819f5525ae9b",
         "packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md": "67d2dce81a07adcdaad8c85ad256ef063bfefe0bd81981959445fc8505182def",
         "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "f9dc1edafbf9e7618d9c4e9f4bd41f79341538d138a37fdca144ad726232e073",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "ee1674286ffb04e9799d57acf5bd5603eae58bc5646f37c2f9afb5dd1ee368c1",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
         "packages/hotkeys/src/app-hotkeys.ts": "88fd10d3ae8ce075aadfebaccb3b0b60ebcd8bd44a912118460797715e3fc0c6",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
-        "packages/hotkeys/src/hotkey-manager.ts": "d7e5c5498cc2bc74fb78b2df745eb9b9ecaa3106fb6909af71c758ce6401c877",
-        "packages/hotkeys/src/hotkey-recorder.ts": "55c0e764812a4dd3907c915939904613fc3b7b66d967e09e5bedb754b143056a",
+        "packages/hotkeys/src/hotkey-manager.ts": "83aab68e0381bab68c2930479f98f1c8ace997217b5f409f2e0909859a659468",
+        "packages/hotkeys/src/hotkey-recorder.ts": "403be692350074ede3eb29757ee1555d26447442b0497e2a656d7730b85ded92",
         "packages/hotkeys/src/match.ts": "eab4841eed7a205a2c775aaf2c58fe8671a60554333eaf8d2b1e4ad4070f8d06",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "c528592de160d99297da60429680bcf7b53fbd65174e4e040df41931fc650aca",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "9bd9074479f713e49acf4352b173f8fdeda2fdfc4b26d4e8ce26969d56e6cc8c",
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "b597a0682f4b4168794cef6a0f3f512649b01cd1796d059e220d73bee58968a4",
-        "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "3ae6eb222ff71822af4d9c32a8b02797f227ce884320f4e528bcd35edb3d37c5",
+        "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "ac4adc738108631eda84558cf6ce6cd4df325132d74d0dac12ac2cbac39ea732",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "c61f0f728f1499ff2be3071d0a1a693de5d475031d76bc674d8ab6eb39a4ed8e",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "42dc8f8ba25660a07819fc7754589246f73d2fa05f4a4deadcde78b5541c13f5",
         "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "88014530970b816f1aeae042dd56a4d64f539517ff661bfef74f781a2e762638",
@@ -417,14 +420,18 @@
         "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "2239f2835dadbaaf11c9514ac1390d70711dbd4dc8140a4c88e83c8e6c4ea3f9",
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "b89d4a02c1b08fb51999e1b28bec8b911267375eca5cf39c73e04955511a5f17",
         "packages/vue-hotkeys/src/useHotkey.ts": "770587241ffd3c75eb5ac9fcfd71a7ada6a7b25f6e1789e54ebfa13336536f95",
-        "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "f9090de677350d72ae3e1732eab11e5b89b5cf00021f2cc5e88d2fe3f2fb743d",
-        "packages/vue-hotkeys/src/useHotkeys.ts": "a13098446c305723d0e7fc87ae5d905939bcd5a6710cdd89a1fcfc8acffa3063"
+        "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
+        "packages/vue-hotkeys/src/useHotkeys.ts": "76127ec42ad6c1515ed2fc5ef555d5b2e0853412b9879680e97a230579cdb562"
       },
-      "head": "94d3cfed962a2596cc0595d6622f7a5a5194cbd9",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "Octane's useHotkeyRegistrations now returns the array, as React and Preact do. The Octane skill names the hook without describing its return value, so no guidance changes.",
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
       "evidence": [
-        "Changed: packages/octane-hotkeys/src/useAppHotkeys.ts at 94d3cfed962a2596cc0595d6622f7a5a5194cbd9"
+        "docs/framework/vue/guides/hotkeys-provider-and-scopes.md",
+        "docs/guides/inputs-and-browser-defaults.md",
+        "docs/guides/ui-libraries-and-overlays.md",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
+        "packages/hotkeys/src/hotkey-manager.ts"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -688,28 +695,24 @@
       ]
     },
     "source:docs/reference/classes/HotkeyManager.md": {
-      "fingerprint": "545a37c3501efeaf036094af0d5e8cddd1b8ca7b97aa04f34f07deb087be7b81",
+      "fingerprint": "34f2c177cd03dab07de1034e1c0ecdddac16caf4b3f7b39390a8e6cbf7c2e45b",
       "snapshot": {
-        "docs/reference/classes/HotkeyManager.md": "84a98a1155d68cf3770a754eb51fe1f9ee45e4bcc7dd6aa3c415eaeefb2784ec"
+        "docs/reference/classes/HotkeyManager.md": "0341160075dfd423acd036bfee02e5bf6f738feb064fccbeff7c8e10ac61cb9e"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
-      "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/reference/classes/HotkeyManager.md"]
     },
     "source:docs/reference/functions/getHotkeyManager.md": {
-      "fingerprint": "533cbeb9d854601541cf00e784a9f7f26486d1238d8502557d255cd67f2c0f03",
+      "fingerprint": "4ed88c72a868b3a449cba5f19c0b8393c574aea790bef8ebbb210f837bcd7f42",
       "snapshot": {
-        "docs/reference/functions/getHotkeyManager.md": "87ee405b6f76b02982bf25a9887f912fecd7d6fde4f43c1c85d9f7ad3a84d7ed"
+        "docs/reference/functions/getHotkeyManager.md": "06b987bcba2cff19841547c4240e9d9bc8d2c43b5bcd93cf1d8e87911ded1cd5"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
-      "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/reference/functions/getHotkeyManager.md"]
     },
     "source:examples/alpine/kitchen-sink/index.html": {
       "fingerprint": "6a5899aad11558b08eada5b886aedaac705a12957d2c414e7b72b9bab7830ecc",
@@ -1151,112 +1154,94 @@
       ]
     },
     "source:docs/framework/alpine/guides/hotkeys.md": {
-      "fingerprint": "5e36e12134eb48edb71bfa92172d74ea1ac63c3cce6ab3a88e6cb412b9f09828",
+      "fingerprint": "4f41ccda49317569c2770ee0311853eb6e7cb23f93e612f9ab85508e62ad3eb0",
       "snapshot": {
-        "docs/framework/alpine/guides/hotkeys.md": "e7a1fea80ecc3b8bd61d7f47e893e1869293d93cd7d4aec2f293a31f7155e024"
+        "docs/framework/alpine/guides/hotkeys.md": "db789420337566f9c5642829b82dbcc01bacf12e22069ee9debe32d8fe43ceb0"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/alpine/guides/hotkeys.md"]
     },
     "source:docs/framework/angular/guides/hotkeys.md": {
-      "fingerprint": "0f9c06e83366365a1578bf5c268c15ddb5f53beb9cf83e4f4bb3d4e7534281e4",
+      "fingerprint": "584b04d300258310d9eda0c1db0f6c9c0c7eb72c71202f50c0b97f441136f1f0",
       "snapshot": {
-        "docs/framework/angular/guides/hotkeys.md": "c2aab3f2032b9d1e75e6bb31cf9ffa4f160dd09df98866f6422792cc6b2f2ec4"
+        "docs/framework/angular/guides/hotkeys.md": "ce2b9153c25e12df2bd6db772971af0a246379d96e8be8354125c4f8f14a32e0"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/angular/guides/hotkeys.md"]
     },
     "source:docs/framework/ember/guides/hotkeys.md": {
-      "fingerprint": "37b7ef6f5aae3a643b6e603200e2912b5b89110842f75129987923bb4579be84",
+      "fingerprint": "f3ba71161c5283295b6d3515386167873affa6b9499c000c76d732e698d1afa2",
       "snapshot": {
-        "docs/framework/ember/guides/hotkeys.md": "de79167f63ef6d96bf26a5f92b39e4c3aaff1eadec67c44ddbd5003c81fac4df"
+        "docs/framework/ember/guides/hotkeys.md": "6784e8df465ac5f4628189b6997ff85c915835b9416a128adb3fb3f08a90d9f2"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/ember/guides/hotkeys.md"]
     },
     "source:docs/framework/lit/guides/hotkeys.md": {
-      "fingerprint": "5989f6fc582d0ad513c4c67cb7c7c3e607fa4c9b39ad840393607b93cfdb0380",
+      "fingerprint": "18e776ac355829bc7f5d4ccfc8afc6e1eb5c55ca050994a47bed2c33446df9b3",
       "snapshot": {
-        "docs/framework/lit/guides/hotkeys.md": "ed7d8bc7023446b474a670704482cbb8ebecae622334f2ff70e04bed7637d49d"
+        "docs/framework/lit/guides/hotkeys.md": "b765dfed0a3b2d0471baf2c40449cb7c6856834431e76ba83c1a5bc3d21b6fc8"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/lit/guides/hotkeys.md"]
     },
     "source:docs/framework/octane/guides/hotkeys.md": {
-      "fingerprint": "d3f77312bd0aeeb9b3ed2814aaa1a45ca272f423fbbcb502ecf35b1c6ea8d8a5",
+      "fingerprint": "813ce63b62411a359b154939142751b72bab2f1062a74d17b655e39ac7a74718",
       "snapshot": {
-        "docs/framework/octane/guides/hotkeys.md": "9f191cf27af5d164d98fe0cd098d504aff0631d6a4cd2d26ebddf9230fe1fee0"
+        "docs/framework/octane/guides/hotkeys.md": "e51ba72ba47a61cfcb7399e5f6257eb2f64a720a5a4c1cd7e09e535b37162970"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/octane/guides/hotkeys.md"]
     },
     "source:docs/framework/preact/guides/hotkeys.md": {
-      "fingerprint": "e9e345f2899373d773a99788487f1e70c34ab595700604f4d4112215dde86222",
+      "fingerprint": "380487987b2ea7875b47213860a974fdc998776680053bcaa1bdeb8c594c833c",
       "snapshot": {
-        "docs/framework/preact/guides/hotkeys.md": "edbfec68abea72e758622f5d66cd342b27708bbc091bd163f47807f060fb8298"
+        "docs/framework/preact/guides/hotkeys.md": "5335cd057fbf0f0138e043643fe98627f49b2a5da5c963a0ba3742eeac04e1ff"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/preact/guides/hotkeys.md"]
     },
     "source:docs/framework/solid/guides/hotkeys.md": {
-      "fingerprint": "33ddef8e93fe34baed262efbd661b07f5ad4f9a622c6814a8d5248b24cfc750b",
+      "fingerprint": "03cd00a0c83a42dd59614727c7dc7a1e6902ef80faab77433080d9dcabb401eb",
       "snapshot": {
-        "docs/framework/solid/guides/hotkeys.md": "d251d037353c4e809b95ae80ca53c01fe53949f509272c1e1571c4f9e2254adb"
+        "docs/framework/solid/guides/hotkeys.md": "f9caee5e3c1b3ccfccac11ab233f8a97c66e76e687ce9afcf18469c44de512af"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/solid/guides/hotkeys.md"]
     },
     "source:docs/framework/svelte/guides/hotkeys.md": {
-      "fingerprint": "75ed2d6ff5766479553fb497489d3d79328d3bbc3b9d29fdded42ebfa0684751",
+      "fingerprint": "735d9fe1152eda28528f073953009f4daa498c523bb63ebbee2904deea2e0586",
       "snapshot": {
-        "docs/framework/svelte/guides/hotkeys.md": "d509bf9e81c6c9a62f2581a8f75c0cbcf81bb2f815917c805b09f40c06342e94"
+        "docs/framework/svelte/guides/hotkeys.md": "997dac81474491221e26ece33d8372f7c307025bbf8ffbbab9a6cbbf23ee68f6"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/svelte/guides/hotkeys.md"]
     },
     "source:docs/framework/vue/guides/hotkeys.md": {
-      "fingerprint": "6f003713942577951cdd514ff9ebbaa6c512662ad9f42ca5bd0dd7f55cacff96",
+      "fingerprint": "aab334711038dee214abd35d8a63dcf90eb6c6ef4cb1f8b6f66264131c9b60c3",
       "snapshot": {
-        "docs/framework/vue/guides/hotkeys.md": "8109d2dadfa0ae6ab0223848435f6881d883212b7e37bb652363cd29cf18bfae"
+        "docs/framework/vue/guides/hotkeys.md": "b3f623758f7aec254c322db36a73db28364b616298e2e5713753c37aa0d8b7d1"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/vue/guides/hotkeys.md"]
     },
     "source:docs/reference/functions/toHotkeyRegistrationView.md": {
       "fingerprint": "0dfe7605b28e34a30a5b07a98df6b9a50f8641fb4fc193e66a3192cd19a580fc",
@@ -2688,16 +2673,14 @@
       ]
     },
     "source:packages/hotkeys/src/_event-target.ts": {
-      "fingerprint": "358890ddbc6fdd21059c20b121051227e2cecd6ea1f1bda6040b0efe9453547d",
+      "fingerprint": "c8de01e0a358c11195724f3b6cf7963af3ccc266313d9a77f97c5f8bc4e7b16c",
       "snapshot": {
-        "packages/hotkeys/src/_event-target.ts": "3092b6b0807042f8c0c1dceea455980d301557263f336d078ad0c2e6d7f99b04"
+        "packages/hotkeys/src/_event-target.ts": "c41180f563b8c47e6a7178ee3c198a57bad9b8d372112c3f342e47c4d4021e53"
       },
-      "head": "1158bb1a4329b65c5fdb305cd795a62d7baeffce",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "targetHasFocus now calls the existing isInside check in place of its own copy of the same loop. No exported behavior changes, so no skill guidance is affected.",
-      "evidence": [
-        "git diff of packages/hotkeys/src/_event-target.ts on 1158bb1a. pnpm test:pr passed; 2,238 unit tests in packages/hotkeys passed; pnpm test:e2e passed 333 checks; pnpm test:e2e:adapters passed 345 checks, 6 of them the new overlays spec in Chromium, Firefox and WebKit."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["packages/hotkeys/src/_event-target.ts"]
     },
     "source:docs/config.json": {
       "fingerprint": "006681cb2af251583ee4d465b49146b2f0f70bfa4406799c82b277fd6bc66894",
@@ -4060,13 +4043,13 @@
       ]
     },
     "source:docs/framework/lit/reference/classes/HotkeyRecorderController.md": {
-      "fingerprint": "3f19217b41b6d165014f90cb69eecf990b6ef4d0eb7f44c73cde9ef1023d85be",
+      "fingerprint": "3cf0f04ac24e29b524579b20a4b0336440de7fe860e303882697016a4f1b7a26",
       "snapshot": {
-        "docs/framework/lit/reference/classes/HotkeyRecorderController.md": "c1d481805be4ad80d64645d4cf4ce822ca8bdcf31aeb5eb6f00b51e83fdcbb47"
+        "docs/framework/lit/reference/classes/HotkeyRecorderController.md": "2beede446168147cc3fc6f73cb4a49b0b23f9d03f77978531b3a53f5588f6383"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
       "evidence": [
         "docs/framework/lit/reference/classes/HotkeyRecorderController.md"
       ]
@@ -4340,14 +4323,14 @@
       ]
     },
     "source:docs/reference/classes/HotkeyRecorder.md": {
-      "fingerprint": "4782d079980dedb33824be83d8aa62405dd0cd47648dc29a3204e7a41d31d11e",
+      "fingerprint": "cb38b3de7e008aa3a880a8324e4a533a7af4259e9f7d061ad5305559c3fe658d",
       "snapshot": {
-        "docs/reference/classes/HotkeyRecorder.md": "2342d67536f1847184382158031c975b050e85f2afa1467581edd8eaa3fc37f8"
+        "docs/reference/classes/HotkeyRecorder.md": "1e4e4d6bde327a1dfb065a38a111790e6c16f0a0783e2ee143ecbcdee7411187"
       },
-      "head": "f026c8ab12658715ab51ace277262ea6e38eddc2",
-      "outcome": "out-of-scope",
-      "reason": "Generated reference docs, sidebar config, unit tests, or e2e specs for the Shift-with-symbol type rule, the SymbolKey rename, the recorder change, and formatForDisplay(\"Mod\"); no skill guidance depends on them.",
-      "evidence": ["No skill references this file"]
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
+      "outcome": "no-change",
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/reference/classes/HotkeyRecorder.md"]
     },
     "source:packages/hotkeys/tests/hotkey-recorder-ssr.test.ts": {
       "fingerprint": "394b648ffc52be332ca1ab001ee62311b653f8162c126029f9856e8728ebdbc4",
@@ -4375,16 +4358,14 @@
       ]
     },
     "source:e2e/browser/focus.spec.ts": {
-      "fingerprint": "cf7515424fd4ecccd92208ac31e43005207b2dca9691835f43d7d84157451490",
+      "fingerprint": "753c3839fd9af53c5e012f6349f57b472b25dc0bf8e3f4fe0301460524acbf1b",
       "snapshot": {
-        "e2e/browser/focus.spec.ts": "b76de2dc69c752fb7891d0706c8339fe0cfdb556669a8a699740f23b9dd1d88e"
+        "e2e/browser/focus.spec.ts": "af292257f775b6d322bc72c023941a4872771474855a85ead2aa1f268e599ed6"
       },
-      "head": "75b6c798a9a07d3f902d5899b5536220ea30ceec",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "Docs, tests, and the ignoreInputs auto resolution for function and media keys; the core skill covers the rule.",
-      "evidence": [
-        "hotkeys-core SKILL.md defaults row updated in the same change"
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["e2e/browser/focus.spec.ts"]
     },
     "source:packages/hotkeys/tests/input-detection.test.ts": {
       "fingerprint": "391c24c5dfdac3431d64ccfefcaeef67527d84734537256f5bfd394b2598b893",
@@ -6874,14 +6855,14 @@
       ]
     },
     "source:packages/hotkeys/tests/sequence-manager.test.ts": {
-      "fingerprint": "ce1b418a784155a68b554bf020aab89d3e938e60701eb6ae835fd72f20d44320",
+      "fingerprint": "9f65c1bf73ca99c0fe72c1c6ed998042c58b21aac1e4e5decc06172dccd9ec08",
       "snapshot": {
-        "packages/hotkeys/tests/sequence-manager.test.ts": "ef5067864a9fc6b718c076cd6c2ba2213f124f593b256c4f6df8913533ec841b"
+        "packages/hotkeys/tests/sequence-manager.test.ts": "ae85946abf80d2f8c132648673f92b32d274034031739dbcbc5aac21c72e4d14"
       },
-      "head": "1a7f595fd145e732f18293cbf39856b7f8f27017",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "Dispatch and sequence fixes, replace removal, and guide updates; no skill guidance changes.",
-      "evidence": ["Core, adapter and e2e suites; battery 159/159"]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["packages/hotkeys/tests/sequence-manager.test.ts"]
     },
     "source:docs/framework/angular/reference/functions/injectHotkey.md": {
       "fingerprint": "a95292eb5bc206d2910ad3c6e09b6a4fba0bf250aa91fcee01c998d398299fc3",
@@ -7952,13 +7933,13 @@
       "evidence": ["packages/lit-hotkeys/tests/fixtures/decorated.ts"]
     },
     "source:packages/lit-hotkeys/tests/lifecycle.test.ts": {
-      "fingerprint": "5ea7915fbac92eaa321bb7eb28d9506e39a937a0ec32e9c13ab0aff516e36e78",
+      "fingerprint": "ce076407c0b55d486a6d86d4f814760392222705516d76a574cdc34ad399422f",
       "snapshot": {
-        "packages/lit-hotkeys/tests/lifecycle.test.ts": "c4715f69d3b5963efdf4ce208e120ffd595ae82819bd7c9d4e2c2432c40890b8"
+        "packages/lit-hotkeys/tests/lifecycle.test.ts": "a37446da8c7525a0b9fe596dea2f58646fc792ef342f38ae729c79def055be51"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
       "evidence": ["packages/lit-hotkeys/tests/lifecycle.test.ts"]
     },
     "source:packages/octane-hotkeys/tests/custom-hooks.test.ts": {
@@ -8085,23 +8066,23 @@
       "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
     },
     "source:packages/vue-hotkeys/src/_useLive.ts": {
-      "fingerprint": "90a824fed7a72e361fd984e1128b8ff0f70823dc6736a458335ffb5cfe5b4836",
+      "fingerprint": "07c77fff1e6c58d98c2f3bb3c91234edda1c71eaf954838d27d27855747f5fde",
       "snapshot": {
-        "packages/vue-hotkeys/src/_useLive.ts": "b2c7fda990df6dd077152263ec580e3da6d4c3ba9c34ae072cb9479e2df18b51"
+        "packages/vue-hotkeys/src/_useLive.ts": "8da3451f0c5c25c8ecebb61f98c8ee47e60208b825f623163d9e79476ed93e2c"
       },
-      "head": "e56edd6b54a755f8bc9a34243d3a497c56560840",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "Covered by the skill reviews for the affected adapters in this PR.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["packages/vue-hotkeys/src/_useLive.ts"]
     },
     "source:packages/vue-hotkeys/tests/keep-alive.test.ts": {
-      "fingerprint": "878ce9af26849fa97d96ac60186cdef7863e39bb7aefa72dbcd798e2f76ced59",
+      "fingerprint": "d2ab42f37087f2d20399942eb90afec49f964389ac9fb03b9e9fdcb215518ab5",
       "snapshot": {
-        "packages/vue-hotkeys/tests/keep-alive.test.ts": "9b2fb0850a35b1eb2a5bd10b5259a8f4165cac34a378deb11f2a5fb15bab01e9"
+        "packages/vue-hotkeys/tests/keep-alive.test.ts": "0ee12cad74e9561c5c9c7f73c34c7e7abc5a24fb21c2ef594e22d4c9f3a52ef2"
       },
-      "head": "94358d54fd72a38952b6fb68560b48043a3f8277",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "Tests for the recorder's new default and the conflict check context. Skills don't describe the test suites.",
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
       "evidence": ["packages/vue-hotkeys/tests/keep-alive.test.ts"]
     },
     "source:packages/alpine-hotkeys/src/createHotkeys.ts": {
@@ -11815,14 +11796,14 @@
       ]
     },
     "source:e2e/browser/native-overlays.spec.ts": {
-      "fingerprint": "caa6ab54a1cd2dcdfef485e2b25649c280b7dbe022a6f67de67287b5e17857a1",
+      "fingerprint": "bf32836dd3882924834e89214cfbc8a46809f491ea90b2c4f87572e80a94c725",
       "snapshot": {
-        "e2e/browser/native-overlays.spec.ts": "5e17a4577ed311c55d1739a253f1b64134a0b3b1ca1a53747ed21429c2c9be69"
+        "e2e/browser/native-overlays.spec.ts": "4517a43439f9019196589601849c8a217d92733194c1ab7071b1cc0b52b4fdd0"
       },
-      "head": "dde7a29dd668cd9af190d7b11751b36ba62f8805",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "A <dialog> element is judged only by native closing rules, whatever its role. Covered by the core skill.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["e2e/browser/native-overlays.spec.ts"]
     },
     "source:docs/reference/functions/hasNonModifierKey.md": {
       "fingerprint": "ea7a161968327f39e92c2180ed6304b0bd5994e859a8e11cd5dceeeafefdfd24",
@@ -19004,13 +18985,13 @@
       ]
     },
     "source:packages/hotkeys/tests/hotkey-recorder-steps.test.ts": {
-      "fingerprint": "1e1a1231d15c6803cbeccfb2f85feb5b2fcbacf6e5e47d90e941713d074b6087",
+      "fingerprint": "cfa83c4f21c3722a1ec4c8836a66ac8fe03a575a968443cf856f5f2732bfc19c",
       "snapshot": {
-        "packages/hotkeys/tests/hotkey-recorder-steps.test.ts": "4f71090d6d9b5fb00e531a5d917ab99a87ac4ca9b0186c8bfe218803e0411526"
+        "packages/hotkeys/tests/hotkey-recorder-steps.test.ts": "b1d8975e55e33379aac3206d47cd9fa7905dba9211e982f1c3de54e8aa40bec2"
       },
-      "head": "94358d54fd72a38952b6fb68560b48043a3f8277",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "Tests for the recorder's new default and the conflict check context. Skills don't describe the test suites.",
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
       "evidence": ["packages/hotkeys/tests/hotkey-recorder-steps.test.ts"]
     },
     "source:packages/hotkeys/tests/hotkey-recorder.test.ts": {
@@ -30731,16 +30712,14 @@
       ]
     },
     "source:docs/framework/react/guides/hotkeys.md": {
-      "fingerprint": "ff8745e2f2eeef73e7b3f56db956a510152177cb1a34c4cc73899a3665bfeb2a",
+      "fingerprint": "1f18bfd076fe8c3c9b8a7e340fcb84e8a17a28bca9c4dc6a12372627fbb01d77",
       "snapshot": {
-        "docs/framework/react/guides/hotkeys.md": "9240778baba1bdb3d54dda28359869fe9f74daf89af2f2ecb2d05fe5e008a1cb"
+        "docs/framework/react/guides/hotkeys.md": "8b6887403b2cad3d2e69cac57214aa1f98f37a9ae509e981bd38f0bcdda239eb"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
-      "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
-      ]
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["docs/framework/react/guides/hotkeys.md"]
     },
     "source:docs/framework/react/guides/sequences.md": {
       "fingerprint": "cae4b2bfc9330da2991a470a6326a01753fcdf259ad0f7c6cf043f48253e2a10",
@@ -30863,6 +30842,16 @@
       "evidence": [
         "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
       ]
+    },
+    "source:packages/vue-hotkeys/tests/suspense.test.ts": {
+      "fingerprint": "4909f50323f4bede0e3b5ddfffb9716a39caaca567fddbf22b59dfefa726be14",
+      "snapshot": {
+        "packages/vue-hotkeys/tests/suspense.test.ts": "7a36f99de76566ee5427071541fed085d1c2afbb3dca0a1305fd221ec8d229a2"
+      },
+      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
+      "outcome": "no-change",
+      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "evidence": ["packages/vue-hotkeys/tests/suspense.test.ts"]
     }
   }
 }
