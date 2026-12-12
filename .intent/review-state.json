@@ -261,7 +261,7 @@
       ]
     },
     "skill:packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": {
-      "fingerprint": "eddea88808485162345ad21cb944491d6e1d3ba2fbdb070e9ff9889d358a30fe",
+      "fingerprint": "78413478000a7a6eb1ecc359df04eaf96b85f491c40facd0e3b7db52de2f3684",
       "snapshot": {
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "61dc7209dd679187272e0c203368836443e6785b513229740f9508de7a99c252",
         "docs/framework/vue/quick-start.md": "db7dfaed2a234be065f14e4a2b118260bf5be63a3a20ca5a9b74ed49a12022b2",
@@ -272,19 +272,17 @@
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "b89d4a02c1b08fb51999e1b28bec8b911267375eca5cf39c73e04955511a5f17",
         "packages/vue-hotkeys/src/useHotkey.ts": "770587241ffd3c75eb5ac9fcfd71a7ada6a7b25f6e1789e54ebfa13336536f95",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
-        "packages/vue-hotkeys/src/useHotkeys.ts": "76127ec42ad6c1515ed2fc5ef555d5b2e0853412b9879680e97a230579cdb562"
+        "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
+      "head": "566920284039ca9c45a5c5135910ab7471ca4827",
       "outcome": "no-change",
-      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "reason": "useHotkeys creates its watcher in the calling effect scope after mount. No API or documented usage changes.",
       "evidence": [
-        "docs/framework/vue/guides/hotkeys-provider-and-scopes.md",
-        "packages/vue-hotkeys/src/useHotkeyRecorder.ts",
-        "packages/vue-hotkeys/src/useHotkeys.ts"
+        "Changed: packages/vue-hotkeys/src/useHotkeys.ts at 566920284039ca9c45a5c5135910ab7471ca4827"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "eb5d40730a9491a0d78084263e2dfa55063b6942bd50c47cd1f554ef3c57ac9a",
+      "fingerprint": "c25c25a8c3416045ef19620d1ed754f38420c13234c37344a398fbaad6132149",
       "snapshot": {
         "_artifacts/domain_map.yaml": "22fa671dde9a5af5702a892f5699f1888c95d46b1b63ce126a6d5da2bb10572e",
         "_artifacts/skill_spec.md": "81ac44d448eceb1c40f5e42ecd59957c30214ca878a7a6b5116e0310e7cfa414",
@@ -421,17 +419,13 @@
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "b89d4a02c1b08fb51999e1b28bec8b911267375eca5cf39c73e04955511a5f17",
         "packages/vue-hotkeys/src/useHotkey.ts": "770587241ffd3c75eb5ac9fcfd71a7ada6a7b25f6e1789e54ebfa13336536f95",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
-        "packages/vue-hotkeys/src/useHotkeys.ts": "76127ec42ad6c1515ed2fc5ef555d5b2e0853412b9879680e97a230579cdb562"
+        "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
+      "head": "566920284039ca9c45a5c5135910ab7471ca4827",
       "outcome": "no-change",
-      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "reason": "useHotkeys creates its watcher in the calling effect scope after mount. No API or documented usage changes.",
       "evidence": [
-        "docs/framework/vue/guides/hotkeys-provider-and-scopes.md",
-        "docs/guides/inputs-and-browser-defaults.md",
-        "docs/guides/ui-libraries-and-overlays.md",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
-        "packages/hotkeys/src/hotkey-manager.ts"
+        "Changed: packages/vue-hotkeys/src/useHotkeys.ts at 566920284039ca9c45a5c5135910ab7471ca4827"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -30844,14 +30838,16 @@
       ]
     },
     "source:packages/vue-hotkeys/tests/suspense.test.ts": {
-      "fingerprint": "4909f50323f4bede0e3b5ddfffb9716a39caaca567fddbf22b59dfefa726be14",
+      "fingerprint": "b46cdca4df4ffdb517d24028aaeee1f5058c6b2d55cd23bcff644dfb089e99f7",
       "snapshot": {
-        "packages/vue-hotkeys/tests/suspense.test.ts": "7a36f99de76566ee5427071541fed085d1c2afbb3dca0a1305fd221ec8d229a2"
+        "packages/vue-hotkeys/tests/suspense.test.ts": "5a1b5fbd17053afdc32abb30a87965c97abdac1b15f3c4825b09c38cfc33733d"
       },
-      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
+      "head": "566920284039ca9c45a5c5135910ab7471ca4827",
       "outcome": "no-change",
-      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
-      "evidence": ["packages/vue-hotkeys/tests/suspense.test.ts"]
+      "reason": "useHotkeys creates its watcher in the calling effect scope after mount. No API or documented usage changes.",
+      "evidence": [
+        "Changed: packages/vue-hotkeys/tests/suspense.test.ts at 566920284039ca9c45a5c5135910ab7471ca4827"
+      ]
     }
   }
 }
