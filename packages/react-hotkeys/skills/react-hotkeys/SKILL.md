@@ -36,15 +36,42 @@ Find the public export in `node_modules/@tanstack/react-hotkeys/dist/index.d.ts`
 
 - **Registration:** `useHotkey`, `useHotkeys`, `defineHotkey` for standalone array items.
 - **Context:** `HotkeysProvider`, `AppHotkeysProvider`, `useHotkeysContext`, `useDefaultHotkeysOptions`.
-- **Labels:** Both hooks take zero arguments. Call `const display = useFormatForDisplay()` and `const aria = useFormatForAria()`, then `display(binding)` and `aria(binding)`. For separate physical keycaps use `display(binding, { layoutMap, parts: true })` when the app supplies a map. `useKeyboardLayout()` exposes the detected layout when available.
+- **Labels and layout:** `useFormatForDisplay`, `useFormatForAria`, `useKeyboardLayout`.
 - **Catalog and recording:** `useAppHotkeys`, `useAppHotkeyList`, `useCustomHotkeys`, `useHotkeyRecorder`. Read IDs, metadata and bindings from `item.appHotkey` on each `useAppHotkeyList()` row. For settings, palettes and cheat sheets load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in React](references/app-hotkeys.md).
 - **Live state:** `useHotkeyRegistrations`, `useHotkeyScopesState`, `useHotkeyHint`, `useKeyHold`, `useHeldKeys`, `useHeldKeyCodes`, `useKeyLockState` for lock keys.
 
 Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
 
-## Shortcut registration
+## Register and Display keyboard shortcuts
 
 Import hooks and core helpers from `@tanstack/react-hotkeys`. Use `useHotkey` in the owning component. Basic registration needs no provider, effect or dependency array. Hooks read the latest callback and options.
+
+Use the React formatters for shortcut labels so they follow the provider's platform and the user's keyboard layout. Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
+
+```tsx
+import {
+  useFormatForAria,
+  useFormatForDisplay,
+  useHotkey,
+  type HotkeyChord,
+} from '@tanstack/react-hotkeys'
+
+const binding: HotkeyChord = 'Mod+S'
+
+export function SaveButton({ save }: { save: () => void }) {
+  const formatForDisplay = useFormatForDisplay()
+  const formatForAria = useFormatForAria()
+  useHotkey(binding, save)
+
+  return (
+    <button type="button" onClick={save} aria-keyshortcuts={formatForAria(binding)}>
+      Save <kbd>{formatForDisplay(binding)}</kbd>
+    </button>
+  )
+}
+```
+
+For separate physical keycaps, map over the strings returned by `formatForDisplay(binding, { layoutMap, parts: true })`. Use the app's `layoutMap` if supplied. `useKeyboardLayout()` exposes the detected layout when available.
 
 ## Element refs, dialog scopes and event handling
 

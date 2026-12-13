@@ -215,11 +215,11 @@
       ]
     },
     "skill:packages/react-hotkeys/skills/react-hotkeys/SKILL.md": {
-      "fingerprint": "3f006de1042f5d83824461f48560cb7bf1fad78dcfe328e8f09d4337db61731f",
+      "fingerprint": "929f65b6cfd5d53cc037e86e65ca3b6f192bafeab34380c5797d96ba3cb9e4f7",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "7a1f511c5c6e67ed1d40b050dcf333af3bee896bb297f58d3c90ce866908c53b",
         "docs/framework/react/quick-start.md": "45686c7c29713c498ba3df8f2e86e8681373048ed9a476b27a165864bb92194d",
-        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "5a246ddef5546e573757ac688b6051ca69b83e63b08d019dcd562c9d9d6194f8",
+        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "15b5e28c632fcfb50804fb31f827c53e175562988f7b1160bfeaa4020769e938",
         "packages/react-hotkeys/skills/react-hotkeys/references/app-hotkeys.md": "7c70027e0b92f1f8bfc3fcdda7288955c13400f482f35fe5bee4969dc0561a89",
         "packages/react-hotkeys/src/AppHotkeysProvider.tsx": "b75dd646421fc7f5f5fa868607aa342aeb0b55c109c1adc666d78d968b1fad1a",
         "packages/react-hotkeys/src/HotkeysProvider.tsx": "bfda856a1989c68b42f6c44b3763d02cd2284e13f1189ee803e08957433f1896",
@@ -244,15 +244,13 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "8f9af1b0c01df5651f8d52472f123c9eebde810e211625760a3aeff29ed7c915"
       },
-      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
-      "outcome": "no-change",
-      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
+      "head": "168bb369d474dd7fe883932a6c8497067d369b9f",
+      "outcome": "updated",
+      "reason": "The React registration example now shares one typed HotkeyChord between useHotkey, the visible keyboard label and optional ARIA metadata.",
       "evidence": [
         "packages/react-hotkeys/skills/react-hotkeys/SKILL.md",
-        "packages/hotkeys/src/app-hotkeys.ts",
-        "packages/hotkeys/src/key-state-tracker.ts",
-        "packages/hotkeys/src/hotkey-manager.ts",
-        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
+        "Extracted the TSX example and type-checked against the built package. A temporary React test confirmed Ctrl+S and click invoke Save, the keycap shows Ctrl+S and aria-keyshortcuts is Control+S.",
+        "14 playground tests passed. No new model trial for the React example."
       ]
     },
     "skill:packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": {
@@ -329,7 +327,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "eab1c48654ee9cd01837b78eb311d70bb0c12697e3bd1f5b9a7650a7313dc243",
+      "fingerprint": "61511e986c58665fcb06d016d86b203e2c5612990af7b4619342202be234deaa",
       "snapshot": {
         "_artifacts/domain_map.yaml": "19ea427692ea303d85bdf61a8d6d754c69d3f4c065f2434ba32f93c7ff2a275d",
         "_artifacts/skill_spec.md": "971fc98546beabec667b4e0dc183d48bb26108de650a3dce764b20570906b311",
@@ -421,7 +419,7 @@
         "packages/preact-hotkeys/src/useAppHotkeys.ts": "9a39eb92678089fde6154958b4b1737897f4a433a16bedb1db4b7768ca20b11f",
         "packages/preact-hotkeys/src/useHotkey.ts": "42f350897efec58e3b0132b9bea72cfb8d2bd63cd221481ece19c82bce9c6340",
         "packages/preact-hotkeys/src/useHotkeys.ts": "4183155a0fff6dec8429ea3e7384c816a38315ae87c307e57fe2d5426eace515",
-        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "5a246ddef5546e573757ac688b6051ca69b83e63b08d019dcd562c9d9d6194f8",
+        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "15b5e28c632fcfb50804fb31f827c53e175562988f7b1160bfeaa4020769e938",
         "packages/react-hotkeys/skills/react-hotkeys/references/app-hotkeys.md": "7c70027e0b92f1f8bfc3fcdda7288955c13400f482f35fe5bee4969dc0561a89",
         "packages/react-hotkeys/src/AppHotkeysProvider.tsx": "b75dd646421fc7f5f5fa868607aa342aeb0b55c109c1adc666d78d968b1fad1a",
         "packages/react-hotkeys/src/HotkeysProvider.tsx": "bfda856a1989c68b42f6c44b3763d02cd2284e13f1189ee803e08957433f1896",
@@ -468,14 +466,14 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
         "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "head": "168bb369d474dd7fe883932a6c8497067d369b9f",
       "outcome": "no-change",
-      "reason": "The Escape exception is already covered by scopes and overlays. The same tasks, references and prerequisites apply. Catalog order and getter details stay in JSDoc.",
+      "reason": "The existing React registration and formatting tasks cover this inline example. No task, prerequisite, reference or description changed.",
       "evidence": [
         "_artifacts/domain_map.yaml",
-        "_artifacts/skill_tree.yaml",
         "_artifacts/skill_spec.md",
-        "intent maintainer sync found no metadata changes."
+        "_artifacts/skill_tree.yaml",
+        "intent maintainer sync found no changes."
       ]
     },
     "source:.changeset/intent-skills.md": {
