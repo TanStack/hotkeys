@@ -40,6 +40,7 @@ skills:
       - TanStack/hotkeys:packages/react-hotkeys/tests/skills/editor-shortcuts/**
     references:
       - references/choosing-hotkeys.md
+      - references/inputs-and-browser-defaults.md
       - references/scopes-and-overlays.md
       - references/display-and-accessibility.md
       - references/testing.md
@@ -80,10 +81,11 @@ skills:
     package: packages/react-hotkeys
     path: skills/react-hotkeys/SKILL.md
     description: >-
-      For React features that respond to key presses or show keyboard shortcuts
-      in UI or aria, including command palettes, shortcut hints on buttons,
-      dialog controls, held keys, and rebinding. Use this skill when considering
-      adding event listeners for keydown or keyup.
+      For React keyboard shortcuts, keydown or keyup listeners, and shortcut
+      labels in the UI or ARIA attributes. Includes command palettes and cheat
+      sheets built from mounted registrations, button hints, dialog controls,
+      held keys, and rebinding. Use this skill when considering adding event
+      listeners for keydown or keyup in React.
     sources:
       - src/useHotkey.ts
       - src/useHotkeys.ts

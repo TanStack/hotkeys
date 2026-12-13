@@ -60,10 +60,9 @@ Chords repeat by default. Use `requireReset: true` for a toggle that should fire
 
 ## Input handling and browser defaults
 
-Usually omit `ignoreInputs`. Its default is `'auto'`. Text fields and editable content keep typing keys. Controls keep their reserved keys, such as Enter and Space on a button. Other shortcuts can still run there. Avoid blanket checks for interactive elements.
+Omit `ignoreInputs` to keep `'auto'`. Typing keys stay in text fields, and focused controls keep their own keys. `Mod+K` already works while typing. Use `ignoreInputs: true` on app undo to preserve native text undo. Target a specific field for Enter.
 
-- Mod chords, Escape and function keys already work while typing. Set `ignoreInputs: true` on individual editing chords such as `Mod+Z` to preserve native undo. Target a specific input to handle its own keys. Reserve `false` for intentionally overriding controls everywhere.
-- A match normally prevents the browser action and stops propagation. Use `preventDefault: 'always'` only when a disabled or suspended chord must still block the browser. Use `ignoreDefaultPrevented: true` when a widget consumes an event before it bubbles to the hotkey.
+For sequences, focused controls, `ignoreInputs: false`, `preventDefault` and propagation, read [Input handling and browser defaults](references/inputs-and-browser-defaults.md).
 
 ## Shortcut labels and accessibility
 

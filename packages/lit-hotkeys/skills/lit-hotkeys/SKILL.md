@@ -32,7 +32,7 @@ Use TanStack Lit Hotkeys for keyboard shortcuts and keydown or keyup handlers. I
 
 Find the public export in `node_modules/@tanstack/lit-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `controllers/hotkey.d.ts`. For decorators read `decorators/hotkey.d.ts`.
 
-Lit has no provider component and no plural registration API. Every controller registers itself on `host` and exposes `dispose()`.
+Lit has no provider component. Every controller registers itself on `host` and exposes `dispose()`.
 
 - **Registration:** `@hotkey(hotkey, options?)` (static class-level options), `new HotkeyController(host, hotkey, callback, options?)` (reactive options function).
 - **Scopes & app startup:** `getHotkeyManager().activateScope(scope, options?)` (returns release function), `provideAppHotkeys(appHotkeys, options?)` (call once at startup).
@@ -44,7 +44,15 @@ Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `igno
 
 ## Register and Display keyboard shortcuts
 
-Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`. Create the controllers once per element. Use `ifDefined` to omit an unavailable ARIA value.
+Create the controllers once per element.
+
+- String `new HotkeyController(this, 'Mod+S', save)`
+- Raw object (`RawHotkeyChord`) `new HotkeyController(this, { key: 'S', mod: true }, save)`
+- Platform override `new HotkeyController(this, { default: 'Mod+Y', mac: 'Mod+Shift+Z' }, redo)`
+- One action, two keys `new HotkeyController(this, { default: 'Space', alternates: ['K'] }, togglePlay)`
+- For multiple actions, create one `HotkeyController` per binding. Lit has no plural API.
+
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`. Use `ifDefined` to omit an unavailable ARIA value.
 
 ```ts no-check
 import {
@@ -80,7 +88,21 @@ export class SaveButton extends LitElement {
 }
 ```
 
-For separate keycaps, render each string from `this.formatForDisplay.format(binding, { parts: true })` in its own `<kbd>`. If the app supplies a `layoutMap` for physical keys, pass it in the same options object.
+For separate keycaps, render each part of `this.formatForDisplay.format(binding, { parts: true })` in a `<kbd>`. Include `layoutMap` for physical keys if supplied.
+
+## Keep defaults unless the shortcut needs an override
+
+`Mod+K` works while typing. Keep native text undo and target Enter to the message field.
+
+```ts no-check
+new HotkeyController(this, 'Mod+K', openCommands)
+new HotkeyController(this, 'Mod+Z', undo, { ignoreInputs: true })
+new HotkeyController(this, 'Enter', send, () => ({
+  target: this.messageRef.value,
+}))
+```
+
+For focus rules and overrides, read `references/inputs-and-browser-defaults.md` in `@tanstack/hotkeys#hotkeys-core`.
 
 ## Decorators, controller cleanup and element refs
 
@@ -93,7 +115,6 @@ For separate keycaps, render each string from `this.formatForDisplay.format(bind
 - **UI component libraries that call `preventDefault()`.** With Material Web, Spectrum Web Components, or FAST menus/selects, pass `ignoreDefaultPrevented: true` on each hotkey (Lit has no shared provider defaults; share an options object if needed).
 - **Lit SSR platform.** Pass `() => ({ platform: this.platform })` to `FormatForDisplayController` and set `platform` from `detectPlatform(userAgent)`.
 
-## App hotkeys and guides
+## App hotkeys
 
 - App hotkeys, cheat sheets, command palettes, and user rebinding in Lit -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Lit](references/app-hotkeys.md).
-- Guides -> `https://tanstack.com/hotkeys/latest/docs/framework/lit/guides/<page>.md` (`hotkeys`, `app-hotkeys`, `choosing-valid-hotkeys`).

@@ -141,7 +141,7 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
 - **Authoring decisions:**
   - Framework-neutral rules have one home in the core skills; framework skills require `@tanstack/hotkeys#hotkeys-core` and keep only their own bindings and mistakes.
   - Skill names carry the package name (`react-hotkeys`, not `react`) so flattened installs don't collide with other libraries' skills.
-  - Guides are linked by URL pattern (`https://tanstack.com/hotkeys/latest/docs/framework/<framework>/guides/<page>.md`) instead of being copied.
+  - Link only to installed skills and their bundled references. Keep guide paths in source metadata for maintainer review.
 - **Checks:**
   - `intent validate` passes for all 12 skills.
   - Intent's example checker resolves bare imports from the repository root, where no framework is installed, and compiles with `jsx: preserve` and standard decorators. Fences it can't check are marked `no-check`: Preact and Solid JSX with provider children, Lit classes that extend `LitElement`, and Alpine components that use magics. Every `ts` and `tsx` fence, including those, also type-checks inside a matching project in `examples/` (only names omitted on purpose were tolerated).
@@ -245,7 +245,7 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
   - Keep framework-agnostic rules and hotkey-option consequences in `hotkeys-core`; keep adapter skills strictly focused on framework syntax, bindings, and framework-specific pitfalls (including adapter-specific `defineHotkey` and UI library `ignoreDefaultPrevented` notes).
   - Encourage calling library APIs directly for the best TypeScript inference and type safety (noting built-in APIs like `defineAppHotkeys` replace older custom registries without banning small typed helpers), and keep sensible defaults (`preventDefault`, `stopPropagation`, `ignoreInputs`) unless a documented override condition applies.
   - Replace all markdown tables with linear bulleted lists to eliminate whitespace padding and improve linear scanning.
-  - Disclose conditional detail into focused references: `choosing-hotkeys.md` (from the Choosing Valid Hotkeys guide), `scopes-and-overlays.md`, `display-and-accessibility.md`, and `testing.md`.
+  - Disclose conditional detail into focused references: `choosing-hotkeys.md`, `inputs-and-browser-defaults.md`, `scopes-and-overlays.md`, `display-and-accessibility.md`, and `testing.md`.
 - **Changes:**
   - `hotkeys-core/SKILL.md`: cut from 16.4 KB (~4,100 tokens) to 7.7 KB (~1,928 tokens); removed the workaround table, adapter-specific method references, and review sediment; added constructive direct-API guidance plus explicit defaults and override triggers; split conditional topics into 4 references (`choosing-hotkeys.md`, `scopes-and-overlays.md`, `display-and-accessibility.md`, `testing.md`, replacing `scopes.md`).
   - `app-hotkeys/SKILL.md` and `references/recording.md`: tightened prose (6.5 KB to 5.5 KB), removed adapter-specific module name, updated `library_version` to `0.46.0`.
@@ -280,3 +280,5 @@ When choosing shortcuts, recommend the intended character first. A Shift+/ reque
 Match requests for keyboard interactions, button hints, dialog controls, rebinding and keydown or keyup listeners even when the ticket omits the package name. Keep API discovery first. Show one typed `HotkeyChord` shared by the keyboard action, visible label and optional `aria-keyshortcuts`. Use each adapter's display and ARIA formatters without requiring keyboard layout detection. Keep framework-specific setup and cleanup rules.
 
 The consumer benchmark evaluates React. Check the other adapters' examples against their own framework types and track discovery separately from working implementations.
+
+Show string and raw chords, platform overrides, alternate keys for one action and bulk registration before the label example. Lit uses separate controllers. Demonstrate default input handling with a command shortcut, native text undo and Enter on one field. Keep input exceptions and propagation rules in the core `references/inputs-and-browser-defaults.md` and point every adapter there. React discovery includes command palettes and cheat sheets built from mounted registrations.

@@ -1,9 +1,10 @@
 ---
 name: react-hotkeys
 description: >-
-  For React features that respond to key presses or show keyboard shortcuts in UI or aria,
-  including command palettes, shortcut hints on buttons, dialog controls,
-  held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup.
+  For React keyboard shortcuts, keydown or keyup listeners, and shortcut labels
+  in the UI or ARIA attributes. Includes command palettes and cheat sheets built
+  from mounted registrations, button hints, dialog controls, held keys, and
+  rebinding. Use this skill when considering adding event listeners for keydown or keyup in React.
 metadata:
   purpose: >-
     React bindings for TanStack Hotkeys: hooks, providers, refs, and
@@ -46,6 +47,12 @@ Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `igno
 
 Import hooks and core helpers from `@tanstack/react-hotkeys`. Use `useHotkey` in the owning component. Basic registration needs no provider, effect or dependency array. Hooks read the latest callback and options.
 
+- String `useHotkey('Mod+S', save)`
+- Raw object (`RawHotkeyChord`) `useHotkey({ key: 'S', mod: true }, save)`
+- Platform override `useHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, redo)`
+- One action, two keys `useHotkey({ default: 'Space', alternates: ['K'] }, togglePlay)`
+- Multiple actions `useHotkeys(definitions, commonOptions)`
+
 Use the React formatters for platform-specific shortcut labels. Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
 
 ```tsx
@@ -76,6 +83,18 @@ export function SaveButton({ save }: { save: () => void }) {
 ```
 
 For separate keycaps, map over the strings returned by `formatForDisplay(binding, { parts: true })`. If the app supplies a `layoutMap` for physical keys, pass it in the same options object.
+
+## Keep defaults unless the shortcut needs an override
+
+`Mod+K` works while typing. Keep native text undo and target Enter to the message field.
+
+```ts no-check
+useHotkey('Mod+K', openCommands)
+useHotkey('Mod+Z', undo, { ignoreInputs: true })
+useHotkey('Enter', send, { target: messageRef })
+```
+
+For focus rules and overrides, read `references/inputs-and-browser-defaults.md` in `@tanstack/hotkeys#hotkeys-core`.
 
 ## Element refs, dialog scopes and event handling
 

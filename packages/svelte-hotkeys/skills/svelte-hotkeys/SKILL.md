@@ -45,7 +45,15 @@ Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `igno
 
 ## Register and Display keyboard shortcuts
 
-Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`. Call these functions at the top level of a Svelte 5 component.
+Call these functions at the top level of a Svelte 5 component.
+
+- String `createHotkey('Mod+S', save)`
+- Raw object (`RawHotkeyChord`) `createHotkey({ key: 'S', mod: true }, save)`
+- Platform override `createHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, redo)`
+- One action, two keys `createHotkey({ default: 'Space', alternates: ['K'] }, togglePlay)`
+- Multiple actions `createHotkeys(definitions, commonOptions)`
+
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
 
 ```svelte
 <script lang="ts">
@@ -68,7 +76,19 @@ Reuse the registered binding for the visible label and, when appropriate, `aria-
 </button>
 ```
 
-For separate keycaps, render each string from `formatForDisplay(binding, { parts: true })` in its own `<kbd>`. If the app supplies a `layoutMap` for physical keys, pass it in the same options object.
+For separate keycaps, render each part of `formatForDisplay(binding, { parts: true })` in a `<kbd>`. Include `layoutMap` for physical keys if supplied.
+
+## Keep defaults unless the shortcut needs an override
+
+`Mod+K` works while typing. Keep native text undo and target Enter to the message field. Apply `{@attach sendOnEnter}` to that textarea.
+
+```ts no-check
+createHotkey('Mod+K', openCommands)
+createHotkey('Mod+Z', undo, { ignoreInputs: true })
+const sendOnEnter = createHotkeyAttachment('Enter', send)
+```
+
+For focus rules and overrides, read `references/inputs-and-browser-defaults.md` in `@tanstack/hotkeys#hotkeys-core`.
 
 ## Reactive options, attachments and context
 
@@ -81,8 +101,7 @@ For separate keycaps, render each string from `formatForDisplay(binding, { parts
 - **UI libraries and overlays.** With Skeleton or Ark UI, set `ignoreDefaultPrevented: true` in `<HotkeysProvider defaultOptions={{ hotkey: { ignoreDefaultPrevented: true } }}>`. For Bits UI `Popover` (which renders without an ARIA role), guard global `Escape` with `enabled` or an `exclusive` scope.
 - **Tests and SSR platform.** Pass `defaultOptions.platform` as `'mac'` in tests (or `detectPlatform(userAgent)` in SSR layouts) so hotkeys, labels, recorders, and app hotkey conflict checks share one platform.
 
-## App hotkeys, guides and devtools
+## App hotkeys and devtools
 
 - App hotkeys, cheat sheets, command palettes, and user rebinding in Svelte -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Svelte](references/app-hotkeys.md).
-- Guides -> `https://tanstack.com/hotkeys/latest/docs/framework/svelte/guides/<page>.md` (`hotkeys`, `hotkeys-provider-and-scopes`, `app-hotkeys`, `choosing-valid-hotkeys`).
 - Devtools -> `hotkeysDevtoolsPlugin()` from `@tanstack/svelte-hotkeys-devtools` in `@tanstack/svelte-devtools`.

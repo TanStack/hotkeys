@@ -19,7 +19,7 @@ domains:
     description: One catalog of every shortcut for cheat sheets, command palettes, rebinding, conflict checks, and saved custom hotkeys.
   - name: Framework bindings
     slug: framework-bindings
-    description: Registering a binding and using it for visible and ARIA labels, with each adapter's reactivity rules, scopes and element targets.
+    description: Registering strings, objects, platform overrides and alternates, sharing bindings with visible and ARIA labels, and choosing input defaults and element targets in each framework.
 skills:
   - name: hotkeys-core
     slug: hotkeys-core
@@ -50,6 +50,8 @@ skills:
     reference_candidates:
       - topic: choosing-hotkeys
         reason: Browser/OS reserved chords, Shift+symbol rules, macOS Mod+symbol quirks, AltGr, physical codes, platform/alternates, and Register.keys apply when choosing or debugging shortcuts
+      - topic: inputs-and-browser-defaults
+        reason: Choose per-binding input protection, field targets and browser behavior without overriding focused controls
       - topic: scopes-and-overlays
         reason: Precedence, exclusive, allow, stacking, and Escape overlay coordination apply when using scopes or UI library overlays
       - topic: display-and-accessibility

@@ -45,6 +45,12 @@ Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `igno
 
 Import hooks and core helpers from `@tanstack/preact-hotkeys`. Use `useHotkey` in the owning component. Basic registration needs no provider, effect or dependency array.
 
+- String `useHotkey('Mod+S', save)`
+- Raw object (`RawHotkeyChord`) `useHotkey({ key: 'S', mod: true }, save)`
+- Platform override `useHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, redo)`
+- One action, two keys `useHotkey({ default: 'Space', alternates: ['K'] }, togglePlay)`
+- Multiple actions `useHotkeys(definitions, commonOptions)`
+
 Use the Preact formatters for platform-specific shortcut labels. Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
 
 ```tsx
@@ -74,7 +80,19 @@ export function SaveButton({ save }: { save: () => void }) {
 }
 ```
 
-For separate keycaps, render each string from `formatForDisplay(binding, { parts: true })` in its own `<kbd>`. If the app supplies a `layoutMap` for physical keys, pass it in the same options object.
+For separate keycaps, render each part of `formatForDisplay(binding, { parts: true })` in a `<kbd>`. Include `layoutMap` for physical keys if supplied.
+
+## Keep defaults unless the shortcut needs an override
+
+`Mod+K` works while typing. Keep native text undo and target Enter to the message field.
+
+```ts no-check
+useHotkey('Mod+K', openCommands)
+useHotkey('Mod+Z', undo, { ignoreInputs: true })
+useHotkey('Enter', send, { target: messageRef })
+```
+
+For focus rules and overrides, read `references/inputs-and-browser-defaults.md` in `@tanstack/hotkeys#hotkeys-core`.
 
 ## Dialog scopes in Preact
 
@@ -116,8 +134,7 @@ function DialogBody({
 - **UI libraries via `preact/compat` that call `preventDefault()`.** With Radix UI, shadcn/ui (`cmdk`, `vaul`), Chakra/Ark UI, `react-select`, Tiptap, ProseMirror, CodeMirror, or Lexical, set `<HotkeysProvider defaultOptions={{ hotkey: { ignoreDefaultPrevented: true } }}>`.
 - **Tests and SSR platform.** Set `<HotkeysProvider defaultOptions={{ platform: 'mac' }}>` in tests (or `detectPlatform(userAgent)` in SSR layouts) so hotkeys, labels, recorders, and app hotkey conflict checks share one platform.
 
-## App hotkeys, guides and devtools
+## App hotkeys and devtools
 
 - App hotkeys, cheat sheets, command palettes, and user rebinding in Preact -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Preact](references/app-hotkeys.md).
-- Guides -> `https://tanstack.com/hotkeys/latest/docs/framework/preact/guides/<page>.md` (`hotkeys`, `hotkeys-provider-and-scopes`, `app-hotkeys`, `choosing-valid-hotkeys`).
 - Devtools -> `hotkeysDevtoolsPlugin()` from `@tanstack/preact-hotkeys-devtools` in `@tanstack/preact-devtools`.

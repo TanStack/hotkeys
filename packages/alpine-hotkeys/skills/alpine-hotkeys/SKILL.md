@@ -53,7 +53,15 @@ Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `igno
 
 ## Register and Display keyboard shortcuts
 
-Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`. Create one owner per Alpine component and destroy it when the component leaves the DOM.
+Create one owner per Alpine component and destroy it when the component leaves the DOM.
+
+- String `hotkeys.createHotkey('Mod+S', save)`
+- Raw object (`RawHotkeyChord`) `hotkeys.createHotkey({ key: 'S', mod: true }, save)`
+- Platform override `hotkeys.createHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, redo)`
+- One action, two keys `hotkeys.createHotkey({ default: 'Space', alternates: ['K'] }, togglePlay)`
+- Multiple actions `hotkeys.createHotkeys(definitions, commonOptions)`
+
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
 
 ```ts
 import {
@@ -96,11 +104,23 @@ Alpine.data('saveButton', () => {
 </button>
 ```
 
-For separate keycaps, render each string from `formatForDisplay(binding, { parts: true })` in its own `<kbd>`. If the app supplies a `layoutMap` for physical keys, pass it in the same options object.
+For separate keycaps, render each part of `formatForDisplay(binding, { parts: true })` in a `<kbd>`. Include `layoutMap` for physical keys if supplied.
 
 Install `Alpine.plugin(hotkeysPlugin)` before `Alpine.start()` (otherwise it falls back to `window.Alpine` and throws if absent). It also registers the `$hotkeys` magic for markup-only components (`x-init="$hotkeys.createHotkey('Mod+S', () => save())"`), destroyed automatically with its element.
 
 For static markup hotkeys, install `Alpine.plugin(hotkeyDirective)` and write `x-hotkey.mod.s="save()"` (lowercase modifiers, dashes for multi-word keys like `x-hotkey.arrow-up`, `x-hotkey.g.h` for sequences; `$event` is in scope).
+
+## Keep defaults unless the shortcut needs an override
+
+`Mod+K` works while typing. Keep native text undo and target Enter to the message field.
+
+```ts no-check
+hotkeys.createHotkey('Mod+K', openCommands)
+hotkeys.createHotkey('Mod+Z', undo, { ignoreInputs: true })
+hotkeys.createHotkey('Enter', send, { target: this.$refs.message })
+```
+
+For focus rules and overrides, read `references/inputs-and-browser-defaults.md` in `@tanstack/hotkeys#hotkeys-core`.
 
 ## Component ownership, cleanup and reactive options
 
@@ -114,7 +134,6 @@ For static markup hotkeys, install `Alpine.plugin(hotkeyDirective)` and write `x
 - **Alpine CSP build.** `@alpinejs/csp` cannot parse arrow functions in markup; reference an `Alpine.data` method (`x-hotkey.mod.s="save"`). Calling `save()` requires `@alpinejs/csp` 3.15+, or use `init()`.
 - **SSR:** load `@tanstack/alpine-hotkeys` only in the browser.
 
-## App hotkeys and guides
+## App hotkeys
 
 - App hotkeys, cheat sheets, command palettes, and user rebinding in Alpine -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Alpine](references/app-hotkeys.md).
-- Guides -> `https://tanstack.com/hotkeys/latest/docs/framework/alpine/guides/<page>.md` (`hotkeys`, `app-hotkeys`, `choosing-valid-hotkeys`).

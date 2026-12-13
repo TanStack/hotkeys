@@ -48,7 +48,15 @@ Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `igno
 
 ## Register and Display keyboard shortcuts
 
-Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`. Use the template helper in an Ember 4.12+ strict-mode component.
+Use the template helper in an Ember 4.12+ strict-mode component. Import `hash` and `array` from `@ember/helper` for object and array arguments.
+
+- String `{{useHotkey 'Mod+S' this.save}}`
+- Raw object (`RawHotkeyChord`) `{{useHotkey (hash key='S' mod=true) this.save}}`
+- Platform override `{{useHotkey (hash default='Mod+Y' mac='Mod+Shift+Z') this.redo}}`
+- One action, two keys `{{useHotkey (hash default='Space' alternates=(array 'K')) this.togglePlay}}`
+- Multiple actions `{{useHotkeys this.shortcuts requireReset=true}}`
+
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
 
 ```gts
 import Component from '@glimmer/component'
@@ -74,7 +82,19 @@ export default class SaveButton extends Component<{ Args: { save: () => void } }
 }
 ```
 
-For separate keycaps, render each string from `formatForDisplay(binding, { parts: true })` in its own `<kbd>`. If the app supplies a `layoutMap` for physical keys, pass it in the same options object.
+For separate keycaps, render each part of `formatForDisplay(binding, { parts: true })` in a `<kbd>`. Include `layoutMap` for physical keys if supplied.
+
+## Keep defaults unless the shortcut needs an override
+
+`Mod+K` works while typing. Keep native text undo and target Enter to the message field.
+
+```hbs
+{{useHotkey 'Mod+K' this.openCommands}}
+{{useHotkey 'Mod+Z' this.undo ignoreInputs=true}}
+<textarea {{onHotkey 'Enter' this.send}}></textarea>
+```
+
+For focus rules and overrides, read `references/inputs-and-browser-defaults.md` in `@tanstack/hotkeys#hotkeys-core`.
 
 ## Template helpers, callbacks and FastBoot
 
@@ -86,7 +106,6 @@ For separate keycaps, render each string from `formatForDisplay(binding, { parts
 - **UI libraries that call `preventDefault()`.** With `ember-headlessui` menus, pass `ignoreDefaultPrevented: true` via `createHotkeysScope({ hotkey: { ignoreDefaultPrevented: true } })`.
 - **FastBoot SSR platform.** Pass `platform: detectPlatform(userAgent)` to `createHotkeysScope` from FastBoot's request header, then pass that scope to `useFormatForDisplay(this.hotkeys)`.
 
-## App hotkeys and guides
+## App hotkeys
 
 - App hotkeys, cheat sheets, command palettes, and user rebinding in Ember -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Ember](references/app-hotkeys.md).
-- Guides -> `https://tanstack.com/hotkeys/latest/docs/framework/ember/guides/<page>.md` (`hotkeys`, `app-hotkeys`, `choosing-valid-hotkeys`).

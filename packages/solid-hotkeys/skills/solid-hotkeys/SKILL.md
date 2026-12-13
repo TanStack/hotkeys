@@ -45,7 +45,15 @@ Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `igno
 
 This adapter targets Solid 2 (`solid-js` 2 with `@solidjs/web`): use two-function `createEffect`, `onSettled` instead of `onMount`, `<Context value>`, and lowercase HTML attributes such as `tabindex`. Solid 1 apps use `@tanstack/solid-hotkeys@0.25`.
 
-Call the primitives in the component that owns the action. Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
+Call the primitives in the component that owns the action.
+
+- String `createHotkey('Mod+S', save)`
+- Raw object (`RawHotkeyChord`) `createHotkey({ key: 'S', mod: true }, save)`
+- Platform override `createHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, redo)`
+- One action, two keys `createHotkey({ default: 'Space', alternates: ['K'] }, togglePlay)`
+- Multiple actions `createHotkeys(definitions, commonOptions)`
+
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
 
 ```tsx
 import {
@@ -74,7 +82,19 @@ export function SaveButton(props: { save: () => void }) {
 }
 ```
 
-For separate keycaps, render each string from `formatForDisplay(binding, { parts: true })` in its own `<kbd>`. If the app supplies a `layoutMap` for physical keys, pass it in the same options object.
+For separate keycaps, render each part of `formatForDisplay(binding, { parts: true })` in a `<kbd>`. Include `layoutMap` for physical keys if supplied.
+
+## Keep defaults unless the shortcut needs an override
+
+`Mod+K` works while typing. Keep native text undo and target Enter to the message field.
+
+```ts no-check
+createHotkey('Mod+K', openCommands)
+createHotkey('Mod+Z', undo, { ignoreInputs: true })
+createHotkey('Enter', send, () => ({ target: messageRef() }))
+```
+
+For focus rules and overrides, read `references/inputs-and-browser-defaults.md` in `@tanstack/hotkeys#hotkeys-core`.
 
 ## Reactive options, element targets and providers
 
@@ -87,8 +107,7 @@ For separate keycaps, render each string from `formatForDisplay(binding, { parts
 - **UI libraries that call `preventDefault()`.** If using Ark UI, set `<HotkeysProvider defaultOptions={{ hotkey: { ignoreDefaultPrevented: true } }}>`. (Kobalte and Corvu handle `Escape` via automatic overlay detection.)
 - **Tests and SSR platform.** Set `<HotkeysProvider defaultOptions={{ platform: 'mac' }}>` in tests (or `detectPlatform(userAgent)` in SSR layouts, since Solid keeps server-rendered labels after hydration).
 
-## App hotkeys, guides and devtools
+## App hotkeys and devtools
 
 - App hotkeys, cheat sheets, command palettes, and user rebinding in Solid -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Solid](references/app-hotkeys.md).
-- Guides -> `https://tanstack.com/hotkeys/latest/docs/framework/solid/guides/<page>.md` (`hotkeys`, `hotkeys-provider-and-scopes`, `app-hotkeys`, `choosing-valid-hotkeys`).
 - Devtools -> `hotkeysDevtoolsPlugin()` from `@tanstack/solid-hotkeys-devtools` in `@tanstack/solid-devtools`.

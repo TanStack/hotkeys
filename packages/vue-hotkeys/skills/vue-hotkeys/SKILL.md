@@ -45,7 +45,15 @@ Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `igno
 
 ## Register and Display keyboard shortcuts
 
-Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`. Call composables synchronously in setup.
+Call composables synchronously in setup.
+
+- String `useHotkey('Mod+S', save)`
+- Raw object (`RawHotkeyChord`) `useHotkey({ key: 'S', mod: true }, save)`
+- Platform override `useHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, redo)`
+- One action, two keys `useHotkey({ default: 'Space', alternates: ['K'] }, togglePlay)`
+- Multiple actions `useHotkeys(definitions, commonOptions)`
+
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
 
 ```vue
 <script setup lang="ts">
@@ -74,7 +82,19 @@ useHotkey(binding, () => props.save())
 </template>
 ```
 
-For separate keycaps, render each string from `formatForDisplay(binding, { parts: true })` in its own `<kbd>`. If the app supplies a `layoutMap` for physical keys, pass it in the same options object.
+For separate keycaps, render each part of `formatForDisplay(binding, { parts: true })` in a `<kbd>`. Include `layoutMap` for physical keys if supplied.
+
+## Keep defaults unless the shortcut needs an override
+
+`Mod+K` works while typing. Keep native text undo and target Enter to the message field.
+
+```ts no-check
+useHotkey('Mod+K', openCommands)
+useHotkey('Mod+Z', undo, { ignoreInputs: true })
+useHotkey('Enter', send, { target: messageRef })
+```
+
+For focus rules and overrides, read `references/inputs-and-browser-defaults.md` in `@tanstack/hotkeys#hotkeys-core`.
 
 ## Reactive options, element targets and providers
 
@@ -87,8 +107,7 @@ For separate keycaps, render each string from `formatForDisplay(binding, { parts
 - **UI libraries and editors that call `preventDefault()`.** With Ark UI, Tiptap, ProseMirror, CodeMirror, or PrimeVue menus/selects/pickers, pass `ignoreDefaultPrevented: true` in `defaultOptions.hotkey` on `<HotkeysProvider>` or `provideHotkeysContext`.
 - **Tests and SSR platform.** Set `defaultOptions.platform` to `'mac'` in tests (or `detectPlatform(userAgent)` in SSR layouts) so hotkeys, labels, recorders, and app hotkey conflict checks share one platform.
 
-## App hotkeys, guides and devtools
+## App hotkeys and devtools
 
 - App hotkeys, cheat sheets, command palettes, and user rebinding in Vue -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Vue](references/app-hotkeys.md).
-- Guides -> `https://tanstack.com/hotkeys/latest/docs/framework/vue/guides/<page>.md` (`hotkeys`, `hotkeys-provider-and-scopes`, `app-hotkeys`, `choosing-valid-hotkeys`).
 - Devtools -> `HotkeysDevtoolsPanel` from `@tanstack/vue-hotkeys-devtools`.

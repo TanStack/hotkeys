@@ -44,7 +44,15 @@ Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `igno
 
 ## Register and Display keyboard shortcuts
 
-Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`. Inject the formatters in field initializers and register in the constructor.
+Register in the constructor and inject the formatters in field initializers.
+
+- String `injectHotkey('Mod+S', save)`
+- Raw object (`RawHotkeyChord`) `injectHotkey({ key: 'S', mod: true }, save)`
+- Platform override `injectHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, redo)`
+- One action, two keys `injectHotkey({ default: 'Space', alternates: ['K'] }, togglePlay)`
+- Multiple actions `injectHotkeys(definitions, commonOptions)`
+
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
 
 ```ts
 import { Component, output } from '@angular/core'
@@ -77,7 +85,19 @@ export class SaveButton {
 }
 ```
 
-For separate keycaps, render each string from `formatForDisplay(binding, { parts: true })` in its own `<kbd>`. If the app supplies a `layoutMap` for physical keys, pass it in the same options object.
+For separate keycaps, render each part of `formatForDisplay(binding, { parts: true })` in a `<kbd>`. Include `layoutMap` for physical keys if supplied.
+
+## Keep defaults unless the shortcut needs an override
+
+`Mod+K` works while typing. Keep native text undo and target Enter to the message field.
+
+```ts no-check
+injectHotkey('Mod+K', openCommands)
+injectHotkey('Mod+Z', undo, { ignoreInputs: true })
+injectHotkey('Enter', send, { target: this.messageRef })
+```
+
+For focus rules and overrides, read `references/inputs-and-browser-defaults.md` in `@tanstack/hotkeys#hotkeys-core`.
 
 ## Dialog scopes in Angular
 
@@ -119,8 +139,7 @@ Component `providers` apply to the component itself. Use a per-instance `Injecti
 - **UI libraries that call `preventDefault()`.** With Angular Material, Angular CDK, `spartan/ui`, or `ng-zorro-antd`, set `provideHotkeys({ defaultOptions: { hotkey: { ignoreDefaultPrevented: true } } })`.
 - **Tests and SSR platform.** Provide `platform: 'mac'` in test defaults, or `provideHotkeys({ defaultOptions: () => ({ platform: detectPlatform(inject(REQUEST)?.headers.get('user-agent')) }) })` for SSR.
 
-## App hotkeys, guides and devtools
+## App hotkeys and devtools
 
 - App hotkeys, cheat sheets, command palettes, and user rebinding in Angular -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Angular](references/app-hotkeys.md).
-- Guides -> `https://tanstack.com/hotkeys/latest/docs/framework/angular/guides/<page>.md` (`hotkeys`, `provide-hotkeys-and-scopes`, `app-hotkeys`, `choosing-valid-hotkeys`).
 - Devtools (Angular 21+) -> `hotkeysDevtoolsPlugin()` from `@tanstack/angular-hotkeys-devtools` with `provideTanStackDevtools`.

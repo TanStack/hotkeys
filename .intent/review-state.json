@@ -3,12 +3,12 @@
   "baseline": "ad56a4b0dbf3c34d8552eca2cc88c5c7000d520a",
   "items": {
     "skill:packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": {
-      "fingerprint": "173c5b41755d67f29a39edfe232875408b3bb3a68899b276c9f2dc1b49ce8319",
+      "fingerprint": "1c5d6065847c60814c8910c8533dad7166efe0c59ee834b72aca2b4a61e3239f",
       "snapshot": {
         "docs/framework/alpine/guides/app-hotkeys.md": "ebb41d3c4b3361221520f38cd1992e9ba483a9becb09fef36c5c48f3dee455a1",
         "docs/framework/alpine/guides/custom-hotkeys.md": "cb81d2871ee0d56e805c4e6bcdfff86c330ef40e9be94b11a571393737aa25bb",
         "docs/framework/alpine/quick-start.md": "c391d34f2ddc1901348a6eb425b309809c1181f302ea4e1683f007f3db18bebb",
-        "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "3caacff165e4cc725924ffd14c81baa55064e2d06ee30d4d5ddc7a065303f34d",
+        "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "d68b5472fd8bf4547082478dcd663f41119d9ab8f0c48af4ef7d642ff1695a64",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "1423e37012eb5a1a6d758462d1aadd41192498a29d425333de8b2794011ac05e",
         "packages/alpine-hotkeys/src/createAppHotkeys.ts": "4b3745b96bdbf7971347bd930b9525b740abfffbd72dfed556d36cc0cbfa6757",
         "packages/alpine-hotkeys/src/createHotkey.ts": "bd60563781632082d7a6be702d7761f0652e45afc36ac8aa1efae1106ae98556",
@@ -18,23 +18,22 @@
         "packages/alpine-hotkeys/src/hotkeysPlugin.ts": "35ffb8b772a178690d956f3b3a165b577c40d1723e186f5ffdef4a985f7be90b",
         "packages/alpine-hotkeys/src/scope.ts": "4521cc6c2abb1706bdd2b73e158e67b2eef7f5d325e22b1f50b65cf473b56905"
       },
-      "head": "934b73d87bb90bdd346e7a8f47034ed6e330539f",
+      "head": "5a73736b14177019dbd2b656908903f9135a6f65",
       "outcome": "updated",
-      "reason": "Match keyboard events and label requests without requiring a package name. Share a typed binding across registration and the adapter display and ARIA formatters without requiring layout detection.",
+      "reason": "Show strings, raw objects, platform overrides and alternates before display. Explain default input handling and point to the bundled core reference. Show shared options for multiple actions.",
       "evidence": [
         "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md",
-        "Intent validation passed in all 11 packages. All 14 playground tests passed.",
         "packages/alpine-hotkeys/dist/index.d.ts",
-        "The alpine Save button snippet passed the framework type check using the example project dependencies.",
-        "Luna Low opened this skill on 1/2 Save shortcut requests and 0/2 pending-button controls in fresh sessions. These probes test discovery only. Generated non-React solutions were not graded."
+        "Extracted alpine registration and input examples passed a type check with callback and target fixtures. The 397 local PR tasks passed.",
+        "Fresh consumer behavior was tested in React only."
       ]
     },
     "skill:packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": {
-      "fingerprint": "fa6234206a384b92c6a52d65791bf50c6d2239f0c0648d42c6cac3fe50abe14c",
+      "fingerprint": "806739270a8135e9b7b21b08d746cb8f758c327ecd98430fa99c98a948d3a58a",
       "snapshot": {
         "docs/framework/angular/guides/provide-hotkeys-and-scopes.md": "b5e26e9e7c50a67b3c290ec07f2d007606014a653129f2ebfde3fe9c20540dd8",
         "docs/framework/angular/quick-start.md": "73e7df201f9ade02edb29c912769b144aa00f13f09e041f8d887cc6d3edfbbc1",
-        "packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": "454c40295c6c26883a0c4001582901acd80156edc73545d5f344f39b43534338",
+        "packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": "18702bbed5ecb9671a816aa0cf2b721a077d4bb7f316b3ed69867a213428f8db",
         "packages/angular-hotkeys/skills/angular-hotkeys/references/app-hotkeys.md": "4ce0d85322513dc8778fb32af746539d0e9082cf0094f488c68d1323e678d01b",
         "packages/angular-hotkeys/src/hotkeys-provider.ts": "13d58e891d79a1497cfe83bf4b7949651ac92948231dfdea6f715cd9e3b677d5",
         "packages/angular-hotkeys/src/injectAppHotkeys.ts": "54fb968091d4af4a5c4359d7fe7e48b0a538783dfd772f7944960afea1e208c5",
@@ -42,24 +41,23 @@
         "packages/angular-hotkeys/src/injectHotkeyRecorder.ts": "ae7602e6ba1b54bdb1029a703df1e286c699c0915e6001ae68863beefcb65636",
         "packages/angular-hotkeys/src/injectHotkeys.ts": "4d148891069c46da98490d3780f45cbd3cdb3e9465644f43c41a1c9e57aea34e"
       },
-      "head": "934b73d87bb90bdd346e7a8f47034ed6e330539f",
+      "head": "5a73736b14177019dbd2b656908903f9135a6f65",
       "outcome": "updated",
-      "reason": "Match keyboard events and label requests without requiring a package name. Share a typed binding across registration and the adapter display and ARIA formatters without requiring layout detection.",
+      "reason": "Show strings, raw objects, platform overrides and alternates before display. Explain default input handling and point to the bundled core reference. Show shared options for multiple actions.",
       "evidence": [
         "packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md",
-        "Intent validation passed in all 11 packages. All 14 playground tests passed.",
         "packages/angular-hotkeys/dist/index.d.ts",
-        "The angular Save button snippet passed the framework type check using the example project dependencies.",
-        "Luna Low opened this skill on 0/2 Save shortcut requests and 0/2 pending-button controls in fresh sessions. These probes test discovery only. Generated non-React solutions were not graded."
+        "Extracted angular registration and input examples passed a type check with callback and target fixtures. The 397 local PR tasks passed.",
+        "Fresh consumer behavior was tested in React only."
       ]
     },
     "skill:packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": {
-      "fingerprint": "7b478b798ed10965c8d4dd228e0b38c26ba32b41ecc509245608dbec480988a0",
+      "fingerprint": "6d4e9cd9b10f3159f57f2f5a4ad3077dffecbc5978ec450d61683fa171cbda26",
       "snapshot": {
         "docs/framework/ember/guides/app-hotkeys.md": "80c2654ecf1d5f77e13fde564a1e862eb0e12fbf3801054d2c8570bef1814dc3",
         "docs/framework/ember/guides/custom-hotkeys.md": "5e60dc325d1a69c258197b75f3e2a0985f9686241cc3659560007ea25debf6df",
         "docs/framework/ember/quick-start.md": "30c35e38de226119838e0fbfe20ed88a14d7d2ec6c65cec1101de16262431e6e",
-        "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "44569e5f68d8d9022487cbf9529706c38965c8ea29d7677c9a5eed9c9f5419f4",
+        "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "018fa61e16fda02da815c3eb115963b1aa04d23fe564b34b3b092da673f237f1",
         "packages/ember-hotkeys/skills/ember-hotkeys/references/app-hotkeys.md": "d467fd6ad6bb19432a5a35be7455ab01f4ab15310572963162bdb96dcb544fed",
         "packages/ember-hotkeys/src/createHotkeysScope.ts": "d7ff70b05c966c0cc62fa41254c8a0b40d4cb96cd081be5eb49878a3e148cbac",
         "packages/ember-hotkeys/src/onHotkey.ts": "0cd156d6a90b341d7f1006df47911b3033ba523a68758274c00df7c8cb9dfbff",
@@ -69,15 +67,14 @@
         "packages/ember-hotkeys/src/useHotkeyRecorder.ts": "67e6ac60574e3d510f8d6199a5eb92303b6315051d1fb8a42decf75dcebc070b",
         "packages/ember-hotkeys/src/useHotkeys.ts": "7461886464a4f70969086f94e617e74becc639c04cdf2ee6e7a5bb9bbdb1b162"
       },
-      "head": "934b73d87bb90bdd346e7a8f47034ed6e330539f",
+      "head": "5a73736b14177019dbd2b656908903f9135a6f65",
       "outcome": "updated",
-      "reason": "Match keyboard events and label requests without requiring a package name. Share a typed binding across registration and the adapter display and ARIA formatters without requiring layout detection.",
+      "reason": "Show strings, raw objects, platform overrides and alternates before display. Explain default input handling and point to the bundled core reference. Show shared options for multiple actions.",
       "evidence": [
         "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md",
-        "Intent validation passed in all 11 packages. All 14 playground tests passed.",
         "packages/ember-hotkeys/dist/index.d.ts",
-        "The ember Save button snippet passed the framework type check using the example project dependencies.",
-        "Luna Low opened this skill on 1/2 Save shortcut requests and 0/2 pending-button controls in fresh sessions. These probes test discovery only. Generated non-React solutions were not graded."
+        "Extracted ember registration and input examples passed a type check with callback and target fixtures. The 397 local PR tasks passed.",
+        "Fresh consumer behavior was tested in React only."
       ]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
@@ -113,16 +110,17 @@
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "5fddc61891445bf51e1d03acf81ade7c12117658a7fde44b1297f25ec818b2bd",
+      "fingerprint": "552d2c39b60c73d7080b48c71e9858525d8cd8095e527620d83fa097c5177bf6",
       "snapshot": {
         "docs/framework/react/guides/choosing-valid-hotkeys.md": "a05befc4397937764aedf43fa0367f6970cfb2738538b828a01de5b4e696f83d",
         "docs/guides/inputs-and-browser-defaults.md": "693be54fe5957e78b04476f297e8a7c29dd174d622f139ab1efd4f454b52899c",
         "docs/guides/key-matching-and-layouts.md": "99eb0d71b446c0969f031a68b236a4abaa225aba81327c78f4fd4513405ba609",
         "docs/guides/sensible-defaults.md": "2ca82a5115e6f2b917405ebe0d8fe44be0d3f8b1af4033e855b7785b3d11d565",
         "docs/guides/ui-libraries-and-overlays.md": "5e38908ec37b2cf80323eab445220445f3297e3d278e6b6842a091eab9ac6222",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "9470e602e9e24e7936dee2d5e3614bf5d7471da59f9f973f608f62d5bd2fbc03",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "d398b259654124471a7b60a57dad509bd71265ae5ef1bd8e38553f5494fda2d2",
         "packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md": "aa49a9851a0ce142edb86a0156fcedc8dfe90ac9ab83d055813fe43218eab387",
         "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "b846de0ec5f265aa5b3d424fb7637ff9f8054854e3b153d5c54eec86600783c8",
+        "packages/hotkeys/skills/hotkeys-core/references/inputs-and-browser-defaults.md": "35a72d72f60e51e68063d125f900210e4aa026f26770cc5a7fd1759b25b837eb",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "c9e98d42a659cd6f4dbf85512ceae4899b93ed9b1922143663d8cfe00fdf593d",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
         "packages/hotkeys/src/hotkey-manager.ts": "e247be13651290d95a1b64fe43e676d2fba6bc5c66ce583e4a4d8f5f0be0340c",
@@ -137,92 +135,89 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "f911ad74567511bb45696492320cc422f85d35ad58dd61c8b6a85339cd1f17e2",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "e9368b10bd6ae1e4833e33456c79b81a305588d0c5f4f749c1ebfab1c05563e1"
       },
-      "head": "934b73d87bb90bdd346e7a8f47034ed6e330539f",
+      "head": "5a73736b14177019dbd2b656908903f9135a6f65",
       "outcome": "updated",
-      "reason": "Show Shift+A and Shift+[KeyA] at the choosing-hotkeys link so a layout question can be identified by event.key or event.code.",
+      "reason": "Keep common input defaults in core and move control-specific exceptions, sequence behavior and browser cancellation into a bundled reference.",
       "evidence": [
-        "docs/guides/key-matching-and-layouts.md",
-        "packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md",
-        "Intent validated both core skills. All 328 matching tests and six direct assertions for the two bindings with KeyA and KeyQ passed. The React benchmark predates this sentence. Its effect on reference discovery is unverified."
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
+        "packages/hotkeys/skills/hotkeys-core/references/inputs-and-browser-defaults.md",
+        "docs/guides/inputs-and-browser-defaults.md",
+        "365 input, manager, sequence and default-prevention tests passed. Both Luna probes read core and used the intended input patterns but skipped the new reference and failed the separate body ArrowDown assertion."
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
-      "fingerprint": "4524c9a32a5bd2ffd410f5d362da9ae2d21b97fca165ccd230e428800bb2b090",
+      "fingerprint": "465c9f72314bce5ca179d450b7e85db610fb66f77b5bb7b7eb03a87c3b7abefc",
       "snapshot": {
         "docs/framework/lit/guides/app-hotkeys.md": "fabf73516f7ad85606a6366384a50f7ff2414346f55cab1febe8ccb3abd3fc1e",
         "docs/framework/lit/guides/custom-hotkeys.md": "e9e1271d5b8367d2531c36817be4e87628f02a117759ae122a027bb8a2d9bb59",
         "docs/framework/lit/quick-start.md": "296baf5038d0143c4b8511b4c59e5a2856d345226511da1a5aab57846c39b9be",
-        "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "c42633691f380c8d84429915c08c09bc03de93a5fd3b31434569f348abeaddae",
+        "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "adccc6f38ed95766fcad56115607e2276c88350c5a947d763088f282a17b23e8",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "dc77be19866d2582e0feb3f04d4b0e6d00796aa42807c1350bdd10592717fe76",
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "6a05daee1247f4e37d6ee9d23a8e97614cd0ad47584674e309535aaeb50ce4c9",
         "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "ac4adc738108631eda84558cf6ce6cd4df325132d74d0dac12ac2cbac39ea732",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "4cc4198cb60316ffdd0c9f574f1aa4b7ce228568fad1a2e8ee3f363606c852a5",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "67a590dc182ac41c4e01aad7441a022296a05794459b0b244a26850600e44092"
       },
-      "head": "934b73d87bb90bdd346e7a8f47034ed6e330539f",
+      "head": "5a73736b14177019dbd2b656908903f9135a6f65",
       "outcome": "updated",
-      "reason": "Match keyboard events and label requests without requiring a package name. Share a typed binding across registration and the adapter display and ARIA formatters without requiring layout detection.",
+      "reason": "Show strings, raw objects, platform overrides and alternates before display. Explain default input handling and point to the bundled core reference. Lit registers multiple actions with separate controllers.",
       "evidence": [
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md",
-        "Intent validation passed in all 11 packages. All 14 playground tests passed.",
         "packages/lit-hotkeys/dist/index.d.ts",
-        "The lit Save button snippet passed the framework type check using the example project dependencies.",
-        "The repository-root Intent validator cannot resolve Lit. The snippet passed in the Lit package with the check enabled and under tsc in the Lit example environment.",
-        "Luna Low opened this skill on 0/2 Save shortcut requests and 0/2 pending-button controls in fresh sessions. These probes test discovery only. Generated non-React solutions were not graded."
+        "Extracted lit registration and input examples passed a type check with callback and target fixtures. The 397 local PR tasks passed.",
+        "Fresh consumer behavior was tested in React only."
       ]
     },
     "skill:packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": {
-      "fingerprint": "fbc5da0fe2cb6fc97bc3a14ac33e67e29ace60248128a81433af95cb105b828f",
+      "fingerprint": "99e5eeefc0e964829463338badebf3dba5776b8d0a3d35aefb6ddcab5e6c8c93",
       "snapshot": {
         "docs/framework/octane/guides/hotkeys-provider-and-scopes.md": "11523c680a3023f17678501c9731e0f00308866ad50714abaf1369b47c9376d5",
         "docs/framework/octane/quick-start.md": "810790438dc82fd55458fc74b5ed514845a95ae71f0eca25de21d181c2479140",
-        "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "c7cb5f10e73ae96940ecbe375ca325c782a8a109adc92cbd7764d54514a0eaec",
+        "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "14df831be2c0780e6585b1aed1c97410de53d6d15933f7c96e258c16ffa203f9",
         "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "94a55233f48510150d8f5defc3762a37cead9a65bbc32ec445955e4d1cc15ad1",
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "db0b656cd8f9bbef757011001e9a26b65456eeb03a980a2488e168781ca4c209",
         "packages/octane-hotkeys/src/useAppHotkeys.ts": "f401e40bebf5cfb00160c57d54b870d5dfa25b470088b57cceda86e3a6809c22",
         "packages/octane-hotkeys/src/useHotkey.ts": "c64f0c988a71850ef6e87cbbe767f4b0bc81ba5af01f4d8015603d9965e9327f",
         "packages/octane-hotkeys/src/useHotkeys.ts": "b7b984b8bce32325b037775d6dee6a0a44d9c174090f8a889709325950dab727"
       },
-      "head": "934b73d87bb90bdd346e7a8f47034ed6e330539f",
+      "head": "5a73736b14177019dbd2b656908903f9135a6f65",
       "outcome": "updated",
-      "reason": "Match keyboard events and label requests without requiring a package name. Share a typed binding across registration and the adapter display and ARIA formatters without requiring layout detection.",
+      "reason": "Show strings, raw objects, platform overrides and alternates before display. Explain default input handling and point to the bundled core reference. Show shared options for multiple actions.",
       "evidence": [
         "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md",
-        "Intent validation passed in all 11 packages. All 14 playground tests passed.",
         "packages/octane-hotkeys/dist/index.d.ts",
-        "The octane Save button snippet passed the framework type check using the example project dependencies.",
-        "Luna Low opened this skill on 0/2 Save shortcut requests and 0/2 pending-button controls in fresh sessions. These probes test discovery only. Generated non-React solutions were not graded."
+        "Extracted octane registration and input examples passed a type check with callback and target fixtures. The 397 local PR tasks passed.",
+        "Fresh consumer behavior was tested in React only."
       ]
     },
     "skill:packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": {
-      "fingerprint": "36176cc954709fe04992ed2d20503644f9c38a634fc941394b8e1aaffea39b34",
+      "fingerprint": "1d84c5ab3f5d330dee98da529ce32a1b9b847ee6ec613b4cb30279b50730340a",
       "snapshot": {
         "docs/framework/preact/guides/hotkeys-provider-and-scopes.md": "bd8e5a271f80ed7a90ea5efa432d2e9bdd314612374190b07013450a59652b41",
         "docs/framework/preact/quick-start.md": "ae2059f658645f4b8411207dccd31057943ee19a0506235d74a144b643f161c7",
-        "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "8d52a623658b83ad09774d23718e145733ced18c613f5d416ba849e9d5eb3885",
+        "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "7e235964bb04c8d9fdb0a51cdce46a34b277ceed8bee56789c077efccd283107",
         "packages/preact-hotkeys/skills/preact-hotkeys/references/app-hotkeys.md": "3a3ca848e6ae024a5325d291f4113451346ed608eaeee1697230630467e05f25",
         "packages/preact-hotkeys/src/HotkeysProvider.tsx": "d2109bf095d422fcbcad626ac67778b45485bb4495256938aec4b513ce60d7be",
         "packages/preact-hotkeys/src/useAppHotkeys.ts": "9a39eb92678089fde6154958b4b1737897f4a433a16bedb1db4b7768ca20b11f",
         "packages/preact-hotkeys/src/useHotkey.ts": "42f350897efec58e3b0132b9bea72cfb8d2bd63cd221481ece19c82bce9c6340",
         "packages/preact-hotkeys/src/useHotkeys.ts": "4183155a0fff6dec8429ea3e7384c816a38315ae87c307e57fe2d5426eace515"
       },
-      "head": "934b73d87bb90bdd346e7a8f47034ed6e330539f",
+      "head": "5a73736b14177019dbd2b656908903f9135a6f65",
       "outcome": "updated",
-      "reason": "Match keyboard events and label requests without requiring a package name. Share a typed binding across registration and the adapter display and ARIA formatters without requiring layout detection.",
+      "reason": "Show strings, raw objects, platform overrides and alternates before display. Explain default input handling and point to the bundled core reference. Show shared options for multiple actions.",
       "evidence": [
         "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md",
-        "Intent validation passed in all 11 packages. All 14 playground tests passed.",
         "packages/preact-hotkeys/dist/index.d.ts",
-        "The preact Save button snippet passed the framework type check using the example project dependencies.",
-        "Luna Low opened this skill on 1/2 Save shortcut requests and 0/2 pending-button controls in fresh sessions. These probes test discovery only. Generated non-React solutions were not graded."
+        "Extracted preact registration and input examples passed a type check with callback and target fixtures. The 397 local PR tasks passed.",
+        "Fresh consumer behavior was tested in React only."
       ]
     },
     "skill:packages/react-hotkeys/skills/react-hotkeys/SKILL.md": {
-      "fingerprint": "a9abb8c1b861e0f4ed8dd7955f54c8511fc7233c16f5d4244dc4d230a43f80dd",
+      "fingerprint": "59dadea2075986dd49009eba549e0ee3bcf35d0c5dc6473826e6784e9dfcdf79",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "7a1f511c5c6e67ed1d40b050dcf333af3bee896bb297f58d3c90ce866908c53b",
         "docs/framework/react/quick-start.md": "45686c7c29713c498ba3df8f2e86e8681373048ed9a476b27a165864bb92194d",
-        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "421e78cab88c34765585dd9ca6da2d8caa1343acd7f12628f6d74bd9be558d25",
+        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "e9f0e6fb1230d8bc7908492760dcac280f80759d05e2a714b598817e9233dfca",
         "packages/react-hotkeys/skills/react-hotkeys/references/app-hotkeys.md": "7c70027e0b92f1f8bfc3fcdda7288955c13400f482f35fe5bee4969dc0561a89",
         "packages/react-hotkeys/src/AppHotkeysProvider.tsx": "b75dd646421fc7f5f5fa868607aa342aeb0b55c109c1adc666d78d968b1fad1a",
         "packages/react-hotkeys/src/HotkeysProvider.tsx": "bfda856a1989c68b42f6c44b3763d02cd2284e13f1189ee803e08957433f1896",
@@ -247,46 +242,45 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "8f9af1b0c01df5651f8d52472f123c9eebde810e211625760a3aeff29ed7c915"
       },
-      "head": "934b73d87bb90bdd346e7a8f47034ed6e330539f",
+      "head": "5a73736b14177019dbd2b656908903f9135a6f65",
       "outcome": "updated",
-      "reason": "Match keyboard events and label requests without requiring a package name. Share a typed binding across registration and the adapter display and ARIA formatters without requiring layout detection.",
+      "reason": "Show strings, raw objects, platform overrides and alternates before display. Explain default input handling and point to the bundled core reference. Show shared options for multiple actions. Include command palettes and cheat sheets from mounted registrations in the description.",
       "evidence": [
         "packages/react-hotkeys/skills/react-hotkeys/SKILL.md",
-        "Intent validation passed in all 11 packages. All 14 playground tests passed.",
         "packages/react-hotkeys/dist/index.d.ts",
-        "The react Save button snippet passed the framework type check using the example project dependencies.",
-        "Fresh Luna High consumer, shortcut-ticket trial 1 with the working tree skills, used both formatter hooks and passed strict types and behavior."
+        "Extracted react registration and input examples passed a type check with callback and target fixtures. The 397 local PR tasks passed.",
+        "Four React fixture checks passed. Luna Low opened React on one of four palette or cheat sheet prompts and neither color palette control. Both Luna efforts used the three input patterns but targeted ArrowDown too narrowly.",
+        "Discovery probes preceded the final listener wording."
       ]
     },
     "skill:packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": {
-      "fingerprint": "9d3ac9ed9bb91ed6ade09a1baf5da5acb4ac35d4a59cb3a1150060b735b31004",
+      "fingerprint": "a0695569810af4f84014cb139823ccf297a9b6e1baf29e754927a12a3f2f0906",
       "snapshot": {
         "docs/framework/solid/guides/hotkeys-provider-and-scopes.md": "84f1250a80fe48db9fe66558897f55314f379bdf068a9745a28f70d5cff3fcdc",
         "docs/framework/solid/quick-start.md": "04ffcb24035cc2139f5ac053e2962944589f01043d3a5d9d8ff3ac8a224bb0b3",
-        "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "b19dafa539b1d6b6cd751df9f7ec02cfb50ef3970a2a3adde5285b655e58dd03",
+        "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "74f8fddc26857fb95864b522f6620971ebaaf0082bec206d52bd292661dc15d6",
         "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "1a6f547b60cd90eef539876366ff17fca80aa8da03e2f510b4c5a8baf69e783b",
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "5d244746c3a4ac24c14c2a7291a0f16b779459014a2f3c20604efb0ea5bad00f",
         "packages/solid-hotkeys/src/appHotkeys.ts": "7e9c3dd663a7c5b863dc95d75a96df5ee3ad7f595ea251e011c5ac1a2a76448a",
         "packages/solid-hotkeys/src/createHotkey.ts": "5f2915b6fa0780e0698bcd88be8971e1373ae9b5062ffae037b61567711d0941",
         "packages/solid-hotkeys/src/createHotkeys.ts": "6caeb2c97fdbd9efd7660141ef4a3f2385f561ac461a2fc7dce7e5e473621262"
       },
-      "head": "934b73d87bb90bdd346e7a8f47034ed6e330539f",
+      "head": "5a73736b14177019dbd2b656908903f9135a6f65",
       "outcome": "updated",
-      "reason": "Match keyboard events and label requests without requiring a package name. Share a typed binding across registration and the adapter display and ARIA formatters without requiring layout detection.",
+      "reason": "Show strings, raw objects, platform overrides and alternates before display. Explain default input handling and point to the bundled core reference. Show shared options for multiple actions.",
       "evidence": [
         "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md",
-        "Intent validation passed in all 11 packages. All 14 playground tests passed.",
         "packages/solid-hotkeys/dist/index.d.ts",
-        "The solid Save button snippet passed the framework type check using the example project dependencies.",
-        "Luna Low opened this skill on 1/2 Save shortcut requests and 0/2 pending-button controls in fresh sessions. These probes test discovery only. Generated non-React solutions were not graded."
+        "Extracted solid registration and input examples passed a type check with callback and target fixtures. The 397 local PR tasks passed.",
+        "Fresh consumer behavior was tested in React only."
       ]
     },
     "skill:packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": {
-      "fingerprint": "9c9de399b8717ab03e1e63e710c13a70b8fb8d420d828fdbf6e553774937a6f0",
+      "fingerprint": "b8c91dcc7d6505dd4fa13b93635b64fb069d98af4115026af708d3818156f198",
       "snapshot": {
         "docs/framework/svelte/guides/hotkeys-provider-and-scopes.md": "d8ab188a74c838ba04e166a971c9d3214f65ece0f6120b6a24368d1f4ceefcec",
         "docs/framework/svelte/quick-start.md": "f4e266816a868362653c6b74c525c28f360cc94ee8a65c24559b6f5af9ad69ec",
-        "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "beb09b32b408882dd5256ef5c9dbfb7bc875011c6f1a730ccfee4c15c1c8361d",
+        "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "a6ce30f318166141244796f203a1eac3f820b42e01c1b4b4cdac89a04f7fd9a6",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/references/app-hotkeys.md": "907cda7cc6bd0f96522cf0af8880556608d064debd659e18712da54daaf45a1d",
         "packages/svelte-hotkeys/src/HotkeysCtx.ts": "2db1fba71a13b0d050f991301f79b1f34746c5ae186ec88798e75ac1b6b16ea7",
         "packages/svelte-hotkeys/src/HotkeysProvider.svelte": "31b81dd58d462919d2188934826781590a93bac8e09d9da5f43e20d10a526de1",
@@ -295,23 +289,22 @@
         "packages/svelte-hotkeys/src/createHotkeys.svelte.ts": "81bd45e05a0e5af4bda5ca777a3506ed07f3316bd20ce04f32efd956036c3435",
         "packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts": "1a21d9a0538be174ccff81ff32bbf04cd7221a4f3d63aae3e9024e02c937cb52"
       },
-      "head": "934b73d87bb90bdd346e7a8f47034ed6e330539f",
+      "head": "5a73736b14177019dbd2b656908903f9135a6f65",
       "outcome": "updated",
-      "reason": "Match keyboard events and label requests without requiring a package name. Share a typed binding across registration and the adapter display and ARIA formatters without requiring layout detection.",
+      "reason": "Show strings, raw objects, platform overrides and alternates before display. Explain default input handling and point to the bundled core reference. Show shared options for multiple actions.",
       "evidence": [
         "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md",
-        "Intent validation passed in all 11 packages. All 14 playground tests passed.",
         "packages/svelte-hotkeys/dist/index.d.ts",
-        "The svelte Save button snippet passed the framework type check using the example project dependencies.",
-        "Luna Low opened this skill on 0/2 Save shortcut requests and 0/2 pending-button controls in fresh sessions. These probes test discovery only. Generated non-React solutions were not graded."
+        "Extracted svelte registration and input examples passed a type check with callback and target fixtures. The 397 local PR tasks passed.",
+        "Fresh consumer behavior was tested in React only."
       ]
     },
     "skill:packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": {
-      "fingerprint": "26aac0b620d234ead68b67240273cfc2cb2911be97d5635b8b2fa704f93a3d26",
+      "fingerprint": "60f907594747a02a513ee8b1432209b1090fad5376e1e258d5a6bcb57d588cc1",
       "snapshot": {
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "61dc7209dd679187272e0c203368836443e6785b513229740f9508de7a99c252",
         "docs/framework/vue/quick-start.md": "db7dfaed2a234be065f14e4a2b118260bf5be63a3a20ca5a9b74ed49a12022b2",
-        "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "1bb4939e500d5d370341777d58513d3a8d6e4f334138f4f71620de914fd1cb7e",
+        "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "0f8becfde229f174ff9b76986d74ac95d8afc5024850bb6f9078301f8f25bad2",
         "packages/vue-hotkeys/skills/vue-hotkeys/references/app-hotkeys.md": "5873ba99201fcc1271bc4f7c2d0e10396e416931579ba95d599bf9bc6bee4367",
         "packages/vue-hotkeys/src/HotkeysProvider.tsx": "454deb6eae2e9945a729efd8f9e26322008b08fc89bb3a5cd473ea6597791189",
         "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "e165d64f2d17610510b8efa00a5ba1dc876805506b6ea68b4749dd27b1aae8e6",
@@ -320,23 +313,22 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
         "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "934b73d87bb90bdd346e7a8f47034ed6e330539f",
+      "head": "5a73736b14177019dbd2b656908903f9135a6f65",
       "outcome": "updated",
-      "reason": "Match keyboard events and label requests without requiring a package name. Share a typed binding across registration and the adapter display and ARIA formatters without requiring layout detection.",
+      "reason": "Show strings, raw objects, platform overrides and alternates before display. Explain default input handling and point to the bundled core reference. Show shared options for multiple actions.",
       "evidence": [
         "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md",
-        "Intent validation passed in all 11 packages. All 14 playground tests passed.",
         "packages/vue-hotkeys/dist/index.d.ts",
-        "The vue Save button snippet passed the framework type check using the example project dependencies.",
-        "Luna Low opened this skill on 2/2 Save shortcut requests and 0/2 pending-button controls in fresh sessions. These probes test discovery only. Generated non-React solutions were not graded."
+        "Extracted vue registration and input examples passed a type check with callback and target fixtures. The 397 local PR tasks passed.",
+        "Fresh consumer behavior was tested in React only."
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "b424b55bca9e61e5d79bc9a7c1fad34ac2beccec5a171012ff28a4302a2234bd",
+      "fingerprint": "3f8d3504a722690d3ac8a5568dcb6ab8d33ae1568267aabcc8c2e602dc733100",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "4e3a8543729fa5ee19f64910bf216c0a61b35ec2baa4513f2c8910cf13599ac9",
-        "_artifacts/skill_spec.md": "5f3f0fb217ccad4fa3317508889d0a4e0e1ca5f0bb598179e6854c94b6dc4fd7",
-        "_artifacts/skill_tree.yaml": "f1cfada5ba6505a4f458c51e0d48fc13be803ecbe28c6470c19ab4db976242d4",
+        "_artifacts/domain_map.yaml": "a065ca57d45cb43c1a14aa01675baa59f1158a38f0b010d29d5b502bd1df194a",
+        "_artifacts/skill_spec.md": "b04a24ae6ad16f5ed3526023e931285f860b5b5aad95f64d5089a8438ec88a48",
+        "_artifacts/skill_tree.yaml": "af66fa88474de5d48395016f87e9e27834faccdfb649cc578ddb746fd2a9f258",
         "docs/framework/alpine/guides/app-hotkeys.md": "ebb41d3c4b3361221520f38cd1992e9ba483a9becb09fef36c5c48f3dee455a1",
         "docs/framework/alpine/guides/custom-hotkeys.md": "cb81d2871ee0d56e805c4e6bcdfff86c330ef40e9be94b11a571393737aa25bb",
         "docs/framework/alpine/quick-start.md": "c391d34f2ddc1901348a6eb425b309809c1181f302ea4e1683f007f3db18bebb",
@@ -369,7 +361,7 @@
         "docs/guides/key-matching-and-layouts.md": "99eb0d71b446c0969f031a68b236a4abaa225aba81327c78f4fd4513405ba609",
         "docs/guides/sensible-defaults.md": "2ca82a5115e6f2b917405ebe0d8fe44be0d3f8b1af4033e855b7785b3d11d565",
         "docs/guides/ui-libraries-and-overlays.md": "5e38908ec37b2cf80323eab445220445f3297e3d278e6b6842a091eab9ac6222",
-        "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "3caacff165e4cc725924ffd14c81baa55064e2d06ee30d4d5ddc7a065303f34d",
+        "packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md": "d68b5472fd8bf4547082478dcd663f41119d9ab8f0c48af4ef7d642ff1695a64",
         "packages/alpine-hotkeys/skills/alpine-hotkeys/references/app-hotkeys.md": "1423e37012eb5a1a6d758462d1aadd41192498a29d425333de8b2794011ac05e",
         "packages/alpine-hotkeys/src/createAppHotkeys.ts": "4b3745b96bdbf7971347bd930b9525b740abfffbd72dfed556d36cc0cbfa6757",
         "packages/alpine-hotkeys/src/createHotkey.ts": "bd60563781632082d7a6be702d7761f0652e45afc36ac8aa1efae1106ae98556",
@@ -378,14 +370,14 @@
         "packages/alpine-hotkeys/src/hotkeyRecorderPlugin.ts": "8ff86447e513f47002c49ed9f60269d485b0cd65b87277bb52cf2d8286ddbd36",
         "packages/alpine-hotkeys/src/hotkeysPlugin.ts": "35ffb8b772a178690d956f3b3a165b577c40d1723e186f5ffdef4a985f7be90b",
         "packages/alpine-hotkeys/src/scope.ts": "4521cc6c2abb1706bdd2b73e158e67b2eef7f5d325e22b1f50b65cf473b56905",
-        "packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": "454c40295c6c26883a0c4001582901acd80156edc73545d5f344f39b43534338",
+        "packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": "18702bbed5ecb9671a816aa0cf2b721a077d4bb7f316b3ed69867a213428f8db",
         "packages/angular-hotkeys/skills/angular-hotkeys/references/app-hotkeys.md": "4ce0d85322513dc8778fb32af746539d0e9082cf0094f488c68d1323e678d01b",
         "packages/angular-hotkeys/src/hotkeys-provider.ts": "13d58e891d79a1497cfe83bf4b7949651ac92948231dfdea6f715cd9e3b677d5",
         "packages/angular-hotkeys/src/injectAppHotkeys.ts": "54fb968091d4af4a5c4359d7fe7e48b0a538783dfd772f7944960afea1e208c5",
         "packages/angular-hotkeys/src/injectHotkey.ts": "c52f0e562a341031a143a064b227191ea687bf7189174b9fbf50f1e2d7b2af45",
         "packages/angular-hotkeys/src/injectHotkeyRecorder.ts": "ae7602e6ba1b54bdb1029a703df1e286c699c0915e6001ae68863beefcb65636",
         "packages/angular-hotkeys/src/injectHotkeys.ts": "4d148891069c46da98490d3780f45cbd3cdb3e9465644f43c41a1c9e57aea34e",
-        "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "44569e5f68d8d9022487cbf9529706c38965c8ea29d7677c9a5eed9c9f5419f4",
+        "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": "018fa61e16fda02da815c3eb115963b1aa04d23fe564b34b3b092da673f237f1",
         "packages/ember-hotkeys/skills/ember-hotkeys/references/app-hotkeys.md": "d467fd6ad6bb19432a5a35be7455ab01f4ab15310572963162bdb96dcb544fed",
         "packages/ember-hotkeys/src/createHotkeysScope.ts": "d7ff70b05c966c0cc62fa41254c8a0b40d4cb96cd081be5eb49878a3e148cbac",
         "packages/ember-hotkeys/src/onHotkey.ts": "0cd156d6a90b341d7f1006df47911b3033ba523a68758274c00df7c8cb9dfbff",
@@ -396,9 +388,10 @@
         "packages/ember-hotkeys/src/useHotkeys.ts": "7461886464a4f70969086f94e617e74becc639c04cdf2ee6e7a5bb9bbdb1b162",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "4c29e725fad7b85f2a03e988dee29d527381c65f096b58928b817436819a38a9",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "a37ac35af4e44ba0fd3a5cfdd9fc70d94026c499b29b0876a14c95fbc4b85736",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "9470e602e9e24e7936dee2d5e3614bf5d7471da59f9f973f608f62d5bd2fbc03",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "d398b259654124471a7b60a57dad509bd71265ae5ef1bd8e38553f5494fda2d2",
         "packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md": "aa49a9851a0ce142edb86a0156fcedc8dfe90ac9ab83d055813fe43218eab387",
         "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "b846de0ec5f265aa5b3d424fb7637ff9f8054854e3b153d5c54eec86600783c8",
+        "packages/hotkeys/skills/hotkeys-core/references/inputs-and-browser-defaults.md": "35a72d72f60e51e68063d125f900210e4aa026f26770cc5a7fd1759b25b837eb",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "c9e98d42a659cd6f4dbf85512ceae4899b93ed9b1922143663d8cfe00fdf593d",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
         "packages/hotkeys/src/app-hotkeys.ts": "105adeffa1e8273269d29fbd6a97f2a57b0d105e80a7e3dc3a4765edff234139",
@@ -406,25 +399,25 @@
         "packages/hotkeys/src/hotkey-manager.ts": "e247be13651290d95a1b64fe43e676d2fba6bc5c66ce583e4a4d8f5f0be0340c",
         "packages/hotkeys/src/hotkey-recorder.ts": "aea5323280962092e3c1b40a3c92ef1ccf2035a87cf36a9299bdd25924e7d9c3",
         "packages/hotkeys/src/match.ts": "47151b659b5cb3289fb3c87222b42c5bf76e2e991cb58a1dae957745aca13efa",
-        "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "c42633691f380c8d84429915c08c09bc03de93a5fd3b31434569f348abeaddae",
+        "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "adccc6f38ed95766fcad56115607e2276c88350c5a947d763088f282a17b23e8",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "dc77be19866d2582e0feb3f04d4b0e6d00796aa42807c1350bdd10592717fe76",
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "6a05daee1247f4e37d6ee9d23a8e97614cd0ad47584674e309535aaeb50ce4c9",
         "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "ac4adc738108631eda84558cf6ce6cd4df325132d74d0dac12ac2cbac39ea732",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "4cc4198cb60316ffdd0c9f574f1aa4b7ce228568fad1a2e8ee3f363606c852a5",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "67a590dc182ac41c4e01aad7441a022296a05794459b0b244a26850600e44092",
-        "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "c7cb5f10e73ae96940ecbe375ca325c782a8a109adc92cbd7764d54514a0eaec",
+        "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "14df831be2c0780e6585b1aed1c97410de53d6d15933f7c96e258c16ffa203f9",
         "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "94a55233f48510150d8f5defc3762a37cead9a65bbc32ec445955e4d1cc15ad1",
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "db0b656cd8f9bbef757011001e9a26b65456eeb03a980a2488e168781ca4c209",
         "packages/octane-hotkeys/src/useAppHotkeys.ts": "f401e40bebf5cfb00160c57d54b870d5dfa25b470088b57cceda86e3a6809c22",
         "packages/octane-hotkeys/src/useHotkey.ts": "c64f0c988a71850ef6e87cbbe767f4b0bc81ba5af01f4d8015603d9965e9327f",
         "packages/octane-hotkeys/src/useHotkeys.ts": "b7b984b8bce32325b037775d6dee6a0a44d9c174090f8a889709325950dab727",
-        "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "8d52a623658b83ad09774d23718e145733ced18c613f5d416ba849e9d5eb3885",
+        "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "7e235964bb04c8d9fdb0a51cdce46a34b277ceed8bee56789c077efccd283107",
         "packages/preact-hotkeys/skills/preact-hotkeys/references/app-hotkeys.md": "3a3ca848e6ae024a5325d291f4113451346ed608eaeee1697230630467e05f25",
         "packages/preact-hotkeys/src/HotkeysProvider.tsx": "d2109bf095d422fcbcad626ac67778b45485bb4495256938aec4b513ce60d7be",
         "packages/preact-hotkeys/src/useAppHotkeys.ts": "9a39eb92678089fde6154958b4b1737897f4a433a16bedb1db4b7768ca20b11f",
         "packages/preact-hotkeys/src/useHotkey.ts": "42f350897efec58e3b0132b9bea72cfb8d2bd63cd221481ece19c82bce9c6340",
         "packages/preact-hotkeys/src/useHotkeys.ts": "4183155a0fff6dec8429ea3e7384c816a38315ae87c307e57fe2d5426eace515",
-        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "421e78cab88c34765585dd9ca6da2d8caa1343acd7f12628f6d74bd9be558d25",
+        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "e9f0e6fb1230d8bc7908492760dcac280f80759d05e2a714b598817e9233dfca",
         "packages/react-hotkeys/skills/react-hotkeys/references/app-hotkeys.md": "7c70027e0b92f1f8bfc3fcdda7288955c13400f482f35fe5bee4969dc0561a89",
         "packages/react-hotkeys/src/AppHotkeysProvider.tsx": "b75dd646421fc7f5f5fa868607aa342aeb0b55c109c1adc666d78d968b1fad1a",
         "packages/react-hotkeys/src/HotkeysProvider.tsx": "bfda856a1989c68b42f6c44b3763d02cd2284e13f1189ee803e08957433f1896",
@@ -448,13 +441,13 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/shortcut-settings.test.tsx": "6a90f6599096c542041481acb90e0a9d705c981e4a8f2288fcea9d0926786b52",
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "8f9af1b0c01df5651f8d52472f123c9eebde810e211625760a3aeff29ed7c915",
-        "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "b19dafa539b1d6b6cd751df9f7ec02cfb50ef3970a2a3adde5285b655e58dd03",
+        "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "74f8fddc26857fb95864b522f6620971ebaaf0082bec206d52bd292661dc15d6",
         "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "1a6f547b60cd90eef539876366ff17fca80aa8da03e2f510b4c5a8baf69e783b",
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "5d244746c3a4ac24c14c2a7291a0f16b779459014a2f3c20604efb0ea5bad00f",
         "packages/solid-hotkeys/src/appHotkeys.ts": "7e9c3dd663a7c5b863dc95d75a96df5ee3ad7f595ea251e011c5ac1a2a76448a",
         "packages/solid-hotkeys/src/createHotkey.ts": "5f2915b6fa0780e0698bcd88be8971e1373ae9b5062ffae037b61567711d0941",
         "packages/solid-hotkeys/src/createHotkeys.ts": "6caeb2c97fdbd9efd7660141ef4a3f2385f561ac461a2fc7dce7e5e473621262",
-        "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "beb09b32b408882dd5256ef5c9dbfb7bc875011c6f1a730ccfee4c15c1c8361d",
+        "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "a6ce30f318166141244796f203a1eac3f820b42e01c1b4b4cdac89a04f7fd9a6",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/references/app-hotkeys.md": "907cda7cc6bd0f96522cf0af8880556608d064debd659e18712da54daaf45a1d",
         "packages/svelte-hotkeys/src/HotkeysCtx.ts": "2db1fba71a13b0d050f991301f79b1f34746c5ae186ec88798e75ac1b6b16ea7",
         "packages/svelte-hotkeys/src/HotkeysProvider.svelte": "31b81dd58d462919d2188934826781590a93bac8e09d9da5f43e20d10a526de1",
@@ -462,7 +455,7 @@
         "packages/svelte-hotkeys/src/createHotkeyRecorder.svelte.ts": "78dc96dcc7127235a29ec03fb41920503bda7838b8e54b878cf5b7320d2c8f6b",
         "packages/svelte-hotkeys/src/createHotkeys.svelte.ts": "81bd45e05a0e5af4bda5ca777a3506ed07f3316bd20ce04f32efd956036c3435",
         "packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts": "1a21d9a0538be174ccff81ff32bbf04cd7221a4f3d63aae3e9024e02c937cb52",
-        "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "1bb4939e500d5d370341777d58513d3a8d6e4f334138f4f71620de914fd1cb7e",
+        "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "0f8becfde229f174ff9b76986d74ac95d8afc5024850bb6f9078301f8f25bad2",
         "packages/vue-hotkeys/skills/vue-hotkeys/references/app-hotkeys.md": "5873ba99201fcc1271bc4f7c2d0e10396e416931579ba95d599bf9bc6bee4367",
         "packages/vue-hotkeys/src/HotkeysProvider.tsx": "454deb6eae2e9945a729efd8f9e26322008b08fc89bb3a5cd473ea6597791189",
         "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "e165d64f2d17610510b8efa00a5ba1dc876805506b6ea68b4749dd27b1aae8e6",
@@ -471,13 +464,15 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
         "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "934b73d87bb90bdd346e7a8f47034ed6e330539f",
-      "outcome": "no-change",
-      "reason": "The domain map and skill spec already distinguish character bindings and fixed positions. The tree still links the same reference and the activation description is unchanged.",
+      "head": "5a73736b14177019dbd2b656908903f9135a6f65",
+      "outcome": "updated",
+      "reason": "Record supported registration forms, the shared input reference and the React palette description. Keep links within installed skills.",
       "evidence": [
+        "_artifacts",
         "_artifacts/domain_map.yaml",
         "_artifacts/skill_spec.md",
-        "_artifacts/skill_tree.yaml"
+        "_artifacts/skill_tree.yaml",
+        "All local Markdown links resolve. No external URLs remain in shipped skills or references."
       ]
     },
     "source:.changeset/intent-skills.md": {
