@@ -84,6 +84,9 @@ export interface HotkeyOptions {
   /** Behavior when this hotkey conflicts with an existing registration on the same target. Defaults to 'warn' */
   conflictBehavior?: ConflictBehavior
   /**
+   * Use `enabled` for a temporary condition, such as disabling Save during
+   * a request. Use a scope to enable or suspend a group of shortcuts together.
+   *
    * Soft-disable: when `false`, the callback does not run but the registration
    * stays in `HotkeyManager` (and in devtools). Toggling this should update the
    * existing handle via `setOptions` rather than unregistering. Defaults to `true`.
@@ -113,19 +116,25 @@ export interface HotkeyOptions {
    */
   ignoreDefaultPrevented?: boolean
   /**
-   * Skip keys that a focused control inside the target uses itself: typing in
-   * text inputs, textarea, select, and contenteditable; Enter/Space on buttons
-   * and summary elements; Enter on links; and navigation keys in ARIA widgets
-   * such as menus, listboxes, tabs, and grids. A hotkey targeted at the control
-   * itself still receives them. Defaults to `'auto'`, which chooses from the
-   * hotkey (the first step of a sequence): true for single keys and Shift/Alt
-   * combos; false for Ctrl/Meta shortcuts, Escape, function keys (F1 to F24),
-   * and media keys, which type nothing. Set false to handle keys even in
-   * these controls.
+   * Usually omit this option. The default `'auto'` protects typing and native
+   * controls while letting shortcuts such as `Mod+S` and `Escape` work in fields.
+   * To send on Enter in one textarea, set `target` to that textarea. A control
+   * targeted directly still receives its own keys with any setting.
    *
-   * With `'auto'`, a Ctrl/Meta shortcut also fires in text fields when the
-   * browser uses the same shortcut to edit text, such as `Mod+Z`, `Mod+A`,
-   * and `Mod+C`. Set true on such a hotkey to leave the shortcut to the field.
+   * - Set `true` to leave editing shortcuts such as `Mod+Z`, `Mod+A` and
+   *   `Mod+C` to text fields inside the target.
+   * - Set `false` only to handle protected keys throughout the target. For
+   *   example, a document-wide Enter shortcut can then intercept a focused
+   *   button's activation.
+   *
+   * `'auto'` uses the first step of a sequence or the chord itself. It chooses
+   * `false` for Ctrl/Meta shortcuts, Escape, function keys (F1 to F24) and
+   * media keys, and `true` for other keys, including Shift/Alt combinations.
+   *
+   * With protection on, shortcuts yield to typing in text inputs, textareas,
+   * selects and contenteditable elements, Enter/Space on buttons and summary
+   * elements, Enter on links, and navigation keys in ARIA widgets such as
+   * menus, listboxes, tabs and grids.
    */
   ignoreInputs?: boolean | 'auto'
   /** The target platform for resolving 'Mod' */
@@ -146,7 +155,9 @@ export interface HotkeyOptions {
    */
   stopPropagation?: boolean
   /**
-   * The DOM element to attach the event listener to. Defaults to document.
+   * Listen on this target (default `document`) to limit a shortcut to events
+   * from it and its descendants. Target a grid directly to handle its arrow
+   * keys while `ignoreInputs` still protects text fields inside the grid.
    * In `register`, `null`, such as a `querySelector` that found nothing,
    * registers nothing and returns an inactive handle, while an omitted or
    * `undefined` target listens on document. `setOptions` does not move a

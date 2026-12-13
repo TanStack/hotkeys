@@ -13,7 +13,7 @@ function useHotkey<T>(
 ): void;
 ```
 
-Defined in: [useHotkey.ts:93](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L93)
+Defined in: [useHotkey.ts:96](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkey.ts#L96)
 
 Vue composable for registering a hotkey: a chord such as `'Mod+S'`, a
 sequence such as `['G', 'G']`, or an app hotkey from `defineAppHotkeys`.
@@ -24,6 +24,9 @@ sequence registers as its chord. An app hotkey uses its effective hotkey
 from `HotkeysProvider` (including the user's custom hotkey) and its
 declared meta and options, and registers nothing while unbound.
 `undefined`, `null`, or `''` registers nothing, for an optional shortcut.
+
+Bind the intended character, such as `?` for Help. Use physical codes only
+for fixed key positions.
 
 ## Type Parameters
 

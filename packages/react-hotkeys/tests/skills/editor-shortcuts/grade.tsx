@@ -79,8 +79,9 @@ export function gradeEditor(Editor: ComponentType<EditorProps>): Array<string> {
     }
 
     view.rerender(<Editor dirty confirmOpen={false} {...spies} />)
+    const savesBeforeControl = spies.onSave.mock.calls.length
     press(controlS)
-    if (spies.onSave.mock.calls.length > 0) {
+    if (spies.onSave.mock.calls.length !== savesBeforeControl) {
       failures.push('Control+S saved on macOS')
     }
     const savesBeforeCommand = spies.onSave.mock.calls.length
@@ -91,7 +92,8 @@ export function gradeEditor(Editor: ComponentType<EditorProps>): Array<string> {
 
     // The confirm dialog owns the keyboard.
     view.rerender(<Editor dirty confirmOpen {...spies} />)
-    press(escape)
+    // Keyboard events originate at the focused element when the dialog moves focus.
+    press(escape, document.activeElement ?? document.body)
     if (spies.onCancelConfirm.mock.calls.length !== 1) {
       failures.push("Escape didn't close the confirm dialog")
     }

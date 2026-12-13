@@ -9,18 +9,18 @@ title: provideHotkeys
 function provideHotkeys(options?): Provider;
 ```
 
-Defined in: [hotkeys-provider.ts:308](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/hotkeys-provider.ts#L308)
+Defined in: [hotkeys-provider.ts:309](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/hotkeys-provider.ts#L309)
 
 Provides default options, app hotkeys, and the user's custom hotkeys to an
 injector, such as the application or a component.
 
 Provide it in a component to create a hotkey scope. A nested provider
 inherits app hotkeys and merges default options. With `scope`, hotkeys
-injected in the component and its children fire only while it exists and
-is enabled; with `exclusive`, only they fire. The scope activates when the
-first hotkey in it is injected. Angular creates the provider lazily, so a
-component with no hotkeys of its own calls `injectHotkeysContext()` to
-activate its scope.
+injected in the component and its children fire only while it exists and is
+enabled. An `exclusive` scope suspends other scopes except nested scopes
+and those listed in `allow`. The scope activates when the first hotkey in
+it is injected. Angular creates the provider lazily, so a component with no
+hotkeys of its own calls `injectHotkeysContext()` to activate its scope.
 
 Put a scoped provider in a component's `providers`, not `Route.providers`.
 By default, the router keeps a route's injector after navigation, so the

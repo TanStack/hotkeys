@@ -9,13 +9,15 @@ title: HotkeysProvider
 function HotkeysProvider<T>(__namedParameters): Element;
 ```
 
-Defined in: [HotkeysProvider.tsx:121](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/HotkeysProvider.tsx#L121)
+Defined in: [HotkeysProvider.tsx:123](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/HotkeysProvider.tsx#L123)
 
 Provides default options, app hotkeys, and the user's custom hotkeys.
 
 Nest providers to create hotkey scopes. A nested provider inherits app
 hotkeys and merges default options. With `scope`, its hotkeys fire only
-while it is mounted and enabled; with `exclusive`, only its hotkeys fire.
+while it is mounted and enabled. An `exclusive` scope suspends other scopes
+except nested scopes and those listed in `allow`. Give stacked dialogs
+distinct scope names.
 
 ## Type Parameters
 

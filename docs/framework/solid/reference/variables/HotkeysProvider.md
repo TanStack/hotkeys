@@ -9,13 +9,15 @@ title: HotkeysProvider
 const HotkeysProvider: ParentComponent<HotkeysProviderProps>;
 ```
 
-Defined in: [HotkeysProvider.tsx:114](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/HotkeysProvider.tsx#L114)
+Defined in: [HotkeysProvider.tsx:116](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/HotkeysProvider.tsx#L116)
 
 Provides default options, app hotkeys, and the user's custom hotkeys.
 
 Nest providers to create hotkey scopes. A nested provider inherits app
 hotkeys and merges default options. With `scope`, its hotkeys fire only
-while it is mounted and enabled; with `exclusive`, only its hotkeys fire.
+while it is mounted and enabled. An `exclusive` scope suspends other scopes
+except nested scopes and those listed in `allow`. Give stacked dialogs
+distinct scope names.
 
 ## Examples
 

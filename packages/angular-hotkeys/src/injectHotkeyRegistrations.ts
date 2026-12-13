@@ -5,11 +5,11 @@ import type { Signal } from '@angular/core'
 import type { HotkeyRegistrationView } from '@tanstack/hotkeys'
 
 /**
- * Angular inject-based API that reactively reads every hotkey registration,
- * chords and sequences, from the singleton HotkeyManager. Narrow each view
- * with `kind`.
- *
- * This does NOT require `provideHotkeys`.
+ * Returns a signal of mounted registrations without requiring a provider.
+ * Check `status` for disabled or suspended shortcuts. Use
+ * `injectAppHotkeyList` to include actions on unmounted pages. Narrow each
+ * view by `kind`.
+ * Changing the result of a core `enabled` getter alone does not notify subscribers.
  *
  * @returns A signal of all registrations, without callbacks
  *

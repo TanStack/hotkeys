@@ -141,7 +141,7 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
 - **Authoring decisions:**
   - Framework-neutral rules have one home in the core skills; framework skills require `@tanstack/hotkeys#hotkeys-core` and keep only their own bindings and mistakes.
   - Skill names carry the package name (`react-hotkeys`, not `react`) so flattened installs don't collide with other libraries' skills.
-  - Guides are linked by URL pattern (`https://tanstack.com/hotkeys/latest/docs/framework/<framework>/guides/<page>.md`) instead of being copied.
+  - Link only to installed skills and their bundled references. Keep guide paths in source metadata for maintainer review.
 - **Checks:**
   - `intent validate` passes for all 12 skills.
   - Intent's example checker resolves bare imports from the repository root, where no framework is installed, and compiles with `jsx: preserve` and standard decorators. Fences it can't check are marked `no-check`: Preact and Solid JSX with provider children, Lit classes that extend `LitElement`, and Alpine components that use magics. Every `ts` and `tsx` fence, including those, also type-checks inside a matching project in `examples/` (only names omitted on purpose were tolerated).
@@ -245,7 +245,7 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
   - Keep framework-agnostic rules and hotkey-option consequences in `hotkeys-core`; keep adapter skills strictly focused on framework syntax, bindings, and framework-specific pitfalls (including adapter-specific `defineHotkey` and UI library `ignoreDefaultPrevented` notes).
   - Encourage calling library APIs directly for the best TypeScript inference and type safety (noting built-in APIs like `defineAppHotkeys` replace older custom registries without banning small typed helpers), and keep sensible defaults (`preventDefault`, `stopPropagation`, `ignoreInputs`) unless a documented override condition applies.
   - Replace all markdown tables with linear bulleted lists to eliminate whitespace padding and improve linear scanning.
-  - Disclose conditional detail into focused references: `choosing-hotkeys.md` (from the Choosing Valid Hotkeys guide), `scopes-and-overlays.md`, `display-and-accessibility.md`, and `testing.md`.
+  - Disclose conditional detail into focused references: `choosing-hotkeys.md`, `inputs-and-browser-defaults.md`, `scopes-and-overlays.md`, `display-and-accessibility.md`, and `testing.md`.
 - **Changes:**
   - `hotkeys-core/SKILL.md`: cut from 16.4 KB (~4,100 tokens) to 7.7 KB (~1,928 tokens); removed the workaround table, adapter-specific method references, and review sediment; added constructive direct-API guidance plus explicit defaults and override triggers; split conditional topics into 4 references (`choosing-hotkeys.md`, `scopes-and-overlays.md`, `display-and-accessibility.md`, `testing.md`, replacing `scopes.md`).
   - `app-hotkeys/SKILL.md` and `references/recording.md`: tightened prose (6.5 KB to 5.5 KB), removed adapter-specific module name, updated `library_version` to `0.46.0`.
@@ -254,3 +254,31 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
   - Deliberately delegated to `.d.ts` JSDoc: shallow-equality `meta` array/object re-render nuance (documented in `hotkey-manager.d.ts`).
 - **Checks:** `intent maintainer sync`, `intent maintainer check`, `pnpm format:check`, and `pnpm run test:pr` (397 affected targets) pass across all 11 packages (12 skills); `@tanstack/react-hotkeys` task checks (`editor-shortcuts`, `shortcut-settings`) pass. Fresh-consumer sessions and description discovery evaluations not yet run (marked unverified).
 - **Remaining work:** task checks for the non-React adapters, description discovery checks for rewritten descriptions, and fresh-consumer evaluations.
+
+## React consumer benchmark revision, December 2026
+
+The maintainer approved revising descriptions and bodies together after the [product ticket benchmark](../evals/full.md). The trial covers core and app hotkeys at 0.49.0 and the React adapter at 0.37.0. Existing names, purposes, dependencies and reference files remain in place. That trial left the nine other adapter entries unchanged.
+
+- Core owns character versus position, native control defaults, overlay ownership and when to recommend a character shortcut setting.
+- App hotkeys distinguishes mounted commands from catalog entries, including alternate grouping, conflict context and snapshot replacement.
+- React keeps the API inventory, ref and provider rules, formatter options and the boundary between public options and adapter internals. The initial revision omitted basic component examples.
+- Trial 3 compares the original and revised Intent mappings, a fixed API inventory and no guidance. The original inputs come from cdadaa2d21d43d85573b20234ae630d77f4a81e2. See [results and limitations](../evals/revised.md). Separate description and body experiments and non-React consumer runs remain open.
+- The 63 follow-up submissions passed 36/39 explicit cases and 23/24 neutral behavior checks. All 20 neutral Hotkeys implementations passed. Keep the formatter and list-item reminders. Recheck symbol handling and ambiguous focus requirements on new tickets.
+
+## Type-first API discovery
+
+All 12 entries start with a dedicated API discovery section. Find the public export in the installed package, follow it to the relevant declaration and read its JSDoc. Keep the adapter API inventory near that pointer and keep accessibility separate. The [JSDoc trial](../evals/jsdoc.md) found that agents often encountered the hook documentation without reaching the core binding types. Keep the concise symbol warning and default input guidance in core. Preserve adapter wiring examples, overlay edge cases and conflict workflows in references.
+
+The trial measured declaration exposure with an API inventory. The reordered skills still need a fresh comparison using the same declarations. Preserve the historical discovery control.
+
+Use topic names for section headings. Keep hotkey syntax and keyboard layouts separate from label formatting and accessibility. Name the relevant framework APIs or concepts in adapter headings.
+
+When choosing shortcuts, recommend the intended character first. A Shift+/ request for Help means `?`. Reserve physical codes for fixed-position requirements as a last resort. Preserve the recorder's output when saving user bindings.
+
+## Shortcut registration and labels in all ten adapters
+
+Match requests for keyboard interactions, button hints, dialog controls, rebinding and keydown or keyup listeners even when the ticket omits the package name. Keep API discovery first. Show one typed `HotkeyChord` shared by the keyboard action, visible label and optional `aria-keyshortcuts`. Use each adapter's display and ARIA formatters without requiring keyboard layout detection. Keep framework-specific setup and cleanup rules.
+
+The consumer benchmark evaluates React. Check the other adapters' examples against their own framework types and track discovery separately from working implementations.
+
+Show string and raw chords, platform overrides, alternate keys for one action and bulk registration before the label example. Lit uses separate controllers. Demonstrate default input handling with a command shortcut, native text undo and Enter on one field. Keep input exceptions and propagation rules in the core `references/inputs-and-browser-defaults.md` and point every adapter there. React discovery includes command palettes and cheat sheets built from mounted registrations.

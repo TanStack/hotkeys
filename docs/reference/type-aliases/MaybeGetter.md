@@ -9,7 +9,7 @@ title: MaybeGetter
 type MaybeGetter<T> = T | (() => T);
 ```
 
-Defined in: [hotkey.types.ts:651](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L651)
+Defined in: [hotkey.types.ts:656](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L656)
 
 A value, or a function that returns it, for options read when needed.
 

@@ -9,9 +9,10 @@ title: useHotkeyRegistrations
 function useHotkeyRegistrations(owner): HotkeyRegistrationsResult;
 ```
 
-Defined in: [packages/ember-hotkeys/src/useHotkeyRegistrations.ts:7](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useHotkeyRegistrations.ts#L7)
+Defined in: [packages/ember-hotkeys/src/useHotkeyRegistrations.ts:10](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useHotkeyRegistrations.ts#L10)
 
-Reads public snapshots of every registration, chords and sequences.
+Read mounted registrations through `.hotkeys`. Pass the component as owner
+for cleanup. Use `useAppHotkeyList` to include unmounted actions.
 
 ## Parameters
 

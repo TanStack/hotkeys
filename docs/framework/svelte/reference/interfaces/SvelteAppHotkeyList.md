@@ -17,4 +17,4 @@ readonly current: RegisteredAppHotkeyListItem[];
 
 Defined in: [packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts:57](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts#L57)
 
-Every app hotkey with its live status, in declaration order.
+Every app hotkey with its live status, in object key order (array index IDs first, in ascending order).

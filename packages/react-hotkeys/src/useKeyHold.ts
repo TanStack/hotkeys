@@ -5,10 +5,8 @@ import { useSelector } from './_useSelector'
 import type { IndividualKey } from '@tanstack/hotkeys'
 
 /**
- * React hook that returns whether a specific key is currently being held.
- *
- * This hook subscribes to the global KeyStateTracker and uses a selector to determine if
- * the specified key is held.
+ * Returns whether the key is down. For the toggled state of Caps Lock, use
+ * `useKeyLockState`.
  *
  * @param key - The key to check (e.g., 'Shift', 'Control', 'A')
  * @returns True if the key is currently held down

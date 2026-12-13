@@ -1110,7 +1110,7 @@ export class AppHotkeysStore<T extends AppHotkeys = AppHotkeys> {
   }
 
   /**
-   * Joins app hotkeys with live registrations, in declaration order.
+   * Joins app hotkeys with live registrations, in object key order (array index IDs first, in ascending order).
    * Adapters call this with the manager's registration views.
    */
   getList(

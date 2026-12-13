@@ -16,17 +16,19 @@ review:
     - .changeset/**
     - '**/CHANGELOG.md'
 skills:
+  # Every entry begins with API discovery through installed declarations.
+  # References cover task-specific workflows after the public API lookup.
   - name: hotkeys-core
     slug: hotkeys-core
     domain: hotkeys
     package: packages/hotkeys
     path: skills/hotkeys-core/SKILL.md
-    description: "Use when adding, fixing, or reviewing keyboard shortcuts with
-      TanStack Hotkeys: replacing keydown listeners or another shortcut library,
-      choosing hotkey options and defaults, deciding how hotkeys turn on and off
-      (enabled, scopes, targets), picking valid cross-platform hotkeys,
-      sequences, or testing hotkeys. Load the framework adapter's skill
-      alongside this when using a framework adapter."
+    description: >-
+      For adding or debugging keyboard shortcuts, key sequences, or keydown
+      handlers in web apps. Includes shortcuts that fire while typing, Escape in
+      dialogs, conflicting bindings, and keys that differ across platforms or
+      keyboard layouts. Use this skill when considering adding event listeners
+      for keydown or keyup.
     sources:
       - src/hotkey-manager.ts
       - src/match.ts
@@ -38,6 +40,7 @@ skills:
       - TanStack/hotkeys:packages/react-hotkeys/tests/skills/editor-shortcuts/**
     references:
       - references/choosing-hotkeys.md
+      - references/inputs-and-browser-defaults.md
       - references/scopes-and-overlays.md
       - references/display-and-accessibility.md
       - references/testing.md
@@ -51,11 +54,11 @@ skills:
     domain: app-hotkeys
     package: packages/hotkeys
     path: skills/app-hotkeys/SKILL.md
-    description: Use when an app built with TanStack Hotkeys needs a keyboard
-      shortcut cheat sheet or help dialog, a command palette whose commands may
-      have shortcuts, a settings screen where users rebind, unbind, or reset
-      shortcuts, recording the shortcut a user presses, conflict checks between
-      shortcuts, or saving custom shortcuts to storage.
+    description: >-
+      Use for keyboard shortcut settings, “press a key” recording, conflicts,
+      saved preferences, cheat sheets and command palettes in projects with
+      TanStack Hotkeys. Covers actions on closed pages and changes that must
+      work immediately.
     sources:
       - src/app-hotkeys.ts
       - src/hotkey-recorder.ts
@@ -77,12 +80,12 @@ skills:
     domain: framework-bindings
     package: packages/react-hotkeys
     path: skills/react-hotkeys/SKILL.md
-    description:
-      'Use when adding or fixing keyboard shortcuts in a React app with
-      @tanstack/react-hotkeys: useHotkey and useHotkeys, refs and callback-ref
-      state as targets, HotkeysProvider and AppHotkeysProvider, dialog scopes,
-      app hotkey hooks, recorders, held-key and hint hooks, or replacing
-      useEffect keydown listeners and react-hotkeys-hook.'
+    description: >-
+      For React keyboard shortcuts, keydown or keyup listeners, and shortcut
+      labels in the UI or ARIA attributes. Includes command palettes and cheat
+      sheets built from mounted registrations, button hints, dialog controls,
+      held keys, and rebinding. Use this skill when considering adding event
+      listeners for keydown or keyup in React.
     sources:
       - src/useHotkey.ts
       - src/useHotkeys.ts
@@ -104,12 +107,11 @@ skills:
     domain: framework-bindings
     package: packages/preact-hotkeys
     path: skills/preact-hotkeys/SKILL.md
-    description:
-      'Use when adding or fixing keyboard shortcuts in a Preact app with
-      @tanstack/preact-hotkeys: useHotkey and useHotkeys, refs and callback-ref
-      state as targets, HotkeysProvider defaults and dialog scopes, app hotkey
-      hooks, recorders, held-key and hint hooks, or replacing useEffect keydown
-      listeners.'
+    description: >-
+      For Preact features that respond to key presses or show keyboard shortcuts
+      in the UI or ARIA attributes, including command palettes, shortcut hints
+      on buttons, dialog controls, held keys, and rebinding. Use this skill when
+      considering adding event listeners for keydown or keyup.
     sources:
       - src/useHotkey.ts
       - src/useHotkeys.ts
@@ -128,12 +130,11 @@ skills:
     domain: framework-bindings
     package: packages/solid-hotkeys
     path: skills/solid-hotkeys/SKILL.md
-    description:
-      'Use when adding or fixing keyboard shortcuts in a SolidJS app with
-      @tanstack/solid-hotkeys: createHotkey and createHotkeys, accessor options
-      and signal targets, HotkeysProvider defaults and dialog scopes, app hotkey
-      primitives, recorders, held-key and hint primitives, or replacing onMount
-      keydown listeners.'
+    description: >-
+      For Solid features that respond to key presses or show keyboard shortcuts
+      in the UI or ARIA attributes, including command palettes, shortcut hints
+      on buttons, dialog controls, held keys, and rebinding. Use this skill when
+      considering adding event listeners for keydown or keyup.
     sources:
       - src/createHotkey.ts
       - src/createHotkeys.ts
@@ -153,13 +154,11 @@ skills:
     domain: framework-bindings
     package: packages/vue-hotkeys
     path: skills/vue-hotkeys/SKILL.md
-    description:
-      'Use when adding or fixing keyboard shortcuts in a Vue 3 app with
-      @tanstack/vue-hotkeys: useHotkey and useHotkeys composables, refs and
-      getters as options, template-ref targets, HotkeysProvider and
-      provideHotkeysContext scopes, app hotkey composables, recorders, held-key
-      and hint composables, or replacing @keydown handlers and window keydown
-      listeners.'
+    description: >-
+      For Vue features that respond to key presses or show keyboard shortcuts in
+      the UI or ARIA attributes, including command palettes, shortcut hints on
+      buttons, dialog controls, held keys, and rebinding. Use this skill when
+      considering adding event listeners for keydown or keyup.
     sources:
       - src/useHotkey.ts
       - src/useHotkeys.ts
@@ -180,11 +179,11 @@ skills:
     domain: framework-bindings
     package: packages/svelte-hotkeys
     path: skills/svelte-hotkeys/SKILL.md
-    description: 'Use when adding or fixing keyboard shortcuts in a Svelte 5 app
-      with @tanstack/svelte-hotkeys: createHotkey and createHotkeys, getter
-      options, createHotkeyAttachment for element hotkeys, HotkeysProvider and
-      setHotkeysContext scopes, app hotkey getters, recorders, held-key and hint
-      getters, or replacing svelte:window keydown handlers.'
+    description: >-
+      For Svelte features that respond to key presses or show keyboard shortcuts
+      in the UI or ARIA attributes, including command palettes, shortcut hints
+      on buttons, dialog controls, held keys, and rebinding. Use this skill when
+      considering adding event listeners for keydown or keyup.
     sources:
       - src/createHotkey.svelte.ts
       - src/createHotkeys.svelte.ts
@@ -205,12 +204,11 @@ skills:
     domain: framework-bindings
     package: packages/angular-hotkeys
     path: skills/angular-hotkeys/SKILL.md
-    description: 'Use when adding or fixing keyboard shortcuts in an Angular app
-      with @tanstack/angular-hotkeys: injectHotkey and injectHotkeys in an
-      injection context, signal-driven options, viewChild targets,
-      provideHotkeys defaults and component scopes, app hotkey injectors,
-      recorders, held-key and hint injectors, or replacing @HostListener keydown
-      handlers.'
+    description: >-
+      For Angular features that respond to key presses or show keyboard
+      shortcuts in the UI or ARIA attributes, including command palettes,
+      shortcut hints on buttons, dialog controls, held keys, and rebinding. Use
+      this skill when considering adding event listeners for keydown or keyup.
     sources:
       - src/injectHotkey.ts
       - src/injectHotkeys.ts
@@ -231,12 +229,11 @@ skills:
     domain: framework-bindings
     package: packages/lit-hotkeys
     path: skills/lit-hotkeys/SKILL.md
-    description:
-      'Use when adding or fixing keyboard shortcuts in Lit web components
-      with @tanstack/lit-hotkeys: the @hotkey decorator, HotkeyController with
-      an options function, element targets, scopes activated from the hotkey
-      manager, app hotkey and recorder controllers, held-key controllers, or
-      replacing keydown listeners in connectedCallback.'
+    description: >-
+      For Lit features that respond to key presses or show keyboard shortcuts in
+      the UI or ARIA attributes, including command palettes, shortcut hints on
+      buttons, dialog controls, held keys, and rebinding. Use this skill when
+      considering adding event listeners for keydown or keyup.
     sources:
       - src/decorators/hotkey.ts
       - src/controllers/hotkey.ts
@@ -257,12 +254,11 @@ skills:
     domain: framework-bindings
     package: packages/alpine-hotkeys
     path: skills/alpine-hotkeys/SKILL.md
-    description:
-      'Use when adding or fixing keyboard shortcuts in an Alpine.js app
-      with @tanstack/alpine-hotkeys: createHotkeysScope owners, the $hotkeys
-      magic and hotkeysPlugin, x-hotkey directive, getter options, element
-      targets with $refs, scopes activated from the hotkey manager, app hotkeys,
-      recorders, and held keys, or replacing @keydown.window handlers.'
+    description: >-
+      For Alpine features that respond to key presses or show keyboard shortcuts
+      in the UI or ARIA attributes, including command palettes, shortcut hints
+      on buttons, dialog controls, held keys, and rebinding. Use this skill when
+      considering adding event listeners for keydown or keyup.
     sources:
       - src/createHotkeysScope.ts
       - src/hotkeysPlugin.ts
@@ -286,13 +282,11 @@ skills:
     domain: framework-bindings
     package: packages/ember-hotkeys
     path: skills/ember-hotkeys/SKILL.md
-    description:
-      'Use when adding or fixing keyboard shortcuts in an Ember app with
-      @tanstack/ember-hotkeys: the useHotkey and useHotkeys template helpers,
-      onHotkey and onHotkeys element modifiers, createHotkeysScope defaults,
-      scopes activated from the hotkey manager, app hotkeys, recorders, and held
-      keys in strict-mode .gts components, or replacing keydown event
-      listeners.'
+    description: >-
+      For Ember features that respond to key presses or show keyboard shortcuts
+      in the UI or ARIA attributes, including command palettes, shortcut hints
+      on buttons, dialog controls, held keys, and rebinding. Use this skill when
+      considering adding event listeners for keydown or keyup.
     sources:
       - src/useHotkey.ts
       - src/useHotkeys.ts
@@ -316,12 +310,11 @@ skills:
     domain: framework-bindings
     package: packages/octane-hotkeys
     path: skills/octane-hotkeys/SKILL.md
-    description:
-      'Use when adding or fixing keyboard shortcuts in an Octane app with
-      @tanstack/octane-hotkeys: useHotkey and useHotkeys in .tsrx components,
-      element state as targets, HotkeysProvider defaults and dialog scopes, app
-      hotkey hooks, recorders, held-key and hint hooks, or replacing keydown
-      listeners.'
+    description: >-
+      For Octane features that respond to key presses or show keyboard shortcuts
+      in the UI or ARIA attributes, including command palettes, shortcut hints
+      on buttons, dialog controls, held keys, and rebinding. Use this skill when
+      considering adding event listeners for keydown or keyup.
     sources:
       - src/useHotkey.ts
       - src/useHotkeys.ts

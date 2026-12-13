@@ -20,7 +20,10 @@ function requireStore(
   )
 }
 
-/** Reads the effective app hotkeys from `provideAppHotkeys`, typed by `Register`. */
+/**
+ * Read the effective catalog through `.value` after `provideAppHotkeys`. Use
+ * a getter for dotted IDs so templates follow rebinding.
+ */
 export function useAppHotkeys(
   owner: object,
 ): EmberHotkeyState<RegisteredAppHotkeys> {
@@ -33,9 +36,10 @@ export function useAppHotkeys(
 }
 
 /**
- * Lists every app hotkey with its live status, for cheat sheets and settings
- * screens. App hotkeys whose components have not rendered are `'inactive'`;
- * those without a hotkey are `'unbound'`.
+ * Lists the catalog in object key order, with array index IDs first in ascending order.
+ * Read `.value` for rows with
+ * `appHotkey` and `status`. A shortcut without a binding is `unbound`. A
+ * bound shortcut with no registration is `inactive`.
  */
 export function useAppHotkeyList(owner: object): EmberAppHotkeyList {
   const store = trackPublishedAppHotkeys(owner)
@@ -48,9 +52,9 @@ export function useAppHotkeyList(owner: object): EmberAppHotkeyList {
 }
 
 /**
- * Reads and changes the user's custom hotkeys. Changes apply to every
- * registered app hotkey immediately and are passed to
- * `onCustomHotkeysChange`, ready to save.
+ * Read and update saved overrides. Pass the recorder's `context` to
+ * `findConflicts` and `setCustomHotkey`. Save the complete
+ * `onCustomHotkeysChange` snapshot so resets persist.
  */
 export function useCustomHotkeys(owner: object): EmberCustomHotkeys {
   const store = trackPublishedAppHotkeys(owner)

@@ -1,6 +1,6 @@
 # App hotkeys in Svelte
 
-The `@tanstack/hotkeys#app-hotkeys` skill owns the rules. This is the Svelte wiring.
+For conflict and persistence rules see `@tanstack/hotkeys#app-hotkeys`.
 
 ```ts
 // app-hotkeys.ts

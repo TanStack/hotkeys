@@ -9,11 +9,11 @@ title: useCustomHotkeys
 function useCustomHotkeys(): UseCustomHotkeysResult;
 ```
 
-Defined in: [appHotkeys.ts:70](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/appHotkeys.ts#L70)
+Defined in: [appHotkeys.ts:71](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/appHotkeys.ts#L71)
 
-Reads and changes the user's custom hotkeys. Changes apply to every
-registered app hotkey immediately and are passed to the provider's
-`onCustomHotkeysChange`, ready to save.
+Read and update saved overrides. Pass the recorder's `context` to
+`findConflicts` and `setCustomHotkey`. Save the complete
+`onCustomHotkeysChange` snapshot so resets persist.
 
 ## Returns
 

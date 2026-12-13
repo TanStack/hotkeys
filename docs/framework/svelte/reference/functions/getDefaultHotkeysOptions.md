@@ -9,7 +9,9 @@ title: getDefaultHotkeysOptions
 function getDefaultHotkeysOptions(): HotkeysProviderOptions;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/HotkeysCtx.ts:184](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/HotkeysCtx.ts#L184)
+Defined in: [packages/svelte-hotkeys/src/HotkeysCtx.ts:188](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/HotkeysCtx.ts#L188)
+
+Reads the current provider defaults at call time, or an empty object without a provider.
 
 ## Returns
 

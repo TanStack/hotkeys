@@ -9,9 +9,10 @@ title: useHeldKeys
 function useHeldKeys(owner): EmberHotkeyState<string[]>;
 ```
 
-Defined in: [packages/ember-hotkeys/src/useHeldKeys.ts:6](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useHeldKeys.ts#L6)
+Defined in: [packages/ember-hotkeys/src/useHeldKeys.ts:9](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useHeldKeys.ts#L9)
 
-Pass the containing component as owner to release the subscription on destruction.
+Read held key names through `.value`. Pass the component as owner so
+destruction releases the subscription.
 
 ## Parameters
 

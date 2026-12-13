@@ -11,7 +11,7 @@ type RawHotkeyChord =
 | object & RawModifiers & { [K in HotkeyPlatform | "default" | "alternates"]?: never };
 ```
 
-Defined in: [hotkey.types.ts:214](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L214)
+Defined in: [hotkey.types.ts:219](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L219)
 
 A chord written as an object instead of a string, for building chords from
 data. Set `key` for a logical key or `code` for a physical one, and set a

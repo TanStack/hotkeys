@@ -9,11 +9,12 @@ title: useAppHotkeyList
 function useAppHotkeyList(): RegisteredAppHotkeyListItem[];
 ```
 
-Defined in: [useAppHotkeys.ts:43](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useAppHotkeys.ts#L43)
+Defined in: [useAppHotkeys.ts:44](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useAppHotkeys.ts#L44)
 
-Lists every app hotkey with its live status, in declaration order, for
-cheat sheets and settings screens. App hotkeys whose components have not
-mounted are `'inactive'`; those without a hotkey are `'unbound'`.
+Lists the catalog in object key order, with array index IDs first in ascending order.
+Each row pairs `appHotkey` with
+`status`. A shortcut without a binding is `unbound`. A bound shortcut with
+no registration is `inactive`.
 
 ## Returns
 

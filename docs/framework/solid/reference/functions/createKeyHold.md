@@ -9,12 +9,10 @@ title: createKeyHold
 function createKeyHold(key): () => boolean;
 ```
 
-Defined in: [createKeyHold.ts:46](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createKeyHold.ts#L46)
+Defined in: [createKeyHold.ts:44](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createKeyHold.ts#L44)
 
-SolidJS primitive that returns whether a specific key is currently being held.
-
-This primitive subscribes to the global KeyStateTracker and uses a selector to determine if the
-specified key is held.
+Returns an accessor for whether the key is down. For the toggled state of
+Caps Lock, use `createKeyLockState`.
 
 ## Parameters
 

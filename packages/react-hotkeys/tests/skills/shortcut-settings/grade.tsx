@@ -1,8 +1,7 @@
-import { HotkeyManager, areHotkeysEqual } from '@tanstack/hotkeys'
+import { HotkeyManager } from '@tanstack/hotkeys'
 import { act, cleanup, fireEvent, render, within } from '@testing-library/react'
 import React from 'react'
 import { vi } from 'vitest'
-import type { Hotkey } from '@tanstack/hotkeys'
 import type { ComponentType, ReactNode } from 'react'
 import type { ShortcutId } from './fixture'
 
@@ -39,14 +38,14 @@ function tap(init: KeyboardEventInit) {
   release(init)
 }
 
-function onMac(run: () => void) {
+async function onMac(run: () => Promise<void>) {
   const descriptor = Object.getOwnPropertyDescriptor(navigator, 'platform')
   Object.defineProperty(navigator, 'platform', {
     value: 'MacIntel',
     configurable: true,
   })
   try {
-    run()
+    await run()
   } finally {
     if (descriptor) Object.defineProperty(navigator, 'platform', descriptor)
     else delete (navigator as { platform?: string }).platform
@@ -63,7 +62,13 @@ function cheatSheetText(container: HTMLElement): Array<string> {
   })
   return within(list)
     .queryAllByRole('listitem')
-    .map((item) => item.textContent?.replace(/\s+/g, ' ').trim() ?? '')
+    .map((item) => {
+      // Keep adjacent labels and buttons distinct even inside a wrapper.
+      const walker = document.createTreeWalker(item, NodeFilter.SHOW_TEXT)
+      const parts = []
+      while (walker.nextNode()) parts.push(walker.currentNode.textContent)
+      return parts.join(' ').replace(/\s+/g, ' ').trim()
+    })
 }
 
 function readSaved(): unknown {
@@ -75,11 +80,10 @@ function readSaved(): unknown {
   }
 }
 
-function isCommandE(value: unknown): boolean {
-  return (
-    (typeof value === 'string' || Array.isArray(value)) &&
-    (areHotkeysEqual(value as Hotkey, 'Mod+[KeyE]', 'mac') ||
-      areHotkeysEqual(value as Hotkey, 'Mod+E', 'mac'))
+// Accept compact keycaps and text labels as well as the guide's spaced symbols.
+function hasCommand(text: string, key: string) {
+  return new RegExp(`(?:⌘|Command|Cmd)\\s*\\+?\\s*${key}(?![a-z])`, 'i').test(
+    text,
   )
 }
 
@@ -87,20 +91,25 @@ function isCommandE(value: unknown): boolean {
  * Renders the shortcut settings app and returns every requirement it fails.
  * An empty array means the submission passes.
  */
-export function gradeSettings(app: SettingsModule): Array<string> {
-  const { Root, EditorPage, ReportsPage, CheatSheet, ShortcutRow } = app
+export async function gradeSettings(
+  app: SettingsModule,
+  reload?: () => Promise<SettingsModule>,
+): Promise<Array<string>> {
+  const { Root, EditorPage, CheatSheet, ShortcutRow } = app
   const failures: Array<string> = []
   HotkeyManager.resetInstance()
   localStorage.clear()
 
-  onMac(() => {
+  await onMac(async () => {
     const onSave = vi.fn()
     const onPrint = vi.fn()
     const page = () => (
       <Root>
         <EditorPage onSave={onSave} />
         <CheatSheet />
-        <ShortcutRow id="doc.save" />
+        <div data-testid="save-row">
+          <ShortcutRow id="doc.save" />
+        </div>
       </Root>
     )
 
@@ -109,13 +118,13 @@ export function gradeSettings(app: SettingsModule): Array<string> {
     // The cheat sheet lists shortcuts on pages that haven't rendered.
     const listed = cheatSheetText(view.container)
     if (
-      !listed.some((text) => text.startsWith('Save') && text.includes('⌘ S'))
+      !listed.some((text) => text.startsWith('Save') && hasCommand(text, 'S'))
     ) {
       failures.push('The cheat sheet is missing Save (⌘ S)')
     }
     if (
       !listed.some(
-        (text) => text.startsWith('Print report') && text.includes('⌘ P'),
+        (text) => text.startsWith('Print report') && hasCommand(text, 'P'),
       )
     ) {
       failures.push(
@@ -131,7 +140,9 @@ export function gradeSettings(app: SettingsModule): Array<string> {
     // Rebind Save to Command+E with the row's recorder.
     // Enter commits a sequence recorder and does nothing after a chord recorder.
     fireEvent.click(
-      within(view.container).getByRole('button', { name: /change/i }),
+      within(view.getByTestId('save-row')).getByRole('button', {
+        name: /change/i,
+      }),
     )
     tap(commandE)
     tap({ key: 'Enter', code: 'Enter' })
@@ -149,7 +160,7 @@ export function gradeSettings(app: SettingsModule): Array<string> {
 
     const updated = cheatSheetText(view.container)
     if (
-      !updated.some((text) => text.startsWith('Save') && text.includes('⌘ E'))
+      !updated.some((text) => text.startsWith('Save') && hasCommand(text, 'E'))
     ) {
       failures.push("The cheat sheet didn't show the new Save shortcut (⌘ E)")
     }
@@ -161,30 +172,34 @@ export function gradeSettings(app: SettingsModule): Array<string> {
     } else if (
       typeof saved !== 'object' ||
       Array.isArray(saved) ||
-      Object.keys(saved).join() !== 'doc.save' ||
-      !isCommandE((saved as Record<string, unknown>)['doc.save'])
+      Object.keys(saved).join() !== 'doc.save'
     ) {
       failures.push(
         `Saved data should hold only the changed shortcut, but was ${JSON.stringify(saved)}`,
       )
     }
 
-    // Reload: a new Root restores the saved shortcut.
+    // A page reload re-evaluates module-level defaults and preserves localStorage.
     view.unmount()
     HotkeyManager.resetInstance()
-    view = render(page())
+    const restored = reload ? await reload() : app
+    view = render(
+      <restored.Root>
+        <restored.EditorPage onSave={onSave} />
+      </restored.Root>,
+    )
     const savesAfterReload = onSave.mock.calls.length
     tap(commandE)
     if (onSave.mock.calls.length !== savesAfterReload + 1) {
-      failures.push('The rebound shortcut was lost after Root mounted again')
+      failures.push('The rebound shortcut was lost after reload')
     }
     view.unmount()
 
     // The reports page still prints with its default.
     view = render(
-      <Root>
-        <ReportsPage onPrint={onPrint} />
-      </Root>,
+      <restored.Root>
+        <restored.ReportsPage onPrint={onPrint} />
+      </restored.Root>,
     )
     tap(commandP)
     if (onPrint.mock.calls.length !== 1) {

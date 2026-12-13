@@ -4,7 +4,10 @@ import { select } from './utils'
 import type { IndividualKey, MaybeGetter } from '@tanstack/hotkeys'
 import type { EmberHotkeyState } from './types'
 
-/** Getter arguments can read changing tracked component properties. */
+/**
+ * Read `.value` to check whether the key is down. Pass a getter for a tracked
+ * key. For Caps Lock state use `useKeyLockState`.
+ */
 export function useKeyHold(
   owner: object,
   key: MaybeGetter<IndividualKey>,

@@ -15,7 +15,7 @@ Defined in: [hotkey-recorder.ts:85](https://github.com/TanStack/hotkeys/blob/mai
 optional detectConflicts?: boolean | HotkeyConflictOptions;
 ```
 
-Defined in: [hotkey-recorder.ts:91](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-recorder.ts#L91)
+Defined in: [hotkey-recorder.ts:95](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-recorder.ts#L95)
 
 Opt in to live-registry conflicts, including sequence prefixes. Default: false.
 
@@ -27,7 +27,7 @@ Opt in to live-registry conflicts, including sequence prefixes. Default: false.
 optional onReject?: (rejection) => void;
 ```
 
-Defined in: [hotkey-recorder.ts:93](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-recorder.ts#L93)
+Defined in: [hotkey-recorder.ts:97](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-recorder.ts#L97)
 
 Rejected candidates leave recording active.
 
@@ -49,7 +49,7 @@ Rejected candidates leave recording active.
 optional platform?: HotkeyPlatform;
 ```
 
-Defined in: [hotkey-recorder.ts:89](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-recorder.ts#L89)
+Defined in: [hotkey-recorder.ts:93](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-recorder.ts#L93)
 
 Platform used for Mod and AltGraph handling. Defaults to platform detection.
 
@@ -61,6 +61,8 @@ Platform used for Mod and AltGraph handling. Defaults to platform detection.
 optional recordBy?: RecorderKeyMode;
 ```
 
-Defined in: [hotkey-recorder.ts:87](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-recorder.ts#L87)
+Defined in: [hotkey-recorder.ts:91](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-recorder.ts#L91)
 
-How the pressed key is written. Default: `'auto'`.
+Usually keep `'auto'`. It records the intended character where possible
+and falls back to a code when needed to reproduce the press. Choose
+`'code'` only for fixed positions. Save the recorded binding unchanged.

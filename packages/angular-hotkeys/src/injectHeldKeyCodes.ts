@@ -6,8 +6,8 @@ import type { Signal } from '@angular/core'
 /**
  * Angular inject-based API that returns a signal of a map from held key names to their physical `event.code` values.
  *
- * Useful for debugging which physical key was pressed (e.g. distinguishing
- * left vs right Shift via "ShiftLeft" / "ShiftRight").
+ * If both Shift keys are held, `Shift` shows only the last one pressed
+ * (`ShiftLeft` or `ShiftRight`).
  *
  * @returns Signal of record mapping normalized key names to their `event.code` values
  *

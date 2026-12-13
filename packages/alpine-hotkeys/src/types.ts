@@ -111,6 +111,9 @@ export interface AlpineCreateHotkeyRecorder {
 /** Registrations and reactive state owned by one Alpine component. */
 export interface AlpineHotkeys {
   /**
+   * Bind punctuation by character, such as `?` for Help. Use physical codes
+   * only for fixed positions.
+   *
    * Register one hotkey: a chord such as `'Mod+S'`, a sequence such as
    * `['G', 'G']`, or an app hotkey. Getters track changing hotkeys and options.
    * `undefined`, `null`, or `''` registers nothing, for an optional shortcut.
@@ -125,7 +128,7 @@ export interface AlpineHotkeys {
   createHeldKeys: () => AlpineHotkeyState<Array<string>>
   /** Read the mapping of held logical names to physical codes through `.value`. */
   createHeldKeyCodes: () => AlpineHotkeyState<Record<string, string>>
-  /** Read whether a key is held through `.value`. */
+  /** Read whether a key is held through `.value`. Use `createKeyLockState` to check whether Caps Lock is on. */
   createKeyHold: (key: MaybeGetter<IndividualKey>) => AlpineHotkeyState<boolean>
   /**
    * Read whether a lock key, such as Caps Lock, is on through `.value`: `true`
@@ -177,7 +180,7 @@ export interface AlpineHotkeys {
     >,
     options?: MaybeGetter<HeldModifierOptions>,
   ) => AlpineHotkeyState<boolean>
-  /** Read live registrations, including disabled entries. */
+  /** Read mounted registrations in `.hotkeys`. Check `status` for disabled or suspended shortcuts. A core `enabled` getter can change without notifying subscribers. */
   createHotkeyRegistrations: () => HotkeyRegistrationsResult
   /** Read the active, exclusive, allowed, and suspended scopes through `.value`. */
   createHotkeyScopesState: () => AlpineHotkeyState<HotkeyScopesState>
@@ -290,11 +293,11 @@ export interface AlpineHotkeys {
   createKeyboardLayout: () => AlpineHotkeyState<KeyboardLayoutMap | null>
   /** Read the effective app hotkeys from `provideAppHotkeys` through `.value`. */
   createAppHotkeys: () => AlpineHotkeyState<RegisteredAppHotkeys>
-  /** Read every app hotkey with its live status through `.value`. */
+  /** Read all catalog rows through `.value`, including unmounted actions. Each row has `appHotkey` and `status`. */
   createAppHotkeyList: () => AlpineHotkeyState<
     Array<RegisteredAppHotkeyListItem>
   >
-  /** Read and change the user's custom hotkeys. */
+  /** Manage shortcut overrides. Pass the recording context to `findConflicts` and `setCustomHotkey`. */
   createCustomHotkeys: () => AlpineCustomHotkeys
   /** Release every registration, subscription, effect, and recorder. Idempotent. */
   destroy: () => void

@@ -9,12 +9,15 @@ title: useHotkeyRegistrations
 function useHotkeyRegistrations(): Readonly<Ref<HotkeyRegistrationView[]>>;
 ```
 
-Defined in: [useHotkeyRegistrations.ts:28](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkeyRegistrations.ts#L28)
+Defined in: [useHotkeyRegistrations.ts:31](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkeyRegistrations.ts#L31)
 
-Vue composable that reactively reads every hotkey registration, chords and
-sequences, from the singleton HotkeyManager. Narrow each view with `kind`.
+Returns a ref of mounted registrations without requiring a provider. Check
+`status` for disabled or suspended shortcuts. Use `useAppHotkeyList` to
+include actions on unmounted pages. Narrow each view by `kind`.
 
-This composable does NOT require the HotkeysProvider.
+Vue updates the registration when a reactive `enabled` option changes.
+For getters passed directly to core, a new result alone does not notify
+subscribers, so `status` reflects the last registration update.
 
 ## Returns
 

@@ -4,11 +4,11 @@ import { useSelector } from './_useSelector'
 import type { HotkeyRegistrationView } from '@tanstack/hotkeys'
 
 /**
- * Preact hook that reactively reads every hotkey registration, chords and
- * sequences, from the singleton HotkeyManager. Narrow each view with `kind`.
- *
- * This hook does NOT require the HotkeysProvider. It re-renders when
- * registrations change, including trigger counts and sequence progress.
+ * Returns mounted registrations without requiring a provider. Changes to
+ * trigger counts and sequence progress also cause renders. Check `status` for
+ * disabled or suspended shortcuts. Use `useAppHotkeyList` to include actions
+ * on unmounted pages. Narrow each view by `kind`.
+ * Changing the result of a core `enabled` getter alone does not notify subscribers.
  *
  * @returns All registrations, without callbacks
  *

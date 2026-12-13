@@ -100,7 +100,7 @@ get list(): RegisteredAppHotkeyListItem[];
 
 Defined in: [controllers/app-hotkeys.ts:63](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/app-hotkeys.ts#L63)
 
-Every app hotkey with its live status, in declaration order.
+Catalog rows in object key order (array index IDs first, in ascending order). Read `row.appHotkey` and `row.status` even for unmounted actions.
 
 ##### Returns
 

@@ -58,9 +58,16 @@ export type UseAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
  * React hook for registering a hotkey: a chord such as `'Mod+S'`, a sequence
  * such as `['G', 'G']`, or an app hotkey from `defineAppHotkeys`.
  *
- * Uses the singleton HotkeyManager for efficient event handling. The callback
- * and options sync on every render, so callbacks that reference React state
- * always see the latest values. `enabled: false` keeps the registration
+ * For a help shortcut, bind `'?'`. The spelling `'Shift+/'` is invalid because
+ * layouts differ. Reserve physical codes for fixed key positions.
+ *
+ * The hook unregisters on unmount. Use `enabled` when the component stays
+ * mounted but its shortcut is temporarily unavailable. For a local shortcut,
+ * pass the ref as `target` so the hook can read it after render. Reading
+ * `ref.current` during render can pass a stale element or null.
+ *
+ * The callback and options sync on every render, so callbacks that reference
+ * React state always see the latest values. `enabled: false` keeps the registration
  * (visible in devtools) and only suppresses firing.
  *
  * Chords accept `requireReset`; sequences accept `timeout`. A one-step

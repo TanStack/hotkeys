@@ -13,7 +13,7 @@ function useHotkey<T>(
 ): void;
 ```
 
-Defined in: [useHotkey.ts:98](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useHotkey.ts#L98)
+Defined in: [useHotkey.ts:102](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useHotkey.ts#L102)
 
 Preact hook for registering a hotkey: a chord such as `'Mod+S'`, a sequence
 such as `['G', 'G']`, or an app hotkey from `defineAppHotkeys`.
@@ -30,6 +30,10 @@ meta and options, and registers nothing while unbound.
 
 Options merge in this order: provider defaults, app hotkey declaration,
 call-site options.
+
+Bind the intended character, such as `?` for Help. Use physical codes only
+for fixed key positions. Pass the ref object as `target` so the hook can
+read it after render.
 
 ## Type Parameters
 

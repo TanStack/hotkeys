@@ -9,11 +9,12 @@ title: useAppHotkeyList
 function useAppHotkeyList(owner): EmberAppHotkeyList;
 ```
 
-Defined in: [packages/ember-hotkeys/src/useAppHotkeys.ts:40](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useAppHotkeys.ts#L40)
+Defined in: [packages/ember-hotkeys/src/useAppHotkeys.ts:44](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useAppHotkeys.ts#L44)
 
-Lists every app hotkey with its live status, for cheat sheets and settings
-screens. App hotkeys whose components have not rendered are `'inactive'`;
-those without a hotkey are `'unbound'`.
+Lists the catalog in object key order, with array index IDs first in ascending order.
+Read `.value` for rows with
+`appHotkey` and `status`. A shortcut without a binding is `unbound`. A
+bound shortcut with no registration is `inactive`.
 
 ## Parameters
 

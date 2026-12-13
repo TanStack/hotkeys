@@ -57,6 +57,8 @@ export type HotkeyDecorator<
  * subclass that decorates an override replaces the parent's hotkeys for that
  * method; an override without `@hotkey` keeps them.
  *
+ * For Help, write `@hotkey('?')`. The key that types `?` varies by layout.
+ *
  * @param hotkey - The chord, sequence, or app hotkey to listen for.
  * @param options - Optional registration options (target, platform, enabled, etc.).
  * @returns A method decorator for use on Lit element methods.

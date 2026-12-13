@@ -13,8 +13,8 @@ Defined in: [createHeldKeyCodes.ts:34](https://github.com/TanStack/hotkeys/blob/
 
 SolidJS primitive that returns a signal of a map from currently held key names to their physical `event.code` values.
 
-This is useful for debugging which physical key was pressed (e.g. distinguishing
-left vs right Shift via "ShiftLeft" / "ShiftRight").
+If both Shift keys are held, `Shift` shows only the last one pressed
+(`ShiftLeft` or `ShiftRight`).
 
 This primitive subscribes to the global KeyStateTracker.
 

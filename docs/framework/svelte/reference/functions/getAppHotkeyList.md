@@ -9,11 +9,12 @@ title: getAppHotkeyList
 function getAppHotkeyList(): SvelteAppHotkeyList;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts:65](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts#L65)
+Defined in: [packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts:66](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts#L66)
 
-Lists every app hotkey with its live status, for cheat sheets and settings
-screens. App hotkeys whose components have not mounted are `'inactive'`;
-those without a hotkey are `'unbound'`.
+Lists the catalog in object key order, with array index IDs first in ascending order.
+Read `.current` reactively for rows
+with `appHotkey` and `status`. A shortcut without a binding is `unbound`. A
+bound shortcut with no registration is `inactive`.
 
 ## Returns
 

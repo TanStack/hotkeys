@@ -83,6 +83,9 @@ export type UseAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
  * declared meta and options, and registers nothing while unbound.
  * `undefined`, `null`, or `''` registers nothing, for an optional shortcut.
  *
+ * Bind the intended character, such as `?` for Help. Use physical codes only
+ * for fixed key positions.
+ *
  * @example
  * ```ts
  * useHotkey('Mod+S', () => save())

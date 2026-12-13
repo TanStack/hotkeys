@@ -2,7 +2,9 @@ import { getKeyStateTracker } from '@tanstack/hotkeys'
 import { select } from './utils'
 import type { EmberHotkeyState } from './types'
 
-/** Reads physical key codes through Ember autotracking. */
+/**
+ * Read `.value` to map held key names to physical codes, such as `ShiftLeft`.
+ */
 export function useHeldKeyCodes(
   owner: object,
 ): EmberHotkeyState<Record<string, string>> {

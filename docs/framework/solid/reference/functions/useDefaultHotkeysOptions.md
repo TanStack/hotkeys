@@ -9,7 +9,9 @@ title: useDefaultHotkeysOptions
 function useDefaultHotkeysOptions(): HotkeysProviderOptions;
 ```
 
-Defined in: [HotkeysProvider.tsx:219](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/HotkeysProvider.tsx#L219)
+Defined in: [HotkeysProvider.tsx:223](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/HotkeysProvider.tsx#L223)
+
+Reads the current provider defaults at call time, or an empty object without a provider.
 
 ## Returns
 

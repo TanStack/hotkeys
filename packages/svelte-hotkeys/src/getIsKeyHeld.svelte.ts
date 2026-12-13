@@ -22,10 +22,8 @@ class HeldKeyState implements SvelteHeldKeyState {
 }
 
 /**
- * Svelte function that returns reactive access to whether a specific key is currently being held.
- *
- * This function uses the global KeyStateTracker and updates whenever keys are pressed
- * or released.
+ * Read `.held` reactively to check whether the key is down. For the toggled
+ * state of Caps Lock, use `getKeyLockState`.
  *
  * @param key - The key to check (e.g., 'Shift', 'Control', 'A')
  * @returns Object with a reactive `held` property

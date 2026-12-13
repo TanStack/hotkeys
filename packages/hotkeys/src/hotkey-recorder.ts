@@ -83,7 +83,11 @@ export interface RecorderRejection {
 }
 
 export interface RecorderOptions {
-  /** How the pressed key is written. Default: `'auto'`. */
+  /**
+   * Usually keep `'auto'`. It records the intended character where possible
+   * and falls back to a code when needed to reproduce the press. Choose
+   * `'code'` only for fixed positions. Save the recorded binding unchanged.
+   */
   recordBy?: RecorderKeyMode
   /** Platform used for Mod and AltGraph handling. Defaults to platform detection. */
   platform?: HotkeyPlatform

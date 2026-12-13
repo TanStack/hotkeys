@@ -19,7 +19,7 @@ domains:
     description: One catalog of every shortcut for cheat sheets, command palettes, rebinding, conflict checks, and saved custom hotkeys.
   - name: Framework bindings
     slug: framework-bindings
-    description: Each adapter's registration API, reactivity rules, provider or manager scopes, and element targets.
+    description: Registering strings, objects, platform overrides and alternates, sharing bindings with visible and ARIA labels, and choosing input defaults and element targets in each framework.
 skills:
   - name: hotkeys-core
     slug: hotkeys-core
@@ -28,12 +28,15 @@ skills:
     packages:
       - '@tanstack/hotkeys'
     tasks:
+      - Find public APIs and option defaults in the installed declarations and their JSDoc
       - Add a save shortcut that works on macOS, Windows, and Linux
       - Replace hand-written keydown listeners with registered hotkeys
       - Make Escape close only the topmost dialog
       - Add Vim-style key sequences
       - Show a shortcut's label in a button, menu, or tooltip
       - Bind game controls to key positions instead of characters
+      - Bind shifted punctuation by its intended character unless a fixed key position is explicitly required
+      - Preserve native text editing and activation keys without disabling other button shortcuts
       - Register hotkeys from code outside components
       - Test hotkeys in unit tests
     covers:
@@ -47,6 +50,8 @@ skills:
     reference_candidates:
       - topic: choosing-hotkeys
         reason: Browser/OS reserved chords, Shift+symbol rules, macOS Mod+symbol quirks, AltGr, physical codes, platform/alternates, and Register.keys apply when choosing or debugging shortcuts
+      - topic: inputs-and-browser-defaults
+        reason: Choose per-binding input protection, field targets and browser behavior without overriding focused controls
       - topic: scopes-and-overlays
         reason: Precedence, exclusive, allow, stacking, and Escape overlay coordination apply when using scopes or UI library overlays
       - topic: display-and-accessibility
@@ -168,7 +173,7 @@ skills:
         priority: MEDIUM
         status: active
       - mistake: Writing Shift with a symbol
-        mechanism: Shift and a symbol name different keys on different layouts, so the types reject them. German Shift+7 types `/` and fires `Shift+/`. Write the symbol Shift types. With Command held, macOS reports another character for some keys, so a Mod chord on a shifted symbol fires on keys in their US position but not on every Mac layout; use a letter, a digit, or a physical code for shortcuts that must work everywhere.
+        mechanism: Shift and a symbol name different keys on different layouts, so the types reject them. German Shift+7 types `/` and fires `Shift+/`. Write the symbol Shift types. With Command held, macOS reports another character for some keys, so a Mod chord on a shifted symbol fires on keys in their US position but not on every Mac layout; prefer a letter or digit for portability. Reserve physical codes for fixed positions.
         wrong_pattern: register('Shift+/', showHelp); register('Mod+Shift+/', showHelp); register('Mod+Shift+=', zoomIn)
         correct_pattern: register('?', showHelp); register('Mod+?', showHelp); register('Mod+=', zoomIn); register('Mod++', zoomIn)
         source: docs/guides/sensible-defaults.md#keys-match-the-character-the-user-types; src/_match.ts
@@ -211,6 +216,7 @@ skills:
     tasks:
       - List every shortcut in a cheat sheet, including shortcuts on routes that have not rendered
       - Build a command palette whose commands may have no shortcut
+      - Group alternate bindings by action while keeping suspended commands available
       - Let users rebind, unbind, and reset shortcuts
       - Record a new shortcut and reject conflicts
       - Save custom shortcuts and restore them on load
@@ -337,6 +343,8 @@ skills:
       - '@tanstack/react-hotkeys'
     tasks:
       - Register hotkeys in React components
+      - Discover the installed React adapter from a product request that omits the package
+      - Update physical key labels when the host supplies a different layout map
       - Keep hotkey options in sync with React state
       - Limit a hotkey to one element
       - Give a dialog an exclusive hotkey scope in React

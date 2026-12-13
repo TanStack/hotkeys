@@ -19,10 +19,10 @@ class HotkeyRegistrationsState implements SvelteHotkeyRegistrations {
 }
 
 /**
- * Svelte function that returns reactive access to every hotkey registration,
- * chords and sequences, from the singleton HotkeyManager.
- *
- * This function does NOT require the HotkeysProvider.
+ * Read `.hotkeys` for mounted registrations. Check `status` for disabled or
+ * suspended shortcuts. Use `getAppHotkeyList` to include actions on unmounted
+ * pages.
+ * Changing the result of a core `enabled` getter alone does not notify subscribers.
  *
  * @example
  * ```svelte

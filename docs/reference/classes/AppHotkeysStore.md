@@ -203,7 +203,7 @@ getList(registrations): AppHotkeyListItem<T[keyof T]>[];
 
 Defined in: [app-hotkeys.ts:1116](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L1116)
 
-Joins app hotkeys with live registrations, in declaration order.
+Joins app hotkeys with live registrations, in object key order (array index IDs first, in ascending order).
 Adapters call this with the manager's registration views.
 
 #### Parameters

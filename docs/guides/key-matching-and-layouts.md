@@ -29,7 +29,7 @@ A few browser and OS rules shape how modifiers match:
 
 By default, bindings like `Mod+S` or `?` are **logical bindings**. They match `event.key`, the character produced by the user's active keyboard layout, case-insensitively (`S` and `s` are identical). Someone on Dvorak, Colemak, or French AZERTY presses the key labeled `S` to trigger `Mod+S`, wherever it sits physically.
 
-When a shortcut should follow keyboard *geometry* instead of characters, such as `W`, `A`, `S`, `D` movement in a game or a row of canvas tools, use a **physical binding**. Wrap the DOM `event.code` in brackets (`[KeyW]`) or pass `code` in a chord object:
+Use a **physical binding** only as a last resort when the shortcut must follow keyboard geometry, such as keeping movement keys in the same arrangement across layouts. Wrap the DOM `event.code` in brackets (`[KeyW]`) or pass `code` in a chord object:
 
 | Binding | Matches |
 | --- | --- |
@@ -77,11 +77,11 @@ When `Command` is held on macOS, browsers often report the *unshifted* character
 
 Off the US position, macOS still hides the shifted symbol: German `Cmd+Shift+ß` reports `/`, so `Mod+?` cannot fire there, and `Mod+!` never fires on a US Mac because `Cmd+Shift+1` reports `1` (register `Mod+Shift+1` instead; dev builds warn on `Mod+!` and `Mod+<` on macOS).
 
-For any `Mod` shortcut that must work reliably on every Mac layout, prefer a letter or digit (`Mod+Shift+K`, `Mod+Shift+1`) or a physical code (`Mod+Shift+[Slash]`). See your framework's Choosing Valid Hotkeys guide for details.
+For any `Mod` shortcut that must work reliably on every Mac layout, prefer a letter or digit (`Mod+Shift+K`, `Mod+Shift+1`) or offer an alternate shortcut. See your framework's Choosing Valid Hotkeys guide for details.
 
 ### Saved `Shift+symbol` strings
 
-TypeScript rejects `Shift` combined with a symbol (such as `Shift+/`), asking you to write `?` or `Shift+[Slash]` instead. For backward compatibility with saved user settings, untyped strings like `Shift+-` and `Shift+/` still match `_` and `?` wherever the layout places them.
+TypeScript rejects `Shift` combined with a symbol. For Help described as `Shift+/`, bind `?`. With a primary modifier, bind `Mod+?`. For backward compatibility with saved user settings, untyped strings like `Shift+-` and `Shift+/` still match `_` and `?` wherever the layout places them.
 
 ### When the reported character always wins
 

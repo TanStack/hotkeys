@@ -75,10 +75,12 @@ export interface HotkeysContextOptions extends HotkeysProviderScopeProps {
   onCustomHotkeysChange?: (customHotkeys: CustomHotkeys) => void
 }
 
+/** Options inherited by descendants of `HotkeysProvider`, plus the children to render. */
 export interface HotkeysProviderProps extends HotkeysContextOptions {
   children: Snippet
 }
 
+/** Empty defaults shared by components without a provider. */
 export const DEFAULT_OPTIONS: HotkeysProviderOptions = {}
 
 const [useHotkeysContext, setHotkeysContextValue] =
@@ -90,8 +92,8 @@ const [useHotkeysContext, setHotkeysContextValue] =
  *
  * Nest contexts to create hotkey scopes. A nested context inherits app
  * hotkeys and merges default options. With `scope`, its hotkeys fire only
- * while the component is mounted and enabled; with `exclusive`, only its
- * hotkeys fire.
+ * while the component is mounted and enabled. An `exclusive` scope suspends
+ * other scopes except nested scopes and those listed in `allow`.
  *
  * @example
  * ```svelte
@@ -173,6 +175,7 @@ export function setHotkeysContextSource(
   return context
 }
 
+/** Read the nearest context during component initialization. Returns `null` if unavailable. */
 export function getHotkeysContext(): HotkeysContextValue<HotkeysProviderOptions> | null {
   try {
     return useHotkeysContext()
@@ -181,6 +184,7 @@ export function getHotkeysContext(): HotkeysContextValue<HotkeysProviderOptions>
   }
 }
 
+/** Reads the current provider defaults at call time, or an empty object without a provider. */
 export function getDefaultHotkeysOptions(): HotkeysProviderOptions {
   return getHotkeysContext()?.defaultOptions ?? DEFAULT_OPTIONS
 }
