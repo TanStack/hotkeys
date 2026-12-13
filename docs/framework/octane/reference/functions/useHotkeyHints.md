@@ -9,7 +9,7 @@ title: useHotkeyHints
 function useHotkeyHints(options?): HotkeyRegistrationView[];
 ```
 
-Defined in: useHotkeyHints.ts:37
+Defined in: [useHotkeyHints.ts:37](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkeyHints.ts#L37)
 
 Returns the registrations whose hints show right now, app hotkeys and
 one-off hotkeys alike, such as to list what the user can press next. It

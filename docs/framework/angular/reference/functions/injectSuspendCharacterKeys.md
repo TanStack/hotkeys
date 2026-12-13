@@ -9,7 +9,7 @@ title: injectSuspendCharacterKeys
 function injectSuspendCharacterKeys(): WritableSignal<boolean>;
 ```
 
-Defined in: injectSuspendCharacterKeys.ts:30
+Defined in: [injectSuspendCharacterKeys.ts:30](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectSuspendCharacterKeys.ts#L30)
 
 Returns a writable signal of whether document-level character key shortcuts
 are suspended, for a user setting that turns off single-key shortcuts (WCAG

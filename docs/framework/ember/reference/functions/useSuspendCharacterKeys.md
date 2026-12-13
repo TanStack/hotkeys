@@ -9,7 +9,7 @@ title: useSuspendCharacterKeys
 function useSuspendCharacterKeys(owner): EmberHotkeySetting<boolean>;
 ```
 
-Defined in: packages/ember-hotkeys/src/useSuspendCharacterKeys.ts:32
+Defined in: [packages/ember-hotkeys/src/useSuspendCharacterKeys.ts:32](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useSuspendCharacterKeys.ts#L32)
 
 Read or assign `.value` for whether document-level character key shortcuts
 are suspended, for a user setting that turns off single-key shortcuts (WCAG

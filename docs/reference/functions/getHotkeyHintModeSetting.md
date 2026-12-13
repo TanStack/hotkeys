@@ -9,7 +9,7 @@ title: getHotkeyHintModeSetting
 function getHotkeyHintModeSetting(): HotkeySetting<HotkeyHintMode>;
 ```
 
-Defined in: hint-store.ts:51
+Defined in: [hint-store.ts:56](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hint-store.ts#L56)
 
 The setting behind `setHotkeyHintMode`, for framework adapters and providers.
 

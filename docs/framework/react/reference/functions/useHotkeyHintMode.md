@@ -9,7 +9,7 @@ title: useHotkeyHintMode
 function useHotkeyHintMode(): [mode: HotkeyHintMode, setMode: (value) => void];
 ```
 
-Defined in: useHotkeyHintMode.ts:31
+Defined in: [useHotkeyHintMode.ts:31](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/useHotkeyHintMode.ts#L31)
 
 Returns when hints show, for every hint in the app, and a function that sets
 it: `'off'`, `'matching'` (the default), `'active'`, or `'all'`. See

@@ -65,4 +65,15 @@ describe('createSetting', () => {
     setting.set('off')
     expect(listener).toHaveBeenCalledTimes(1)
   })
+
+  it('keeps calling a listener that another provider passed too', () => {
+    const setting = createSetting<Mode>('off')
+    const listener = vi.fn()
+    const unsubscribe = setting.onSet(listener)
+    setting.onSet(listener)
+    unsubscribe()
+    unsubscribe()
+    setting.set('on')
+    expect(listener).toHaveBeenCalledTimes(1)
+  })
 })

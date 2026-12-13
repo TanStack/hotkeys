@@ -9,7 +9,7 @@ title: getHotkeyHintMode
 function getHotkeyHintMode(): SvelteHotkeySetting<HotkeyHintMode>;
 ```
 
-Defined in: packages/svelte-hotkeys/src/getHotkeyHintMode.svelte.ts:24
+Defined in: [packages/svelte-hotkeys/src/getHotkeyHintMode.svelte.ts:24](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/getHotkeyHintMode.svelte.ts#L24)
 
 Returns an object whose reactive `value` is when hints show, for every hint
 in the app: `'off'`, `'matching'` (the default), `'active'`, or `'all'`. See

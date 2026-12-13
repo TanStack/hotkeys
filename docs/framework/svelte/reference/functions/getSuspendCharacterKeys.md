@@ -9,7 +9,7 @@ title: getSuspendCharacterKeys
 function getSuspendCharacterKeys(): SvelteHotkeySetting<boolean>;
 ```
 
-Defined in: packages/svelte-hotkeys/src/getSuspendCharacterKeys.svelte.ts:23
+Defined in: [packages/svelte-hotkeys/src/getSuspendCharacterKeys.svelte.ts:23](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/getSuspendCharacterKeys.svelte.ts#L23)
 
 Returns an object whose reactive `value` is whether document-level character
 key shortcuts are suspended, for a user setting that turns off single-key

@@ -120,7 +120,7 @@ These rules decide which value applies:
 - **The last write wins.** `:suspend-character-keys` applies when the provider mounts and whenever its value changes. A change from the ref or `setSuspendCharacterKeys` stays until `:suspend-character-keys` changes again.
 - **`@suspend-character-keys-change` runs only for changes made with the ref or `setSuspendCharacterKeys`**, so it is the place to save the user's choice.
 - **Leaving `:suspend-character-keys` out changes nothing.** When a provider that sets it unmounts, the value from before applies again.
-- **Set the app's value on the root provider.** The setting is app-wide even when a nested provider sets it, so a provider that mounts later, such as a dialog's, overrides the root until it unmounts.
+- **Set the app's value on the root provider.** The setting is app-wide even when a nested provider sets it, so a provider that mounts later, such as a dialog's, overrides the root until it unmounts. `false` overrides too, so leave the value out of providers that don't set it.
 
 Avoid setting `preventDefault: 'always'` on character-key shortcuts that users can turn off, or they will continue swallowing keys while suspended.
 

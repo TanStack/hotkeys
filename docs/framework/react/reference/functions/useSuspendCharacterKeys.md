@@ -9,7 +9,7 @@ title: useSuspendCharacterKeys
 function useSuspendCharacterKeys(): [suspended: boolean, setSuspended: (value) => void];
 ```
 
-Defined in: useSuspendCharacterKeys.ts:30
+Defined in: [useSuspendCharacterKeys.ts:30](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/useSuspendCharacterKeys.ts#L30)
 
 Returns whether document-level character key shortcuts are suspended, and a
 function that suspends or resumes them, for a user setting that turns off

@@ -9,7 +9,7 @@ title: useHotkeyHintMode
 function useHotkeyHintMode(): WritableComputedRef<HotkeyHintMode>;
 ```
 
-Defined in: useHotkeyHintMode.ts:25
+Defined in: [useHotkeyHintMode.ts:25](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkeyHintMode.ts#L25)
 
 Returns a writable ref of when hints show, for every hint in the app:
 `'off'`, `'matching'` (the default), `'active'`, or `'all'`. See

@@ -136,7 +136,7 @@ These rules decide which value applies:
 - **The last write wins.** `suspendCharacterKeys` applies when the provider mounts and whenever its value changes. A change from the signal or `setSuspendCharacterKeys` stays until `suspendCharacterKeys` changes again.
 - **`onSuspendCharacterKeysChange` runs only for changes made with the signal or `setSuspendCharacterKeys`**, so it is the place to save the user's choice.
 - **Leaving `suspendCharacterKeys` out changes nothing.** When a provider that sets it unmounts, the value from before applies again.
-- **Set the app's value on the root provider.** The setting is app-wide even when a nested provider sets it, so a provider that mounts later, such as a dialog's, overrides the root until it unmounts.
+- **Set the app's value on the root provider.** The setting is app-wide even when a nested provider sets it, so a provider that mounts later, such as a dialog's, overrides the root until it unmounts. `false` overrides too, so leave the value out of providers that don't set it.
 
 Angular creates providers lazily, so the value applies once something injects the provider, as `injectHotkey` and the other inject helpers do. If you register hotkeys only through `getHotkeyManager().register()`, call `setSuspendCharacterKeys` yourself or inject the provider first.
 

@@ -9,7 +9,7 @@ title: getHotkeyHints
 function getHotkeyHints(options?): SvelteHotkeyHints;
 ```
 
-Defined in: packages/svelte-hotkeys/src/getHotkeyHints.svelte.ts:38
+Defined in: [packages/svelte-hotkeys/src/getHotkeyHints.svelte.ts:38](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/getHotkeyHints.svelte.ts#L38)
 
 Read `.hotkeys` for the registrations whose hints show right now, app
 hotkeys and one-off hotkeys alike, such as to list what the user can press

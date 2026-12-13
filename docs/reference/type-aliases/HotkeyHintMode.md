@@ -9,7 +9,7 @@ title: HotkeyHintMode
 type HotkeyHintMode = "off" | "matching" | "active" | "all";
 ```
 
-Defined in: hint-store.ts:19
+Defined in: [hint-store.ts:24](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hint-store.ts#L24)
 
 When hints show, for the whole app:
 - `'off'`: never
@@ -18,3 +18,7 @@ When hints show, for the whole app:
 - `'active'`: always, for every hotkey that can fire
 - `'all'`: always, for every registered hotkey, including hotkeys that are
   disabled, suspended, or on an element without focus
+
+A hotkey can fire when it is enabled, its scope is active, and focus is
+inside its `target`. Focus in a text field doesn't hide hints, even for
+hotkeys that don't fire there.

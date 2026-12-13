@@ -9,7 +9,7 @@ title: getHotkeyHintStore
 function getHotkeyHintStore(delay?): ReadableStore<HotkeyHintState>;
 ```
 
-Defined in: hint-store.ts:94
+Defined in: [hint-store.ts:99](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hint-store.ts#L99)
 
 The store that decides what hints can show, after `delay` milliseconds. It
 follows the hint mode, held modifiers, and sequences in progress while

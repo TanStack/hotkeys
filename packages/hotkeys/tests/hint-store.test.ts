@@ -277,6 +277,36 @@ describe('started sequences', () => {
     vi.advanceTimersByTime(250)
     expect(visible()).toBe(true)
   })
+
+  it('waits again when a key starts another sequence instead', () => {
+    register(['G', 'I'])
+    register(['X', 'I'])
+    const inbox = hint(['G', 'I'])
+    const archive = hint(['X', 'I'])
+    press('g')
+    vi.advanceTimersByTime(300)
+    expect(inbox()).toBe(true)
+    press('x')
+    expect([inbox(), archive()]).toEqual([false, false])
+    vi.advanceTimersByTime(249)
+    expect(archive()).toBe(false)
+    vi.advanceTimersByTime(1)
+    expect(archive()).toBe(true)
+  })
+
+  it('waits again when the first key starts the sequence over', () => {
+    register(['G', 'I'], { timeout: 1000 })
+    const visible = hint(['G', 'I'])
+    press('g')
+    vi.advanceTimersByTime(200)
+    press('g')
+    vi.advanceTimersByTime(200)
+    expect(visible()).toBe(false)
+    vi.advanceTimersByTime(50)
+    expect(visible()).toBe(true)
+    press('g')
+    expect(visible()).toBe(false)
+  })
 })
 
 describe('hint modes', () => {

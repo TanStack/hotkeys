@@ -9,6 +9,6 @@ title: DEFAULT_HOTKEY_HINT_DELAY
 const DEFAULT_HOTKEY_HINT_DELAY: 250 = 250;
 ```
 
-Defined in: hint-store.ts:22
+Defined in: [hint-store.ts:27](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hint-store.ts#L27)
 
 How long a modifier is held, or a sequence is in progress, before hints show.

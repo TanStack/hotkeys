@@ -45,9 +45,11 @@ export function createSetting<T extends string | boolean>(
     },
     hold: write,
     onSet(listener) {
-      listeners.add(listener)
+      // A new function each time, because two providers can pass the same one.
+      const entry = (value: T) => listener(value)
+      listeners.add(entry)
       return () => {
-        listeners.delete(listener)
+        listeners.delete(entry)
       }
     },
   }

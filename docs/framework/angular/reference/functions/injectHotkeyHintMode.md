@@ -9,7 +9,7 @@ title: injectHotkeyHintMode
 function injectHotkeyHintMode(): WritableSignal<HotkeyHintMode>;
 ```
 
-Defined in: injectHotkeyHintMode.ts:24
+Defined in: [injectHotkeyHintMode.ts:24](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkeyHintMode.ts#L24)
 
 Returns a writable signal of when hints show, for every hint in the app:
 `'off'`, `'matching'` (the default), `'active'`, or `'all'`. See

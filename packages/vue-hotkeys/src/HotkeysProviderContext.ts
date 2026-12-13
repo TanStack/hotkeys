@@ -224,15 +224,16 @@ export function provideHotkeysContext(
     )
   })
 
-  // Apply the app-wide settings, and report changes from their setters.
+  // Apply the app-wide settings, except while a cached page is hidden, and
+  // report changes from their setters.
   useProviderSetting(
     getHotkeyHintModeSetting(),
-    () => toValue(options.hotkeyHintMode),
+    () => (live.value ? toValue(options.hotkeyHintMode) : undefined),
     (mode) => options.onHotkeyHintModeChange?.(mode),
   )
   useProviderSetting(
     getHotkeyManager().characterKeySetting,
-    () => toValue(options.suspendCharacterKeys),
+    () => (live.value ? toValue(options.suspendCharacterKeys) : undefined),
     (suspended) => options.onSuspendCharacterKeysChange?.(suspended),
   )
 

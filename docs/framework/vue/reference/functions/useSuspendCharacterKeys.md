@@ -9,7 +9,7 @@ title: useSuspendCharacterKeys
 function useSuspendCharacterKeys(): WritableComputedRef<boolean>;
 ```
 
-Defined in: useSuspendCharacterKeys.ts:26
+Defined in: [useSuspendCharacterKeys.ts:26](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useSuspendCharacterKeys.ts#L26)
 
 Returns a writable ref of whether document-level character key shortcuts
 are suspended, for a user setting that turns off single-key shortcuts (WCAG

@@ -1,4 +1,8 @@
-import { HotkeyManager, getHotkeyManager } from '@tanstack/hotkeys'
+import {
+  HotkeyManager,
+  getHotkeyHintModeSetting,
+  getHotkeyManager,
+} from '@tanstack/hotkeys'
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
@@ -135,6 +139,28 @@ describe('<KeepAlive>', () => {
     press('k')
     press('j')
     expect([onPanelK.mock.calls.length, onJ.mock.calls.length]).toEqual([1, 1])
+  })
+
+  it('releases app-wide settings of a cached page while it is hidden', async () => {
+    const { show } = mountPages({
+      a: page(() =>
+        h(HotkeysProvider, {
+          hotkeyHintMode: 'all',
+          suspendCharacterKeys: true,
+        }),
+      ),
+      b: page(() => null),
+    })
+    await nextTick()
+    const settings = () => [
+      getHotkeyHintModeSetting().store.state,
+      scopes().characterKeysSuspended,
+    ]
+    expect(settings()).toEqual(['all', true])
+    await show('b')
+    expect(settings()).toEqual(['matching', false])
+    await show('a')
+    expect(settings()).toEqual(['all', true])
   })
 
   it('stops recording when the page is hidden', async () => {

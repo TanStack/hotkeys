@@ -9,7 +9,7 @@ title: createHotkeyHints
 function createHotkeyHints(options?): () => HotkeyRegistrationView[];
 ```
 
-Defined in: createHotkeyHints.ts:33
+Defined in: [createHotkeyHints.ts:33](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkeyHints.ts#L33)
 
 Returns an accessor for the registrations whose hints show right now, app
 hotkeys and one-off hotkeys alike, such as to list what the user can press

@@ -9,7 +9,7 @@ title: useHotkeyHints
 function useHotkeyHints(options?): ComputedRef<HotkeyRegistrationView[]>;
 ```
 
-Defined in: useHotkeyHints.ts:35
+Defined in: [useHotkeyHints.ts:35](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkeyHints.ts#L35)
 
 Returns a computed ref of the registrations whose hints show right now, app
 hotkeys and one-off hotkeys alike, such as to list what the user can press

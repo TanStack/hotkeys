@@ -9,7 +9,7 @@ title: createHotkeyHintMode
 function createHotkeyHintMode(): [mode: () => HotkeyHintMode, setMode: (value) => void];
 ```
 
-Defined in: createHotkeyHintMode.ts:23
+Defined in: [createHotkeyHintMode.ts:23](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkeyHintMode.ts#L23)
 
 Returns an accessor for when hints show, for every hint in the app, and a
 function that sets it: `'off'`, `'matching'` (the default), `'active'`, or

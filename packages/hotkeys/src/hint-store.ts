@@ -1,3 +1,4 @@
+import { isDocumentLevel } from './_event-target'
 import { createSetting } from './_setting'
 import { createStore } from './_store'
 import { MODIFIER_KEYS } from './constants'
@@ -15,6 +16,10 @@ import type { HeldModifierOptions } from './hint'
  * - `'active'`: always, for every hotkey that can fire
  * - `'all'`: always, for every registered hotkey, including hotkeys that are
  *   disabled, suspended, or on an element without focus
+ *
+ * A hotkey can fire when it is enabled, its scope is active, and focus is
+ * inside its `target`. Focus in a text field doesn't hide hints, even for
+ * hotkeys that don't fire there.
  */
 export type HotkeyHintMode = 'off' | 'matching' | 'active' | 'all'
 
@@ -112,6 +117,8 @@ function createHintStore(delay: number): ReadableStore<HotkeyHintState> {
   let sequence: Phase = 'idle'
   let holdTimer: ReturnType<typeof setTimeout> | undefined
   let sequenceTimer: ReturnType<typeof setTimeout> | undefined
+  /** When the key that started the current sequence attempt was pressed. */
+  let startedAt = 0
 
   const reset = () => {
     clearTimeout(holdTimer)
@@ -177,10 +184,20 @@ function createHintStore(delay: number): ReadableStore<HotkeyHintState> {
 
   const updateSequence = (): ReadonlyArray<string> => {
     const ids: Array<string> = []
+    let firstStepAt = 0
+    let pastFirstStep = false
     for (const registration of getHotkeyManager().registrations.state.values()) {
       if (registration.kind === 'sequence' && registration.currentIndex > 0) {
         ids.push(registration.id)
+        if (registration.currentIndex > 1) pastFirstStep = true
+        else firstStepAt = registration.lastKeyTime
       }
+    }
+    if (ids.length && !pastFirstStep && firstStepAt !== startedAt) {
+      // This key started a new attempt, such as X after G, so wait again.
+      startedAt = firstStepAt
+      clearTimeout(sequenceTimer)
+      sequence = 'idle'
     }
     if (!ids.length) {
       clearTimeout(sequenceTimer)
@@ -200,15 +217,29 @@ function createHintStore(delay: number): ReadableStore<HotkeyHintState> {
     return sequence === 'shown' ? ids : NONE
   }
 
-  const onFocus = (event: FocusEvent) => {
-    // Focus that moves to another element sends a focusin next.
-    if (event.type === 'focusout' && event.relatedTarget) return
+  const onFocus = (event: Event) => {
+    const { relatedTarget, currentTarget } = event as FocusEvent
+    // Focus that moves within the target changes nothing.
+    if ((currentTarget as Node).contains(relatedTarget as Node | null)) return
     const { mode, heldKeys, startedSequences } = store.state
-    if (mode === 'active' || heldKeys.length || startedSequences.length) {
+    if (
+      subscribers &&
+      (mode === 'active' || heldKeys.length || startedSequences.length)
+    ) {
       store.setState((state) => ({
         ...state,
         focusChanges: state.focusChanges + 1,
       }))
+    }
+  }
+
+  // Listens on each target, because the document never sees focus that moves
+  // within a shadow root. Adding a listener twice does nothing.
+  const followTargets = () => {
+    for (const { target } of getHotkeyManager().registrations.state.values()) {
+      if (isDocumentLevel(target)) continue
+      target.addEventListener('focusin', onFocus)
+      target.addEventListener('focusout', onFocus)
     }
   }
 
@@ -217,18 +248,15 @@ function createHintStore(delay: number): ReadableStore<HotkeyHintState> {
       modeSetting.store.subscribe(update),
       getKeyStateTracker().store.subscribe(update),
       getHotkeyManager().registrations.subscribe(update),
+      getHotkeyManager().registrations.subscribe(followTargets),
     ]
-    const page = typeof document === 'undefined' ? null : document
-    page?.addEventListener('focusin', onFocus, true)
-    page?.addEventListener('focusout', onFocus, true)
     stop = () => {
       for (const { unsubscribe } of subscriptions) unsubscribe()
-      page?.removeEventListener('focusin', onFocus, true)
-      page?.removeEventListener('focusout', onFocus, true)
       reset()
     }
     // Drop what a read without subscribers left behind.
     reset()
+    followTargets()
     update()
   }
 

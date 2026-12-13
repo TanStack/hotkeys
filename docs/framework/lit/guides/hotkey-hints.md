@@ -65,6 +65,7 @@ These rules keep hints accurate to what can fire:
 
 - **Only registered hotkeys that can fire show hints.** The hotkey needs at least one enabled registration in an active [scope](./hotkey-manager#activate-a-scope). For element-targeted hotkeys, focus must also be inside that element.
 - **Single keys show no hint.** Hotkeys without a modifier, such as `Escape`, show one only in the [modes that always show hints](#always-show-hints-or-turn-them-off). `AltGr` never shows hints, because it types characters.
+- **Text fields don't hide hints.** While focus is in an input, hints still show for hotkeys that don't fire there, such as `K`.
 - **A sequence that starts with a modifier shows for both reasons.** The hint for `['Mod+K', 'Mod+C']` shows while `Mod` is held, and again after `Mod+K`.
 - **Labels and keys use the same platform.** If a hotkey sets `platform`, pass the same `platform` to the hint. Both the hotkey and options accept getter functions that read reactive host properties.
 
@@ -78,7 +79,7 @@ Pass `delay` to wait a different number of milliseconds, or `0` to show the hint
 private hint = new HotkeyHintController(this, 'Mod+S', { delay: 0 })
 ```
 
-A sequence waits once, after its first step. With the default `timeout` of 1000 milliseconds, the hint for `['G', 'I']` is visible for the last 750. Raise the sequence's `timeout` to give people longer to read it. If `timeout` is as short as the delay, the hint never shows. The controller reads `delay` when the host connects.
+A sequence waits once, after its first step. With the default `timeout` of 1000 milliseconds, the hint for `['G', 'I']` is visible for the last 750. Raise the sequence's `timeout` to give people longer to read it. If `timeout` is shorter than the delay, the hint never shows. The controller reads `delay` when the host connects.
 
 ## Show what the user can press next
 

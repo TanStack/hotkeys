@@ -9,7 +9,7 @@ title: useHotkeyHints
 function useHotkeyHints(owner, options?): HotkeyRegistrationsResult;
 ```
 
-Defined in: packages/ember-hotkeys/src/useHotkeyHints.ts:40
+Defined in: [packages/ember-hotkeys/src/useHotkeyHints.ts:40](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useHotkeyHints.ts#L40)
 
 Read `.hotkeys` for the registrations whose hints show right now, app
 hotkeys and one-off hotkeys alike, such as to list what the user can press

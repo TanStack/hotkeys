@@ -67,7 +67,8 @@ export function getHotkeyHints(
   return {
     get hotkeys() {
       subscribe()
-      return read()
+      previous = read()
+      return previous
     },
   }
 }

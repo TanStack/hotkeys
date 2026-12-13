@@ -9,7 +9,7 @@ title: setHotkeyHintMode
 function setHotkeyHintMode(mode): void;
 ```
 
-Defined in: hint-store.ts:66
+Defined in: [hint-store.ts:71](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hint-store.ts#L71)
 
 Sets when hints show, for every hint in the app. Pass a mode, or a function
 that returns the next mode from the current one. The last write wins,

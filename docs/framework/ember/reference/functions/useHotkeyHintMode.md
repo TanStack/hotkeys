@@ -9,7 +9,7 @@ title: useHotkeyHintMode
 function useHotkeyHintMode(owner): EmberHotkeySetting<HotkeyHintMode>;
 ```
 
-Defined in: packages/ember-hotkeys/src/useHotkeyHintMode.ts:28
+Defined in: [packages/ember-hotkeys/src/useHotkeyHintMode.ts:28](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useHotkeyHintMode.ts#L28)
 
 Read or assign `.value` for when hints show, for every hint in the app:
 `'off'`, `'matching'` (the default), `'active'`, or `'all'`. See

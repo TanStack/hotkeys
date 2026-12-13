@@ -9,7 +9,7 @@ title: createSuspendCharacterKeys
 function createSuspendCharacterKeys(): [suspended: () => boolean, setSuspended: (value) => void];
 ```
 
-Defined in: createSuspendCharacterKeys.ts:23
+Defined in: [createSuspendCharacterKeys.ts:23](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createSuspendCharacterKeys.ts#L23)
 
 Returns an accessor for whether document-level character key shortcuts are
 suspended, and a function that suspends or resumes them, for a user setting

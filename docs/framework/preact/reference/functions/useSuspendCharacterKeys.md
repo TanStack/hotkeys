@@ -9,7 +9,7 @@ title: useSuspendCharacterKeys
 function useSuspendCharacterKeys(): [suspended: boolean, setSuspended: (value) => void];
 ```
 
-Defined in: useSuspendCharacterKeys.ts:28
+Defined in: [useSuspendCharacterKeys.ts:28](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useSuspendCharacterKeys.ts#L28)
 
 Returns whether document-level character key shortcuts are suspended, and a
 function that suspends or resumes them, for a user setting that turns off

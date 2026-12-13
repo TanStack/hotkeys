@@ -9,7 +9,7 @@ title: injectHotkeyHints
 function injectHotkeyHints(options?): Signal<HotkeyRegistrationView[]>;
 ```
 
-Defined in: injectHotkeyHints.ts:41
+Defined in: [injectHotkeyHints.ts:41](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkeyHints.ts#L41)
 
 Returns a signal of the registrations whose hints show right now, app
 hotkeys and one-off hotkeys alike, such as to list what the user can press

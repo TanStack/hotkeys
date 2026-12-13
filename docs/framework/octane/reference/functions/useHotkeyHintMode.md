@@ -9,7 +9,7 @@ title: useHotkeyHintMode
 function useHotkeyHintMode(): [mode: HotkeyHintMode, setMode: (value) => void];
 ```
 
-Defined in: useHotkeyHintMode.ts:27
+Defined in: [useHotkeyHintMode.ts:27](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkeyHintMode.ts#L27)
 
 Returns when hints show, for every hint in the app, and a function that sets
 it: `'off'`, `'matching'` (the default), `'active'`, or `'all'`. See

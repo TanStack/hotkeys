@@ -84,3 +84,6 @@ button:hover {
   border: 1px solid #ddd;
   border-radius: 6px;
 }
+li {
+  margin: 8px 0;
+}

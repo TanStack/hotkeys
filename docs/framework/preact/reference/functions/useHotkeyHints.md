@@ -9,7 +9,7 @@ title: useHotkeyHints
 function useHotkeyHints(options?): HotkeyRegistrationView[];
 ```
 
-Defined in: useHotkeyHints.ts:39
+Defined in: [useHotkeyHints.ts:39](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useHotkeyHints.ts#L39)
 
 Returns the registrations whose hints show right now, app hotkeys and
 one-off hotkeys alike, such as to list what the user can press next. It
