@@ -24,14 +24,18 @@ import { injectHeldKeyCodes } from '../src/injectHeldKeyCodes'
 import { injectHeldKeys } from '../src/injectHeldKeys'
 import { injectHotkey } from '../src/injectHotkey'
 import { injectHotkeyHint } from '../src/injectHotkeyHint'
+import { injectHotkeyHintMode } from '../src/injectHotkeyHintMode'
+import { injectHotkeyHints } from '../src/injectHotkeyHints'
 import { injectHotkeyRecorder } from '../src/injectHotkeyRecorder'
 import { injectHotkeyRegistrations } from '../src/injectHotkeyRegistrations'
 import { injectHotkeys } from '../src/injectHotkeys'
 import { injectKeyHold } from '../src/injectKeyHold'
 import { injectKeyLockState } from '../src/injectKeyLockState'
+import { injectSuspendCharacterKeys } from '../src/injectSuspendCharacterKeys'
 import type { ElementRef, Provider, Signal, Type } from '@angular/core'
 import type { ComponentFixture } from '@angular/core/testing'
 import type {
+  HotkeyHintMode,
   IndividualKey,
   LockKey,
   RegisterableHotkey,
@@ -104,11 +108,17 @@ function hotkeysProvider(
       scope: () => provider()?.scope,
       enabled: () => provider()?.enabled,
       exclusive: () => provider()?.exclusive,
+      hotkeyHintMode: () => provider()?.hotkeyHintMode,
+      onHotkeyHintModeChange: (mode) =>
+        provider()?.onHotkeyHintModeChange?.(mode),
       suspendCharacterKeys: () => provider()?.suspendCharacterKeys,
+      onSuspendCharacterKeysChange: (suspended) =>
+        provider()?.onSuspendCharacterKeysChange?.(suspended),
       customHotkeys: () => provider()?.customHotkeys as never,
       defaultOptions: () => ({
         platform: provider()?.platform,
         hotkey: provider()?.hotkey,
+        hotkeyHint: provider()?.hotkeyHint,
         formatForDisplay: provider()?.formatForDisplay,
       }),
     }),
@@ -304,17 +314,36 @@ const harness: ConformanceHarness = {
   },
 
   mountHint(initial) {
+    const provider = signal(initial.provider)
     class HintView {
       readonly hotkey = signal(initial.hotkey)
       readonly hint = injectHotkeyHint(() => this.hotkey(), initial.options)
+      readonly hints = injectHotkeyHints(initial.options)
+      readonly hintsText = computed(() =>
+        JSON.stringify(this.hints().map((item) => item.hotkey)),
+      )
+      readonly mode = injectHotkeyHintMode()
+      readonly suspended = injectSuspendCharacterKeys()
     }
     const fixture = create(HintView, {
-      template: `<output data-testid="hint">{{ hint() }}</output>`,
+      providers: hotkeysProvider(initial.provider, provider),
+      template: `
+        <output data-testid="hint">{{ hint() }}</output>
+        <output data-testid="hints">{{ hintsText() }}</output>
+        <output data-testid="mode">{{ mode() }}</output>
+        <output data-testid="suspended">{{ suspended() }}</output>
+      `,
     })
+    const view = fixture.componentInstance
     return {
       value: () => text(fixture, 'hint') === 'true',
-      setHotkey: (hotkey) =>
-        tick(() => fixture.componentInstance.hotkey.set(hotkey)),
+      hints: () => JSON.parse(text(fixture, 'hints')),
+      mode: () => text(fixture, 'mode') as HotkeyHintMode,
+      setMode: (mode) => tick(() => view.mode.set(mode)),
+      suspended: () => text(fixture, 'suspended') === 'true',
+      setSuspended: (next) => tick(() => view.suspended.set(next)),
+      setHotkey: (hotkey) => tick(() => view.hotkey.set(hotkey)),
+      setProvider: (next) => tick(() => provider.set(next)),
       unmount: destroy(fixture),
     }
   },

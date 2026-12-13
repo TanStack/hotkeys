@@ -183,7 +183,7 @@ const readControllers: Array<
   ['HeldKeyCodesController', (h) => new HeldKeyCodesController(h), pressShift],
   [
     'HotkeyHintController',
-    (h) => new HotkeyHintController(h, 'Shift+K'),
+    (h) => new HotkeyHintController(h, 'Shift+K', { delay: 0 }),
     () => {
       getHotkeyManager().register('Shift+K', () => {})
       pressShift()

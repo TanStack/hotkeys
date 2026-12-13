@@ -29,7 +29,7 @@ type HotkeyDefinition =
 };
 ```
 
-Defined in: [adapter.ts:82](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L82)
+Defined in: [adapter.ts:88](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L88)
 
 A hotkey and its callback, with optional per-binding options. Chords accept
 `requireReset`; sequences accept `timeout`.

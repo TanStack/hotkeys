@@ -9,7 +9,7 @@ title: setHotkeysContext
 function setHotkeysContext(options?): HotkeysContextValue<HotkeysProviderOptions>;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/HotkeysCtx.ts:110](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/HotkeysCtx.ts#L110)
+Defined in: [packages/svelte-hotkeys/src/HotkeysCtx.ts:117](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/HotkeysCtx.ts#L117)
 
 Sets the hotkeys context for descendants. `HotkeysProvider` calls this; call
 it directly in a component's script instead of rendering the provider.

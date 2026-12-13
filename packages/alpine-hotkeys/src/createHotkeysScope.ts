@@ -1,3 +1,4 @@
+import { getHotkeyHintModeSetting, getHotkeyManager } from '@tanstack/hotkeys'
 import {
   createAppHotkeyList,
   createAppHotkeys,
@@ -9,12 +10,14 @@ import { createHeldKeyCodes } from './createHeldKeyCodes'
 import { createHeldKeys } from './createHeldKeys'
 import { createHotkey } from './createHotkey'
 import { createHotkeyHint } from './createHotkeyHint'
+import { createHotkeyHints } from './createHotkeyHints'
 import { createHotkeyRegistrations } from './createHotkeyRegistrations'
 import { createHotkeyScopesState } from './createHotkeyScopesState'
 import { createHotkeys } from './createHotkeys'
 import { createKeyHold } from './createKeyHold'
 import { createKeyLockState } from './createKeyLockState'
 import { createKeyboardLayout } from './createKeyboardLayout'
+import { createSetting } from './createSetting'
 import { createScope, ownerScopes } from './scope'
 import type { MaybeGetter } from '@tanstack/hotkeys'
 import type {
@@ -56,6 +59,11 @@ export function createHotkeysScope(
         ? TArgs
         : never
     ) => createHotkeyHint(scope, ...args)) as AlpineHotkeys['createHotkeyHint'],
+    createHotkeyHints: (...args) => createHotkeyHints(scope, ...args),
+    createHotkeyHintMode: () =>
+      createSetting(scope, getHotkeyHintModeSetting()),
+    createSuspendCharacterKeys: () =>
+      createSetting(scope, getHotkeyManager().characterKeySetting),
     createHotkeyRegistrations: (...args) =>
       createHotkeyRegistrations(scope, ...args),
     createHotkeyScopesState: () => createHotkeyScopesState(scope),

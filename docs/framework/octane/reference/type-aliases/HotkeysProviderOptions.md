@@ -9,4 +9,4 @@ title: HotkeysProviderOptions
 type HotkeysProviderOptions = DefaultHotkeysOptions;
 ```
 
-Defined in: [HotkeysProvider.ts:64](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/HotkeysProvider.ts#L64)
+Defined in: [HotkeysProvider.ts:75](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/HotkeysProvider.ts#L75)

@@ -59,7 +59,7 @@
         <label>
           <input
             type="checkbox"
-            :checked="characterKeys"
+            :checked="!suspended.value"
             @change="setCharacterKeys($event.target.checked)"
           />
           Single-key shortcuts

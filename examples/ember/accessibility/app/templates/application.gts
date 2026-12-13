@@ -3,16 +3,19 @@ import { on } from '@ember/modifier'
 import Component from '@glimmer/component'
 import { tracked } from '@glimmer/tracking'
 import {
-  getHotkeyManager,
   onHotkey,
   useFormatForAria,
   useFormatForDisplay,
   useHotkey,
   useHotkeyHint,
-  useHotkeyScopesState,
+  useHotkeyHintMode,
+  useSuspendCharacterKeys,
 } from '@tanstack/ember-hotkeys'
+import type { HotkeyHintMode } from '@tanstack/ember-hotkeys'
 
 const eq = (a: unknown, b: unknown) => a === b
+const not = (a: unknown) => !a
+const gt = (a: number, b: number) => a > b
 const or = <T, U>(a: T, b: U) => a || b
 
 class App extends Component {
@@ -20,21 +23,28 @@ class App extends Component {
   // now, so Glimmer leaves the `aria-keyshortcuts` attribute off.
   formatForAria = useFormatForAria()
   formatForDisplay = useFormatForDisplay()
-  // `characterKeysSuspended` is true while anything suspends character keys.
-  // Use it to show whether single-key shortcuts work right now, and bind the
-  // checkbox to the setting.
-  scopes = useHotkeyScopesState(this)
-  // True while the user holds Alt, the modifier of an active Alt+A hotkey.
-  // It only reports state and registers nothing.
+  // While character keys are suspended, document-level shortcuts made only of
+  // keys that type a character, such as `L` or `['G', 'I']`, stop firing across
+  // the whole app. Shortcuts with Control, Alt, or Meta, keys that type
+  // nothing, such as Escape, and hotkeys on an element keep working. Ember has
+  // no provider, so save the setting yourself, and assign the saved value here
+  // when the app starts.
+  suspended = useSuspendCharacterKeys(this)
+  // True while the user holds Alt, the modifier of an active Alt+A hotkey. A
+  // hint only reports state and registers nothing.
   archiveHint = useHotkeyHint(this, 'Alt+[KeyA]')
+  restoreHint = useHotkeyHint(this, 'Alt+[KeyR]')
+  // True once the user presses G and pauses, until the sequence times out.
+  openHint = useHotkeyHint(this, ['G', 'A'])
+  // Applies to every hint in the app.
+  hintMode = useHotkeyHintMode(this)
 
   @tracked lastAction = 'none'
-  // The user's setting. A real app would save it with the user's preferences.
-  @tracked singleKeyShortcuts = true
   @tracked likes = 0
   @tracked bookmarks = 0
   @tracked selected = 1
   @tracked archived = 0
+  @tracked opened = 0
   @tracked previousPage = 0
   @tracked dialogOpen = false
   @tracked escapes = 0
@@ -42,31 +52,15 @@ class App extends Component {
   save = () => (this.lastAction = 'Save')
   goToInbox = () => (this.lastAction = 'Go to inbox')
 
-  // Ember has no provider, so suspend character keys on the hotkey manager.
-  // While suspended, document-level shortcuts made only of keys that type a
-  // character, such as `L` or `['G', 'I']`, stop firing across the whole app.
-  // Shortcuts with Control, Alt, or Meta, keys that type nothing, such as
-  // Escape, and hotkeys on an element keep working.
-  resumeCharacterKeys: (() => void) | undefined
   setSingleKeyShortcuts = (event: Event) => {
-    this.singleKeyShortcuts = (event.target as HTMLInputElement).checked
-    if (this.singleKeyShortcuts) {
-      this.resumeCharacterKeys?.()
-      this.resumeCharacterKeys = undefined
-    } else {
-      this.resumeCharacterKeys ??= getHotkeyManager().suspendCharacterKeys()
-    }
-  }
-  willDestroy() {
-    super.willDestroy()
-    this.resumeCharacterKeys?.()
+    this.suspended.value = !(event.target as HTMLInputElement).checked
   }
 
   like = () => this.likes++
   bookmark = () => this.bookmarks++
 
   get characterKeysText() {
-    const state = this.scopes.value.characterKeysSuspended ? 'off' : 'on'
+    const state = this.suspended.value ? 'off' : 'on'
     return `Character keys ${state}. Likes: ${this.likes}. Bookmarks: ${this.bookmarks}`
   }
 
@@ -74,6 +68,12 @@ class App extends Component {
   selectPrevious = () => (this.selected = Math.max(this.selected - 1, 1))
 
   archive = () => this.archived++
+  restore = () => this.archived--
+  openArchive = () => this.opened++
+  setHintMode = (event: Event) => {
+    const { value } = event.target as HTMLSelectElement
+    this.hintMode.value = value as HotkeyHintMode
+  }
   goToPreviousPage = () => this.previousPage++
   pageEscape = () => this.escapes++
 
@@ -100,9 +100,11 @@ class App extends Component {
     {{! Alt keeps this one working. The physical code `[KeyB]` matches the key,
         because Alt+B types a character such as ∫ on macOS. }}
     {{useHotkey 'Alt+[KeyB]' this.bookmark}}
-    {{! The physical code `[KeyA]` matches the key, because Alt+A types å on
-        macOS. }}
+    {{! The physical codes `[KeyA]` and `[KeyR]` match the keys, because Alt+A
+        and Alt+R type other characters on macOS. }}
     {{useHotkey 'Alt+[KeyA]' this.archive}}
+    {{useHotkey 'Alt+[KeyR]' this.restore enabled=(gt this.archived 0)}}
+    {{useHotkey (array 'G' 'A') this.openArchive}}
     {{! A bracket shows the mirroring. The physical code `[BracketLeft]`
         matches the key, because Alt+[ types a quote mark on macOS. }}
     {{useHotkey 'Alt+[BracketLeft]' this.goToPreviousPage}}
@@ -172,7 +174,7 @@ class App extends Component {
           <label>
             <input
               type='checkbox'
-              checked={{this.singleKeyShortcuts}}
+              checked={{not this.suspended.value}}
               {{on 'change' this.setSingleKeyShortcuts}}
             />
             Single-key shortcuts
@@ -236,25 +238,65 @@ class App extends Component {
         </section>
 
         <section class='demo-section'>
-          <h2>Show hints while a modifier is held</h2>
+          <h2>Show hints when they help</h2>
           <p>
             Hold
-            <kbd>{{this.formatForDisplay 'Alt'}}</kbd>
-            to show the shortcut on the button. The
+            <kbd>{{this.formatForDisplay 'Alt'}}</kbd>, or press
+            <kbd>{{this.formatForDisplay 'G'}}</kbd>
+            and pause, to show the shortcuts on the buttons. The
             <code>aria-keyshortcuts</code>
-            attribute stays set either way.
+            attribute doesn't change with the hint.
           </p>
-          <button
-            type='button'
-            aria-keyshortcuts={{this.formatForAria 'Alt+[KeyA]'}}
-            {{on 'click' this.archive}}
-          >
-            Archive
-            {{#if this.archiveHint.value}}
-              <kbd>{{this.formatForDisplay 'Alt+[KeyA]'}}</kbd>
-            {{/if}}
-          </button>
-          <p role='status'>Archived: {{this.archived}}</p>
+          <label>
+            Show hints
+            <select {{on 'change' this.setHintMode}}>
+              <option value='off' selected={{eq this.hintMode.value 'off'}}>
+                Never
+              </option>
+              <option
+                value='matching'
+                selected={{eq this.hintMode.value 'matching'}}
+              >
+                While I use a shortcut
+              </option>
+              <option value='active' selected={{eq this.hintMode.value 'active'}}>
+                Always, for shortcuts that work now
+              </option>
+              <option value='all' selected={{eq this.hintMode.value 'all'}}>
+                Always, for every shortcut
+              </option>
+            </select>
+          </label>
+          <div class='button-row'>
+            <button
+              type='button'
+              aria-keyshortcuts={{this.formatForAria 'Alt+[KeyA]'}}
+              {{on 'click' this.archive}}
+            >
+              Archive
+              {{#if this.archiveHint.value}}
+                <kbd>{{this.formatForDisplay 'Alt+[KeyA]'}}</kbd>
+              {{/if}}
+            </button>
+            <button
+              type='button'
+              disabled={{eq this.archived 0}}
+              aria-keyshortcuts={{this.formatForAria 'Alt+[KeyR]'}}
+              {{on 'click' this.restore}}
+            >
+              Restore
+              {{#if this.restoreHint.value}}
+                <kbd>{{this.formatForDisplay 'Alt+[KeyR]'}}</kbd>
+              {{/if}}
+            </button>
+            <button type='button' {{on 'click' this.openArchive}}>
+              Open archive
+              {{#if this.openHint.value}}
+                <kbd>{{this.formatForDisplay (array 'G' 'A')}}</kbd>
+              {{/if}}
+            </button>
+          </div>
+          <p role='status'>Archived: {{this.archived}}. Opened: {{this.opened}}</p>
         </section>
 
         <section class='demo-section'>

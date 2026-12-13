@@ -12,7 +12,7 @@ export default class Probe extends Component {
   @tracked count = 0
   held = useHeldKeys(this)
   hold = useKeyHold(this, 'Control')
-  hint = useHotkeyHint(this, 'Control+S')
+  hint = useHotkeyHint(this, 'Control+S', () => ({ delay: 0 }))
   formatForDisplay = useFormatForDisplay()
 
   get heldText() {

@@ -35,10 +35,11 @@ Find the public export in `node_modules/@tanstack/angular-hotkeys/dist/index.d.t
 No provider is required for basic registration. State injectors return Angular signals.
 
 - **Registration:** `injectHotkey`, `injectHotkeys` (accept functions that read signals), `defineHotkey` (type-checks standalone items for `injectHotkeys`).
-- **Providers & context:** `provideHotkeys(options)` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys` on app-level provider, `appHotkeys`), `injectHotkeysContext`, `injectDefaultHotkeysOptions`.
+- **Providers & context:** `provideHotkeys(options)` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys` and `hotkeyHintMode` on app-level provider, `appHotkeys`), `injectHotkeysContext`, `injectDefaultHotkeysOptions`.
 - **Labels:** `injectFormatForDisplay`, `injectFormatForAria`.
 - **App catalog & recording:** `injectAppHotkeys`, `injectAppHotkeyList`, `injectCustomHotkeys`, `injectHotkeyRecorder`.
-- **Live inspection & key state:** `injectHotkeyRegistrations`, `injectHotkeyScopesState`, `injectHotkeyHint`, `injectKeyHold`, `injectKeyLockState` (use for Caps/Num/Scroll Lock instead of `injectKeyHold`), `injectHeldKeys`, `injectHeldKeyCodes`.
+- **Live inspection & key state:** `injectHotkeyRegistrations`, `injectHotkeyScopesState`, `injectHotkeyHint`, `injectHotkeyHints` (every hint showing now, for a list of next keys), `injectKeyHold`, `injectKeyLockState` (use for Caps/Num/Scroll Lock instead of `injectKeyHold`), `injectHeldKeys`, `injectHeldKeyCodes`.
+- **App-wide preferences:** `injectHotkeyHintMode` (`'off'`, `'matching'`, `'active'`, or `'all'`) and `injectSuspendCharacterKeys`. Each returns a writable signal.
 
 Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
 

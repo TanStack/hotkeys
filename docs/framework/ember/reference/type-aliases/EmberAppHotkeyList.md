@@ -9,6 +9,6 @@ title: EmberAppHotkeyList
 type EmberAppHotkeyList = EmberHotkeyState<RegisteredAppHotkeyListItem[]>;
 ```
 
-Defined in: [packages/ember-hotkeys/src/types.ts:40](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/types.ts#L40)
+Defined in: [packages/ember-hotkeys/src/types.ts:45](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/types.ts#L45)
 
 Every app hotkey with its live status.

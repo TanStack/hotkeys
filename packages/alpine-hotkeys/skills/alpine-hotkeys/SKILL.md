@@ -47,7 +47,8 @@ Owner methods (`this.hotkeys.*` or `$hotkeys.*`; read reactive state via `.value
 - **Registration:** `createHotkey`, `createHotkeys`, `destroy`.
 - **Labels:** `createFormatForDisplay`, `createFormatForAria`.
 - **App catalog:** `createAppHotkeys`, `createAppHotkeyList`, `createCustomHotkeys`.
-- **Live inspection & key state:** `createHotkeyRegistrations`, `createHotkeyScopesState`, `createHotkeyHint`, `createKeyHold`, `createKeyLockState` (use for Caps/Num/Scroll Lock instead of `createKeyHold`), `createHeldKeys`, `createHeldKeyCodes`.
+- **Live inspection & key state:** `createHotkeyRegistrations`, `createHotkeyScopesState`, `createHotkeyHint`, `createHotkeyHints` (every hint showing now, for a list of next keys), `createKeyHold`, `createKeyLockState` (use for Caps/Num/Scroll Lock instead of `createKeyHold`), `createHeldKeys`, `createHeldKeyCodes`.
+- **App-wide preferences:** `createHotkeyHintMode` (`'off'`, `'matching'`, `'active'`, or `'all'`) and `createSuspendCharacterKeys`. Assign `.value` to change one, and save it yourself.
 
 Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
 

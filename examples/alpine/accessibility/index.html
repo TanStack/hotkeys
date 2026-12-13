@@ -65,8 +65,8 @@
           <label>
             <input
               type="checkbox"
-              :checked="singleKeyShortcuts"
-              @change="setSingleKeyShortcuts($event.target.checked)"
+              :checked="!suspended.value"
+              @change="suspended.value = !$event.target.checked"
             />
             Single-key shortcuts
           </label>
@@ -96,7 +96,7 @@
           </div>
           <p
             role="status"
-            x-text="`Character keys ${scopes.value.characterKeysSuspended ? 'off' : 'on'}. Likes: ${likes}. Bookmarks: ${bookmarks}`"
+            x-text="`Character keys ${suspended.value ? 'off' : 'on'}. Likes: ${likes}. Bookmarks: ${bookmarks}`"
           ></p>
         </section>
 
@@ -118,22 +118,56 @@
         </section>
 
         <section class="demo-section">
-          <h2>Show hints while a modifier is held</h2>
+          <h2>Show hints when they help</h2>
           <p>
-            Hold <kbd x-text="formatForDisplay('Alt')"></kbd> to show the
-            shortcut on the button. The <code>aria-keyshortcuts</code> attribute
-            stays set either way.
+            Hold <kbd x-text="formatForDisplay('Alt')"></kbd>, or press
+            <kbd x-text="formatForDisplay('G')"></kbd> and pause, to show the
+            shortcuts on the buttons. The
+            <code>aria-keyshortcuts</code> attribute doesn't change with the
+            hint.
           </p>
-          <button
-            @click="archived++"
-            :aria-keyshortcuts="formatForAria('Alt+[KeyA]')"
-          >
-            Archive
-            <template x-if="archiveHint.value">
-              <kbd x-text="formatForDisplay('Alt+[KeyA]')"></kbd>
-            </template>
-          </button>
-          <p role="status" x-text="`Archived: ${archived}`"></p>
+          <label>
+            Show hints
+            <select x-model="hintMode.value">
+              <option value="off">Never</option>
+              <option value="matching">While I use a shortcut</option>
+              <option value="active">
+                Always, for shortcuts that work now
+              </option>
+              <option value="all">Always, for every shortcut</option>
+            </select>
+          </label>
+          <div class="button-row">
+            <button
+              @click="archived++"
+              :aria-keyshortcuts="formatForAria('Alt+[KeyA]')"
+            >
+              Archive
+              <template x-if="archiveHint.value">
+                <kbd x-text="formatForDisplay('Alt+[KeyA]')"></kbd>
+              </template>
+            </button>
+            <button
+              :disabled="archived === 0"
+              @click="archived--"
+              :aria-keyshortcuts="formatForAria('Alt+[KeyR]')"
+            >
+              Restore
+              <template x-if="restoreHint.value">
+                <kbd x-text="formatForDisplay('Alt+[KeyR]')"></kbd>
+              </template>
+            </button>
+            <button @click="opened++">
+              Open archive
+              <template x-if="openHint.value">
+                <kbd x-text="formatForDisplay(['G', 'A'])"></kbd>
+              </template>
+            </button>
+          </div>
+          <p
+            role="status"
+            x-text="`Archived: ${archived}. Opened: ${opened}`"
+          ></p>
         </section>
 
         <section class="demo-section">

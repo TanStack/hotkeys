@@ -13,14 +13,20 @@ function useHotkeyHint<T>(
 ): EmberHotkeyState<boolean>;
 ```
 
-Defined in: [packages/ember-hotkeys/src/useHotkeyHint.ts:31](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useHotkeyHint.ts#L31)
+Defined in: [packages/ember-hotkeys/src/useHotkeyHint.ts:44](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useHotkeyHint.ts#L44)
 
-Recomputes for held modifiers and tracked changes to the hotkey or options.
-The hint shows only while the hotkey can fire: some registration of it is
-enabled and in an active scope. A sequence reveals its hint from its first
-step, and an app hotkey matches its registrations by id and uses its
-effective hotkey (false while unbound). No hotkey (`undefined`, `null`, or
-`''`) returns false. A hotkey on an element counts only while focus is inside it.
+Read `.value` for whether this shortcut's hint shows. By default it shows
+while the user holds one of its modifiers, or after they start its sequence
+until the sequence's `timeout` ends, and only while the hotkey can fire:
+some registration of it is enabled, in an active scope, and has focus inside
+its `target`. `delay` (default `250`) is how long it waits first, so a
+shortcut the user already knows shows none. The hint mode, from
+`useHotkeyHintMode`, can show hints at all times or never.
+
+Pass getters to track changes to the hotkey or options. `delay` is read
+once, when the hint is created. An app hotkey matches its registrations by
+id and uses its effective hotkey (false while unbound). No hotkey
+(`undefined`, `null`, or `''`) returns false.
 
 ## Type Parameters
 
@@ -40,8 +46,17 @@ effective hotkey (false while unbound). No hotkey (`undefined`, `null`, or
 
 ### options?
 
-`MaybeGetter`\<`HeldModifierOptions`\>
+`MaybeGetter`\<`HotkeyHintOptions`\>
 
 ## Returns
 
 [`EmberHotkeyState`](../interfaces/EmberHotkeyState.md)\<`boolean`\>
+
+## Example
+
+```ts
+export default class SaveButton extends Component {
+  hint = useHotkeyHint(this, 'Mod+S')
+  hintAtOnce = useHotkeyHint(this, 'Mod+S', { delay: 0 })
+}
+```

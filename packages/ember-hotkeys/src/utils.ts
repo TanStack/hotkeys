@@ -4,9 +4,9 @@ import {
   subscribePublishedAppHotkeys,
 } from '@tanstack/hotkeys/adapter'
 import { trackedVersion } from './tracked'
-import type { AppHotkeysStore } from '@tanstack/hotkeys'
+import type { AppHotkeysStore, HotkeySetting } from '@tanstack/hotkeys'
 import type { Store } from '@tanstack/hotkeys/adapter'
-import type { DefaultHotkeysOptions } from './types'
+import type { DefaultHotkeysOptions, EmberHotkeySetting } from './types'
 
 /** Reads the merged defaults behind each `createHotkeysScope` result. */
 export const scopeDefaults = new WeakMap<object, () => DefaultHotkeysOptions>()
@@ -32,6 +32,22 @@ export function select<T, TSelected>(
     get value() {
       void state.version
       return (last = selector(store.state))
+    },
+  }
+}
+
+/** A tracked `value` that reads and sets an app-wide setting. */
+export function selectSetting<T>(
+  owner: object,
+  setting: HotkeySetting<T>,
+): EmberHotkeySetting<T> {
+  const state = select(owner, setting.store, (value) => value)
+  return {
+    get value() {
+      return state.value
+    },
+    set value(next) {
+      setting.set(() => next)
     },
   }
 }

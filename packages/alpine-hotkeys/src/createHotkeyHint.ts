@@ -1,15 +1,16 @@
 import {
+  getHotkeyHintStore,
   getHotkeyManager,
-  getKeyStateTracker,
   isAppHotkey,
 } from '@tanstack/hotkeys'
 import {
+  definedOptions,
   isHotkeyHintVisible,
   resolveMaybeGetter,
 } from '@tanstack/hotkeys/adapter'
 import type {
   AppHotkey,
-  HeldModifierOptions,
+  HotkeyHintOptions,
   MaybeGetter,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
@@ -18,23 +19,25 @@ import type { HotkeysScope } from './scope'
 export function createHotkeyHint(
   scope: HotkeysScope,
   hotkey: MaybeGetter<RegisterableHotkey | AppHotkey | null | undefined>,
-  options: MaybeGetter<HeldModifierOptions> = {},
+  options?: MaybeGetter<HotkeyHintOptions>,
 ) {
-  const manager = getHotkeyManager()
+  const getOptions = () =>
+    definedOptions<HotkeyHintOptions>(
+      scope.defaultOptions().hotkeyHint,
+      resolveMaybeGetter(options),
+    )
   // Tracks registration, enabled, and scope changes.
-  const registrations = scope.select(manager.registrations, (state) => state)
-  return scope.select(getKeyStateTracker().store, (state) => {
+  const registrations = scope.select(
+    getHotkeyManager().registrations,
+    (state) => state,
+  )
+  return scope.select(getHotkeyHintStore(getOptions().delay), (state) => {
     const value = resolveMaybeGetter(hotkey)
     // Read the reactive sources first, so Alpine tracks them. Only app hotkeys
     // read the published store.
     void registrations.value
     const appHotkeysStore = isAppHotkey(value) ? scope.appHotkeys() : null
-    // App hotkeys use their effective hotkey; a sequence uses its first step.
-    return isHotkeyHintVisible(
-      value,
-      state.heldKeys,
-      resolveMaybeGetter(options),
-      appHotkeysStore,
-    )
+    // App hotkeys use their effective hotkey.
+    return isHotkeyHintVisible(value, state, getOptions(), appHotkeysStore)
   })
 }

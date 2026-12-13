@@ -100,6 +100,24 @@
     </section>
 
     <section class="demo-section">
+      <h2>Show what to press next</h2>
+      <p>
+        Press <kbd>{{ formatForDisplay('G') }}</kbd>,
+        <kbd>{{ formatForDisplay('D') }}</kbd>, or
+        <kbd>{{ formatForDisplay('C') }}</kbd>, then pause. The list shows the
+        shortcuts that can follow, until the sequence times out.
+      </p>
+      <ul aria-label="Next keys">
+        @for (hint of nextKeys(); track hint.id) {
+          <li>
+            <kbd>{{ formatForDisplay(hint.hotkey) }}</kbd>
+            {{ hint.options.meta?.name }}
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section class="demo-section">
       <h2>Typing in a text field</h2>
       <p>
         Type <kbd>{{ formatForDisplay(['G', 'G']) }}</kbd> in the field: it

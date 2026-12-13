@@ -9,7 +9,7 @@ title: AdapterWrapperHotkey
 type AdapterWrapperHotkey = RegisterableHotkey | AppHotkey | null | undefined;
 ```
 
-Defined in: [adapter.ts:260](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L260)
+Defined in: [adapter.ts:266](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L266)
 
 What a hotkey function takes in a wrapper whose hotkey is a type parameter:
 any hotkey, or none. Keep it a named type. Written inline in a signature,

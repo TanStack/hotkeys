@@ -91,20 +91,63 @@ forEachExample('accessibility', (example) => {
     await expect(status).toHaveText('Selected: Message 2')
   })
 
-  test('shows the hint while Alt is held', async ({ page, openExample }) => {
+  test('shows hints while Alt is held and during a sequence', async ({
+    page,
+    openExample,
+  }) => {
     const { mac } = await openExample(example)
-    const hints = section(page, 'Show hints while a modifier is held')
+    const hints = section(page, 'Show hints when they help')
     const archive = hints.getByRole('button', { name: /^Archive/ })
+    const restore = hints.getByRole('button', { name: /^Restore/ })
+    const open = hints.getByRole('button', { name: /^Open archive/ })
+    const status = hints.getByRole('status')
 
     await expect(archive).toHaveAttribute('aria-keyshortcuts', 'Alt+A')
-    await expect(archive.locator('kbd')).toHaveCount(0)
+    await expect(hints.locator('button kbd')).toHaveCount(0)
 
     await page.keyboard.down('Alt')
     await expect(archive.locator('kbd')).toHaveText(mac ? '⌥ A' : 'Alt+A')
+    // Nothing to restore, so Alt+R is disabled and shows no hint.
+    await expect(restore.locator('kbd')).toHaveCount(0)
     await page.keyboard.press('a')
+    await expect(restore.locator('kbd')).toHaveText(mac ? '⌥ R' : 'Alt+R')
     await page.keyboard.up('Alt')
+    await expect(hints.locator('button kbd')).toHaveCount(0)
+    await expect(status).toHaveText('Archived: 1. Opened: 0')
+
+    // The hint shows after a pause, and goes away when the sequence times out.
+    await page.keyboard.press('g')
+    await expect(open.locator('kbd')).toHaveText('G A')
     await expect(archive.locator('kbd')).toHaveCount(0)
-    await expect(hints.getByRole('status')).toHaveText('Archived: 1')
+    await expect(open.locator('kbd')).toHaveCount(0)
+    await page.keyboard.press('g')
+    await page.keyboard.press('a')
+    await expect(status).toHaveText('Archived: 1. Opened: 1')
+    await expect(open.locator('kbd')).toHaveCount(0)
+  })
+
+  test('shows hints always or never', async ({ page, openExample }) => {
+    await openExample(example)
+    const hints = section(page, 'Show hints when they help')
+    const mode = hints.getByRole('combobox', { name: 'Show hints' })
+    const shown = hints.locator('button kbd')
+
+    await expect(mode).toHaveValue('matching')
+    await mode.selectOption('active')
+    // Alt+R is disabled until something is archived.
+    await expect(shown).toHaveCount(2)
+    await mode.selectOption('all')
+    await expect(shown).toHaveCount(3)
+
+    await mode.selectOption('off')
+    await expect(shown).toHaveCount(0)
+    await page.locator('body').press('Alt+a')
+    await expect(hints.getByRole('status')).toHaveText('Archived: 1. Opened: 0')
+    // Longer than the delay before a hint shows.
+    await page.keyboard.down('Alt')
+    await page.waitForTimeout(400)
+    await expect(shown).toHaveCount(0)
+    await page.keyboard.up('Alt')
   })
 
   test('isolates the label in right-to-left text', async ({

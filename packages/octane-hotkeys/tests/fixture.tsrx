@@ -32,8 +32,8 @@ export function Fixture() @{
   const held = useHeldKeys();
   const codes = useHeldKeyCodes();
   const hold = useKeyHold('Control');
-  const hint = useHotkeyHint(binding);
-  const otherHint = useHotkeyHint('Alt+S');
+  const hint = useHotkeyHint(binding, { delay: 0 });
+  const otherHint = useHotkeyHint('Alt+S', { delay: 0 });
   const registrations = useHotkeyRegistrations();
   const scopes = useHotkeyScopesState();
   const recorder = useHotkeyRecorder({ recordBy: 'key', platform: 'mac', onRecord: (value) => capture.records.push(value) });
@@ -206,7 +206,7 @@ export function OptionalHotkeyFixture() @{
     { hotkey: 'A', callback: () => {} },
     { hotkey: shortcut, callback: () => { optionalCapture.count++ } },
   ]);
-  const hint = useHotkeyHint(shortcut);
+  const hint = useHotkeyHint(shortcut, { delay: 0 });
   <div>
     <button id="optional-set" onClick={() => setShortcut('Control+K')}>Set</button>
     <button id="optional-clear" onClick={() => setShortcut(null)}>Clear</button>

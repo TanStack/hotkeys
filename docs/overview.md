@@ -1595,7 +1595,7 @@ See [Hotkey Recording](./framework/octane/guides/custom-hotkey-recording).
 
 ### Held keys, lock keys, and modifier hints
 
-React to live key state for modifier-reveal shortcut badges, Shift-modified actions, or Caps Lock warnings on password fields:
+React to live key state for modifier-reveal shortcut badges, Shift-modified actions, or Caps Lock warnings on password fields. Hints also show the next keys of a sequence the user has started, and one app-wide setting can show them all the time:
 
 <!-- ::start:framework -->
 
@@ -1608,7 +1608,7 @@ function Toolbar() {
   useHotkey('Mod+S', save)
   const formatForDisplay = useFormatForDisplay()
 
-  const showSaveHint = useHotkeyHint('Mod+S') // True while Mod is held
+  const showSaveHint = useHotkeyHint('Mod+S') // True once Mod is held for a moment
   const isShiftHeld = useKeyHold('Shift') // True while Shift is physically down
   const capsLock = useKeyLockState('CapsLock') // true, false, or null until input
 
@@ -1635,7 +1635,7 @@ function Toolbar() {
   useHotkey('Mod+S', save)
   const formatForDisplay = useFormatForDisplay()
 
-  const showSaveHint = useHotkeyHint('Mod+S') // True while Mod is held
+  const showSaveHint = useHotkeyHint('Mod+S') // True once Mod is held for a moment
   const isShiftHeld = useKeyHold('Shift') // True while Shift is physically down
   const capsLock = useKeyLockState('CapsLock') // true, false, or null until input
 
@@ -1663,7 +1663,7 @@ function Toolbar() {
   createHotkey('Mod+S', save)
   const formatForDisplay = createFormatForDisplay()
 
-  const showSaveHint = createHotkeyHint('Mod+S') // True while Mod is held
+  const showSaveHint = createHotkeyHint('Mod+S') // True once Mod is held for a moment
   const isShiftHeld = createKeyHold('Shift') // True while Shift is physically down
   const capsLock = createKeyLockState('CapsLock') // true, false, or null until input
 
@@ -1699,7 +1699,7 @@ import { injectFormatForDisplay, injectHotkey, injectHotkeyHint, injectKeyHold, 
 })
 export class ToolbarComponent {
   readonly formatForDisplay = injectFormatForDisplay()
-  readonly showSaveHint = injectHotkeyHint('Mod+S') // True while Mod is held
+  readonly showSaveHint = injectHotkeyHint('Mod+S') // True once Mod is held for a moment
   readonly isShiftHeld = injectKeyHold('Shift') // True while Shift is physically down
   readonly capsLock = injectKeyLockState('CapsLock') // true, false, or null until input
 
@@ -1722,7 +1722,7 @@ import { useFormatForDisplay, useHotkey, useHotkeyHint, useKeyHold, useKeyLockSt
 useHotkey('Mod+S', save)
 const formatForDisplay = useFormatForDisplay()
 
-const showSaveHint = useHotkeyHint('Mod+S') // True while Mod is held
+const showSaveHint = useHotkeyHint('Mod+S') // True once Mod is held for a moment
 const isShiftHeld = useKeyHold('Shift') // True while Shift is physically down
 const capsLock = useKeyLockState('CapsLock') // true, false, or null until input
 </script>
@@ -1747,7 +1747,7 @@ See [Hotkey Hints](./framework/vue/guides/hotkey-hints), [Held Keys](./framework
   createHotkey('Mod+S', save)
   const formatForDisplay = getFormatForDisplay()
 
-  const hint = getHotkeyHint('Mod+S') // hint.visible is true while Mod is held
+  const hint = getHotkeyHint('Mod+S') // hint.visible is true after Mod is held for a moment
   const shift = getIsKeyHeld('Shift') // shift.held is true while Shift is down
   const capsLock = getKeyLockState('CapsLock') // capsLock.value: true, false, or null
 </script>
@@ -1771,7 +1771,7 @@ import { FormatForDisplayController, HotkeyHintController, KeyHoldController, Ke
 @customElement('my-toolbar')
 class MyToolbar extends LitElement {
   private formatForDisplay = new FormatForDisplayController(this)
-  private saveHint = new HotkeyHintController(this, 'Mod+S') // True while Mod is held
+  private saveHint = new HotkeyHintController(this, 'Mod+S') // True once Mod is held for a moment
   private shift = new KeyHoldController(this, 'Shift') // True while Shift is down
   private capsLock = new KeyLockStateController(this, 'CapsLock') // true, false, or null
 
@@ -1801,7 +1801,7 @@ import { createHotkeysScope } from '@tanstack/alpine-hotkeys'
 Alpine.data('toolbar', () => {
   const hotkeys = createHotkeysScope()
   hotkeys.createHotkey('Mod+S', save)
-  const hint = hotkeys.createHotkeyHint('Mod+S') // True while Mod is held
+  const hint = hotkeys.createHotkeyHint('Mod+S') // True once Mod is held for a moment
   const shift = hotkeys.createKeyHold('Shift') // True while Shift is down
   const capsLock = hotkeys.createKeyLockState('CapsLock') // true, false, or null
 
@@ -1824,7 +1824,7 @@ import { useFormatForDisplay, useHotkey, useHotkeyHint, useKeyHold, useKeyLockSt
 
 export default class Toolbar extends Component {
   formatForDisplay = useFormatForDisplay()
-  hint = useHotkeyHint(this, 'Mod+S') // True while Mod is held
+  hint = useHotkeyHint(this, 'Mod+S') // True once Mod is held for a moment
   shift = useKeyHold(this, 'Shift') // True while Shift is down
   capsLock = useKeyLockState(this, 'CapsLock') // true, false, or null
   save = () => saveDocument()
@@ -1851,7 +1851,7 @@ function Toolbar() @{
   useHotkey('Mod+S', save)
   const formatForDisplay = useFormatForDisplay()
 
-  const showSaveHint = useHotkeyHint('Mod+S') // True while Mod is held
+  const showSaveHint = useHotkeyHint('Mod+S') // True once Mod is held for a moment
   const isShiftHeld = useKeyHold('Shift') // True while Shift is physically down
   const capsLock = useKeyLockState('CapsLock') // true, false, or null until input
 

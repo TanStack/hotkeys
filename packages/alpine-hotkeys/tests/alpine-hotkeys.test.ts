@@ -67,7 +67,7 @@ describe('Alpine lifecycle', () => {
     const state = Alpine.reactive({ hotkey: 'Control+S' as Hotkey })
     const handle = getHotkeyManager().register('Control+S', () => {})
     getHotkeyManager().register('Alt+S', () => {})
-    const hint = hotkeys.createHotkeyHint(() => state.hotkey)
+    const hint = hotkeys.createHotkeyHint(() => state.hotkey, { delay: 0 })
     const held = hotkeys.createHeldKeys()
     const codes = hotkeys.createHeldKeyCodes()
     const hold = hotkeys.createKeyHold('Control')

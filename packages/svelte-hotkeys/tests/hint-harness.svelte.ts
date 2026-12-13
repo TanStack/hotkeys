@@ -3,7 +3,7 @@ import type { Hotkey } from '@tanstack/hotkeys'
 
 export function harness(onValue: (value: boolean) => void) {
   let binding = $state<Hotkey>('Alt+[KeyS]')
-  const hint = getHotkeyHint(() => binding)
+  const hint = getHotkeyHint(() => binding, { delay: 0 })
   const destroy = $effect.root(() => {
     $effect(() => onValue(hint.visible))
   })

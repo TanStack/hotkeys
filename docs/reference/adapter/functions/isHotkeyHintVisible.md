@@ -8,17 +8,19 @@ title: isHotkeyHintVisible
 ```ts
 function isHotkeyHintVisible(
    hotkey, 
-   heldKeys, 
+   state, 
    options?, 
    appHotkeysStore?
 ): boolean;
 ```
 
-Defined in: [adapter.ts:723](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L723)
+Defined in: [adapter.ts:771](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L771)
 
-Whether a hotkey's hint shows: its modifiers are held and a registration
-that can fire exists. App hotkeys resolve through `appHotkeysStore`.
-Adapters read the held keys and registrations reactively, then call this.
+Whether a hotkey's hint shows, from the state of `getHotkeyHintStore`: its
+modifiers are held or its sequence has started, and it can fire. The hint
+mode can drop either condition. App hotkeys resolve through
+`appHotkeysStore`. Adapters read the hint store and registrations
+reactively, then call this.
 
 ## Parameters
 
@@ -29,13 +31,13 @@ Adapters read the held keys and registrations reactively, then call this.
   \| `null`
   \| `undefined`
 
-### heldKeys
+### state
 
-readonly `string`[]
+`HotkeyHintState`
 
 ### options?
 
-`HeldModifierOptions` = `{}`
+`HotkeyHintOptions` = `{}`
 
 ### appHotkeysStore?
 

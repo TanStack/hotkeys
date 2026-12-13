@@ -9,15 +9,23 @@ title: getHotkeyHint
 function getHotkeyHint<T>(hotkey, options?): SvelteHotkeyHint;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/getHotkeyHint.svelte.ts:30](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/getHotkeyHint.svelte.ts#L30)
+Defined in: [packages/svelte-hotkeys/src/getHotkeyHint.svelte.ts:48](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/getHotkeyHint.svelte.ts#L48)
 
-Returns an object with a reactive `visible` getter indicating whether held
-modifiers reveal this shortcut. The hint shows only while the hotkey can
-fire: some registration of it is enabled and in an active scope. Pass
-getters to track changing hotkeys and options. A sequence reveals its hint
-from its first step, and an app hotkey matches its registrations by id and
-uses its effective hotkey (false while unbound). No hotkey (`undefined`,
-`null`, or `''`) returns false. This helper does not register a shortcut. A hotkey on an element counts only while focus is inside it.
+Returns an object with a reactive `visible` getter for whether this
+shortcut's hint shows. By default it shows while the user holds one of its
+modifiers, or after they start its sequence until the sequence's `timeout`
+ends, and only while the hotkey can fire: some registration of it is
+enabled, in an active scope, and has focus inside its `target`. `delay`
+(default `250`) is how long it waits first, so a shortcut the user already
+knows shows none. The hint mode, from `getHotkeyHintMode`, can show hints at
+all times or never.
+
+Pass getters to track changing hotkeys and options. `delay` is read once,
+during component initialization. An app hotkey matches its registrations by
+id and uses its effective hotkey (false while unbound). No hotkey
+(`undefined`, `null`, or `''`) returns false. Options default to the
+provider's `defaultOptions.hotkeyHint`. This helper does not register a
+shortcut.
 
 ## Type Parameters
 
@@ -33,8 +41,19 @@ uses its effective hotkey (false while unbound). No hotkey (`undefined`,
 
 ### options?
 
-`MaybeGetter`\<`HeldModifierOptions`\>
+`MaybeGetter`\<`HotkeyHintOptions`\>
 
 ## Returns
 
 [`SvelteHotkeyHint`](../interfaces/SvelteHotkeyHint.md)
+
+## Example
+
+```svelte
+<script lang="ts">
+  const hint = getHotkeyHint('Mod+S')
+  const hintAtOnce = getHotkeyHint('Mod+S', { delay: 0 })
+</script>
+
+{#if hint.visible}<kbd>{formatForDisplay('Mod+S')}</kbd>{/if}
+```

@@ -1,50 +1,38 @@
 import { TanStackDevtools } from '@tanstack/preact-devtools'
 import {
-  HotkeysProvider,
   useFormatForAria,
   useFormatForDisplay,
   useHotkey,
   useHotkeyHint,
-  useHotkeyScopesState,
+  useHotkeyHintMode,
+  useSuspendCharacterKeys,
 } from '@tanstack/preact-hotkeys'
 import { hotkeysDevtoolsPlugin } from '@tanstack/preact-hotkeys-devtools'
 import { render } from 'preact'
 import { useRef, useState } from 'preact/hooks'
+import type { HotkeyHintMode } from '@tanstack/preact-hotkeys'
 import './index.css'
 
 function App() {
-  // The user's setting. A real app would save it with the user's preferences.
-  const [singleKeyShortcuts, setSingleKeyShortcuts] = useState(true)
-
   return (
-    // While `suspendCharacterKeys` is true, document-level shortcuts made only
-    // of keys that type a character, such as `L` or `['G', 'I']`, stop firing
-    // across the whole app. Shortcuts with Control, Alt, or Meta, keys that
-    // type nothing, such as Escape, and hotkeys with an element `target` keep
-    // working.
-    <HotkeysProvider suspendCharacterKeys={!singleKeyShortcuts}>
-      <div className="app">
-        <header>
-          <h1>Accessibility</h1>
-          <p>
-            Announce shortcuts to screen readers, let users turn off single-key
-            shortcuts, and leave Escape to an open dialog.
-          </p>
-        </header>
+    <div className="app">
+      <header>
+        <h1>Accessibility</h1>
+        <p>
+          Announce shortcuts to screen readers, let users turn off single-key
+          shortcuts, and leave Escape to an open dialog.
+        </p>
+      </header>
 
-        <main>
-          <AnnounceSection />
-          <CharacterKeysSection
-            singleKeyShortcuts={singleKeyShortcuts}
-            onSingleKeyShortcutsChange={setSingleKeyShortcuts}
-          />
-          <TargetSection />
-          <HintSection />
-          <RightToLeftSection />
-          <DialogSection />
-        </main>
-      </div>
-    </HotkeysProvider>
+      <main>
+        <AnnounceSection />
+        <CharacterKeysSection />
+        <TargetSection />
+        <HintSection />
+        <RightToLeftSection />
+        <DialogSection />
+      </main>
+    </div>
   )
 }
 
@@ -95,18 +83,16 @@ function AnnounceSection() {
   )
 }
 
-function CharacterKeysSection({
-  singleKeyShortcuts,
-  onSingleKeyShortcutsChange,
-}: {
-  singleKeyShortcuts: boolean
-  onSingleKeyShortcutsChange: (enabled: boolean) => void
-}) {
+function CharacterKeysSection() {
   const formatForAria = useFormatForAria()
   const formatForDisplay = useFormatForDisplay()
-  // True while any provider suspends character keys. Use it to show whether
-  // single-key shortcuts work right now, and bind the checkbox to the setting.
-  const { characterKeysSuspended } = useHotkeyScopesState()
+  // While character keys are suspended, document-level shortcuts made only of
+  // keys that type a character, such as `L` or `['G', 'I']`, stop firing across
+  // the whole app. Shortcuts with Control, Alt, or Meta, keys that type
+  // nothing, such as Escape, and hotkeys with an element `target` keep working.
+  // To save the setting, pass `suspendCharacterKeys` and
+  // `onSuspendCharacterKeysChange` to HotkeysProvider.
+  const [suspended, setSuspended] = useSuspendCharacterKeys()
   const [likes, setLikes] = useState(0)
   const [bookmarks, setBookmarks] = useState(0)
 
@@ -127,8 +113,8 @@ function CharacterKeysSection({
       <label>
         <input
           type="checkbox"
-          checked={singleKeyShortcuts}
-          onChange={(e) => onSingleKeyShortcutsChange(e.currentTarget.checked)}
+          checked={!suspended}
+          onChange={(e) => setSuspended(!e.currentTarget.checked)}
         />{' '}
         Single-key shortcuts
       </label>
@@ -157,8 +143,8 @@ function CharacterKeysSection({
         </div>
       </div>
       <p role="status">
-        Character keys {characterKeysSuspended ? 'off' : 'on'}. Likes: {likes}.
-        Bookmarks: {bookmarks}
+        Character keys {suspended ? 'off' : 'on'}. Likes: {likes}. Bookmarks:{' '}
+        {bookmarks}
       </p>
     </section>
   )
@@ -203,29 +189,72 @@ function HintSection() {
   const formatForAria = useFormatForAria()
   const formatForDisplay = useFormatForDisplay()
   const [archived, setArchived] = useState(0)
+  const [opened, setOpened] = useState(0)
 
-  // The physical code `[KeyA]` matches the key, because Alt+A types å on
-  // macOS.
+  // The physical codes `[KeyA]` and `[KeyR]` match the keys, because Alt+A
+  // and Alt+R type other characters on macOS.
   useHotkey('Alt+[KeyA]', () => setArchived((n) => n + 1))
+  useHotkey('Alt+[KeyR]', () => setArchived((n) => n - 1), {
+    enabled: archived > 0,
+  })
+  useHotkey(['G', 'A'], () => setOpened((n) => n + 1))
+
   // True while the user holds Alt, the modifier of an active Alt+A hotkey.
-  // It only reports state and registers nothing.
-  const showHint = useHotkeyHint('Alt+[KeyA]')
+  // A hint only reports state and registers nothing.
+  const showArchiveHint = useHotkeyHint('Alt+[KeyA]')
+  const showRestoreHint = useHotkeyHint('Alt+[KeyR]')
+  // True once the user presses G and pauses, until the sequence times out.
+  const showOpenHint = useHotkeyHint(['G', 'A'])
+
+  // Applies to every hint in the app. To save the setting, pass
+  // `hotkeyHintMode` and `onHotkeyHintModeChange` to HotkeysProvider.
+  const [hintMode, setHintMode] = useHotkeyHintMode()
 
   return (
     <section className="demo-section">
-      <h2>Show hints while a modifier is held</h2>
+      <h2>Show hints when they help</h2>
       <p>
-        Hold <kbd>{formatForDisplay('Alt')}</kbd> to show the shortcut on the
-        button. The <code>aria-keyshortcuts</code> attribute stays set either
-        way.
+        Hold <kbd>{formatForDisplay('Alt')}</kbd>, or press{' '}
+        <kbd>{formatForDisplay('G')}</kbd> and pause, to show the shortcuts on
+        the buttons. The <code>aria-keyshortcuts</code> attribute doesn&apos;t
+        change with the hint.
       </p>
-      <button
-        onClick={() => setArchived((n) => n + 1)}
-        aria-keyshortcuts={formatForAria('Alt+[KeyA]')}
-      >
-        Archive {showHint && <kbd>{formatForDisplay('Alt+[KeyA]')}</kbd>}
-      </button>
-      <p role="status">Archived: {archived}</p>
+      <label>
+        Show hints{' '}
+        <select
+          value={hintMode}
+          onChange={(e) => setHintMode(e.currentTarget.value as HotkeyHintMode)}
+        >
+          <option value="off">Never</option>
+          <option value="matching">While I use a shortcut</option>
+          <option value="active">Always, for shortcuts that work now</option>
+          <option value="all">Always, for every shortcut</option>
+        </select>
+      </label>
+      <div className="button-row">
+        <button
+          onClick={() => setArchived((n) => n + 1)}
+          aria-keyshortcuts={formatForAria('Alt+[KeyA]')}
+        >
+          Archive{' '}
+          {showArchiveHint && <kbd>{formatForDisplay('Alt+[KeyA]')}</kbd>}
+        </button>
+        <button
+          disabled={archived === 0}
+          onClick={() => setArchived((n) => n - 1)}
+          aria-keyshortcuts={formatForAria('Alt+[KeyR]')}
+        >
+          Restore{' '}
+          {showRestoreHint && <kbd>{formatForDisplay('Alt+[KeyR]')}</kbd>}
+        </button>
+        <button onClick={() => setOpened((n) => n + 1)}>
+          Open archive{' '}
+          {showOpenHint && <kbd>{formatForDisplay(['G', 'A'])}</kbd>}
+        </button>
+      </div>
+      <p role="status">
+        Archived: {archived}. Opened: {opened}
+      </p>
     </section>
   )
 }

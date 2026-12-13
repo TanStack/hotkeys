@@ -5,6 +5,7 @@ import {
   getHotkeyManager,
   useFormatForDisplay,
   useHotkey,
+  useHotkeyHints,
   useHotkeyRegistrations,
 } from '@tanstack/octane-hotkeys'
 
@@ -23,13 +24,26 @@ function App() @{
   // An array is a sequence: press each step in order, within 1 second of the
   // step before it. `['D', 'D']` and `['D', 'W']` share a first step, and the
   // second key decides which one fires.
-  useHotkey(['G', 'G'], () => setLastCommand('Go to top'))
+  // `meta.name` labels the hotkey in the list of next keys.
+  useHotkey(['G', 'G'], () => setLastCommand('Go to top'), {
+    meta: { name: 'Go to top' },
+  })
   // A one-step array is a plain chord, the same as `'Shift+G'`.
-  useHotkey(['Shift+G'], () => setLastCommand('Go to bottom'))
-  useHotkey(['D', 'D'], () => setLastCommand('Delete line'))
-  useHotkey(['Y', 'Y'], () => setLastCommand('Yank line'))
-  useHotkey(['D', 'W'], () => setLastCommand('Delete word'))
-  useHotkey(['C', 'I', 'W'], () => setLastCommand('Change inner word'))
+  useHotkey(['Shift+G'], () => setLastCommand('Go to bottom'), {
+    meta: { name: 'Go to bottom' },
+  })
+  useHotkey(['D', 'D'], () => setLastCommand('Delete line'), {
+    meta: { name: 'Delete line' },
+  })
+  useHotkey(['Y', 'Y'], () => setLastCommand('Yank line'), {
+    meta: { name: 'Yank line' },
+  })
+  useHotkey(['D', 'W'], () => setLastCommand('Delete word'), {
+    meta: { name: 'Delete word' },
+  })
+  useHotkey(['C', 'I', 'W'], () => setLastCommand('Change inner word'), {
+    meta: { name: 'Change inner word' },
+  })
 
   // Sequences only: allow 1.5 seconds between steps instead of the default
   // 1 second. A longer gap clears the progress, and the next ArrowUp starts
@@ -37,7 +51,7 @@ function App() @{
   useHotkey(
     ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'],
     () => setKonamiCount((c) => c + 1),
-    { timeout: 1500 },
+    { meta: { name: 'Konami code' }, timeout: 1500 },
   )
 
   // While `enabled` is false, the sequence stays registered but doesn't
@@ -45,24 +59,32 @@ function App() @{
   // of letters counts as a character-key shortcut, so give users a way to
   // turn it off.
   useHotkey(['H', 'E', 'L', 'L', 'O'], () => setHelloCount((c) => c + 1), {
+    meta: { name: 'Hello' },
     enabled: helloEnabled,
   })
 
   // A 5 second timeout leaves time to click Reset progress between the two
   // presses of Z.
-  useHotkey(['Z', 'Z'], () => setSaveCount((c) => c + 1), { timeout: 5000 })
+  useHotkey(['Z', 'Z'], () => setSaveCount((c) => c + 1), {
+    meta: { name: 'Save and quit' },
+    timeout: 5000,
+  })
 
   // By default, a sequence whose first step types a character, such as
   // `['G', 'G']`, doesn't advance while focus is in a text field.
   // A sequence that starts with F2 still fires there, and the R that
   // finishes it doesn't type into the field.
-  useHotkey(['F2', 'R'], () => setRenameCount((c) => c + 1))
+  useHotkey(['F2', 'R'], () => setRenameCount((c) => c + 1), {
+    meta: { name: 'Rename' },
+  })
 
   // Each step is a chord. Shift can stay held between steps, and a Shift
   // press on its own doesn't reset progress. `[KeyR]` and `[KeyT]` name
   // physical keys, so the sequence fires on those positions on any layout.
-  useHotkey(['Shift+[KeyR]', 'Shift+[KeyT]'], () =>
-    setRunTestsCount((c) => c + 1),
+  useHotkey(
+    ['Shift+[KeyR]', 'Shift+[KeyT]'],
+    () => setRunTestsCount((c) => c + 1),
+    { meta: { name: 'Run tests' } },
   )
 
   // Every sequence's progress, from its registration. Show the one with the
@@ -75,6 +97,10 @@ function App() @{
   const pendingKeys = pending?.matchedStepCount
     ? formatForDisplay(pending.hotkey.slice(0, pending.matchedStepCount))
     : 'none'
+
+  // The hotkeys that the keys pressed so far can still finish. They show after
+  // a pause, so a sequence typed at full speed shows nothing.
+  const nextKeys = useHotkeyHints()
 
   <div className="app">
     <header>
@@ -185,6 +211,24 @@ function App() @{
         <p role="status">
           Pending: {pendingKeys}, Save and quit: {saveCount}
         </p>
+      </section>
+
+      <section className="demo-section">
+        <h2>Show what to press next</h2>
+        <p>
+          Press <kbd>{formatForDisplay('G')}</kbd>,{' '}
+          <kbd>{formatForDisplay('D')}</kbd>, or{' '}
+          <kbd>{formatForDisplay('C')}</kbd>, then pause. The list shows the
+          shortcuts that can follow, until the sequence times out.
+        </p>
+        <ul aria-label="Next keys">
+          @for (const hint of nextKeys; key hint.id) {
+            <li>
+              <kbd>{formatForDisplay(hint.hotkey)}</kbd>{' '}
+              {hint.options.meta?.name}
+            </li>
+          }
+        </ul>
       </section>
 
       <section className="demo-section">

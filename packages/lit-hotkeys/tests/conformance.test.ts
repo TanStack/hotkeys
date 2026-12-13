@@ -11,11 +11,15 @@ import { HeldKeyCodesController } from '../src/controllers/held-key-codes'
 import { HeldKeysController } from '../src/controllers/held-keys'
 import { HotkeyController } from '../src/controllers/hotkey'
 import { HotkeyHintController } from '../src/controllers/hotkey-hint'
+import { HotkeyHintModeController } from '../src/controllers/hotkey-hint-mode'
+import { HotkeyHintsController } from '../src/controllers/hotkey-hints'
 import { HotkeyRecorderController } from '../src/controllers/hotkey-recorder'
 import { HotkeyRegistrationsController } from '../src/controllers/hotkey-registrations'
 import { KeyHoldController } from '../src/controllers/key-hold'
 import { KeyLockStateController } from '../src/controllers/key-lock-state'
+import { SuspendCharacterKeysController } from '../src/controllers/suspend-character-keys'
 import type {
+  HotkeyHintMode,
   IndividualKey,
   LockKey,
   RegisterableHotkey,
@@ -88,6 +92,7 @@ const harness: ConformanceHarness = {
     'provider-scope':
       'there is no provider; scopes come from core activateScope',
     'provider-defaults': 'there is no provider for default options',
+    'hint-defaults': 'there is no provider for default options',
   },
   act: settle,
   async cleanup() {
@@ -257,16 +262,31 @@ const harness: ConformanceHarness = {
     const host = new ConformanceHost()
     let hotkey = initial.hotkey
     const hint = new HotkeyHintController(host, () => hotkey, initial.options)
-    host.view = () =>
-      html`<output data-testid="hint">${String(hint.value)}</output>`
+    const hints = new HotkeyHintsController(host, initial.options)
+    const mode = new HotkeyHintModeController(host)
+    const suspended = new SuspendCharacterKeysController(host)
+    host.view = () => html`
+      <output data-testid="hint">${String(hint.value)}</output>
+      <output data-testid="hints"
+        >${JSON.stringify(hints.hotkeys.map((item) => item.hotkey))}</output
+      >
+      <output data-testid="mode">${mode.value}</output>
+      <output data-testid="suspended">${String(suspended.value)}</output>
+    `
     const view = await attach(host)
     return {
       value: () => text(host, 'hint') === 'true',
+      hints: () => JSON.parse(text(host, 'hints')),
+      mode: () => text(host, 'mode') as HotkeyHintMode,
+      setMode: (next) => settle(() => (mode.value = next)),
+      suspended: () => text(host, 'suspended') === 'true',
+      setSuspended: (next) => settle(() => (suspended.value = next)),
       setHotkey: (next) =>
         settle(() => {
           hotkey = next
           host.requestUpdate()
         }),
+      setProvider: () => {},
       unmount: view.unmount,
     }
   },

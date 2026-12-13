@@ -9,7 +9,7 @@ title: EmberHotkeyTarget
 type EmberHotkeyTarget = Target | null;
 ```
 
-Defined in: [packages/ember-hotkeys/src/types.ts:27](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/types.ts#L27)
+Defined in: [packages/ember-hotkeys/src/types.ts:32](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/types.ts#L32)
 
 The element to listen on. A `null` or `undefined` target skips registration
 until it is set. Omit `target` for the document.

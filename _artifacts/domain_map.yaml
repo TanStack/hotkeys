@@ -55,7 +55,7 @@ skills:
       - topic: scopes-and-overlays
         reason: Precedence, exclusive, allow, stacking, and Escape overlay coordination apply when using scopes or UI library overlays
       - topic: display-and-accessibility
-        reason: Label formatters, aria-keyshortcuts, WCAG 2.1.4 suspendCharacterKeys, SSR platform, and RTL labels apply when rendering labels or accessibility controls
+        reason: Label formatters, aria-keyshortcuts, hints on controls and the hint mode, WCAG 2.1.4 suspendCharacterKeys, SSR platform, and RTL labels apply when rendering labels or accessibility controls
       - topic: testing
         reason: Event dispatch, platform, and singleton resets apply only when writing tests
     failure_modes:

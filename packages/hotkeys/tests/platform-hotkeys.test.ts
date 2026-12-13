@@ -17,6 +17,7 @@ import {
   namesPhysicalKey,
   prepareHotkeyDefinitions,
 } from '../src/adapter'
+import { holding } from './holding'
 import type {
   AppHotkey,
   AppHotkeyBinding,
@@ -179,9 +180,15 @@ describe('adapter bindings with a hotkey per platform', () => {
   it('shows a hint for the entry of the platform', () => {
     HotkeyManager.getInstance().register(redo, () => {}, { platform: 'mac' })
     const options = { platform: 'mac' } as const
-    expect(isHotkeyHintVisible(redo, ['Meta', 'Shift'], options)).toBe(true)
+    expect(isHotkeyHintVisible(redo, holding('Meta', 'Shift'), options)).toBe(
+      true,
+    )
     expect(
-      isHotkeyHintVisible({ default: null, mac: null }, ['Meta'], options),
+      isHotkeyHintVisible(
+        { default: null, mac: null },
+        holding('Meta'),
+        options,
+      ),
     ).toBe(false)
   })
 })

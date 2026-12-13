@@ -23,6 +23,7 @@ import {
   isCharacterKeyShortcut,
   optionsEqual,
 } from './_registration'
+import { createSetting } from './_setting'
 import { createStore } from './_store'
 import { TargetListeners } from './_target-listeners'
 import { DEFAULT_SEQUENCE_TIMEOUT, normalizeKeyName } from './constants'
@@ -39,6 +40,7 @@ import {
   resolvePlatformHotkey,
 } from './platform'
 import type { KeyboardEventMatch, KeyboardEventReads } from './_match'
+import type { HotkeySetting } from './_setting'
 import type { Store } from './_store'
 import type { ListenerTarget } from './_target-listeners'
 import type { AppHotkey, AppHotkeysStore } from './app-hotkeys'
@@ -822,9 +824,11 @@ export class HotkeyManager {
     suspended: [],
     characterKeysSuspended: false,
   })
+  /** The setting behind `setSuspendCharacterKeys`, for framework adapters and providers. */
+  readonly characterKeySetting: HotkeySetting<boolean> =
+    createSetting<boolean>(false)
   #platform: HotkeyPlatform
   #scopeActivations = new Set<ScopeActivation>()
-  #characterKeySuspensions = new Set<object>()
   #scopeActivationCount = 0
   /** Active scopes, lowest precedence first, derived from activations. */
   #scopeOrder: Array<string> = []
@@ -900,6 +904,7 @@ export class HotkeyManager {
 
   private constructor() {
     this.#platform = detectPlatform()
+    this.characterKeySetting.store.subscribe(() => this.#updateCharacterKeys())
     // The recorder consumes every key while recording, so no sequence in
     // progress can continue across a recording.
     onRecordingStart(() => {
@@ -994,49 +999,50 @@ export class HotkeyManager {
   }
 
   /**
-   * Suspends document-level character key shortcuts until you call the
-   * returned function, so apps can let users turn off single-key shortcuts for
-   * WCAG 2.1.4 (Character Key Shortcuts). A character key shortcut is a hotkey
-   * whose every step types a character, alone or with `Shift`, such as `K`,
-   * `?`, `Shift+K`, `Space`, or `['G', 'H']`. Hotkeys with `Control`, `Alt`,
-   * or `Meta`, non-character keys such as `Escape` or `F1`, and hotkeys
-   * targeted at an element other than the body or the root element keep
-   * working. Enabled hotkeys that are suspended report the status
-   * `'suspended'`.
+   * Suspends or resumes document-level character key shortcuts, so apps can
+   * let users turn off single-key shortcuts for WCAG 2.1.4 (Character Key
+   * Shortcuts). A character key shortcut is a hotkey whose every step types a
+   * character, alone or with `Shift`, such as `K`, `?`, `Shift+K`, `Space`, or
+   * `['G', 'H']`. Hotkeys with `Control`, `Alt`, or `Meta`, non-character keys
+   * such as `Escape` or `F1`, and hotkeys targeted at an element other than
+   * the body or the root element keep working. Enabled hotkeys that are
+   * suspended report the status `'suspended'`.
    *
-   * Suspensions are counted, so character keys stay suspended until every
-   * returned resume function runs. Framework providers call this while mounted
-   * with `suspendCharacterKeys`.
+   * Pass a boolean, or a function that returns the next value from the current
+   * one. The last write wins, including writes from a provider's
+   * `suspendCharacterKeys`. Read the current value from
+   * `scopes.state.characterKeysSuspended`.
    *
    * @example
    * ```ts
-   * const resume = manager.suspendCharacterKeys()
+   * manager.setSuspendCharacterKeys(true)
    * // `K` and `['G', 'H']` don't fire; `Mod+K` and `Escape` do.
-   * resume()
+   * manager.setSuspendCharacterKeys(false)
    * ```
    */
-  suspendCharacterKeys(): () => void {
-    const suspension = {}
-    this.#characterKeySuspensions.add(suspension)
+  setSuspendCharacterKeys(
+    suspended: boolean | ((current: boolean) => boolean),
+  ): void {
+    this.characterKeySetting.set(suspended)
+  }
+
+  /** Applies a change to character key suspension. */
+  #updateCharacterKeys(): void {
+    const suspended = [...this.registrations.state.values()].filter(
+      (registration) => !this.#isLive(registration),
+    )
     this.#updateScopes()
-    return () => {
-      if (!this.#characterKeySuspensions.delete(suspension)) return
-      const suspended = [...this.registrations.state.values()].filter(
-        (registration) => !this.#isLive(registration),
-      )
-      this.#updateScopes()
-      // Like opening a scope, the press that resumes character keys doesn't
-      // fire them. A keyup chord still gets the release of its own press.
-      for (const registration of suspended) {
-        if (
-          this.#isLive(registration) &&
-          !(
-            registration.kind === 'chord' &&
-            registration.options.eventType === 'keyup'
-          )
-        ) {
-          this.#markLive(registration.id)
-        }
+    // Like opening a scope, the press that resumes character keys doesn't
+    // fire them. A keyup chord still gets the release of its own press.
+    for (const registration of suspended) {
+      if (
+        this.#isLive(registration) &&
+        !(
+          registration.kind === 'chord' &&
+          registration.options.eventType === 'keyup'
+        )
+      ) {
+        this.#markLive(registration.id)
       }
     }
   }
@@ -1128,7 +1134,7 @@ export class HotkeyManager {
       exclusive: exclusive?.scope ?? null,
       allowed,
       suspended: live ? activated.filter((scope) => !live.has(scope)) : [],
-      characterKeysSuspended: this.#characterKeySuspensions.size > 0,
+      characterKeysSuspended: this.characterKeySetting.store.state,
     }))
     // Registration subscribers, such as cheat sheets, show suspended hotkeys.
     this.#notify()

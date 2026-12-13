@@ -40,7 +40,11 @@ describe('HotkeysProvider types', () => {
     )
     expectTypeOf<Instance['$emit']>()
       .parameter(0)
-      .toEqualTypeOf<'customHotkeysChange'>()
+      .toEqualTypeOf<
+        | 'customHotkeysChange'
+        | 'hotkeyHintModeChange'
+        | 'suspendCharacterKeysChange'
+      >()
   })
 
   it('resolves prop defaults on the instance', () => {

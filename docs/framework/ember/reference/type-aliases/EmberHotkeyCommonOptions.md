@@ -9,6 +9,6 @@ title: EmberHotkeyCommonOptions
 type EmberHotkeyCommonOptions = AdapterCommonOptions<EmberHotkeyTarget>;
 ```
 
-Defined in: [packages/ember-hotkeys/src/types.ts:33](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/types.ts#L33)
+Defined in: [packages/ember-hotkeys/src/types.ts:38](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/types.ts#L38)
 
 Options for every kind; each applies to the kinds that support it.

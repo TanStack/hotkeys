@@ -1,30 +1,17 @@
 <script setup lang="ts">
 import { TanStackDevtools } from '@tanstack/vue-devtools'
 import {
-  provideHotkeysContext,
   useFormatForAria,
   useFormatForDisplay,
   useHotkey,
   useHotkeyHint,
-  useHotkeyScopesState,
+  useHotkeyHintMode,
+  useSuspendCharacterKeys,
 } from '@tanstack/vue-hotkeys'
 import { HotkeysDevtoolsPanel } from '@tanstack/vue-hotkeys-devtools'
 import { ref } from 'vue'
 
 const plugins = [{ name: 'TanStack Hotkeys', component: HotkeysDevtoolsPanel }]
-
-// The user's setting. A real app would save it with the user's preferences.
-const singleKeyShortcuts = ref(true)
-
-// While `suspendCharacterKeys` is true, document-level shortcuts made only of
-// keys that type a character, such as `L` or `['G', 'I']`, stop firing across
-// the whole app. Shortcuts with Control, Alt, or Meta, keys that type
-// nothing, such as Escape, and hotkeys with an element `target` keep working.
-// This is what `<HotkeysProvider :suspend-character-keys>` does; calling it
-// here lets the setting live in this component's state.
-provideHotkeysContext({
-  suspendCharacterKeys: () => !singleKeyShortcuts.value,
-})
 
 // Returns undefined while a hotkey can't fire, so Vue leaves the
 // `aria-keyshortcuts` attribute off.
@@ -38,10 +25,14 @@ const lastAction = ref('none')
 useHotkey('Mod+S', () => (lastAction.value = 'Save'))
 useHotkey(['G', 'I'], () => (lastAction.value = 'Go to inbox'))
 
-// Turn off character key shortcuts.
-// True while any provider suspends character keys. Use it to show whether
-// single-key shortcuts work right now, and bind the checkbox to the setting.
-const scopes = useHotkeyScopesState()
+// Turn off character key shortcuts. While character keys are suspended,
+// document-level shortcuts made only of keys that type a character, such as `L`
+// or `['G', 'I']`, stop firing across the whole app. Shortcuts with Control,
+// Alt, or Meta, keys that type nothing, such as Escape, and hotkeys with an
+// element `target` keep working. To save the setting, pass
+// `suspend-character-keys` and `@suspend-character-keys-change` to
+// `<HotkeysProvider>`.
+const suspended = useSuspendCharacterKeys()
 const likes = ref(0)
 const bookmarks = ref(0)
 // L types a character, so it stops while character keys are suspended.
@@ -64,13 +55,25 @@ useHotkey('K', () => (selected.value = Math.max(selected.value - 1, 1)), {
   target: list,
 })
 
-// Show hints while a modifier is held.
+// Show hints when they help.
 const archived = ref(0)
-// The physical code `[KeyA]` matches the key, because Alt+A types å on macOS.
+const opened = ref(0)
+// The physical codes `[KeyA]` and `[KeyR]` match the keys, because Alt+A and
+// Alt+R type other characters on macOS.
 useHotkey('Alt+[KeyA]', () => archived.value++)
-// True while the user holds Alt, the modifier of an active Alt+A hotkey. It
-// only reports state and registers nothing.
-const showHint = useHotkeyHint('Alt+[KeyA]')
+useHotkey('Alt+[KeyR]', () => archived.value--, {
+  enabled: () => archived.value > 0,
+})
+useHotkey(['G', 'A'], () => opened.value++)
+// True while the user holds Alt, the modifier of an active Alt+A hotkey. A
+// hint only reports state and registers nothing.
+const showArchiveHint = useHotkeyHint('Alt+[KeyA]')
+const showRestoreHint = useHotkeyHint('Alt+[KeyR]')
+// True once the user presses G and pauses, until the sequence times out.
+const showOpenHint = useHotkeyHint(['G', 'A'])
+// Applies to every hint in the app. To save the setting, pass
+// `hotkey-hint-mode` and `@hotkey-hint-mode-change` to `<HotkeysProvider>`.
+const hintMode = useHotkeyHintMode()
 
 // Keep labels in order on right-to-left pages.
 const previousPage = ref(0)
@@ -147,7 +150,12 @@ useHotkey('Escape', () => escapes.value++)
           press both shortcuts.
         </p>
         <label>
-          <input v-model="singleKeyShortcuts" type="checkbox" />
+          <input
+            v-model="suspended"
+            type="checkbox"
+            :true-value="false"
+            :false-value="true"
+          />
           Single-key shortcuts
         </label>
         <div class="hotkey-list">
@@ -173,8 +181,8 @@ useHotkey('Escape', () => escapes.value++)
           </div>
         </div>
         <p role="status">
-          Character keys {{ scopes.characterKeysSuspended ? 'off' : 'on' }}.
-          Likes: {{ likes }}. Bookmarks: {{ bookmarks }}
+          Character keys {{ suspended ? 'off' : 'on' }}. Likes: {{ likes }}.
+          Bookmarks: {{ bookmarks }}
         </p>
       </section>
 
@@ -195,20 +203,48 @@ useHotkey('Escape', () => escapes.value++)
       </section>
 
       <section class="demo-section">
-        <h2>Show hints while a modifier is held</h2>
+        <h2>Show hints when they help</h2>
         <p>
-          Hold <kbd>{{ formatForDisplay('Alt') }}</kbd> to show the shortcut on
-          the button. The <code>aria-keyshortcuts</code> attribute stays set
-          either way.
+          Hold <kbd>{{ formatForDisplay('Alt') }}</kbd>, or press
+          <kbd>{{ formatForDisplay('G') }}</kbd> and pause, to show the
+          shortcuts on the buttons. The <code>aria-keyshortcuts</code> attribute
+          doesn't change with the hint.
         </p>
-        <button
-          :aria-keyshortcuts="formatForAria('Alt+[KeyA]')"
-          @click="archived++"
-        >
-          Archive
-          <kbd v-if="showHint">{{ formatForDisplay('Alt+[KeyA]') }}</kbd>
-        </button>
-        <p role="status">Archived: {{ archived }}</p>
+        <label>
+          Show hints
+          <select v-model="hintMode">
+            <option value="off">Never</option>
+            <option value="matching">While I use a shortcut</option>
+            <option value="active">Always, for shortcuts that work now</option>
+            <option value="all">Always, for every shortcut</option>
+          </select>
+        </label>
+        <div class="button-row">
+          <button
+            :aria-keyshortcuts="formatForAria('Alt+[KeyA]')"
+            @click="archived++"
+          >
+            Archive
+            <kbd v-if="showArchiveHint">{{
+              formatForDisplay('Alt+[KeyA]')
+            }}</kbd>
+          </button>
+          <button
+            :disabled="archived === 0"
+            :aria-keyshortcuts="formatForAria('Alt+[KeyR]')"
+            @click="archived--"
+          >
+            Restore
+            <kbd v-if="showRestoreHint">{{
+              formatForDisplay('Alt+[KeyR]')
+            }}</kbd>
+          </button>
+          <button @click="opened++">
+            Open archive
+            <kbd v-if="showOpenHint">{{ formatForDisplay(['G', 'A']) }}</kbd>
+          </button>
+        </div>
+        <p role="status">Archived: {{ archived }}. Opened: {{ opened }}</p>
       </section>
 
       <section class="demo-section">

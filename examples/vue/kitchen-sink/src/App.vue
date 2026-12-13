@@ -10,21 +10,23 @@ import {
   useHotkeyRegistrations,
   useHotkeys,
   useKeyHold,
+  useSuspendCharacterKeys,
 } from '@tanstack/vue-hotkeys'
 import { hotkeysDevtoolsPlugin } from '@tanstack/vue-hotkeys-devtools'
-import { computed, inject, onUnmounted, provide, ref } from 'vue'
+import { computed, onUnmounted, provide, ref } from 'vue'
 import Editor from './Editor.vue'
 import Formatting from './Formatting.vue'
 import Hint from './Hint.vue'
 import Recording from './Recording.vue'
 import Sequences from './Sequences.vue'
 import Tickets from './Tickets.vue'
-import type { Ref } from 'vue'
 
 const formatForDisplay = useFormatForDisplay()
 const formatForAria = useFormatForAria()
-// Provided by index.ts, which passes it to the root provider.
-const characterKeys = inject<Ref<boolean>>('characterKeys', ref(true))
+// The user's "Single-key shortcuts" setting (WCAG 2.1.4). While suspended,
+// character key shortcuts stop firing app-wide, such as the G G sequence.
+// index.ts saves it.
+const suspended = useSuspendCharacterKeys()
 
 const pages = [
   { path: '/', name: 'Tickets', component: Tickets, hotkey: 'Alt+[Digit1]' },
@@ -120,7 +122,12 @@ useHotkey(
       <Hint hotkey="Alt+Shift+[KeyK]" />
     </button>
     <label>
-      <input type="checkbox" v-model="characterKeys" />
+      <input
+        type="checkbox"
+        v-model="suspended"
+        :true-value="false"
+        :false-value="true"
+      />
       Single-key shortcuts
     </label>
     <small>

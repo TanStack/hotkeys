@@ -241,7 +241,7 @@ App Hotkeys & UI:
 - [Hotkey Recording](./guides/custom-hotkey-recording): let users record custom shortcuts by pressing keys
 - [Formatting & Display](./guides/formatting-display): platform labels, keycaps, RTL pages, and `aria-keyshortcuts`
 - [Cheat Sheets & Command Palettes](./guides/cheat-sheet-ui-helpers): list shortcuts and trigger actions from a palette
-- [Hotkey Hints](./guides/hotkey-hints): reveal shortcut badges while holding a modifier
+- [Hotkey Hints](./guides/hotkey-hints): reveal shortcut badges while holding a modifier or partway through a sequence
 - [Held Keys](./guides/held-key-state-helpers) & [Lock Keys](./guides/key-lock-state): track live key and lock state
 - [Accessibility](./guides/accessibility): screen readers and WCAG 2.1.4 compliance
 

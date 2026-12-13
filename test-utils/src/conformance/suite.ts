@@ -2,6 +2,7 @@ import {
   HotkeyManager,
   KeyStateTracker,
   getHotkeyManager,
+  setHotkeyHintMode,
   toHotkeyRegistrationView,
 } from '@tanstack/hotkeys'
 import { keydown, keyup } from '../events'
@@ -24,6 +25,8 @@ export interface CaseContext {
   release: (options: KeyOptions) => Promise<KeyboardEvent>
   /** Fires a window blur and settles. */
   blurWindow: () => Promise<void>
+  /** Waits `ms` milliseconds and settles. */
+  wait: (ms: number) => Promise<void>
   /** Runs a change and settles. */
   act: (change: () => unknown) => Promise<void>
   /** Counts the live subscriptions on a store from now on. */
@@ -81,6 +84,8 @@ export function defineGroup(group: ConformanceGroup): void {
 function resetSingletons() {
   HotkeyManager.resetInstance()
   KeyStateTracker.resetInstance()
+  // Lives outside the singletons, so a mode a case set would stay.
+  setHotkeyHintMode('matching')
 }
 
 /**
@@ -110,6 +115,11 @@ export function runConformanceSuite(
       let event!: KeyboardEvent
       await settle(() => (event = keyup({ target: document, ...options })))
       return event
+    },
+    wait: async (ms) => {
+      const wait = () => new Promise<void>((done) => setTimeout(done, ms))
+      await (harness.wait ? harness.wait(ms) : wait())
+      await settle(() => {})
     },
     blurWindow: () => settle(() => window.dispatchEvent(new Event('blur'))),
     trackSubscriptions(store) {

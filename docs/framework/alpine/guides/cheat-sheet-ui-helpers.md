@@ -254,6 +254,37 @@ Alpine.data('app', () => ({
 
 While the dialog is open, `createAppHotkeyList()` still lists every shortcut (marking background ones as `'suspended'`). If you bind `?` to open your cheat sheet, remember WCAG 2.1.4 requires a way to turn off or remap single-key shortcuts (see [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts)).
 
+### Show every shortcut on the page
+
+While a cheat sheet is open, the page behind it can show its shortcuts too, next to the buttons they belong to. Set the [hint mode](./hotkey-hints#always-show-hints-or-turn-them-off) to `'all'` while the dialog is open, and put the earlier mode back when it closes:
+
+```ts
+Alpine.data('app', () => {
+  const hotkeys = createHotkeysScope()
+  const hintMode = hotkeys.createHotkeyHintMode()
+  let previousMode = hintMode.value
+
+  return {
+    isOpen: false,
+    open() {
+      this.isOpen = true
+      previousMode = hintMode.value
+      hintMode.value = 'all'
+    },
+    close() {
+      this.isOpen = false
+      hintMode.value = previousMode
+    },
+    destroy() {
+      if (this.isOpen) this.close()
+      hotkeys.destroy()
+    },
+  }
+})
+```
+
+`'all'` shows every `createHotkeyHint` on the page, including hotkeys that the exclusive scope suspends.
+
 ## Build a command palette with `trigger()`
 
 Every entry from `createHotkeyRegistrations()` includes a `trigger()` method that runs its registered callback programmatically without a keypress. That lets you build a command palette directly from your mounted hotkeys:

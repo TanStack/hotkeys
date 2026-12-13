@@ -9,14 +9,21 @@ title: createHotkeyHint
 function createHotkeyHint<T>(hotkey, options?): () => boolean;
 ```
 
-Defined in: [createHotkeyHint.ts:27](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkeyHint.ts#L27)
+Defined in: [createHotkeyHint.ts:44](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkeyHint.ts#L44)
 
-Returns an accessor indicating whether held modifiers reveal this shortcut.
-The hint shows only while the hotkey can fire: some registration of it is
-enabled and in an active scope. A sequence reveals its hint from its first
-step, and an app hotkey matches its registrations by id and uses its
-effective hotkey (false while unbound). No hotkey (`undefined`, `null`, or
-`''`) returns false. This helper does not register a shortcut. A hotkey on an element counts only while focus is inside it.
+Returns an accessor for whether this shortcut's hint shows. By default it
+shows while the user holds one of its modifiers, or after they start its
+sequence until the sequence's `timeout` ends, and only while the hotkey can
+fire: some registration of it is enabled, in an active scope, and has focus
+inside its `target`. `delay` (default `250`) is how long it waits first, so
+a shortcut the user already knows shows none. The hint mode, from
+`createHotkeyHintMode`, can show hints at all times or never.
+
+An app hotkey matches its registrations by id and uses its effective hotkey
+(false while unbound). No hotkey (`undefined`, `null`, or `''`) returns
+false. Options default to the provider's `defaultOptions.hotkeyHint`.
+`delay` is read once, when the primitive is created. This helper does not
+register a shortcut.
 
 ## Type Parameters
 
@@ -32,8 +39,15 @@ effective hotkey (false while unbound). No hotkey (`undefined`, `null`, or
 
 ### options?
 
-`MaybeGetter`\<`HeldModifierOptions`\>
+`MaybeGetter`\<`HotkeyHintOptions`\>
 
 ## Returns
 
 () => `boolean`
+
+## Example
+
+```tsx
+const showHint = createHotkeyHint('Mod+S')
+const showAtOnce = createHotkeyHint('Mod+S', { delay: 0 })
+```

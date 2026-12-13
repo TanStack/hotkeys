@@ -1,3 +1,4 @@
+import { getHotkeyHintModeSetting, getHotkeyManager } from '@tanstack/hotkeys'
 import {
   createAppHotkeysStore,
   getHotkeysProviderScopeKey,
@@ -6,13 +7,14 @@ import {
 import { createContext } from 'svelte'
 import {
   activateScopeWhileMounted,
-  suspendCharacterKeysWhileMounted,
+  holdSettingWhileMounted,
   syncAppHotkeysStore,
 } from './internal.svelte.js'
 import type {
   AppHotkeys,
   AppHotkeysStore,
   CustomHotkeys,
+  HotkeyHintOptions,
   HotkeyPlatform,
 } from '@tanstack/hotkeys'
 import type {
@@ -46,6 +48,11 @@ export interface HotkeysProviderOptions {
   hotkey?: CreateHotkeyCommonOptions
   /** Defaults for every `createHotkeyRecorder`. */
   hotkeyRecorder?: HotkeyRecorderDefaults
+  /**
+   * Defaults for every `getHotkeyHint` and `getHotkeyHints`, such as `delay`.
+   * `platform` applies to `getHotkeyHint`.
+   */
+  hotkeyHint?: HotkeyHintOptions
   /**
    * Defaults for every label from `getFormatForDisplay`, such as
    * `useSymbols`, `keyLabels`, or `alternatesSeparator`. Options passed to
@@ -170,8 +177,17 @@ export function setHotkeysContextSource(
       parent: parent?.defaultOptions.hotkey?.scope,
     })
   })
-  // Suspend character key shortcuts while mounted, as the user's setting asks.
-  suspendCharacterKeysWhileMounted(() => source().suspendCharacterKeys)
+  // Apply the app-wide settings, and report changes from their setters.
+  holdSettingWhileMounted(
+    getHotkeyHintModeSetting(),
+    () => source().hotkeyHintMode,
+    (mode) => source().onHotkeyHintModeChange?.(mode),
+  )
+  holdSettingWhileMounted(
+    getHotkeyManager().characterKeySetting,
+    () => source().suspendCharacterKeys,
+    (suspended) => source().onSuspendCharacterKeysChange?.(suspended),
+  )
   return context
 }
 

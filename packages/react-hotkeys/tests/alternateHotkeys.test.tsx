@@ -155,7 +155,9 @@ describe('a hotkey with alternates', () => {
     const manager = HotkeyManager.getInstance()
     // Only the alternate is registered.
     manager.register('Alt+J', () => {}, options)
-    const { result } = renderHook(() => useHotkeyHint(hotkey, options))
+    const { result } = renderHook(() =>
+      useHotkeyHint(hotkey, { ...options, delay: 0 }),
+    )
     act(() => {
       document.dispatchEvent(
         new KeyboardEvent('keydown', { key: 'Control', ctrlKey: true }),
@@ -266,7 +268,7 @@ describe('a hotkey with alternates', () => {
     } as const
     function useShortcut<TName extends keyof typeof shortcuts>(name: TName) {
       useHotkey(shortcuts[name], () => {})
-      return useHotkeyHint(shortcuts[name])
+      return useHotkeyHint(shortcuts[name], { delay: 0 })
     }
     function useAppShortcut<TId extends keyof typeof appHotkeys>(id: TId) {
       useHotkey(appHotkeys[id], () => {})

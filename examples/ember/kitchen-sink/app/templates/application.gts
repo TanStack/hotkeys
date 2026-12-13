@@ -6,7 +6,6 @@ import { on } from '@ember/modifier'
 import {
   createHotkeysScope,
   defineHotkey,
-  getHotkeyManager,
   isHotkeySequence,
   useFormatForAria,
   useFormatForDisplay,
@@ -16,6 +15,7 @@ import {
   useHotkeyRecorder,
   useHotkeyRegistrations,
   useKeyHold,
+  useSuspendCharacterKeys,
 } from '@tanstack/ember-hotkeys'
 import type {
   Hotkey,
@@ -48,21 +48,6 @@ const {
 } = createHotkeysScope({ hotkey: { requireReset: true } })
 
 const CHARACTER_KEYS_KEY = 'tanstack-hotkeys-kitchen-sink-character-keys'
-let resumeCharacterKeys: (() => void) | undefined
-
-/**
- * Applies the user's "Single-key shortcuts" setting (WCAG 2.1.4). While it is
- * off, the manager suspends character key shortcuts app-wide, such as the G G
- * sequence. Suspensions are counted, so this keeps one and resumes it once.
- */
-function setCharacterKeyShortcuts(on: boolean) {
-  if (on) {
-    resumeCharacterKeys?.()
-    resumeCharacterKeys = undefined
-  } else {
-    resumeCharacterKeys ??= getHotkeyManager().suspendCharacterKeys()
-  }
-}
 
 const eq = (a: unknown, b: unknown) => a === b
 const or = <T, U>(a: T, b: U) => a || b
@@ -91,8 +76,9 @@ class Hint extends Component<{
 class Layout extends Component {
   formatForDisplay = useFormatForDisplay()
   formatForAria = useFormatForAria()
-  @tracked characterKeys: boolean =
-    localStorage.getItem(CHARACTER_KEYS_KEY) !== 'off'
+  // The user's "Single-key shortcuts" setting (WCAG 2.1.4). While suspended,
+  // character key shortcuts stop firing app-wide, such as the G G sequence.
+  suspended = useSuspendCharacterKeys(this)
   @tracked currentPath: string = window.location.pathname
   @tracked showShortcuts: boolean = false
   @tracked activity: Array<string> = []
@@ -105,9 +91,9 @@ class Layout extends Component {
     this.navigate({ to: page.to })
   }
   updateCharacterKeys = (e: Event) => {
-    this.characterKeys = (e.currentTarget as HTMLInputElement).checked
-    localStorage.setItem(CHARACTER_KEYS_KEY, this.characterKeys ? 'on' : 'off')
-    setCharacterKeyShortcuts(this.characterKeys)
+    const { checked } = e.currentTarget as HTMLInputElement
+    this.suspended.value = !checked
+    localStorage.setItem(CHARACTER_KEYS_KEY, checked ? 'on' : 'off')
   }
   toggleShortcuts = () => (this.showShortcuts = !this.showShortcuts)
   formatRegistration = (reg: HotkeyRegistrationView) =>
@@ -155,7 +141,7 @@ class Layout extends Component {
     (this.showShortcuts = !this.showShortcuts)
   constructor(...args: ConstructorParameters<typeof Component>) {
     super(...args)
-    setCharacterKeyShortcuts(this.characterKeys)
+    this.suspended.value = localStorage.getItem(CHARACTER_KEYS_KEY) === 'off'
     const onPopState = () => {
       this.currentPath = window.location.pathname
     }
@@ -198,7 +184,7 @@ class Layout extends Component {
       <label>
         <input
           type='checkbox'
-          checked={{this.characterKeys}}
+          checked={{not this.suspended.value}}
           {{on 'input' this.updateCharacterKeys}}
         />
         Single-key shortcuts

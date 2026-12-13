@@ -104,6 +104,10 @@ try {
 }
 ```
 
+## Test hotkey hints
+
+[`HotkeyHintController`](./hotkey-hints) waits 250 milliseconds before it shows a hint. Hold the modifier without pressing another key, then advance fake timers past the delay, or pass `delay: 0` to the hint. The hint mode outlives `resetInstance()`, so if a test changes it, call `setHotkeyHintMode('matching')` afterwards.
+
 ## Test element targets and inputs
 
 To test element-scoped hotkeys or `ignoreInputs` inside an `<input>` or `<textarea>`, await `editor.updateComplete` (so `HotkeyController` has read its `target`), focus the element, and dispatch the event directly on it with `bubbles: true` and `composed: true` when inside a shadow root:

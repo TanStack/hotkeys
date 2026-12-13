@@ -61,9 +61,9 @@ describe('nullish hotkeys', () => {
 
   it('the hint is false for no hotkey', () => {
     const hints = TestBed.runInInjectionContext(() => [
-      injectHotkeyHint(undefined),
-      injectHotkeyHint(null),
-      injectHotkeyHint(() => undefined),
+      injectHotkeyHint(undefined, { delay: 0 }),
+      injectHotkeyHint(null, { delay: 0 }),
+      injectHotkeyHint(() => undefined, { delay: 0 }),
     ])
     expect(hints.map((hint) => hint())).toEqual([false, false, false])
   })

@@ -11,12 +11,16 @@ import { useHeldKeyCodes } from '../src/useHeldKeyCodes'
 import { useHeldKeys } from '../src/useHeldKeys'
 import { useHotkey } from '../src/useHotkey'
 import { useHotkeyHint } from '../src/useHotkeyHint'
+import { useHotkeyHintMode } from '../src/useHotkeyHintMode'
+import { useHotkeyHints } from '../src/useHotkeyHints'
 import { useHotkeyRecorder } from '../src/useHotkeyRecorder'
 import { useHotkeyRegistrations } from '../src/useHotkeyRegistrations'
 import { useHotkeys } from '../src/useHotkeys'
 import { useKeyHold } from '../src/useKeyHold'
 import { useKeyLockState } from '../src/useKeyLockState'
+import { useSuspendCharacterKeys } from '../src/useSuspendCharacterKeys'
 import type {
+  HotkeyHintMode,
   HotkeyRegistrationView,
   IndividualKey,
   LockKey,
@@ -61,12 +65,12 @@ function withProvider(
   children: () => VNodeChild,
 ): VNodeChild {
   if (!provider) return children()
-  const { hotkey, platform, formatForDisplay, ...props } = provider
+  const { hotkey, hotkeyHint, platform, formatForDisplay, ...props } = provider
   return h(
     HotkeysProvider,
     {
       ...props,
-      defaultOptions: { hotkey, platform, formatForDisplay },
+      defaultOptions: { hotkey, hotkeyHint, platform, formatForDisplay },
     } as never,
     { default: children },
   )
@@ -228,13 +232,40 @@ const harness: ConformanceHarness = {
 
   async mountHint(initial) {
     const hotkey = shallowRef(initial.hotkey)
-    const view = await render(() => {
-      const hint = useHotkeyHint(hotkey, initial.options)
-      return () => h('output', { 'data-testid': 'hint' }, String(hint.value))
+    const provider = shallowRef(initial.provider)
+    let mode!: Ref<HotkeyHintMode>
+    let suspended!: Ref<boolean>
+    const Hint = defineComponent({
+      setup() {
+        const hint = useHotkeyHint(hotkey, initial.options)
+        const hints = useHotkeyHints(initial.options)
+        mode = useHotkeyHintMode()
+        suspended = useSuspendCharacterKeys()
+        const output = (id: string, text: string) =>
+          h('output', { 'data-testid': id }, text)
+        return () => [
+          output('hint', String(hint.value)),
+          output(
+            'hints',
+            JSON.stringify(hints.value.map((item) => item.hotkey)),
+          ),
+          output('mode', mode.value),
+          output('suspended', String(suspended.value)),
+        ]
+      },
     })
+    const view = await render(
+      () => () => withProvider(provider.value, () => h(Hint)),
+    )
     return {
       value: () => view.text('hint') === 'true',
+      hints: () => JSON.parse(view.text('hints')),
+      mode: () => view.text('mode') as HotkeyHintMode,
+      setMode: (next) => settle(() => (mode.value = next)),
+      suspended: () => view.text('suspended') === 'true',
+      setSuspended: (next) => settle(() => (suspended.value = next)),
       setHotkey: (next) => settle(() => (hotkey.value = next)),
+      setProvider: (next) => settle(() => (provider.value = next)),
       unmount: view.unmount,
     }
   },

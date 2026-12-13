@@ -1,6 +1,10 @@
 'use client'
 
-import { getHotkeyManager, publishAppHotkeysStore } from '@tanstack/hotkeys'
+import {
+  getHotkeyHintModeSetting,
+  getHotkeyManager,
+  publishAppHotkeysStore,
+} from '@tanstack/hotkeys'
 import {
   activateHotkeysProviderScope,
   createAppHotkeysStore,
@@ -15,10 +19,12 @@ import React, {
   useRef,
 } from 'react'
 import { useIsomorphicLayoutEffect } from './_useIsomorphicLayoutEffect'
+import { useProviderSetting } from './_useProviderSetting'
 import type {
   AppHotkeys,
   AppHotkeysStore,
   CustomHotkeys,
+  HotkeyHintOptions,
   HotkeyPlatform,
 } from '@tanstack/hotkeys'
 import type {
@@ -53,6 +59,11 @@ export interface HotkeysProviderOptions {
   hotkey?: UseHotkeyCommonOptions
   /** Defaults for every `useHotkeyRecorder`. */
   hotkeyRecorder?: HotkeyRecorderDefaults
+  /**
+   * Defaults for every `useHotkeyHint` and `useHotkeyHints`, such as `delay`.
+   * `platform` applies to `useHotkeyHint`.
+   */
+  hotkeyHint?: HotkeyHintOptions
   /**
    * Defaults for every label from `useFormatForDisplay`, such as
    * `useSymbols`, `keyLabels`, or `alternatesSeparator`. Options passed to
@@ -141,7 +152,10 @@ export function HotkeysProvider<T extends AppHotkeys = AppHotkeys>({
   scope,
   exclusive = false,
   enabled = true,
-  suspendCharacterKeys = false,
+  hotkeyHintMode,
+  onHotkeyHintModeChange,
+  suspendCharacterKeys,
+  onSuspendCharacterKeysChange,
 }: HotkeysProviderProps<T>): ReactElement {
   // eslint-disable-next-line @eslint-react/no-use-context -- React 19+ only; we support React >=18
   const parent = useContext(HotkeysContext) ?? NO_PARENT
@@ -173,12 +187,17 @@ export function HotkeysProvider<T extends AppHotkeys = AppHotkeys>({
     return scopeKey ? activateHotkeysProviderScope(scopeKey) : undefined
   }, [scopeKey])
 
-  // Suspend character key shortcuts while mounted, as the user's setting asks.
-  useIsomorphicLayoutEffect(() => {
-    return suspendCharacterKeys
-      ? getHotkeyManager().suspendCharacterKeys()
-      : undefined
-  }, [suspendCharacterKeys])
+  // Apply the app-wide settings, and report changes from their setters.
+  useProviderSetting(
+    getHotkeyHintModeSetting(),
+    hotkeyHintMode,
+    onHotkeyHintModeChange,
+  )
+  useProviderSetting(
+    getHotkeyManager().characterKeySetting,
+    suspendCharacterKeys,
+    onSuspendCharacterKeysChange,
+  )
 
   // Keep the latest callback, platform, and saved custom hotkeys. Saved data
   // with the same value, such as an inline JSON.parse, keeps the user's

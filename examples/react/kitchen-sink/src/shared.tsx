@@ -19,19 +19,6 @@ export function useActivity() {
 }
 
 /**
- * The user's "Single-key shortcuts" setting. While it is off, the root
- * provider suspends character key shortcuts, such as the G G sequence.
- */
-export const CharacterKeysContext = createContext({
-  enabled: true,
-  setEnabled: (_enabled: boolean) => {},
-})
-
-export function useCharacterKeysSetting() {
-  return useContext(CharacterKeysContext)
-}
-
-/**
  * Returns a function that formats an app hotkey's hotkey, or reports that
  * none is assigned. A hotkey per platform formats its entry for the platform,
  * which is empty when the platform has none.

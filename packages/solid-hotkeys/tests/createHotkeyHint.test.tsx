@@ -15,7 +15,7 @@ it('reacts to held modifiers and changing bindings', () => {
   manager.register('Control+[KeyS]', () => {})
   const [binding, setBinding] = createSignal<Hotkey>('Alt+[KeyS]')
   const { hint, dispose } = createRoot((dispose) => ({
-    hint: createHotkeyHint(binding),
+    hint: createHotkeyHint(binding, { delay: 0 }),
     dispose,
   }))
   expect(hint()).toBe(false)

@@ -9,7 +9,7 @@ title: subscribePublishedAppHotkeys
 function subscribePublishedAppHotkeys(onChange): () => void;
 ```
 
-Defined in: [adapter.ts:464](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L464)
+Defined in: [adapter.ts:470](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L470)
 
 Calls `onChange` when the store published with `publishAppHotkeysStore` or
 `provideAppHotkeys` changes, or when its app hotkeys or custom hotkeys

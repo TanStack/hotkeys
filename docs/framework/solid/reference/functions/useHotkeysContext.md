@@ -11,7 +11,7 @@ function useHotkeysContext():
   | null;
 ```
 
-Defined in: [HotkeysProvider.tsx:218](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/HotkeysProvider.tsx#L218)
+Defined in: [HotkeysProvider.tsx:260](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/HotkeysProvider.tsx#L260)
 
 Returns the nearest hotkeys context, or `null` without a provider.
 

@@ -440,6 +440,7 @@ describe('provider scope helpers', () => {
     ).toEqual({
       hotkey: { platform: 'mac', scope: 'panel', requireReset: true },
       hotkeyRecorder: { recordBy: 'key' },
+      hotkeyHint: {},
       formatForDisplay: {},
     })
     expect(

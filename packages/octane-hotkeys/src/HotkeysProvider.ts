@@ -1,4 +1,8 @@
-import { getHotkeyManager, publishAppHotkeysStore } from '@tanstack/hotkeys'
+import {
+  getHotkeyHintModeSetting,
+  getHotkeyManager,
+  publishAppHotkeysStore,
+} from '@tanstack/hotkeys'
 import {
   activateHotkeysProviderScope,
   createAppHotkeysStore,
@@ -17,7 +21,9 @@ import type {
   AppHotkeys,
   AppHotkeysStore,
   CustomHotkeys,
+  HotkeyHintOptions,
   HotkeyPlatform,
+  HotkeySetting,
 } from '@tanstack/hotkeys'
 import type {
   FormatDisplayDefaults,
@@ -50,6 +56,11 @@ export interface DefaultHotkeysOptions {
   hotkey?: UseHotkeyCommonOptions
   /** Defaults for every `useHotkeyRecorder`. */
   hotkeyRecorder?: HotkeyRecorderDefaults
+  /**
+   * Defaults for every `useHotkeyHint` and `useHotkeyHints`, such as `delay`.
+   * `platform` applies to `useHotkeyHint`.
+   */
+  hotkeyHint?: HotkeyHintOptions
   /**
    * Defaults for every label from `useFormatForDisplay`, such as
    * `useSymbols`, `keyLabels`, or `alternatesSeparator`. Options passed to
@@ -112,7 +123,10 @@ export function HotkeysProvider({
   scope,
   exclusive,
   enabled = true,
-  suspendCharacterKeys = false,
+  hotkeyHintMode,
+  onHotkeyHintModeChange,
+  suspendCharacterKeys,
+  onSuspendCharacterKeysChange,
 }: HotkeysProviderProps) {
   const parent = useContext(HotkeysContext)
   const callbackRef = useRef(
@@ -171,13 +185,17 @@ export function HotkeysProvider({
     [scopeKey],
     subSlot(undefined, 'provider-scope'),
   )
-  // Suspend character key shortcuts while mounted, as the user's setting asks.
-  useLayoutEffect(
-    () =>
-      suspendCharacterKeys
-        ? getHotkeyManager().suspendCharacterKeys()
-        : undefined,
-    [suspendCharacterKeys],
+  // Apply the app-wide settings, and report changes from their setters.
+  useProviderSetting(
+    getHotkeyHintModeSetting(),
+    hotkeyHintMode,
+    onHotkeyHintModeChange,
+    subSlot(undefined, 'provider-hint-mode'),
+  )
+  useProviderSetting(
+    getHotkeyManager().characterKeySetting,
+    suspendCharacterKeys,
+    onSuspendCharacterKeysChange,
     subSlot(undefined, 'provider-character-keys'),
   )
   return createElement(HotkeysContext, {
@@ -192,4 +210,36 @@ export function HotkeysProvider({
     },
     children,
   })
+}
+
+/**
+ * Writes a provider prop to an app-wide setting while mounted, and calls
+ * `onSet` after the setter changes it. An `undefined` value writes nothing.
+ */
+function useProviderSetting<T>(
+  setting: HotkeySetting<T>,
+  value: T | undefined,
+  onSet: ((value: T) => void) | undefined,
+  slot: symbol,
+): void {
+  // Identifies this provider's write.
+  const owner = useRef(null, subSlot(slot, 'owner'))
+  useLayoutEffect(
+    () => {
+      setting.hold(owner, value)
+    },
+    [setting, value],
+    subSlot(slot, 'value'),
+  )
+  // Apart from the write, so a new value replaces the old one directly.
+  useLayoutEffect(
+    () => () => setting.hold(owner, undefined),
+    [setting],
+    subSlot(slot, 'unmount'),
+  )
+  useLayoutEffect(
+    () => (onSet ? setting.onSet(onSet) : undefined),
+    [setting, onSet],
+    subSlot(slot, 'on-set'),
+  )
 }

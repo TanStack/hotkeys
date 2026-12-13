@@ -10,13 +10,17 @@ import {
   useHeldKeys,
   useHotkey,
   useHotkeyHint,
+  useHotkeyHintMode,
+  useHotkeyHints,
   useHotkeyRecorder,
   useHotkeyRegistrations,
   useHotkeys,
   useKeyHold,
   useKeyLockState,
+  useSuspendCharacterKeys,
 } from '../src'
 import type {
+  HotkeyHintMode,
   HotkeyRegistrationView,
   IndividualKey,
   LockKey,
@@ -27,6 +31,7 @@ import type {
   ConformanceHarness,
   ConformanceHotkey,
   ConformanceProvider,
+  HintHandle,
   HintSpec,
   HotkeysSpec,
   RecorderState,
@@ -42,11 +47,11 @@ function Provider({
   children: ComponentChildren
 }) {
   if (!provider) return <>{children}</>
-  const { hotkey, platform, formatForDisplay, ...props } = provider
+  const { hotkey, hotkeyHint, platform, formatForDisplay, ...props } = provider
   return (
     <HotkeysProvider
       {...props}
-      defaultOptions={{ hotkey, platform, formatForDisplay }}
+      defaultOptions={{ hotkey, hotkeyHint, platform, formatForDisplay }}
     >
       {children}
     </HotkeysProvider>
@@ -147,14 +152,39 @@ function RegistrationsView({
   return <output data-testid="count">{registrations.length}</output>
 }
 
-function HintView({ spec }: { spec: HintSpec }) {
+type Settings = Pick<HintHandle, 'setMode' | 'setSuspended'>
+
+function Hint({ spec, settings }: { spec: HintSpec; settings: Settings }) {
   const hint = useHotkeyHint(spec.hotkey, spec.options)
-  return <output data-testid="hint">{String(hint)}</output>
+  const hints = useHotkeyHints(spec.options)
+  const [mode, setMode] = useHotkeyHintMode()
+  const [suspended, setSuspended] = useSuspendCharacterKeys()
+  settings.setMode = setMode
+  settings.setSuspended = setSuspended
+  return (
+    <div>
+      <output data-testid="hint">{String(hint)}</output>
+      <output data-testid="hints">
+        {JSON.stringify(hints.map((item) => item.hotkey))}
+      </output>
+      <output data-testid="mode">{mode}</output>
+      <output data-testid="suspended">{String(suspended)}</output>
+    </div>
+  )
+}
+
+function HintView(props: { spec: HintSpec; settings: Settings }) {
+  return (
+    <Provider provider={props.spec.provider}>
+      <Hint {...props} />
+    </Provider>
+  )
 }
 
 const harness: ConformanceHarness = {
   name: 'Preact',
   act: (change) => act(() => void change()),
+  wait: (ms) => act(() => new Promise<void>((done) => setTimeout(done, ms))),
   cleanup,
 
   mountHeldKeys(watch) {
@@ -233,13 +263,22 @@ const harness: ConformanceHarness = {
 
   mountHint(initial) {
     let spec = initial
-    const view = render(<HintView spec={spec} />)
+    const settings = {} as Settings
+    const view = render(<HintView spec={spec} settings={settings} />)
+    const update = (next: Partial<HintSpec>) => {
+      spec = { ...spec, ...next }
+      view.rerender(<HintView spec={spec} settings={settings} />)
+    }
+    const text = (id: string) => view.getByTestId(id).textContent ?? ''
     return {
-      value: () => view.getByTestId('hint').textContent === 'true',
-      setHotkey(hotkey) {
-        spec = { ...spec, hotkey }
-        view.rerender(<HintView spec={spec} />)
-      },
+      value: () => text('hint') === 'true',
+      hints: () => JSON.parse(text('hints')),
+      mode: () => text('mode') as HotkeyHintMode,
+      setMode: (mode) => act(() => void settings.setMode(mode)),
+      suspended: () => text('suspended') === 'true',
+      setSuspended: (next) => act(() => void settings.setSuspended(next)),
+      setHotkey: (hotkey) => update({ hotkey }),
+      setProvider: (provider) => update({ provider }),
       unmount: () => act(() => view.unmount()),
     }
   },

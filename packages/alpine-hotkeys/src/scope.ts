@@ -116,7 +116,7 @@ export function createScope(
     effect,
     select,
     appHotkeys,
-    // Puts `platform` into the hotkey and recorder defaults.
+    // Puts `platform` into the hotkey, recorder, and hint defaults.
     defaultOptions: () =>
       mergeHotkeysProviderDefaults(
         undefined,

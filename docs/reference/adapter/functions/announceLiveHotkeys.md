@@ -9,7 +9,7 @@ title: announceLiveHotkeys
 function announceLiveHotkeys(format, getRegistrations): (input, options) => string | undefined;
 ```
 
-Defined in: [adapter.ts:821](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L821)
+Defined in: [adapter.ts:905](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L905)
 
 Wraps an ARIA formatter so it returns `undefined` for a hotkey that can't
 fire, so screen readers announce only working shortcuts. A hotkey counts

@@ -146,7 +146,7 @@ describe('mergeHotkeysProviderDefaults', () => {
     expect(merge(undefined, false)).toBe(false)
   })
 
-  it('passes the provider platform to hotkeys and recorders', async () => {
+  it('passes the provider platform to hotkeys, recorders, and hints', async () => {
     const { mergeHotkeysProviderDefaults } = await load()
     expect(
       mergeHotkeysProviderDefaults<Defaults>(
@@ -158,6 +158,7 @@ describe('mergeHotkeysProviderDefaults', () => {
       platform: 'mac',
       hotkey: { platform: 'mac' },
       hotkeyRecorder: { platform: 'mac' },
+      hotkeyHint: { platform: 'mac' },
       formatForDisplay: {},
     })
   })
@@ -174,6 +175,7 @@ describe('mergeHotkeysProviderDefaults', () => {
         platform: 'windows',
         hotkey: { platform: 'linux', scope: 'child' },
         hotkeyRecorder: { platform: 'windows' },
+        hotkeyHint: { platform: 'windows' },
         formatForDisplay: {},
       },
     )
@@ -188,6 +190,7 @@ describe('mergeHotkeysProviderDefaults', () => {
       platform: 'mac',
       hotkey: { platform: 'mac' },
       hotkeyRecorder: { platform: 'mac' },
+      hotkeyHint: { platform: 'mac' },
       formatForDisplay: {},
     })
   })
@@ -199,6 +202,7 @@ describe('mergeHotkeysProviderDefaults', () => {
     ).toEqual({
       hotkey: {},
       hotkeyRecorder: {},
+      hotkeyHint: {},
       formatForDisplay: {},
     })
   })

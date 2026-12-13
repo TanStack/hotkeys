@@ -70,7 +70,7 @@ For physical keys, pass the current `layoutMap` to the formatter when the app su
 
 For global character shortcuts, check for an off switch or remapping with a non-printable modifier. If missing, flag the WCAG 2.1.4 requirement and suggest `suspendCharacterKeys` or remapping. Keep new settings UI within the requested scope.
 
-For labels, ARIA, SSR and RTL read [Display and accessibility](references/display-and-accessibility.md).
+For labels, hints on controls, ARIA, SSR and RTL read [Display and accessibility](references/display-and-accessibility.md).
 
 ## Testing keyboard events
 

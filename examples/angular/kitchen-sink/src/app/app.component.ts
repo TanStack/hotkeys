@@ -19,6 +19,7 @@ import {
   injectHotkeyRegistrations,
   injectHotkeys,
   injectKeyHold,
+  injectSuspendCharacterKeys,
   isHotkeySequence,
   provideHotkeys,
 } from '@tanstack/angular-hotkeys'
@@ -46,22 +47,6 @@ export class Activity {
   readonly messages = signal<Array<string>>([])
   log(message: string) {
     this.messages.update((items) => [message, ...items].slice(0, 6))
-  }
-}
-
-const CHARACTER_KEYS_KEY = 'tanstack-hotkeys-kitchen-sink-character-keys'
-
-/**
- * The user's "Single-key shortcuts" setting. While it is off, the root
- * provider in app.config.ts suspends character key shortcuts, such as the
- * G G sequence.
- */
-@Injectable({ providedIn: 'root' })
-export class CharacterKeysSetting {
-  readonly enabled = signal(localStorage.getItem(CHARACTER_KEYS_KEY) !== 'off')
-  setEnabled(enabled: boolean) {
-    localStorage.setItem(CHARACTER_KEYS_KEY, enabled ? 'on' : 'off')
-    this.enabled.set(enabled)
   }
 }
 
@@ -673,8 +658,8 @@ export class Formatting {
         <input
           #characterKeysBox
           type="checkbox"
-          [checked]="characterKeys.enabled()"
-          (change)="characterKeys.setEnabled(characterKeysBox.checked)"
+          [checked]="!suspended()"
+          (change)="suspended.set(!characterKeysBox.checked)"
         />
         Single-key shortcuts
       </label>
@@ -775,7 +760,10 @@ export class AppComponent {
   readonly path = signal(location.hash.slice(1) || '/')
   readonly show = signal(false)
   readonly activity = inject(Activity)
-  readonly characterKeys = inject(CharacterKeysSetting)
+  // The user's "Single-key shortcuts" setting (WCAG 2.1.4). While suspended,
+  // character key shortcuts stop firing app-wide, such as the G G sequence.
+  // app.config.ts saves it.
+  readonly suspended = injectSuspendCharacterKeys()
   readonly keys = injectHeldKeys()
   readonly codes = injectHeldKeyCodes()
   readonly shift = injectKeyHold('Shift')

@@ -1,8 +1,4 @@
-import {
-  createHotkeysScope,
-  getHotkeyManager,
-  hotkeysPlugin,
-} from '@tanstack/alpine-hotkeys'
+import { createHotkeysScope, hotkeysPlugin } from '@tanstack/alpine-hotkeys'
 import Alpine from 'alpinejs'
 import './index.css'
 
@@ -12,47 +8,37 @@ Alpine.plugin(hotkeysPlugin)
 class App {
   // Owns this component's hotkeys and subscriptions until `destroy()`.
   private hotkeysScope = createHotkeysScope()
-  private resumeCharacterKeys: (() => void) | undefined
 
   // Formats a hotkey for `aria-keyshortcuts`: `Meta+S` on macOS and
   // `Control+S` elsewhere. It returns undefined while the hotkey can't fire,
   // and for a sequence, so `:aria-keyshortcuts` leaves the attribute off.
   formatForAria = this.hotkeysScope.createFormatForAria()
   formatForDisplay = this.hotkeysScope.createFormatForDisplay()
-  // `characterKeysSuspended` is true while anything suspends character keys.
-  // Use it to show whether single-key shortcuts work right now, and bind the
-  // checkbox to the setting.
-  scopes = this.hotkeysScope.createHotkeyScopesState()
-  // True while the user holds Alt, the modifier of an active Alt+A hotkey.
-  // It only reports state and registers nothing.
+  // While character keys are suspended, document-level shortcuts made only of
+  // keys that type a character, such as `L` or `['G', 'I']`, stop firing across
+  // the whole app. Shortcuts with Control, Alt, or Meta, keys that type
+  // nothing, such as Escape, and hotkeys with an element `target` keep working.
+  // Alpine has no provider, so save the setting yourself, and assign the saved
+  // value here when the app starts.
+  suspended = this.hotkeysScope.createSuspendCharacterKeys()
+  // True while the user holds Alt, the modifier of an active Alt+A hotkey. A
+  // hint only reports state and registers nothing.
   archiveHint = this.hotkeysScope.createHotkeyHint('Alt+[KeyA]')
+  restoreHint = this.hotkeysScope.createHotkeyHint('Alt+[KeyR]')
+  // True once the user presses G and pauses, until the sequence times out.
+  openHint = this.hotkeysScope.createHotkeyHint(['G', 'A'])
+  // Applies to every hint in the app.
+  hintMode = this.hotkeysScope.createHotkeyHintMode()
 
-  // The user's setting. A real app would save it with the user's preferences.
-  singleKeyShortcuts = true
   lastAction = 'none'
   likes = 0
   bookmarks = 0
   selected = 1
   archived = 0
+  opened = 0
   previousPage = 0
   dialogOpen = false
   escapes = 0
-
-  // While suspended, document-level shortcuts made only of keys that type a
-  // character, such as `L` or `['G', 'I']`, stop firing across the whole
-  // app. Shortcuts with Control, Alt, or Meta, keys that type nothing, such
-  // as Escape, and hotkeys with an element `target` keep working.
-  setSingleKeyShortcuts(on: boolean) {
-    this.singleKeyShortcuts = on
-    if (on) {
-      this.resumeCharacterKeys?.()
-      this.resumeCharacterKeys = undefined
-    } else {
-      // Returns a function that resumes them. Suspensions are counted, so
-      // keep it and call it once.
-      this.resumeCharacterKeys ??= getHotkeyManager().suspendCharacterKeys()
-    }
-  }
 
   init(this: App & Alpine.Magics<App>) {
     // Mod+S would open the browser's Save dialog. A matched hotkey calls
@@ -94,10 +80,20 @@ class App {
       () => ({ target: this.$refs.list }),
     )
 
-    // The physical code `[KeyA]` matches the key, because Alt+A types å on
-    // macOS.
+    // The physical codes `[KeyA]` and `[KeyR]` match the keys, because Alt+A
+    // and Alt+R type other characters on macOS.
     this.hotkeysScope.createHotkey('Alt+[KeyA]', () => {
       this.archived++
+    })
+    this.hotkeysScope.createHotkey(
+      'Alt+[KeyR]',
+      () => {
+        this.archived--
+      },
+      () => ({ enabled: this.archived > 0 }),
+    )
+    this.hotkeysScope.createHotkey(['G', 'A'], () => {
+      this.opened++
     })
 
     // A bracket shows the mirroring. The physical code `[BracketLeft]`
@@ -116,7 +112,6 @@ class App {
   }
 
   destroy() {
-    this.resumeCharacterKeys?.()
     this.hotkeysScope.destroy()
   }
 }

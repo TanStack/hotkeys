@@ -17,7 +17,7 @@ function withFormatDisplayDefaults(format, getDefaults): {
 };
 ```
 
-Defined in: [adapter.ts:866](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L866)
+Defined in: [adapter.ts:950](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L950)
 
 Wraps a display formatter so it uses a provider's `formatForDisplay`
 defaults when the call doesn't pass them. Options passed to a call win.

@@ -176,7 +176,7 @@ describe('empty hotkeys', () => {
 describe('nullish hotkeys', () => {
   function Shortcut(props: { shortcut?: Hotkey | null; onRun: () => void }) {
     useHotkey(props.shortcut, props.onRun)
-    const hint = useHotkeyHint(props.shortcut)
+    const hint = useHotkeyHint(props.shortcut, { delay: 0 })
     return <span data-hint={String(hint)} />
   }
 

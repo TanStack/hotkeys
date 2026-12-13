@@ -259,6 +259,31 @@ class CheatSheetDialog extends LitElement {
 
 While the dialog is open, `AppHotkeysController.list` still lists every shortcut (marking background ones as `'suspended'`). If you bind `?` to open your cheat sheet, remember WCAG 2.1.4 requires a way to turn off or remap single-key shortcuts (see [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts)).
 
+### Show every shortcut on the page
+
+While a cheat sheet is open, the page behind it can show its shortcuts too, next to the buttons they belong to. Set the [hint mode](./hotkey-hints#always-show-hints-or-turn-them-off) to `'all'` while the dialog is open, and put the earlier mode back when it closes:
+
+```ts
+@customElement('cheat-sheet-dialog')
+class CheatSheetDialog extends LitElement {
+  private hintMode = new HotkeyHintModeController(this)
+  private previousMode = this.hintMode.value
+
+  connectedCallback() {
+    super.connectedCallback()
+    this.previousMode = this.hintMode.value
+    this.hintMode.value = 'all'
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback()
+    this.hintMode.value = this.previousMode
+  }
+}
+```
+
+`'all'` shows every `HotkeyHintController` on the page, including hotkeys that the exclusive scope suspends.
+
 ## Build a command palette with `trigger()`
 
 Every entry from `HotkeyRegistrationsController.hotkeys` includes a `trigger()` method that runs its registered callback programmatically without a keypress. That lets you build a command palette directly from your connected hotkeys:

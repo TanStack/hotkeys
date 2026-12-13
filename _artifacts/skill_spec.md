@@ -282,3 +282,10 @@ Match requests for keyboard interactions, button hints, dialog controls, rebindi
 The consumer benchmark evaluates React. Check the other adapters' examples against their own framework types and track discovery separately from working implementations.
 
 Show string and raw chords, platform overrides, alternate keys for one action and bulk registration before the label example. Lit uses separate controllers. Demonstrate default input handling with a command shortcut, native text undo and Enter on one field. Keep input exceptions and propagation rules in the core `references/inputs-and-browser-defaults.md` and point every adapter there. React discovery includes command palettes and cheat sheets built from mounted registrations.
+
+## Hotkey hints for sequences and app-wide preferences
+
+- **Source:** branch `feat/hotkey-hint-modes` from `e3e821a3`. Hints show for a started sequence and wait 250 ms before they appear. Core adds the hint mode (`off`, `matching`, `active`, `all`) and replaces the counted `manager.suspendCharacterKeys()` with `setSuspendCharacterKeys(suspended)`. Every adapter adds a plural hints API, a hint mode API and a suspend-character-keys API.
+- **Maintainer decisions:** one hint API covers chords and sequences with no sequence option. `useHotkeyHint` keeps returning a boolean. Both app-wide settings have a provider prop, a setter and a hook, and the last write wins. There is no toggle.
+- **Changes:** `display-and-accessibility.md` gains "Shortcut hints on controls" and uses the new setter. Each adapter skill lists its plural hints API and an "App-wide preferences" line. Hint timing and modes live in the core reference, so adapter skills name only the APIs and their return shape.
+- **Checks:** the shared adapter conformance suite covers delay, sequence hints, all four modes, provider props and callbacks in every adapter. Example e2e tests cover the hint mode select, the sequence hint and the list of next keys. Fresh-consumer sessions are unverified.

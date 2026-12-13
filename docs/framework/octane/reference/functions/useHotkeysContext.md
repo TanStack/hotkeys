@@ -11,7 +11,7 @@ function useHotkeysContext():
   | null;
 ```
 
-Defined in: [HotkeysProvider.ts:88](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/HotkeysProvider.ts#L88)
+Defined in: [HotkeysProvider.ts:99](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/HotkeysProvider.ts#L99)
 
 Reads the nearest provider, or null outside a provider.
 

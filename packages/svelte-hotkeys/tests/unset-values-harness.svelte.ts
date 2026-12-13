@@ -11,7 +11,7 @@ export function createOptionalHotkey(onRun: () => void) {
   let hint!: SvelteHotkeyHint
   const destroy = $effect.root(() => {
     createHotkey(() => shortcut, onRun)
-    hint = getHotkeyHint(() => shortcut)
+    hint = getHotkeyHint(() => shortcut, { delay: 0 })
   })
   flushSync()
   return {
