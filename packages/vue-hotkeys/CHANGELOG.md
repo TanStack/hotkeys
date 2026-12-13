@@ -1,5 +1,21 @@
 # @tanstack/vue-hotkeys
 
+## 0.36.0
+
+### Minor Changes
+
+- [#368](https://github.com/TanStack/hotkeys/pull/368) [`cdadaa2`](https://github.com/TanStack/hotkeys/commit/cdadaa2d21d43d85573b20234ae630d77f4a81e2) - Register `useHotkey` and `useHotkeys` hotkeys when the component mounts instead of during `setup`. A page that `<Suspense>` is still loading, such as the next page in a Nuxt navigation, no longer fires its hotkeys alongside the page on screen or logs a false "already registered" warning. Child components now register before their parents, as in the React adapter, so `useHotkeyRegistrations()` can list hotkeys in a different order. An error from an invalid registration, such as a duplicate with `conflictBehavior: 'error'`, now comes from the mounted hook.
+
+  Keep hotkeys and recorders created in a Pinia store, or another `effectScope` made outside the component, active while `<KeepAlive>` hides the component that first used the store. This doesn't cover the Vue 3.6 prereleases.
+
+### Patch Changes
+
+- [#370](https://github.com/TanStack/hotkeys/pull/370) [`7343a5b`](https://github.com/TanStack/hotkeys/commit/7343a5ba6887a27bc966af2884c26c2d7eb83cbb) - Clarify shortcut selection and adapter APIs in autocomplete. Use the intended character for punctuation, such as `?` for Help. The updated comments also explain how to inspect mounted shortcuts, list catalog actions, and save custom bindings.
+
+- [#370](https://github.com/TanStack/hotkeys/pull/370) [`7343a5b`](https://github.com/TanStack/hotkeys/commit/7343a5ba6887a27bc966af2884c26c2d7eb83cbb) - Start each Intent skill with API discovery through the installed TypeScript declarations and JSDoc. Clarify focus, keyboard layouts and rebinding, and keep accessibility guidance separate.
+- Updated dependencies [[`7343a5b`](https://github.com/TanStack/hotkeys/commit/7343a5ba6887a27bc966af2884c26c2d7eb83cbb), [`7343a5b`](https://github.com/TanStack/hotkeys/commit/7343a5ba6887a27bc966af2884c26c2d7eb83cbb), [`cdadaa2`](https://github.com/TanStack/hotkeys/commit/cdadaa2d21d43d85573b20234ae630d77f4a81e2), [`cdadaa2`](https://github.com/TanStack/hotkeys/commit/cdadaa2d21d43d85573b20234ae630d77f4a81e2)]:
+  - @tanstack/hotkeys@0.49.1
+
 ## 0.35.0
 
 ### Minor Changes

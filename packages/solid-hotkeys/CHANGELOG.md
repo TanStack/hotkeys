@@ -1,5 +1,15 @@
 # @tanstack/solid-hotkeys
 
+## 0.36.1
+
+### Patch Changes
+
+- [#370](https://github.com/TanStack/hotkeys/pull/370) [`7343a5b`](https://github.com/TanStack/hotkeys/commit/7343a5ba6887a27bc966af2884c26c2d7eb83cbb) - Clarify shortcut selection and adapter APIs in autocomplete. Use the intended character for punctuation, such as `?` for Help. The updated comments also explain how to inspect mounted shortcuts, list catalog actions, and save custom bindings.
+
+- [#370](https://github.com/TanStack/hotkeys/pull/370) [`7343a5b`](https://github.com/TanStack/hotkeys/commit/7343a5ba6887a27bc966af2884c26c2d7eb83cbb) - Start each Intent skill with API discovery through the installed TypeScript declarations and JSDoc. Clarify focus, keyboard layouts and rebinding, and keep accessibility guidance separate.
+- Updated dependencies [[`7343a5b`](https://github.com/TanStack/hotkeys/commit/7343a5ba6887a27bc966af2884c26c2d7eb83cbb), [`7343a5b`](https://github.com/TanStack/hotkeys/commit/7343a5ba6887a27bc966af2884c26c2d7eb83cbb), [`cdadaa2`](https://github.com/TanStack/hotkeys/commit/cdadaa2d21d43d85573b20234ae630d77f4a81e2), [`cdadaa2`](https://github.com/TanStack/hotkeys/commit/cdadaa2d21d43d85573b20234ae630d77f4a81e2)]:
+  - @tanstack/hotkeys@0.49.1
+
 ## 0.36.0
 
 ### Minor Changes
