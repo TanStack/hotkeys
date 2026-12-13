@@ -1,13 +1,8 @@
-import { globSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, globSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { traceMetrics, implementationMetrics } from './observations.mjs'
 import { arms, results as root, suites } from './playground.mjs'
-import {
-  declarationSignals,
-  inputOverrides,
-  readSignals,
-  usageSignals,
-} from './signals.mjs'
-
+import { providers } from './providers.mjs'
 const pilot = process.argv[2] ?? 'advanced'
 const trial = process.argv[3]
 if (trial && !/^[1-9]\d*$/.test(trial))
@@ -17,8 +12,11 @@ if (onlyArm && (!trial || !arms.includes(onlyArm)))
   throw Error('Select a trial number and a known arm')
 const selected = suites.get(pilot)
 if (!selected) throw Error('Unknown suite ' + pilot)
-const mode = pilot === 'adoption' ? 'adoption' : 'usage'
+const mode = ['control', 'adoption'].includes(pilot) ? pilot : 'usage'
 const results = join(root, mode)
+const requested = process.env.HOTKEYS_EVAL_MODELS?.trim().split(/\s+/)
+for (const name of requested ?? [])
+  if (!providers.has(name)) throw Error('Unknown configuration ' + name)
 const rows = []
 for (const file of globSync('*/*/*/*/run.json', { cwd: results }).sort()) {
   const dir = join(results, file, '..')
@@ -28,46 +26,33 @@ for (const file of globSync('*/*/*/*/run.json', { cwd: results }).sort()) {
   if (onlyArm && meta.arm !== onlyArm) continue
   if (meta.mode !== mode) throw Error('Mismatched mode in ' + dir)
   if (!selected.includes(meta.task)) continue
+  const key = [...providers].find(
+    ([, [, id, effort]]) => meta.model === id && meta.effort === effort,
+  )?.[0]
+  if (!key) throw Error('Unsupported model or effort in ' + dir)
+  if (requested && !requested.includes(key)) continue
+  if (!existsSync(join(dir, 'grade.json')))
+    throw Error('Missing grade in ' + dir)
   const grade = JSON.parse(read('grade.json'))
   if (typeof grade.usedHotkeys !== 'boolean' || typeof grade.pass !== 'boolean')
     throw Error('Regrade ' + dir)
   const events = read('trace.jsonl')
     .trim()
     .split('\n')
-    .map((line) => JSON.parse(line))
-  const messages = events
-    .filter((e) => e.type === 'assistant')
-    .map((e) => e.message)
-  const last = events.at(-1)
-  if (
-    events[0].model !== meta.model ||
-    !messages.length ||
-    messages.some((m) => m.model !== meta.model) ||
-    last.type !== 'result' ||
-    last.is_error
-  )
-    throw Error('Invalid trial ' + dir)
-  const tools = messages
-    .flatMap((m) => m.content)
-    .filter((c) => c.type === 'tool_use')
-  const u = last.usage
+    .filter((line) => line.startsWith('{'))
+    .map(JSON.parse)
+  const timing = existsSync(join(dir, 'duration.txt'))
+    ? Number(read('duration.txt'))
+    : 0
   const code = read('fixture.tsx')
+  const observations = implementationMetrics(meta.task, code, read('note.md'))
   rows.push({
     ...meta,
     ...grade,
-    ...usageSignals(code),
-    ...readSignals(tools, events),
-    ...declarationSignals(tools, events),
-    seconds: last.duration_ms / 1000,
-    usd: last.total_cost_usd,
-    tools: tools.length,
-    input:
-      u.input_tokens +
-      u.cache_creation_input_tokens +
-      u.cache_read_input_tokens,
-    output: u.output_tokens,
-    inputOverrides: inputOverrides(code),
-    aria: code.includes('aria-keyshortcuts'),
+    ...observations,
+    ...traceMetrics(meta, events, timing),
+    configuration: key,
+    inputOverrides: observations.overrides,
     uniqueScope: code.includes('exclusive') && code.includes('useId('),
     conflicts: code.includes('findConflicts'),
   })
@@ -88,13 +73,10 @@ if (
 
 if (trial) {
   for (const task of selected)
-    for (const model of ['opus', 'sonnet', 'haiku'])
+    for (const model of new Set(requested ?? rows.map((r) => r.configuration)))
       for (const arm of conditions) {
         const cells = rows.filter(
-          (r) =>
-            r.task === task &&
-            r.model === 'claude-' + model + '-5-5' &&
-            r.arm === arm,
+          (r) => r.task === task && r.configuration === model && r.arm === arm,
         )
         if (cells.length !== 1)
           throw Error(
@@ -135,9 +117,9 @@ console.log(
 console.log(
   'Higher is better for passes. Lower is better for calls, duration and estimated cost.',
 )
-for (const model of new Set(rows.map((r) => r.model))) {
+for (const model of new Set(rows.map((r) => r.configuration))) {
   for (const arm of conditions) {
-    const group = rows.filter((r) => r.model === model && r.arm === arm)
+    const group = rows.filter((r) => r.configuration === model && r.arm === arm)
     const total = (key) => group.reduce((n, r) => n + Number(r[key]), 0)
     console.log(
       model,
@@ -157,7 +139,10 @@ for (const model of new Set(rows.map((r) => r.model))) {
       total('tools'),
       'tool calls,',
       total('seconds').toFixed(1),
-      'seconds, $' + total('usd').toFixed(2),
+      'seconds',
+      group.every((r) => r.usd != null)
+        ? '$' + total('usd').toFixed(2)
+        : 'cost unavailable',
     )
   }
 }

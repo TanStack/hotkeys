@@ -173,6 +173,8 @@ test('only successful project, skill and reference reads count as discovery', as
     'node_modules/@tanstack/hotkeys/skills/app-hotkeys/references/recording.md',
     'node_modules/@tanstack/hotkeys/skills/app-hotkeys/references/recording.md',
     'node_modules/@tanstack/hotkeys/skills/app-hotkeys/references/missing.md',
+    '.agents/skills/unrelated/SKILL.md',
+    '.agents/skills/unrelated/references/other.md',
   ]
   const tools = paths.map((path, id) => ({
     name: 'Read',
@@ -264,15 +266,16 @@ test('a functioning manual solution passes behavior but not requested library us
   )
 })
 
-test('the full round includes 13 usage and eight matched adoption tickets', async () => {
+test('the full round includes 21 usage, 12 adoption and three control tickets', async () => {
   const { suites } = await import('./playground.mjs')
   const usage = suites.get('usage')
   const adoption = suites.get('adoption')
-  assert.equal(new Set(usage).size, 13)
-  assert.equal(new Set(adoption).size, 8)
+  assert.equal(new Set(usage).size, 21)
+  assert.equal(new Set(adoption).size, 12)
+  assert.equal(suites.get('control').length, 3)
   assert.deepEqual(
     [...usage].sort(),
-    ['baseline', 'advanced', 'ambiguous', 'guides']
+    ['baseline', 'advanced', 'editing', 'guides', 'features']
       .flatMap((s) => suites.get(s))
       .sort(),
   )
@@ -338,4 +341,107 @@ test('JSDoc exposure requires returned text, not requests, file names or errors'
   assert.deepEqual(seen.encounters, ['reactSymbol'])
   assert.deepEqual(seen.encounterTools, ['Grep', 'Read'])
   assert.deepEqual(seen.declarations, ['useHotkey.d.ts'])
+})
+
+test('controls neither request nor require the library', async () => {
+  const { suites } = await import('./playground.mjs')
+  const { scoreSubmission } = await import('./signals.mjs')
+  for (const task of suites.get('control')) {
+    const t = prepare(task, 'none', 'control')
+    try {
+      assert.doesNotMatch(t.prompt, /tanstack|hotkeys/i)
+      assert.equal(t.guidance, '')
+    } finally {
+      rmSync(t.cwd, { recursive: true })
+    }
+  }
+  const working = { types: true, behavior: true }
+  assert.equal(
+    scoreSubmission('control', 'export const x=1', working).pass,
+    true,
+  )
+  const grade = scoreSubmission(
+    'control',
+    "import {useHotkey} from '@tanstack/react-hotkeys';useHotkey('K',save)",
+    working,
+  )
+  assert.equal(grade.functionalPass, true)
+  assert.equal(grade.pass, false)
+})
+
+test('API choice signals are separate from correctness and respect aliases', async () => {
+  const { implementationMetrics: observe } = await import('./observations.mjs')
+  const source = "import { useHotkey as bind } from '@tanstack/react-hotkeys';"
+  assert.equal(
+    observe(
+      'platform-redo',
+      source + "bind({default:'Mod+Y',mac:'Mod+Shift+Z'},redo)",
+    ).apiChoice,
+    true,
+  )
+  assert.equal(
+    observe('alternate-play', source + "bind('K',play);bind('Space',play)")
+      .apiChoice,
+    false,
+  )
+  assert.equal(
+    observe(
+      'alternate-play',
+      source + "bind({default:'Space',alternates:['K']},play)",
+    ).apiChoice,
+    true,
+  )
+  assert.equal(
+    observe('structured-binding', source + "bind({key:'S',mod:true},save)")
+      .apiChoice,
+    true,
+  )
+  assert.equal(
+    observe(
+      'message-composer',
+      source + "bind('Mod+K',open,{ignoreInputs:false})",
+    ).unnecessaryOverride,
+    true,
+  )
+  assert.equal(
+    observe(
+      'dynamic-toolbar',
+      "import * as H from '@tanstack/react-hotkeys'; H.useHotkeys(items,options)",
+    ).sharedOptions,
+    true,
+  )
+  assert.equal(observe('native-submit', '// useHotkeys(items)').apiChoice, null)
+})
+
+test('Neon paths are read evidence but cannot prove JSDoc exposure', async () => {
+  const { traceMetrics } = await import('./observations.mjs')
+  const model = 'gemini-4-neon-low'
+  const result = traceMetrics(
+    { model },
+    [
+      { init: { model } },
+      {
+        step_update: {
+          step_type: 'tool',
+          state: 'DONE',
+          tool_name: 'read_file',
+          tool_info: {
+            parameters: {
+              Path: 'node_modules/@tanstack/react-hotkeys/dist/useHotkey.d.ts',
+            },
+            output: '42 lines',
+          },
+        },
+      },
+      {
+        result: {
+          status: 'SUCCESS',
+          usage: { input_tokens: 12, output_tokens: 3 },
+        },
+      },
+    ],
+    1000,
+  )
+  assert.equal(result.encounters, null)
+  assert.deepEqual(result.declarations, ['useHotkey.d.ts'])
 })

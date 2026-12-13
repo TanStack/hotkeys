@@ -113,6 +113,9 @@ export function readSignals(tools, events) {
     .filter((t) => t.name === 'Read' && succeeded.has(t.id))
     .map((t) => t.input.file_path)
     .filter(Boolean)
+  const skillPaths = paths.filter((path) =>
+    /(?:^|\/)@tanstack\/(?:react-)?hotkeys\/skills\//.test(path),
+  )
   return {
     manifestRead: paths.some(
       (path) =>
@@ -122,14 +125,14 @@ export function readSignals(tools, events) {
     ),
     references: [
       ...new Set(
-        paths
+        skillPaths
           .filter((path) => path.includes('/references/'))
           .map((path) => path.split('/').at(-1)),
       ),
     ],
     skillsRead: [
       ...new Set(
-        paths
+        skillPaths
           .map((path) => path.match(/\/skills\/([^/]+)\/SKILL\.md$/)?.[1])
           .filter(Boolean),
       ),
@@ -153,7 +156,9 @@ export function scoreSubmission(mode, code, grade) {
   return {
     usedHotkeys,
     functionalPass,
-    pass: functionalPass && (mode === 'adoption' || usedHotkeys),
+    pass:
+      functionalPass &&
+      (mode === 'control' ? !usedHotkeys : mode === 'adoption' || usedHotkeys),
   }
 }
 

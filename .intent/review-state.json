@@ -78,7 +78,7 @@
       ]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "7f6f0236db19ebeed7216bcbc6043dafe6d083accd16d99b15fb1b1967ae5d49",
+      "fingerprint": "c285fa0cd9e51c04ca1582b99186fe9ccdbceed29ee76d7447377ac28d343ca4",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "475000f686c492f8c638ec27f205d98c5b2d6415bb4e9ec57fc7ee5e81e3baa2",
@@ -96,17 +96,13 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/mistakes/registrations-cheat-sheet.tsx": "1b8a8a538377fdb4e4d88f02e6a380bb7920a035e3718f64fec7bbef8c6fd940",
         "packages/react-hotkeys/tests/skills/shortcut-settings/shortcut-settings.test.tsx": "6a90f6599096c542041481acb90e0a9d705c981e4a8f2288fcea9d0926786b52",
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
-        "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "8f9af1b0c01df5651f8d52472f123c9eebde810e211625760a3aeff29ed7c915"
+        "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "9f9419ab2f443bdd5365bf168413074d5b4f44f41c759c8b6e9437f5aef75bc6"
       },
-      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
       "outcome": "no-change",
-      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
       "evidence": [
-        "packages/hotkeys/skills/app-hotkeys/SKILL.md",
-        "packages/hotkeys/src/app-hotkeys.ts",
-        "packages/hotkeys/src/key-state-tracker.ts",
-        "packages/hotkeys/src/hotkey-manager.ts",
-        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
+        "Changed: packages/react-hotkeys/tests/skills/shortcut-settings/task.md at 4da739b83f026594e7a8548dfaeda3a095d0751e"
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
@@ -213,7 +209,7 @@
       ]
     },
     "skill:packages/react-hotkeys/skills/react-hotkeys/SKILL.md": {
-      "fingerprint": "59dadea2075986dd49009eba549e0ee3bcf35d0c5dc6473826e6784e9dfcdf79",
+      "fingerprint": "68cc1240e1394e3d860a95cc8732c4ba18f53eb82726a20d29d89d5f912f6f8c",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "7a1f511c5c6e67ed1d40b050dcf333af3bee896bb297f58d3c90ce866908c53b",
         "docs/framework/react/quick-start.md": "45686c7c29713c498ba3df8f2e86e8681373048ed9a476b27a165864bb92194d",
@@ -240,17 +236,13 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/mistakes/registrations-cheat-sheet.tsx": "1b8a8a538377fdb4e4d88f02e6a380bb7920a035e3718f64fec7bbef8c6fd940",
         "packages/react-hotkeys/tests/skills/shortcut-settings/shortcut-settings.test.tsx": "6a90f6599096c542041481acb90e0a9d705c981e4a8f2288fcea9d0926786b52",
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
-        "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "8f9af1b0c01df5651f8d52472f123c9eebde810e211625760a3aeff29ed7c915"
+        "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "9f9419ab2f443bdd5365bf168413074d5b4f44f41c759c8b6e9437f5aef75bc6"
       },
-      "head": "5a73736b14177019dbd2b656908903f9135a6f65",
-      "outcome": "updated",
-      "reason": "Show strings, raw objects, platform overrides and alternates before display. Explain default input handling and point to the bundled core reference. Show shared options for multiple actions. Include command palettes and cheat sheets from mounted registrations in the description.",
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
       "evidence": [
-        "packages/react-hotkeys/skills/react-hotkeys/SKILL.md",
-        "packages/react-hotkeys/dist/index.d.ts",
-        "Extracted react registration and input examples passed a type check with callback and target fixtures. The 397 local PR tasks passed.",
-        "Four React fixture checks passed. Luna Low opened React on one of four palette or cheat sheet prompts and neither color palette control. Both Luna efforts used the three input patterns but targeted ArrowDown too narrowly.",
-        "Discovery probes preceded the final listener wording."
+        "Changed: packages/react-hotkeys/tests/skills/shortcut-settings/task.md at 4da739b83f026594e7a8548dfaeda3a095d0751e"
       ]
     },
     "skill:packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": {
@@ -324,7 +316,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "3f8d3504a722690d3ac8a5568dcb6ab8d33ae1568267aabcc8c2e602dc733100",
+      "fingerprint": "2aeb19a519abe1e10e4890f73f29d0e3b7bc4e4f3f3ea7664b17bbb863c56edb",
       "snapshot": {
         "_artifacts/domain_map.yaml": "a065ca57d45cb43c1a14aa01675baa59f1158a38f0b010d29d5b502bd1df194a",
         "_artifacts/skill_spec.md": "b04a24ae6ad16f5ed3526023e931285f860b5b5aad95f64d5089a8438ec88a48",
@@ -440,7 +432,7 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/mistakes/registrations-cheat-sheet.tsx": "1b8a8a538377fdb4e4d88f02e6a380bb7920a035e3718f64fec7bbef8c6fd940",
         "packages/react-hotkeys/tests/skills/shortcut-settings/shortcut-settings.test.tsx": "6a90f6599096c542041481acb90e0a9d705c981e4a8f2288fcea9d0926786b52",
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
-        "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "8f9af1b0c01df5651f8d52472f123c9eebde810e211625760a3aeff29ed7c915",
+        "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "9f9419ab2f443bdd5365bf168413074d5b4f44f41c759c8b6e9437f5aef75bc6",
         "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "74f8fddc26857fb95864b522f6620971ebaaf0082bec206d52bd292661dc15d6",
         "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "1a6f547b60cd90eef539876366ff17fca80aa8da03e2f510b4c5a8baf69e783b",
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "5d244746c3a4ac24c14c2a7291a0f16b779459014a2f3c20604efb0ea5bad00f",
@@ -464,15 +456,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
         "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "5a73736b14177019dbd2b656908903f9135a6f65",
-      "outcome": "updated",
-      "reason": "Record supported registration forms, the shared input reference and the React palette description. Keep links within installed skills.",
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
       "evidence": [
-        "_artifacts",
-        "_artifacts/domain_map.yaml",
-        "_artifacts/skill_spec.md",
-        "_artifacts/skill_tree.yaml",
-        "All local Markdown links resolve. No external URLs remain in shipped skills or references."
+        "Changed: packages/react-hotkeys/tests/skills/shortcut-settings/task.md at 4da739b83f026594e7a8548dfaeda3a095d0751e"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -31334,16 +31322,15 @@
       ]
     },
     "source:evals/README.md": {
-      "fingerprint": "20521cf5e586f62d211440e4f32451a476dedb91d84def2f3b7abde40b829a30",
+      "fingerprint": "e99f66794bd7b69ff87f997532379c774189dc910b402c3856edb4bc7ec2d9a6",
       "snapshot": {
-        "evals/README.md": "70db9368e836d4ebb898fe531f46f9202c0da19f0f159ab880a99d6004b54d35"
+        "evals/README.md": "449bc792e9047442b37065d14b2123ce4b08dacf4f1ec8aff933cbef304c0f6e"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
       "outcome": "no-change",
-      "reason": "The release pin and successful reference read counts concern benchmark reproducibility only. They do not change installed API discovery.",
+      "reason": "Only benchmark CLI error reporting, documented configuration selection and completeness checks changed. These do not affect any shipped skill or public API.",
       "evidence": [
-        "evals/README.md",
-        "evals/playground.test.mjs passed all 13 tests. pnpm test:pr passed."
+        "Changed: evals/README.md at 4da739b83f026594e7a8548dfaeda3a095d0751e"
       ]
     },
     "source:evals/baseline.md": {
@@ -31371,56 +31358,51 @@
       ]
     },
     "source:evals/playground.mjs": {
-      "fingerprint": "f7c9f0eee7cfc6e4a2d660f4dcaf01236acfadecebf30246e60551bfbf572bbe",
+      "fingerprint": "24eaa6229b560ff61fd98663e12e504b0e3c74e326b691fb9d5615ae19c65167",
       "snapshot": {
-        "evals/playground.mjs": "531f5cd05e59d60ccc1a55099b9c964d9b8df03c57180c42b81adbeec51fdd2d"
+        "evals/playground.mjs": "79324be3c6f44d205a1ffc4c93170ff325c210ad38fc92300d77a67f68e4da19"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
       "outcome": "no-change",
-      "reason": "The release pin and successful reference read counts concern benchmark reproducibility only. They do not change installed API discovery.",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
       "evidence": [
-        "evals/playground.mjs",
-        "evals/playground.test.mjs passed all 13 tests. pnpm test:pr passed."
+        "Changed: evals/playground.mjs at 4da739b83f026594e7a8548dfaeda3a095d0751e"
       ]
     },
     "source:evals/playground.test.mjs": {
-      "fingerprint": "2042f7555f98deb5f86dafddda37344b0e1fd8f063aaee00ef4a183812ea98b2",
+      "fingerprint": "8acabdf32ca5db189fea35a4790c99b37dc9b16a405dae1a1d586f003a5d1742",
       "snapshot": {
-        "evals/playground.test.mjs": "9e7b3ecabb83933edb1c055d3020ec373f507ad949245aeb2eb66330425ea30c"
+        "evals/playground.test.mjs": "e5b1a6fe111a3db47cc90481683419ab14fc098623446a22c50b80d14d717be9"
       },
-      "head": "5dac259c98dc40b5744d1545fbd83be5fa5caa54",
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
       "outcome": "no-change",
-      "reason": "The input override diagnostic now reports a null key for unknown bulk bindings. It does not affect consumer APIs or grading.",
+      "reason": "The benchmark now excludes unrelated skill reads from telemetry, with regression coverage. No change to matching, registration, skill descriptions or shipped behavior.",
       "evidence": [
-        "evals/playground.test.mjs",
-        "14 runner tests passed, including the spread regression. No annotation changed across 2016 stored submissions relative to 5dac259c9."
+        "Changed: evals/playground.test.mjs at 4da739b83f026594e7a8548dfaeda3a095d0751e"
       ]
     },
     "source:evals/round.sh": {
-      "fingerprint": "9a501f907bd2e38a666cf2b021ab8ab07ef8096ccc674af1eba4d96de0ea7381",
+      "fingerprint": "9bc261fca61b496f000a2341912e7e7edfc9f3b34e609b1739d95e25338e1b9f",
       "snapshot": {
-        "evals/round.sh": "cda3c9ebf506800ab52a13db11a357a86461bdffc9188618b72b55299b24509b"
+        "evals/round.sh": "8617e9164661843fe741af186adb2766fa17d2ea7c7ebfde61889369f1546523"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
       "outcome": "no-change",
-      "reason": "Benchmark tooling and reporting only. No additional change to the consumer API guidance is needed.",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
       "evidence": [
-        "evals/round.sh",
-        "evals/revised.md reports 36/39 explicit passes and 20/24 neutral adoptions in the follow-up.",
-        "NX_NO_CLOUD=true pnpm test passed 397 affected tasks."
+        "Changed: evals/round.sh at 4da739b83f026594e7a8548dfaeda3a095d0751e"
       ]
     },
     "source:evals/summary.mjs": {
-      "fingerprint": "d8cc7fbf118161d9abf16673b07476d392d0f18759dedfe7b9131a4bc8b5cb16",
+      "fingerprint": "c999ded243828aea25633f9f0933c302e5f494d20822c50f3eca4c5845ea87e4",
       "snapshot": {
-        "evals/summary.mjs": "12dc04794fed58c5f45335c538c04451483182b2f739852290208324df6d5f65"
+        "evals/summary.mjs": "d46ffe3d00e90177ef0c63649af8f28780e00699ba9a7822f0f0c0ffa403b684"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
       "outcome": "no-change",
-      "reason": "The release pin and successful reference read counts concern benchmark reproducibility only. They do not change installed API discovery.",
+      "reason": "Only benchmark CLI error reporting, documented configuration selection and completeness checks changed. These do not affect any shipped skill or public API.",
       "evidence": [
-        "evals/summary.mjs",
-        "evals/playground.test.mjs passed all 13 tests. pnpm test:pr passed."
+        "Changed: evals/summary.mjs at 4da739b83f026594e7a8548dfaeda3a095d0751e"
       ]
     },
     "source:packages/react-hotkeys/tests/skills/keyboard-help/fixture.tsx": {
@@ -31484,16 +31466,15 @@
       ]
     },
     "source:evals/signals.mjs": {
-      "fingerprint": "19984b743e504e0e599b8e367f808910dcd5e8148353780dd6c6eb921ccbeae8",
+      "fingerprint": "ed3f7853f91f7c00eb1ea50416d3f54572f7400fed3a379e44eb588327c45109",
       "snapshot": {
-        "evals/signals.mjs": "f4ef5bdee0e7c569f22aa9e85c8f2dbbeeedacfc02761d8435f6b8cb57959853"
+        "evals/signals.mjs": "e9c65c06caefa50f9919331e4b595f9f19fe68bb39e6ed6282c3351d236f78ec"
       },
-      "head": "5dac259c98dc40b5744d1545fbd83be5fa5caa54",
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
       "outcome": "no-change",
-      "reason": "The input override diagnostic now reports a null key for unknown bulk bindings. It does not affect consumer APIs or grading.",
+      "reason": "The benchmark now excludes unrelated skill reads from telemetry, with regression coverage. No change to matching, registration, skill descriptions or shipped behavior.",
       "evidence": [
-        "evals/signals.mjs",
-        "14 runner tests passed, including the spread regression. No annotation changed across 2016 stored submissions relative to 5dac259c9."
+        "Changed: evals/signals.mjs at 4da739b83f026594e7a8548dfaeda3a095d0751e"
       ]
     },
     "source:packages/react-hotkeys/tests/skills/console-focus/task.md": {
@@ -31545,15 +31526,15 @@
       ]
     },
     "source:packages/react-hotkeys/tests/skills/editing-keys/task.md": {
-      "fingerprint": "551c1a9edcaae582d649b953a5c7a8ba1ab259c558397202764d1fe0438a9aa2",
+      "fingerprint": "e1d0a61f84efd1780d1649eea12704d113f24bd9255b1ecdada7881f1bb752f0",
       "snapshot": {
-        "packages/react-hotkeys/tests/skills/editing-keys/task.md": "cab0696849bb8da98fe2165198bc85defba9bf5940f16ff935a94c04c4cfb3eb"
+        "packages/react-hotkeys/tests/skills/editing-keys/task.md": "fbe23cc65b5df7e688b1216f7df15e7ea372f7b8f9cff76fc38a909262c4801e"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
       "outcome": "no-change",
-      "reason": "Only benchmark tickets, runner, reports and graders changed. No public API or shipped guidance changes. React suite passed with 335 tests, four guide controls verified, all 27 pilot submissions graded. Intent mapping reads tracked separately from behavior.",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
       "evidence": [
-        "Changed: packages/react-hotkeys/tests/skills/editing-keys/task.md at cdadaa2d21d43d85573b20234ae630d77f4a81e2"
+        "Changed: packages/react-hotkeys/tests/skills/editing-keys/task.md at 4da739b83f026594e7a8548dfaeda3a095d0751e"
       ]
     },
     "source:packages/react-hotkeys/tests/skills/exercise.ts": {
@@ -31799,15 +31780,15 @@
       ]
     },
     "source:packages/react-hotkeys/tests/skills/command-palette/task.md": {
-      "fingerprint": "9173c93a4dfd035f8379f168841732ef31062b3034498d58b58158178a13c1bc",
+      "fingerprint": "f6a1ac1b7aa0a2c5e536cf8a179266a69219bd420fc96bdf55f91d5e31b1f727",
       "snapshot": {
-        "packages/react-hotkeys/tests/skills/command-palette/task.md": "df98164bd8873fd7ed4310af592d63b49891f542d268354ab1552a0c277a79fa"
+        "packages/react-hotkeys/tests/skills/command-palette/task.md": "c6777ecff4f7ebed1b02ee062fc6fab3e2168efed593ea530cc3fe5c5fe9deed"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
       "outcome": "no-change",
-      "reason": "Only benchmark tickets, runner, reports and graders changed. No public API or shipped guidance changes. React suite passed with 335 tests, four guide controls verified, all 27 pilot submissions graded. Intent mapping reads tracked separately from behavior.",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
       "evidence": [
-        "Changed: packages/react-hotkeys/tests/skills/command-palette/task.md at cdadaa2d21d43d85573b20234ae630d77f4a81e2"
+        "Changed: packages/react-hotkeys/tests/skills/command-palette/task.md at 4da739b83f026594e7a8548dfaeda3a095d0751e"
       ]
     },
     "source:packages/react-hotkeys/tests/skills/overlay-escape/fixture.tsx": {
@@ -31859,15 +31840,15 @@
       ]
     },
     "source:packages/react-hotkeys/tests/skills/physical-tools/physical-tools.test.tsx": {
-      "fingerprint": "978654d01e55a0b44e6f4349a1ada9fcac2f6eed53f8e0667a68bbab3731d0ba",
+      "fingerprint": "6591e8f2f1066fb23ef57a1c6ceedf89c7544c9e9272e789c1b63dd3bf646358",
       "snapshot": {
-        "packages/react-hotkeys/tests/skills/physical-tools/physical-tools.test.tsx": "93ae1183a7759789b03da30dbb3aac52ad4fd591fa5778bbfef4afa67cf956aa"
+        "packages/react-hotkeys/tests/skills/physical-tools/physical-tools.test.tsx": "cfe5e4f5327d6b28daf0ca9eb47f970c84ca939c59f6f513c0686d4bfdfa029c"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
       "outcome": "no-change",
-      "reason": "Benchmark and test changes only. Verified all 189 attempts and 72 matched pairs, React suite, split keycap and adjacent button checks, settings module reload and four guide controls. No public API or shipped guidance change.",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
       "evidence": [
-        "Changed: packages/react-hotkeys/tests/skills/physical-tools/physical-tools.test.tsx at cdadaa2d21d43d85573b20234ae630d77f4a81e2"
+        "Changed: packages/react-hotkeys/tests/skills/physical-tools/physical-tools.test.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
       ]
     },
     "source:packages/react-hotkeys/tests/skills/physical-tools/solution.tsx": {
@@ -32030,6 +32011,558 @@
       "evidence": [
         "packages/ember-hotkeys/src/useHeldKeys.ts",
         "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+      ]
+    },
+    "source:evals/observations.mjs": {
+      "fingerprint": "41db5310e6d3c1a7679a5658dde8a48cb1b493ff0f42dceb0d5c5bfcf6f857c3",
+      "snapshot": {
+        "evals/observations.mjs": "3c4e4c51cc5cfc7f512ea072d4117576d5d9ea3b5dc1c0513f832d76a720f5f8"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: evals/observations.mjs at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:evals/providers.mjs": {
+      "fingerprint": "b2a1ce6c64c79527b601a10e79d17fb26f9075683678dd8e363ef0592a0dc7fd",
+      "snapshot": {
+        "evals/providers.mjs": "178b3d493bdec66a88329556268cc803a93440a98a53318494b8535025e645fa"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only benchmark CLI error reporting, documented configuration selection and completeness checks changed. These do not affect any shipped skill or public API.",
+      "evidence": [
+        "Changed: evals/providers.mjs at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/alternate-play/alternate-play.test.tsx": {
+      "fingerprint": "0de39b20e851760b10235701e2d519393e836622155a79c538e8a5b7dfc85081",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/alternate-play/alternate-play.test.tsx": "10548bfbaedd3b45a0f262fa69bba1b775642f21f4fd67159eee5a6707a74325"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/alternate-play/alternate-play.test.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/alternate-play/fixture.tsx": {
+      "fingerprint": "93b36711421b1727e2ca0a46d538061f9c2ca853f274c18b4d3c34f31a700605",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/alternate-play/fixture.tsx": "e97c4c34f51d17192ce02580eef5021e973abacc0fe2f94cf83508fce272a454"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/alternate-play/fixture.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/alternate-play/solution.tsx": {
+      "fingerprint": "8e93319977f94558ebecfd25a3292bd6e4f0870f54072436476430bf69d03029",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/alternate-play/solution.tsx": "8e76503efbd60706d78c353899af371b3c9ff09c6357f6653b7d254701f5294b"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/alternate-play/solution.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/alternate-play/task.md": {
+      "fingerprint": "7ed8bd73f427708adf6a32e7d998f4cd0613d4fd22f617e97285254d3465f9d6",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/alternate-play/task.md": "d9d9206f913d9c07e21d57a01e276d8440fc2a6795746c5e6cae95b091b87825"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/alternate-play/task.md at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/color-palette/color-palette.test.tsx": {
+      "fingerprint": "4e07989ba9e98433812c037970992f8431a3e03f647a09763ab314ba337905c9",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/color-palette/color-palette.test.tsx": "f28046e8207e758503876f8c4f5bdf4b8de120c8be56f685cb03d29bc933ba63"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/color-palette/color-palette.test.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/color-palette/fixture.tsx": {
+      "fingerprint": "778b1aa0bba4b63c29ae2a7907cfc37d790274be2143c1ff0be3fc199631ed3f",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/color-palette/fixture.tsx": "80f3efc073a5a38ecde291755bab1ed425af4bb568b1a75c845934d5d6f471b5"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/color-palette/fixture.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/color-palette/solution.tsx": {
+      "fingerprint": "e58513e23426e344f91af383c3feeb2e0ebe55747187363a308b33b1b2eaa220",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/color-palette/solution.tsx": "a3df36560dc3f20385704509342b727612b73f24e9dfa693dbe4fcbbbea14aec"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/color-palette/solution.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/color-palette/task.md": {
+      "fingerprint": "2dfb10300e601598fa4375fac3372f94692c477ca6133b81656bf70788b8b0bf",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/color-palette/task.md": "7dcd020979fcc94d556ac39daeca8451649a3e9a88f7e263a47a666c238db91d"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/color-palette/task.md at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/dynamic-toolbar/dynamic-toolbar.test.tsx": {
+      "fingerprint": "da1d06462d0dd52c9e5192f612eb529771ba0eec8ebb46f04a36fd77e4186582",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/dynamic-toolbar/dynamic-toolbar.test.tsx": "51eacdb83a8b0b1490f3bc19ed09f956c816d34eabf1d5132b844449cbb6c1b3"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/dynamic-toolbar/dynamic-toolbar.test.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/dynamic-toolbar/fixture.tsx": {
+      "fingerprint": "377069ce675f27fb620ba482e9127f6ff1a1d7917cceeaae487a528b78107f39",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/dynamic-toolbar/fixture.tsx": "64969bf35c0872bd1822ab972a514ccc2c1e99f0f7d9ff3f71430a345b65cba5"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/dynamic-toolbar/fixture.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/dynamic-toolbar/solution.tsx": {
+      "fingerprint": "1cf0bee566a1714fafde049e8982465bd17ecc0c9b9beb46b3883215ae2c95a9",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/dynamic-toolbar/solution.tsx": "44124867193f3da01851ee6900ede8fb8a0e2833e07a2697cc5839980137d755"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/dynamic-toolbar/solution.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/dynamic-toolbar/task.md": {
+      "fingerprint": "290e2bf6507abb765d57aa552881ec6598739a9248213862ea72ecbe9e94033f",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/dynamic-toolbar/task.md": "cc36da1a672c90392350f9e4d1811b9ead43ddac1e3c502b6d4c0f06c1396db6"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/dynamic-toolbar/task.md at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/international-labels/fixture.tsx": {
+      "fingerprint": "5e6a5988bedfee596744c11061b89d9308602e34418092e592ba415ec3c89964",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/international-labels/fixture.tsx": "fae9f75fa7b2b2c40707cc2b1388c4533ce9abbd67b403748ab60d865123e61b"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/international-labels/fixture.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/international-labels/international-labels.test.tsx": {
+      "fingerprint": "bdb8398ac14dc0b0335562aa38849ece051d3847892c3439faf24fcfa734eab7",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/international-labels/international-labels.test.tsx": "6812eaa8712dfc1aa75065c6f5a9c6da54b4a8c684bbb92c916e96779a77b5e7"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/international-labels/international-labels.test.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/international-labels/solution.tsx": {
+      "fingerprint": "e5daa888e5b3f033f95e48324979a2dfedda41d22f9f8c3c7b9c5f34a1e73520",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/international-labels/solution.tsx": "dd8a09636a310d457e9c2ca661528d2fb52548e5c1041616625cd5453bcd2fa9"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/international-labels/solution.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/international-labels/task.md": {
+      "fingerprint": "aab983ad4a30ae14fff79ef41e71a705f195e4bc934d60e30de3175a5bb2d3d9",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/international-labels/task.md": "9c13b0d1445bc5711a8b8bbbd71ae62e48f6aacd92579a93109af227956c82ed"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/international-labels/task.md at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/listener-migration/fixture.tsx": {
+      "fingerprint": "050cf88e98596dcb9851afd855a388da502f53cc7e17833f9a5ddbde5ced7a42",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/listener-migration/fixture.tsx": "f10bbede464b8d04df78137b7fd3b1707c28914b71b2ec2b8ed09189b7990fc0"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/listener-migration/fixture.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/listener-migration/listener-migration.test.tsx": {
+      "fingerprint": "ebd1e3a1d66912a64cf8978f00e2414276f38c64b3b99a2b8aa6dc063eeabeac",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/listener-migration/listener-migration.test.tsx": "82f7d0602db4d06ea719d54c9562d4f580c2d625683d059d1b0a789feab423be"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/listener-migration/listener-migration.test.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/listener-migration/solution.tsx": {
+      "fingerprint": "cb89928ff9a28c5fb0a882acfe0fea43e0da8155380e3c3e0f64ea5db7e3b8f9",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/listener-migration/solution.tsx": "3eb79484f93d4a630c3f7f7e60441b03324ba9fb2fb02154cd2b15eedf88b891"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/listener-migration/solution.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/listener-migration/task.md": {
+      "fingerprint": "dd7748e6d319de2fc9980668f38f9904b4a2308190414154f17ebfa3a75bb5ff",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/listener-migration/task.md": "831428b3de4f4020118bab2d40a15080f3b63b1202a566a9889de1fb51644ea6"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/listener-migration/task.md at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/message-composer/fixture.tsx": {
+      "fingerprint": "d339912c9d6343dad44f1efe6a0803846d7e9fef6b334acdcb194e4943256150",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/message-composer/fixture.tsx": "709a90d4287ea00682c8d90ad987ae598acd29a2d1de756d76156aed39ef4061"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/message-composer/fixture.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/message-composer/message-composer.test.tsx": {
+      "fingerprint": "ffa632b2c7f05e4804044e7946dd5dae254828fd63c8490d33506301fe22402a",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/message-composer/message-composer.test.tsx": "610168d0c111ec2135ca120eef93edb6e1cac914335c3fdc43cac9e53e7144fe"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/message-composer/message-composer.test.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/message-composer/solution.tsx": {
+      "fingerprint": "519eaddd4e9c8d3fbc520c28419bf6d6020d9606ad7a7055be532aa2dd708b27",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/message-composer/solution.tsx": "7594f114726ed96fac795788049452d92900f13cde73e8ca49e7ebd2dcfa0f49"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/message-composer/solution.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/message-composer/task.md": {
+      "fingerprint": "8b00688a16dd5e02864ba62a254be15dda9bef7fbd33d3ad1195fcb79f6bcc44",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/message-composer/task.md": "289065c8428d59d06860508352eabbd3e52518dd3b73446fb45981bcb22a2f8d"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/message-composer/task.md at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/mounted-cheatsheet/fixture.tsx": {
+      "fingerprint": "8481d6ce8b46262e7c6b98394c22f24477ac457bcfa695f1beb7a24ff654a3ae",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/mounted-cheatsheet/fixture.tsx": "7a46f7d22630853538528f75b4b08ab42cf5bb2c09f1d7186acf1ef3571a9038"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/mounted-cheatsheet/fixture.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/mounted-cheatsheet/mounted-cheatsheet.test.tsx": {
+      "fingerprint": "3e058da6f5a71a4974cb95a8aaa291990682b69d50632fcc189a844183c9b764",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/mounted-cheatsheet/mounted-cheatsheet.test.tsx": "c2e3520e3c3427cf72711e49129ddb59ad4e51f93adebe07265e66eff2f61905"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/mounted-cheatsheet/mounted-cheatsheet.test.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/mounted-cheatsheet/solution.tsx": {
+      "fingerprint": "fd64bdb388e9ae89496ae8b849049f37610e27f2028acab1f406765d5e0b4b7f",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/mounted-cheatsheet/solution.tsx": "bbee62a6ba124b62aef8631f69858065248c838716173652ecca7b7b80ae6313"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/mounted-cheatsheet/solution.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/mounted-cheatsheet/task.md": {
+      "fingerprint": "1e211d5443d37f112f58181be6c363ff4fc06b68ce9e3af94b8a16bd4e71444d",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/mounted-cheatsheet/task.md": "9e29e8170edf1756b79a162f6bbff71655ecd809d9a98a31165e08356eca7f7f"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/mounted-cheatsheet/task.md at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/native-button/fixture.tsx": {
+      "fingerprint": "9bd8bc3b3487ec4a9683a805b4cd246ee7e8a23d50d0a16eb22a769a9c4aa8a8",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/native-button/fixture.tsx": "eab6df01fab9f487223f2bc15e3594070d11ca7a49f095e4422dbfb9d0a6d79b"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/native-button/fixture.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/native-button/native-button.test.tsx": {
+      "fingerprint": "e3fb0c4bfac04f21f0015591add98f37bb46274e10ecf00ff1aa5ddc9d18a06f",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/native-button/native-button.test.tsx": "c6b9e558eaa9d5dc1cc9b02bc1cde1df06247d55f88a9a6ed3863d6f46a892a7"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/native-button/native-button.test.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/native-button/solution.tsx": {
+      "fingerprint": "d9de227d8b1017358d842a236cbb7e81919ac89bde2404813255045f8700323f",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/native-button/solution.tsx": "7e84677fcb3576013c4d1e4a83d7a0224c5f5c89214857a02cfe0ccb9e8c313a"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/native-button/solution.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/native-button/task.md": {
+      "fingerprint": "6dde90d0bbf9f563f924881f5a599427d4778847c17f151d93b240660476e7c5",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/native-button/task.md": "473b0ddb7c361229552989cd44950cb7162ca7c79dea5dd7e9328fa00dd16ed1"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/native-button/task.md at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/native-submit/fixture.tsx": {
+      "fingerprint": "b4300486c822a166407037a17a508f76c753406d9183ba51654c38f7db2cd863",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/native-submit/fixture.tsx": "af8dbf592264c68b5b9a204a5d560c33394908913a936abb7c7ada1b566902a8"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/native-submit/fixture.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/native-submit/native-submit.test.tsx": {
+      "fingerprint": "77d7ba3c61c9f3990f97a725c067f4fcdfa02320fe8bdb7eefb993a4c0d207cc",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/native-submit/native-submit.test.tsx": "ec6ffcbb72637d619e3ef7e79078bbee1c267b70b6254bd62cdf9fc05e211591"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/native-submit/native-submit.test.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/native-submit/solution.tsx": {
+      "fingerprint": "0a98f34f1416b99c960836e7a5e17ad489dad57dd3e351a74539e6640c174645",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/native-submit/solution.tsx": "b1e67a40734bcdfcf1b3a89c45d6301ccded2f72ece050db5dec4030e2e80ad1"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/native-submit/solution.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/native-submit/task.md": {
+      "fingerprint": "2c2983bfb77ea7402e623aa6dccefbf09adfaa6c6cfddaf71e5789cf14157d8e",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/native-submit/task.md": "24ef521ee25668834367ab032bd9e179b2d0d1a3bacfceaea36ae94b8b110750"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/native-submit/task.md at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/platform-redo/fixture.tsx": {
+      "fingerprint": "abec1e9e8c73ace6ea3d4d12164eea86d4da8417d21d8b1078c9211235eed0d2",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/platform-redo/fixture.tsx": "5ea53fa7a909d8514c1eafb8967827639fd0b017958ecf08f836b259f0f09fc2"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/platform-redo/fixture.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/platform-redo/platform-redo.test.tsx": {
+      "fingerprint": "8181cfd3736e52fab7a15f155ee6170e864773e8c60c6fea9bb696d6d5c6a67e",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/platform-redo/platform-redo.test.tsx": "f1898008bcd9ed433755039d9e1d9c74c3359971a04a13a1cda95792e695e694"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/platform-redo/platform-redo.test.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/platform-redo/solution.tsx": {
+      "fingerprint": "6303de753931b438c063c631644083088e4644842d5eeecc260421caff57969a",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/platform-redo/solution.tsx": "3ae1e9809e93638f7f77f9daf382e0b32c6f8586731c7ae65722e386f1922317"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/platform-redo/solution.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/platform-redo/task.md": {
+      "fingerprint": "f9456120cefc771f2a894ef4adb547ee90e483f64750110e8ae1af18cb229ddb",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/platform-redo/task.md": "fe89986d8a059e157c07679fd0663ad15fe281b7954009ca021f9237350e5336"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/platform-redo/task.md at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/structured-binding/fixture.tsx": {
+      "fingerprint": "2ca24ac36157eaefb19df48aebf24cad52cdb3f69bfa25b9fc728c8bfaacbfc2",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/structured-binding/fixture.tsx": "df77d5a7a52a38fb191e94966858f10e7edeac391a65f65b926173d7eeb2b997"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/structured-binding/fixture.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/structured-binding/solution.tsx": {
+      "fingerprint": "8c0c0aa4b8dc43c6aefe3b6f72590a7a9c002be0f3f67c330548ee985c56bd0a",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/structured-binding/solution.tsx": "686e5e1d6b80d940db98822361e731aeb94eaa6899dac2d1f16990687390b6b3"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/structured-binding/solution.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/structured-binding/structured-binding.test.tsx": {
+      "fingerprint": "86b6bf42134276f2842f32690e608dd480e35e0d7eefd27b7568f45b4609e8d6",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/structured-binding/structured-binding.test.tsx": "ecaac5505fa39e3faa6c0da47cd8a342f847fe9f9b74880b02be2640b0a1b714"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/structured-binding/structured-binding.test.tsx at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+      ]
+    },
+    "source:packages/react-hotkeys/tests/skills/structured-binding/task.md": {
+      "fingerprint": "ce268624ca243b2a1f9332d45ad9c15e76ae6f05aca02da6723d6fe0dd5461ec",
+      "snapshot": {
+        "packages/react-hotkeys/tests/skills/structured-binding/task.md": "c241c06efc5220a5f6871a9a58e1852adaf1d7d38d1a431a50365251d6a21ebb"
+      },
+      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
+      "outcome": "no-change",
+      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/tests/skills/structured-binding/task.md at 4da739b83f026594e7a8548dfaeda3a095d0751e"
       ]
     }
   }

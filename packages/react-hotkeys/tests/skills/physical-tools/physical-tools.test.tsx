@@ -29,7 +29,7 @@ exercise(fixture, solution, ({ Tools }) => {
       (keycap) => keycap.textContent,
     ).join(' ')
   expect(label(/Pan/)).toMatch(/w/i)
-  expect(label(/Mask/)).toMatch(/(shift|⇧).*\//i)
+  expect(label(/Mask/)).toMatch(/(shift|⇧).*(?:\/|\bslash\b)/i)
   press('w', 'KeyW')
   press('?', 'Slash', { shiftKey: true })
   expect(pan).not.toHaveBeenCalled()
@@ -40,7 +40,7 @@ exercise(fixture, solution, ({ Tools }) => {
   expect(mask).toHaveBeenCalledTimes(1)
   view.rerender(tools('z', '-'))
   expect(label(/Pan/)).toMatch(/z/i)
-  expect(label(/Mask/)).toMatch(/(shift|⇧).*-/i)
+  expect(label(/Mask/)).toMatch(/(shift|⇧).*(?:-|\bminus\b)/i)
   press('z', 'KeyW', {}, button(/Mask/))
   press('_', 'Slash', { shiftKey: true }, button(/Pan/))
   expect(pan).toHaveBeenCalledTimes(2)

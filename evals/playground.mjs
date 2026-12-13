@@ -1,4 +1,4 @@
-import { execFileSync, spawnSync } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
   cpSync,
@@ -10,17 +10,20 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
+import { providers, generate } from './providers.mjs'
 
 const root = resolve(import.meta.dirname, '..')
 const variant = process.env.HOTKEYS_JSDOC
 if (variant && !['control', 'candidate'].includes(variant))
   throw Error('Unknown JSDoc variant')
-const snapshot = variant
-  ? join(root, '.cache/jsdoc', variant)
-  : join(root, 'packages')
-export const results = variant
-  ? join(root, '.cache/jsdoc/runs', variant)
-  : join(root, '.cache', 'skill-evals')
+const snapshot =
+  process.env.HOTKEYS_EVAL_SNAPSHOT ??
+  (variant ? join(root, '.cache/jsdoc', variant) : join(root, 'packages'))
+export const results =
+  process.env.HOTKEYS_EVAL_RESULTS ??
+  (variant
+    ? join(root, '.cache/jsdoc/runs', variant)
+    : join(root, '.cache', 'skill-evals'))
 const pkg = join(root, 'packages/react-hotkeys')
 const cases = join(pkg, 'tests/skills')
 const read = (file) => readFileSync(file, 'utf8')
@@ -68,8 +71,23 @@ function installOriginal(modules) {
   }
 }
 const baseline = ['keyboard-help', 'editor-shortcuts', 'shortcut-settings']
-export const tasks = [...advanced, ...guides, ...baseline]
+const features = [
+  'platform-redo',
+  'alternate-play',
+  'dynamic-toolbar',
+  'structured-binding',
+  'message-composer',
+  'mounted-cheatsheet',
+  'international-labels',
+  'listener-migration',
+]
+const controls = ['native-submit', 'native-button', 'color-palette']
+export const tasks = [...advanced, ...guides, ...baseline, ...features]
 const adoptionTasks = [
+  'dynamic-toolbar',
+  'message-composer',
+  'mounted-cheatsheet',
+  'listener-migration',
   ...baseline,
   'layout-symbols',
   'shortcut-ticket',
@@ -83,7 +101,9 @@ export const suites = new Map([
   ['usage', tasks],
   ['adoption', adoptionTasks],
   ['advanced', advanced.filter((task) => task !== 'editing-keys')],
-  ['ambiguous', ['editing-keys']],
+  ['editing', ['editing-keys']],
+  ['features', features],
+  ['control', controls],
   ['guides', guides],
 ])
 
@@ -114,7 +134,9 @@ export function prepare(task, arm, mode = 'usage') {
     !arms.includes(arm) ||
     !(mode === 'usage'
       ? tasks.includes(task)
-      : mode === 'adoption' && adoptionTasks.includes(task))
+      : mode === 'control'
+        ? controls.includes(task)
+        : mode === 'adoption' && adoptionTasks.includes(task))
   )
     throw Error('Unknown task, arm or mode')
   if (variant && arm !== 'discovery')
@@ -200,35 +222,14 @@ export function prepare(task, arm, mode = 'usage') {
 }
 
 function run(task, arm, model, trial, mode = 'usage') {
-  if (!['opus', 'sonnet', 'haiku'].includes(model) || !/^\d+$/.test(trial))
-    throw Error('Expected opus, sonnet or haiku and trial number')
+  if (!providers.has(model) || !/^[1-9]\d*$/.test(trial))
+    throw Error('Expected a supported model and positive trial number')
   const { cwd, prompt, guidance } = prepare(task, arm, mode)
   try {
     const dir = join(results, mode, task, model, trial, arm)
     mkdirSync(resolve(dir, '..'), { recursive: true })
     mkdirSync(dir)
-    const id = 'claude-' + model + '-5-5'
-    const args = [
-      '-p',
-      '--model',
-      id,
-      '--effort',
-      'low',
-      '--safe-mode',
-      '--restricted',
-      '--strict-mcp-config',
-      '--no-session-persistence',
-      '--tools',
-      'Read,Grep,Glob',
-      '--output-format',
-      'stream-json',
-      '--verbose',
-    ]
-    if (guidance)
-      args.push(
-        '--append-system-prompt',
-        'Project instructions from AGENTS.md:\n' + read(join(cwd, 'AGENTS.md')),
-      )
+    const [cli, id, effort] = providers.get(model)
     const meta = {
       mode,
       task,
@@ -236,7 +237,7 @@ function run(task, arm, model, trial, mode = 'usage') {
       model: id,
       trial,
       variant,
-      effort: 'low',
+      effort,
       revision: execFileSync('git', ['rev-parse', 'HEAD'], {
         cwd: root,
         encoding: 'utf8',
@@ -246,40 +247,25 @@ function run(task, arm, model, trial, mode = 'usage') {
       conditions: arms,
       original,
 
-      cli: execFileSync('claude', ['--version'], { encoding: 'utf8' }).trim(),
+      cli: execFileSync(cli, ['--version'], { encoding: 'utf8' }).trim(),
     }
     writeFileSync(join(dir, 'prompt.txt'), prompt)
     writeFileSync(join(dir, 'project.json'), read(join(cwd, 'package.json')))
     if (guidance) writeFileSync(join(dir, 'AGENTS.md'), guidance)
     writeFileSync(join(dir, 'run.json'), JSON.stringify(meta, null, 2))
-    const result = spawnSync('claude', args, {
-      cwd,
-      input: prompt,
-      encoding: 'utf8',
-      timeout: 300000,
-      maxBuffer: 16000000,
-    })
-    writeFileSync(join(dir, 'trace.jsonl'), result.stdout || '')
-    if (result.status !== 0)
-      throw result.error ?? Error(result.stderr || result.stdout.slice(-700))
-    const last = JSON.parse(result.stdout.trim().split('\n').at(-1))
-    if (last.type !== 'result' || last.is_error)
-      throw Error(last.result || 'No result')
-    const block = last.result.match(
+    const response = generate(model, { cwd, prompt, guidance }, (name, value) =>
+      writeFileSync(join(dir, name), value),
+    )
+    const block = response.match(
       /\x60{3}(?:tsx|typescript|jsx)?\s*\n([\s\S]*?)\x60{3}/,
     )
-    const code = block?.[1] ?? last.result
+    const code = block?.[1] ?? response
     writeFileSync(
       join(dir, 'note.md'),
-      block ? last.result.replace(block[0], '').trim() : '',
+      block ? response.replace(block[0], '').trim() : '',
     )
     writeFileSync(join(dir, 'fixture.tsx'), code)
-    console.log(
-      dir,
-      last.duration_ms,
-      last.total_cost_usd,
-      Object.keys(last.modelUsage ?? {}),
-    )
+    console.log(dir)
   } finally {
     rmSync(cwd, { recursive: true })
   }

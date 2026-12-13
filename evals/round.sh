@@ -6,7 +6,7 @@ trial=${1:?Supply a new positive trial number}
 [[ "$trial" =~ ^[1-9][0-9]*$ ]] || exit 2
 suite=${2:-advanced}
 mode=usage
-if [[ "$suite" == adoption ]]; then mode=adoption; fi
+if [[ "$suite" == adoption || "$suite" == control ]]; then mode=$suite; fi
 names=$(node --input-type=module -e '
   import { suites } from "./evals/playground.mjs"
   const tasks = suites.get(process.argv[1])
@@ -25,14 +25,15 @@ run_model() {
     order=$((order + 1))
   done
 }
-run_model opus 0 "${3:-}" &
-opus=$!
-run_model sonnet 1 "${3:-}" &
-sonnet=$!
-run_model haiku 2 "${3:-}" &
-haiku=$!
+# Preserve the original three-model default. Opt into additional local CLIs.
+read -r -a models <<< "${HOTKEYS_EVAL_MODELS:-opus sonnet haiku}"
+pids=()
+for i in "${!models[@]}"; do
+  run_model "${models[i]}" "$i" "${3:-}" &
+  pids+=("$!")
+done
 status=0
-for pid in "$opus" "$sonnet" "$haiku"; do
+for pid in "${pids[@]}"; do
   wait "$pid" || status=1
 done
 exit "$status"

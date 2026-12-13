@@ -1,6 +1,8 @@
 # Hotkeys skill playground
 
-See [the four-condition trial](revised.md), [full trial 2](full.md) and the [product ticket pilot](tickets.md). Compare Opus, Sonnet and Haiku 5.5 at low effort. A full trial runs 156 usage sessions and 96 adoption sessions. You can also run smaller usage subsets. The baseline round starts 36 Claude Code sessions. The advanced round starts 60 Claude Code sessions. The guides round starts 48. All use the local account. This consumes model usage. Run from the repository root with the pinned Node version, workspace dependencies and a signed-in Claude Code CLI supporting restricted and safe modes.
+Run 21 explicit React tickets, 12 matching neutral tickets and three negative controls. Each round compares no guidance, release skills, API discovery and the current working tree skills. With all eight configurations, three repetitions cost 3,456 model calls. Each CLI uses the signed-in local account. The default model set remains Opus, Sonnet and Haiku 5.5 at low effort.
+
+Use the pinned Node version and installed workspace dependencies. Start with the [playground tests](playground.test.mjs) and a separate calibration round. Historical [four-condition results](revised.md), [full trial 2](full.md) and the [product ticket pilot](tickets.md) use earlier prompts and graders.
 
 ```sh
 pnpm --filter @tanstack/hotkeys build
@@ -13,20 +15,38 @@ Use a new round number each time. The script rotates which arm runs first on suc
 
 ## What the models see
 
-The default usage mode prepends “Use TanStack Hotkeys for this feature.” to each of the 13 product tickets. The rest of the prompt contains the request, a neutral response format and the starter component. It leaves API selection to the model.
+The default usage mode prepends “Use TanStack Hotkeys for this feature.” to each of the 21 product tickets. The rest of the prompt contains the request, a neutral response format and the starter component. It leaves API selection to the model.
 
-The adoption round uses eight of those tickets without that sentence. Keyboard help tests whether the model reaches for a manual listener on a small task. The editor combines focus, platform and dialog behavior. Settings tests whether the model discovers existing recording and persistence features before building its own. Those three [pilot](tickets.md) scenarios are joined by the terse shortcut ticket, international symbols, console focus, overlay Escape and physical drawing tools. These five can be implemented from the visible starter. We leave tasks that depend on a hidden host catalog, inspector or shortcut stack in usage mode, along with the earlier ambiguous console prompt. Only the no-guidance condition tests discovery without a package hint.
+The adoption round removes that sentence on 12 tickets. It includes an editor with existing shortcuts, a changing toolbar, a composer, a mounted cheat sheet and an old listener to replace. Only the no-guidance arm lacks a package hint. The package is installed everywhere. Native submission, native button activation and a color palette test inappropriate adoption separately. A control passes when the implementation works without importing Hotkeys. The form test dispatches submit directly and does not simulate the browser's implicit submission algorithm.
 
-The settings ticket retains the existing storage key `hotkeys`. Every temporary Studio project has the same React and Hotkeys versions in package.json and local package files. There is no installation task. The agent has Read, Glob and Grep, and returns a single TSX file without compiler feedback.
+The settings ticket retains the existing storage key `hotkeys`. Every temporary Studio project has the same React and Hotkeys versions in package.json and local package files. There is no installation task. The agent returns a single TSX file without compiler feedback. Read and search tools vary by CLI.
 
 - **none** has no project guidance or skill files. The agent can discover the library in package.json or node_modules.
 - **discovery** puts the React API inventory and declaration paths in AGENTS.md. This is an explicit package hint.
 - **current** preserves the released Intent descriptions (core 0.49.0 and React 0.37.0), skills and references at `94d3cfed962a2596cc0595d6622f7a5a5194cbd9`. The API inventory also comes from that commit. It must exist in the local Git history.
 - **revised** uses the working tree's descriptions, skills and references.
 
-Both skill conditions use the installed Intent CLI to generate three mappings in AGENTS.md. Since shell commands are disabled, the runner substitutes a Read path for each `intent load` command. The agent chooses whether to open the skill and its references.
+Both skill conditions use the installed Intent CLI to generate three mappings in AGENTS.md. To support agents without shell access, the runner substitutes a Read path for each `intent load` command. The agent chooses whether to open the skill and its references.
 
-The restricted CLI receives AGENTS.md as project context via the system prompt. This simulates a host that has loaded that file. It measures subsequent skill reads, not automatic project-file discovery or Intent hook execution. Every trial saves the exact prompt, manifest and applicable guidance next to the trace. The original baseline, advanced and guide reports used explicitly named packages and injected skill bodies. The later ticket pilot used neutral prompts. Keep historical results separate.
+## Model configurations
+
+Set `HOTKEYS_EVAL_MODELS` to a space-separated list. Use the same set in each round. For example, to run all configurations after calibration, use a fresh results directory and the following commands.
+
+```sh
+export HOTKEYS_EVAL_MODELS="opus sonnet haiku luna luna-high terra neon kimi"
+export HOTKEYS_EVAL_RESULTS="$PWD/.cache/new-comparison"
+for round in 1 2 3; do
+  for suite in usage adoption control; do
+    bash evals/round.sh "$round" "$suite" || exit 1
+  done
+done
+```
+
+After inspecting the submissions, grade each round with `node evals/grade.mjs "$HOTKEYS_EVAL_RESULTS"/{usage,adoption,control}/*/*/1/*`, replacing 1 with the round number. Run `node evals/summary.mjs usage 1` for each suite and round with the same environment.
+
+The [provider list](providers.mjs) pins the requested IDs. Claude Code uses restricted Read, Glob and Grep. Codex uses read-only execution with search and user config disabled. Antigravity uses sandboxed Gemini 4 Neon Low. OpenCode requests Kimi K3 through GitHub Copilot at the provider default and limits permissions to project reads and search. Keep the CLI accounts, settings, installed builds and working tree fixed. For a frozen snapshot, point `HOTKEYS_EVAL_SNAPSHOT` to a directory with `hotkeys` and `react-hotkeys` subdirectories containing package.json, dist and skills.
+
+Each submission comes from a new temporary project. Claude and Codex receive the generated Intent mapping as instructions. Antigravity and OpenCode receive it before the ticket with a read-only instruction. This simulates an already loaded AGENTS.md. Neither native project-file discovery nor identical system instructions are guaranteed across CLIs. Check returned traces for unintended tools. Compare guidance within each configuration. Only Claude and Antigravity report the selected model directly in their initialization events. Missing output and provider errors have no grade. Archive interrupted attempts outside the results tree and retry only missing cells.
 
 ## Compare the same tickets with and without a library request
 
@@ -41,11 +61,11 @@ node evals/summary.mjs usage 5
 node evals/summary.mjs adoption 5
 ```
 
-The optional trial number on the summary command isolates one round, requires exactly one result per ticket, model and guidance condition, and produces files such as `usage-5-summary.json`. Omitting it pools available trials for that suite, including partial pilots, and rejects mixed sets of conditions. Use a single trial for comparisons.
+The optional trial number on the summary command isolates one round, requires exactly one result per ticket, model and guidance condition, and produces files such as `usage-5-summary.json`. Omitting it pools available trials for that suite, including partial pilots, and rejects mixed sets of conditions. Use a single trial for comparisons. With a trial number, the summary requires all configurations in `HOTKEYS_EVAL_MODELS`. If a provider stops partway through, set that variable to the complete configurations for the comparison and report partial runs separately.
 
 For a follow-up on just the working tree skills, pass the arm to both commands, for example `bash evals/round.sh 6 usage revised` and, after grading, `node evals/summary.mjs usage 6 revised`. Use a separate trial number when skill bodies change. Results from a follow-up are exploratory because the preceding trial informed the changes.
 
-Each mode has its own result directory. In both modes, `functionalPass` requires type checking and behavior. In usage mode, `pass` also requires a Hotkeys import retained after TypeScript removes unused and type-only imports. In adoption mode, manual solutions can pass and `usedHotkeys` measures adoption independently. A retained import alone cannot show whether the library handles the shortcut. Review mixed solutions for incidental use such as formatting only.
+Each mode has its own result directory. In all modes, `functionalPass` requires type checking and behavior. In usage mode, `pass` also requires a Hotkeys import retained after TypeScript removes unused and type-only imports. In adoption mode, manual solutions can pass and `usedHotkeys` measures adoption independently. A retained import alone cannot show whether the library handles the shortcut. Review mixed solutions for incidental use such as formatting only.
 
 ## Review and grade
 
@@ -88,7 +108,7 @@ See the [first comparison](advanced.md). The prompts adapt Studio's shared refre
 - [Layout symbols](../packages/react-hotkeys/tests/skills/layout-symbols/task.md) and the [short ticket](../packages/react-hotkeys/tests/skills/shortcut-ticket/task.md) share a starter. The international request requires the typed question mark. The ambiguous short ticket accepts a consistent character or physical binding with the corresponding label.
 - Review note.md and fixture.tsx separately. For global character keys, distinguish an actionable recommendation, an existing setting wired up, a new UI control, and silence. Do not reward unsolicited settings UI or treat advice as proof of conformance.
 
-The default summary covers the harder round. Use `node evals/summary.mjs ambiguous` for the original grid prompt and `node evals/summary.mjs baseline` for the three baseline tickets. Run them with `bash evals/round.sh 5 baseline` or run the original grid case with `bash evals/round.sh 5 ambiguous`. The [earlier two-condition pilot](baseline.md) used the old prompts. Keep the arms of each task on the same revision and prompt. Do not pool different prompts or revisions as repetitions.
+The default summary covers the harder round. Use `node evals/summary.mjs editing` for the page-wide grid prompt and `node evals/summary.mjs baseline` for the three baseline tickets. Run them with `bash evals/round.sh 5 baseline` or run the original grid case with `bash evals/round.sh 5 ambiguous`. The [earlier two-condition pilot](baseline.md) used the old prompts. Keep the arms of each task on the same revision and prompt. Do not pool different prompts or revisions as repetitions.
 
 ## Earlier cases
 
@@ -114,3 +134,11 @@ node evals/grade.mjs .cache/jsdoc/runs/{control,candidate}/usage/console-focus/s
 ```
 
 After a full suite, run `HOTKEYS_JSDOC=candidate node evals/summary.mjs usage 1 discovery` for each variant, suite and trial. Compare prompt and guidance hashes across pairs. The summary distinguishes successful declaration reads from specific passages returned by Read or Grep. The fragments in `signals.mjs` identify this revision only. Update them for future wording and check that they never match the control. Tool output can show that an agent had access to a sentence. It cannot tell us how much weight the agent gave it.
+
+## Separate implementation quality from API choices
+
+[Observations](observations.mjs) track evidence of using the relevant APIs for the eight feature tickets. These signals cover a platform object, alternates, bulk registration, raw objects, scoped sending and undo, mounted registrations, display and ARIA hooks, and migration away from listeners. Check shared options separately. Alias resolution is limited to direct imports and simple local variables. A different valid design can pass behavior even when this signal is absent.
+
+Grade required control behavior in the tests. Review optional accessibility suggestions in the developer note separately from code that adds persistence or character-key settings. A flag is a review candidate, never an automatic failure. Track redundant input overrides independently of whether the action works. For native controls review manual handlers as well as imports.
+
+Read evidence includes manifests, individual skills, reference names, declaration files and JSDoc snippets. Codex file reads are inferred from successful commands. Antigravity omits file contents, so its JSDoc exposure is unknown. Read evidence does not prove attribution. Token and cost accounting differ by provider. Treat missing costs as unknown. Compare elapsed time only at similar concurrency.
