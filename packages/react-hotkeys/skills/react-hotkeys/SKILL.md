@@ -64,7 +64,11 @@ export function SaveButton({ save }: { save: () => void }) {
   useHotkey(binding, save)
 
   return (
-    <button type="button" onClick={save} aria-keyshortcuts={formatForAria(binding)}>
+    <button
+      type="button"
+      onClick={save}
+      aria-keyshortcuts={formatForAria(binding)}
+    >
       Save <kbd>{formatForDisplay(binding)}</kbd>
     </button>
   )
