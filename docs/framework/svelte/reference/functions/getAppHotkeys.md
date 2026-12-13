@@ -11,8 +11,8 @@ function getAppHotkeys(): SvelteAppHotkeys;
 
 Defined in: [packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts:45](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts#L45)
 
-Returns reactive access to the effective app hotkeys from `HotkeysProvider`,
-typed by `Register`.
+Read `.current` inside a getter to follow changes to the user's bindings.
+Requires a `HotkeysProvider` with an `appHotkeys` catalog.
 
 ## Returns
 

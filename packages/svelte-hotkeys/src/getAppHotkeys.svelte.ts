@@ -31,8 +31,8 @@ export interface SvelteAppHotkeys {
 }
 
 /**
- * Returns reactive access to the effective app hotkeys from `HotkeysProvider`,
- * typed by `Register`.
+ * Read `.current` inside a getter to follow changes to the user's bindings.
+ * Requires a `HotkeysProvider` with an `appHotkeys` catalog.
  *
  * @example
  * ```svelte
@@ -58,9 +58,9 @@ export interface SvelteAppHotkeyList {
 }
 
 /**
- * Lists every app hotkey with its live status, for cheat sheets and settings
- * screens. App hotkeys whose components have not mounted are `'inactive'`;
- * those without a hotkey are `'unbound'`.
+ * Lists the catalog in declaration order. Read `.current` reactively for rows
+ * with `appHotkey` and `status`. A shortcut without a binding is `unbound`. A
+ * bound shortcut with no registration is `inactive`.
  */
 export function getAppHotkeyList(): SvelteAppHotkeyList {
   const { store, subscribe } = requireStore('getAppHotkeyList')
@@ -79,9 +79,9 @@ export interface SvelteCustomHotkeys extends CustomHotkeyActions {
 }
 
 /**
- * Reads and changes the user's custom hotkeys. Changes apply to every
- * registered app hotkey immediately and are passed to the provider's
- * `onCustomHotkeysChange`, ready to save.
+ * Read and update saved overrides. Pass the recorder's `context` to
+ * `findConflicts` and `setCustomHotkey`. Save the complete
+ * `onCustomHotkeysChange` snapshot so resets persist.
  */
 export function getCustomHotkeys(): SvelteCustomHotkeys {
   const { store, subscribe } = requireStore('getCustomHotkeys')

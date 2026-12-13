@@ -17,13 +17,15 @@ function HotkeysProvider(__namedParameters): ElementDescriptor<{
 }>;
 ```
 
-Defined in: [HotkeysProvider.ts:104](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/HotkeysProvider.ts#L104)
+Defined in: [HotkeysProvider.ts:106](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/HotkeysProvider.ts#L106)
 
 Sets defaults, app hotkeys, and custom hotkeys for descendant components.
 
 Nest providers to create hotkey scopes. A nested provider inherits app
 hotkeys and merges default options. With `scope`, its hotkeys fire only
-while it is mounted and enabled; with `exclusive`, only its hotkeys fire.
+while it is mounted and enabled. An `exclusive` scope suspends other scopes
+except nested scopes and those listed in `allow`. Give stacked dialogs
+distinct scope names.
 
 ## Parameters
 

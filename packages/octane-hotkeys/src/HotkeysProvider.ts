@@ -99,7 +99,9 @@ export function useDefaultHotkeysOptions(): DefaultHotkeysOptions {
  *
  * Nest providers to create hotkey scopes. A nested provider inherits app
  * hotkeys and merges default options. With `scope`, its hotkeys fire only
- * while it is mounted and enabled; with `exclusive`, only its hotkeys fire.
+ * while it is mounted and enabled. An `exclusive` scope suspends other scopes
+ * except nested scopes and those listed in `allow`. Give stacked dialogs
+ * distinct scope names.
  */
 export function HotkeysProvider({
   children,

@@ -13,7 +13,7 @@ metadata:
   type: framework
   framework: solid
   library: '@tanstack/solid-hotkeys'
-  library_version: '0.33.0'
+  library_version: '0.36.0'
 sources:
   - src/createHotkey.ts
   - src/createHotkeys.ts
@@ -27,11 +27,25 @@ requires:
 
 # TanStack Hotkeys in Solid
 
-Before starting, load `@tanstack/hotkeys#hotkeys-core` (`npx @tanstack/intent@latest load @tanstack/hotkeys#hotkeys-core`) for direct-usage guidance, defaults (`preventDefault`, `stopPropagation`, `ignoreInputs`), valid hotkey rules, scopes, and testing.
+## API discovery
+
+Find the public export in `node_modules/@tanstack/solid-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `createHotkey.d.ts`.
+
+No provider is required for basic registration. Returned state (including recorder fields) is reactive accessors.
+
+- **Registration:** `createHotkey`, `createHotkeys` (accept accessors for changing hotkeys, definitions, and options), `defineHotkey` (type-checks standalone items for `createHotkeys`).
+- **Providers & context:** `<HotkeysProvider>` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys`, `appHotkeys`), `useHotkeysContext`, `useDefaultHotkeysOptions`.
+- **Display & layout:** `createFormatForDisplay`, `createFormatForAria`, `createKeyboardLayout` (prefer these primitives over the deprecated plain `formatForDisplay`/`formatForAria` exports in components).
+- **App catalog & recording:** `useAppHotkeys`, `createAppHotkeyList`, `useCustomHotkeys`, `createHotkeyRecorder`.
+- **Live inspection & key state:** `createHotkeyRegistrations`, `createHotkeyScopesState`, `createHotkeyHint`, `createKeyHold`, `createKeyLockState` (use for Caps/Num/Scroll Lock instead of `createKeyHold`), `createHeldKeys`, `createHeldKeyCodes`.
+
+Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
+
+## Shortcut registration
 
 This adapter targets Solid 2 (`solid-js` 2 with `@solidjs/web`): use two-function `createEffect`, `onSettled` instead of `onMount`, `<Context value>`, and lowercase HTML attributes such as `tabindex`. Solid 1 apps use `@tanstack/solid-hotkeys@0.25`.
 
-Prefer calling the Solid primitives directly in the component that owns each action for the best TypeScript inference and type safety. Import everything (including core helpers like `defineAppHotkeys` and `matchesKeyboardEvent`) from `@tanstack/solid-hotkeys`.
+Prefer calling the Solid primitives directly in the component that owns each action. Import everything (including core helpers like `defineAppHotkeys` and `matchesKeyboardEvent`) from `@tanstack/solid-hotkeys`.
 
 ```tsx
 import { createHotkey } from '@tanstack/solid-hotkeys'
@@ -56,17 +70,7 @@ export function Editor() {
 }
 ```
 
-## Solid API
-
-No provider is required for basic registration. Returned state (including recorder fields) is reactive accessors.
-
-- **Registration:** `createHotkey`, `createHotkeys` (accept accessors for changing hotkeys, definitions, and options), `defineHotkey` (type-checks standalone items for `createHotkeys`).
-- **Providers & context:** `<HotkeysProvider>` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys`, `appHotkeys`), `useHotkeysContext`, `useDefaultHotkeysOptions`.
-- **Display & layout:** `createFormatForDisplay`, `createFormatForAria`, `createKeyboardLayout` (prefer these primitives over the deprecated plain `formatForDisplay`/`formatForAria` exports in components).
-- **App catalog & recording:** `useAppHotkeys`, `createAppHotkeyList`, `useCustomHotkeys`, `createHotkeyRecorder`.
-- **Live inspection & key state:** `createHotkeyRegistrations`, `createHotkeyScopesState`, `createHotkeyHint`, `createKeyHold`, `createKeyLockState` (use for Caps/Num/Scroll Lock instead of `createKeyHold`), `createHeldKeys`, `createHeldKeyCodes`.
-
-## Solid-specific pitfalls
+## Reactive options, element targets and providers
 
 - **Pass reactive options as an accessor.** `{ enabled: isDirty() }` is read once during setup and never tracks signal changes. Pass `() => ({ enabled: isDirty() })`. Hotkeys and `createHotkeys` definitions also accept accessors.
 - **Keep element targets in a signal.** A plain `let el` variable is `undefined` during setup and never tracked, so the hotkey waits and never registers. Use `const [el, setEl] = createSignal<HTMLElement | null>(null)` with `ref={setEl}` and `() => ({ target: el() })`.
@@ -77,9 +81,8 @@ No provider is required for basic registration. Returned state (including record
 - **UI libraries that call `preventDefault()`.** If using Ark UI, set `<HotkeysProvider defaultOptions={{ hotkey: { ignoreDefaultPrevented: true } }}>`. (Kobalte and Corvu handle `Escape` via automatic overlay detection.)
 - **Tests and SSR platform.** Set `<HotkeysProvider defaultOptions={{ platform: 'mac' }}>` in tests (or `detectPlatform(userAgent)` in SSR layouts, since Solid keeps server-rendered labels after hydration).
 
-## Further references and API discovery
+## App hotkeys, guides and devtools
 
 - App hotkeys, cheat sheets, command palettes, and user rebinding in Solid -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Solid](references/app-hotkeys.md).
-- Exact signatures and option types -> `node_modules/@tanstack/solid-hotkeys/dist/*.d.ts`.
 - Guides -> `https://tanstack.com/hotkeys/latest/docs/framework/solid/guides/<page>.md` (`hotkeys`, `hotkeys-provider-and-scopes`, `app-hotkeys`, `choosing-valid-hotkeys`).
 - Devtools -> `hotkeysDevtoolsPlugin()` from `@tanstack/solid-hotkeys-devtools` in `@tanstack/solid-devtools`.

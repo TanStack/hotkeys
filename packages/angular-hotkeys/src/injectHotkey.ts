@@ -66,6 +66,10 @@ export type InjectAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
  * `undefined`, `null`, or `''` registers nothing, for an optional shortcut
  * such as `() => this.shortcut()`; when it changes to a hotkey, it registers.
  *
+ * Bind the intended character, such as `?` for Help. Use physical codes only
+ * for fixed key positions. Call in an injection context. Pass the `viewChild`
+ * signal as `target` for a view that mounts later.
+ *
  * @example
  * ```ts
  * @Component({ ... })

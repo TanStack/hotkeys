@@ -14,7 +14,7 @@ metadata:
   type: framework
   framework: octane
   library: '@tanstack/octane-hotkeys'
-  library_version: '0.22.0'
+  library_version: '0.25.0'
 sources:
   - src/useHotkey.ts
   - src/useHotkeys.ts
@@ -28,9 +28,23 @@ requires:
 
 # TanStack Hotkeys in Octane
 
-Before starting, load `@tanstack/hotkeys#hotkeys-core` (`npx @tanstack/intent@latest load @tanstack/hotkeys#hotkeys-core`) for direct-usage guidance, defaults (`preventDefault`, `stopPropagation`, `ignoreInputs`), valid hotkey rules, scopes, and testing.
+## API discovery
 
-Requires Octane 0.12+ with hooks called inside compiler-enabled `.tsrx` components. Prefer calling the hooks directly in the component that owns each action for the best TypeScript inference and type safety. Import everything (including core helpers like `defineAppHotkeys` and `matchesKeyboardEvent`) from `@tanstack/octane-hotkeys`.
+Find the public export in `node_modules/@tanstack/octane-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `useHotkey.d.ts`.
+
+No provider is required for basic registration.
+
+- **Registration:** `useHotkey`, `useHotkeys`, `defineHotkey` (type-checks standalone items for `useHotkeys`).
+- **Providers & context:** `<HotkeysProvider>` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys`, `appHotkeys`), `useHotkeysContext`, `useDefaultHotkeysOptions`.
+- **Display & layout:** `useFormatForDisplay`, `useFormatForAria`, `useKeyboardLayout` (prefer these hooks over the deprecated plain `formatForDisplay`/`formatForAria` exports in components).
+- **App catalog & recording:** `useAppHotkeys`, `useAppHotkeyList`, `useCustomHotkeys`, `useHotkeyRecorder`.
+- **Live inspection & key state:** `useHotkeyRegistrations`, `useHotkeyScopesState`, `useHotkeyHint`, `useKeyHold`, `useKeyLockState` (use for Caps/Num/Scroll Lock instead of `useKeyHold`), `useHeldKeys`, `useHeldKeyCodes`.
+
+Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
+
+## Shortcut registration
+
+Requires Octane 0.12+ with hooks called inside compiler-enabled `.tsrx` components. Prefer calling the hooks directly in the component that owns each action. Import everything (including core helpers like `defineAppHotkeys` and `matchesKeyboardEvent`) from `@tanstack/octane-hotkeys`.
 
 ```tsrx
 import { useState } from 'octane'
@@ -49,17 +63,7 @@ export function Panel({ onSave }: { onSave: () => void }) @{
 }
 ```
 
-## Octane API
-
-No provider is required for basic registration.
-
-- **Registration:** `useHotkey`, `useHotkeys`, `defineHotkey` (type-checks standalone items for `useHotkeys`).
-- **Providers & context:** `<HotkeysProvider>` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys`, `appHotkeys`), `useHotkeysContext`, `useDefaultHotkeysOptions`.
-- **Display & layout:** `useFormatForDisplay`, `useFormatForAria`, `useKeyboardLayout` (prefer these hooks over the deprecated plain `formatForDisplay`/`formatForAria` exports in components).
-- **App catalog & recording:** `useAppHotkeys`, `useAppHotkeyList`, `useCustomHotkeys`, `useHotkeyRecorder`.
-- **Live inspection & key state:** `useHotkeyRegistrations`, `useHotkeyScopesState`, `useHotkeyHint`, `useKeyHold`, `useKeyLockState` (use for Caps/Num/Scroll Lock instead of `useKeyHold`), `useHeldKeys`, `useHeldKeyCodes`.
-
-## Octane-specific pitfalls
+## Hook call sites, refs and providers
 
 - **Use callback-ref state for elements that mount later.** Ref objects (`useRef`) work for elements always rendered by the component, but `ref.current` is read only after that component renders, missing elements shown later by child state. Use `const [el, setEl] = useState<HTMLElement | null>(null)` with `ref={setEl}` and `target: el`.
 - **Register dialog hotkeys in a child of `<HotkeysProvider>`.** Hooks read the nearest provider above their component, so a dialog rendering `<HotkeysProvider scope={...} exclusive>` must register `Escape` in a child component and give each dialog a unique scope such as `` `dialog-${useId()}` ``.
@@ -68,8 +72,7 @@ No provider is required for basic registration.
 - **Custom hooks in plain `.ts`/`.js` files must opt into the Octane compiler.** Files the compiler skips share one hook slot per component across calls, so only the last `useHotkey` runs. Import a runtime value from `octane` (not type-only) or add `/** @jsxImportSource octane */` at the top of the file (`.tsrx` and `.tsx` files are handled automatically).
 - **Tests and SSR platform.** Set `<HotkeysProvider defaultOptions={{ platform: 'mac' }}>` in tests (or `detectPlatform(userAgent)` in SSR layouts) so hotkeys, labels, recorders, and app hotkey conflict checks share one platform.
 
-## Further references and API discovery
+## App hotkeys and guides
 
 - App hotkeys, cheat sheets, command palettes, and user rebinding in Octane -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Octane](references/app-hotkeys.md).
-- Exact signatures and option types -> `node_modules/@tanstack/octane-hotkeys/dist/*.d.ts`.
 - Guides -> `https://tanstack.com/hotkeys/latest/docs/framework/octane/guides/<page>.md` (`hotkeys`, `hotkeys-provider-and-scopes`, `app-hotkeys`, `choosing-valid-hotkeys`).

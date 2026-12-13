@@ -5,7 +5,11 @@
   "ignoreDependencies": ["@faker-js/faker"],
   "ignoreWorkspaces": ["examples/**", "e2e/adapters/apps/**"],
   "workspaces": {
+    ".": {
+      "entry": ["evals/{check-guides,grade,summary}.mjs"]
+    },
     "packages/react-hotkeys": {
+      "entry": ["tests/skills/overlay-escape/{fixture,solution}.tsx"],
       "ignore": []
     },
     "packages/ember-hotkeys": {
@@ -29,6 +33,7 @@
       "ignore": ["tests/custom-hooks/**"]
     },
     "e2e": {
+      "entry": ["scripts/grade-overlay.ts"],
       "ignore": ["adapters/shared/**", "ember-compat/**"]
     }
   }

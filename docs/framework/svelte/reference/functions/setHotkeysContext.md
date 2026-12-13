@@ -9,15 +9,15 @@ title: setHotkeysContext
 function setHotkeysContext(options?): HotkeysContextValue<HotkeysProviderOptions>;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/HotkeysCtx.ts:108](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/HotkeysCtx.ts#L108)
+Defined in: [packages/svelte-hotkeys/src/HotkeysCtx.ts:110](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/HotkeysCtx.ts#L110)
 
 Sets the hotkeys context for descendants. `HotkeysProvider` calls this; call
 it directly in a component's script instead of rendering the provider.
 
 Nest contexts to create hotkey scopes. A nested context inherits app
 hotkeys and merges default options. With `scope`, its hotkeys fire only
-while the component is mounted and enabled; with `exclusive`, only its
-hotkeys fire.
+while the component is mounted and enabled. An `exclusive` scope suspends
+other scopes except nested scopes and those listed in `allow`.
 
 ## Parameters
 

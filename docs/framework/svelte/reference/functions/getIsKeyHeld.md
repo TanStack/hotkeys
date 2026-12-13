@@ -9,12 +9,10 @@ title: getIsKeyHeld
 function getIsKeyHeld(key): SvelteHeldKeyState;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/getIsKeyHeld.svelte.ts:64](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/getIsKeyHeld.svelte.ts#L64)
+Defined in: [packages/svelte-hotkeys/src/getIsKeyHeld.svelte.ts:62](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/getIsKeyHeld.svelte.ts#L62)
 
-Svelte function that returns reactive access to whether a specific key is currently being held.
-
-This function uses the global KeyStateTracker and updates whenever keys are pressed
-or released.
+Read `.held` reactively to check whether the key is down. For the toggled
+state of Caps Lock, use `getKeyLockState`.
 
 ## Parameters
 

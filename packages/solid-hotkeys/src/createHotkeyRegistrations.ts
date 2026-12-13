@@ -5,10 +5,10 @@ import { useSelector } from './_useSelector'
 import type { HotkeyRegistrationView } from '@tanstack/hotkeys'
 
 /**
- * Solid primitive that reactively reads every hotkey registration, chords and
- * sequences, from the singleton HotkeyManager. Narrow each view with `kind`.
- *
- * This primitive does NOT require the HotkeysProvider.
+ * Returns an accessor for mounted registrations without requiring a provider.
+ * Check `status` for disabled or suspended shortcuts. Use
+ * `createAppHotkeyList` to include actions on unmounted pages. Narrow each
+ * view by `kind`.
  *
  * @returns An accessor for all registrations, without callbacks
  *

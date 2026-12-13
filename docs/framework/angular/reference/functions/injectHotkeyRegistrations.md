@@ -9,13 +9,12 @@ title: injectHotkeyRegistrations
 function injectHotkeyRegistrations(): Signal<HotkeyRegistrationView[]>;
 ```
 
-Defined in: [injectHotkeyRegistrations.ts:30](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkeyRegistrations.ts#L30)
+Defined in: [injectHotkeyRegistrations.ts:29](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkeyRegistrations.ts#L29)
 
-Angular inject-based API that reactively reads every hotkey registration,
-chords and sequences, from the singleton HotkeyManager. Narrow each view
-with `kind`.
-
-This does NOT require `provideHotkeys`.
+Returns a signal of mounted registrations without requiring a provider.
+Check `status` for disabled or suspended shortcuts. Use
+`injectAppHotkeyList` to include actions on unmounted pages. Narrow each
+view by `kind`.
 
 ## Returns
 

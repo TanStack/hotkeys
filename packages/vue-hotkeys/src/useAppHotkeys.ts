@@ -44,9 +44,9 @@ export function useAppHotkeys(): ComputedRef<RegisteredAppHotkeys> {
 }
 
 /**
- * Lists every app hotkey with its live status, in declaration order, for
- * cheat sheets and settings screens. App hotkeys whose components have not
- * mounted are `'inactive'`; those without a hotkey are `'unbound'`.
+ * Lists the catalog in declaration order. Read the computed ref's `.value`
+ * for rows with `appHotkey` and `status`. A shortcut without a binding is
+ * `unbound`. A bound shortcut with no registration is `inactive`.
  */
 export function useAppHotkeyList(): ComputedRef<
   Array<RegisteredAppHotkeyListItem>
@@ -66,9 +66,9 @@ export interface UseCustomHotkeysResult extends CustomHotkeyActions {
 }
 
 /**
- * Reads and changes the user's custom hotkeys. Changes apply to every
- * registered app hotkey immediately and are emitted by the provider as
- * `custom-hotkeys-change`, ready to save.
+ * Read and update saved overrides. Pass the recorder's `context` to
+ * `findConflicts` and `setCustomHotkey`. Save the complete
+ * `custom-hotkeys-change` event payload so resets persist.
  */
 export function useCustomHotkeys(): UseCustomHotkeysResult {
   const { store, state } = useRequiredStore('useCustomHotkeys')

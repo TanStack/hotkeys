@@ -7,7 +7,7 @@ title: KeyHoldController
 
 Defined in: [controllers/key-hold.ts:47](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/key-hold.ts#L47)
 
-A Lit ReactiveController that tracks whether a specific key is currently held.
+Track whether a key is held. Use `KeyLockStateController` to check whether Caps Lock is on.
 
 Subscribes to the global KeyStateTracker and triggers host updates
 when the held state of the specified key changes. Pass a getter to track a

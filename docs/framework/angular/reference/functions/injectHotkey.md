@@ -13,7 +13,7 @@ function injectHotkey<T>(
 ): void;
 ```
 
-Defined in: [injectHotkey.ts:81](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkey.ts#L81)
+Defined in: [injectHotkey.ts:85](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkey.ts#L85)
 
 Angular inject-based API for registering a hotkey: a chord such as
 `'Mod+S'`, a sequence such as `['G', 'G']`, or an app hotkey from
@@ -25,6 +25,10 @@ from `provideHotkeys` (including the user's custom hotkey) and its declared
 meta and options, and registers nothing while unbound. A hotkey of
 `undefined`, `null`, or `''` registers nothing, for an optional shortcut
 such as `() => this.shortcut()`; when it changes to a hotkey, it registers.
+
+Bind the intended character, such as `?` for Help. Use physical codes only
+for fixed key positions. Call in an injection context. Pass the `viewChild`
+signal as `target` for a view that mounts later.
 
 ## Type Parameters
 

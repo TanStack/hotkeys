@@ -9,9 +9,10 @@ title: useAppHotkeys
 function useAppHotkeys(owner): EmberHotkeyState<Readonly<Record<string, AppHotkey<string, AppHotkeyBinding>>>>;
 ```
 
-Defined in: [packages/ember-hotkeys/src/useAppHotkeys.ts:24](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useAppHotkeys.ts#L24)
+Defined in: [packages/ember-hotkeys/src/useAppHotkeys.ts:27](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useAppHotkeys.ts#L27)
 
-Reads the effective app hotkeys from `provideAppHotkeys`, typed by `Register`.
+Read the effective catalog through `.value` after `provideAppHotkeys`. Use
+a getter for dotted IDs so templates follow rebinding.
 
 ## Parameters
 

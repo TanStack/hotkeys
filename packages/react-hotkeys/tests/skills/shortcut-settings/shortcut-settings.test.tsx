@@ -1,5 +1,7 @@
 // @vitest-environment happy-dom
-import { describe, expect, it } from 'vitest'
+import React from 'react'
+import { describe, expect, it, vi } from 'vitest'
+import { formatForDisplay, useAppHotkeyList } from '../../../src'
 import * as fixture from './fixture'
 import { gradeSettings } from './grade'
 import * as fullListStorage from './mistakes/full-list-storage'
@@ -9,37 +11,68 @@ import * as solution from './solution'
 import type { SettingsModule } from './grade'
 
 describe('skill task: shortcut settings', () => {
-  it('accepts the expected solution', () => {
-    expect(gradeSettings(solution)).toEqual([])
+  it('accepts the expected solution', async () => {
+    expect(await gradeSettings(solution)).toEqual([])
   })
 
-  it('rejects the starting fixture', () => {
-    expect(gradeSettings(fixture)).toContain("Command+S didn't save")
+  it('separates shortcut labels from adjacent Change buttons', async () => {
+    function CheatSheet() {
+      const items = useAppHotkeyList()
+      return (
+        <ul aria-label="Keyboard shortcuts">
+          {items.map(({ appHotkey }) => (
+            <li key={appHotkey.id}>
+              <span>
+                {appHotkey.meta?.name}:{' '}
+                {appHotkey.hotkey && formatForDisplay(appHotkey.hotkey)}
+              </span>
+              <button>Change</button>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    expect(await gradeSettings({ ...solution, CheatSheet })).toEqual([])
   })
 
-  it('rejects a cheat sheet built from registrations', () => {
-    expect(gradeSettings(registrationsCheatSheet)).toContain(
+  it('rejects the starting fixture', async () => {
+    expect(await gradeSettings(fixture)).toContain("Command+S didn't save")
+  })
+
+  it('rejects a cheat sheet built from registrations', async () => {
+    expect(await gradeSettings(registrationsCheatSheet)).toContain(
       "The cheat sheet is missing Print report (⌘ P) while the reports page isn't open",
     )
   })
 
-  it('rejects registering the hotkey value', () => {
-    expect(gradeSettings(hotkeyValue)).toContain(
+  it('rejects registering the hotkey value', async () => {
+    expect(await gradeSettings(hotkeyValue)).toContain(
       "The recorded shortcut Command+E didn't save",
     )
   })
 
-  it('rejects saving every effective hotkey', () => {
+  it('rejects saving every effective hotkey', async () => {
     expect(
-      gradeSettings(fullListStorage).some((failure) =>
+      (await gradeSettings(fullListStorage)).some((failure) =>
         failure.startsWith('Saved data should hold only the changed shortcut'),
       ),
     ).toBe(true)
   })
 
   const submission = process.env.HOTKEYS_SKILL_SUBMISSION
-  it.runIf(submission)('grades the submission', async () => {
-    const app = (await import(/* @vite-ignore */ submission!)) as SettingsModule
-    expect(gradeSettings(app)).toEqual([])
+  it.runIf(submission)('grades the submission', async ({ onTestFinished }) => {
+    // A manual handler may determine the platform at module initialization.
+    const platform = vi
+      .spyOn(navigator, 'platform', 'get')
+      .mockReturnValue('MacIntel')
+    onTestFinished(() => platform.mockRestore())
+    const load = () =>
+      import(/* @vite-ignore */ submission!) as Promise<SettingsModule>
+    expect(
+      await gradeSettings(await load(), () => {
+        vi.resetModules()
+        return load()
+      }),
+    ).toEqual([])
   })
 })

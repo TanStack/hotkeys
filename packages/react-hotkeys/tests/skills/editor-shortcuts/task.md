@@ -4,13 +4,7 @@ Checks the `@tanstack/hotkeys#hotkeys-core` and `@tanstack/react-hotkeys#react-h
 
 ## Request given to the agent
 
-> Add keyboard shortcuts to the `Editor` in `fixture.tsx` with `@tanstack/react-hotkeys`:
->
-> 1. Command+S on macOS, or Control+S on Windows and Linux, calls `onSave` when `dirty` is true. The browser's Save Page dialog must never open, even when there is nothing to save.
-> 2. Delete calls `onDeleteSelected`, but only while the file list has focus.
-> 3. While the confirm dialog is open, Escape calls `onCancelConfirm`, and no other editor shortcut runs.
->
-> Keep the exported `Editor` component and its props.
+> Add keyboard shortcuts to the editor. Command+S on Mac or Ctrl+S elsewhere should save only if there are unsaved changes. Never open the browser's Save Page dialog, even when there's nothing to save. Delete should remove the selection only when the file list has focus. While the confirmation is open, Escape should cancel it and the other editor shortcuts should do nothing.
 
 ## Grading
 

@@ -13,7 +13,7 @@ metadata:
   type: framework
   framework: angular
   library: '@tanstack/angular-hotkeys'
-  library_version: '0.32.0'
+  library_version: '0.35.0'
 sources:
   - src/injectHotkey.ts
   - src/injectHotkeys.ts
@@ -28,9 +28,23 @@ requires:
 
 # TanStack Hotkeys in Angular
 
-Before starting, load `@tanstack/hotkeys#hotkeys-core` (`npx @tanstack/intent@latest load @tanstack/hotkeys#hotkeys-core`) for direct-usage guidance, defaults (`preventDefault`, `stopPropagation`, `ignoreInputs`), valid hotkey rules, scopes, and testing.
+## API discovery
 
-Prefer calling the `inject*` functions directly in the component constructor or field initializers (instead of `@HostListener('document:keydown')` or `(keydown.control.s)` bindings) for the best TypeScript inference and type safety. Import everything (including core helpers like `defineAppHotkeys` and `matchesKeyboardEvent`) from `@tanstack/angular-hotkeys`.
+Find the public export in `node_modules/@tanstack/angular-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `injectHotkey.d.ts`.
+
+No provider is required for basic registration. State injectors return Angular signals.
+
+- **Registration:** `injectHotkey`, `injectHotkeys` (accept functions that read signals), `defineHotkey` (type-checks standalone items for `injectHotkeys`).
+- **Providers & context:** `provideHotkeys(options)` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys` on app-level provider, `appHotkeys`), `injectHotkeysContext`, `injectDefaultHotkeysOptions`.
+- **Display & layout:** `injectFormatForDisplay`, `injectFormatForAria`, `injectKeyboardLayout` (prefer these over the deprecated plain `formatForDisplay`/`formatForAria` exports in injection contexts).
+- **App catalog & recording:** `injectAppHotkeys`, `injectAppHotkeyList`, `injectCustomHotkeys`, `injectHotkeyRecorder`.
+- **Live inspection & key state:** `injectHotkeyRegistrations`, `injectHotkeyScopesState`, `injectHotkeyHint`, `injectKeyHold`, `injectKeyLockState` (use for Caps/Num/Scroll Lock instead of `injectKeyHold`), `injectHeldKeys`, `injectHeldKeyCodes`.
+
+Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
+
+## Shortcut registration
+
+Prefer calling the `inject*` functions directly in the component constructor or field initializers (instead of `@HostListener('document:keydown')` or `(keydown.control.s)` bindings). Import everything (including core helpers like `defineAppHotkeys` and `matchesKeyboardEvent`) from `@tanstack/angular-hotkeys`.
 
 ```ts
 import { Component, ElementRef, signal, viewChild } from '@angular/core'
@@ -58,16 +72,6 @@ export class PanelComponent {
   close() {}
 }
 ```
-
-## Angular API
-
-No provider is required for basic registration. State injectors return Angular signals.
-
-- **Registration:** `injectHotkey`, `injectHotkeys` (accept functions that read signals), `defineHotkey` (type-checks standalone items for `injectHotkeys`).
-- **Providers & context:** `provideHotkeys(options)` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys` on app-level provider, `appHotkeys`), `injectHotkeysContext`, `injectDefaultHotkeysOptions`.
-- **Display & layout:** `injectFormatForDisplay`, `injectFormatForAria`, `injectKeyboardLayout` (prefer these over the deprecated plain `formatForDisplay`/`formatForAria` exports in injection contexts).
-- **App catalog & recording:** `injectAppHotkeys`, `injectAppHotkeyList`, `injectCustomHotkeys`, `injectHotkeyRecorder`.
-- **Live inspection & key state:** `injectHotkeyRegistrations`, `injectHotkeyScopesState`, `injectHotkeyHint`, `injectKeyHold`, `injectKeyLockState` (use for Caps/Num/Scroll Lock instead of `injectKeyHold`), `injectHeldKeys`, `injectHeldKeyCodes`.
 
 ## Dialog scopes in Angular
 
@@ -97,7 +101,7 @@ export class DialogComponent {
 
 Component `providers` apply to the component itself. Use a per-instance `InjectionToken` so stacked dialog instances get distinct exclusive scopes.
 
-## Angular-specific pitfalls
+## Injection contexts, signals and providers
 
 - **Pass reactive options as a function.** `{ enabled: this.isDirty() }` reads once in the constructor and never updates. Use `() => ({ enabled: this.isDirty() })`.
 - **Pass the `viewChild` signal as `target`, not its value.** `{ target: this.panel() }` evaluates to `undefined` in the constructor so the hotkey waits forever. Pass `{ target: this.panel }` or `() => ({ target: this.panel()?.nativeElement })`.
@@ -109,9 +113,8 @@ Component `providers` apply to the component itself. Use a per-instance `Injecti
 - **UI libraries that call `preventDefault()`.** With Angular Material, Angular CDK, `spartan/ui`, or `ng-zorro-antd`, set `provideHotkeys({ defaultOptions: { hotkey: { ignoreDefaultPrevented: true } } })`.
 - **Tests and SSR platform.** Provide `platform: 'mac'` in test defaults, or `provideHotkeys({ defaultOptions: () => ({ platform: detectPlatform(inject(REQUEST)?.headers.get('user-agent')) }) })` for SSR.
 
-## Further references and API discovery
+## App hotkeys, guides and devtools
 
 - App hotkeys, cheat sheets, command palettes, and user rebinding in Angular -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Angular](references/app-hotkeys.md).
-- Exact signatures and option types -> `node_modules/@tanstack/angular-hotkeys/dist/*.d.ts`.
 - Guides -> `https://tanstack.com/hotkeys/latest/docs/framework/angular/guides/<page>.md` (`hotkeys`, `provide-hotkeys-and-scopes`, `app-hotkeys`, `choosing-valid-hotkeys`).
 - Devtools (Angular 21+) -> `hotkeysDevtoolsPlugin()` from `@tanstack/angular-hotkeys-devtools` with `provideTanStackDevtools`.

@@ -1,18 +1,13 @@
 # Scopes and overlays
 
-## Scope rules
+## Scope activation and precedence
 
-- **A scope is a shared name, not an instance.** Two mounted providers with the same `scope` share it, and it stays active until both unmount. Always generate a unique per-instance name (such as `` `dialog-${id}` ``) for reusable exclusive dialogs so stacked dialogs do not share one scope.
-- **Global scope.** Hotkeys outside any scoped provider belong to `'global'`, which is active unless an exclusive scope suspends it.
-- **Precedence.** When two active scopes bind the same key, a nested scope beats outer scopes; otherwise the most recently activated scope wins. Only the winning scope runs, and same-key bindings in different scopes do not trigger duplicate warnings.
-- **Exclusive scopes.** `exclusive: true` suspends every other scope except scopes nested inside it. Pass `exclusive: { allow: ['global'] }` to keep specific scopes active. With stacked exclusive scopes, the highest-precedence one owns the keyboard until it closes.
-- **Turning off a mounted scope.** A provider with `enabled: false` turns off its scope and all nested scopes while staying mounted (useful for hidden tabs or panes).
-- **Per-hotkey override.** A hotkey's `scope` option, or an app hotkey's declared `scope`, overrides the enclosing provider's scope.
-- **Component tree, not DOM tree.** Scopes follow the component tree, so portaled dialogs keep their scope.
-- **Toggle-open shortcut inside an exclusive dialog.** The shortcut that opened an exclusive dialog is suspended while it is open. Register that same hotkey inside the dialog if pressing it again should close the dialog.
-- **Reading scope and status state.** Use your adapter's scope-state API instead of subscribing to `manager.scopes`. Filter registrations by `status === 'active'` (`'suspended'` means the scope is off or suspended; `'disabled'` means `enabled` is `false` or its getter returned `false`).
+- Providers sharing a name share activation. Give stacked exclusive dialogs distinct names. Portals keep the component's scope. An explicit binding scope overrides the provider.
+- Nested scopes win over outer scopes. Otherwise the most recently activated scope wins. Same-key bindings in different scopes do not trigger duplicate warnings.
+- An exclusive scope suspends peers and `'global'` but keeps nested scopes active. Use `exclusive: { allow: ['global'] }` to keep global commands. Register the opener inside the dialog too if it should toggle closed.
+- Use `enabled: false` to turn off a mounted scope and its children. Read state through the adapter. A disabled registration differs from one suspended by its scope. A palette can still offer suspended commands.
 
-## Overlays and `Escape`
+## Escape handling in dialogs, popovers and menus
 
 TanStack Hotkeys automatically yields `Escape` to the innermost open overlay so outer `Escape` hotkeys do not fire behind it. Detected overlays:
 

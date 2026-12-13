@@ -11,9 +11,9 @@ function createAppHotkeyList(): () => RegisteredAppHotkeyListItem[];
 
 Defined in: [appHotkeys.ts:50](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/appHotkeys.ts#L50)
 
-Lists every app hotkey with its live status, in declaration order, for
-cheat sheets and settings screens. App hotkeys whose components have not
-mounted are `'inactive'`; those without a hotkey are `'unbound'`.
+Lists the catalog in declaration order. Call the accessor to read rows with
+`appHotkey` and `status`. A shortcut without a binding is `unbound`. A
+bound shortcut with no registration is `inactive`.
 
 ## Returns
 

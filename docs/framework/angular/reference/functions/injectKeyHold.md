@@ -9,12 +9,10 @@ title: injectKeyHold
 function injectKeyHold(key): Signal<boolean>;
 ```
 
-Defined in: [injectKeyHold.ts:42](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectKeyHold.ts#L42)
+Defined in: [injectKeyHold.ts:40](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectKeyHold.ts#L40)
 
-Angular inject-based API that returns a signal that is true when the given key is held.
-
-Subscribes to the global KeyStateTracker and uses a computed to determine
-if the specified key is held.
+Returns a signal for whether the key is down. For the toggled state of Caps
+Lock, use `injectKeyLockState`.
 
 ## Parameters
 

@@ -391,12 +391,10 @@ type BuiltInSymbolKey = SymbolOf<BuiltInLayoutKey>
  * A key from a custom key set that no built-in set has, such as Arabic `ا`, is
  * allowed.
  *
- * Symbols are left out, because Shift
- * changes which symbol a key types and layouts put symbols on different keys:
- * `Shift+/` would fire on `?` on a US keyboard and on `/` on a German one.
- * Write the symbol Shift types, such as `?`, or name the physical key, such as
- * `Shift+[Slash]`. The rule holds with every other modifier too: write
- * `Mod+?`, not `Mod+Shift+/`.
+ * TypeScript rejects `Shift+/` because the keys that type `?` vary by layout.
+ * On a German keyboard, typing `/` itself requires Shift.
+ * Write the intended symbol, such as `?` or `Mod+?`. Use a physical
+ * code only when the shortcut must follow a fixed key position.
  */
 export type ShiftableKey =
   | NonSymbolKey

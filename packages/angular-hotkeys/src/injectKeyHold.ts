@@ -7,10 +7,8 @@ import type { Signal } from '@angular/core'
 import type { IndividualKey, MaybeGetter } from '@tanstack/hotkeys'
 
 /**
- * Angular inject-based API that returns a signal that is true when the given key is held.
- *
- * Subscribes to the global KeyStateTracker and uses a computed to determine
- * if the specified key is held.
+ * Returns a signal for whether the key is down. For the toggled state of Caps
+ * Lock, use `injectKeyLockState`.
  *
  * @param key - The key to check (e.g. 'Shift', 'Control', 'Space') - can be a getter function
  * @returns Signal that returns true if the key is currently held down

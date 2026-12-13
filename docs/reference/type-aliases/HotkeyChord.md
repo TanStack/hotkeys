@@ -14,7 +14,7 @@ type HotkeyChord =
   | FourModifierHotkeyChord;
 ```
 
-Defined in: [hotkey.types.ts:139](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L139)
+Defined in: [hotkey.types.ts:144](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.types.ts#L144)
 
 A type-safe hotkey string.
 
@@ -24,6 +24,11 @@ Provides autocomplete for:
 - Two modifiers + common key (Mod+Shift+S, Control+Alt+A, etc.)
 - Three modifiers + common key (Control+Alt+Shift+A, Mod+Alt+Shift+S, etc.)
 - Four modifiers + common key (Control+Alt+Shift+Meta+A, etc.)
+
+For punctuation, bind the intended character. For Help, use `?` or
+`Mod+?`. TypeScript rejects `Shift+/` and `Mod+Shift+/` because layouts
+differ in how you type `?`. Use physical codes only as a last resort
+when a control must stay in a fixed position across layouts.
 
 ## Modifier Names
 

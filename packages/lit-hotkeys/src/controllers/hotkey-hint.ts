@@ -17,8 +17,9 @@ import type { AdapterHotkeyInput } from '@tanstack/hotkeys/adapter'
 import type { ReactiveController, ReactiveControllerHost } from 'lit'
 
 /**
- * Modifier hint controller. Getter arguments can read reactive host
- * properties. No hotkey (`undefined`, `null`, or `''`) is never visible.
+ * Read `.value` to show a hint while the relevant modifiers are held and the
+ * shortcut can fire. Register the shortcut separately. Pass getters for
+ * changing host properties. An empty or missing hotkey hides the hint.
  */
 export class HotkeyHintController<
   const T extends AdapterHotkeyInput = AdapterHotkeyInput,

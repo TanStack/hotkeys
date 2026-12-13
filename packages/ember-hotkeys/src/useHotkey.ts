@@ -13,6 +13,10 @@ import type { EmberHotkeyCommonOptions } from './types'
  *
  * Use `{{useHotkey "Mod+S" this.save enabled=this.enabled}}` in a template.
  * `undefined`, `null`, or `''` registers nothing, for an optional shortcut.
+ *
+ * Bind the intended character, such as `?` for Help. Use physical codes only
+ * for fixed key positions. Use `{{onHotkey}}` to listen on a specific
+ * element.
  */
 export class UseHotkey extends Helper<{
   Args: {

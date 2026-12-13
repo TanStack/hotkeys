@@ -17,9 +17,9 @@ Registrations and reactive state owned by one Alpine component.
 createAppHotkeyList: () => AlpineHotkeyState<RegisteredAppHotkeyListItem[]>;
 ```
 
-Defined in: [types.ts:294](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L294)
+Defined in: [types.ts:297](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L297)
 
-Read every app hotkey with its live status through `.value`.
+Read all catalog rows through `.value`, including unmounted actions. Each row has `appHotkey` and `status`.
 
 #### Returns
 
@@ -33,7 +33,7 @@ Read every app hotkey with its live status through `.value`.
 createAppHotkeys: () => AlpineHotkeyState<Readonly<Record<string, AppHotkey<string, AppHotkeyBinding>>>>;
 ```
 
-Defined in: [types.ts:292](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L292)
+Defined in: [types.ts:295](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L295)
 
 Read the effective app hotkeys from `provideAppHotkeys` through `.value`.
 
@@ -49,9 +49,9 @@ Read the effective app hotkeys from `provideAppHotkeys` through `.value`.
 createCustomHotkeys: () => AlpineCustomHotkeys;
 ```
 
-Defined in: [types.ts:298](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L298)
+Defined in: [types.ts:301](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L301)
 
-Read and change the user's custom hotkeys.
+Manage shortcut overrides. Pass the recording context to `findConflicts` and `setCustomHotkey`.
 
 #### Returns
 
@@ -65,7 +65,7 @@ Read and change the user's custom hotkeys.
 createFormatForAria: () => (input, options) => string | undefined;
 ```
 
-Defined in: [types.ts:258](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L258)
+Defined in: [types.ts:261](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L261)
 
 Returns `formatForAria` with the scope's `platform` as the default, or the
 detected platform without one. Use its value for `aria-keyshortcuts`, so
@@ -182,7 +182,7 @@ createFormatForDisplay: () => {
 };
 ```
 
-Defined in: [types.ts:220](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L220)
+Defined in: [types.ts:223](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L223)
 
 Returns `formatForDisplay` with the scope's `platform` as the default, or
 the detected platform without one. A `platform` passed to the returned
@@ -832,7 +832,7 @@ Alpine.data('saveButton', () => {
 createHeldKeyCodes: () => AlpineHotkeyState<Record<string, string>>;
 ```
 
-Defined in: [types.ts:127](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L127)
+Defined in: [types.ts:130](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L130)
 
 Read the mapping of held logical names to physical codes through `.value`.
 
@@ -848,7 +848,7 @@ Read the mapping of held logical names to physical codes through `.value`.
 createHeldKeys: () => AlpineHotkeyState<string[]>;
 ```
 
-Defined in: [types.ts:125](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L125)
+Defined in: [types.ts:128](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L128)
 
 Read held logical key names through `.value`.
 
@@ -864,7 +864,10 @@ Read held logical key names through `.value`.
 createHotkey: AlpineCreateHotkey;
 ```
 
-Defined in: [types.ts:118](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L118)
+Defined in: [types.ts:121](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L121)
+
+Bind punctuation by character, such as `?` for Help. Use physical codes
+only for fixed positions.
 
 Register one hotkey: a chord such as `'Mod+S'`, a sequence such as
 `['G', 'G']`, or an app hotkey. Getters track changing hotkeys and options.
@@ -878,7 +881,7 @@ Register one hotkey: a chord such as `'Mod+S'`, a sequence such as
 createHotkeyHint: <T>(hotkey, options?) => AlpineHotkeyState<boolean>;
 ```
 
-Defined in: [types.ts:172](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L172)
+Defined in: [types.ts:175](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L175)
 
 Read whether held modifiers reveal a hotkey through `.value`. No hotkey
 (`undefined`, `null`, or `''`) is never visible.
@@ -911,9 +914,9 @@ Read whether held modifiers reveal a hotkey through `.value`. No hotkey
 createHotkeyRegistrations: () => HotkeyRegistrationsResult;
 ```
 
-Defined in: [types.ts:181](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L181)
+Defined in: [types.ts:184](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L184)
 
-Read live registrations, including disabled entries.
+Read mounted registrations in `.hotkeys`. Check `status` for disabled or suspended shortcuts.
 
 #### Returns
 
@@ -927,7 +930,7 @@ Read live registrations, including disabled entries.
 createHotkeys: (definitions, options?) => void;
 ```
 
-Defined in: [types.ts:120](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L120)
+Defined in: [types.ts:123](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L123)
 
 Reconcile a list of hotkeys. Definition options override common options.
 
@@ -953,7 +956,7 @@ Reconcile a list of hotkeys. Definition options override common options.
 createHotkeyScopesState: () => AlpineHotkeyState<HotkeyScopesState>;
 ```
 
-Defined in: [types.ts:183](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L183)
+Defined in: [types.ts:186](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L186)
 
 Read the active, exclusive, allowed, and suspended scopes through `.value`.
 
@@ -969,7 +972,7 @@ Read the active, exclusive, allowed, and suspended scopes through `.value`.
 createKeyboardLayout: () => AlpineHotkeyState<KeyboardLayoutMap | null>;
 ```
 
-Defined in: [types.ts:290](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L290)
+Defined in: [types.ts:293](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L293)
 
 Read the browser's keyboard layout through `.value`, or `null` until it
 loads and in browsers that don't report one. The layout maps each physical
@@ -1014,9 +1017,9 @@ Alpine.data('moveKeys', () => {
 createKeyHold: (key) => AlpineHotkeyState<boolean>;
 ```
 
-Defined in: [types.ts:129](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L129)
+Defined in: [types.ts:132](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L132)
 
-Read whether a key is held through `.value`.
+Read whether a key is held through `.value`. Use `createKeyLockState` to check whether Caps Lock is on.
 
 #### Parameters
 
@@ -1036,7 +1039,7 @@ Read whether a key is held through `.value`.
 createKeyLockState: (key) => AlpineHotkeyState<boolean | null>;
 ```
 
-Defined in: [types.ts:165](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L165)
+Defined in: [types.ts:168](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L168)
 
 Read whether a lock key, such as Caps Lock, is on through `.value`: `true`
 when the lock is on, `false` when it is off, or `null`. Pass
@@ -1091,7 +1094,7 @@ Alpine.data('passwordField', () => {
 destroy: () => void;
 ```
 
-Defined in: [types.ts:300](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L300)
+Defined in: [types.ts:303](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L303)
 
 Release every registration, subscription, effect, and recorder. Idempotent.
 

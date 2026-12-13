@@ -5,7 +5,7 @@ import type { IndividualKey, MaybeGetter } from '@tanstack/hotkeys'
 import type { ReactiveController, ReactiveControllerHost } from 'lit'
 
 /**
- * A Lit ReactiveController that tracks whether a specific key is currently held.
+ * Track whether a key is held. Use `KeyLockStateController` to check whether Caps Lock is on.
  *
  * Subscribes to the global KeyStateTracker and triggers host updates
  * when the held state of the specified key changes. Pass a getter to track a

@@ -12,7 +12,7 @@ type ShiftableKey =
   | PhysicalKey;
 ```
 
-Defined in: [key.types.ts:401](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L401)
+Defined in: [key.types.ts:399](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key.types.ts#L399)
 
 The keys a hotkey string can combine with `Shift`: letters, digits, named
 keys such as `Tab`, and physical keys. From `LayoutKey`, the symbols of the
@@ -20,9 +20,7 @@ built-in key sets are left out, so `Shift+Ä` is allowed and `Shift+§` isn't.
 A key from a custom key set that no built-in set has, such as Arabic `ا`, is
 allowed.
 
-Symbols are left out, because Shift
-changes which symbol a key types and layouts put symbols on different keys:
-`Shift+/` would fire on `?` on a US keyboard and on `/` on a German one.
-Write the symbol Shift types, such as `?`, or name the physical key, such as
-`Shift+[Slash]`. The rule holds with every other modifier too: write
-`Mod+?`, not `Mod+Shift+/`.
+TypeScript rejects `Shift+/` because the keys that type `?` vary by layout.
+On a German keyboard, typing `/` itself requires Shift.
+Write the intended symbol, such as `?` or `Mod+?`. Use a physical
+code only when the shortcut must follow a fixed key position.

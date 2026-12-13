@@ -9,13 +9,12 @@ title: useHotkeyRegistrations
 function useHotkeyRegistrations(): HotkeyRegistrationView[];
 ```
 
-Defined in: [useHotkeyRegistrations.ts:33](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useHotkeyRegistrations.ts#L33)
+Defined in: [useHotkeyRegistrations.ts:32](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useHotkeyRegistrations.ts#L32)
 
-Preact hook that reactively reads every hotkey registration, chords and
-sequences, from the singleton HotkeyManager. Narrow each view with `kind`.
-
-This hook does NOT require the HotkeysProvider. It re-renders when
-registrations change, including trigger counts and sequence progress.
+Returns mounted registrations without requiring a provider. Changes to
+trigger counts and sequence progress also cause renders. Check `status` for
+disabled or suspended shortcuts. Use `useAppHotkeyList` to include actions
+on unmounted pages. Narrow each view by `kind`.
 
 ## Returns
 

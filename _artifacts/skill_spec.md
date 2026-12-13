@@ -254,3 +254,23 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
   - Deliberately delegated to `.d.ts` JSDoc: shallow-equality `meta` array/object re-render nuance (documented in `hotkey-manager.d.ts`).
 - **Checks:** `intent maintainer sync`, `intent maintainer check`, `pnpm format:check`, and `pnpm run test:pr` (397 affected targets) pass across all 11 packages (12 skills); `@tanstack/react-hotkeys` task checks (`editor-shortcuts`, `shortcut-settings`) pass. Fresh-consumer sessions and description discovery evaluations not yet run (marked unverified).
 - **Remaining work:** task checks for the non-React adapters, description discovery checks for rewritten descriptions, and fresh-consumer evaluations.
+
+## React consumer benchmark revision, December 2026
+
+The maintainer approved revising descriptions and bodies together after the [product ticket benchmark](../evals/full.md). The trial covers core and app hotkeys at 0.49.0 and the React adapter at 0.37.0. Existing names, purposes, dependencies and reference files remain in place. That trial left the nine other adapter entries unchanged.
+
+- Core owns character versus position, native control defaults, overlay ownership and when to recommend a character shortcut setting.
+- App hotkeys distinguishes mounted commands from catalog entries, including alternate grouping, conflict context and snapshot replacement.
+- React keeps the API inventory, ref and provider rules, formatter options and the boundary between public options and adapter internals. Basic component examples are omitted.
+- Trial 3 compares the original and revised Intent mappings, a fixed API inventory and no guidance. The original inputs come from cdadaa2d21d43d85573b20234ae630d77f4a81e2. See [results and limitations](../evals/revised.md). Separate description and body experiments and non-React consumer runs remain open.
+- The 63 follow-up submissions passed 36/39 explicit cases and 23/24 neutral behavior checks. All 20 neutral Hotkeys implementations passed. Keep the formatter and list-item reminders. Recheck symbol handling and ambiguous focus requirements on new tickets.
+
+## Type-first API discovery
+
+All 12 entries start with a dedicated API discovery section. Find the public export in the installed package, follow it to the relevant declaration and read its JSDoc. Keep the adapter API inventory near that pointer and keep accessibility separate. The [JSDoc trial](../evals/jsdoc.md) found that agents often encountered the hook documentation without reaching the core binding types. Keep the concise symbol warning and default input guidance in core. Preserve adapter wiring examples, overlay edge cases and conflict workflows in references.
+
+The trial measured declaration exposure with an API inventory. The reordered skills still need a fresh comparison using the same declarations. Preserve the historical discovery control.
+
+Use topic names for section headings. Keep hotkey syntax and keyboard layouts separate from label formatting and accessibility. Name the relevant framework APIs or concepts in adapter headings.
+
+When choosing shortcuts, recommend the intended character first. A Shift+/ request for Help means `?`. Reserve physical codes for fixed-position requirements as a last resort. Preserve the recorder's output when saving user bindings.

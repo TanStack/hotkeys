@@ -13,7 +13,7 @@ function createHotkey<T>(
 ): void;
 ```
 
-Defined in: [createHotkey.ts:69](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L69)
+Defined in: [createHotkey.ts:72](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkey.ts#L72)
 
 Solid primitive for registering a hotkey: a chord such as `'Mod+S'`, a
 sequence such as `['G', 'G']`, or an app hotkey from `defineAppHotkeys`.
@@ -24,6 +24,9 @@ sequence registers as its chord. An app hotkey uses its effective hotkey
 from `HotkeysProvider` (including the user's custom hotkey) and its
 declared meta and options, and registers nothing while unbound.
 `undefined`, `null`, or `''` registers nothing, for an optional shortcut.
+
+Bind the intended character, such as `?` for Help. Use physical codes only
+for fixed key positions.
 
 ## Type Parameters
 

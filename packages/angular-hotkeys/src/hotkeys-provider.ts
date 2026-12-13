@@ -122,6 +122,7 @@ const ROOT_CONTEXT: HotkeysContextValue = {
   appHotkeysState: NO_APP_HOTKEYS,
 }
 
+/** Token for the nearest hotkeys context. Use `injectHotkeysContext()` in an injection context. */
 export const HOTKEYS_INJECTION_TOKEN = new InjectionToken<HotkeysContextValue>(
   'HOTKEYS_INJECTION_TOKEN',
   {
@@ -233,11 +234,11 @@ function createHotkeysContext(
  *
  * Provide it in a component to create a hotkey scope. A nested provider
  * inherits app hotkeys and merges default options. With `scope`, hotkeys
- * injected in the component and its children fire only while it exists and
- * is enabled; with `exclusive`, only they fire. The scope activates when the
- * first hotkey in it is injected. Angular creates the provider lazily, so a
- * component with no hotkeys of its own calls `injectHotkeysContext()` to
- * activate its scope.
+ * injected in the component and its children fire only while it exists and is
+ * enabled. An `exclusive` scope suspends other scopes except nested scopes
+ * and those listed in `allow`. The scope activates when the first hotkey in
+ * it is injected. Angular creates the provider lazily, so a component with no
+ * hotkeys of its own calls `injectHotkeysContext()` to activate its scope.
  *
  * Put a scoped provider in a component's `providers`, not `Route.providers`.
  * By default, the router keeps a route's injector after navigation, so the

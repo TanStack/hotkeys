@@ -9,7 +9,9 @@ title: useDefaultHotkeysOptions
 function useDefaultHotkeysOptions(): HotkeysProviderOptions;
 ```
 
-Defined in: [HotkeysProvider.tsx:219](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/HotkeysProvider.tsx#L219)
+Defined in: [HotkeysProvider.tsx:227](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/HotkeysProvider.tsx#L227)
+
+Returns the merged provider defaults, or an empty object without a provider.
 
 ## Returns
 

@@ -11,9 +11,9 @@ function injectCustomHotkeys(): InjectCustomHotkeysResult;
 
 Defined in: [injectAppHotkeys.ts:74](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectAppHotkeys.ts#L74)
 
-Reads and changes the user's custom hotkeys. Changes apply to every
-registered app hotkey immediately and are passed to `onCustomHotkeysChange`
-from `provideHotkeys`, ready to save.
+Read and update saved overrides. Pass the recorder's `context` to
+`findConflicts` and `setCustomHotkey`. Save the complete
+`onCustomHotkeysChange` snapshot so resets persist.
 
 ## Returns
 

@@ -9,7 +9,7 @@ title: provideHotkeysContext
 function provideHotkeysContext(options?): void;
 ```
 
-Defined in: [HotkeysProviderContext.ts:121](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/HotkeysProviderContext.ts#L121)
+Defined in: [HotkeysProviderContext.ts:122](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/HotkeysProviderContext.ts#L122)
 
 Provides default options, app hotkeys, and the user's custom hotkeys to
 descendants. `HotkeysProvider` calls this; call it directly in a component's
@@ -17,8 +17,9 @@ setup instead of rendering the provider.
 
 Nest contexts to create hotkey scopes. A nested context inherits app
 hotkeys and merges default options. With `scope`, its hotkeys fire only
-while the component is mounted, enabled, and not hidden by `<KeepAlive>`;
-with `exclusive`, only its hotkeys fire.
+while the component is mounted, enabled, and not hidden by `<KeepAlive>`.
+An `exclusive` scope suspends other scopes except nested scopes and those
+listed in `allow`. Give stacked dialogs distinct scope names.
 
 ## Parameters
 

@@ -99,8 +99,14 @@ const NO_PARENT: HotkeysContextValue = {
  * Provides default options, app hotkeys, and the user's custom hotkeys.
  *
  * Nest providers to create hotkey scopes. A nested provider inherits app
- * hotkeys and merges default options. With `scope`, its hotkeys fire only
- * while it is mounted and enabled; with `exclusive`, only its hotkeys fire.
+ * hotkeys and merges default options. Use a named scope to control a group
+ * of shortcuts together. Register them in descendants of the provider,
+ * including children rendered through a portal.
+ *
+ * Providers with the same scope name share activation. Give stacked dialogs
+ * distinct names (for example, with React's `useId`). An `exclusive` scope
+ * suspends other scopes except its nested scopes and any names in `allow`.
+ * Set `enabled={false}` to deactivate a mounted scope and its nested scopes.
  *
  * @example
  * ```tsx
@@ -211,11 +217,13 @@ export function HotkeysProvider<T extends AppHotkeys = AppHotkeys>({
   )
 }
 
+/** Returns the nearest hotkeys context, or `null` without a provider. */
 export function useHotkeysContext() {
   // eslint-disable-next-line @eslint-react/no-use-context -- React 19+ only; we support React >=18
   return useContext(HotkeysContext)
 }
 
+/** Returns the merged provider defaults, or an empty object without a provider. */
 export function useDefaultHotkeysOptions() {
   // eslint-disable-next-line @eslint-react/no-use-context -- React 19+ only; we support React >=18
   const context = useContext(HotkeysContext)

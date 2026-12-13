@@ -9,7 +9,7 @@ title: hotkey
 function hotkey<T>(hotkey, options?): HotkeyDecorator<IfTypeParameter<T, HotkeyCallbackContext, AdapterCallbackContextFor<T>>>;
 ```
 
-Defined in: [decorators/hotkey.ts:75](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/decorators/hotkey.ts#L75)
+Defined in: [decorators/hotkey.ts:77](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/decorators/hotkey.ts#L77)
 
 Decorator that registers a hotkey on the element when it connects and
 unregisters when it disconnects: a chord such as `'Mod+S'`, a sequence such
@@ -19,6 +19,8 @@ Works with legacy (`experimentalDecorators`) and standard decorators. The
 method is looked up when the hotkey fires, so subclass overrides run. A
 subclass that decorates an override replaces the parent's hotkeys for that
 method; an override without `@hotkey` keeps them.
+
+For Help, write `@hotkey('?')`. The key that types `?` varies by layout.
 
 ## Type Parameters
 

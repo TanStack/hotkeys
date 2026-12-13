@@ -13,7 +13,7 @@ function createHotkeyAttachment<T>(
 ): Attachment<HTMLElement>;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:111](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L111)
+Defined in: [packages/svelte-hotkeys/src/createHotkey.svelte.ts:114](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/createHotkey.svelte.ts#L114)
 
 Create an attachment for an element-scoped hotkey: a chord, a sequence, or
 an app hotkey that listens on the attached element. `undefined`, `null`,

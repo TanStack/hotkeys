@@ -52,6 +52,10 @@ export type UseAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
  * `['G', 'G']`, or an app hotkey from `defineAppHotkeys`. The callback and
  * options are refreshed after every commit. `undefined`, `null`, or `''`
  * registers nothing, for an optional shortcut.
+ *
+ * Bind the intended character, such as `?` for Help. Use physical codes only
+ * for fixed key positions. Call the hook in a compiled component. Use
+ * `enabled` to pause it while mounted.
  */
 export function useHotkey<const T extends AdapterHotkeyInput>(
   hotkey: IfTypeParameter<

@@ -11,10 +11,10 @@ function createHotkeyRegistrations(): () => HotkeyRegistrationView[];
 
 Defined in: [createHotkeyRegistrations.ts:24](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/createHotkeyRegistrations.ts#L24)
 
-Solid primitive that reactively reads every hotkey registration, chords and
-sequences, from the singleton HotkeyManager. Narrow each view with `kind`.
-
-This primitive does NOT require the HotkeysProvider.
+Returns an accessor for mounted registrations without requiring a provider.
+Check `status` for disabled or suspended shortcuts. Use
+`createAppHotkeyList` to include actions on unmounted pages. Narrow each
+view by `kind`.
 
 ## Returns
 

@@ -11,9 +11,9 @@ function injectAppHotkeyList(): Signal<RegisteredAppHotkeyListItem[]>;
 
 Defined in: [injectAppHotkeys.ts:52](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectAppHotkeys.ts#L52)
 
-Lists every app hotkey with its live status, in declaration order, for
-cheat sheets and settings screens. App hotkeys whose components have not
-mounted are `'inactive'`; those without a hotkey are `'unbound'`.
+Lists the catalog in declaration order. Call the signal to read rows with
+`appHotkey` and `status`. A shortcut without a binding is `unbound`. A
+bound shortcut with no registration is `inactive`.
 
 ## Returns
 

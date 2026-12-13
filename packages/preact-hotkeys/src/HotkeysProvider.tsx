@@ -92,7 +92,9 @@ const NO_PARENT: HotkeysContextValue = {
  *
  * Nest providers to create hotkey scopes. A nested provider inherits app
  * hotkeys and merges default options. With `scope`, its hotkeys fire only
- * while it is mounted and enabled; with `exclusive`, only its hotkeys fire.
+ * while it is mounted and enabled. An `exclusive` scope suspends other scopes
+ * except nested scopes and those listed in `allow`. Give stacked dialogs
+ * distinct scope names.
  *
  * @example
  * ```tsx
@@ -202,10 +204,12 @@ export function HotkeysProvider<T extends AppHotkeys = AppHotkeys>({
   )
 }
 
+/** Returns the nearest hotkeys context, or `null` without a provider. */
 export function useHotkeysContext() {
   return useContext(HotkeysContext)
 }
 
+/** Returns the merged provider defaults, or an empty object without a provider. */
 export function useDefaultHotkeysOptions() {
   const context = useContext(HotkeysContext)
   return context?.defaultOptions ?? DEFAULT_OPTIONS

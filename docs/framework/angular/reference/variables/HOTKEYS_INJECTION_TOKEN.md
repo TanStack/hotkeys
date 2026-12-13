@@ -9,4 +9,6 @@ title: HOTKEYS_INJECTION_TOKEN
 const HOTKEYS_INJECTION_TOKEN: InjectionToken<HotkeysContextValue>;
 ```
 
-Defined in: [hotkeys-provider.ts:125](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/hotkeys-provider.ts#L125)
+Defined in: [hotkeys-provider.ts:126](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/hotkeys-provider.ts#L126)
+
+Token for the nearest hotkeys context. Use `injectHotkeysContext()` in an injection context.

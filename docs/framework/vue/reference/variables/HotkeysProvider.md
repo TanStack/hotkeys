@@ -12,7 +12,7 @@ const HotkeysProvider: DefineComponent<typeof providerProps, () => VNode[] | und
 }, ComponentOptionsMixin, ComponentOptionsMixin, typeof providerEmits> = component;
 ```
 
-Defined in: [HotkeysProvider.tsx:101](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/HotkeysProvider.tsx#L101)
+Defined in: [HotkeysProvider.tsx:102](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/HotkeysProvider.tsx#L102)
 
 Vue component that provides default options, app hotkeys, and the user's
 custom hotkeys. A new `customHotkeys` value replaces the current custom
@@ -21,8 +21,9 @@ to `custom-hotkeys-change` to save changes.
 
 Nest providers to create hotkey scopes. A nested provider inherits app
 hotkeys and merges default options. With `scope`, its hotkeys fire only
-while it is mounted, enabled, and not hidden by `<KeepAlive>`; with
-`exclusive`, only its hotkeys fire.
+while it is mounted, enabled, and not hidden by `<KeepAlive>`. An
+`exclusive` scope suspends other scopes except nested scopes and those
+listed in `allow`. Give stacked dialogs distinct scope names.
 
 Props: `defaultOptions` (a `HotkeysProviderOptions`), `appHotkeys`,
 `customHotkeys`, and the `scope`, `exclusive`, and `enabled` props of

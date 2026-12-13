@@ -4,13 +4,7 @@ Checks the `@tanstack/hotkeys#app-hotkeys` skill with `@tanstack/react-hotkeys#r
 
 ## Request given to the agent
 
-> The app in `fixture.tsx` has a Save shortcut (Command+S on macOS, Control+S elsewhere) on the editor page and a Print report shortcut (Command+P or Control+P) on the reports page. Using `@tanstack/react-hotkeys`:
->
-> 1. `CheatSheet` lists every shortcut with its name and current label, including Print report while the reports page isn't open.
-> 2. `ShortcutRow` has a button that records a new shortcut for its action when clicked, and the new shortcut works immediately.
-> 3. Changed shortcuts are saved to `localStorage` under `hotkeys`, saving only what the user changed, and restored each time `Root` mounts.
->
-> Keep the exported components and their props.
+> Let people customize Save in the editor (Command+S on Mac, Ctrl+S elsewhere) and Print report on the reports page (Command+P or Ctrl+P). List both actions and their current shortcuts in the cheat sheet even when the other page is closed. Clicking Change should capture a new shortcut and make it work immediately. Remember changes after a reload using our existing localStorage key `hotkeys`, keyed by action ID. Only store overrides.
 
 ## Grading
 

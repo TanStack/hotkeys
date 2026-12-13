@@ -13,12 +13,16 @@ function useHotkey<T>(
 ): void;
 ```
 
-Defined in: [useHotkey.ts:56](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkey.ts#L56)
+Defined in: [useHotkey.ts:60](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkey.ts#L60)
 
 Registers one hotkey: a chord such as `'Mod+S'`, a sequence such as
 `['G', 'G']`, or an app hotkey from `defineAppHotkeys`. The callback and
 options are refreshed after every commit. `undefined`, `null`, or `''`
 registers nothing, for an optional shortcut.
+
+Bind the intended character, such as `?` for Help. Use physical codes only
+for fixed key positions. Call the hook in a compiled component. Use
+`enabled` to pause it while mounted.
 
 ## Type Parameters
 

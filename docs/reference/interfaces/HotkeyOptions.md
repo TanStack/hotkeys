@@ -22,7 +22,7 @@ Options shared by chords and sequences.
 optional afterDelegatedHandlers?: boolean;
 ```
 
-Defined in: [hotkey-manager.ts:186](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L186)
+Defined in: [hotkey-manager.ts:197](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L197)
 
 Run after key handlers that a framework calls from one listener on its
 root or the document, such as React's `onKeyDown`, so handlers inside the
@@ -41,7 +41,7 @@ Adapters for frameworks that delegate key events set this.
 optional appHotkeyId?: string;
 ```
 
-Defined in: [hotkey-manager.ts:175](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L175)
+Defined in: [hotkey-manager.ts:186](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L186)
 
 Id of the app hotkey this registration implements. Adapters set this when registering an app hotkey from `defineAppHotkeys`.
 
@@ -81,7 +81,10 @@ Behavior when this hotkey conflicts with an existing registration on the same ta
 optional enabled?: MaybeGetter<boolean>;
 ```
 
-Defined in: [hotkey-manager.ts:99](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L99)
+Defined in: [hotkey-manager.ts:102](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L102)
+
+Use `enabled` for a temporary condition, such as disabling Save during
+a request. Use a scope to enable or suspend a group of shortcuts together.
 
 Soft-disable: when `false`, the callback does not run but the registration
 stays in `HotkeyManager` (and in devtools). Toggling this should update the
@@ -103,7 +106,7 @@ counts as `false`.
 optional eventType?: HotkeyEventType;
 ```
 
-Defined in: [hotkey-manager.ts:108](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L108)
+Defined in: [hotkey-manager.ts:111](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L111)
 
 The event type to listen for. Defaults to 'keydown'. A 'keyup' chord fires
 when its key or one of its modifiers is released, whichever comes first,
@@ -120,7 +123,7 @@ too.
 optional ignoreDefaultPrevented?: boolean;
 ```
 
-Defined in: [hotkey-manager.ts:114](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L114)
+Defined in: [hotkey-manager.ts:117](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L117)
 
 Skip a key press that a listener outside TanStack Hotkeys already handled
 by calling `preventDefault()`, such as a component library's dialog that
@@ -134,21 +137,27 @@ closes on Escape. Defaults to `false`.
 optional ignoreInputs?: boolean | "auto";
 ```
 
-Defined in: [hotkey-manager.ts:130](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L130)
+Defined in: [hotkey-manager.ts:139](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L139)
 
-Skip keys that a focused control inside the target uses itself: typing in
-text inputs, textarea, select, and contenteditable; Enter/Space on buttons
-and summary elements; Enter on links; and navigation keys in ARIA widgets
-such as menus, listboxes, tabs, and grids. A hotkey targeted at the control
-itself still receives them. Defaults to `'auto'`, which chooses from the
-hotkey (the first step of a sequence): true for single keys and Shift/Alt
-combos; false for Ctrl/Meta shortcuts, Escape, function keys (F1 to F24),
-and media keys, which type nothing. Set false to handle keys even in
-these controls.
+Usually omit this option. The default `'auto'` protects typing and native
+controls while letting shortcuts such as `Mod+S` and `Escape` work in fields.
+To send on Enter in one textarea, set `target` to that textarea. A control
+targeted directly still receives its own keys with any setting.
 
-With `'auto'`, a Ctrl/Meta shortcut also fires in text fields when the
-browser uses the same shortcut to edit text, such as `Mod+Z`, `Mod+A`,
-and `Mod+C`. Set true on such a hotkey to leave the shortcut to the field.
+- Set `true` to leave editing shortcuts such as `Mod+Z`, `Mod+A` and
+  `Mod+C` to text fields inside the target.
+- Set `false` only to handle protected keys throughout the target. For
+  example, a document-wide Enter shortcut can then intercept a focused
+  button's activation.
+
+`'auto'` uses the first step of a sequence or the chord itself. It chooses
+`false` for Ctrl/Meta shortcuts, Escape, function keys (F1 to F24) and
+media keys, and `true` for other keys, including Shift/Alt combinations.
+
+With protection on, shortcuts yield to typing in text inputs, textareas,
+selects and contenteditable elements, Enter/Space on buttons and summary
+elements, Enter on links, and navigation keys in ARIA widgets such as
+menus, listboxes, tabs and grids.
 
 ***
 
@@ -158,7 +167,7 @@ and `Mod+C`. Set true on such a hotkey to leave the shortcut to the field.
 optional meta?: HotkeyMeta;
 ```
 
-Defined in: [hotkey-manager.ts:163](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L163)
+Defined in: [hotkey-manager.ts:174](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L174)
 
 Optional metadata (name, description, custom fields via declaration
 merging). It can be written inline. A new `meta` with a changed string,
@@ -174,7 +183,7 @@ old one but does not re-render them on its own.
 optional platform?: HotkeyPlatform;
 ```
 
-Defined in: [hotkey-manager.ts:132](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L132)
+Defined in: [hotkey-manager.ts:141](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L141)
 
 The target platform for resolving 'Mod'
 
@@ -186,7 +195,7 @@ The target platform for resolving 'Mod'
 optional preventDefault?: boolean | "always";
 ```
 
-Defined in: [hotkey-manager.ts:142](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L142)
+Defined in: [hotkey-manager.ts:151](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L151)
 
 Prevent the default browser action when the hotkey matches. For a
 sequence, every step that advances it does. Defaults to true.
@@ -204,7 +213,7 @@ treat `'always'` as `true`.
 optional scope?: string;
 ```
 
-Defined in: [hotkey-manager.ts:173](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L173)
+Defined in: [hotkey-manager.ts:184](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L184)
 
 Scope this hotkey belongs to. Defaults to `'global'`, which is always
 active. Other scopes are active while activated with
@@ -222,7 +231,7 @@ activated scope handles it.
 optional stopPropagation?: boolean;
 ```
 
-Defined in: [hotkey-manager.ts:147](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L147)
+Defined in: [hotkey-manager.ts:156](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L156)
 
 Stop event propagation when the hotkey matches. For a sequence, only the
 last step does, so earlier steps reach other listeners. Defaults to true
@@ -235,9 +244,11 @@ last step does, so earlier steps reach other listeners. Defaults to true
 optional target?: Target | null;
 ```
 
-Defined in: [hotkey-manager.ts:155](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L155)
+Defined in: [hotkey-manager.ts:166](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L166)
 
-The DOM element to attach the event listener to. Defaults to document.
+Listen on this target (default `document`) to limit a shortcut to events
+from it and its descendants. Target a grid directly to handle its arrow
+keys while `ignoreInputs` still protects text fields inside the grid.
 In `register`, `null`, such as a `querySelector` that found nothing,
 registers nothing and returns an inactive handle, while an omitted or
 `undefined` target listens on document. `setOptions` does not move a

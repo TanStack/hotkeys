@@ -14,7 +14,7 @@ When picking shortcuts for a new app, five habits avoid almost every cross-platf
 
 - **Use `Mod` with letters or digits for core actions.** Chords like `Mod+S`, `Mod+K`, `Mod+Shift+K`, and `Mod+1` work across Windows, macOS, Linux, and international layouts.
 - **Write the symbol directly instead of `Shift+symbol`.** Write `'?'` instead of `'Shift+/'`, and `'_'` instead of `'Shift+-'`.
-- **Use physical codes only when position matters.** Bindings like `[KeyW]` or `Shift+[Slash]` follow physical key placement for games and canvas tools, not printed characters.
+- **Reserve physical codes for fixed positions.** Use them only as a last resort when the control must stay in the same place across layouts, such as movement keys in a game.
 - **Stay clear of browser tab and OS shortcuts.** Chords like `Mod+W`, `Mod+T`, `Mod+N`, and `Control+Tab` belong to the browser in normal tabs.
 - **Use platform overrides and `alternates` when one binding cannot cover every OS or layout.** Give a platform its own shortcut or supply fallback `alternates` instead of forcing every user onto a lowest-common-denominator key. See [Platform-specific hotkeys and alternates](./hotkeys#platform-specific-hotkeys-and-alternates).
 
@@ -60,7 +60,7 @@ useHotkey({ default: 'Mod+Q', mac: 'Control+Q' }, () => toggleQuickActions())
 
 Two modifier combinations collide with character input on certain platforms:
 
-- **macOS `Option` with a shifted symbol:** On a US Mac, `Option+Shift+/` types `¿` rather than `?`, so `Alt+?` and `Mod+Alt+?` never fire there. Use a physical code (`Alt+Shift+[Slash]`) or a letter instead.
+- **macOS `Option` with a shifted symbol:** On a US Mac, `Option+Shift+/` types `¿` rather than `?`, so `Alt+?` and `Mod+Alt+?` never fire there. Choose a letter or offer an alternate shortcut.
 - **`Control+Alt` on Windows layouts with `AltGr`:** Windows treats `Control+Alt` as `AltGr`. On a German keyboard, `Control+Alt+Q` types `@`, so a `Control+Alt+Q` binding never fires while an `@` binding does.
 
 ## Why `Shift+/` is a type error
@@ -78,7 +78,7 @@ Hotkey strings name characters, and keyboards put `/` and `?` on different keys.
 - You meant `?`, the character that US `Shift+/` produces (German `Shift+ß`).
 - You literally meant "Shift and `/`", which is what German `Shift+7` produces when a user types a plain `/`.
 
-If your app also binds `/` to search, a German user typing `/` triggers your help dialog instead of search because an exact `Shift` match ranks above `/`. Only you know whether you wanted the character `?` or the physical key next to right Shift, so the types ask you to be explicit.
+If your app also binds `/` to search, a German user typing `/` triggers your help dialog instead of search because an exact `Shift` match ranks above `/`. Use `?` for Help so the two actions stay distinct.
 
 When you mean the character, write the character:
 
@@ -93,8 +93,6 @@ function Help() {
 ```
 
 `'?'` means the same thing everywhere: it fires on `Shift+/` on a US keyboard and `Shift+ß` on a German keyboard, and the matcher handles the `Shift` needed to type it.
-
-When you mean the key's physical position instead, name the physical key: `Shift+[Slash]` always targets the key in the US `/` slot, whatever character it prints.
 
 ### Why letters and digits keep `Shift`
 
@@ -112,7 +110,6 @@ After `Shift` (with or without other modifiers), TypeScript allows a letter, a d
 useHotkey('Shift+/', openHelp) // Type error
 useHotkey('?', openHelp) // OK
 useHotkey('Control+?', openHelp) // OK (Control+Shift+/ on US)
-useHotkey('Shift+[Slash]', openHelp) // OK (physical key)
 useHotkey('Mod+Shift+/', openHelp) // Type error
 useHotkey('Mod+?', openHelp) // OK
 ```
@@ -129,7 +126,7 @@ When `Command` is held, macOS browsers report a different character for some shi
 
 No single symbol spelling covers every Mac layout under `Command`. You have three ways to handle this:
 
-- **Use a letter, digit, or physical code everywhere** (such as `Mod+Shift+K`, `Mod+Shift+1`, or `Mod+Shift+[Slash]`) for critical shortcuts like opening a command palette.
+- **Use a letter or digit across platforms** (such as `Mod+Shift+K` or `Mod+Shift+1`) for critical shortcuts like opening a command palette.
 - **Give macOS its own override** with a [platform hotkey object](./hotkeys#give-each-platform-its-own-hotkey) while keeping `Mod+?` on Windows and Linux.
 - **Add fallback [`alternates`](./hotkeys#add-more-hotkeys-for-one-action)** so users on affected Mac layouts still have a working shortcut alongside the primary binding:
 
@@ -234,4 +231,4 @@ Reading the table:
 - Keep any additional modifiers: on US QWERTY, `Mod+Shift+/` becomes `Mod+?`.
 - Where `Shift` types a digit (such as on the French AZERTY digit row), keep `Shift` so `1` does not also fire on `&`.
 - Non-US symbols like `§`, `£`, and `°` require registering the corresponding layout set in [Keyboard Layouts](./keyboard-layouts). (On French AZERTY, `Shift+*` types `µ`, which is mapped by physical position `Shift+[Backslash]`.)
-- If you meant the physical key position rather than the character, use `Shift` with the physical code (such as `Shift+[Slash]`).
+- Use the intended character for ordinary shortcuts. Only use a physical code if the position itself is required.

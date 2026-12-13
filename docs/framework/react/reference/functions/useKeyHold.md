@@ -9,12 +9,10 @@ title: useKeyHold
 function useKeyHold(key): boolean;
 ```
 
-Defined in: [useKeyHold.ts:46](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/useKeyHold.ts#L46)
+Defined in: [useKeyHold.ts:44](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/useKeyHold.ts#L44)
 
-React hook that returns whether a specific key is currently being held.
-
-This hook subscribes to the global KeyStateTracker and uses a selector to determine if
-the specified key is held.
+Returns whether the key is down. For the toggled state of Caps Lock, use
+`useKeyLockState`.
 
 ## Parameters
 

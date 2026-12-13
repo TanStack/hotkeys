@@ -69,6 +69,9 @@ export type AppHotkeyControllerOptions<T extends AppHotkey = AppHotkey> =
  * Chords accept `requireReset`; sequences accept `timeout`. Pass a getter for
  * the hotkey or options to re-read them after each host update.
  *
+ * Bind the intended character, such as `?` for Help. Use physical codes only
+ * for fixed key positions.
+ *
  * @example
  * ```ts
  * class MyElement extends LitElement {

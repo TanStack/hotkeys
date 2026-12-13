@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { Editor as Fixture } from './fixture'
 import { gradeEditor } from './grade'
 import { Editor as EnabledFlag } from './mistakes/enabled-flag'
@@ -48,7 +48,12 @@ describe('skill task: editor shortcuts', () => {
   })
 
   const submission = process.env.HOTKEYS_SKILL_SUBMISSION
-  it.runIf(submission)('grades the submission', async () => {
+  it.runIf(submission)('grades the submission', async ({ onTestFinished }) => {
+    // A manual handler may determine the platform at module initialization.
+    const platform = vi
+      .spyOn(navigator, 'platform', 'get')
+      .mockReturnValue('MacIntel')
+    onTestFinished(() => platform.mockRestore())
     const { Editor } = (await import(/* @vite-ignore */ submission!)) as {
       Editor: ComponentType<EditorProps>
     }

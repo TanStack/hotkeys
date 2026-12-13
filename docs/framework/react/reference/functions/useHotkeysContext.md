@@ -9,7 +9,9 @@ title: useHotkeysContext
 function useHotkeysContext(): HotkeysContextValue | null;
 ```
 
-Defined in: [HotkeysProvider.tsx:214](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/HotkeysProvider.tsx#L214)
+Defined in: [HotkeysProvider.tsx:221](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/HotkeysProvider.tsx#L221)
+
+Returns the nearest hotkeys context, or `null` without a provider.
 
 ## Returns
 

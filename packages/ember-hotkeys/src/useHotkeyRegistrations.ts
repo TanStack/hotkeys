@@ -3,7 +3,10 @@ import { getHotkeyRegistrationViews } from '@tanstack/hotkeys/adapter'
 import { select } from './utils'
 import type { HotkeyRegistrationsResult } from '@tanstack/hotkeys'
 
-/** Reads public snapshots of every registration, chords and sequences. */
+/**
+ * Read mounted registrations through `.hotkeys`. Pass the component as owner
+ * for cleanup. Use `useAppHotkeyList` to include unmounted actions.
+ */
 export function useHotkeyRegistrations(
   owner: object,
 ): HotkeyRegistrationsResult {

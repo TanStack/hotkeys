@@ -70,6 +70,10 @@ export type UseAppHotkeyOptions<T extends AppHotkey = AppHotkey> =
  * Options merge in this order: provider defaults, app hotkey declaration,
  * call-site options.
  *
+ * Bind the intended character, such as `?` for Help. Use physical codes only
+ * for fixed key positions. Pass the ref object as `target` so the hook can
+ * read it after render.
+ *
  * @param hotkey - A chord string, RawHotkeyChord object, sequence, hotkey object
  *   with a `default`, platforms, and `alternates`, or app hotkey.
  *   `undefined`, `null`, or `''` registers nothing, for an optional shortcut.

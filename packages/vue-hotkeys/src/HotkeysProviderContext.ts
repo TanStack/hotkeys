@@ -105,8 +105,9 @@ export interface ProvideHotkeysContextOptions {
  *
  * Nest contexts to create hotkey scopes. A nested context inherits app
  * hotkeys and merges default options. With `scope`, its hotkeys fire only
- * while the component is mounted, enabled, and not hidden by `<KeepAlive>`;
- * with `exclusive`, only its hotkeys fire.
+ * while the component is mounted, enabled, and not hidden by `<KeepAlive>`.
+ * An `exclusive` scope suspends other scopes except nested scopes and those
+ * listed in `allow`. Give stacked dialogs distinct scope names.
  *
  * @example
  * ```ts
@@ -238,6 +239,7 @@ export function useHotkeysContext() {
   return hasInjectionContext() ? inject(HotkeysContext, null) : null
 }
 
+/** Reads the current provider defaults at call time, or an empty object without a provider. */
 export function useDefaultHotkeysOptions() {
   return useHotkeysContext()?.defaultOptions ?? DEFAULT_OPTIONS
 }

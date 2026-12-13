@@ -94,6 +94,11 @@ export type FourModifierHotkeyChord = `Control+Alt+Shift+Meta+${ShiftableKey}`
  * - Three modifiers + common key (Control+Alt+Shift+A, Mod+Alt+Shift+S, etc.)
  * - Four modifiers + common key (Control+Alt+Shift+Meta+A, etc.)
  *
+ * For punctuation, bind the intended character. For Help, use `?` or
+ * `Mod+?`. TypeScript rejects `Shift+/` and `Mod+Shift+/` because layouts
+ * differ in how you type `?`. Use physical codes only as a last resort
+ * when a control must stay in a fixed position across layouts.
+ *
  * ## Modifier Names
  *
  * Use canonical modifier names:

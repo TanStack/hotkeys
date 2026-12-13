@@ -11,7 +11,7 @@ function useKeyHold(key): boolean;
 
 Defined in: [useKeyHold.ts:6](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useKeyHold.ts#L6)
 
-Reports whether a logical key is held.
+Reports whether a logical key is down. Use `useKeyLockState` for the toggled state of Caps Lock.
 
 ## Parameters
 

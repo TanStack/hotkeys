@@ -9,9 +9,10 @@ title: useKeyHold
 function useKeyHold(owner, key): EmberHotkeyState<boolean>;
 ```
 
-Defined in: [packages/ember-hotkeys/src/useKeyHold.ts:8](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useKeyHold.ts#L8)
+Defined in: [packages/ember-hotkeys/src/useKeyHold.ts:11](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useKeyHold.ts#L11)
 
-Getter arguments can read changing tracked component properties.
+Read `.value` to check whether the key is down. Pass a getter for a tracked
+key. For Caps Lock state use `useKeyLockState`.
 
 ## Parameters
 

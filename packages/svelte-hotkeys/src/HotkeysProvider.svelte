@@ -26,4 +26,9 @@
   }))
 </script>
 
+<!--
+@component
+Provides shortcut defaults and an optional app catalog to descendants.
+Give stacked dialogs distinct scopes and use `exclusive` to pause background shortcuts.
+-->
 {@render children()}

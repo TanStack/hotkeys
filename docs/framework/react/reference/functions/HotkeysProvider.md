@@ -9,13 +9,19 @@ title: HotkeysProvider
 function HotkeysProvider<T>(__namedParameters): ReactElement;
 ```
 
-Defined in: [HotkeysProvider.tsx:129](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/HotkeysProvider.tsx#L129)
+Defined in: [HotkeysProvider.tsx:135](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/HotkeysProvider.tsx#L135)
 
 Provides default options, app hotkeys, and the user's custom hotkeys.
 
 Nest providers to create hotkey scopes. A nested provider inherits app
-hotkeys and merges default options. With `scope`, its hotkeys fire only
-while it is mounted and enabled; with `exclusive`, only its hotkeys fire.
+hotkeys and merges default options. Use a named scope to control a group
+of shortcuts together. Register them in descendants of the provider,
+including children rendered through a portal.
+
+Providers with the same scope name share activation. Give stacked dialogs
+distinct names (for example, with React's `useId`). An `exclusive` scope
+suspends other scopes except its nested scopes and any names in `allow`.
+Set `enabled={false}` to deactivate a mounted scope and its nested scopes.
 
 ## Type Parameters
 

@@ -5,10 +5,8 @@ import { useSelector } from './_useSelector'
 import type { IndividualKey, MaybeGetter } from '@tanstack/hotkeys'
 
 /**
- * SolidJS primitive that returns whether a specific key is currently being held.
- *
- * This primitive subscribes to the global KeyStateTracker and uses a selector to determine if the
- * specified key is held.
+ * Returns an accessor for whether the key is down. For the toggled state of
+ * Caps Lock, use `createKeyLockState`.
  *
  * @param key - The key to check (e.g., 'Shift', 'Control', 'A') - can be an accessor function
  * @returns Signal accessor that returns true if the key is currently held down

@@ -1,7 +1,7 @@
 import { getKeyStateTracker } from '@tanstack/hotkeys'
 import { select, subSlot } from './internal'
 
-/** Reads held physical key codes from the shared key tracker. */
+/** Maps held key names to physical codes. Read the entry for `Shift` to distinguish `ShiftLeft` from `ShiftRight`. */
 export function useHeldKeyCodes(): Record<string, string>
 export function useHeldKeyCodes(slot?: symbol): Record<string, string> {
   return select(

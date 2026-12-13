@@ -11,9 +11,9 @@ function useAppHotkeyList(): ComputedRef<RegisteredAppHotkeyListItem[]>;
 
 Defined in: [useAppHotkeys.ts:51](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useAppHotkeys.ts#L51)
 
-Lists every app hotkey with its live status, in declaration order, for
-cheat sheets and settings screens. App hotkeys whose components have not
-mounted are `'inactive'`; those without a hotkey are `'unbound'`.
+Lists the catalog in declaration order. Read the computed ref's `.value`
+for rows with `appHotkey` and `status`. A shortcut without a binding is
+`unbound`. A bound shortcut with no registration is `inactive`.
 
 ## Returns
 

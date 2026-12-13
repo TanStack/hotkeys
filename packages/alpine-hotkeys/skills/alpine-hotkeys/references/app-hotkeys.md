@@ -1,6 +1,6 @@
 # App hotkeys in Alpine
 
-The `@tanstack/hotkeys#app-hotkeys` skill owns the rules. This is the Alpine wiring.
+For conflict and persistence rules see `@tanstack/hotkeys#app-hotkeys`.
 
 ```ts
 // app-hotkeys.ts

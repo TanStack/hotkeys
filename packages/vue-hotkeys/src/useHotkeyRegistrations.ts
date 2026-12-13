@@ -5,10 +5,9 @@ import type { HotkeyRegistrationView } from '@tanstack/hotkeys'
 import type { Ref } from 'vue'
 
 /**
- * Vue composable that reactively reads every hotkey registration, chords and
- * sequences, from the singleton HotkeyManager. Narrow each view with `kind`.
- *
- * This composable does NOT require the HotkeysProvider.
+ * Returns a ref of mounted registrations without requiring a provider. Check
+ * `status` for disabled or suspended shortcuts. Use `useAppHotkeyList` to
+ * include actions on unmounted pages. Narrow each view by `kind`.
  *
  * @returns A ref of all registrations, without callbacks
  *

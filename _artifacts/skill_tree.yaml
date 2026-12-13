@@ -16,17 +16,17 @@ review:
     - .changeset/**
     - '**/CHANGELOG.md'
 skills:
+  # Every entry begins with API discovery through installed declarations.
+  # References cover task-specific workflows after the public API lookup.
   - name: hotkeys-core
     slug: hotkeys-core
     domain: hotkeys
     package: packages/hotkeys
     path: skills/hotkeys-core/SKILL.md
-    description: "Use when adding, fixing, or reviewing keyboard shortcuts with
-      TanStack Hotkeys: replacing keydown listeners or another shortcut library,
-      choosing hotkey options and defaults, deciding how hotkeys turn on and off
-      (enabled, scopes, targets), picking valid cross-platform hotkeys,
-      sequences, or testing hotkeys. Load the framework adapter's skill
-      alongside this when using a framework adapter."
+    description: >-
+      Use this skill when needing to add a keyboard shortcut to an app. Use this
+      skill when considering adding an event listener for event.key or
+      event.code. Load the framework skill for component wiring.
     sources:
       - src/hotkey-manager.ts
       - src/match.ts
@@ -51,11 +51,11 @@ skills:
     domain: app-hotkeys
     package: packages/hotkeys
     path: skills/app-hotkeys/SKILL.md
-    description: Use when an app built with TanStack Hotkeys needs a keyboard
-      shortcut cheat sheet or help dialog, a command palette whose commands may
-      have shortcuts, a settings screen where users rebind, unbind, or reset
-      shortcuts, recording the shortcut a user presses, conflict checks between
-      shortcuts, or saving custom shortcuts to storage.
+    description: >-
+      Use for keyboard shortcut settings, “press a key” recording, conflicts,
+      saved preferences, cheat sheets and command palettes in projects with
+      TanStack Hotkeys. Covers actions on closed pages and changes that must
+      work immediately.
     sources:
       - src/app-hotkeys.ts
       - src/hotkey-recorder.ts
@@ -77,12 +77,12 @@ skills:
     domain: framework-bindings
     package: packages/react-hotkeys
     path: skills/react-hotkeys/SKILL.md
-    description:
-      'Use when adding or fixing keyboard shortcuts in a React app with
-      @tanstack/react-hotkeys: useHotkey and useHotkeys, refs and callback-ref
-      state as targets, HotkeysProvider and AppHotkeysProvider, dialog scopes,
-      app hotkey hooks, recorders, held-key and hint hooks, or replacing
-      useEffect keydown listeners and react-hotkeys-hook.'
+    description: >-
+      Use when a React feature needs keyboard shortcuts, key labels, focused
+      controls, dialogs, held keys or shortcut preferences. If
+      @tanstack/react-hotkeys is installed, use its hooks before writing a
+      window or document keydown listener, even when the ticket omits the
+      library. Also covers migration from react-hotkeys-hook.
     sources:
       - src/useHotkey.ts
       - src/useHotkeys.ts

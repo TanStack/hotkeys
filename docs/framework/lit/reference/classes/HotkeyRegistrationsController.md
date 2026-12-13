@@ -7,9 +7,9 @@ title: HotkeyRegistrationsController
 
 Defined in: [controllers/hotkey-registrations.ts:28](https://github.com/TanStack/hotkeys/blob/main/packages/lit-hotkeys/src/controllers/hotkey-registrations.ts#L28)
 
-A Lit ReactiveController that reads every hotkey registration, chords and
-sequences, from the singleton HotkeyManager and requests an update when
-they change. Narrow each view with `kind`.
+Read `.hotkeys` for mounted registrations. The host updates when they
+change. Check `status` for disabled or suspended shortcuts. Use
+`AppHotkeysController.list` to include actions on unmounted pages.
 
 ## Example
 

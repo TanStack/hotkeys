@@ -9,9 +9,9 @@ title: useHeldKeyCodes
 function useHeldKeyCodes(owner): EmberHotkeyState<Record<string, string>>;
 ```
 
-Defined in: [packages/ember-hotkeys/src/useHeldKeyCodes.ts:6](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useHeldKeyCodes.ts#L6)
+Defined in: [packages/ember-hotkeys/src/useHeldKeyCodes.ts:8](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useHeldKeyCodes.ts#L8)
 
-Reads physical key codes through Ember autotracking.
+Read `.value` to map held key names to physical codes, such as `ShiftLeft`.
 
 ## Parameters
 
