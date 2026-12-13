@@ -9,7 +9,7 @@ title: useCustomHotkeys
 function useCustomHotkeys(): UseCustomHotkeysResult;
 ```
 
-Defined in: [useAppHotkeys.ts:90](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useAppHotkeys.ts#L90)
+Defined in: [useAppHotkeys.ts:91](https://github.com/TanStack/hotkeys/blob/main/packages/preact-hotkeys/src/useAppHotkeys.ts#L91)
 
 Read and update saved overrides. Pass the recorder's `context` to
 `findConflicts` and `setCustomHotkey`. Save the complete

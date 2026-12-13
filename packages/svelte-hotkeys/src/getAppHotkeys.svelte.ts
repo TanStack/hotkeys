@@ -53,12 +53,13 @@ export function getAppHotkeys(): SvelteAppHotkeys {
 }
 
 export interface SvelteAppHotkeyList {
-  /** Every app hotkey with its live status, in declaration order. */
+  /** Every app hotkey with its live status, in object key order (array index IDs first, in ascending order). */
   readonly current: Array<RegisteredAppHotkeyListItem>
 }
 
 /**
- * Lists the catalog in declaration order. Read `.current` reactively for rows
+ * Lists the catalog in object key order, with array index IDs first in ascending order.
+ * Read `.current` reactively for rows
  * with `appHotkey` and `status`. A shortcut without a binding is `unbound`. A
  * bound shortcut with no registration is `inactive`.
  */

@@ -13,8 +13,8 @@ Defined in: [injectHeldKeyCodes.ts:29](https://github.com/TanStack/hotkeys/blob/
 
 Angular inject-based API that returns a signal of a map from held key names to their physical `event.code` values.
 
-Useful for debugging which physical key was pressed (e.g. distinguishing
-left vs right Shift via "ShiftLeft" / "ShiftRight").
+If both Shift keys are held, `Shift` shows only the last one pressed
+(`ShiftLeft` or `ShiftRight`).
 
 ## Returns
 

@@ -9,7 +9,7 @@ title: useCustomHotkeys
 function useCustomHotkeys(): UseCustomHotkeysResult;
 ```
 
-Defined in: [useAppHotkeys.ts:92](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/useAppHotkeys.ts#L92)
+Defined in: [useAppHotkeys.ts:93](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/useAppHotkeys.ts#L93)
 
 Read and update saved overrides. Pass the recorder's `context` to
 `findConflicts` and `setCustomHotkey`. Save the complete

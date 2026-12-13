@@ -180,7 +180,7 @@ export interface AlpineHotkeys {
     >,
     options?: MaybeGetter<HeldModifierOptions>,
   ) => AlpineHotkeyState<boolean>
-  /** Read mounted registrations in `.hotkeys`. Check `status` for disabled or suspended shortcuts. */
+  /** Read mounted registrations in `.hotkeys`. Check `status` for disabled or suspended shortcuts. A core `enabled` getter can change without notifying subscribers. */
   createHotkeyRegistrations: () => HotkeyRegistrationsResult
   /** Read the active, exclusive, allowed, and suspended scopes through `.value`. */
   createHotkeyScopesState: () => AlpineHotkeyState<HotkeyScopesState>

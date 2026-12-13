@@ -8,6 +8,7 @@ import type { ReactiveController, ReactiveControllerHost } from 'lit'
  * Read `.hotkeys` for mounted registrations. The host updates when they
  * change. Check `status` for disabled or suspended shortcuts. Use
  * `AppHotkeysController.list` to include actions on unmounted pages.
+ * Changing the result of a core `enabled` getter alone does not notify subscribers.
  *
  * @example
  * ```ts

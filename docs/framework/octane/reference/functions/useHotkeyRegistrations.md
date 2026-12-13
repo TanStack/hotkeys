@@ -9,12 +9,15 @@ title: useHotkeyRegistrations
 function useHotkeyRegistrations(): HotkeyRegistrationView[];
 ```
 
-Defined in: [useHotkeyRegistrations.ts:30](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkeyRegistrations.ts#L30)
+Defined in: [useHotkeyRegistrations.ts:33](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkeyRegistrations.ts#L33)
 
 Returns mounted registrations without requiring a provider. Changes to
 trigger counts and sequence progress also cause renders. Check `status` for
 disabled or suspended shortcuts. Use `useAppHotkeyList` to include actions
 on unmounted pages. Narrow each view by `kind`.
+
+A core `enabled` getter can change without notifying subscribers.
+In that case, `status` reflects the last registration update.
 
 ## Returns
 

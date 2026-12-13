@@ -9,9 +9,10 @@ title: useAppHotkeyList
 function useAppHotkeyList(): RegisteredAppHotkeyListItem[];
 ```
 
-Defined in: [useAppHotkeys.ts:63](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/useAppHotkeys.ts#L63)
+Defined in: [useAppHotkeys.ts:64](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/useAppHotkeys.ts#L64)
 
-Lists the catalog in declaration order. Each row pairs `appHotkey` with
+Lists the catalog in object key order, with array index IDs first in ascending order.
+Each row pairs `appHotkey` with
 `status`. A shortcut without a binding is `unbound`. A bound shortcut with
 no registration is `inactive`.
 

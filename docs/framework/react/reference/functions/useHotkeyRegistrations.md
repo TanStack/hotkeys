@@ -9,12 +9,13 @@ title: useHotkeyRegistrations
 function useHotkeyRegistrations(): HotkeyRegistrationView[];
 ```
 
-Defined in: [useHotkeyRegistrations.ts:34](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/useHotkeyRegistrations.ts#L34)
+Defined in: [useHotkeyRegistrations.ts:35](https://github.com/TanStack/hotkeys/blob/main/packages/react-hotkeys/src/useHotkeyRegistrations.ts#L35)
 
 Returns mounted registrations without requiring a provider. Changes to
 trigger counts and sequence progress also cause renders. Check `status` for
 disabled or suspended shortcuts. Use `useAppHotkeyList` to include actions
 on unmounted pages. Narrow each view by `kind`.
+Changing the result of a core `enabled` getter alone does not notify subscribers.
 
 ## Returns
 

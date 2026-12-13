@@ -62,12 +62,13 @@ function cheatSheetText(container: HTMLElement): Array<string> {
   })
   return within(list)
     .queryAllByRole('listitem')
-    .map((item) =>
-      Array.from(item.childNodes, (child) => child.textContent)
-        .join(' ')
-        .replace(/\s+/g, ' ')
-        .trim(),
-    )
+    .map((item) => {
+      // Keep adjacent labels and buttons distinct even inside a wrapper.
+      const walker = document.createTreeWalker(item, NodeFilter.SHOW_TEXT)
+      const parts = []
+      while (walker.nextNode()) parts.push(walker.currentNode.textContent)
+      return parts.join(' ').replace(/\s+/g, ' ').trim()
+    })
 }
 
 function readSaved(): unknown {

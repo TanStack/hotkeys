@@ -916,7 +916,7 @@ createHotkeyRegistrations: () => HotkeyRegistrationsResult;
 
 Defined in: [types.ts:184](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L184)
 
-Read mounted registrations in `.hotkeys`. Check `status` for disabled or suspended shortcuts.
+Read mounted registrations in `.hotkeys`. Check `status` for disabled or suspended shortcuts. A core `enabled` getter can change without notifying subscribers.
 
 #### Returns
 

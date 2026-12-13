@@ -9,6 +9,7 @@ import type { HotkeyRegistrationView } from '@tanstack/hotkeys'
  * Check `status` for disabled or suspended shortcuts. Use
  * `injectAppHotkeyList` to include actions on unmounted pages. Narrow each
  * view by `kind`.
+ * Changing the result of a core `enabled` getter alone does not notify subscribers.
  *
  * @returns A signal of all registrations, without callbacks
  *

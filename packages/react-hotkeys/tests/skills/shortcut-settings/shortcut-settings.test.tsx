@@ -15,25 +15,35 @@ describe('skill task: shortcut settings', () => {
     expect(await gradeSettings(solution)).toEqual([])
   })
 
-  it('separates shortcut labels from adjacent Change buttons', async () => {
-    function CheatSheet() {
-      const items = useAppHotkeyList()
-      return (
-        <ul aria-label="Keyboard shortcuts">
-          {items.map(({ appHotkey }) => (
-            <li key={appHotkey.id}>
-              <span>
-                {appHotkey.meta?.name}:{' '}
-                {appHotkey.hotkey && formatForDisplay(appHotkey.hotkey)}
-              </span>
-              <button>Change</button>
-            </li>
-          ))}
-        </ul>
-      )
-    }
-    expect(await gradeSettings({ ...solution, CheatSheet })).toEqual([])
-  })
+  it.each([false, true])(
+    'separates labels from Change buttons (nested=%s)',
+    async (nested) => {
+      function CheatSheet() {
+        const items = useAppHotkeyList()
+        return (
+          <ul aria-label="Keyboard shortcuts">
+            {items.map(({ appHotkey }) => {
+              const controls = (
+                <>
+                  <span>
+                    {appHotkey.meta?.name}:{' '}
+                    {appHotkey.hotkey && formatForDisplay(appHotkey.hotkey)}
+                  </span>
+                  <button>Change</button>
+                </>
+              )
+              return (
+                <li key={appHotkey.id}>
+                  {nested ? <div>{controls}</div> : controls}
+                </li>
+              )
+            })}
+          </ul>
+        )
+      }
+      expect(await gradeSettings({ ...solution, CheatSheet })).toEqual([])
+    },
+  )
 
   it('rejects the starting fixture', async () => {
     expect(await gradeSettings(fixture)).toContain("Command+S didn't save")

@@ -45,7 +45,8 @@ export function injectAppHotkeys(): Signal<RegisteredAppHotkeys> {
 }
 
 /**
- * Lists the catalog in declaration order. Call the signal to read rows with
+ * Lists the catalog in object key order, with array index IDs first in ascending order.
+ * Call the signal to read rows with
  * `appHotkey` and `status`. A shortcut without a binding is `unbound`. A
  * bound shortcut with no registration is `inactive`.
  */

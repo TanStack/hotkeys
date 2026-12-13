@@ -53,7 +53,7 @@ Chords repeat by default. Use `requireReset: true` for a toggle that should fire
 
 - Component lifetime handles mutually exclusive pages. Use `enabled` for temporary unavailability while mounted, so lists and hints show the disabled state. Returning early from a callback leaves the shortcut active.
 - Use `target` for focus within an element. Use a scope to switch a group together. Give each stacked exclusive dialog a unique scope.
-- Escape automatically yields to an open native modal and to a focused ARIA dialog. Target the custom dialog or use its own scope for its close action. For nested menus, focus loss and exceptions read [Scopes and overlays](references/scopes-and-overlays.md).
+- Global `Escape` yields to native modals and focused ARIA dialogs. Bindings in **any named scope** still handle `Escape` in an ARIA dialog, even from an unrelated page section. Target the dialog or use its own scope to close it. For nested menus, focus loss and exceptions read [Scopes and overlays](references/scopes-and-overlays.md).
 
 ## Input handling and browser defaults
 

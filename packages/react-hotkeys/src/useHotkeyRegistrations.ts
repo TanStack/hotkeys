@@ -10,6 +10,7 @@ import type { HotkeyRegistrationView } from '@tanstack/hotkeys'
  * trigger counts and sequence progress also cause renders. Check `status` for
  * disabled or suspended shortcuts. Use `useAppHotkeyList` to include actions
  * on unmounted pages. Narrow each view by `kind`.
+ * Changing the result of a core `enabled` getter alone does not notify subscribers.
  *
  * @returns All registrations, without callbacks
  *

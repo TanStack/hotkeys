@@ -9,11 +9,12 @@ title: getHotkeyRegistrations
 function getHotkeyRegistrations(): SvelteHotkeyRegistrations;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/getHotkeyRegistrations.svelte.ts:38](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/getHotkeyRegistrations.svelte.ts#L38)
+Defined in: [packages/svelte-hotkeys/src/getHotkeyRegistrations.svelte.ts:39](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/getHotkeyRegistrations.svelte.ts#L39)
 
 Read `.hotkeys` for mounted registrations. Check `status` for disabled or
 suspended shortcuts. Use `getAppHotkeyList` to include actions on unmounted
 pages.
+Changing the result of a core `enabled` getter alone does not notify subscribers.
 
 ## Returns
 

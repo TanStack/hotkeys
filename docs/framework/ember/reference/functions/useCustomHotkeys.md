@@ -9,7 +9,7 @@ title: useCustomHotkeys
 function useCustomHotkeys(owner): EmberCustomHotkeys;
 ```
 
-Defined in: [packages/ember-hotkeys/src/useAppHotkeys.ts:58](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useAppHotkeys.ts#L58)
+Defined in: [packages/ember-hotkeys/src/useAppHotkeys.ts:59](https://github.com/TanStack/hotkeys/blob/main/packages/ember-hotkeys/src/useAppHotkeys.ts#L59)
 
 Read and update saved overrides. Pass the recorder's `context` to
 `findConflicts` and `setCustomHotkey`. Save the complete

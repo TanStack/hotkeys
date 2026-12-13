@@ -9,7 +9,7 @@ title: injectCustomHotkeys
 function injectCustomHotkeys(): InjectCustomHotkeysResult;
 ```
 
-Defined in: [injectAppHotkeys.ts:74](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectAppHotkeys.ts#L74)
+Defined in: [injectAppHotkeys.ts:75](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectAppHotkeys.ts#L75)
 
 Read and update saved overrides. Pass the recorder's `context` to
 `findConflicts` and `setCustomHotkey`. Save the complete

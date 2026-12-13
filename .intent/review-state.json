@@ -28,29 +28,31 @@
       ]
     },
     "skill:packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": {
-      "fingerprint": "e5835fa6f3107cddce2279838170e08ab651938a9ba8c1b6586c69b9755bd7db",
+      "fingerprint": "04eabc010ca09796a866f6d7ddec09b5c5f8134137965a481e806f29fb9df48d",
       "snapshot": {
         "docs/framework/angular/guides/provide-hotkeys-and-scopes.md": "b5e26e9e7c50a67b3c290ec07f2d007606014a653129f2ebfde3fe9c20540dd8",
         "docs/framework/angular/quick-start.md": "73e7df201f9ade02edb29c912769b144aa00f13f09e041f8d887cc6d3edfbbc1",
         "packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": "0826f98b3fbc163db6107c25b0fdd0ca76c054b135799e5f89a549acdcac4ef2",
         "packages/angular-hotkeys/skills/angular-hotkeys/references/app-hotkeys.md": "4ce0d85322513dc8778fb32af746539d0e9082cf0094f488c68d1323e678d01b",
         "packages/angular-hotkeys/src/hotkeys-provider.ts": "13d58e891d79a1497cfe83bf4b7949651ac92948231dfdea6f715cd9e3b677d5",
-        "packages/angular-hotkeys/src/injectAppHotkeys.ts": "b763be0cc48d3b584ffa09512ea13fa174ce27117d506139e21553e8373b9a5b",
+        "packages/angular-hotkeys/src/injectAppHotkeys.ts": "54fb968091d4af4a5c4359d7fe7e48b0a538783dfd772f7944960afea1e208c5",
         "packages/angular-hotkeys/src/injectHotkey.ts": "c52f0e562a341031a143a064b227191ea687bf7189174b9fbf50f1e2d7b2af45",
         "packages/angular-hotkeys/src/injectHotkeyRecorder.ts": "ae7602e6ba1b54bdb1029a703df1e286c699c0915e6001ae68863beefcb65636",
         "packages/angular-hotkeys/src/injectHotkeys.ts": "4d148891069c46da98490d3780f45cbd3cdb3e9465644f43c41a1c9e57aea34e"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
-      "outcome": "updated",
-      "reason": "Resolve the core declarations relative to the installed adapter when pnpm exposes only the adapter at the project root.",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "outcome": "no-change",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md",
-        "Verified index.d.ts and hotkey-manager.d.ts from the resolved adapter in a clean pnpm install of packed React with local core. Other adapters reviewed against their manifests.",
-        "13 runner tests and 397 PR tasks passed. The 756 React submissions preceded the pnpm and metadata edits."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "skill:packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md": {
-      "fingerprint": "07274e2892b167e0ad22a5ea3314024f287e1c9ee6edcbfd3fd8a50a9afd6030",
+      "fingerprint": "57c57e040717a9197e28f6bf696573c1998c25fdf8212863dea71244f860210c",
       "snapshot": {
         "docs/framework/ember/guides/app-hotkeys.md": "80c2654ecf1d5f77e13fde564a1e862eb0e12fbf3801054d2c8570bef1814dc3",
         "docs/framework/ember/guides/custom-hotkeys.md": "5e60dc325d1a69c258197b75f3e2a0985f9686241cc3659560007ea25debf6df",
@@ -60,22 +62,24 @@
         "packages/ember-hotkeys/src/createHotkeysScope.ts": "d7ff70b05c966c0cc62fa41254c8a0b40d4cb96cd081be5eb49878a3e148cbac",
         "packages/ember-hotkeys/src/onHotkey.ts": "0cd156d6a90b341d7f1006df47911b3033ba523a68758274c00df7c8cb9dfbff",
         "packages/ember-hotkeys/src/onHotkeys.ts": "a0ef3d3d1065ea4a28021827b363701a7efd2bb07606f9689fe58259080decc2",
-        "packages/ember-hotkeys/src/useAppHotkeys.ts": "312233a50b6d7fa1c4ace80e2788e8a5a3431422f453fe0a7a049701b5ea71d9",
+        "packages/ember-hotkeys/src/useAppHotkeys.ts": "2a5442c2d17ff3cd77036d3dbecdd697a5118f94b320a2345c2e5db4c83e1bea",
         "packages/ember-hotkeys/src/useHotkey.ts": "50a1f87e24f9a1c10bf6beb3536858d9491efe6a6d472010bcf98956779fb3c8",
         "packages/ember-hotkeys/src/useHotkeyRecorder.ts": "67e6ac60574e3d510f8d6199a5eb92303b6315051d1fb8a42decf75dcebc070b",
         "packages/ember-hotkeys/src/useHotkeys.ts": "7461886464a4f70969086f94e617e74becc639c04cdf2ee6e7a5bb9bbdb1b162"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
-      "outcome": "updated",
-      "reason": "Resolve the core declarations relative to the installed adapter when pnpm exposes only the adapter at the project root.",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "outcome": "no-change",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md",
-        "Verified index.d.ts and hotkey-manager.d.ts from the resolved adapter in a clean pnpm install of packed React with local core. Other adapters reviewed against their manifests.",
-        "13 runner tests and 397 PR tasks passed. The 756 React submissions preceded the pnpm and metadata edits."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "5edb90eebd6ed839217cb84db575265f62bb510cf0e44364a1aeab01785daeb7",
+      "fingerprint": "7f6f0236db19ebeed7216bcbc6043dafe6d083accd16d99b15fb1b1967ae5d49",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "475000f686c492f8c638ec27f205d98c5b2d6415bb4e9ec57fc7ee5e81e3baa2",
@@ -83,36 +87,38 @@
         "docs/framework/react/guides/custom-hotkeys.md": "9c2a2cd0b3eea9cafaa3dc5672b59638039d342e8ad5b753b7fe2953723c953f",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "4c29e725fad7b85f2a03e988dee29d527381c65f096b58928b817436819a38a9",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "a37ac35af4e44ba0fd3a5cfdd9fc70d94026c499b29b0876a14c95fbc4b85736",
-        "packages/hotkeys/src/app-hotkeys.ts": "88fd10d3ae8ce075aadfebaccb3b0b60ebcd8bd44a912118460797715e3fc0c6",
+        "packages/hotkeys/src/app-hotkeys.ts": "105adeffa1e8273269d29fbd6a97f2a57b0d105e80a7e3dc3a4765edff234139",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
         "packages/hotkeys/src/hotkey-recorder.ts": "aea5323280962092e3c1b40a3c92ef1ccf2035a87cf36a9299bdd25924e7d9c3",
         "packages/react-hotkeys/tests/skills/shortcut-settings/fixture.tsx": "ecc6155241ebccca4ef4cd76e8925b3abeec73e9d88e6906bdf70e4c604788aa",
-        "packages/react-hotkeys/tests/skills/shortcut-settings/grade.tsx": "111879e9904b4beadc7ed019d181906f02e15b3a8dbbcaa1c1130f90d874e729",
+        "packages/react-hotkeys/tests/skills/shortcut-settings/grade.tsx": "705343d5240a8fde8a1688dcad97fe99edf05704362259e959089260119cb365",
         "packages/react-hotkeys/tests/skills/shortcut-settings/mistakes/full-list-storage.tsx": "1d40680b6046115e8c7c71f474e3487fc953b82220e0f5809b01f39c0ca12206",
         "packages/react-hotkeys/tests/skills/shortcut-settings/mistakes/hotkey-value.tsx": "22070d06c8c505df7aa007245b5728380e15c29b20a7ef2fddb948c18372cf27",
         "packages/react-hotkeys/tests/skills/shortcut-settings/mistakes/registrations-cheat-sheet.tsx": "1b8a8a538377fdb4e4d88f02e6a380bb7920a035e3718f64fec7bbef8c6fd940",
-        "packages/react-hotkeys/tests/skills/shortcut-settings/shortcut-settings.test.tsx": "ef51a579150c114a9a69e788819b5795f87723fbf8c30c22875efac72d0f8b18",
+        "packages/react-hotkeys/tests/skills/shortcut-settings/shortcut-settings.test.tsx": "6a90f6599096c542041481acb90e0a9d705c981e4a8f2288fcea9d0926786b52",
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "8f9af1b0c01df5651f8d52472f123c9eebde810e211625760a3aeff29ed7c915"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
-      "outcome": "updated",
-      "reason": "Resolve the core declarations relative to the installed adapter when pnpm exposes only the adapter at the project root.",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "outcome": "no-change",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/hotkeys/skills/app-hotkeys/SKILL.md",
-        "Verified index.d.ts and hotkey-manager.d.ts from the resolved adapter in a clean pnpm install of packed React with local core. Other adapters reviewed against their manifests.",
-        "13 runner tests and 397 PR tasks passed. The 756 React submissions preceded the pnpm and metadata edits."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "8b3120e73673a6258aa3e640165ee4083046e5df184287116ea253f8aedc8d52",
+      "fingerprint": "d8964f07a5d06d8b8346b4feebdcdda5cf561ca4d10e320b410248752476bb8c",
       "snapshot": {
         "docs/framework/react/guides/choosing-valid-hotkeys.md": "a05befc4397937764aedf43fa0367f6970cfb2738538b828a01de5b4e696f83d",
         "docs/guides/inputs-and-browser-defaults.md": "693be54fe5957e78b04476f297e8a7c29dd174d622f139ab1efd4f454b52899c",
         "docs/guides/key-matching-and-layouts.md": "99eb0d71b446c0969f031a68b236a4abaa225aba81327c78f4fd4513405ba609",
         "docs/guides/sensible-defaults.md": "2ca82a5115e6f2b917405ebe0d8fe44be0d3f8b1af4033e855b7785b3d11d565",
         "docs/guides/ui-libraries-and-overlays.md": "5e38908ec37b2cf80323eab445220445f3297e3d278e6b6842a091eab9ac6222",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "6c44b7c19fc74f832feefc4748934533489160a28937e155df323771bf6f1471",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "f7bbe444080a26b75d9fea986ff3db5ab79e1c05ebb59689c7cde6aaf4ab305c",
         "packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md": "aa49a9851a0ce142edb86a0156fcedc8dfe90ac9ab83d055813fe43218eab387",
         "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "b846de0ec5f265aa5b3d424fb7637ff9f8054854e3b153d5c54eec86600783c8",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "c9e98d42a659cd6f4dbf85512ceae4899b93ed9b1922143663d8cfe00fdf593d",
@@ -129,81 +135,87 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "f911ad74567511bb45696492320cc422f85d35ad58dd61c8b6a85339cd1f17e2",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "e9368b10bd6ae1e4833e33456c79b81a305588d0c5f4f749c1ebfab1c05563e1"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "updated",
-      "reason": "Resolve the core declarations relative to the installed adapter when pnpm exposes only the adapter at the project root.",
+      "reason": "Name the ARIA dialog exception in core so a page-section Escape handler does not rely on automatic yielding in a named scope.",
       "evidence": [
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
-        "Verified index.d.ts and hotkey-manager.d.ts from the resolved adapter in a clean pnpm install of packed React with local core. Other adapters reviewed against their manifests.",
-        "13 runner tests and 397 PR tasks passed. The 756 React submissions preceded the pnpm and metadata edits."
+        "packages/hotkeys/src/_event-target.ts",
+        "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md",
+        "148 tests passed across escape-layers, key-state-tracker and app-hotkeys. No new model session for this wording change."
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
-      "fingerprint": "c5c9d495e3c0345398f55ac082ffe08a69c9b957abb4ddf3e2c5d66ed4aeb1bb",
+      "fingerprint": "4518d5f269e0d045b85a84fe80d3ecff80805cd70378d8249f4ab8aa14c69373",
       "snapshot": {
         "docs/framework/lit/guides/app-hotkeys.md": "fabf73516f7ad85606a6366384a50f7ff2414346f55cab1febe8ccb3abd3fc1e",
         "docs/framework/lit/guides/custom-hotkeys.md": "e9e1271d5b8367d2531c36817be4e87628f02a117759ae122a027bb8a2d9bb59",
         "docs/framework/lit/quick-start.md": "296baf5038d0143c4b8511b4c59e5a2856d345226511da1a5aab57846c39b9be",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "121f7bf2027ac95d1d8c11f56ea8e68b2c5dcf4e1c46f3c91d7b7fe246a99716",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "dc77be19866d2582e0feb3f04d4b0e6d00796aa42807c1350bdd10592717fe76",
-        "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "bc7c1208c7ba75149fedbf22fe48859ce3389043196c0240798a20a36db43d1c",
+        "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "6a05daee1247f4e37d6ee9d23a8e97614cd0ad47584674e309535aaeb50ce4c9",
         "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "ac4adc738108631eda84558cf6ce6cd4df325132d74d0dac12ac2cbac39ea732",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "4cc4198cb60316ffdd0c9f574f1aa4b7ce228568fad1a2e8ee3f363606c852a5",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "67a590dc182ac41c4e01aad7441a022296a05794459b0b244a26850600e44092"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
-      "outcome": "updated",
-      "reason": "Resolve the core declarations relative to the installed adapter when pnpm exposes only the adapter at the project root.",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "outcome": "no-change",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md",
-        "Verified index.d.ts and hotkey-manager.d.ts from the resolved adapter in a clean pnpm install of packed React with local core. Other adapters reviewed against their manifests.",
-        "13 runner tests and 397 PR tasks passed. The 756 React submissions preceded the pnpm and metadata edits."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "skill:packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": {
-      "fingerprint": "777881f37a6ef802981c5d9030410cf8a3c15d188e129cbdd5a37273220eba36",
+      "fingerprint": "39c7a587905f8781757773075b4d2983db7c6bfddb68ef06189bcac082c4d8eb",
       "snapshot": {
         "docs/framework/octane/guides/hotkeys-provider-and-scopes.md": "11523c680a3023f17678501c9731e0f00308866ad50714abaf1369b47c9376d5",
         "docs/framework/octane/quick-start.md": "810790438dc82fd55458fc74b5ed514845a95ae71f0eca25de21d181c2479140",
         "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "1252d3bfd17b3691bbea3400466620b8fe810241ffa2d1db60886b793176a097",
         "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "94a55233f48510150d8f5defc3762a37cead9a65bbc32ec445955e4d1cc15ad1",
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "db0b656cd8f9bbef757011001e9a26b65456eeb03a980a2488e168781ca4c209",
-        "packages/octane-hotkeys/src/useAppHotkeys.ts": "fbeecc1bdffdcc93fbddb92a48489cebc1c09a2eed5faa1893abadf1ca38cf87",
+        "packages/octane-hotkeys/src/useAppHotkeys.ts": "f401e40bebf5cfb00160c57d54b870d5dfa25b470088b57cceda86e3a6809c22",
         "packages/octane-hotkeys/src/useHotkey.ts": "c64f0c988a71850ef6e87cbbe767f4b0bc81ba5af01f4d8015603d9965e9327f",
         "packages/octane-hotkeys/src/useHotkeys.ts": "b7b984b8bce32325b037775d6dee6a0a44d9c174090f8a889709325950dab727"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
-      "outcome": "updated",
-      "reason": "Resolve the core declarations relative to the installed adapter when pnpm exposes only the adapter at the project root.",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "outcome": "no-change",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md",
-        "Verified index.d.ts and hotkey-manager.d.ts from the resolved adapter in a clean pnpm install of packed React with local core. Other adapters reviewed against their manifests.",
-        "13 runner tests and 397 PR tasks passed. The 756 React submissions preceded the pnpm and metadata edits."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "skill:packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": {
-      "fingerprint": "a72cd2347ca0db432ac878daac176a4ad4b775bed40868b9b94ed829b2564899",
+      "fingerprint": "dd02aea4fa22a8b52ae5eb9bbd619cd90d2bc4f878502a26375b9cdcc204b9b5",
       "snapshot": {
         "docs/framework/preact/guides/hotkeys-provider-and-scopes.md": "bd8e5a271f80ed7a90ea5efa432d2e9bdd314612374190b07013450a59652b41",
         "docs/framework/preact/quick-start.md": "ae2059f658645f4b8411207dccd31057943ee19a0506235d74a144b643f161c7",
         "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "81a34ea2c1a123b5e67651833ccf39f4a0310204c8d5fa6fdc7491603fdfde3b",
         "packages/preact-hotkeys/skills/preact-hotkeys/references/app-hotkeys.md": "3a3ca848e6ae024a5325d291f4113451346ed608eaeee1697230630467e05f25",
         "packages/preact-hotkeys/src/HotkeysProvider.tsx": "d2109bf095d422fcbcad626ac67778b45485bb4495256938aec4b513ce60d7be",
-        "packages/preact-hotkeys/src/useAppHotkeys.ts": "d35681814964efc6f5d7c72d6c4218dc8f4fa7331e43a4ccb5ad167b904381aa",
+        "packages/preact-hotkeys/src/useAppHotkeys.ts": "9a39eb92678089fde6154958b4b1737897f4a433a16bedb1db4b7768ca20b11f",
         "packages/preact-hotkeys/src/useHotkey.ts": "42f350897efec58e3b0132b9bea72cfb8d2bd63cd221481ece19c82bce9c6340",
         "packages/preact-hotkeys/src/useHotkeys.ts": "4183155a0fff6dec8429ea3e7384c816a38315ae87c307e57fe2d5426eace515"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
-      "outcome": "updated",
-      "reason": "Resolve the core declarations relative to the installed adapter when pnpm exposes only the adapter at the project root.",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "outcome": "no-change",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md",
-        "Verified index.d.ts and hotkey-manager.d.ts from the resolved adapter in a clean pnpm install of packed React with local core. Other adapters reviewed against their manifests.",
-        "13 runner tests and 397 PR tasks passed. The 756 React submissions preceded the pnpm and metadata edits."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "skill:packages/react-hotkeys/skills/react-hotkeys/SKILL.md": {
-      "fingerprint": "4f2222ff305e90eb7db27b932435d986c35cfadc6097737dce6b563ef0181784",
+      "fingerprint": "3f006de1042f5d83824461f48560cb7bf1fad78dcfe328e8f09d4337db61731f",
       "snapshot": {
         "docs/framework/react/guides/hotkeys-provider-and-scopes.md": "7a1f511c5c6e67ed1d40b050dcf333af3bee896bb297f58d3c90ce866908c53b",
         "docs/framework/react/quick-start.md": "45686c7c29713c498ba3df8f2e86e8681373048ed9a476b27a165864bb92194d",
@@ -211,7 +223,7 @@
         "packages/react-hotkeys/skills/react-hotkeys/references/app-hotkeys.md": "7c70027e0b92f1f8bfc3fcdda7288955c13400f482f35fe5bee4969dc0561a89",
         "packages/react-hotkeys/src/AppHotkeysProvider.tsx": "b75dd646421fc7f5f5fa868607aa342aeb0b55c109c1adc666d78d968b1fad1a",
         "packages/react-hotkeys/src/HotkeysProvider.tsx": "bfda856a1989c68b42f6c44b3763d02cd2284e13f1189ee803e08957433f1896",
-        "packages/react-hotkeys/src/useAppHotkeys.ts": "b1a4f56b435e52cced6e40b99865de7571959fed454eb9bcdd05c15b2c7ef9e2",
+        "packages/react-hotkeys/src/useAppHotkeys.ts": "600a5df9974d178f6555fa68f4759e9d8ecbc4e91d341d86320dd994fa086aef",
         "packages/react-hotkeys/src/useHotkey.ts": "8a5aaaee52d197db2ae2fad18233e0ffed61480fa0b80b45030dcb6dbf7ae18c",
         "packages/react-hotkeys/src/useHotkeys.ts": "665ac8114b8e19a6e447d33e66825640ae9462b7d92e72d5f6791acdf83f665a",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "222442d7c752fe2d026070af521367cdd040c5379db5776a8c6ec4fd90f04f1b",
@@ -224,46 +236,50 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "f911ad74567511bb45696492320cc422f85d35ad58dd61c8b6a85339cd1f17e2",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "e9368b10bd6ae1e4833e33456c79b81a305588d0c5f4f749c1ebfab1c05563e1",
         "packages/react-hotkeys/tests/skills/shortcut-settings/fixture.tsx": "ecc6155241ebccca4ef4cd76e8925b3abeec73e9d88e6906bdf70e4c604788aa",
-        "packages/react-hotkeys/tests/skills/shortcut-settings/grade.tsx": "111879e9904b4beadc7ed019d181906f02e15b3a8dbbcaa1c1130f90d874e729",
+        "packages/react-hotkeys/tests/skills/shortcut-settings/grade.tsx": "705343d5240a8fde8a1688dcad97fe99edf05704362259e959089260119cb365",
         "packages/react-hotkeys/tests/skills/shortcut-settings/mistakes/full-list-storage.tsx": "1d40680b6046115e8c7c71f474e3487fc953b82220e0f5809b01f39c0ca12206",
         "packages/react-hotkeys/tests/skills/shortcut-settings/mistakes/hotkey-value.tsx": "22070d06c8c505df7aa007245b5728380e15c29b20a7ef2fddb948c18372cf27",
         "packages/react-hotkeys/tests/skills/shortcut-settings/mistakes/registrations-cheat-sheet.tsx": "1b8a8a538377fdb4e4d88f02e6a380bb7920a035e3718f64fec7bbef8c6fd940",
-        "packages/react-hotkeys/tests/skills/shortcut-settings/shortcut-settings.test.tsx": "ef51a579150c114a9a69e788819b5795f87723fbf8c30c22875efac72d0f8b18",
+        "packages/react-hotkeys/tests/skills/shortcut-settings/shortcut-settings.test.tsx": "6a90f6599096c542041481acb90e0a9d705c981e4a8f2288fcea9d0926786b52",
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "8f9af1b0c01df5651f8d52472f123c9eebde810e211625760a3aeff29ed7c915"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
-      "outcome": "updated",
-      "reason": "Resolve the core declarations relative to the installed adapter when pnpm exposes only the adapter at the project root.",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "outcome": "no-change",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/react-hotkeys/skills/react-hotkeys/SKILL.md",
-        "Verified index.d.ts and hotkey-manager.d.ts from the resolved adapter in a clean pnpm install of packed React with local core. Other adapters reviewed against their manifests.",
-        "13 runner tests and 397 PR tasks passed. The 756 React submissions preceded the pnpm and metadata edits."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "skill:packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": {
-      "fingerprint": "ed0f2cba452e648e39c440d4fc541e370d430befbdae3d49ab1aa3ef6edca7e8",
+      "fingerprint": "d475a2bcd53b1d12db66919d13119de50a7a3f1b170c742aeb80fb84f871989f",
       "snapshot": {
         "docs/framework/solid/guides/hotkeys-provider-and-scopes.md": "84f1250a80fe48db9fe66558897f55314f379bdf068a9745a28f70d5cff3fcdc",
         "docs/framework/solid/quick-start.md": "04ffcb24035cc2139f5ac053e2962944589f01043d3a5d9d8ff3ac8a224bb0b3",
         "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "0f62166118f3c33c504f28de4103a5ff015f6cd3c01ef71dcba163dd8d75d1be",
         "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "1a6f547b60cd90eef539876366ff17fca80aa8da03e2f510b4c5a8baf69e783b",
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "5d244746c3a4ac24c14c2a7291a0f16b779459014a2f3c20604efb0ea5bad00f",
-        "packages/solid-hotkeys/src/appHotkeys.ts": "1155d4dfd384b41919d2490d183727c16633f030d898f0c6b968ec9741510ec8",
+        "packages/solid-hotkeys/src/appHotkeys.ts": "7e9c3dd663a7c5b863dc95d75a96df5ee3ad7f595ea251e011c5ac1a2a76448a",
         "packages/solid-hotkeys/src/createHotkey.ts": "5f2915b6fa0780e0698bcd88be8971e1373ae9b5062ffae037b61567711d0941",
         "packages/solid-hotkeys/src/createHotkeys.ts": "6caeb2c97fdbd9efd7660141ef4a3f2385f561ac461a2fc7dce7e5e473621262"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
-      "outcome": "updated",
-      "reason": "Resolve the core declarations relative to the installed adapter when pnpm exposes only the adapter at the project root.",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "outcome": "no-change",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md",
-        "Verified index.d.ts and hotkey-manager.d.ts from the resolved adapter in a clean pnpm install of packed React with local core. Other adapters reviewed against their manifests.",
-        "13 runner tests and 397 PR tasks passed. The 756 React submissions preceded the pnpm and metadata edits."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "skill:packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": {
-      "fingerprint": "63afca57c3b207a92da02a35298d154519fd7546c357da0a3f013abb5bc63b61",
+      "fingerprint": "d47ab4c539cfbf3ff9ea12a9fdc5f223339053e6c1d3040d314cc8008a51f2ef",
       "snapshot": {
         "docs/framework/svelte/guides/hotkeys-provider-and-scopes.md": "d8ab188a74c838ba04e166a971c9d3214f65ece0f6120b6a24368d1f4ceefcec",
         "docs/framework/svelte/quick-start.md": "f4e266816a868362653c6b74c525c28f360cc94ee8a65c24559b6f5af9ad69ec",
@@ -274,19 +290,21 @@
         "packages/svelte-hotkeys/src/createHotkey.svelte.ts": "63c660eeda023745f1b36ff577206c683c9d8805578e3f16ec0480e1f1255786",
         "packages/svelte-hotkeys/src/createHotkeyRecorder.svelte.ts": "78dc96dcc7127235a29ec03fb41920503bda7838b8e54b878cf5b7320d2c8f6b",
         "packages/svelte-hotkeys/src/createHotkeys.svelte.ts": "81bd45e05a0e5af4bda5ca777a3506ed07f3316bd20ce04f32efd956036c3435",
-        "packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts": "90854fe5da35f93803b95dac203bf6adccaac59076342e8026290509031d6ef2"
+        "packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts": "1a21d9a0538be174ccff81ff32bbf04cd7221a4f3d63aae3e9024e02c937cb52"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
-      "outcome": "updated",
-      "reason": "Resolve the core declarations relative to the installed adapter when pnpm exposes only the adapter at the project root.",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "outcome": "no-change",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md",
-        "Verified index.d.ts and hotkey-manager.d.ts from the resolved adapter in a clean pnpm install of packed React with local core. Other adapters reviewed against their manifests.",
-        "13 runner tests and 397 PR tasks passed. The 756 React submissions preceded the pnpm and metadata edits."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "skill:packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": {
-      "fingerprint": "e482f851741971730c3f05a2d3f0e0e420b384d9da57056ff05a50afcb8b24cd",
+      "fingerprint": "12ee17352a14b3fdd07ec1aa5b1bb84709ff8fa7c7f99a37fc2db285f92db421",
       "snapshot": {
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "61dc7209dd679187272e0c203368836443e6785b513229740f9508de7a99c252",
         "docs/framework/vue/quick-start.md": "db7dfaed2a234be065f14e4a2b118260bf5be63a3a20ca5a9b74ed49a12022b2",
@@ -294,22 +312,24 @@
         "packages/vue-hotkeys/skills/vue-hotkeys/references/app-hotkeys.md": "5873ba99201fcc1271bc4f7c2d0e10396e416931579ba95d599bf9bc6bee4367",
         "packages/vue-hotkeys/src/HotkeysProvider.tsx": "454deb6eae2e9945a729efd8f9e26322008b08fc89bb3a5cd473ea6597791189",
         "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "e165d64f2d17610510b8efa00a5ba1dc876805506b6ea68b4749dd27b1aae8e6",
-        "packages/vue-hotkeys/src/useAppHotkeys.ts": "9e7be5432b9a11957f82ce50ac17c577c8b722099ce41c540d4c4e2123b946c8",
+        "packages/vue-hotkeys/src/useAppHotkeys.ts": "f877578e2f6b10c3a31b34361f70ab8375fdb77ed0a5b7b1f2ae095c756b7bfb",
         "packages/vue-hotkeys/src/useHotkey.ts": "83605653cd8e0a12a3164eac8b661ec416fa7dfa347f153a1cef5cc82c039eac",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
         "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
-      "outcome": "updated",
-      "reason": "Resolve the core declarations relative to the installed adapter when pnpm exposes only the adapter at the project root.",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "outcome": "no-change",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md",
-        "Verified index.d.ts and hotkey-manager.d.ts from the resolved adapter in a clean pnpm install of packed React with local core. Other adapters reviewed against their manifests.",
-        "13 runner tests and 397 PR tasks passed. The 756 React submissions preceded the pnpm and metadata edits."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "fdd771b399877f9c805f06920b19e9ff9d7c49f363f297d2e548533f85fa6b82",
+      "fingerprint": "eab1c48654ee9cd01837b78eb311d70bb0c12697e3bd1f5b9a7650a7313dc243",
       "snapshot": {
         "_artifacts/domain_map.yaml": "19ea427692ea303d85bdf61a8d6d754c69d3f4c065f2434ba32f93c7ff2a275d",
         "_artifacts/skill_spec.md": "971fc98546beabec667b4e0dc183d48bb26108de650a3dce764b20570906b311",
@@ -358,7 +378,7 @@
         "packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md": "0826f98b3fbc163db6107c25b0fdd0ca76c054b135799e5f89a549acdcac4ef2",
         "packages/angular-hotkeys/skills/angular-hotkeys/references/app-hotkeys.md": "4ce0d85322513dc8778fb32af746539d0e9082cf0094f488c68d1323e678d01b",
         "packages/angular-hotkeys/src/hotkeys-provider.ts": "13d58e891d79a1497cfe83bf4b7949651ac92948231dfdea6f715cd9e3b677d5",
-        "packages/angular-hotkeys/src/injectAppHotkeys.ts": "b763be0cc48d3b584ffa09512ea13fa174ce27117d506139e21553e8373b9a5b",
+        "packages/angular-hotkeys/src/injectAppHotkeys.ts": "54fb968091d4af4a5c4359d7fe7e48b0a538783dfd772f7944960afea1e208c5",
         "packages/angular-hotkeys/src/injectHotkey.ts": "c52f0e562a341031a143a064b227191ea687bf7189174b9fbf50f1e2d7b2af45",
         "packages/angular-hotkeys/src/injectHotkeyRecorder.ts": "ae7602e6ba1b54bdb1029a703df1e286c699c0915e6001ae68863beefcb65636",
         "packages/angular-hotkeys/src/injectHotkeys.ts": "4d148891069c46da98490d3780f45cbd3cdb3e9465644f43c41a1c9e57aea34e",
@@ -367,45 +387,45 @@
         "packages/ember-hotkeys/src/createHotkeysScope.ts": "d7ff70b05c966c0cc62fa41254c8a0b40d4cb96cd081be5eb49878a3e148cbac",
         "packages/ember-hotkeys/src/onHotkey.ts": "0cd156d6a90b341d7f1006df47911b3033ba523a68758274c00df7c8cb9dfbff",
         "packages/ember-hotkeys/src/onHotkeys.ts": "a0ef3d3d1065ea4a28021827b363701a7efd2bb07606f9689fe58259080decc2",
-        "packages/ember-hotkeys/src/useAppHotkeys.ts": "312233a50b6d7fa1c4ace80e2788e8a5a3431422f453fe0a7a049701b5ea71d9",
+        "packages/ember-hotkeys/src/useAppHotkeys.ts": "2a5442c2d17ff3cd77036d3dbecdd697a5118f94b320a2345c2e5db4c83e1bea",
         "packages/ember-hotkeys/src/useHotkey.ts": "50a1f87e24f9a1c10bf6beb3536858d9491efe6a6d472010bcf98956779fb3c8",
         "packages/ember-hotkeys/src/useHotkeyRecorder.ts": "67e6ac60574e3d510f8d6199a5eb92303b6315051d1fb8a42decf75dcebc070b",
         "packages/ember-hotkeys/src/useHotkeys.ts": "7461886464a4f70969086f94e617e74becc639c04cdf2ee6e7a5bb9bbdb1b162",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "4c29e725fad7b85f2a03e988dee29d527381c65f096b58928b817436819a38a9",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "a37ac35af4e44ba0fd3a5cfdd9fc70d94026c499b29b0876a14c95fbc4b85736",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "6c44b7c19fc74f832feefc4748934533489160a28937e155df323771bf6f1471",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "f7bbe444080a26b75d9fea986ff3db5ab79e1c05ebb59689c7cde6aaf4ab305c",
         "packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md": "aa49a9851a0ce142edb86a0156fcedc8dfe90ac9ab83d055813fe43218eab387",
         "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "b846de0ec5f265aa5b3d424fb7637ff9f8054854e3b153d5c54eec86600783c8",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "c9e98d42a659cd6f4dbf85512ceae4899b93ed9b1922143663d8cfe00fdf593d",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
-        "packages/hotkeys/src/app-hotkeys.ts": "88fd10d3ae8ce075aadfebaccb3b0b60ebcd8bd44a912118460797715e3fc0c6",
+        "packages/hotkeys/src/app-hotkeys.ts": "105adeffa1e8273269d29fbd6a97f2a57b0d105e80a7e3dc3a4765edff234139",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
         "packages/hotkeys/src/hotkey-manager.ts": "e247be13651290d95a1b64fe43e676d2fba6bc5c66ce583e4a4d8f5f0be0340c",
         "packages/hotkeys/src/hotkey-recorder.ts": "aea5323280962092e3c1b40a3c92ef1ccf2035a87cf36a9299bdd25924e7d9c3",
         "packages/hotkeys/src/match.ts": "47151b659b5cb3289fb3c87222b42c5bf76e2e991cb58a1dae957745aca13efa",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "121f7bf2027ac95d1d8c11f56ea8e68b2c5dcf4e1c46f3c91d7b7fe246a99716",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "dc77be19866d2582e0feb3f04d4b0e6d00796aa42807c1350bdd10592717fe76",
-        "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "bc7c1208c7ba75149fedbf22fe48859ce3389043196c0240798a20a36db43d1c",
+        "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "6a05daee1247f4e37d6ee9d23a8e97614cd0ad47584674e309535aaeb50ce4c9",
         "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "ac4adc738108631eda84558cf6ce6cd4df325132d74d0dac12ac2cbac39ea732",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "4cc4198cb60316ffdd0c9f574f1aa4b7ce228568fad1a2e8ee3f363606c852a5",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "67a590dc182ac41c4e01aad7441a022296a05794459b0b244a26850600e44092",
         "packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": "1252d3bfd17b3691bbea3400466620b8fe810241ffa2d1db60886b793176a097",
         "packages/octane-hotkeys/skills/octane-hotkeys/references/app-hotkeys.md": "94a55233f48510150d8f5defc3762a37cead9a65bbc32ec445955e4d1cc15ad1",
         "packages/octane-hotkeys/src/HotkeysProvider.ts": "db0b656cd8f9bbef757011001e9a26b65456eeb03a980a2488e168781ca4c209",
-        "packages/octane-hotkeys/src/useAppHotkeys.ts": "fbeecc1bdffdcc93fbddb92a48489cebc1c09a2eed5faa1893abadf1ca38cf87",
+        "packages/octane-hotkeys/src/useAppHotkeys.ts": "f401e40bebf5cfb00160c57d54b870d5dfa25b470088b57cceda86e3a6809c22",
         "packages/octane-hotkeys/src/useHotkey.ts": "c64f0c988a71850ef6e87cbbe767f4b0bc81ba5af01f4d8015603d9965e9327f",
         "packages/octane-hotkeys/src/useHotkeys.ts": "b7b984b8bce32325b037775d6dee6a0a44d9c174090f8a889709325950dab727",
         "packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md": "81a34ea2c1a123b5e67651833ccf39f4a0310204c8d5fa6fdc7491603fdfde3b",
         "packages/preact-hotkeys/skills/preact-hotkeys/references/app-hotkeys.md": "3a3ca848e6ae024a5325d291f4113451346ed608eaeee1697230630467e05f25",
         "packages/preact-hotkeys/src/HotkeysProvider.tsx": "d2109bf095d422fcbcad626ac67778b45485bb4495256938aec4b513ce60d7be",
-        "packages/preact-hotkeys/src/useAppHotkeys.ts": "d35681814964efc6f5d7c72d6c4218dc8f4fa7331e43a4ccb5ad167b904381aa",
+        "packages/preact-hotkeys/src/useAppHotkeys.ts": "9a39eb92678089fde6154958b4b1737897f4a433a16bedb1db4b7768ca20b11f",
         "packages/preact-hotkeys/src/useHotkey.ts": "42f350897efec58e3b0132b9bea72cfb8d2bd63cd221481ece19c82bce9c6340",
         "packages/preact-hotkeys/src/useHotkeys.ts": "4183155a0fff6dec8429ea3e7384c816a38315ae87c307e57fe2d5426eace515",
         "packages/react-hotkeys/skills/react-hotkeys/SKILL.md": "5a246ddef5546e573757ac688b6051ca69b83e63b08d019dcd562c9d9d6194f8",
         "packages/react-hotkeys/skills/react-hotkeys/references/app-hotkeys.md": "7c70027e0b92f1f8bfc3fcdda7288955c13400f482f35fe5bee4969dc0561a89",
         "packages/react-hotkeys/src/AppHotkeysProvider.tsx": "b75dd646421fc7f5f5fa868607aa342aeb0b55c109c1adc666d78d968b1fad1a",
         "packages/react-hotkeys/src/HotkeysProvider.tsx": "bfda856a1989c68b42f6c44b3763d02cd2284e13f1189ee803e08957433f1896",
-        "packages/react-hotkeys/src/useAppHotkeys.ts": "b1a4f56b435e52cced6e40b99865de7571959fed454eb9bcdd05c15b2c7ef9e2",
+        "packages/react-hotkeys/src/useAppHotkeys.ts": "600a5df9974d178f6555fa68f4759e9d8ecbc4e91d341d86320dd994fa086aef",
         "packages/react-hotkeys/src/useHotkey.ts": "8a5aaaee52d197db2ae2fad18233e0ffed61480fa0b80b45030dcb6dbf7ae18c",
         "packages/react-hotkeys/src/useHotkeys.ts": "665ac8114b8e19a6e447d33e66825640ae9462b7d92e72d5f6791acdf83f665a",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "222442d7c752fe2d026070af521367cdd040c5379db5776a8c6ec4fd90f04f1b",
@@ -418,17 +438,17 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "f911ad74567511bb45696492320cc422f85d35ad58dd61c8b6a85339cd1f17e2",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "e9368b10bd6ae1e4833e33456c79b81a305588d0c5f4f749c1ebfab1c05563e1",
         "packages/react-hotkeys/tests/skills/shortcut-settings/fixture.tsx": "ecc6155241ebccca4ef4cd76e8925b3abeec73e9d88e6906bdf70e4c604788aa",
-        "packages/react-hotkeys/tests/skills/shortcut-settings/grade.tsx": "111879e9904b4beadc7ed019d181906f02e15b3a8dbbcaa1c1130f90d874e729",
+        "packages/react-hotkeys/tests/skills/shortcut-settings/grade.tsx": "705343d5240a8fde8a1688dcad97fe99edf05704362259e959089260119cb365",
         "packages/react-hotkeys/tests/skills/shortcut-settings/mistakes/full-list-storage.tsx": "1d40680b6046115e8c7c71f474e3487fc953b82220e0f5809b01f39c0ca12206",
         "packages/react-hotkeys/tests/skills/shortcut-settings/mistakes/hotkey-value.tsx": "22070d06c8c505df7aa007245b5728380e15c29b20a7ef2fddb948c18372cf27",
         "packages/react-hotkeys/tests/skills/shortcut-settings/mistakes/registrations-cheat-sheet.tsx": "1b8a8a538377fdb4e4d88f02e6a380bb7920a035e3718f64fec7bbef8c6fd940",
-        "packages/react-hotkeys/tests/skills/shortcut-settings/shortcut-settings.test.tsx": "ef51a579150c114a9a69e788819b5795f87723fbf8c30c22875efac72d0f8b18",
+        "packages/react-hotkeys/tests/skills/shortcut-settings/shortcut-settings.test.tsx": "6a90f6599096c542041481acb90e0a9d705c981e4a8f2288fcea9d0926786b52",
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "8f9af1b0c01df5651f8d52472f123c9eebde810e211625760a3aeff29ed7c915",
         "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "0f62166118f3c33c504f28de4103a5ff015f6cd3c01ef71dcba163dd8d75d1be",
         "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "1a6f547b60cd90eef539876366ff17fca80aa8da03e2f510b4c5a8baf69e783b",
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "5d244746c3a4ac24c14c2a7291a0f16b779459014a2f3c20604efb0ea5bad00f",
-        "packages/solid-hotkeys/src/appHotkeys.ts": "1155d4dfd384b41919d2490d183727c16633f030d898f0c6b968ec9741510ec8",
+        "packages/solid-hotkeys/src/appHotkeys.ts": "7e9c3dd663a7c5b863dc95d75a96df5ee3ad7f595ea251e011c5ac1a2a76448a",
         "packages/solid-hotkeys/src/createHotkey.ts": "5f2915b6fa0780e0698bcd88be8971e1373ae9b5062ffae037b61567711d0941",
         "packages/solid-hotkeys/src/createHotkeys.ts": "6caeb2c97fdbd9efd7660141ef4a3f2385f561ac461a2fc7dce7e5e473621262",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "72c8ca2d539cc333be93dd7e488df70d7685432d03bf41682f2e31d1fe0a58ab",
@@ -438,23 +458,23 @@
         "packages/svelte-hotkeys/src/createHotkey.svelte.ts": "63c660eeda023745f1b36ff577206c683c9d8805578e3f16ec0480e1f1255786",
         "packages/svelte-hotkeys/src/createHotkeyRecorder.svelte.ts": "78dc96dcc7127235a29ec03fb41920503bda7838b8e54b878cf5b7320d2c8f6b",
         "packages/svelte-hotkeys/src/createHotkeys.svelte.ts": "81bd45e05a0e5af4bda5ca777a3506ed07f3316bd20ce04f32efd956036c3435",
-        "packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts": "90854fe5da35f93803b95dac203bf6adccaac59076342e8026290509031d6ef2",
+        "packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts": "1a21d9a0538be174ccff81ff32bbf04cd7221a4f3d63aae3e9024e02c937cb52",
         "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": "5967b038d9751a7619df5c6338f8d1fa8f9be9e1b12c59f030724443a17f2613",
         "packages/vue-hotkeys/skills/vue-hotkeys/references/app-hotkeys.md": "5873ba99201fcc1271bc4f7c2d0e10396e416931579ba95d599bf9bc6bee4367",
         "packages/vue-hotkeys/src/HotkeysProvider.tsx": "454deb6eae2e9945a729efd8f9e26322008b08fc89bb3a5cd473ea6597791189",
         "packages/vue-hotkeys/src/HotkeysProviderContext.ts": "e165d64f2d17610510b8efa00a5ba1dc876805506b6ea68b4749dd27b1aae8e6",
-        "packages/vue-hotkeys/src/useAppHotkeys.ts": "9e7be5432b9a11957f82ce50ac17c577c8b722099ce41c540d4c4e2123b946c8",
+        "packages/vue-hotkeys/src/useAppHotkeys.ts": "f877578e2f6b10c3a31b34361f70ab8375fdb77ed0a5b7b1f2ae095c756b7bfb",
         "packages/vue-hotkeys/src/useHotkey.ts": "83605653cd8e0a12a3164eac8b661ec416fa7dfa347f153a1cef5cc82c039eac",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
         "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
-      "outcome": "updated",
-      "reason": "Clarified the scope of the earlier React trial in skill_spec.md. Dependency resolution adds no domain or prerequisite and changes no skill descriptions.",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "outcome": "no-change",
+      "reason": "The Escape exception is already covered by scopes and overlays. The same tasks, references and prerequisites apply. Catalog order and getter details stay in JSDoc.",
       "evidence": [
-        "_artifacts/skill_spec.md",
         "_artifacts/domain_map.yaml",
         "_artifacts/skill_tree.yaml",
+        "_artifacts/skill_spec.md",
         "intent maintainer sync found no metadata changes."
       ]
     },
@@ -1576,15 +1596,19 @@
       ]
     },
     "source:docs/framework/alpine/reference/interfaces/AlpineHotkeys.md": {
-      "fingerprint": "6615d3a3de7558d8056b310ce8af261a63f22a3d7fc0803473dd46d5ad90e945",
+      "fingerprint": "878925a6a632f4a4aaa0c9bdc56fef233742f1366e2e5f96d63be1ad7cd46ff6",
       "snapshot": {
-        "docs/framework/alpine/reference/interfaces/AlpineHotkeys.md": "73943e02b5a432e9e30831ed2f3186598cfe8793d678b7db02eb065faff590a2"
+        "docs/framework/alpine/reference/interfaces/AlpineHotkeys.md": "820cf835bdcc5d1f87e6215004c63ed9e46424b8310636ebbfbb5d8660edf7c3"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated API references and JSDoc now cross-link held and lock states. The Alpine, Vue and Lit skill inventories already list both APIs and the task guidance remains accurate.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
-        "Changed: docs/framework/alpine/reference/interfaces/AlpineHotkeys.md at cdadaa2d21d43d85573b20234ae630d77f4a81e2"
+        "docs/framework/alpine/reference/interfaces/AlpineHotkeys.md",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/alpine/reference/interfaces/DefaultHotkeysOptions.md": {
@@ -2124,15 +2148,19 @@
       "evidence": ["packages/alpine-hotkeys/src/createHotkeyScopesState.ts"]
     },
     "source:packages/alpine-hotkeys/src/types.ts": {
-      "fingerprint": "64bdbac66e54986b54aa816eb5f82e3a324ffa7ed3dd624252900ae4bba0df2a",
+      "fingerprint": "bcd7465ce1c49edee9dad8e843ea61de7a6b7145c417f95093d091f8d7d1987d",
       "snapshot": {
-        "packages/alpine-hotkeys/src/types.ts": "3126015bae1fc2630dcdf67b818d67def858e999e1ada523907b032737edae22"
+        "packages/alpine-hotkeys/src/types.ts": "2b1531cf296a6b4b07a60032de2c7345598e91903c71de1abb62c061b3351d5a"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated API references and JSDoc now cross-link held and lock states. The Alpine, Vue and Lit skill inventories already list both APIs and the task guidance remains accurate.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
-        "Changed: packages/alpine-hotkeys/src/types.ts at cdadaa2d21d43d85573b20234ae630d77f4a81e2"
+        "packages/alpine-hotkeys/src/types.ts",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:packages/angular-hotkeys/src/index.ts": {
@@ -2427,15 +2455,19 @@
       ]
     },
     "source:docs/reference/classes/AppHotkeysStore.md": {
-      "fingerprint": "f5058b7be10ac748258f614e962c4582b69cbbe09c49b87514dc6249e89949fe",
+      "fingerprint": "448f2ba011e3c92f508a775241a6451f9539803d28521ed45daf94ea130c4748",
       "snapshot": {
-        "docs/reference/classes/AppHotkeysStore.md": "84827c0692f16c73d90dcde2c1a9efd99a544265700bb68c7798aa9ccd9a5412"
+        "docs/reference/classes/AppHotkeysStore.md": "392283e0460e41018dd9b30ad1a09514a2681e77219f990d91919aa07cd8bd15"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "docs/reference/classes/AppHotkeysStore.md",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/reference/functions/defineAppHotkeys.md": {
@@ -2858,15 +2890,19 @@
       ]
     },
     "source:packages/react-hotkeys/src/useHeldKeyCodes.ts": {
-      "fingerprint": "e619d1934bfe526f13a18e9b119a5a0c34abb52452e54294f3021b9fafe12e90",
+      "fingerprint": "517f2ca7b75bad5dc23fdf647dd6145a3ed6a46f6a27ceb25a7df1a6bd3cd19c",
       "snapshot": {
-        "packages/react-hotkeys/src/useHeldKeyCodes.ts": "ae8e595d8d793c5190c142a804f44f6bf34ae9f0d14285e0e0c83da316b6605b"
+        "packages/react-hotkeys/src/useHeldKeyCodes.ts": "0ca54107fa57a5733200233bc412692861ad8a7142ff319824de48a37169287c"
       },
-      "head": "8602ebef6af01c1b563ca61902df0abacdb45c87",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Source or generated docs changed without affecting skill guidance (store internals, provider loading, dev-only warnings, regenerated line numbers).",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
-        "Reviewed the diff for this file against the skills that reference it."
+        "packages/react-hotkeys/src/useHeldKeyCodes.ts",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:packages/react-hotkeys/src/useHeldKeys.ts": {
@@ -2892,16 +2928,19 @@
       "evidence": ["packages/react-hotkeys/src/useHotkeyRecorder.ts"]
     },
     "source:packages/react-hotkeys/src/useHotkeyRegistrations.ts": {
-      "fingerprint": "8d33349fbe084472bdb38a51ed5c986d1cba7aa0ddc969f45cd4c0f97d1f7417",
+      "fingerprint": "4ea4635cedc21505708d0247a32a77850d9ae143ece8ea40f4085d14752ace97",
       "snapshot": {
-        "packages/react-hotkeys/src/useHotkeyRegistrations.ts": "399a350606c1db8c59adbcdf0b00ac375acc7c1f4c185cf6f0e8c0eff0b783f4"
+        "packages/react-hotkeys/src/useHotkeyRegistrations.ts": "73a147bdd0322fa740fcd8320d775d1db202754de3208cf1d00da7520dc4aa6b"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "JSDoc only. The declaration comparison found no type changes requiring new guidance.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/react-hotkeys/src/useHotkeyRegistrations.ts",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:packages/react-hotkeys/src/useKeyHold.ts": {
@@ -2944,16 +2983,19 @@
       ]
     },
     "source:docs/framework/react/reference/functions/useAppHotkeyList.md": {
-      "fingerprint": "b6001cace3ce898208ca54088532898101079c8fb414876c7f66d84099fecf65",
+      "fingerprint": "81a9307f4d3496693b8f91fade4f795589a0a5141d28ec9ae64dd1eacd6dc446",
       "snapshot": {
-        "docs/framework/react/reference/functions/useAppHotkeyList.md": "1d88c565e74e87deccf532d94ac6bf63e7c5768a7f8fa21351b462e56856a503"
+        "docs/framework/react/reference/functions/useAppHotkeyList.md": "615b36b19268ff90f12d6181197905290d3f593870305315666640b0f5671a8e"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/react/reference/functions/useAppHotkeyList.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/react/reference/functions/useAppHotkeys.md": {
@@ -2969,16 +3011,19 @@
       ]
     },
     "source:docs/framework/react/reference/functions/useCustomHotkeys.md": {
-      "fingerprint": "7dded38cacbb3b388bb5c51b14d490a2d143e31a4813c98df5162d763d1018cf",
+      "fingerprint": "22294301e9e10ca16bf12c3762520a6f0342d3b1ed2652dd8c8421d293bf6ba1",
       "snapshot": {
-        "docs/framework/react/reference/functions/useCustomHotkeys.md": "341ae2bb5d5b536b8253d71ab75771dc20f929dbf03f3f1d7ae188356b091c34"
+        "docs/framework/react/reference/functions/useCustomHotkeys.md": "8f73dd291c6a245763397aa648f6d77884c6af06c3fcc1e9613f13a203c38df2"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/react/reference/functions/useCustomHotkeys.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/react/reference/functions/useDefaultHotkeysOptions.md": {
@@ -2995,14 +3040,20 @@
       ]
     },
     "source:docs/framework/react/reference/functions/useHeldKeyCodes.md": {
-      "fingerprint": "7232b60c409c226f315d11507f7e91418ece3881622e2617a66d3fc12332b4d8",
+      "fingerprint": "b97a2a09d9f17d94936531f8ce2075e89a1ad5e8a830589d58cd794ecfa8c6a3",
       "snapshot": {
-        "docs/framework/react/reference/functions/useHeldKeyCodes.md": "37248b7508421c445b3b037d5419b77f1bbf6b68dddc34aca6f44578bee35912"
+        "docs/framework/react/reference/functions/useHeldKeyCodes.md": "8fcdcd726137b2084a9a323069c746cdafe7b3cc17364dd10a5e212836f07e69"
       },
-      "head": "ceb3d5f93b2439d373096ae80c354df1f77b3f3a",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Regenerated TypeDoc page: @tanstack/typedoc-config 0.3.5 adds the DO NOT EDIT header, and Defined-in links follow source line shifts from formatting.",
-      "evidence": ["pnpm generate-docs"]
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
+      "evidence": [
+        "docs/framework/react/reference/functions/useHeldKeyCodes.md",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
+      ]
     },
     "source:docs/framework/react/reference/functions/useHeldKeys.md": {
       "fingerprint": "93472e9423841b8cda0030010be11e5ceaa2ccfd0d2211aab058f9872dc75ecc",
@@ -3040,16 +3091,19 @@
       ]
     },
     "source:docs/framework/react/reference/functions/useHotkeyRegistrations.md": {
-      "fingerprint": "20db5be83b88dd5c9fe1bfce8877f5b4620ea6731cfa69d49286201f97ff635a",
+      "fingerprint": "34c13a9cd6d67a04de4e9f211ec2f9206bb60be9159b473f7f362edd3f927c0c",
       "snapshot": {
-        "docs/framework/react/reference/functions/useHotkeyRegistrations.md": "ed0742b896522844589263dbada51f33a2139b5d8272847a569111d252a4a224"
+        "docs/framework/react/reference/functions/useHotkeyRegistrations.md": "99f64f1f4c46c6cd590bd70e33e40abc6505642d6b877581c31aee74f57d66ff"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/react/reference/functions/useHotkeyRegistrations.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/react/reference/functions/useHotkeys.md": {
@@ -3125,15 +3179,19 @@
       "evidence": ["hotkey-recorder.test.ts"]
     },
     "source:docs/framework/react/reference/interfaces/UseCustomHotkeysResult.md": {
-      "fingerprint": "7fccf5f633e8e0d217165c9ea49ceae96c556f4fa6029335377a33aa60825c09",
+      "fingerprint": "485a565790818ce45d395d55af49aea32da50943dd18283f13a85228900c40e8",
       "snapshot": {
-        "docs/framework/react/reference/interfaces/UseCustomHotkeysResult.md": "7690b8bb55e1206ac668b5eca92a5c02339d278f71fb98f274a39beaa10cdf33"
+        "docs/framework/react/reference/interfaces/UseCustomHotkeysResult.md": "d71fcf974075e3e031e9732cede558e4047f31101a045988637f53b482d174cd"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "docs/framework/react/reference/interfaces/UseCustomHotkeysResult.md",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/react/reference/type-aliases/UseAppHotkeyOptions.md": {
@@ -3640,14 +3698,20 @@
       "evidence": ["packages/svelte-hotkeys-devtools/src/production.ts"]
     },
     "source:packages/svelte-hotkeys/src/getHeldKeyCodesMap.svelte.ts": {
-      "fingerprint": "2291f12354e04fdb4a604b990168032b9e4f85b201e44cf6f0b1946cd8c0f174",
+      "fingerprint": "cf14b7dfa856e4c0945925d08745273b2c8110b404eb7818640fca6167a49b87",
       "snapshot": {
-        "packages/svelte-hotkeys/src/getHeldKeyCodesMap.svelte.ts": "032fc8e325fc198e52fb11509968c56a1f3b2890198d8f28f6ddf97934b3fa96"
+        "packages/svelte-hotkeys/src/getHeldKeyCodesMap.svelte.ts": "45b6394985c5d7c4bba9ea8f7e6aa580d654a4bfe1f3b286fbe6a80da72fd479"
       },
-      "head": "a61d917542e56c07f1a3d2aa3f6eb951e5150818",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Adds .js extensions to relative imports only. Behavior and signatures are unchanged.",
-      "evidence": ["packages/svelte-hotkeys/src/getHeldKeyCodesMap.svelte.ts"]
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
+      "evidence": [
+        "packages/svelte-hotkeys/src/getHeldKeyCodesMap.svelte.ts",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
+      ]
     },
     "source:packages/svelte-hotkeys/src/getHeldKeys.svelte.ts": {
       "fingerprint": "b2e26275e82f023b74fd9cd3113a63e7a0459e8334f92720f22e83b90e031e05",
@@ -3660,16 +3724,19 @@
       "evidence": ["packages/svelte-hotkeys/src/getHeldKeys.svelte.ts"]
     },
     "source:packages/svelte-hotkeys/src/getHotkeyRegistrations.svelte.ts": {
-      "fingerprint": "5d00f4508b98fd06589c122391b21f9cd7de631c1cb07a7de4cdc447aced520e",
+      "fingerprint": "7c765fab8c32f0e839db217b76dc8368451c6eab935f1a90f9dbba3bc41c0719",
       "snapshot": {
-        "packages/svelte-hotkeys/src/getHotkeyRegistrations.svelte.ts": "fb0de4a401413b6e02a6a57b7ee28c984194d4cd08d5522f0ec4b2a8565e2680"
+        "packages/svelte-hotkeys/src/getHotkeyRegistrations.svelte.ts": "c80ff015efa08dbec51037c1423fbdda695674efd21297bdb037c1dc635b7f16"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "JSDoc only. The declaration comparison found no type changes requiring new guidance.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/svelte-hotkeys/src/getHotkeyRegistrations.svelte.ts",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:packages/svelte-hotkeys/src/getIsKeyHeld.svelte.ts": {
@@ -3961,16 +4028,19 @@
       ]
     },
     "source:packages/vue-hotkeys/src/useHeldKeyCodes.ts": {
-      "fingerprint": "624e3d3365ba2155a89f4ab7fc4bd9fc0cef00cf5a7368807ffffb672e618a85",
+      "fingerprint": "6eb05d3be951f788e53ac0188c363aeafba565278004a0abdd415116eacc6720",
       "snapshot": {
-        "packages/vue-hotkeys/src/useHeldKeyCodes.ts": "161734353a26e56e4fc8f05c6db5dec71e827592074d80eb1a1f653a3fcbd629"
+        "packages/vue-hotkeys/src/useHeldKeyCodes.ts": "65af66265aecffa2b11e0a27ed44491a2a2f32e84d1b35719b1379a45bdc4957"
       },
-      "head": "cb07b6e30afe73eb13ea4f2ad08eaaeed387e0d7",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "The state composables now declare read-only refs, and useKeyHold notifies only when the answer for its own key changes. The skill describes each as returning a ref and names no type, so its guidance holds.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/vue-hotkeys/src/useHeldKeyCodes.ts",
-        "packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md lines 69-73"
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:packages/vue-hotkeys/src/useHeldKeys.ts": {
@@ -3987,16 +4057,19 @@
       ]
     },
     "source:packages/vue-hotkeys/src/useHotkeyRegistrations.ts": {
-      "fingerprint": "5541796a3dd407e0f5652e03edd6ca60ff00e60243c15f2822e8975453d0582c",
+      "fingerprint": "7b911c728d868bf0da5d7010723e4e13f6ab75a108bd9c8f39362e8ed583e389",
       "snapshot": {
-        "packages/vue-hotkeys/src/useHotkeyRegistrations.ts": "6dceea3dec68305f504a70ab9f3ce16f5af7c742aa097fef79957dca2997b001"
+        "packages/vue-hotkeys/src/useHotkeyRegistrations.ts": "d5bd1031fa1440288c8bcce18bfbde23336a8798d8c82e30ebf8ac2cb5393a52"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "JSDoc only. The declaration comparison found no type changes requiring new guidance.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/vue-hotkeys/src/useHotkeyRegistrations.ts",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:packages/vue-hotkeys/src/useKeyHold.ts": {
@@ -4070,16 +4143,19 @@
       ]
     },
     "source:docs/framework/lit/reference/classes/AppHotkeysController.md": {
-      "fingerprint": "3ecd234677441a7720b5f6b2577f151e31d51d9a9b922c69004ada9952ef076c",
+      "fingerprint": "df975f2025203af0fa360997f1f22c18a3e18351b39aae284520a9c6dc9cd9b8",
       "snapshot": {
-        "docs/framework/lit/reference/classes/AppHotkeysController.md": "1829ba4e70e86a486c924648964962d3765429d82d48e3cb7978f4929a1b7018"
+        "docs/framework/lit/reference/classes/AppHotkeysController.md": "38c79eba44f8f1f3a3e0a8754e944d3e23e82cb228ec4366dda0b4c1bb210f58"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/lit/reference/classes/AppHotkeysController.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/lit/reference/classes/HeldKeyCodesController.md": {
@@ -4130,16 +4206,19 @@
       ]
     },
     "source:docs/framework/lit/reference/classes/HotkeyRegistrationsController.md": {
-      "fingerprint": "0a6961491aac3881f1142b178e5d64b60d3d003f9cbe3e99d293b4f9641f35a8",
+      "fingerprint": "39718aa944a3b137560b212aaeb001e6abbe6d5b899efd52847809226e3b39c7",
       "snapshot": {
-        "docs/framework/lit/reference/classes/HotkeyRegistrationsController.md": "268d61beb22f5a52d07983e4b7d370add39e2c4ebfccc56fa7dc54b1a24566c7"
+        "docs/framework/lit/reference/classes/HotkeyRegistrationsController.md": "7a558e057557833f1ce393115a9156192b84de63cb9fd4cd37769e916af35266"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/lit/reference/classes/HotkeyRegistrationsController.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/lit/reference/classes/KeyHoldController.md": {
@@ -4331,16 +4410,19 @@
       "evidence": ["packages/lit-hotkeys/src/controllers/held-keys.ts"]
     },
     "source:packages/lit-hotkeys/src/controllers/hotkey-registrations.ts": {
-      "fingerprint": "1019a2ce042967962bbccb1d1c625094d0cfd4fa3a3d835a551b51abbc09e6b5",
+      "fingerprint": "001390254681f7847f05eea1fe018b44ee1424f7bebcf034a2803cd5dcc4721a",
       "snapshot": {
-        "packages/lit-hotkeys/src/controllers/hotkey-registrations.ts": "8c5fceb4fa332f289644ab5ca9f42ebb9e48a3aa936ccf28fa39b9c782afc873"
+        "packages/lit-hotkeys/src/controllers/hotkey-registrations.ts": "eee0a242f31f079ff3f91c3cfdba428420cb5125ed120339ada28f3dee4b46fd"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "JSDoc only. The declaration comparison found no type changes requiring new guidance.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/lit-hotkeys/src/controllers/hotkey-registrations.ts",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:packages/lit-hotkeys/src/controllers/key-hold.ts": {
@@ -4847,14 +4929,20 @@
       ]
     },
     "source:docs/framework/solid/reference/functions/createHeldKeyCodes.md": {
-      "fingerprint": "e4150389b3de2875d43111c6730ebfc7709021ca141866911917e0fd5cbf1099",
+      "fingerprint": "48157c2275954528579a6eae218e1b1eb1e661e8a82ac3aec15d37abfab800e7",
       "snapshot": {
-        "docs/framework/solid/reference/functions/createHeldKeyCodes.md": "5328aa11180310d86cbaf9e666a7c4ff195462554df6ed5cbc36969cd27bb3e3"
+        "docs/framework/solid/reference/functions/createHeldKeyCodes.md": "9ac34cfa01d6a5bf735cd8da3211ce0f842ea826248ae61a5a7b7a84532781f8"
       },
-      "head": "ceb3d5f93b2439d373096ae80c354df1f77b3f3a",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Regenerated TypeDoc page: @tanstack/typedoc-config 0.3.5 adds the DO NOT EDIT header, and Defined-in links follow source line shifts from formatting.",
-      "evidence": ["pnpm generate-docs"]
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
+      "evidence": [
+        "docs/framework/solid/reference/functions/createHeldKeyCodes.md",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
+      ]
     },
     "source:docs/framework/solid/reference/functions/createHeldKeys.md": {
       "fingerprint": "34479e18962ce31c98b2e309292687a7a758fe3a40162e283d39807804585070",
@@ -5531,14 +5619,20 @@
       ]
     },
     "source:packages/angular-hotkeys/src/injectHeldKeyCodes.ts": {
-      "fingerprint": "e35c295096c9068b6861715b8f83c06fb245d912564c206f82e7d81b019b5c64",
+      "fingerprint": "0a611fc79e69cdffac14ee43fd048ceba44a5dcda3b3685c711627372cdaa0e0",
       "snapshot": {
-        "packages/angular-hotkeys/src/injectHeldKeyCodes.ts": "b423ef43f615aa3c61c513042ab4b0eb88207de41a853a06bf6eca05f17d4c68"
+        "packages/angular-hotkeys/src/injectHeldKeyCodes.ts": "28b6c6394ff663575a3dadf32681940dcbf9a0cda1345c13144bedbdd2590159"
       },
-      "head": "e56edd6b54a755f8bc9a34243d3a497c56560840",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Covered by the skill reviews for the affected adapters in this PR.",
-      "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
+      "evidence": [
+        "packages/angular-hotkeys/src/injectHeldKeyCodes.ts",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
+      ]
     },
     "source:packages/angular-hotkeys/src/injectHeldKeys.ts": {
       "fingerprint": "686c5b65dc5f06089dbb42775edcb4a02a2f61009085476e6c9b6054a2e866b8",
@@ -5551,16 +5645,19 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:packages/angular-hotkeys/src/injectHotkeyRegistrations.ts": {
-      "fingerprint": "30d739c31e5f8d3fb866c31e6eb389943c36cbaab7b2d7d3ec2c1eae6622c9e5",
+      "fingerprint": "9b904aa04833ff90fc6db2d9ccde08039f0625d00f668d9cafe78f4d575891b0",
       "snapshot": {
-        "packages/angular-hotkeys/src/injectHotkeyRegistrations.ts": "002b871d3cea69ab2e9a3802492e3719cb79d8586c88087bf94de222413a0b20"
+        "packages/angular-hotkeys/src/injectHotkeyRegistrations.ts": "a90e3e01da2188a6340d6616c0cba19b34653d31aba1b7d7fd9b17f6a1e74671"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "JSDoc only. The declaration comparison found no type changes requiring new guidance.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/angular-hotkeys/src/injectHotkeyRegistrations.ts",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:packages/angular-hotkeys/src/injectKeyHold.ts": {
@@ -5765,16 +5862,19 @@
       ]
     },
     "source:packages/octane-hotkeys/src/useHeldKeyCodes.ts": {
-      "fingerprint": "b29ffd2226e026ac81c833c1f34d5a402613e7d474925b9004b82f5e129e1e31",
+      "fingerprint": "e7741f7d40ee0e6616db8325e95fdc16a64c936978c7e148c9af4e3e7aad0e6a",
       "snapshot": {
-        "packages/octane-hotkeys/src/useHeldKeyCodes.ts": "a24cdcbd31e2bf53268ab4b9648dfa249c9a955d815594004ea71b96db141b1a"
+        "packages/octane-hotkeys/src/useHeldKeyCodes.ts": "6af5b9fed90ea544a1f91aa53bf2608fd8961c32b77b42f26c6b963e365c2f44"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "JSDoc only. The declaration comparison found no type changes requiring new guidance.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/octane-hotkeys/src/useHeldKeyCodes.ts",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:packages/octane-hotkeys/src/useHeldKeys.ts": {
@@ -5800,16 +5900,19 @@
       "evidence": ["Core 2,001 tests, adapter suites, e2e"]
     },
     "source:packages/octane-hotkeys/src/useHotkeyRegistrations.ts": {
-      "fingerprint": "5eb967f1b8479bd118260ab0f102fa72dd91c027c4f465cf78008c4291772748",
+      "fingerprint": "3c10c7de976488d1e4cf3699053e2825aeef53b21a0619f43edc2f78acce9150",
       "snapshot": {
-        "packages/octane-hotkeys/src/useHotkeyRegistrations.ts": "ba4872cc080d875e45a55b99a82b0d0284860c7a5c17d823040022f362d0d561"
+        "packages/octane-hotkeys/src/useHotkeyRegistrations.ts": "9e0fd7a773ea08ec9305878a299c86da828e6d271f14d36dcd68ed0956d16b45"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "JSDoc only. The declaration comparison found no type changes requiring new guidance.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/octane-hotkeys/src/useHotkeyRegistrations.ts",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:packages/octane-hotkeys/src/useKeyHold.ts": {
@@ -5875,15 +5978,19 @@
       ]
     },
     "source:packages/preact-hotkeys/src/useHeldKeyCodes.ts": {
-      "fingerprint": "2ecc0582e8189ccadf6cae525273b439638db3b38f5dd9490a905e1fdc485302",
+      "fingerprint": "79a2a54da7a1da20483022c36a50c01f5f4605a5214adafb25adab19539fa00e",
       "snapshot": {
-        "packages/preact-hotkeys/src/useHeldKeyCodes.ts": "35a0000c1bc064cfaa36367b01636292e6aa774a3cfbc4da3b2f88fbf07ae966"
+        "packages/preact-hotkeys/src/useHeldKeyCodes.ts": "fba5ec83a44f785f344c392ae633b90165938d64123fbad69282222ee32c4256"
       },
-      "head": "8602ebef6af01c1b563ca61902df0abacdb45c87",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Source or generated docs changed without affecting skill guidance (store internals, provider loading, dev-only warnings, regenerated line numbers).",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
-        "Reviewed the diff for this file against the skills that reference it."
+        "packages/preact-hotkeys/src/useHeldKeyCodes.ts",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:packages/preact-hotkeys/src/useHeldKeys.ts": {
@@ -5909,16 +6016,19 @@
       "evidence": ["packages/preact-hotkeys/src/useHotkeyRecorder.ts"]
     },
     "source:packages/preact-hotkeys/src/useHotkeyRegistrations.ts": {
-      "fingerprint": "d17a57a749862c50a0bb2de929cdf50fbabe0fa5c1d4efbd9eb9f91d2e4eb662",
+      "fingerprint": "be5f9864e75ef46cf19d10865d304f83adc57382a414157bc0a792113b974e5b",
       "snapshot": {
-        "packages/preact-hotkeys/src/useHotkeyRegistrations.ts": "6d06c19f1201cded9254a7a21afa745af6c89d7c68ca52ef30540b97aa1db14f"
+        "packages/preact-hotkeys/src/useHotkeyRegistrations.ts": "7b8d19803d7c6fb4d2774f41bdf2d37891d3abe74133d4b2d15afa61637ca8e5"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "JSDoc only. The declaration comparison found no type changes requiring new guidance.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/preact-hotkeys/src/useHotkeyRegistrations.ts",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:packages/preact-hotkeys/src/useKeyHold.ts": {
@@ -5992,15 +6102,19 @@
       "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
     },
     "source:packages/solid-hotkeys/src/createHeldKeyCodes.ts": {
-      "fingerprint": "405d3ac12b34c7a7f475084a3f11d626a175a2bc7a3d8f139aa1042ebe68733e",
+      "fingerprint": "5cf491eadd116ed2e9fe3d1b3141ab0044719cc91fe904a1220a1f6b1e854329",
       "snapshot": {
-        "packages/solid-hotkeys/src/createHeldKeyCodes.ts": "1670ee20989ea1f7656a1ed0aebb71daeee263a6262a9fadc522a7d30ff46a76"
+        "packages/solid-hotkeys/src/createHeldKeyCodes.ts": "c661682923b65b18ebce1426e970e7bd5657d6f889de05fa38c939bcd72b9001"
       },
-      "head": "8602ebef6af01c1b563ca61902df0abacdb45c87",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Source or generated docs changed without affecting skill guidance (store internals, provider loading, dev-only warnings, regenerated line numbers).",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
-        "Reviewed the diff for this file against the skills that reference it."
+        "packages/solid-hotkeys/src/createHeldKeyCodes.ts",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:packages/solid-hotkeys/src/createHeldKeys.ts": {
@@ -6026,16 +6140,19 @@
       "evidence": ["Core 2,001 tests, adapter suites, e2e"]
     },
     "source:packages/solid-hotkeys/src/createHotkeyRegistrations.ts": {
-      "fingerprint": "50727f154fe284ab2c6610ac2bb19caeaa59a64d208af581b076bda71ffbb79c",
+      "fingerprint": "0e1530d274962da73214026a2e55a6164ce8b85fcbf8476fda55d0f8e41d7c07",
       "snapshot": {
-        "packages/solid-hotkeys/src/createHotkeyRegistrations.ts": "4f0a048109649b8dc63b42353d178682d57b8be8f54f0198a59f2302c75303d0"
+        "packages/solid-hotkeys/src/createHotkeyRegistrations.ts": "29453fb754da24ecac98863dde7e6c0fd111d496a4b999cec5c138d7f7858841"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "JSDoc only. The declaration comparison found no type changes requiring new guidance.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "packages/solid-hotkeys/src/createHotkeyRegistrations.ts",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:packages/solid-hotkeys/src/createKeyHold.ts": {
@@ -7720,14 +7837,20 @@
       "evidence": ["Changed files: docs/framework/alpine/reference/index.md"]
     },
     "source:docs/framework/angular/reference/functions/injectHeldKeyCodes.md": {
-      "fingerprint": "1efff674856f6bc630b76ab066be37b9652a8e8880ede5d099a4d28c1759b707",
+      "fingerprint": "5f5e4f155303528a008fad8b62f33e04b9956cef75adc69d1ea6abb356832f0f",
       "snapshot": {
-        "docs/framework/angular/reference/functions/injectHeldKeyCodes.md": "d0065b57ce2d07ad3855fe609d652246700e173dbf86a0045f6c3df301e54fea"
+        "docs/framework/angular/reference/functions/injectHeldKeyCodes.md": "b3f078bcbe8c1171edf3819a53104dbe907e0505761888fe515b4c5d4243c82b"
       },
-      "head": "ceb3d5f93b2439d373096ae80c354df1f77b3f3a",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Regenerated TypeDoc page: @tanstack/typedoc-config 0.3.5 adds the DO NOT EDIT header, and Defined-in links follow source line shifts from formatting.",
-      "evidence": ["pnpm generate-docs"]
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
+      "evidence": [
+        "docs/framework/angular/reference/functions/injectHeldKeyCodes.md",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
+      ]
     },
     "source:docs/framework/angular/reference/functions/injectHeldKeys.md": {
       "fingerprint": "7e5ec5521a73412ef9396903341d3cc0063d44ac4417950669696f0fae21eac1",
@@ -12118,16 +12241,19 @@
       ]
     },
     "source:docs/framework/ember/reference/functions/useAppHotkeyList.md": {
-      "fingerprint": "a826a6c58e2a0d5c24e23c4196eed425a18364ff0fafa3ab53204cf8141f04d7",
+      "fingerprint": "5934fe332e8aea58e10160ead98cb6cd4734835e5481188e015b23411840f40a",
       "snapshot": {
-        "docs/framework/ember/reference/functions/useAppHotkeyList.md": "85b86c20f4397165ae6e919ee07cdc093dbc52488130e87106c477d70803214e"
+        "docs/framework/ember/reference/functions/useAppHotkeyList.md": "b386221140a2283b7513ac686ec00741d89fad8259d49058ba609191f202be07"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/ember/reference/functions/useAppHotkeyList.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/ember/reference/functions/useAppHotkeys.md": {
@@ -12144,16 +12270,19 @@
       ]
     },
     "source:docs/framework/ember/reference/functions/useCustomHotkeys.md": {
-      "fingerprint": "a20a2bad727e60e7057edae7fae6003c51ecc1f67c89527422c3a120967134df",
+      "fingerprint": "6fd842f2d9e4c3589c99214d26bad1a6bb09b17ab7b373213077fa4d136961a4",
       "snapshot": {
-        "docs/framework/ember/reference/functions/useCustomHotkeys.md": "30262e2abef78295306747227c1940406a04ee00acc270bb271b079d12391d12"
+        "docs/framework/ember/reference/functions/useCustomHotkeys.md": "6fcf891810f0db662d2ad804f38d4217aa89ee226e8ddbc84d66f997d19e3580"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/ember/reference/functions/useCustomHotkeys.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/octane/guides/custom-hotkey-recording.md": {
@@ -12169,16 +12298,19 @@
       ]
     },
     "source:docs/framework/octane/reference/functions/useAppHotkeyList.md": {
-      "fingerprint": "d964fcc72f5a7e9702f2ffc279cbed4cb38e24d175d4054c2f1948c5efaa6b69",
+      "fingerprint": "7d0d5b9859090927d723c957a3a5b2eca548ae2c1e27e7b140d55286b69fe264",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useAppHotkeyList.md": "ecc1f0dae395951edf6bd4170bfb9294d2718001b1b54c42b24016dcc4050d12"
+        "docs/framework/octane/reference/functions/useAppHotkeyList.md": "625487a19f321d9c54d6192d1f719d0308d5f29a1694feef62dc99fe14a0d312"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/octane/reference/functions/useAppHotkeyList.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/octane/reference/functions/useAppHotkeys.md": {
@@ -12194,16 +12326,19 @@
       ]
     },
     "source:docs/framework/octane/reference/functions/useCustomHotkeys.md": {
-      "fingerprint": "d5f0cff71d74dd77fb86181bdf8a007f4fee0a26f208291736279a3019a1f767",
+      "fingerprint": "0f953e38fcbc4a2456eb2d2bf815c3b9929ff04123e9d5097fbeaf63e24a895e",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useCustomHotkeys.md": "6530a1ecd2f85cde7f2b3b0aa11b442f657f1012eace8a3d7f4cfd64f5ee2bf9"
+        "docs/framework/octane/reference/functions/useCustomHotkeys.md": "558f8bf8433ca29f406d6b5332437fc166f2957024110c93114de929324e2bcd"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/octane/reference/functions/useCustomHotkeys.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/preact/guides/custom-hotkey-recording.md": {
@@ -12243,16 +12378,19 @@
       ]
     },
     "source:docs/framework/svelte/reference/functions/getAppHotkeyList.md": {
-      "fingerprint": "070d1998766dea8313c7e423499a6930820678d946dbeafec20fde1f6fb825f6",
+      "fingerprint": "291a7c3235eb0f53bb3c79efc36a6674028e8f8fe9baf6b7ee9f4a3b487a6264",
       "snapshot": {
-        "docs/framework/svelte/reference/functions/getAppHotkeyList.md": "20d5e9f68153dfff876b8565c84eac9a4dd272cb7df18798f25aa8a9e63571af"
+        "docs/framework/svelte/reference/functions/getAppHotkeyList.md": "2a2c155d6b3bf6059c3683a13e00f8dd130682427c0d511cc4704e44783f62a9"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/svelte/reference/functions/getAppHotkeyList.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/svelte/reference/functions/getAppHotkeys.md": {
@@ -12269,28 +12407,35 @@
       ]
     },
     "source:docs/framework/svelte/reference/functions/getCustomHotkeys.md": {
-      "fingerprint": "d70230b2fbaae63c78f9a0ef9029d7d492f9bab44bb86d36977b08bfc0ae5f0a",
+      "fingerprint": "0b810a75c7bab82b31ee2c5ee4c2254ee2e0f4de1f8c7c8e940b18a52fe2fd82",
       "snapshot": {
-        "docs/framework/svelte/reference/functions/getCustomHotkeys.md": "da51cb9831a1c35920bd28cefd891abdef85488da73fba9a4563b7851c637f87"
+        "docs/framework/svelte/reference/functions/getCustomHotkeys.md": "0ad027f01bda7de6fa24d9c8c72989d0ce033413cb195f6a11efd9f53ddd2dae"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/svelte/reference/functions/getCustomHotkeys.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/svelte/reference/interfaces/SvelteAppHotkeyList.md": {
-      "fingerprint": "950b3dd2ec222625b1e4743aec35401b83f835de043d9f77f908b4737217f167",
+      "fingerprint": "0409a52eb9c3d449e452a34c5568bac5371a2398fcea48b41833f31a0ae3bea7",
       "snapshot": {
-        "docs/framework/svelte/reference/interfaces/SvelteAppHotkeyList.md": "3545af9a784f94f452da9d6759de68da7547f720a45af32bd0b8d67b1a446b26"
+        "docs/framework/svelte/reference/interfaces/SvelteAppHotkeyList.md": "3a0689bb03b6a453e853c6ae673848dba478240e95e178c916d2b2a2cd4e566a"
       },
-      "head": "26de2dac2e72cec969405f8f76b72dc94a9fc928",
-      "outcome": "out-of-scope",
-      "reason": "Generated API reference pages; CI regenerated their source links",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "outcome": "no-change",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
-        "docs/framework/svelte/reference/interfaces/SvelteAppHotkeyList.md"
+        "docs/framework/svelte/reference/interfaces/SvelteAppHotkeyList.md",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/svelte/reference/interfaces/SvelteAppHotkeys.md": {
@@ -12306,15 +12451,19 @@
       ]
     },
     "source:docs/framework/svelte/reference/interfaces/SvelteCustomHotkeys.md": {
-      "fingerprint": "02ae8dc9d042c2095f24cd67945c4107e09e0250d99a09747fda5b4c20328a0b",
+      "fingerprint": "fb64c67cdb448c09d699a9586991d29fb71fa9af917c19f88bffd272af87318a",
       "snapshot": {
-        "docs/framework/svelte/reference/interfaces/SvelteCustomHotkeys.md": "d7a7fe4339cea377f5e9705ae4fe5bcbbd519333033cbab58e11c2e63427a0ce"
+        "docs/framework/svelte/reference/interfaces/SvelteCustomHotkeys.md": "8c43464b23d1f30cb2842d1101ffc624952b2173918560cd6fd382e94c830bd2"
       },
-      "head": "26de2dac2e72cec969405f8f76b72dc94a9fc928",
-      "outcome": "out-of-scope",
-      "reason": "Generated API reference pages; CI regenerated their source links",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "outcome": "no-change",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
-        "docs/framework/svelte/reference/interfaces/SvelteCustomHotkeys.md"
+        "docs/framework/svelte/reference/interfaces/SvelteCustomHotkeys.md",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/vue/guides/custom-hotkey-recording.md": {
@@ -12330,16 +12479,19 @@
       ]
     },
     "source:docs/framework/vue/reference/functions/useAppHotkeyList.md": {
-      "fingerprint": "d743547ed95a5bb301086531f43c72b8070375a41f8e6a253a68cfab25968ccb",
+      "fingerprint": "010f0a852c3539a0b1e516c3295332077b2bd35dfb584e62ea8b64f17524f6ec",
       "snapshot": {
-        "docs/framework/vue/reference/functions/useAppHotkeyList.md": "6b2178252e83f2d65856cd6f6a4133a5834a0f9723951735b33a71369bfe582d"
+        "docs/framework/vue/reference/functions/useAppHotkeyList.md": "a080b338aec1378850fe7ac933262cff0eab88f5342a9f24819604fd3edbdc5c"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/vue/reference/functions/useAppHotkeyList.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/vue/reference/functions/useAppHotkeys.md": {
@@ -12355,28 +12507,35 @@
       ]
     },
     "source:docs/framework/vue/reference/functions/useCustomHotkeys.md": {
-      "fingerprint": "5738ba1aa27a8c3f355d3ce389df9cf4e7a0a55b77237518ab20aa1efee0d35a",
+      "fingerprint": "8ed28c244ba5bd2364e69d63bf8487dd409ce0f00053668341a421b8e7881bea",
       "snapshot": {
-        "docs/framework/vue/reference/functions/useCustomHotkeys.md": "9133d4a35e3f583aed809294c722e884736a4836d1f68d3d06a878fe92af030c"
+        "docs/framework/vue/reference/functions/useCustomHotkeys.md": "f8c4bbf437cf16926a4725b817df8019958118dc01886d253dbfe63020f059a9"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/vue/reference/functions/useCustomHotkeys.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/vue/reference/interfaces/UseCustomHotkeysResult.md": {
-      "fingerprint": "6d7692b6a8dd9dbacfb5c8290f803ddd904c8cfe0ff2ee05f9791696c11fcc92",
+      "fingerprint": "4b7a7895ea5768b5a91aa47796741c193f1b7047d7cfd190fb44e5412d1f692f",
       "snapshot": {
-        "docs/framework/vue/reference/interfaces/UseCustomHotkeysResult.md": "96762d2d1d9808139f5154a941592d3d11c6d0bf919d467046f1ba405a614ac9"
+        "docs/framework/vue/reference/interfaces/UseCustomHotkeysResult.md": "7fe3ceeec9a704bcdbdf2f1b954fec20fc0747567afb4abac2387f0c47056ee9"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "docs/framework/vue/reference/interfaces/UseCustomHotkeysResult.md",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/reference/interfaces/HotkeyIssue.md": {
@@ -12546,16 +12705,19 @@
       ]
     },
     "source:docs/framework/angular/reference/functions/injectAppHotkeyList.md": {
-      "fingerprint": "2a3fd5cc147e195bc96d75abb9f72dc70cf7f9175ff76da12f8a6e38a0ddef33",
+      "fingerprint": "2e52211a5b124706a0e623a1728e8c9fc570de6ccd87a7c5db8dc56d5c647184",
       "snapshot": {
-        "docs/framework/angular/reference/functions/injectAppHotkeyList.md": "37080d586ba87c1706245766873e78fa4f9e23c43848c9d9eca2b0bb30ebac91"
+        "docs/framework/angular/reference/functions/injectAppHotkeyList.md": "ed06bef0561e858ea03a14c7d19637a926fdca61020fb1891c2533f294c1dc9a"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/angular/reference/functions/injectAppHotkeyList.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/angular/reference/functions/injectAppHotkeys.md": {
@@ -12571,41 +12733,51 @@
       ]
     },
     "source:docs/framework/angular/reference/functions/injectCustomHotkeys.md": {
-      "fingerprint": "b597ebe57ddf948d1fc00befb8b255c352544a7b042bdeca979b9deb15750200",
+      "fingerprint": "4d2df01339c0fae7aaf63de5cfa84a75aa6d1f06738d74afdb39c4ceed2afdbd",
       "snapshot": {
-        "docs/framework/angular/reference/functions/injectCustomHotkeys.md": "a6699ca2b38445f8e2b66ca072ff076279b4a018d2a44f592c874f7b856bc0f7"
+        "docs/framework/angular/reference/functions/injectCustomHotkeys.md": "d04de3a4625048a40ecc0f633506efdb9aa22191423eae8ba0d6a63a157f03ef"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/angular/reference/functions/injectCustomHotkeys.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/angular/reference/functions/injectHotkeyRegistrations.md": {
-      "fingerprint": "40578d36855e48a380b89b0b28b725ca1df7585f808e5c715ed381438978818b",
+      "fingerprint": "48d23169d90d3c35c28ed4df134f8b78c6d81ca45e838e92d6ad351b705a54a1",
       "snapshot": {
-        "docs/framework/angular/reference/functions/injectHotkeyRegistrations.md": "23e0207f8652ff64aea35c6a4371cd7d89137391b8f1b73feb2466572ecb5af8"
+        "docs/framework/angular/reference/functions/injectHotkeyRegistrations.md": "7305d98cf9919daf4b1cd35c3cb52543c0b503adbc1945f307d003dfd4f3d878"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/angular/reference/functions/injectHotkeyRegistrations.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/angular/reference/interfaces/InjectCustomHotkeysResult.md": {
-      "fingerprint": "b037e49e492a399722f5bc61bcc5c30f774dda8aa59dffb7f2cd00c7b4f989a7",
+      "fingerprint": "f10b1b911d686fcd2f4cedb66ffec51226a5cb3fd5a4949035607003cc824a66",
       "snapshot": {
-        "docs/framework/angular/reference/interfaces/InjectCustomHotkeysResult.md": "12fced576fb24749e6ba77b01a1811e9d0e836d11d2c8eda7b4190d1f8a9476b"
+        "docs/framework/angular/reference/interfaces/InjectCustomHotkeysResult.md": "6262aa8cb2dedd7e86ccbfd56b3774e4345d19a8bcd77004a81696c57b4217e6"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Source, test, guide, or generated reference page for hotkeys per platform. Guidance is recorded on the hotkeys-core and app-hotkeys skill items.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
-        "packages/hotkeys/tests/platform-hotkeys.test.ts; packages/react-hotkeys/tests/platformHotkeys.test.tsx"
+        "docs/framework/angular/reference/interfaces/InjectCustomHotkeysResult.md",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/ember/reference/classes/onHotkeys.md": {
@@ -12685,16 +12857,19 @@
       ]
     },
     "source:docs/framework/octane/reference/functions/useHeldKeyCodes.md": {
-      "fingerprint": "8c49d4c0264192645baa50686b0668a5ce486a325fc862efb77d9bc836b87c16",
+      "fingerprint": "6081e29317079c78ac03b83456ad5c2bb653ab16e961bd59f0c7b71c8288fbff",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useHeldKeyCodes.md": "091c3e77a719c6b0055ae20497551bc7409e4403ab360a8acc60f769cd7fa8db"
+        "docs/framework/octane/reference/functions/useHeldKeyCodes.md": "d3d53e397910e4babc3d65dfdecf9771e73c512273e0064b2c3fb8b567e0df41"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/octane/reference/functions/useHeldKeyCodes.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/octane/reference/functions/useHeldKeys.md": {
@@ -12708,16 +12883,19 @@
       "evidence": ["pnpm generate-docs"]
     },
     "source:docs/framework/octane/reference/functions/useHotkeyRegistrations.md": {
-      "fingerprint": "1a28b3be37107a46d111618cf98822790acd7ad82c958c4705409f1647a2daec",
+      "fingerprint": "99362b9acfa2572a3bb6369ec498626652efdd4701283fa8f31d01676fb0e2ca",
       "snapshot": {
-        "docs/framework/octane/reference/functions/useHotkeyRegistrations.md": "fcda98582b685194047e83604b37fb83b3aa1898800c757ad8f3d2b40e8e1b1d"
+        "docs/framework/octane/reference/functions/useHotkeyRegistrations.md": "86817fd17188d766ad83144ed67777f06b23e7778615c0d63c64dba6a4e822ac"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/octane/reference/functions/useHotkeyRegistrations.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/octane/reference/functions/useHotkeys.md": {
@@ -12878,16 +13056,19 @@
       ]
     },
     "source:docs/framework/preact/reference/functions/useAppHotkeyList.md": {
-      "fingerprint": "aa0484971c81199ad607d70fcbe7dd8294e84f0281d2370fdaae5ae0a11febe3",
+      "fingerprint": "30e7b3a696bdb82855b7fe530ef406c08f16e72441692155dc81d269ff5bf959",
       "snapshot": {
-        "docs/framework/preact/reference/functions/useAppHotkeyList.md": "fed0fd2b6fec1bdd3c7755585d82204c7fa999fa6d8d30670082d55755aaf253"
+        "docs/framework/preact/reference/functions/useAppHotkeyList.md": "74b0b1016cbb0b145aeb18b0b8e974c145d3479e62dd2b1a2693731dc02233b2"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/preact/reference/functions/useAppHotkeyList.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/preact/reference/functions/useAppHotkeys.md": {
@@ -12903,39 +13084,51 @@
       ]
     },
     "source:docs/framework/preact/reference/functions/useCustomHotkeys.md": {
-      "fingerprint": "a1baf0ef6120a95f7d868b8e439d140c352c7db567ee02b5af1301dc09cde6c9",
+      "fingerprint": "285ab46887a1cad5010f0db387a9b7b0af90508761d3e6d0b77b6292c5cacf3b",
       "snapshot": {
-        "docs/framework/preact/reference/functions/useCustomHotkeys.md": "7f9f56bc1572b37698bda744993481d44705857911b6c623c7cb48e4932e3cb0"
+        "docs/framework/preact/reference/functions/useCustomHotkeys.md": "b9636b44efd56d50eb6b3d9972696fd266c0b84a8a7c6715ce8193be55cd72e4"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/preact/reference/functions/useCustomHotkeys.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/preact/reference/functions/useHeldKeyCodes.md": {
-      "fingerprint": "473b8aef30c40fe45c969cdb4bfb17e5a789f294a3867d8efaeaeb6583e5413a",
+      "fingerprint": "32ca0dc4aa5963e596e539b76c36a48b0c8204c5a9602869aee504f57b137299",
       "snapshot": {
-        "docs/framework/preact/reference/functions/useHeldKeyCodes.md": "f2c7cd1e6385ff64811f94f34084c2dafa89f92b324c7f5bdb874b3391b0430b"
+        "docs/framework/preact/reference/functions/useHeldKeyCodes.md": "67d3e53879dd8f4316709106aeb02d5217f6c49a921df796d1e47f6385a13850"
       },
-      "head": "ceb3d5f93b2439d373096ae80c354df1f77b3f3a",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Regenerated TypeDoc page: @tanstack/typedoc-config 0.3.5 adds the DO NOT EDIT header, and Defined-in links follow source line shifts from formatting.",
-      "evidence": ["pnpm generate-docs"]
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
+      "evidence": [
+        "docs/framework/preact/reference/functions/useHeldKeyCodes.md",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
+      ]
     },
     "source:docs/framework/preact/reference/functions/useHotkeyRegistrations.md": {
-      "fingerprint": "9216b45e036fd1b4160a557b8c60bac81be29e7e8534aa4d7acd77458dac3da6",
+      "fingerprint": "e3d95cf0a86bd147de7021bb3ee99070767be1755108b9c24979a3031ac4fd78",
       "snapshot": {
-        "docs/framework/preact/reference/functions/useHotkeyRegistrations.md": "841a92f50abe20216b78c3a4bf81a90a5aa460340ac478acd3d6e38a68e84b63"
+        "docs/framework/preact/reference/functions/useHotkeyRegistrations.md": "7d8ab0e2b40c28574aa5dd20e394c8af8e0c5948b5ca777b84ef82d3b4756ff0"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/preact/reference/functions/useHotkeyRegistrations.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/preact/reference/functions/useHotkeys.md": {
@@ -12951,15 +13144,19 @@
       ]
     },
     "source:docs/framework/preact/reference/interfaces/UseCustomHotkeysResult.md": {
-      "fingerprint": "796254d03a5358cd1594b7188dc747936e85230fa0a3ba171803fbd362479c9e",
+      "fingerprint": "d676212939411471e3c5b64bdbc603d155a737c6efd504b3a6db8e0d855a774f",
       "snapshot": {
-        "docs/framework/preact/reference/interfaces/UseCustomHotkeysResult.md": "31d1a2ae259b183ba8b22f1257921564ae3bc7d1883d14109ef00f2081c760dc"
+        "docs/framework/preact/reference/interfaces/UseCustomHotkeysResult.md": "4f29364ddfe734ce32937ad70d225052fe177fc2e11c7528f7270ac9a807261b"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "docs/framework/preact/reference/interfaces/UseCustomHotkeysResult.md",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/preact/reference/type-aliases/UseAppHotkeyOptions.md": {
@@ -13059,29 +13256,35 @@
       ]
     },
     "source:docs/framework/solid/reference/functions/createAppHotkeyList.md": {
-      "fingerprint": "b7f9c7a34a8c58e7a0668fb10368a9c6022cf621e1a9672211ff51b36a71e6f9",
+      "fingerprint": "d1502587c44de3567144c44773a756b14bf0069edf70e8795ea20f20b9a5572a",
       "snapshot": {
-        "docs/framework/solid/reference/functions/createAppHotkeyList.md": "d75ab6ae2109a43a2282d2477de9548f2be991a90560f5b696e1da191452dd0c"
+        "docs/framework/solid/reference/functions/createAppHotkeyList.md": "27d1ae29490c6c678f94a698cb60608eb0b3661d296dea6521ae12e70efda7c7"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/solid/reference/functions/createAppHotkeyList.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/solid/reference/functions/createHotkeyRegistrations.md": {
-      "fingerprint": "81b5b144f3e331d37850ae2d2ec2fba759d488f0f0c9c3d960d14e76855c6f55",
+      "fingerprint": "b48355949e16d04b63fc0b788e389030699f4ef74a0e492e97f74030028412c7",
       "snapshot": {
-        "docs/framework/solid/reference/functions/createHotkeyRegistrations.md": "1ef86a6d988f44b3805e56131d5a6a94328749a3686dbc8d40dc2e1dbb4cee20"
+        "docs/framework/solid/reference/functions/createHotkeyRegistrations.md": "3a90a8a836b3327c762afe2797b5c76d4bc8de315300c97207a5f5e8e5d2e998"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/solid/reference/functions/createHotkeyRegistrations.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/solid/reference/functions/useAppHotkeys.md": {
@@ -13097,28 +13300,35 @@
       ]
     },
     "source:docs/framework/solid/reference/functions/useCustomHotkeys.md": {
-      "fingerprint": "1c5be46d09ab876559d523e65f7d49fc9d3bd15f04f3bc8110347be2fe074a86",
+      "fingerprint": "06406687d29c8b4d66f5123d8c9281b6aeb5ec911ea44d36137ba26f30587beb",
       "snapshot": {
-        "docs/framework/solid/reference/functions/useCustomHotkeys.md": "b078f82bed11f59b14b541dbf4e5725ff9b042151cc065cb9bcd77ba2f3820fa"
+        "docs/framework/solid/reference/functions/useCustomHotkeys.md": "d71ece4a29f977ae752c9f5bee6ee86168cc49dd741b24754d0c89c2b82fd928"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/solid/reference/functions/useCustomHotkeys.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/solid/reference/interfaces/UseCustomHotkeysResult.md": {
-      "fingerprint": "0c7f757a8efc190e1570907aa3f87e4d874f7d3bf23c3fefe2fd8835cf710126",
+      "fingerprint": "eafcc4cbb2e47cb6aff4102f07adc61c1f16527f08d314cb95313c28a5b3b257",
       "snapshot": {
-        "docs/framework/solid/reference/interfaces/UseCustomHotkeysResult.md": "8ffa92d757398e0610b8ec28417bd8bf14f2aa4427c0688833f217235a66a421"
+        "docs/framework/solid/reference/interfaces/UseCustomHotkeysResult.md": "cc7c631689f9c0e39bd749b76e129fa7a8c24c43179585614cc00dd443e14857"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "docs/framework/solid/reference/interfaces/UseCustomHotkeysResult.md",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/solid/reference/type-aliases/CreateAppHotkeyOptions.md": {
@@ -13206,15 +13416,19 @@
       ]
     },
     "source:docs/framework/svelte/reference/functions/getHeldKeyCodesMap.md": {
-      "fingerprint": "73fda8be1662329472d5fe64cfe6ad40c08a5153ebf4760647b58dfc963fd3b0",
+      "fingerprint": "3d4e13fa5f835e565102253bc500e8603107809d76729bc0da07b144de316d03",
       "snapshot": {
-        "docs/framework/svelte/reference/functions/getHeldKeyCodesMap.md": "a1be5b9723f30a8924be90c39ddcd3d73a4880bd67ccd8d71435a88d6051d58f"
+        "docs/framework/svelte/reference/functions/getHeldKeyCodesMap.md": "72e9fb4ba1983faaf51d4c585b5dd521bf61150193958a4aad7ca729677ec203"
       },
-      "head": "26de2dac2e72cec969405f8f76b72dc94a9fc928",
-      "outcome": "out-of-scope",
-      "reason": "Generated API reference pages; CI regenerated their source links",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "outcome": "no-change",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
-        "docs/framework/svelte/reference/functions/getHeldKeyCodesMap.md"
+        "docs/framework/svelte/reference/functions/getHeldKeyCodesMap.md",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/svelte/reference/functions/getHeldKeys.md": {
@@ -13228,16 +13442,19 @@
       "evidence": ["docs/framework/svelte/reference/functions/getHeldKeys.md"]
     },
     "source:docs/framework/svelte/reference/functions/getHotkeyRegistrations.md": {
-      "fingerprint": "611eab06e20570a6911d2424b22207b4d59570b5788a92bcfbb9288743ed381b",
+      "fingerprint": "d2d4df161b1042f3c768f9e88c51b8fabbb675e770ce00bc398154a3799bad9e",
       "snapshot": {
-        "docs/framework/svelte/reference/functions/getHotkeyRegistrations.md": "3c4e22afd80da67d6e951baf860d1897af160ec445e49bfd1113ce1669fa104b"
+        "docs/framework/svelte/reference/functions/getHotkeyRegistrations.md": "20cfa707f0f983af18350e9ac762fbbf651d9e4d898711393f768ae547abd4ce"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/svelte/reference/functions/getHotkeyRegistrations.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/svelte/reference/functions/getIsKeyHeld.md": {
@@ -13326,26 +13543,35 @@
       ]
     },
     "source:docs/framework/vue/reference/functions/useHeldKeyCodes.md": {
-      "fingerprint": "51f43c3d5093e7c8046711b02cb71cff972c6d689de9f76b3e02bac838bc7c2d",
+      "fingerprint": "9b9316911873f1ea7fe7f520d7d1b8a05bc9c2949447675d7fbace196c7fde76",
       "snapshot": {
-        "docs/framework/vue/reference/functions/useHeldKeyCodes.md": "6957961d4464d3a5e30055d99912c7cdd1411091aa1fb5fd02712b3736246064"
+        "docs/framework/vue/reference/functions/useHeldKeyCodes.md": "b60fdd76bd1c2645a9a0e130b349e4aad4feb620d4d32d8ee3dfdaf0f0aa13de"
       },
-      "head": "cb07b6e30afe73eb13ea4f2ad08eaaeed387e0d7",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Regenerated TypeDoc page: Defined-in links follow source line shifts, and the Vue pages show the new provider type, read-only return types and overload order.",
-      "evidence": ["pnpm generate-docs"]
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
+      "evidence": [
+        "docs/framework/vue/reference/functions/useHeldKeyCodes.md",
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
+      ]
     },
     "source:docs/framework/vue/reference/functions/useHotkeyRegistrations.md": {
-      "fingerprint": "50e1f2026a7d79d977c08c751cd32baa0d5036454f2045fd617f8c2036501258",
+      "fingerprint": "54bae707015281dbc492207278c7b74800754a5dc2c3ec953ed034ea346c8fd7",
       "snapshot": {
-        "docs/framework/vue/reference/functions/useHotkeyRegistrations.md": "bbf5edbc91960d9c140b162238647812402827ef6a98302ae6410f84288f3d90"
+        "docs/framework/vue/reference/functions/useHotkeyRegistrations.md": "5ad70255243127e4d67bdd8e5450762cf9eaa830af7bb5fa6a2a11a488f90b22"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
       "evidence": [
         "docs/framework/vue/reference/functions/useHotkeyRegistrations.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "packages/hotkeys/src/app-hotkeys.ts",
+        "packages/hotkeys/src/key-state-tracker.ts",
+        "packages/hotkeys/src/hotkey-manager.ts",
+        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
       ]
     },
     "source:docs/framework/vue/reference/type-aliases/UseAppHotkeyOptions.md": {
@@ -31165,16 +31391,16 @@
       ]
     },
     "source:evals/playground.test.mjs": {
-      "fingerprint": "b053bf3c65096d0faf745e4705a5e3e10d5da143bff176121b20e48635edcb81",
+      "fingerprint": "1373f6b2cc2a2a94fdb26c669d8d3626884a4a1d0dd5c7a933319fee5ad0c90d",
       "snapshot": {
-        "evals/playground.test.mjs": "ebd35aa42b200f7d15cb69d62abc0ff83d6740db21c6d28d0f11872a2f598c6e"
+        "evals/playground.test.mjs": "9201beb9a03e0395e9192bfc08c1a4cbab4cc63b973e29b80c4919879a6248c8"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "The release pin and successful reference read counts concern benchmark reproducibility only. They do not change installed API discovery.",
+      "reason": "Bulk binding attribution and more precise keyboard and label assertions affect evaluation only. Consumer guidance remains accurate.",
       "evidence": [
         "evals/playground.test.mjs",
-        "evals/playground.test.mjs passed all 13 tests. pnpm test:pr passed."
+        "14 runner tests passed. Replayed 144 layout and settings submissions with no behavior grade changes."
       ]
     },
     "source:evals/round.sh": {
@@ -31265,16 +31491,16 @@
       ]
     },
     "source:evals/signals.mjs": {
-      "fingerprint": "446c32f35b8e2b4f14232ace5300579db71f7393436c4954f59aa2e3251b98e4",
+      "fingerprint": "d2f0e74c5186430617492323128e1dba517365f7e1949517cee37f72dbd54e26",
       "snapshot": {
-        "evals/signals.mjs": "d79648fc1b63351d821c983bd5d9c2da5f4b5883c73472f375dd49c5404088c3"
+        "evals/signals.mjs": "9093ac651b7a9cd338fd9762932730c0ce3d7634556f2ad20211f4bf4506c6eb"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "The release pin and successful reference read counts concern benchmark reproducibility only. They do not change installed API discovery.",
+      "reason": "Bulk binding attribution and more precise keyboard and label assertions affect evaluation only. Consumer guidance remains accurate.",
       "evidence": [
         "evals/signals.mjs",
-        "evals/playground.test.mjs passed all 13 tests. pnpm test:pr passed."
+        "14 runner tests passed. Replayed 144 layout and settings submissions with no behavior grade changes."
       ]
     },
     "source:packages/react-hotkeys/tests/skills/console-focus/task.md": {
@@ -31362,15 +31588,16 @@
       ]
     },
     "source:packages/react-hotkeys/tests/skills/layout-symbols/layout-symbols.test.tsx": {
-      "fingerprint": "0e8d49adef24df9d84ecf90efee13febf7d50009c9c918b9bebcf4b0b0d673c8",
+      "fingerprint": "b3fb114bbd0c33ff2c8b40dd4ebd7313865b3ebd0f094c774c5ceb72c95dc979",
       "snapshot": {
-        "packages/react-hotkeys/tests/skills/layout-symbols/layout-symbols.test.tsx": "92242a7a3fa7ce95ab84a5f2c4d7d6a3273db1ccc3f5bcfa9b0d0bc3bf8fca58"
+        "packages/react-hotkeys/tests/skills/layout-symbols/layout-symbols.test.tsx": "bd25885454fa6bad5ddc6672f27a9ed74eb2b8c625b6427b9d7955fa07f8513f"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
       "outcome": "no-change",
-      "reason": "Benchmark and test files only. The 45 main submissions and nine ambiguous prompt runs in evals/advanced.md exercise existing scope, input, symbol and accessibility guidance. The API index is an eval control. Keep shipped skills unchanged for comparison. React tests passed, including four new grader suites.",
+      "reason": "Bulk binding attribution and more precise keyboard and label assertions affect evaluation only. Consumer guidance remains accurate.",
       "evidence": [
-        "Changed: packages/react-hotkeys/tests/skills/layout-symbols/layout-symbols.test.tsx at cdadaa2d21d43d85573b20234ae630d77f4a81e2"
+        "packages/react-hotkeys/tests/skills/layout-symbols/layout-symbols.test.tsx",
+        "14 runner tests passed. Replayed 144 layout and settings submissions with no behavior grade changes."
       ]
     },
     "source:packages/react-hotkeys/tests/skills/layout-symbols/solution.tsx": {

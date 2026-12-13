@@ -59,7 +59,7 @@ export class AppHotkeysController
     return requireStore().appHotkeys
   }
 
-  /** Catalog rows in declaration order. Read `row.appHotkey` and `row.status` even for unmounted actions. */
+  /** Catalog rows in object key order (array index IDs first, in ascending order). Read `row.appHotkey` and `row.status` even for unmounted actions. */
   public get list(): Array<RegisteredAppHotkeyListItem> {
     return requireStore().getList(getHotkeyRegistrationViews())
   }

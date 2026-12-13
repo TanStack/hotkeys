@@ -9,7 +9,7 @@ title: getCustomHotkeys
 function getCustomHotkeys(): SvelteCustomHotkeys;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts:86](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts#L86)
+Defined in: [packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts:87](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/getAppHotkeys.svelte.ts#L87)
 
 Read and update saved overrides. Pass the recorder's `context` to
 `findConflicts` and `setCustomHotkey`. Save the complete

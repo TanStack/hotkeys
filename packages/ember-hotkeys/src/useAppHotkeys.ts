@@ -36,7 +36,8 @@ export function useAppHotkeys(
 }
 
 /**
- * Lists the catalog in declaration order. Read `.value` for rows with
+ * Lists the catalog in object key order, with array index IDs first in ascending order.
+ * Read `.value` for rows with
  * `appHotkey` and `status`. A shortcut without a binding is `unbound`. A
  * bound shortcut with no registration is `inactive`.
  */

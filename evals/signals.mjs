@@ -16,8 +16,22 @@ export function inputOverrides(code) {
       node.name.getText(source) === 'ignoreInputs'
     ) {
       const call = ts.findAncestor(node, ts.isCallExpression)
+      // A bulk registration keeps its binding beside the options object.
+      const options = node.parent.parent
+      const definition =
+        ts.isPropertyAssignment(options) &&
+        ts.isObjectLiteralExpression(options.parent)
+          ? options.parent
+          : undefined
+      const binding = definition?.properties.find(
+        (property) => property.name?.getText(source) === 'hotkey',
+      )
+      const key =
+        binding && ts.isPropertyAssignment(binding)
+          ? binding.initializer
+          : (binding ?? call?.arguments[0])
       overrides.push({
-        key: call?.arguments[0]?.getText(source) ?? null,
+        key: key?.getText(source) ?? null,
         value: node.initializer.getText(source),
       })
     }

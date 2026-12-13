@@ -85,6 +85,21 @@ test('attribute explicit overrides to their binding without counting comments', 
   )
 })
 
+test('bulk input overrides belong to their individual bindings', () => {
+  assert.deepEqual(
+    inputOverrides(`
+      useHotkeys([
+        {hotkey: 'Mod+Z', callback: undo, options: {ignoreInputs: true}},
+        {hotkey: 'Enter', callback: send, options: {ignoreInputs: false}},
+      ])
+    `),
+    [
+      { key: "'Mod+Z'", value: 'true' },
+      { key: "'Enter'", value: 'false' },
+    ],
+  )
+})
+
 test('guide tasks expose the appropriate skills but no grading instructions', () => {
   for (const task of [
     'route-conflicts',

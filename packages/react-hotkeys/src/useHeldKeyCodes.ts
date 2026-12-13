@@ -6,8 +6,8 @@ import { useSelector } from './_useSelector'
 /**
  * React hook that returns a map of currently held key names to their physical `event.code` values.
  *
- * This is useful for debugging which physical key was pressed (e.g. distinguishing
- * left vs right Shift via "ShiftLeft" / "ShiftRight").
+ * If both Shift keys are held, `Shift` shows only the last one pressed
+ * (`ShiftLeft` or `ShiftRight`).
  *
  * @returns Record mapping normalized key names to their `event.code` values
  *
