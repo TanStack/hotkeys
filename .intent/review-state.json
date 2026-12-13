@@ -488,17 +488,14 @@
       ]
     },
     "source:docs/framework/angular/guides/hotkey-hints.md": {
-      "fingerprint": "c975fa0b8393c590feb3c2bfbe7b14040f6e47e61cd21dbf9966fa467f962d83",
+      "fingerprint": "df5506c542ba350cb2064c1d08b8fdf23303446f6ed25b044598383f75ade91e",
       "snapshot": {
-        "docs/framework/angular/guides/hotkey-hints.md": "190a3b60d00b3c600ff10832bc43c25ab45f4d4ee9d5467cdeafe6decfdbfb1d"
+        "docs/framework/angular/guides/hotkey-hints.md": "f20ed9a8b956d831adf7a3d07f91b87241a5a10281e8759f6c2f9edc4b085267"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
+      "head": "8f4653b583430cb8ca3517920db5cb24a189f473",
       "outcome": "no-change",
-      "reason": "Covered by the hint and single-character shortcut sections of the core display reference and the API lists in the adapter skills.",
-      "evidence": [
-        "docs/framework/angular/guides/hotkey-hints.md",
-        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md"
-      ]
+      "reason": "The guide examples now skip localStorage on the server. The skills contain no localStorage example and the APIs are unchanged.",
+      "evidence": ["docs/framework/angular/guides/hotkey-hints.md"]
     },
     "source:docs/framework/angular/reference/functions/injectHotkeyHint.md": {
       "fingerprint": "eaf47191c96119424346edd258e26e0ddffbf4ad19111a71d8edefaeb428df17",
@@ -25018,17 +25015,14 @@
       "evidence": ["packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md"]
     },
     "source:docs/framework/angular/guides/accessibility.md": {
-      "fingerprint": "d400c5ab73f1a3e74e09de1fd36f3809379d126585ac67d9818537c6899665e9",
+      "fingerprint": "abaf5e2f011c2d18183995a46a7020b324c2d860366c2c9395cc3595a044e886",
       "snapshot": {
-        "docs/framework/angular/guides/accessibility.md": "51da4ce978aa1484e59a34cea45ae70df658992d0e12bb5616f5687c152c004c"
+        "docs/framework/angular/guides/accessibility.md": "7c66aa558c0b8f742712b61e9cdea60c59fb6604c80808834ab7e1820fb46133"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
+      "head": "8f4653b583430cb8ca3517920db5cb24a189f473",
       "outcome": "no-change",
-      "reason": "Covered by the hint and single-character shortcut sections of the core display reference and the API lists in the adapter skills.",
-      "evidence": [
-        "docs/framework/angular/guides/accessibility.md",
-        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md"
-      ]
+      "reason": "The guide examples now skip localStorage on the server. The skills contain no localStorage example and the APIs are unchanged.",
+      "evidence": ["docs/framework/angular/guides/accessibility.md"]
     },
     "source:docs/framework/angular/reference/functions/injectFormatForAria.md": {
       "fingerprint": "c5d87df785d347712ac5cc7f67acf8944d14380020acadf11b86e8b7e390840a",
@@ -31477,14 +31471,14 @@
       ]
     },
     "source:docs/framework/angular/guides/custom-hotkeys.md": {
-      "fingerprint": "8be5a287090813af09b6715efa9f4335a20576f2a189e1d5124bf6bf8c624a7a",
+      "fingerprint": "b584b79b253e5b8877701db87fabdde2c60367aaf48574f6f22e24783a34d010",
       "snapshot": {
-        "docs/framework/angular/guides/custom-hotkeys.md": "b44e238670e96f1f203eba5202b33b913904927b706fe1e5e6a19b3c4714e886"
+        "docs/framework/angular/guides/custom-hotkeys.md": "281979ab36a4bfd39f40e826d1cb907db129a7918ddd4ad906a20375fd9cf090"
       },
-      "head": "2968dade6749f70383236b870f50fa2a24a0f1d7",
+      "head": "8f4653b583430cb8ca3517920db5cb24a189f473",
       "outcome": "no-change",
-      "reason": "Generated reference, guide text, or test for findAppHotkeyConflicts; covered by the app-hotkeys skill.",
-      "evidence": ["packages/hotkeys/skills/app-hotkeys/SKILL.md"]
+      "reason": "The guide examples now skip localStorage on the server. The skills contain no localStorage example and the APIs are unchanged.",
+      "evidence": ["docs/framework/angular/guides/custom-hotkeys.md"]
     },
     "source:docs/framework/octane/guides/custom-hotkeys.md": {
       "fingerprint": "537da09f7c0815bff869215b5e35db2e840e61580dc12df45925ed7b7d2c5192",

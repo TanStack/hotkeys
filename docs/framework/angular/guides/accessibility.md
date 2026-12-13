@@ -121,7 +121,10 @@ import { provideHotkeys } from '@tanstack/angular-hotkeys'
 export const appConfig: ApplicationConfig = {
   providers: [
     provideHotkeys({
-      suspendCharacterKeys: localStorage.getItem('single-keys') === 'off',
+      // The server has no localStorage to read.
+      suspendCharacterKeys:
+        typeof window !== 'undefined' &&
+        localStorage.getItem('single-keys') === 'off',
       onSuspendCharacterKeysChange: (suspended) =>
         localStorage.setItem('single-keys', suspended ? 'off' : 'on'),
     }),

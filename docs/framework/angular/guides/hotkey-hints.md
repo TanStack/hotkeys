@@ -168,7 +168,11 @@ import { ApplicationConfig } from '@angular/core'
 import { provideHotkeys } from '@tanstack/angular-hotkeys'
 import type { HotkeyHintMode } from '@tanstack/angular-hotkeys'
 
-const saved = localStorage.getItem('hint-mode') as HotkeyHintMode | null
+// The server has no localStorage to read.
+const saved =
+  typeof window === 'undefined'
+    ? null
+    : (localStorage.getItem('hint-mode') as HotkeyHintMode | null)
 
 export const appConfig: ApplicationConfig = {
   providers: [
