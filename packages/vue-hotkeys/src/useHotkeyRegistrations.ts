@@ -9,8 +9,9 @@ import type { Ref } from 'vue'
  * `status` for disabled or suspended shortcuts. Use `useAppHotkeyList` to
  * include actions on unmounted pages. Narrow each view by `kind`.
  *
- * A core `enabled` getter can change without notifying subscribers.
- * In that case, `status` reflects the last registration update.
+ * Vue updates the registration when a reactive `enabled` option changes.
+ * For getters passed directly to core, a new result alone does not notify
+ * subscribers, so `status` reflects the last registration update.
  *
  * @returns A ref of all registrations, without callbacks
  *

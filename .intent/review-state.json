@@ -4057,19 +4057,17 @@
       ]
     },
     "source:packages/vue-hotkeys/src/useHotkeyRegistrations.ts": {
-      "fingerprint": "7b911c728d868bf0da5d7010723e4e13f6ab75a108bd9c8f39362e8ed583e389",
+      "fingerprint": "a9cc2b49a4213af2aad24218217f184535b5bd66136655d303992a1bf3752ebf",
       "snapshot": {
-        "packages/vue-hotkeys/src/useHotkeyRegistrations.ts": "d5bd1031fa1440288c8bcce18bfbde23336a8798d8c82e30ebf8ac2cb5393a52"
+        "packages/vue-hotkeys/src/useHotkeyRegistrations.ts": "b1963235ca2285b2b252775e3e44ad112494dd7a2033b43589f62d3e9380663f"
       },
-      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "head": "5dac259c98dc40b5744d1545fbd83be5fa5caa54",
       "outcome": "no-change",
-      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
+      "reason": "Vue resolves reactive enabled options and updates registrations. The API reference now distinguishes this from a getter passed directly to core. The Vue skill already directs readers to the installed declarations.",
       "evidence": [
         "packages/vue-hotkeys/src/useHotkeyRegistrations.ts",
-        "packages/hotkeys/src/app-hotkeys.ts",
-        "packages/hotkeys/src/key-state-tracker.ts",
-        "packages/hotkeys/src/hotkey-manager.ts",
-        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
+        "packages/vue-hotkeys/src/useHotkeys.ts",
+        "12 tests passed across appHotkeys and reactive-options. Regenerated Vue reference."
       ]
     },
     "source:packages/vue-hotkeys/src/useKeyHold.ts": {
@@ -13559,19 +13557,17 @@
       ]
     },
     "source:docs/framework/vue/reference/functions/useHotkeyRegistrations.md": {
-      "fingerprint": "54bae707015281dbc492207278c7b74800754a5dc2c3ec953ed034ea346c8fd7",
+      "fingerprint": "5a1c2355eaf9eb6ca8e108200c234318cf0e5139ed48d14402a5b1580ff17b44",
       "snapshot": {
-        "docs/framework/vue/reference/functions/useHotkeyRegistrations.md": "5ad70255243127e4d67bdd8e5450762cf9eaa830af7bb5fa6a2a11a488f90b22"
+        "docs/framework/vue/reference/functions/useHotkeyRegistrations.md": "1a1fae31fa4c80c64650aa39dae74bc3ac986be037bd953a7cc8cd5f128dfbbd"
       },
-      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "head": "5dac259c98dc40b5744d1545fbd83be5fa5caa54",
       "outcome": "no-change",
-      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
+      "reason": "Vue resolves reactive enabled options and updates registrations. The API reference now distinguishes this from a getter passed directly to core. The Vue skill already directs readers to the installed declarations.",
       "evidence": [
         "docs/framework/vue/reference/functions/useHotkeyRegistrations.md",
-        "packages/hotkeys/src/app-hotkeys.ts",
-        "packages/hotkeys/src/key-state-tracker.ts",
-        "packages/hotkeys/src/hotkey-manager.ts",
-        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
+        "packages/vue-hotkeys/src/useHotkeys.ts",
+        "12 tests passed across appHotkeys and reactive-options. Regenerated Vue reference."
       ]
     },
     "source:docs/framework/vue/reference/type-aliases/UseAppHotkeyOptions.md": {
@@ -31391,16 +31387,16 @@
       ]
     },
     "source:evals/playground.test.mjs": {
-      "fingerprint": "1373f6b2cc2a2a94fdb26c669d8d3626884a4a1d0dd5c7a933319fee5ad0c90d",
+      "fingerprint": "2042f7555f98deb5f86dafddda37344b0e1fd8f063aaee00ef4a183812ea98b2",
       "snapshot": {
-        "evals/playground.test.mjs": "9201beb9a03e0395e9192bfc08c1a4cbab4cc63b973e29b80c4919879a6248c8"
+        "evals/playground.test.mjs": "9e7b3ecabb83933edb1c055d3020ec373f507ad949245aeb2eb66330425ea30c"
       },
-      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "head": "5dac259c98dc40b5744d1545fbd83be5fa5caa54",
       "outcome": "no-change",
-      "reason": "Bulk binding attribution and more precise keyboard and label assertions affect evaluation only. Consumer guidance remains accurate.",
+      "reason": "The input override diagnostic now reports a null key for unknown bulk bindings. It does not affect consumer APIs or grading.",
       "evidence": [
         "evals/playground.test.mjs",
-        "14 runner tests passed. Replayed 144 layout and settings submissions with no behavior grade changes."
+        "14 runner tests passed, including the spread regression. No annotation changed across 2016 stored submissions relative to 5dac259c9."
       ]
     },
     "source:evals/round.sh": {
@@ -31491,16 +31487,16 @@
       ]
     },
     "source:evals/signals.mjs": {
-      "fingerprint": "d2f0e74c5186430617492323128e1dba517365f7e1949517cee37f72dbd54e26",
+      "fingerprint": "19984b743e504e0e599b8e367f808910dcd5e8148353780dd6c6eb921ccbeae8",
       "snapshot": {
-        "evals/signals.mjs": "9093ac651b7a9cd338fd9762932730c0ce3d7634556f2ad20211f4bf4506c6eb"
+        "evals/signals.mjs": "f4ef5bdee0e7c569f22aa9e85c8f2dbbeeedacfc02761d8435f6b8cb57959853"
       },
-      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "head": "5dac259c98dc40b5744d1545fbd83be5fa5caa54",
       "outcome": "no-change",
-      "reason": "Bulk binding attribution and more precise keyboard and label assertions affect evaluation only. Consumer guidance remains accurate.",
+      "reason": "The input override diagnostic now reports a null key for unknown bulk bindings. It does not affect consumer APIs or grading.",
       "evidence": [
         "evals/signals.mjs",
-        "14 runner tests passed. Replayed 144 layout and settings submissions with no behavior grade changes."
+        "14 runner tests passed, including the spread regression. No annotation changed across 2016 stored submissions relative to 5dac259c9."
       ]
     },
     "source:packages/react-hotkeys/tests/skills/console-focus/task.md": {

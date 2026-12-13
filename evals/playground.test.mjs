@@ -91,11 +91,13 @@ test('bulk input overrides belong to their individual bindings', () => {
       useHotkeys([
         {hotkey: 'Mod+Z', callback: undo, options: {ignoreInputs: true}},
         {hotkey: 'Enter', callback: send, options: {ignoreInputs: false}},
+        {...defaults, options: {ignoreInputs: true}},
       ])
     `),
     [
       { key: "'Mod+Z'", value: 'true' },
       { key: "'Enter'", value: 'false' },
+      { key: null, value: 'true' },
     ],
   )
 })

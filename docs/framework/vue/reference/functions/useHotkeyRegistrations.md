@@ -9,14 +9,15 @@ title: useHotkeyRegistrations
 function useHotkeyRegistrations(): Readonly<Ref<HotkeyRegistrationView[]>>;
 ```
 
-Defined in: [useHotkeyRegistrations.ts:30](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkeyRegistrations.ts#L30)
+Defined in: [useHotkeyRegistrations.ts:31](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/useHotkeyRegistrations.ts#L31)
 
 Returns a ref of mounted registrations without requiring a provider. Check
 `status` for disabled or suspended shortcuts. Use `useAppHotkeyList` to
 include actions on unmounted pages. Narrow each view by `kind`.
 
-A core `enabled` getter can change without notifying subscribers.
-In that case, `status` reflects the last registration update.
+Vue updates the registration when a reactive `enabled` option changes.
+For getters passed directly to core, a new result alone does not notify
+subscribers, so `status` reflects the last registration update.
 
 ## Returns
 

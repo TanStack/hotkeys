@@ -23,13 +23,15 @@ export function inputOverrides(code) {
         ts.isObjectLiteralExpression(options.parent)
           ? options.parent
           : undefined
-      const binding = definition?.properties.find(
-        (property) => property.name?.getText(source) === 'hotkey',
-      )
+      const binding = definition
+        ? definition.properties.find(
+            (property) => property.name?.getText(source) === 'hotkey',
+          )
+        : call?.arguments[0]
       const key =
         binding && ts.isPropertyAssignment(binding)
           ? binding.initializer
-          : (binding ?? call?.arguments[0])
+          : binding
       overrides.push({
         key: key?.getText(source) ?? null,
         value: node.initializer.getText(source),
