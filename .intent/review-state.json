@@ -28340,14 +28340,17 @@
       ]
     },
     "source:docs/reference/adapter/functions/canHintedHotkeyFire.md": {
-      "fingerprint": "9610b628ae0e061cccae2463012de55bab135100b273e408beb5ebb09f12dfc5",
+      "fingerprint": "c6a50ecedfcd849c6b97cfe7ab37aea63f93c2a21ea7bc9f6ff111e45c06c8d0",
       "snapshot": {
-        "docs/reference/adapter/functions/canHintedHotkeyFire.md": "8cb976e8868b869928928b884fdcb1603c4b9f06f0909c18f56846852b5985a2"
+        "docs/reference/adapter/functions/canHintedHotkeyFire.md": null
       },
-      "head": "969ddd08af44e2269f840f9a8d8dfa7475c22fba",
+      "head": "c8469c6e447bf7a42b46541585706e6a40706446",
       "outcome": "no-change",
-      "reason": "Covered by the adapter skill updates for the provider formatForDisplay option.",
-      "evidence": ["docs/reference/adapter/functions/canHintedHotkeyFire.md"]
+      "reason": "The generated page is gone because canHintedHotkeyFire left the adapter entry point. No skill names it.",
+      "evidence": [
+        "packages/hotkeys/src/adapter.ts",
+        "docs/reference/adapter/functions/canHintedHotkeyFire.md"
+      ]
     },
     "source:packages/react-hotkeys/tests/hotkey-type-performance.test.tsx": {
       "fingerprint": "61d030607823d489dcdf8acac3f2b18196a7a7d16231200afe7681c8504506db",
