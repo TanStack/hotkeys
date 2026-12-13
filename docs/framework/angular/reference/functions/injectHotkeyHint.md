@@ -9,15 +9,21 @@ title: injectHotkeyHint
 function injectHotkeyHint<T>(hotkey, options?): Signal<boolean>;
 ```
 
-Defined in: [injectHotkeyHint.ts:30](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkeyHint.ts#L30)
+Defined in: [injectHotkeyHint.ts:48](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkeyHint.ts#L48)
 
-Returns a signal indicating whether held modifiers reveal this shortcut.
-The hint shows only while the hotkey can fire: some registration of it is
-enabled and in an active scope. Pass getters to track changing hotkeys and
-options. A sequence reveals its hint from its first step, and an app hotkey
-matches its registrations by id and uses its effective hotkey (false while
-unbound). No hotkey (`undefined`, `null`, or `''`) returns false. This
-helper does not register a shortcut. A hotkey on an element counts only while focus is inside it.
+Returns a signal of whether this shortcut's hint shows. By default it shows
+while the user holds one of its modifiers, or after they start its sequence
+until the sequence's `timeout` ends, and only while the hotkey can fire:
+some registration of it is enabled, in an active scope, and has focus inside
+its `target`. `delay` (default `250`) is how long it waits first, so a
+shortcut the user already knows shows none. The hint mode, from
+`injectHotkeyHintMode`, can show hints at all times or never.
+
+Pass getters to track changing hotkeys and options. `delay` is read once,
+when the hint is injected. An app hotkey matches its registrations by id and
+uses its effective hotkey (false while unbound). No hotkey (`undefined`,
+`null`, or `''`) returns false. Options default to the provider's
+`defaultOptions.hotkeyHint`. This helper does not register a shortcut.
 
 ## Type Parameters
 
@@ -33,8 +39,20 @@ helper does not register a shortcut. A hotkey on an element counts only while fo
 
 ### options?
 
-`MaybeGetter`\<`HeldModifierOptions`\>
+`MaybeGetter`\<`HotkeyHintOptions`\>
 
 ## Returns
 
 `Signal`\<`boolean`\>
+
+## Example
+
+```ts
+@Component({
+  template: `@if (showHint()) { <kbd>{{ formatForDisplay('Mod+S') }}</kbd> }`,
+})
+export class SaveHint {
+  formatForDisplay = injectFormatForDisplay()
+  showHint = injectHotkeyHint('Mod+S')
+}
+```

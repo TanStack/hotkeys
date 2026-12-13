@@ -31,7 +31,7 @@ it('a hotkey that becomes undefined or null unregisters, and a value registers a
     defineComponent({
       setup() {
         useHotkey(shortcut, onRun)
-        hint = useHotkeyHint(shortcut)
+        hint = useHotkeyHint(shortcut, { delay: 0 })
         return () => h('div')
       },
     }),

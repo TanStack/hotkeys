@@ -9,7 +9,7 @@ title: AlpineHotkeyOptionsFor
 type AlpineHotkeyOptionsFor<T> = AdapterOptionsFor<T, AlpineHotkeyTarget>;
 ```
 
-Defined in: [types.ts:60](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L60)
+Defined in: [types.ts:66](https://github.com/TanStack/hotkeys/blob/main/packages/alpine-hotkeys/src/types.ts#L66)
 
 The options type for a hotkey: chord options for chords, sequence options for sequences.
 

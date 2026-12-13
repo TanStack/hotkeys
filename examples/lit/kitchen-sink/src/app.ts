@@ -8,7 +8,7 @@ import {
   HotkeyRecorderController,
   HotkeyRegistrationsController,
   KeyHoldController,
-  getHotkeyManager,
+  SuspendCharacterKeysController,
   hotkey,
   isHotkeySequence,
 } from '@tanstack/lit-hotkeys'
@@ -36,19 +36,6 @@ const rejectionText = ({ reason, message }: RecorderRejection) =>
   }[reason]
 
 const CHARACTER_KEYS_KEY = 'tanstack-hotkeys-kitchen-sink-character-keys'
-let resumeCharacterKeys: (() => void) | undefined
-
-// Applies the user's "Single-key shortcuts" setting (WCAG 2.1.4). While it is
-// off, the manager suspends character key shortcuts app-wide, such as the G G
-// sequence. Suspensions are counted, so this keeps one and resumes it once.
-function setCharacterKeyShortcuts(on: boolean) {
-  if (on) {
-    resumeCharacterKeys?.()
-    resumeCharacterKeys = undefined
-  } else {
-    resumeCharacterKeys ??= getHotkeyManager().suspendCharacterKeys()
-  }
-}
 
 // Light DOM keeps the shared example CSS small and makes scoped targets easy to inspect.
 class DemoElement extends LitElement {
@@ -742,8 +729,6 @@ class App extends DemoElement {
   ] as const
   @state() private path = location.hash.slice(1) || '/'
   @state() private showShortcuts = false
-  @state() private characterKeys =
-    localStorage.getItem(CHARACTER_KEYS_KEY) !== 'off'
   @state() private activity: Array<string> = []
   private keys = new HeldKeysController(this)
   private codes = new HeldKeyCodesController(this)
@@ -751,13 +736,16 @@ class App extends DemoElement {
   private registry = new HotkeyRegistrationsController(this)
   private formatForDisplay = new FormatForDisplayController(this)
   private formatForAria = new FormatForAriaController(this)
+  // The user's "Single-key shortcuts" setting (WCAG 2.1.4). While suspended,
+  // character key shortcuts stop firing app-wide, such as the G G sequence.
+  private suspended = new SuspendCharacterKeysController(this)
   private updatePath = () => {
     this.path = location.hash.slice(1) || '/'
   }
   private toggleCharacterKeys = (event: Event) => {
-    this.characterKeys = (event.target as HTMLInputElement).checked
-    localStorage.setItem(CHARACTER_KEYS_KEY, this.characterKeys ? 'on' : 'off')
-    setCharacterKeyShortcuts(this.characterKeys)
+    const { checked } = event.target as HTMLInputElement
+    this.suspended.value = !checked
+    localStorage.setItem(CHARACTER_KEYS_KEY, checked ? 'on' : 'off')
   }
   constructor() {
     super()
@@ -792,12 +780,10 @@ class App extends DemoElement {
   }
   connectedCallback() {
     super.connectedCallback()
-    setCharacterKeyShortcuts(this.characterKeys)
+    this.suspended.value = localStorage.getItem(CHARACTER_KEYS_KEY) === 'off'
     window.addEventListener('hashchange', this.updatePath)
   }
   disconnectedCallback() {
-    // Release the suspension, as a provider does when it unmounts.
-    setCharacterKeyShortcuts(true)
     window.removeEventListener('hashchange', this.updatePath)
     super.disconnectedCallback()
   }
@@ -858,7 +844,7 @@ class App extends DemoElement {
         <label
           ><input
             type="checkbox"
-            .checked=${this.characterKeys}
+            .checked=${!this.suspended.value}
             @change=${this.toggleCharacterKeys}
           />
           Single-key shortcuts</label

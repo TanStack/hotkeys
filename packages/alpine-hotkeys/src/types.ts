@@ -2,12 +2,13 @@ import type {
   AppHotkey,
   CustomHotkeyActions,
   CustomHotkeys,
-  HeldModifierOptions,
   Hotkey,
   HotkeyCallback,
   HotkeyCallbackContext,
   HotkeyChord,
   HotkeyChordRecorderOptions,
+  HotkeyHintMode,
+  HotkeyHintOptions,
   HotkeyPlatform,
   HotkeyRecorderActions,
   HotkeyRecorderOptions,
@@ -42,6 +43,11 @@ import type {
 /** A reactive value. Read `.value` where the framework tracks dependencies. */
 export interface AlpineHotkeyState<T> {
   readonly value: T
+}
+
+/** An app-wide setting. Read or assign `value`. */
+export interface AlpineHotkeySetting<T> {
+  value: T
 }
 
 /**
@@ -169,8 +175,15 @@ export interface AlpineHotkeys {
     key: MaybeGetter<LockKey>,
   ) => AlpineHotkeyState<boolean | null>
   /**
-   * Read whether held modifiers reveal a hotkey through `.value`. No hotkey
-   * (`undefined`, `null`, or `''`) is never visible.
+   * Read whether a hotkey's hint shows through `.value`. By default it shows
+   * while the user holds one of its modifiers, or after they start its
+   * sequence until the sequence's `timeout` ends, and only while the hotkey can
+   * fire. `delay` (default `250`) is how long it waits first, so a shortcut the
+   * user already knows shows none. The hint mode, from `createHotkeyHintMode`,
+   * can show hints at all times or never.
+   *
+   * Options default to the scope's `hotkeyHint`. `delay` is read once, when the
+   * hint is created. No hotkey (`undefined`, `null`, or `''`) is never visible.
    */
   createHotkeyHint: <const T extends AdapterHotkeyInput>(
     hotkey: IfTypeParameter<
@@ -178,8 +191,98 @@ export interface AlpineHotkeys {
       MaybeGetter<T | null | undefined>,
       KnownHotkey<T, MaybeGetter<T | null | undefined>>
     >,
-    options?: MaybeGetter<HeldModifierOptions>,
+    options?: MaybeGetter<HotkeyHintOptions>,
   ) => AlpineHotkeyState<boolean>
+  /**
+   * Read the registrations whose hints show right now in `.hotkeys`, app
+   * hotkeys and one-off hotkeys alike, such as to list what the user can press
+   * next. It follows the rules of `createHotkeyHint` and the hint mode.
+   * Alternates are left out, so each action appears once. A sequence's
+   * `matchedStepCount` is the number of steps already pressed.
+   *
+   * @example
+   * ```ts
+   * Alpine.data('nextKeys', () => {
+   *   const hotkeys = createHotkeysScope()
+   *   const formatForDisplay = hotkeys.createFormatForDisplay()
+   *   const hints = hotkeys.createHotkeyHints()
+   *
+   *   return {
+   *     formatForDisplay,
+   *     get hints() {
+   *       return hints.hotkeys
+   *     },
+   *     destroy() {
+   *       hotkeys.destroy()
+   *     },
+   *   }
+   * })
+   * ```
+   *
+   * ```html
+   * <ul x-data="nextKeys">
+   *   <template x-for="hint in hints" :key="hint.id">
+   *     <li x-text="`${formatForDisplay(hint.hotkey)}: ${hint.options.meta?.name}`"></li>
+   *   </template>
+   * </ul>
+   * ```
+   */
+  createHotkeyHints: (
+    options?: MaybeGetter<Omit<HotkeyHintOptions, 'platform'>>,
+  ) => HotkeyRegistrationsResult
+  /**
+   * Read or assign when hints show through `.value`, for every hint in the
+   * app: `'off'`, `'matching'` (the default), `'active'`, or `'all'`. See
+   * `HotkeyHintMode`. Works with `x-model`.
+   *
+   * @example
+   * ```ts
+   * Alpine.data('hintSetting', () => {
+   *   const hotkeys = createHotkeysScope()
+   *   return {
+   *     hintMode: hotkeys.createHotkeyHintMode(),
+   *     destroy() {
+   *       hotkeys.destroy()
+   *     },
+   *   }
+   * })
+   * ```
+   *
+   * ```html
+   * <select x-data="hintSetting" x-model="hintMode.value">
+   *   <option value="matching">While I hold a modifier</option>
+   *   <option value="all">Always</option>
+   * </select>
+   * ```
+   */
+  createHotkeyHintMode: () => AlpineHotkeySetting<HotkeyHintMode>
+  /**
+   * Read or assign whether document-level character key shortcuts are
+   * suspended through `.value`, for a user setting that turns off single-key
+   * shortcuts (WCAG 2.1.4). Works with `x-model`. See
+   * `HotkeyManager.setSuspendCharacterKeys`.
+   *
+   * @example
+   * ```ts
+   * Alpine.data('singleKeySetting', () => {
+   *   const hotkeys = createHotkeysScope()
+   *   return {
+   *     suspended: hotkeys.createSuspendCharacterKeys(),
+   *     destroy() {
+   *       hotkeys.destroy()
+   *     },
+   *   }
+   * })
+   * ```
+   *
+   * ```html
+   * <label x-data="singleKeySetting">
+   *   <input type="checkbox" x-model="suspended.value" />
+   *   Turn off single-key shortcuts
+   * </label>
+   * ```
+   */
+  createSuspendCharacterKeys: () => AlpineHotkeySetting<boolean>
   /** Read mounted registrations in `.hotkeys`. Check `status` for disabled or suspended shortcuts. A core `enabled` getter can change without notifying subscribers. */
   createHotkeyRegistrations: () => HotkeyRegistrationsResult
   /** Read the active, exclusive, allowed, and suspended scopes through `.value`. */
@@ -307,8 +410,8 @@ export interface AlpineHotkeys {
 export interface DefaultHotkeysOptions {
   /**
    * The user's platform, for labels from `createFormatForDisplay`, hotkeys,
-   * and recorders. `hotkey.platform` and `hotkeyRecorder.platform` win.
-   * Detected when unset.
+   * recorders, and hints. `hotkey.platform`, `hotkeyRecorder.platform`, and
+   * `hotkeyHint.platform` win. Detected when unset.
    */
   platform?: HotkeyPlatform
   /**
@@ -323,6 +426,11 @@ export interface DefaultHotkeysOptions {
   hotkey?: AlpineHotkeyCommonOptions
   /** Defaults for every recorder. */
   hotkeyRecorder?: HotkeyRecorderDefaults
+  /**
+   * Defaults for every `createHotkeyHint` and `createHotkeyHints`, such as
+   * `delay`. `platform` applies to `createHotkeyHint`.
+   */
+  hotkeyHint?: HotkeyHintOptions
   /**
    * Defaults for every label from `createFormatForDisplay`, such as
    * `useSymbols`, `keyLabels`, or `alternatesSeparator`. Options passed to

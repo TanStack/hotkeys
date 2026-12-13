@@ -17,7 +17,7 @@ function HotkeysProvider(__namedParameters): ElementDescriptor<{
 }>;
 ```
 
-Defined in: [HotkeysProvider.ts:106](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/HotkeysProvider.ts#L106)
+Defined in: [HotkeysProvider.ts:117](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/HotkeysProvider.ts#L117)
 
 Sets defaults, app hotkeys, and custom hotkeys for descendant components.
 

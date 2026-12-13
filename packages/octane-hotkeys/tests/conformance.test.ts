@@ -13,14 +13,17 @@ import {
 import { flush } from './utils'
 import type {
   ConformanceHarness,
+  HintSpec,
   HotkeysSpec,
 } from '@tanstack/hotkeys-test-utils/conformance'
 import type {
+  HotkeyHintMode,
   HotkeyRegistrationView,
   OctaneHotkeyRecorder,
   formatForAria,
   formatForDisplay,
 } from '@tanstack/octane-hotkeys'
+import type { Settings } from './conformance.tsrx'
 
 function settle(change: () => unknown) {
   flushSync(() => void change())
@@ -127,13 +130,21 @@ const harness: ConformanceHarness = {
 
   mountHint(initial) {
     let spec = initial
-    const view = render(HintView, spec)
+    const settings = {} as Settings
+    const view = render(HintView, { spec, settings })
+    const update = (next: Partial<HintSpec>) => {
+      spec = { ...spec, ...next }
+      view.rerender({ spec, settings })
+    }
     return {
       value: () => view.text('hint') === 'true',
-      setHotkey(hotkey) {
-        spec = { ...spec, hotkey }
-        view.rerender(spec)
-      },
+      hints: () => JSON.parse(view.text('hints')),
+      mode: () => view.text('mode') as HotkeyHintMode,
+      setMode: (mode) => settle(() => settings.setMode(mode)),
+      suspended: () => view.text('suspended') === 'true',
+      setSuspended: (next) => settle(() => settings.setSuspended(next)),
+      setHotkey: (hotkey) => update({ hotkey }),
+      setProvider: (provider) => update({ provider }),
       unmount: view.unmount,
     }
   },

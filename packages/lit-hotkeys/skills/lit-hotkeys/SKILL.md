@@ -38,7 +38,8 @@ Lit has no provider component. Every controller registers itself on `host` and e
 - **Scopes & app startup:** `getHotkeyManager().activateScope(scope, options?)` (returns release function), `provideAppHotkeys(appHotkeys, options?)` (call once at startup).
 - **Labels:** `FormatForDisplayController` (`.format`), `FormatForAriaController`.
 - **App catalog & recording:** `AppHotkeysController` (`appHotkeys`, `list`, `customHotkeys`, `setCustomHotkey`, `resetCustomHotkey`, `findConflicts`), `HotkeyRecorderController`.
-- **Live inspection & key state:** `HotkeyRegistrationsController` (`.hotkeys`), `HotkeyScopesStateController` (`.value`), `HotkeyHintController` (`.value`), `KeyHoldController` (`.value`; accepts getter for changing key), `KeyLockStateController` (`.value`; use for Caps/Num/Scroll Lock instead of `KeyHoldController`), `HeldKeysController` (`.value`), `HeldKeyCodesController` (`.value`).
+- **Live inspection & key state:** `HotkeyRegistrationsController` (`.hotkeys`), `HotkeyScopesStateController` (`.value`), `HotkeyHintController` (`.value`), `HotkeyHintsController` (`.hotkeys`: every hint showing now, for a list of next keys), `KeyHoldController` (`.value`; accepts getter for changing key), `KeyLockStateController` (`.value`; use for Caps/Num/Scroll Lock instead of `KeyHoldController`), `HeldKeysController` (`.value`), `HeldKeyCodesController` (`.value`).
+- **App-wide preferences:** `HotkeyHintModeController` (`'off'`, `'matching'`, `'active'`, or `'all'`) and `SuspendCharacterKeysController`. Assign `.value` to change one, and save it yourself.
 
 Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
 

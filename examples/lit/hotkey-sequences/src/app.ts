@@ -1,6 +1,7 @@
 import {
   FormatForDisplayController,
   HotkeyController,
+  HotkeyHintsController,
   HotkeyRegistrationsController,
   getHotkeyManager,
   hotkey,
@@ -35,6 +36,9 @@ export class MyApp extends LitElement {
 
   private formatForDisplay = new FormatForDisplayController(this)
   private registrations = new HotkeyRegistrationsController(this)
+  // The hotkeys that the keys pressed so far can still finish. They show after
+  // a pause, so a sequence typed at full speed shows nothing.
+  private nextKeys = new HotkeyHintsController(this)
 
   @state() private lastCommand = 'none'
   @state() private konamiCount = 0
@@ -47,33 +51,34 @@ export class MyApp extends LitElement {
   // An array is a sequence: press each step in order, within 1 second of the
   // step before it. `['D', 'D']` and `['D', 'W']` share a first step, and the
   // second key decides which one fires.
-  @hotkey(['G', 'G'])
+  // `meta.name` labels the hotkey in the list of next keys.
+  @hotkey(['G', 'G'], { meta: { name: 'Go to top' } })
   goToTop() {
     this.lastCommand = 'Go to top'
   }
 
   // A one-step array is a plain chord, the same as `'Shift+G'`.
-  @hotkey(['Shift+G'])
+  @hotkey(['Shift+G'], { meta: { name: 'Go to bottom' } })
   goToBottom() {
     this.lastCommand = 'Go to bottom'
   }
 
-  @hotkey(['D', 'D'])
+  @hotkey(['D', 'D'], { meta: { name: 'Delete line' } })
   deleteLine() {
     this.lastCommand = 'Delete line'
   }
 
-  @hotkey(['Y', 'Y'])
+  @hotkey(['Y', 'Y'], { meta: { name: 'Yank line' } })
   yankLine() {
     this.lastCommand = 'Yank line'
   }
 
-  @hotkey(['D', 'W'])
+  @hotkey(['D', 'W'], { meta: { name: 'Delete word' } })
   deleteWord() {
     this.lastCommand = 'Delete word'
   }
 
-  @hotkey(['C', 'I', 'W'])
+  @hotkey(['C', 'I', 'W'], { meta: { name: 'Change inner word' } })
   changeInnerWord() {
     this.lastCommand = 'Change inner word'
   }
@@ -81,7 +86,10 @@ export class MyApp extends LitElement {
   // Sequences only: allow 1.5 seconds between steps instead of the default
   // 1 second. A longer gap clears the progress, and the next ArrowUp starts
   // over.
-  @hotkey(['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'], { timeout: 1500 })
+  @hotkey(['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'], {
+    meta: { name: 'Konami code' },
+    timeout: 1500,
+  })
   countKonami() {
     this.konamiCount++
   }
@@ -97,12 +105,12 @@ export class MyApp extends LitElement {
     this,
     ['H', 'E', 'L', 'L', 'O'],
     () => this.helloCount++,
-    () => ({ enabled: this.helloEnabled }),
+    () => ({ meta: { name: 'Hello' }, enabled: this.helloEnabled }),
   )
 
   // A 5 second timeout leaves time to click Reset progress between the two
   // presses of Z.
-  @hotkey(['Z', 'Z'], { timeout: 5000 })
+  @hotkey(['Z', 'Z'], { meta: { name: 'Save and quit' }, timeout: 5000 })
   saveAndQuit() {
     this.saveCount++
   }
@@ -111,7 +119,7 @@ export class MyApp extends LitElement {
   // `['G', 'G']`, doesn't advance while focus is in a text field.
   // A sequence that starts with F2 still fires there, and the R that
   // finishes it doesn't type into the field.
-  @hotkey(['F2', 'R'])
+  @hotkey(['F2', 'R'], { meta: { name: 'Rename' } })
   rename() {
     this.renameCount++
   }
@@ -119,7 +127,7 @@ export class MyApp extends LitElement {
   // Each step is a chord. Shift can stay held between steps, and a Shift
   // press on its own doesn't reset progress. `[KeyR]` and `[KeyT]` name
   // physical keys, so the sequence fires on those positions on any layout.
-  @hotkey(['Shift+[KeyR]', 'Shift+[KeyT]'])
+  @hotkey(['Shift+[KeyR]', 'Shift+[KeyT]'], { meta: { name: 'Run tests' } })
   runTests() {
     this.runTestsCount++
   }
@@ -244,6 +252,26 @@ export class MyApp extends LitElement {
             <p role="status">
               Pending: ${pendingKeys}, Save and quit: ${this.saveCount}
             </p>
+          </section>
+
+          <section class="demo-section">
+            <h2>Show what to press next</h2>
+            <p>
+              Press <kbd>${formatForDisplay('G')}</kbd>,
+              <kbd>${formatForDisplay('D')}</kbd>, or
+              <kbd>${formatForDisplay('C')}</kbd>, then pause. The list shows
+              the shortcuts that can follow, until the sequence times out.
+            </p>
+            <ul aria-label="Next keys">
+              ${this.nextKeys.hotkeys.map(
+                (hint) => html`
+                  <li>
+                    <kbd>${formatForDisplay(hint.hotkey)}</kbd>
+                    ${hint.options.meta?.name}
+                  </li>
+                `,
+              )}
+            </ul>
           </section>
 
           <section class="demo-section">

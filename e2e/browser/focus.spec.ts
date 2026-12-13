@@ -307,4 +307,32 @@ test.describe('shadow DOM', () => {
     })
     expect(active).toBe(true)
   })
+
+  test('hints follow focus that moves inside one shadow root', async ({
+    page,
+    harness,
+  }) => {
+    await harness('<div id="host"></div>')
+    const seen = await page.evaluate(() => {
+      const root = document
+        .getElementById('host')!
+        .attachShadow({ mode: 'open' })
+      root.innerHTML =
+        '<div id="list"><button id="a">A</button><button id="b">B</button></div><button id="c">C</button>'
+      const { getHotkeyHintStore, getHotkeyManager, setHotkeyHintMode } =
+        window.TanStackHotkeys
+      const manager = getHotkeyManager()
+      manager.register('J', () => {}, { target: root.getElementById('list')! })
+      setHotkeyHintMode('active')
+      // What a hint shows after each update it gets.
+      const shown: Array<boolean> = []
+      getHotkeyHintStore().subscribe(() =>
+        shown.push(manager.hasActiveRegistration('J')),
+      )
+      for (const id of ['c', 'a', 'b', 'c', 'a'])
+        root.getElementById(id)!.focus()
+      return shown
+    })
+    expect(seen).toEqual([true, false, true])
+  })
 })

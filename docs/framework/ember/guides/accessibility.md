@@ -82,27 +82,42 @@ Every character-key shortcut in your app must satisfy at least one of three opti
 
 ### Turn them off
 
-Expose a user preference (such as **Single-key shortcuts**) and call `getHotkeyManager().suspendCharacterKeys()` while it is off. Keep the returned resume function and call it when the user turns character-key shortcuts back on:
+Give users a setting, such as **Single-key shortcuts**, with `useSuspendCharacterKeys`. It returns an object with a tracked `value`:
 
-```ts
-import { getHotkeyManager } from '@tanstack/ember-hotkeys'
+```gts
+import Component from '@glimmer/component'
+import { on } from '@ember/modifier'
+import { useSuspendCharacterKeys } from '@tanstack/ember-hotkeys'
 
-let resume: (() => void) | undefined
+export default class SingleKeyShortcutsSetting extends Component {
+  suspended = useSuspendCharacterKeys(this)
 
-/** Call when the setting loads and whenever the user changes it. */
-export function setCharacterKeyShortcuts(enabled: boolean) {
-  if (enabled) {
-    resume?.()
-    resume = undefined
-  } else {
-    resume ??= getHotkeyManager().suspendCharacterKeys()
+  get isEnabled() {
+    return !this.suspended.value
   }
+
+  change = (event: Event) => {
+    this.suspended.value = !(event.target as HTMLInputElement).checked
+  }
+
+  <template>
+    <label>
+      <input
+        type="checkbox"
+        checked={{this.isEnabled}}
+        {{on 'change' this.change}}
+      />
+      Single-key shortcuts
+    </label>
+  </template>
 }
 ```
 
-While suspended, document-level character-key shortcuts pause across the app and report `'suspended'` in cheat sheets (the same status as an inactive scope). Suspensions are reference-counted, so character-key shortcuts stay paused until every returned resume function has run.
+While character keys are suspended, document-level character-key shortcuts pause across the app and report `'suspended'` in cheat sheets (the same status as an inactive scope). Outside Ember, call `getHotkeyManager().setSuspendCharacterKeys(true)`.
 
-Bind your settings toggle to the user's saved preference, and read `useHotkeyScopesState(this).value.characterKeysSuspended` if you need to display whether character shortcuts are currently paused. Also avoid setting `preventDefault: 'always'` on character-key shortcuts that users can turn off, or they will continue swallowing keys while suspended.
+Character keys are on each time the page loads. To keep the user's choice, save it when it changes and call `setSuspendCharacterKeys` with the saved value when the app starts.
+
+Avoid setting `preventDefault: 'always'` on character-key shortcuts that users can turn off, or they will continue swallowing keys while suspended.
 
 These shortcuts keep working while character keys are suspended:
 
@@ -125,7 +140,7 @@ If a single-key shortcut only makes sense inside one widget (such as `J` and `K`
 
 ## Discoverability, RTL, and assistive-technology keys
 
-- **Make shortcuts discoverable:** list shortcuts in a [cheat sheet](./cheat-sheet-ui-helpers) and optionally reveal [modifier hints](./hotkey-hints) on demand.
+- **Make shortcuts discoverable:** list shortcuts in a [cheat sheet](./cheat-sheet-ui-helpers) and reveal [hints](./hotkey-hints) while the user holds a modifier or is partway through a sequence. A setting that [always shows hints](./hotkey-hints#always-show-hints-or-turn-them-off) helps people who cannot hold a key down or who forget shortcuts.
 - **Right-to-left pages:** add `dir="ltr"` to visible `<kbd>` labels (or `isolate: true` for inline strings) so keys do not reverse on RTL pages (see [Formatting & Display](./formatting-display#keep-labels-in-order-on-right-to-left-pages)). `aria-keyshortcuts` is never visually rendered, so pass its value unchanged.
 - **Leave screen reader browse-mode keys alone:** screen readers use single letters in browse mode (for example, NVDA jumps by heading with `H` and by link with `K`) before the page sees them. Prefer `Mod` chords for app-wide actions, keep single-key shortcuts opt-in or widget-scoped, and avoid browser-reserved chords like `Mod+L` or `Mod+W`.
 

@@ -1,6 +1,10 @@
 import { defineComponent } from 'vue'
 import { provideHotkeysContext } from './HotkeysProviderContext'
-import type { AppHotkeys, CustomHotkeys } from '@tanstack/hotkeys'
+import type {
+  AppHotkeys,
+  CustomHotkeys,
+  HotkeyHintMode,
+} from '@tanstack/hotkeys'
 import type { HotkeysProviderScopeProps } from '@tanstack/hotkeys/adapter'
 import type {
   ComponentOptionsMixin,
@@ -32,12 +36,19 @@ const providerProps = {
   },
   /** See `HotkeysProviderScopeProps['enabled']`. */
   enabled: { type: Boolean, default: true },
+  /** See `HotkeysProviderScopeProps['hotkeyHintMode']`. */
+  hotkeyHintMode: {
+    type: String as PropType<HotkeyHintMode>,
+    default: undefined,
+  },
   /** See `HotkeysProviderScopeProps['suspendCharacterKeys']`. */
-  suspendCharacterKeys: { type: Boolean, default: false },
+  suspendCharacterKeys: { type: Boolean, default: undefined },
 }
 
 const providerEmits = {
   customHotkeysChange: (_customHotkeys: CustomHotkeys) => true as const,
+  hotkeyHintModeChange: (_mode: HotkeyHintMode) => true as const,
+  suspendCharacterKeysChange: (_suspended: boolean) => true as const,
 }
 
 const component = defineComponent({
@@ -52,7 +63,11 @@ const component = defineComponent({
       scope: () => props.scope,
       exclusive: () => props.exclusive,
       enabled: () => props.enabled,
+      hotkeyHintMode: () => props.hotkeyHintMode,
+      onHotkeyHintModeChange: (mode) => emit('hotkeyHintModeChange', mode),
       suspendCharacterKeys: () => props.suspendCharacterKeys,
+      onSuspendCharacterKeysChange: (suspended) =>
+        emit('suspendCharacterKeysChange', suspended),
       onCustomHotkeysChange: (custom) => emit('customHotkeysChange', custom),
     })
     return () => slots.default?.()
@@ -72,8 +87,10 @@ const component = defineComponent({
  * listed in `allow`. Give stacked dialogs distinct scope names.
  *
  * Props: `defaultOptions` (a `HotkeysProviderOptions`), `appHotkeys`,
- * `customHotkeys`, and the `scope`, `exclusive`, and `enabled` props of
- * `HotkeysProviderScopeProps`. Event: `custom-hotkeys-change`.
+ * `customHotkeys`, and the `scope`, `exclusive`, `enabled`,
+ * `hotkeyHintMode`, and `suspendCharacterKeys` props of
+ * `HotkeysProviderScopeProps`. Events: `custom-hotkeys-change`,
+ * `hotkey-hint-mode-change`, and `suspend-character-keys-change`.
  *
  * @example
  * ```vue

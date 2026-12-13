@@ -267,6 +267,22 @@ export class AppComponent {
 
 While the dialog is open, `injectAppHotkeyList` still lists every shortcut (marking background ones as `'suspended'`). If you bind `?` to open your cheat sheet, remember WCAG 2.1.4 requires a way to turn off or remap single-key shortcuts (see [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts)).
 
+### Show every shortcut on the page
+
+While a cheat sheet is open, the page behind it can show its shortcuts too, next to the buttons they belong to. Set the [hint mode](./hotkey-hints#always-show-hints-or-turn-them-off) to `'all'` on the dialog's `provideHotkeys`:
+
+```ts
+providers: [
+  provideHotkeys({
+    scope: 'cheat-sheet',
+    exclusive: true,
+    hotkeyHintMode: 'all',
+  }),
+]
+```
+
+`'all'` shows every `injectHotkeyHint` on the page, including hotkeys that the exclusive scope suspends. When the dialog closes, the earlier mode applies again.
+
 ## Build a command palette with `trigger()`
 
 Every entry from `injectHotkeyRegistrations()` includes a `trigger()` method that runs its registered callback programmatically without a keypress. That lets you build a command palette directly from your live hotkeys:

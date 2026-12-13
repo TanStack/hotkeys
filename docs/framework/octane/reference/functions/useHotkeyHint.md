@@ -9,14 +9,22 @@ title: useHotkeyHint
 function useHotkeyHint<T>(hotkey, options?): boolean;
 ```
 
-Defined in: [useHotkeyHint.ts:28](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkeyHint.ts#L28)
+Defined in: [useHotkeyHint.ts:39](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkeyHint.ts#L39)
 
-Reports whether held modifiers reveal a shortcut hint. The hint shows only
-while the hotkey can fire: some registration of it is enabled and in an
-active scope. A sequence reveals its hint from its first step, and an app
-hotkey matches its registrations by id and uses its effective hotkey (false
-while unbound). No hotkey (`undefined`, `null`, or `''`) returns false. A
-hotkey on an element counts only while focus is inside it.
+Returns whether this shortcut's hint shows. By default it shows while the
+user holds one of its modifiers, or after they start its sequence until the
+sequence's `timeout` ends, and only while the hotkey can fire: some
+registration of it is enabled, in an active scope, and has focus inside its
+`target`. `delay` (default `250`) is how long it waits first, so a shortcut
+the user already knows shows none. The hint mode, from
+`useHotkeyHintMode`, can show hints at all times or never.
+
+An app hotkey matches its registrations by id and uses its effective hotkey
+(false while unbound). No hotkey (`undefined`, `null`, or `''`) returns
+false. Held modifiers follow the nonempty-subset/AltGr rules of
+`matchesHeldModifiers`; `exact` requires every modifier. Options default to
+the provider's `defaultOptions.hotkeyHint`. Only visibility changes cause a
+rerender. This helper does not register a shortcut.
 
 ## Type Parameters
 
@@ -32,8 +40,15 @@ hotkey on an element counts only while focus is inside it.
 
 ### options?
 
-`HeldModifierOptions`
+`HotkeyHintOptions`
 
 ## Returns
 
 `boolean`
+
+## Example
+
+```tsx
+const showHint = useHotkeyHint('Mod+S')
+const showAtOnce = useHotkeyHint('Mod+S', { delay: 0 })
+```

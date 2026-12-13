@@ -76,7 +76,7 @@ describe('isCharacterKeyShortcut', () => {
   })
 })
 
-describe('suspendCharacterKeys', () => {
+describe('setSuspendCharacterKeys', () => {
   afterEach(() => {
     HotkeyManager.resetInstance()
     vi.restoreAllMocks()
@@ -91,7 +91,7 @@ describe('suspendCharacterKeys', () => {
     manager.register('Mod+S', save, options)
     manager.register('Escape', escape, options)
 
-    const release = manager.suspendCharacterKeys()
+    manager.setSuspendCharacterKeys(true)
     press('k', 'KeyK')
     press('s', 'KeyS', { ctrlKey: true })
     press('Escape', 'Escape')
@@ -101,7 +101,7 @@ describe('suspendCharacterKeys', () => {
       escape.mock.calls.length,
     ]).toEqual([0, 1, 1])
 
-    release()
+    manager.setSuspendCharacterKeys(false)
     press('k', 'KeyK')
     expect(k).toHaveBeenCalledTimes(1)
   })
@@ -113,13 +113,13 @@ describe('suspendCharacterKeys', () => {
     manager.register('Shift+K', shiftK, options)
     manager.register('?', help, options)
 
-    const release = manager.suspendCharacterKeys()
+    manager.setSuspendCharacterKeys(true)
     press('K', 'KeyK', { shiftKey: true })
     press('?', 'Slash', { shiftKey: true })
     expect([shiftK.mock.calls.length, help.mock.calls.length]).toEqual([0, 0])
 
     // The same presses fire once character keys resume.
-    release()
+    manager.setSuspendCharacterKeys(false)
     press('K', 'KeyK', { shiftKey: true })
     press('?', 'Slash', { shiftKey: true })
     expect([shiftK.mock.calls.length, help.mock.calls.length]).toEqual([1, 1])
@@ -129,7 +129,7 @@ describe('suspendCharacterKeys', () => {
     const manager = HotkeyManager.getInstance()
     const menu = vi.fn()
     const handle = manager.register('Shift+F10', menu, options)
-    manager.suspendCharacterKeys()
+    manager.setSuspendCharacterKeys(true)
     press('F10', 'F10', { shiftKey: true })
     expect(menu).toHaveBeenCalledTimes(1)
     expect(
@@ -147,12 +147,12 @@ describe('suspendCharacterKeys', () => {
     expect(status()).toBe('active')
     expect(manager.hasActiveRegistration('K')).toBe(true)
 
-    const release = manager.suspendCharacterKeys()
+    manager.setSuspendCharacterKeys(true)
     expect(status()).toBe('suspended')
     expect(manager.hasActiveRegistration('K')).toBe(false)
     expect(manager.scopes.state.characterKeysSuspended).toBe(true)
 
-    release()
+    manager.setSuspendCharacterKeys(false)
     expect(status()).toBe('active')
     expect(manager.scopes.state.characterKeysSuspended).toBe(false)
   })
@@ -163,25 +163,23 @@ describe('suspendCharacterKeys', () => {
       ...options,
       enabled: false,
     })
-    manager.suspendCharacterKeys()
+    manager.setSuspendCharacterKeys(true)
     expect(
       toHotkeyRegistrationView(manager.registrations.state.get(handle.id)!)
         .status,
     ).toBe('disabled')
   })
 
-  it('stays suspended until every suspension is released', () => {
+  it('uses the last write, and takes an updater', () => {
     const manager = HotkeyManager.getInstance()
     const k = vi.fn()
     manager.register('K', k, options)
-    const first = manager.suspendCharacterKeys()
-    const second = manager.suspendCharacterKeys()
-    first()
-    // Releasing twice does nothing.
-    first()
+    manager.setSuspendCharacterKeys(true)
+    manager.setSuspendCharacterKeys(true)
     press('k', 'KeyK')
     expect(k).not.toHaveBeenCalled()
-    second()
+    // One write resumes them, however many writes came before.
+    manager.setSuspendCharacterKeys((suspended) => !suspended)
     press('k', 'KeyK')
     expect(k).toHaveBeenCalledTimes(1)
   })
@@ -190,7 +188,7 @@ describe('suspendCharacterKeys', () => {
     const manager = HotkeyManager.getInstance()
     const home = vi.fn()
     manager.register(['G', 'H'], home, options)
-    manager.suspendCharacterKeys()
+    manager.setSuspendCharacterKeys(true)
     press('g', 'KeyG')
     press('h', 'KeyH')
     expect(home).not.toHaveBeenCalled()
@@ -203,7 +201,7 @@ describe('suspendCharacterKeys', () => {
     document.body.append(element)
     const k = vi.fn()
     manager.register('K', k, { ...options, target: element })
-    manager.suspendCharacterKeys()
+    manager.setSuspendCharacterKeys(true)
     element.focus()
     keydown({ key: 'k', code: 'KeyK', target: element })
     keyup({ key: 'k', code: 'KeyK', target: element })
@@ -215,11 +213,15 @@ describe('suspendCharacterKeys', () => {
     const manager = HotkeyManager.getInstance()
     const k = vi.fn()
     manager.register('K', k, options)
-    const resume = manager.suspendCharacterKeys()
+    manager.setSuspendCharacterKeys(true)
     const toggle = document.createElement('button')
     document.body.append(toggle)
     // A settings control that turns the shortcuts back on during the press.
-    toggle.addEventListener('keydown', () => resume(), { once: true })
+    toggle.addEventListener(
+      'keydown',
+      () => manager.setSuspendCharacterKeys(false),
+      { once: true },
+    )
     keydown({ key: 'k', code: 'KeyK', target: toggle })
     keyup({ key: 'k', code: 'KeyK', target: toggle })
     expect(k).not.toHaveBeenCalled()
@@ -232,7 +234,7 @@ describe('suspendCharacterKeys', () => {
     const manager = HotkeyManager.getInstance()
     const k = vi.fn()
     manager.register('K', k, { ...options, target: document.body })
-    manager.suspendCharacterKeys()
+    manager.setSuspendCharacterKeys(true)
     press('k', 'KeyK')
     expect(k).not.toHaveBeenCalled()
   })
@@ -242,10 +244,10 @@ describe('suspendCharacterKeys', () => {
     manager.register('K', () => {}, options)
     const listener = vi.fn()
     const { unsubscribe } = manager.registrations.subscribe(listener)
-    const release = manager.suspendCharacterKeys()
+    manager.setSuspendCharacterKeys(true)
     expect(listener).toHaveBeenCalled()
     listener.mockClear()
-    release()
+    manager.setSuspendCharacterKeys(false)
     expect(listener).toHaveBeenCalled()
     unsubscribe()
   })

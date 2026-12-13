@@ -3,8 +3,8 @@ import {
   FormatForDisplayController,
   HotkeyController,
   HotkeyHintController,
-  HotkeyScopesStateController,
-  getHotkeyManager,
+  HotkeyHintModeController,
+  SuspendCharacterKeysController,
   hotkey,
 } from '@tanstack/lit-hotkeys'
 import { LitElement, css, html, unsafeCSS } from 'lit'
@@ -12,6 +12,7 @@ import { customElement, state } from 'lit/decorators.js'
 import { ifDefined } from 'lit/directives/if-defined.js'
 import { createRef, ref } from 'lit/directives/ref.js'
 import appStyles from './index.css?raw'
+import type { HotkeyHintMode } from '@tanstack/lit-hotkeys'
 
 @customElement('my-app')
 export class MyApp extends LitElement {
@@ -34,33 +35,38 @@ export class MyApp extends LitElement {
     unsafeCSS(appStyles),
   ]
 
-  // The user's setting. A real app would save it with the user's preferences.
-  @state() private singleKeyShortcuts = true
   @state() private lastAction = 'none'
   @state() private likes = 0
   @state() private bookmarks = 0
   @state() private selected = 1
   @state() private archived = 0
+  @state() private opened = 0
   @state() private previousPage = 0
   @state() private dialogOpen = false
   @state() private escapes = 0
 
   private list = createRef<HTMLUListElement>()
   private dialog = createRef<HTMLDialogElement>()
-  // Resumes character key shortcuts. Set while they are suspended.
-  private resumeCharacterKeys: (() => void) | undefined
 
   // Its `format` returns undefined for a hotkey that can't fire right now, so
   // pass it through `ifDefined` and Lit leaves the attribute off.
   private formatForAria = new FormatForAriaController(this)
   private formatForDisplay = new FormatForDisplayController(this)
-  // `characterKeysSuspended` is true while any part of the app suspends
-  // character keys. Use it to show whether single-key shortcuts work right
-  // now, and bind the checkbox to the setting.
-  private scopes = new HotkeyScopesStateController(this)
-  // True while the user holds Alt, the modifier of an active Alt+A hotkey.
-  // It only reports state and registers nothing.
+  // While character keys are suspended, document-level shortcuts made only of
+  // keys that type a character, such as `L` or `['G', 'I']`, stop firing across
+  // the whole app. Shortcuts with Control, Alt, or Meta, keys that type
+  // nothing, such as Escape, and hotkeys with an element `target` keep working.
+  // Lit has no provider, so save the setting yourself, and assign the saved
+  // value here when the app starts.
+  private suspended = new SuspendCharacterKeysController(this)
+  // True while the user holds Alt, the modifier of an active Alt+A hotkey. A
+  // hint only reports state and registers nothing.
   private archiveHint = new HotkeyHintController(this, 'Alt+[KeyA]')
+  private restoreHint = new HotkeyHintController(this, 'Alt+[KeyR]')
+  // True once the user presses G and pauses, until the sequence times out.
+  private openHint = new HotkeyHintController(this, ['G', 'A'])
+  // Applies to every hint in the app.
+  private hintMode = new HotkeyHintModeController(this)
 
   constructor() {
     super()
@@ -85,29 +91,13 @@ export class MyApp extends LitElement {
       },
       () => ({ target: this.list.value }),
     )
-  }
-
-  // While character keys are suspended, document-level shortcuts made only
-  // of keys that type a character, such as `L` or `['G', 'I']`, stop firing
-  // across the whole app. Shortcuts with Control, Alt, or Meta, keys that
-  // type nothing, such as Escape, and hotkeys with an element `target` keep
-  // working. Lit has no provider, so suspend them on the hotkey manager and
-  // keep the function that resumes them.
-  private setSingleKeyShortcuts(on: boolean) {
-    this.singleKeyShortcuts = on
-    if (on) {
-      this.resumeCharacterKeys?.()
-      this.resumeCharacterKeys = undefined
-    } else {
-      this.resumeCharacterKeys ??= getHotkeyManager().suspendCharacterKeys()
-    }
-  }
-
-  override disconnectedCallback() {
-    super.disconnectedCallback()
-    // Suspensions are counted, so release this one when the element goes.
-    this.resumeCharacterKeys?.()
-    this.resumeCharacterKeys = undefined
+    // `enabled` follows state, so this one needs a controller too.
+    new HotkeyController(
+      this,
+      'Alt+[KeyR]',
+      () => this.archived--,
+      () => ({ enabled: this.archived > 0 }),
+    )
   }
 
   // Mod+S would open the browser's Save dialog. A matched hotkey calls
@@ -140,6 +130,11 @@ export class MyApp extends LitElement {
   @hotkey('Alt+[KeyA]')
   archive() {
     this.archived++
+  }
+
+  @hotkey(['G', 'A'])
+  openArchive() {
+    this.opened++
   }
 
   // A bracket shows the mirroring. The physical code `[BracketLeft]` matches
@@ -224,11 +219,11 @@ export class MyApp extends LitElement {
             <label>
               <input
                 type="checkbox"
-                .checked=${this.singleKeyShortcuts}
-                @change=${(e: Event) =>
-                  this.setSingleKeyShortcuts(
-                    (e.target as HTMLInputElement).checked,
-                  )}
+                .checked=${!this.suspended.value}
+                @change=${(e: Event) => {
+                  const { checked } = e.target as HTMLInputElement
+                  this.suspended.value = !checked
+                }}
               />
               Single-key shortcuts
             </label>
@@ -259,8 +254,7 @@ export class MyApp extends LitElement {
               </div>
             </div>
             <p role="status">
-              Character keys
-              ${this.scopes.value.characterKeysSuspended ? 'off' : 'on'}. Likes:
+              Character keys ${this.suspended.value ? 'off' : 'on'}. Likes:
               ${this.likes}. Bookmarks: ${this.bookmarks}
             </p>
           </section>
@@ -287,24 +281,78 @@ export class MyApp extends LitElement {
           </section>
 
           <section class="demo-section">
-            <h2>Show hints while a modifier is held</h2>
+            <h2>Show hints when they help</h2>
             <p>
-              Hold <kbd>${formatForDisplay('Alt')}</kbd> to show the shortcut on
-              the button. The <code>aria-keyshortcuts</code> attribute stays set
-              either way.
+              Hold <kbd>${formatForDisplay('Alt')}</kbd>, or press
+              <kbd>${formatForDisplay('G')}</kbd> and pause, to show the
+              shortcuts on the buttons. The
+              <code>aria-keyshortcuts</code> attribute doesn't change with the
+              hint.
             </p>
-            <button
-              @click=${() => this.archived++}
-              aria-keyshortcuts=${ifDefined(formatForAria('Alt+[KeyA]'))}
-            >
-              Archive
-              ${
-                this.archiveHint.value
-                  ? html`<kbd>${formatForDisplay('Alt+[KeyA]')}</kbd>`
-                  : null
-              }
-            </button>
-            <p role="status">Archived: ${this.archived}</p>
+            <label>
+              Show hints
+              <select
+                @change=${(e: Event) => {
+                  const { value } = e.target as HTMLSelectElement
+                  this.hintMode.value = value as HotkeyHintMode
+                }}
+              >
+                <option value="off" ?selected=${this.hintMode.value === 'off'}>
+                  Never
+                </option>
+                <option
+                  value="matching"
+                  ?selected=${this.hintMode.value === 'matching'}
+                >
+                  While I use a shortcut
+                </option>
+                <option
+                  value="active"
+                  ?selected=${this.hintMode.value === 'active'}
+                >
+                  Always, for shortcuts that work now
+                </option>
+                <option value="all" ?selected=${this.hintMode.value === 'all'}>
+                  Always, for every shortcut
+                </option>
+              </select>
+            </label>
+            <div class="button-row">
+              <button
+                @click=${() => this.archived++}
+                aria-keyshortcuts=${ifDefined(formatForAria('Alt+[KeyA]'))}
+              >
+                Archive
+                ${
+                  this.archiveHint.value
+                    ? html`<kbd>${formatForDisplay('Alt+[KeyA]')}</kbd>`
+                    : null
+                }
+              </button>
+              <button
+                ?disabled=${this.archived === 0}
+                @click=${() => this.archived--}
+                aria-keyshortcuts=${ifDefined(formatForAria('Alt+[KeyR]'))}
+              >
+                Restore
+                ${
+                  this.restoreHint.value
+                    ? html`<kbd>${formatForDisplay('Alt+[KeyR]')}</kbd>`
+                    : null
+                }
+              </button>
+              <button @click=${() => this.opened++}>
+                Open archive
+                ${
+                  this.openHint.value
+                    ? html`<kbd>${formatForDisplay(['G', 'A'])}</kbd>`
+                    : null
+                }
+              </button>
+            </div>
+            <p role="status">
+              Archived: ${this.archived}. Opened: ${this.opened}
+            </p>
           </section>
 
           <section class="demo-section">

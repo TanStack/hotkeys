@@ -1,16 +1,16 @@
 import { useRef } from 'octane';
 import {
   HotkeysProvider, useFormatForAria, useFormatForDisplay, useHeldKeyCodes, useHeldKeys,
-  useHotkey, useHotkeyHint, useHotkeyRecorder, useHotkeyRegistrations,
-  useHotkeys, useKeyHold, useKeyLockState,
+  useHotkey, useHotkeyHint, useHotkeyHintMode, useHotkeyHints, useHotkeyRecorder,
+  useHotkeyRegistrations, useHotkeys, useKeyHold, useKeyLockState, useSuspendCharacterKeys,
 } from '@tanstack/octane-hotkeys';
 import type {
-  HeldModifierOptions, HotkeyRecorderOptions, HotkeyRegistrationView,
+  HotkeyRecorderOptions, HotkeyRegistrationView,
   IndividualKey, LockKey, OctaneHotkeyRecorder, RegisterableHotkey, UseHotkeyDefinition,
   formatForAria, formatForDisplay,
 } from '@tanstack/octane-hotkeys';
 import type {
-  ConformanceHotkey, ConformanceProvider, HotkeysSpec,
+  ConformanceHotkey, ConformanceProvider, HintHandle, HintSpec, HotkeysSpec,
 } from '@tanstack/hotkeys-test-utils/conformance';
 
 // Views for the conformance harness in conformance.test.ts.
@@ -50,10 +50,13 @@ function Provider({ provider, children }: { provider: ConformanceProvider; child
     scope={provider.scope}
     enabled={provider.enabled}
     exclusive={provider.exclusive}
+    hotkeyHintMode={provider.hotkeyHintMode}
+    onHotkeyHintModeChange={provider.onHotkeyHintModeChange}
     suspendCharacterKeys={provider.suspendCharacterKeys}
+    onSuspendCharacterKeysChange={provider.onSuspendCharacterKeysChange}
     appHotkeys={provider.appHotkeys}
     customHotkeys={provider.customHotkeys as never}
-    defaultOptions={{ platform: provider.platform, hotkey: provider.hotkey, formatForDisplay: provider.formatForDisplay }}
+    defaultOptions={{ platform: provider.platform, hotkey: provider.hotkey, hotkeyHint: provider.hotkeyHint, formatForDisplay: provider.formatForDisplay }}
   >
     {children as never}
   </HotkeysProvider>
@@ -89,9 +92,29 @@ export function RegistrationsView({ onValue }: { onValue: (value: Array<HotkeyRe
   <output data-testid="count">{registrations.length}</output>
 }
 
-export function HintView({ hotkey, options: hintOptions }: { hotkey: RegisterableHotkey | null | undefined; options?: HeldModifierOptions }) @{
-  const hint = useHotkeyHint(hotkey, hintOptions);
-  <output data-testid="hint">{String(hint)}</output>
+export type Settings = Pick<HintHandle, 'setMode' | 'setSuspended'>;
+
+function Hint({ spec, settings }: { spec: HintSpec; settings: Settings }) @{
+  const hint = useHotkeyHint(spec.hotkey, spec.options);
+  const hints = useHotkeyHints(spec.options);
+  const [mode, setMode] = useHotkeyHintMode();
+  const [suspended, setSuspended] = useSuspendCharacterKeys();
+  settings.setMode = setMode;
+  settings.setSuspended = setSuspended;
+  <div>
+    <output data-testid="hint">{String(hint)}</output>
+    <output data-testid="hints">{JSON.stringify(hints.map((item) => item.hotkey))}</output>
+    <output data-testid="mode">{mode}</output>
+    <output data-testid="suspended">{String(suspended)}</output>
+  </div>
+}
+
+export function HintView({ spec, settings }: { spec: HintSpec; settings: Settings }) @{
+  @if (spec.provider) {
+    <Provider provider={spec.provider}><Hint spec={spec} settings={settings} /></Provider>
+  } @else {
+    <Hint spec={spec} settings={settings} />
+  }
 }
 
 function Recorder({ options: recorderOptions, ready }: { options: HotkeyRecorderOptions; ready: (recorder: OctaneHotkeyRecorder) => void }) @{

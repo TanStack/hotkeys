@@ -7,6 +7,10 @@ title: HeldModifierOptions
 
 Defined in: [hint.ts:8](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hint.ts#L8)
 
+## Extended by
+
+- [`HotkeyHintOptions`](HotkeyHintOptions.md)
+
 ## Properties
 
 ### exact?

@@ -117,14 +117,14 @@ Inside Svelte components, subscribe to the same state with `getHotkeyScopesState
 
 ### Suspend character-key shortcuts
 
-Outside `HotkeysProvider`, call `manager.suspendCharacterKeys()` to pause document-level character-key shortcuts (`K`, `?`, `['G', 'H']`) until the returned resume function runs:
+Call `manager.setSuspendCharacterKeys(true)` to pause document-level character-key shortcuts (`K`, `?`, `['G', 'H']`), and pass `false` to turn them back on:
 
 ```ts
-const resume = manager.suspendCharacterKeys()
-resume()
+manager.setSuspendCharacterKeys(true)
+manager.setSuspendCharacterKeys(false)
 ```
 
-Inside Svelte, pass `suspendCharacterKeys` to `HotkeysProvider` instead (see [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts)).
+The setting is app-wide, and the last write wins, including `suspendCharacterKeys` on `HotkeysProvider`. Read it from `manager.scopes.state.characterKeysSuspended`. Inside Svelte, use `getSuspendCharacterKeys` instead (see [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts)).
 
 ## Reset sequence progress
 

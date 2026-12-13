@@ -19,6 +19,9 @@ class App {
   // Every registration on the page, in `.hotkeys`. Sequence views carry
   // `matchedStepCount`, the steps pressed so far.
   registrations = this.hotkeysScope.createHotkeyRegistrations()
+  // The hotkeys that the keys pressed so far can still finish. They show after
+  // a pause, so a sequence typed at full speed shows nothing.
+  nextKeys = this.hotkeysScope.createHotkeyHints()
 
   lastCommand = 'none'
   konamiCount = 0
@@ -52,25 +55,50 @@ class App {
     // An array is a sequence: press each step in order, within 1 second of
     // the step before it. `['D', 'D']` and `['D', 'W']` share a first step,
     // and the second key decides which one fires.
-    this.hotkeysScope.createHotkey(['G', 'G'], () => {
-      this.lastCommand = 'Go to top'
-    })
+    // `meta.name` labels the hotkey in the list of next keys.
+    this.hotkeysScope.createHotkey(
+      ['G', 'G'],
+      () => {
+        this.lastCommand = 'Go to top'
+      },
+      { meta: { name: 'Go to top' } },
+    )
     // A one-step array is a plain chord, the same as `'Shift+G'`.
-    this.hotkeysScope.createHotkey(['Shift+G'], () => {
-      this.lastCommand = 'Go to bottom'
-    })
-    this.hotkeysScope.createHotkey(['D', 'D'], () => {
-      this.lastCommand = 'Delete line'
-    })
-    this.hotkeysScope.createHotkey(['Y', 'Y'], () => {
-      this.lastCommand = 'Yank line'
-    })
-    this.hotkeysScope.createHotkey(['D', 'W'], () => {
-      this.lastCommand = 'Delete word'
-    })
-    this.hotkeysScope.createHotkey(['C', 'I', 'W'], () => {
-      this.lastCommand = 'Change inner word'
-    })
+    this.hotkeysScope.createHotkey(
+      ['Shift+G'],
+      () => {
+        this.lastCommand = 'Go to bottom'
+      },
+      { meta: { name: 'Go to bottom' } },
+    )
+    this.hotkeysScope.createHotkey(
+      ['D', 'D'],
+      () => {
+        this.lastCommand = 'Delete line'
+      },
+      { meta: { name: 'Delete line' } },
+    )
+    this.hotkeysScope.createHotkey(
+      ['Y', 'Y'],
+      () => {
+        this.lastCommand = 'Yank line'
+      },
+      { meta: { name: 'Yank line' } },
+    )
+    this.hotkeysScope.createHotkey(
+      ['D', 'W'],
+      () => {
+        this.lastCommand = 'Delete word'
+      },
+      { meta: { name: 'Delete word' } },
+    )
+    this.hotkeysScope.createHotkey(
+      ['C', 'I', 'W'],
+      () => {
+        this.lastCommand = 'Change inner word'
+      },
+      { meta: { name: 'Change inner word' } },
+    )
 
     // Sequences only: allow 1.5 seconds between steps instead of the default
     // 1 second. A longer gap clears the progress, and the next ArrowUp starts
@@ -80,7 +108,7 @@ class App {
       () => {
         this.konamiCount++
       },
-      { timeout: 1500 },
+      { meta: { name: 'Konami code' }, timeout: 1500 },
     )
 
     // While `enabled` is false, the sequence stays registered but doesn't
@@ -93,7 +121,7 @@ class App {
       () => {
         this.helloCount++
       },
-      () => ({ enabled: this.helloEnabled }),
+      () => ({ meta: { name: 'Hello' }, enabled: this.helloEnabled }),
     )
 
     // A 5 second timeout leaves time to click Reset progress between the two
@@ -103,23 +131,31 @@ class App {
       () => {
         this.saveCount++
       },
-      { timeout: 5000 },
+      { meta: { name: 'Save and quit' }, timeout: 5000 },
     )
 
     // By default, a sequence whose first step types a character, such as
     // `['G', 'G']`, doesn't advance while focus is in a text field.
     // A sequence that starts with F2 still fires there, and the R that
     // finishes it doesn't type into the field.
-    this.hotkeysScope.createHotkey(['F2', 'R'], () => {
-      this.renameCount++
-    })
+    this.hotkeysScope.createHotkey(
+      ['F2', 'R'],
+      () => {
+        this.renameCount++
+      },
+      { meta: { name: 'Rename' } },
+    )
 
     // Each step is a chord. Shift can stay held between steps, and a Shift
     // press on its own doesn't reset progress. `[KeyR]` and `[KeyT]` name
     // physical keys, so the sequence fires on those positions on any layout.
-    this.hotkeysScope.createHotkey(['Shift+[KeyR]', 'Shift+[KeyT]'], () => {
-      this.runTestsCount++
-    })
+    this.hotkeysScope.createHotkey(
+      ['Shift+[KeyR]', 'Shift+[KeyT]'],
+      () => {
+        this.runTestsCount++
+      },
+      { meta: { name: 'Run tests' } },
+    )
   }
 
   destroy() {

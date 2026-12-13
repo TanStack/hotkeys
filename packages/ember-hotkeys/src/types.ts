@@ -20,6 +20,11 @@ export interface EmberHotkeyState<T> {
   readonly value: T
 }
 
+/** An app-wide setting. Read or assign `value`. */
+export interface EmberHotkeySetting<T> {
+  value: T
+}
+
 /**
  * The element to listen on. A `null` or `undefined` target skips registration
  * until it is set. Omit `target` for the document.

@@ -9,7 +9,11 @@ import {
   signal,
   untracked,
 } from '@angular/core'
-import { getHotkeyManager, publishAppHotkeysStore } from '@tanstack/hotkeys'
+import {
+  getHotkeyHintModeSetting,
+  getHotkeyManager,
+  publishAppHotkeysStore,
+} from '@tanstack/hotkeys'
 import {
   activateHotkeysProviderScope,
   createAppHotkeysStore,
@@ -22,7 +26,9 @@ import type {
   AppHotkeysState,
   AppHotkeysStore,
   CustomHotkeys,
+  HotkeyHintOptions,
   HotkeyPlatform,
+  HotkeySetting,
   MaybeGetter,
 } from '@tanstack/hotkeys'
 import type {
@@ -55,6 +61,11 @@ export interface HotkeysProviderOptions {
   /** Defaults for every `injectHotkeyRecorder`. */
   hotkeyRecorder?: HotkeyRecorderDefaults
   /**
+   * Defaults for every `injectHotkeyHint` and `injectHotkeyHints`, such as
+   * `delay`. `platform` applies to `injectHotkeyHint`.
+   */
+  hotkeyHint?: HotkeyHintOptions
+  /**
    * Defaults for every label from `injectFormatForDisplay`, such as
    * `useSymbols`, `keyLabels`, or `alternatesSeparator`. Options passed to
    * the formatter win.
@@ -72,19 +83,25 @@ export interface ProvideHotkeysOptions {
   defaultOptions?: MaybeGetter<HotkeysProviderOptions>
   /**
    * See `HotkeysProviderScopeProps['scope']`. Getters, here and for
-   * `exclusive`, `enabled`, and `suspendCharacterKeys`, run in the provider's injection context, so
-   * they can `inject()` the component that provides them and read its
-   * signals.
+   * `exclusive`, `enabled`, `hotkeyHintMode`, and `suspendCharacterKeys`, run
+   * in the provider's injection context, so they can `inject()` the component
+   * that provides them and read its signals.
    */
   scope?: MaybeGetter<HotkeysProviderScopeProps['scope']>
   /** See `HotkeysProviderScopeProps['exclusive']`. */
   exclusive?: MaybeGetter<HotkeysProviderScopeProps['exclusive']>
   /** See `HotkeysProviderScopeProps['enabled']`. */
   enabled?: MaybeGetter<HotkeysProviderScopeProps['enabled']>
+  /** See `HotkeysProviderScopeProps['hotkeyHintMode']`. */
+  hotkeyHintMode?: MaybeGetter<HotkeysProviderScopeProps['hotkeyHintMode']>
+  /** See `HotkeysProviderScopeProps['onHotkeyHintModeChange']`. */
+  onHotkeyHintModeChange?: HotkeysProviderScopeProps['onHotkeyHintModeChange']
   /** See `HotkeysProviderScopeProps['suspendCharacterKeys']`. */
   suspendCharacterKeys?: MaybeGetter<
     HotkeysProviderScopeProps['suspendCharacterKeys']
   >
+  /** See `HotkeysProviderScopeProps['onSuspendCharacterKeysChange']`. */
+  onSuspendCharacterKeysChange?: HotkeysProviderScopeProps['onSuspendCharacterKeysChange']
   /**
    * Every app hotkey, from `defineAppHotkeys`. Listed by
    * `injectAppHotkeyList` whether or not they are registered.
@@ -208,14 +225,20 @@ function createHotkeysContext(
       const key = scopeKey()
       if (key) onCleanup(activateHotkeysProviderScope(key))
     })
-    // Suspend character key shortcuts while this injector lives, as the
-    // user's setting asks. Angular creates the context when something under
-    // the provider first injects it, so a provider nothing injects never
-    // suspends.
-    const suspend = computed(() => !!read(options.suspendCharacterKeys))
-    effect((onCleanup) => {
-      if (suspend()) onCleanup(getHotkeyManager().suspendCharacterKeys())
-    })
+    // Apply the app-wide settings while this injector lives, and report
+    // changes from their setters. Angular creates the context when something
+    // under the provider first injects it, so a provider nothing injects never
+    // applies its values.
+    holdSetting(
+      getHotkeyHintModeSetting(),
+      () => read(options.hotkeyHintMode),
+      options.onHotkeyHintModeChange,
+    )
+    holdSetting(
+      getHotkeyManager().characterKeySetting,
+      () => read(options.suspendCharacterKeys),
+      options.onSuspendCharacterKeysChange,
+    )
   }
 
   return {
@@ -226,6 +249,28 @@ function createHotkeysContext(
     appHotkeysStore: store ?? parent.appHotkeysStore,
     appHotkeysState,
   }
+}
+
+/**
+ * Writes a provider option to an app-wide setting until the injector is
+ * destroyed, and calls `onSet` after the setter changes it. An `undefined`
+ * value writes nothing. Runs in an injection context.
+ */
+function holdSetting<T>(
+  setting: HotkeySetting<T>,
+  getValue: () => T | undefined,
+  onSet: ((value: T) => void) | undefined,
+): void {
+  // Identifies this provider's write.
+  const owner = {}
+  const value = computed(getValue)
+  effect(() => {
+    const next = value()
+    untracked(() => setting.hold(owner, next))
+  })
+  const destroyRef = inject(DestroyRef)
+  if (onSet) destroyRef.onDestroy(setting.onSet(onSet))
+  destroyRef.onDestroy(() => setting.hold(owner, undefined))
 }
 
 /**

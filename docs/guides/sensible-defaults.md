@@ -27,6 +27,7 @@ The guides in this section explain *why* each default works the way it does, so 
 | Event phase | Bubble phase (after widget handlers inside `target`) | `capture` | [Bubble phase vs. `capture: true`](#bubble-phase-vs-capture-true) |
 | Already-prevented keys | Hotkeys still fire | `ignoreDefaultPrevented` | [Skip already-handled keys](./ui-libraries-and-overlays#skip-keys-a-library-already-handled) |
 | Sequence step timeout | 1 second (`1000` ms) | `timeout` | [Sequences allow 1 second](#sequences-allow-1-second-between-steps) |
+| Hotkey hints | Show after a modifier is held, or a sequence is started, for 250 ms | `delay`, `hotkeyHintMode` | [Hotkey hints wait 250 milliseconds](#hotkey-hints-wait-250-milliseconds) |
 | Duplicate registrations | Allowed, with a development console warning | `conflictBehavior` | [Duplicate registrations warn](#duplicate-registrations-warn-in-development) |
 | Recording | Portable names with physical fallbacks; `Escape`, `Tab`, and blur cancel | `recordBy`, `recordTab`, `cancelOnBlur` | [Recording defaults](#defaults-for-other-features) |
 | Held key state | Resets on window blur, tab switch, context menu, and macOS `Command` release | Automatic | [Held key defaults](#defaults-for-other-features) |
@@ -67,6 +68,12 @@ While a sequence is in progress:
 - Key auto-repeat never counts as a second step, so holding `G` will not trigger `['G', 'G']`.
 - Pressing an unrelated key clears progress, unless that key matches the sequence's first step. If it does, it starts a fresh attempt right away, so typing `G X G G` still triggers `['G', 'G']`.
 - Progress clears automatically when the timeout expires so pending-key UI indicators disappear on time.
+
+## Hotkey hints wait 250 milliseconds
+
+A hint, such as a `<kbd>` badge next to a button, shows once the user has held one of the hotkey's modifiers or has been partway through its sequence for 250 milliseconds. People who already know a shortcut press it faster than that, so hints stay out of their way. Someone who pauses to remember the next key sees what they can press.
+
+Change the wait with `delay`, where `0` shows hints at once. The app-wide hint mode can also turn hints off or show them all the time, which helps people who cannot hold a key down. See the Hotkey Hints guide for your framework, such as [React](../framework/react/guides/hotkey-hints.md#how-hints-decide-when-to-appear).
 
 ## Duplicate registrations warn in development
 

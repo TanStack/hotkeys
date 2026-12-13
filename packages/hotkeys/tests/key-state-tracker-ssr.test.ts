@@ -1,7 +1,12 @@
 // @vitest-environment node
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { HotkeyManager, getHotkeyManager, getKeyStateTracker } from '../src'
+import {
+  HotkeyManager,
+  getHotkeyHintStore,
+  getHotkeyManager,
+  getKeyStateTracker,
+} from '../src'
 import { isHotkeyHintVisible } from '../src/adapter'
 import { KeyStateTracker } from '../src/key-state-tracker'
 
@@ -39,12 +44,13 @@ describe('KeyStateTracker on a server', () => {
     vi.stubGlobal('window', globalThis)
     const tracker = getKeyStateTracker()
     const subscription = tracker.store.subscribe(() => {})
+    const hints = getHotkeyHintStore()
+    const hintSubscription = hints.subscribe(() => {})
     const manager = getHotkeyManager()
     expect(manager.register('Mod+S', () => {}).isActive).toBe(false)
     expect(manager.hasActiveRegistration('Mod+S')).toBe(false)
-    expect(
-      isHotkeyHintVisible('Mod+S', tracker.store.state.heldKeys, {}, null),
-    ).toBe(false)
+    expect(isHotkeyHintVisible('Mod+S', hints.state, {}, null)).toBe(false)
+    hintSubscription.unsubscribe()
     subscription.unsubscribe()
     HotkeyManager.resetInstance()
   })

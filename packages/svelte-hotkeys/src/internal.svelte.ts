@@ -1,11 +1,14 @@
-import { getHotkeyManager, publishAppHotkeysStore } from '@tanstack/hotkeys'
+import { publishAppHotkeysStore } from '@tanstack/hotkeys'
 import { activateHotkeysProviderScope } from '@tanstack/hotkeys/adapter'
+import { untrack } from 'svelte'
 import { createSubscriber } from 'svelte/reactivity'
 import type {
   AppHotkeys,
   AppHotkeysStore,
   CustomHotkeys,
   HotkeyPlatform,
+  HotkeySetting,
+  getHotkeyHintStore,
 } from '@tanstack/hotkeys'
 
 export type { MaybeGetter } from '@tanstack/hotkeys'
@@ -99,14 +102,70 @@ export function activateScopeWhileMounted(getKey: () => string | null): void {
 }
 
 /**
- * Suspends character key shortcuts while the component is mounted and
- * `getSuspend` returns true.
+ * Writes a provider option to an app-wide setting while the component is
+ * mounted, and calls `onSet` after the setter changes it. An `undefined` value
+ * writes nothing.
  */
-export function suspendCharacterKeysWhileMounted(
-  getSuspend: () => boolean | undefined,
+export function holdSettingWhileMounted<T>(
+  setting: HotkeySetting<T>,
+  getValue: () => T | undefined,
+  onSet: (value: T) => void,
 ): void {
-  const suspend = $derived(!!getSuspend())
-  $effect(() =>
-    suspend ? getHotkeyManager().suspendCharacterKeys() : undefined,
-  )
+  // Identifies this provider's write.
+  const owner = {}
+  const value = $derived(getValue())
+  $effect(() => {
+    const next = value
+    // The write calls the setting's subscribers, whose reads are not ours.
+    untrack(() => setting.hold(owner, next))
+  })
+  // Apart from the write, so a new value replaces the old one directly.
+  $effect(() => {
+    const unsubscribe = setting.onSet(onSet)
+    return () => {
+      unsubscribe()
+      setting.hold(owner, undefined)
+    }
+  })
+}
+
+/** An app-wide setting. Read or assign `value`. */
+export interface SvelteHotkeySetting<T> {
+  value: T
+}
+
+/** A reactive `value` that reads and sets an app-wide setting. */
+export function createSettingState<T>(
+  setting: HotkeySetting<T>,
+): SvelteHotkeySetting<T> {
+  const subscribe = createStoreSubscriber(setting.store)
+  return {
+    get value() {
+      subscribe()
+      return setting.store.state
+    },
+    set value(next) {
+      setting.set(() => next)
+    },
+  }
+}
+
+/**
+ * Subscribes to a hint store while the component is mounted. The store follows
+ * keys only while something subscribes, and code that runs outside an effect,
+ * such as an event handler, reads a hint without subscribing.
+ */
+export function keepHintStoreRunning<
+  T extends ReturnType<typeof getHotkeyHintStore>,
+>(store: T): T {
+  try {
+    $effect(() => {
+      const subscription = store.subscribe(() => {})
+      return () => subscription.unsubscribe()
+    })
+  } catch {
+    // Created outside a component, such as in a module. Effects that read the
+    // hint subscribe on their own.
+  }
+  return store
 }

@@ -10,6 +10,7 @@ import {
   useHotkeyRegistrations,
   useHotkeys,
   useKeyHold,
+  useSuspendCharacterKeys,
 } from '@tanstack/react-hotkeys'
 import { hotkeysDevtoolsPlugin } from '@tanstack/react-hotkeys-devtools'
 import {
@@ -24,14 +25,7 @@ import {
 import { useCallback, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { appHotkeys } from './app-hotkeys'
-import {
-  ActivityContext,
-  CharacterKeysContext,
-  Hint,
-  Modal,
-  useCharacterKeysSetting,
-  useFormatHotkey,
-} from './shared'
+import { ActivityContext, Hint, Modal, useFormatHotkey } from './shared'
 import type { CustomHotkeys } from '@tanstack/react-hotkeys'
 import './styles.css'
 
@@ -166,7 +160,9 @@ function Layout() {
   const navigate = useNavigate()
   const appHotkeys = useAppHotkeys()
   const formatForAria = useFormatForAria()
-  const characterKeys = useCharacterKeysSetting()
+  // The user's "Single-key shortcuts" setting (WCAG 2.1.4). While suspended,
+  // character key shortcuts stop firing app-wide, such as the G G sequence.
+  const [suspended, setSuspended] = useSuspendCharacterKeys()
   const [showShortcuts, setShowShortcuts] = useState(false)
   const [activity, setActivity] = useState<Array<string>>([])
   const log = useCallback((message: string) => {
@@ -221,8 +217,8 @@ function Layout() {
         <label>
           <input
             type="checkbox"
-            checked={characterKeys.enabled}
-            onChange={(e) => characterKeys.setEnabled(e.target.checked)}
+            checked={!suspended}
+            onChange={(e) => setSuspended(!e.target.checked)}
           />{' '}
           Single-key shortcuts
         </label>
@@ -306,31 +302,22 @@ function loadCustomHotkeys(): CustomHotkeys | null {
  * server without changing any route.
  */
 function App() {
-  const [characterKeys, setCharacterKeys] = useState(
-    () => localStorage.getItem(CHARACTER_KEYS_KEY) !== 'off',
-  )
-  const characterKeysSetting = {
-    enabled: characterKeys,
-    setEnabled: (enabled: boolean) => {
-      localStorage.setItem(CHARACTER_KEYS_KEY, enabled ? 'on' : 'off')
-      setCharacterKeys(enabled)
-    },
-  }
   return (
-    <CharacterKeysContext.Provider value={characterKeysSetting}>
-      <HotkeysProvider
-        appHotkeys={appHotkeys}
-        customHotkeys={loadCustomHotkeys()}
-        onCustomHotkeysChange={(customHotkeys) =>
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(customHotkeys))
-        }
-        defaultOptions={{ hotkey: { requireReset: true } }}
-        // The setting applies app-wide while this provider is mounted.
-        suspendCharacterKeys={!characterKeys}
-      >
-        <RouterProvider router={router} />
-      </HotkeysProvider>
-    </CharacterKeysContext.Provider>
+    <HotkeysProvider
+      appHotkeys={appHotkeys}
+      customHotkeys={loadCustomHotkeys()}
+      onCustomHotkeysChange={(customHotkeys) =>
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(customHotkeys))
+      }
+      defaultOptions={{ hotkey: { requireReset: true } }}
+      // Applies the saved setting, then saves each change to it.
+      suspendCharacterKeys={localStorage.getItem(CHARACTER_KEYS_KEY) === 'off'}
+      onSuspendCharacterKeysChange={(suspended) =>
+        localStorage.setItem(CHARACTER_KEYS_KEY, suspended ? 'off' : 'on')
+      }
+    >
+      <RouterProvider router={router} />
+    </HotkeysProvider>
   )
 }
 

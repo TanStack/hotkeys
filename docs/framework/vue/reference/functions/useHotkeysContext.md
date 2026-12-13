@@ -9,7 +9,7 @@ title: useHotkeysContext
 function useHotkeysContext(): VueHotkeysContextValue | null;
 ```
 
-Defined in: [HotkeysProviderContext.ts:238](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/HotkeysProviderContext.ts#L238)
+Defined in: [HotkeysProviderContext.ts:282](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/HotkeysProviderContext.ts#L282)
 
 The nearest context, or `null`. Outside a component, such as in a bare
 `effectScope`, there is no context to read, so this skips `inject` and its

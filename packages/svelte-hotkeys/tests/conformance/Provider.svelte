@@ -14,12 +14,16 @@
     scope={provider.scope}
     enabled={provider.enabled}
     exclusive={provider.exclusive}
+    hotkeyHintMode={provider.hotkeyHintMode}
+    onHotkeyHintModeChange={provider.onHotkeyHintModeChange}
     suspendCharacterKeys={provider.suspendCharacterKeys}
+    onSuspendCharacterKeysChange={provider.onSuspendCharacterKeysChange}
     appHotkeys={provider.appHotkeys}
     customHotkeys={provider.customHotkeys as never}
     defaultOptions={{
       platform: provider.platform,
       hotkey: provider.hotkey,
+      hotkeyHint: provider.hotkeyHint,
       formatForDisplay: provider.formatForDisplay,
     }}
   >

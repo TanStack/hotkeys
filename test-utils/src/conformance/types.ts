@@ -5,10 +5,11 @@ import type {
   DisplayHotkey,
   FormatAriaOptions,
   FormatDisplayOptions,
-  HeldModifierOptions,
   Hotkey,
   HotkeyCallback,
   HotkeyEventType,
+  HotkeyHintMode,
+  HotkeyHintOptions,
   HotkeyMeta,
   HotkeyPlatform,
   HotkeyRecorderOptions,
@@ -81,6 +82,8 @@ export type ConformanceFeature =
   | 'late-app-hotkeys'
   | 'recorder'
   | 'hint'
+  /** Provider default options for hints. */
+  | 'hint-defaults'
   | 'format'
   /**
    * Marking a dispatched event as trusted, which the key lock state cases
@@ -114,11 +117,16 @@ export interface ConformanceProvider {
   enabled?: boolean
   exclusive?: boolean | { allow: Array<string> }
   suspendCharacterKeys?: boolean
+  onSuspendCharacterKeysChange?: (suspended: boolean) => void
+  hotkeyHintMode?: HotkeyHintMode
+  onHotkeyHintModeChange?: (mode: HotkeyHintMode) => void
   appHotkeys?: AppHotkeys
   customHotkeys?: CustomHotkeys<AppHotkeys> | null
   platform?: HotkeyPlatform
   /** Provider defaults for every hotkey. */
   hotkey?: Omit<ConformanceHotkeyOptions, 'target'>
+  /** Provider defaults for every hint. */
+  hotkeyHint?: HotkeyHintOptions
   /** Provider defaults for every `formatForDisplay` label. */
   formatForDisplay?: FormatSpec['formatForDisplay']
 }
@@ -189,11 +197,26 @@ export interface RecorderHandle {
 
 export interface HintSpec {
   hotkey: RegisterableHotkey | null | undefined
-  options?: HeldModifierOptions
+  /** Options for the hint and the hints list. */
+  options?: HotkeyHintOptions
+  /** Wraps the view in a provider when set. */
+  provider?: ConformanceProvider
 }
 
+/**
+ * A view that reads a hint, the list of visible hints, the hint mode, and
+ * character key suspension through the adapter's own functions.
+ */
 export interface HintHandle {
   value: () => boolean
+  /** The hotkeys in the list of visible hints, as the view rendered them. */
+  hints: () => Array<Hotkey>
+  mode: () => HotkeyHintMode
+  setMode: (mode: HotkeyHintMode) => MaybePromise<void>
+  suspended: () => boolean
+  setSuspended: (suspended: boolean) => MaybePromise<void>
+  /** Passes new props to the provider the view was mounted with. */
+  setProvider: (provider: ConformanceProvider) => MaybePromise<void>
   setHotkey: (
     hotkey: RegisterableHotkey | null | undefined,
   ) => MaybePromise<void>
@@ -233,6 +256,11 @@ export interface ConformanceHarness {
   knownBugs?: Record<string, string>
   /** Runs a change, such as a key event, and waits for the adapter to settle. */
   act: (change: () => unknown) => MaybePromise<void>
+  /**
+   * Waits for real time to pass, where the adapter must know about changes
+   * that happen meanwhile.
+   */
+  wait?: (ms: number) => Promise<void>
   /** Runs before each case, after core singletons reset. */
   setup?: () => MaybePromise<void>
   /** Runs after each case. Unmounts every view that is still mounted. */

@@ -1,4 +1,8 @@
-import { getHotkeyManager, publishAppHotkeysStore } from '@tanstack/hotkeys'
+import {
+  getHotkeyHintModeSetting,
+  getHotkeyManager,
+  publishAppHotkeysStore,
+} from '@tanstack/hotkeys'
 import {
   activateHotkeysProviderScope,
   createAppHotkeysStore,
@@ -17,7 +21,9 @@ import type {
   AppHotkeys,
   AppHotkeysStore,
   CustomHotkeys,
+  HotkeyHintOptions,
   HotkeyPlatform,
+  HotkeySetting,
 } from '@tanstack/hotkeys'
 import type {
   FormatDisplayDefaults,
@@ -50,6 +56,11 @@ export interface HotkeysProviderOptions {
   hotkey?: CreateHotkeyCommonOptions
   /** Defaults for every `createHotkeyRecorder`. */
   hotkeyRecorder?: HotkeyRecorderDefaults
+  /**
+   * Defaults for every `createHotkeyHint` and `createHotkeyHints`, such as
+   * `delay`. `platform` applies to `createHotkeyHint`.
+   */
+  hotkeyHint?: HotkeyHintOptions
   /**
    * Defaults for every label from `createFormatForDisplay`, such as
    * `useSymbols`, `keyLabels`, or `alternatesSeparator`. Options passed to
@@ -185,11 +196,16 @@ export const HotkeysProvider: ParentComponent<HotkeysProviderProps> = (
     key ? activateHotkeysProviderScope(key) : undefined,
   )
 
-  // Suspend character key shortcuts while mounted, as the user's setting asks.
-  createEffect(
-    () => !!props.suspendCharacterKeys,
-    (suspend) =>
-      suspend ? getHotkeyManager().suspendCharacterKeys() : undefined,
+  // Apply the app-wide settings, and report changes from their setters.
+  useProviderSetting(
+    getHotkeyHintModeSetting(),
+    () => props.hotkeyHintMode,
+    (mode) => props.onHotkeyHintModeChange?.(mode),
+  )
+  useProviderSetting(
+    getHotkeyManager().characterKeySetting,
+    () => props.suspendCharacterKeys,
+    (suspended) => props.onSuspendCharacterKeysChange?.(suspended),
   )
 
   const contextValue: HotkeysContextValue<HotkeysProviderOptions> = {
@@ -212,6 +228,32 @@ export const HotkeysProvider: ParentComponent<HotkeysProviderProps> = (
       return props.children
     },
   })
+}
+
+/**
+ * Writes a provider prop to an app-wide setting while mounted, and calls
+ * `onSet` after the setter changes it. An `undefined` value writes nothing.
+ */
+function useProviderSetting<T>(
+  setting: HotkeySetting<T>,
+  value: () => T | undefined,
+  onSet: (value: T) => void,
+): void {
+  // Identifies this provider's write.
+  const owner = {}
+  // A memo, so props that change around an equal value do not write it again.
+  createEffect(createMemo(value), (next) => setting.hold(owner, next))
+  // Apart from the write, so a new value replaces the old one directly.
+  createEffect(
+    () => setting,
+    () => {
+      const unsubscribe = setting.onSet(onSet)
+      return () => {
+        unsubscribe()
+        setting.hold(owner, undefined)
+      }
+    },
+  )
 }
 
 /** Returns the nearest hotkeys context, or `null` without a provider. */

@@ -24,7 +24,7 @@ class Example extends Component {
   held = useHeldKeys(this)
   codes = useHeldKeyCodes(this)
   hold = useKeyHold(this, 'Control')
-  hint = useHotkeyHint(this, () => this.binding)
+  hint = useHotkeyHint(this, () => this.binding, { delay: 0 })
   registrations = useHotkeyRegistrations(this)
   scopes = useHotkeyScopesState(this)
   recorder = useHotkeyRecorder(this, { recordBy: 'key', platform: 'mac', onRecord: (value) => records.push(value) })
@@ -241,7 +241,7 @@ let optional: Optional
 class Optional extends Component {
   @tracked shortcut: Hotkey | null | undefined = undefined
   @tracked count = 0
-  hint = useHotkeyHint(this, () => this.shortcut)
+  hint = useHotkeyHint(this, () => this.shortcut, { delay: 0 })
   run = () => { this.count++ }
 
   constructor(...args: ConstructorParameters<typeof Component>) {
@@ -263,7 +263,7 @@ class Optional extends Component {
 }
 
 class LateHint extends Component {
-  hint = useHotkeyHint(this, 'Control+K')
+  hint = useHotkeyHint(this, 'Control+K', { delay: 0 })
   <template><output id="late-hint">{{if this.hint.value "yes" "no"}}</output></template>
 }
 
@@ -317,7 +317,7 @@ let hintReads = 0
 class RenderCost extends Component {
   @tracked holdKey: 'Shift' | 'Alt' = 'Shift'
   hold = useKeyHold(this, () => this.holdKey)
-  hint = useHotkeyHint(this, 'Mod+S')
+  hint = useHotkeyHint(this, 'Mod+S', { delay: 0 })
 
   constructor(...args: ConstructorParameters<typeof Component>) {
     super(...args)

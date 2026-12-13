@@ -9,7 +9,7 @@ title: FormatDisplayDefaults
 type FormatDisplayDefaults = Omit<FormatDisplayOptions, "platform" | "layoutMap" | "parts">;
 ```
 
-Defined in: [adapter.ts:534](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L534)
+Defined in: [adapter.ts:562](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L562)
 
 Provider defaults for every label from an adapter's `formatForDisplay`.
 The provider sets `platform` and the keyboard layout itself, and each call

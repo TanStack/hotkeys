@@ -3,6 +3,7 @@ import {
   getHotkeyManager,
   injectFormatForDisplay,
   injectHotkey,
+  injectHotkeyHints,
   injectHotkeyRegistrations,
 } from '@tanstack/angular-hotkeys'
 
@@ -35,18 +36,35 @@ export class AppComponent {
       : 'none'
   })
 
+  // The hotkeys that the keys pressed so far can still finish. They show after
+  // a pause, so a sequence typed at full speed shows nothing.
+  protected readonly nextKeys = injectHotkeyHints()
+
   constructor() {
     // An array is a sequence: press each step in order, within 1 second of the
     // step before it. `['D', 'D']` and `['D', 'W']` share a first step, and the
     // second key decides which one fires.
-    injectHotkey(['G', 'G'], () => this.lastCommand.set('Go to top'))
+    // `meta.name` labels the hotkey in the list of next keys.
+    injectHotkey(['G', 'G'], () => this.lastCommand.set('Go to top'), {
+      meta: { name: 'Go to top' },
+    })
     // A one-step array is a plain chord, the same as `'Shift+G'`.
-    injectHotkey(['Shift+G'], () => this.lastCommand.set('Go to bottom'))
-    injectHotkey(['D', 'D'], () => this.lastCommand.set('Delete line'))
-    injectHotkey(['Y', 'Y'], () => this.lastCommand.set('Yank line'))
-    injectHotkey(['D', 'W'], () => this.lastCommand.set('Delete word'))
-    injectHotkey(['C', 'I', 'W'], () =>
-      this.lastCommand.set('Change inner word'),
+    injectHotkey(['Shift+G'], () => this.lastCommand.set('Go to bottom'), {
+      meta: { name: 'Go to bottom' },
+    })
+    injectHotkey(['D', 'D'], () => this.lastCommand.set('Delete line'), {
+      meta: { name: 'Delete line' },
+    })
+    injectHotkey(['Y', 'Y'], () => this.lastCommand.set('Yank line'), {
+      meta: { name: 'Yank line' },
+    })
+    injectHotkey(['D', 'W'], () => this.lastCommand.set('Delete word'), {
+      meta: { name: 'Delete word' },
+    })
+    injectHotkey(
+      ['C', 'I', 'W'],
+      () => this.lastCommand.set('Change inner word'),
+      { meta: { name: 'Change inner word' } },
     )
 
     // Sequences only: allow 1.5 seconds between steps instead of the default
@@ -55,7 +73,7 @@ export class AppComponent {
     injectHotkey(
       ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'],
       () => this.konamiCount.update((c) => c + 1),
-      { timeout: 1500 },
+      { meta: { name: 'Konami code' }, timeout: 1500 },
     )
 
     // Options passed as a function follow the signals they read. While
@@ -66,12 +84,13 @@ export class AppComponent {
     injectHotkey(
       ['H', 'E', 'L', 'L', 'O'],
       () => this.helloCount.update((c) => c + 1),
-      () => ({ enabled: this.helloEnabled() }),
+      () => ({ meta: { name: 'Hello' }, enabled: this.helloEnabled() }),
     )
 
     // A 5 second timeout leaves time to click Reset progress between the two
     // presses of Z.
     injectHotkey(['Z', 'Z'], () => this.saveCount.update((c) => c + 1), {
+      meta: { name: 'Save and quit' },
       timeout: 5000,
     })
 
@@ -79,13 +98,17 @@ export class AppComponent {
     // `['G', 'G']`, doesn't advance while focus is in a text field.
     // A sequence that starts with F2 still fires there, and the R that
     // finishes it doesn't type into the field.
-    injectHotkey(['F2', 'R'], () => this.renameCount.update((c) => c + 1))
+    injectHotkey(['F2', 'R'], () => this.renameCount.update((c) => c + 1), {
+      meta: { name: 'Rename' },
+    })
 
     // Each step is a chord. Shift can stay held between steps, and a Shift
     // press on its own doesn't reset progress. `[KeyR]` and `[KeyT]` name
     // physical keys, so the sequence fires on those positions on any layout.
-    injectHotkey(['Shift+[KeyR]', 'Shift+[KeyT]'], () =>
-      this.runTestsCount.update((c) => c + 1),
+    injectHotkey(
+      ['Shift+[KeyR]', 'Shift+[KeyT]'],
+      () => this.runTestsCount.update((c) => c + 1),
+      { meta: { name: 'Run tests' } },
     )
   }
 

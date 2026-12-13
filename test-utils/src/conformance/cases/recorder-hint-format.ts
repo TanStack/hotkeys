@@ -2,11 +2,30 @@ import {
   detectPlatform,
   formatForAria,
   formatForDisplay,
+  getHotkeyHintModeSetting,
   getHotkeyManager,
+  setHotkeyHintMode,
 } from '@tanstack/hotkeys'
 import { mod, modDown, modUp } from '../keys'
-import { defineGroup, spy } from '../suite'
-import type { Hotkey, HotkeyPlatform } from '@tanstack/hotkeys'
+import { defineGroup, registered, spy } from '../suite'
+import type { Hotkey, HotkeyHintMode, HotkeyPlatform } from '@tanstack/hotkeys'
+
+/** Hints without the default delay. */
+const AT_ONCE = { delay: 0 }
+
+/**
+ * Focuses or blurs an element, and sends the event that a browser leaves out
+ * when its window is in the background, as in some headless runs.
+ */
+function moveFocus(element: HTMLElement, method: 'focus' | 'blur') {
+  const type = method === 'focus' ? 'focusin' : 'focusout'
+  const sent = new Set<Event>()
+  const listener = (event: Event) => sent.add(event)
+  element.addEventListener(type, listener, { once: true })
+  element[method]()
+  element.removeEventListener(type, listener)
+  if (!sent.size) element.dispatchEvent(new FocusEvent(type, { bubbles: true }))
+}
 
 defineGroup({
   name: 'hotkey recorder',
@@ -183,7 +202,10 @@ defineGroup({
     {
       title: 'is false while nothing registers the hotkey',
       async run({ harness, expect, press }) {
-        const hint = await harness.mountHint!({ hotkey: 'Mod+K' })
+        const hint = await harness.mountHint!({
+          hotkey: 'Mod+K',
+          options: AT_ONCE,
+        })
         await press(modDown())
         expect(hint.value()).toBe(false)
       },
@@ -195,7 +217,10 @@ defineGroup({
           form: 'single',
           hotkeys: [{ hotkey: 'Mod+K', callback: () => {} }],
         })
-        const hint = await harness.mountHint!({ hotkey: 'Mod+K' })
+        const hint = await harness.mountHint!({
+          hotkey: 'Mod+K',
+          options: AT_ONCE,
+        })
         expect(hint.value()).toBe(false)
         await press(modDown())
         expect(hint.value()).toBe(true)
@@ -216,7 +241,10 @@ defineGroup({
             },
           ],
         })
-        const hint = await harness.mountHint!({ hotkey: 'Mod+K' })
+        const hint = await harness.mountHint!({
+          hotkey: 'Mod+K',
+          options: AT_ONCE,
+        })
         await press(modDown())
         expect(hint.value()).toBe(false)
         await view.update({
@@ -241,7 +269,10 @@ defineGroup({
             { hotkey: 'Alt+K', callback: () => {} },
           ],
         })
-        const hint = await harness.mountHint!({ hotkey: 'Mod+K' })
+        const hint = await harness.mountHint!({
+          hotkey: 'Mod+K',
+          options: AT_ONCE,
+        })
         await press(modDown())
         expect(hint.value()).toBe(true)
         await hint.setHotkey('Alt+K')
@@ -257,7 +288,10 @@ defineGroup({
           form: 'single',
           hotkeys: [{ hotkey: 'Mod+K', callback: () => {} }],
         })
-        const hint = await harness.mountHint!({ hotkey: undefined })
+        const hint = await harness.mountHint!({
+          hotkey: undefined,
+          options: AT_ONCE,
+        })
         await press(modDown())
         expect(hint.value()).toBe(false)
         await hint.setHotkey(null)
@@ -278,15 +312,18 @@ defineGroup({
             },
           ],
         })
-        const hint = await harness.mountHint!({ hotkey: 'Mod+K' })
+        const hint = await harness.mountHint!({
+          hotkey: 'Mod+K',
+          options: AT_ONCE,
+        })
         await press(modDown())
         expect(hint.value()).toBe(false)
         await release(modUp())
-        await act(() => view.element().focus())
+        await act(() => moveFocus(view.element(), 'focus'))
         await press(modDown())
         expect(hint.value()).toBe(true)
         await release(modUp())
-        await act(() => view.element().blur())
+        await act(() => moveFocus(view.element(), 'blur'))
         await press(modDown())
         expect(hint.value()).toBe(false)
       },
@@ -298,9 +335,367 @@ defineGroup({
           form: 'single',
           hotkeys: [{ hotkey: ['Mod+K', 'S'], callback: () => {} }],
         })
-        const hint = await harness.mountHint!({ hotkey: ['Mod+K', 'S'] })
+        const hint = await harness.mountHint!({
+          hotkey: ['Mod+K', 'S'],
+          options: AT_ONCE,
+        })
         await press(modDown())
         expect(hint.value()).toBe(true)
+      },
+    },
+    {
+      title: 'waits for its delay before it shows',
+      async run({ harness, expect, press, release, wait }) {
+        await harness.mountHotkeys({
+          form: 'single',
+          hotkeys: [{ hotkey: 'Mod+K', callback: () => {} }],
+        })
+        const hint = await harness.mountHint!({
+          hotkey: 'Mod+K',
+          options: { delay: 50 },
+        })
+        await press(modDown())
+        expect(hint.value()).toBe(false)
+        expect(hint.hints()).toEqual([])
+        await wait(200)
+        expect(hint.value()).toBe(true)
+        expect(hint.hints()).toEqual(['Mod+K'])
+        await release(modUp())
+        expect(hint.value()).toBe(false)
+        expect(hint.hints()).toEqual([])
+      },
+    },
+    {
+      title: 'waits by default, so a quick shortcut shows no hint',
+      async run({ harness, expect, press, release, wait }) {
+        await harness.mountHotkeys({
+          form: 'single',
+          hotkeys: [{ hotkey: 'Mod+K', callback: () => {} }],
+        })
+        const hint = await harness.mountHint!({ hotkey: 'Mod+K' })
+        await press(modDown())
+        await press(mod('k'))
+        await release(mod('k'))
+        await wait(300)
+        expect(hint.value()).toBe(false)
+        expect(hint.hints()).toEqual([])
+      },
+    },
+    {
+      title: 'shows a started sequence without a modifier, until it ends',
+      async run({ harness, expect, press, release }) {
+        await harness.mountHotkeys({
+          form: 'single',
+          hotkeys: [
+            { hotkey: ['G', 'I'], callback: () => {} },
+            { hotkey: ['G', 'S', 'A'], callback: () => {} },
+            { hotkey: 'Mod+K', callback: () => {} },
+          ],
+        })
+        const hint = await harness.mountHint!({
+          hotkey: ['G', 'I'],
+          options: AT_ONCE,
+        })
+        await press({ key: 'g', code: 'KeyG' })
+        await release({ key: 'g', code: 'KeyG' })
+        expect(hint.value()).toBe(true)
+        expect(hint.hints()).toEqual([
+          ['G', 'I'],
+          ['G', 'S', 'A'],
+        ])
+        await press({ key: 's', code: 'KeyS' })
+        await release({ key: 's', code: 'KeyS' })
+        expect(hint.value()).toBe(false)
+        expect(hint.hints()).toEqual([['G', 'S', 'A']])
+        await press({ key: 'a', code: 'KeyA' })
+        expect(hint.hints()).toEqual([])
+      },
+    },
+    {
+      title: 'lists a hotkey with alternates once',
+      async run({ harness, expect, press }) {
+        await harness.mountHotkeys({
+          form: 'single',
+          hotkeys: [
+            {
+              hotkey: { default: 'Mod+K', alternates: ['Mod+P'] },
+              callback: () => {},
+            },
+          ],
+        })
+        const hint = await harness.mountHint!({
+          hotkey: 'Mod+K',
+          options: AT_ONCE,
+        })
+        await press(modDown())
+        expect(hint.hints()).toEqual(['Mod+K'])
+      },
+    },
+    {
+      title: 'never shows in the off mode',
+      async run({ harness, expect, press }) {
+        await harness.mountHotkeys({
+          form: 'single',
+          hotkeys: [{ hotkey: 'Mod+K', callback: () => {} }],
+        })
+        const hint = await harness.mountHint!({
+          hotkey: 'Mod+K',
+          options: AT_ONCE,
+        })
+        expect(hint.mode()).toBe('matching')
+        await press(modDown())
+        expect(hint.value()).toBe(true)
+        await hint.setMode('off')
+        expect(hint.mode()).toBe('off')
+        expect(hint.value()).toBe(false)
+        expect(hint.hints()).toEqual([])
+        await hint.setMode('matching')
+        expect(hint.value()).toBe(true)
+      },
+    },
+    {
+      title: 'always shows hotkeys that can fire in the active mode',
+      async run({ harness, expect }) {
+        const view = await harness.mountHotkeys({
+          form: 'single',
+          hotkeys: [
+            { hotkey: 'Escape', callback: () => {} },
+            {
+              hotkey: 'Mod+K',
+              callback: () => {},
+              options: { enabled: false },
+            },
+          ],
+        })
+        const hint = await harness.mountHint!({ hotkey: 'Mod+K' })
+        await hint.setMode('active')
+        expect(hint.value()).toBe(false)
+        expect(hint.hints()).toEqual(['Escape'])
+        await view.update({
+          hotkeys: [
+            { hotkey: 'Escape', callback: () => {} },
+            { hotkey: 'Mod+K', callback: () => {} },
+          ],
+        })
+        expect(hint.value()).toBe(true)
+        expect(hint.hints().sort()).toEqual(['Escape', 'Mod+K'])
+      },
+    },
+    {
+      title: 'follows focus in the active mode',
+      requires: ['element-target'],
+      async run({ harness, expect, act }) {
+        const view = await harness.mountHotkeys({
+          form: 'single',
+          hotkeys: [
+            { hotkey: 'J', callback: () => {}, options: { target: 'element' } },
+          ],
+        })
+        const hint = await harness.mountHint!({ hotkey: 'J' })
+        await hint.setMode('active')
+        expect(hint.value()).toBe(false)
+        await act(() => moveFocus(view.element(), 'focus'))
+        expect(hint.value()).toBe(true)
+        expect(hint.hints()).toEqual(['J'])
+        await act(() => moveFocus(view.element(), 'blur'))
+        expect(hint.value()).toBe(false)
+        expect(hint.hints()).toEqual([])
+      },
+    },
+    {
+      title: 'always shows every registered hotkey in the all mode',
+      requires: ['element-target'],
+      async run({ harness, expect, act }) {
+        await harness.mountHotkeys({
+          form: 'single',
+          hotkeys: [
+            {
+              hotkey: 'Mod+K',
+              callback: () => {},
+              options: { enabled: false },
+            },
+            { hotkey: 'J', callback: () => {}, options: { target: 'element' } },
+            { hotkey: 'X', callback: () => {} },
+          ],
+        })
+        const hint = await harness.mountHint!({ hotkey: 'Mod+K' })
+        await act(() => getHotkeyManager().setSuspendCharacterKeys(true))
+        await hint.setMode('all')
+        expect(hint.hints().sort()).toEqual(['J', 'Mod+K', 'X'])
+        expect(hint.value()).toBe(true)
+        await hint.setHotkey('J')
+        expect(hint.value()).toBe(true)
+        await hint.setHotkey('X')
+        expect(hint.value()).toBe(true)
+        // A hotkey nothing registered has nothing to run.
+        await hint.setHotkey('Mod+P')
+        expect(hint.value()).toBe(false)
+      },
+    },
+    {
+      title: 'uses the provider defaults, including its platform',
+      requires: ['hint-defaults'],
+      async run({ harness, expect, press }) {
+        // Not the platform the suite runs on, which hints would detect.
+        const other = detectPlatform() === 'mac' ? 'windows' : 'mac'
+        const provider = { platform: other, hotkeyHint: AT_ONCE } as const
+        await harness.mountHotkeys({
+          form: 'single',
+          hotkeys: [
+            {
+              hotkey: 'Mod+K',
+              callback: () => {},
+              options: { platform: other },
+            },
+          ],
+        })
+        const hint = await harness.mountHint!({ hotkey: 'Mod+K', provider })
+        await press(
+          other === 'mac'
+            ? { key: 'Meta', code: 'MetaLeft', metaKey: true }
+            : { key: 'Control', code: 'ControlLeft', ctrlKey: true },
+        )
+        expect(hint.value()).toBe(true)
+        expect(hint.hints()).toEqual(['Mod+K'])
+      },
+    },
+  ],
+})
+
+defineGroup({
+  name: 'app-wide settings',
+  requires: ['hint'],
+  cases: [
+    {
+      title: 'reads and sets character key suspension',
+      async run({ harness, expect, act }) {
+        await harness.mountHotkeys({
+          form: 'single',
+          hotkeys: [{ hotkey: 'K', callback: () => {} }],
+        })
+        const view = await harness.mountHint!({ hotkey: 'K' })
+        expect(view.suspended()).toBe(false)
+        await view.setSuspended(true)
+        expect(view.suspended()).toBe(true)
+        expect(registered()[0]).toMatchObject({ status: 'suspended' })
+        await act(() => getHotkeyManager().setSuspendCharacterKeys(false))
+        expect(view.suspended()).toBe(false)
+        expect(registered()[0]).toMatchObject({ status: 'active' })
+      },
+    },
+    {
+      title: 'follows a hint mode set outside the framework',
+      async run({ harness, expect, act }) {
+        const view = await harness.mountHint!({ hotkey: 'K' })
+        await act(() => setHotkeyHintMode('active'))
+        expect(view.mode()).toBe('active')
+      },
+    },
+    {
+      title: 'applies the provider value, on mount and when it changes',
+      requires: ['provider-scope'],
+      async run({ harness, expect }) {
+        const view = await harness.mountHint!({
+          hotkey: 'K',
+          provider: { hotkeyHintMode: 'active', suspendCharacterKeys: true },
+        })
+        expect([view.mode(), view.suspended()]).toEqual(['active', true])
+        await view.setProvider({
+          hotkeyHintMode: 'all',
+          suspendCharacterKeys: false,
+        })
+        expect([view.mode(), view.suspended()]).toEqual(['all', false])
+        await view.setProvider({})
+        expect([view.mode(), view.suspended()]).toEqual(['matching', false])
+      },
+    },
+    {
+      title: 'keeps a setter call until the provider value changes',
+      requires: ['provider-scope'],
+      async run({ harness, expect }) {
+        const view = await harness.mountHint!({
+          hotkey: 'K',
+          provider: { hotkeyHintMode: 'active', suspendCharacterKeys: false },
+        })
+        await view.setMode('off')
+        await view.setSuspended(true)
+        expect([view.mode(), view.suspended()]).toEqual(['off', true])
+        // The same values, such as from a parent that rendered again.
+        await view.setProvider({
+          hotkeyHintMode: 'active',
+          suspendCharacterKeys: false,
+          enabled: true,
+        })
+        expect([view.mode(), view.suspended()]).toEqual(['off', true])
+        await view.setProvider({
+          hotkeyHintMode: 'all',
+          suspendCharacterKeys: undefined,
+        })
+        expect([view.mode(), view.suspended()]).toEqual(['all', true])
+      },
+    },
+    {
+      title: 'a provider without a value leaves the settings alone',
+      requires: ['provider-scope'],
+      async run({ harness, expect, act }) {
+        await act(() => {
+          setHotkeyHintMode('active')
+          getHotkeyManager().setSuspendCharacterKeys(true)
+        })
+        const view = await harness.mountHint!({ hotkey: 'K', provider: {} })
+        expect([view.mode(), view.suspended()]).toEqual(['active', true])
+        await view.unmount()
+        expect(getHotkeyHintModeSetting().store.state).toBe('active')
+        expect(getHotkeyManager().scopes.state.characterKeysSuspended).toBe(
+          true,
+        )
+      },
+    },
+    {
+      title: 'a provider withdraws its value when it unmounts',
+      requires: ['provider-scope'],
+      async run({ harness, expect, act }) {
+        const view = await harness.mountHint!({
+          hotkey: 'K',
+          provider: { hotkeyHintMode: 'all', suspendCharacterKeys: true },
+        })
+        await view.unmount()
+        await act(() => {})
+        expect(getHotkeyHintModeSetting().store.state).toBe('matching')
+        expect(getHotkeyManager().scopes.state.characterKeysSuspended).toBe(
+          false,
+        )
+      },
+    },
+    {
+      title: 'calls the provider callbacks after a setter changes the value',
+      requires: ['provider-scope'],
+      async run({ harness, expect }) {
+        const onHotkeyHintModeChange = spy<[HotkeyHintMode]>()
+        const onSuspendCharacterKeysChange = spy<[boolean]>()
+        const callbacks = {
+          onHotkeyHintModeChange,
+          onSuspendCharacterKeysChange,
+        }
+        const view = await harness.mountHint!({
+          hotkey: 'K',
+          provider: {
+            hotkeyHintMode: 'active',
+            suspendCharacterKeys: true,
+            ...callbacks,
+          },
+        })
+        await view.setProvider({ hotkeyHintMode: 'all', ...callbacks })
+        expect(onHotkeyHintModeChange.calls).toEqual([])
+        expect(onSuspendCharacterKeysChange.calls).toEqual([])
+        await view.setMode('off')
+        await view.setMode('off')
+        await view.setSuspended(true)
+        expect(onHotkeyHintModeChange.calls).toEqual([['off']])
+        expect(onSuspendCharacterKeysChange.calls).toEqual([[true]])
+        await view.unmount()
+        setHotkeyHintMode('matching')
+        expect(onHotkeyHintModeChange.calls).toHaveLength(1)
       },
     },
   ],

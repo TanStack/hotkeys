@@ -12,6 +12,7 @@ title: "@tanstack/alpine-hotkeys"
 - [AlpineCustomHotkeys](interfaces/AlpineCustomHotkeys.md)
 - [AlpineHotkeyRecorder](interfaces/AlpineHotkeyRecorder.md)
 - [AlpineHotkeys](interfaces/AlpineHotkeys.md)
+- [AlpineHotkeySetting](interfaces/AlpineHotkeySetting.md)
 - [AlpineHotkeyState](interfaces/AlpineHotkeyState.md)
 - [DefaultHotkeysOptions](interfaces/DefaultHotkeysOptions.md)
 

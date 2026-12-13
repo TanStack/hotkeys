@@ -9,7 +9,7 @@ title: provideHotkeysContext
 function provideHotkeysContext(options?): void;
 ```
 
-Defined in: [HotkeysProviderContext.ts:122](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/HotkeysProviderContext.ts#L122)
+Defined in: [HotkeysProviderContext.ts:140](https://github.com/TanStack/hotkeys/blob/main/packages/vue-hotkeys/src/HotkeysProviderContext.ts#L140)
 
 Provides default options, app hotkeys, and the user's custom hotkeys to
 descendants. `HotkeysProvider` calls this; call it directly in a component's

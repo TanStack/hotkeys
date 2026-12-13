@@ -42,7 +42,7 @@
     hotkeys: getAppHotkeys(),
     list: getAppHotkeyList(),
     custom: getCustomHotkeys(),
-    hint: getHotkeyHint(appHotkeys['doc.save']!, { platform: 'mac' }),
+    hint: getHotkeyHint(appHotkeys['doc.save']!, { platform: 'mac', delay: 0 }),
     save: () => saves,
   }
   onMount(() => ready(api))

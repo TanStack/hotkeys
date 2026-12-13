@@ -187,7 +187,7 @@ export default class PendingKeys extends Component {
 }
 ```
 
-`matchedStepCount` resets automatically on completion, mismatch, or timeout, so the status clears itself.
+`matchedStepCount` resets automatically on completion, mismatch, or timeout, so the status clears itself. To list every key the user can press next, once they pause, see [Show what the user can press next](./hotkey-hints#show-what-the-user-can-press-next).
 
 ## Common patterns
 

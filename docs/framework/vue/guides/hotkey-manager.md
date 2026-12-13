@@ -116,14 +116,14 @@ const scopes = useHotkeyScopesState()
 
 ### Suspend character-key shortcuts
 
-Outside `HotkeysProvider`, call `manager.suspendCharacterKeys()` to pause document-level character-key shortcuts (`K`, `?`, `['G', 'H']`) until the returned resume function runs:
+Call `manager.setSuspendCharacterKeys(true)` to pause document-level character-key shortcuts (`K`, `?`, `['G', 'H']`), and pass `false` to turn them back on:
 
 ```ts
-const resume = manager.suspendCharacterKeys()
-resume()
+manager.setSuspendCharacterKeys(true)
+manager.setSuspendCharacterKeys(false)
 ```
 
-Inside Vue, pass `:suspend-character-keys` to `HotkeysProvider` (or `suspendCharacterKeys` to `provideHotkeysContext`) instead (see [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts)).
+The setting is app-wide, and the last write wins, including `:suspend-character-keys` on `HotkeysProvider`. Read it from `manager.scopes.state.characterKeysSuspended`. Inside Vue, use `useSuspendCharacterKeys` instead (see [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts)).
 
 ## Reset sequence progress
 

@@ -392,7 +392,10 @@ describe('useHotkeyHint', () => {
     const { result } = renderHook(
       () => {
         useHotkey(appHotkeys['doc.save'], () => {})
-        return useHotkeyHint(appHotkeys['doc.save'], { platform: 'mac' })
+        return useHotkeyHint(appHotkeys['doc.save'], {
+          platform: 'mac',
+          delay: 0,
+        })
       },
       {
         wrapper: wrapperWith({ customHotkeys: { 'doc.save': 'Alt+S' } }),

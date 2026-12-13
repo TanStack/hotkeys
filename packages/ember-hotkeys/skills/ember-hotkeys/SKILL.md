@@ -42,7 +42,8 @@ Helpers are template helpers, not plain JS functions. State readers take the com
 - **Shared defaults & startup:** `createHotkeysScope(defaults?)` (returns default-configured `useHotkey`/`useHotkeys`/`onHotkey`/`onHotkeys`), `provideAppHotkeys(appHotkeys, options?)` (call before app boot), `getHotkeyManager().activateScope(scope, options?)` (returns release function).
 - **Labels:** `useFormatForDisplay(scope?)`, `useFormatForAria(scope?)`.
 - **App catalog & recording:** `useAppHotkeys(this)`, `useAppHotkeyList(this)`, `useCustomHotkeys(this)`, `useHotkeyRecorder(this, options, scope?)` (standalone function, not on `createHotkeysScope`).
-- **Live inspection & key state:** `useHotkeyRegistrations(this)` (`.hotkeys`), `useHotkeyScopesState(this)`, `useHotkeyHint(this, hotkey, options?)`, `useKeyHold(this, key)`, `useKeyLockState(this, key)` (use for Caps/Num/Scroll Lock instead of `useKeyHold`), `useHeldKeys(this)`, `useHeldKeyCodes(this)`.
+- **Live inspection & key state:** `useHotkeyRegistrations(this)` (`.hotkeys`), `useHotkeyScopesState(this)`, `useHotkeyHint(this, hotkey, options?)`, `useHotkeyHints(this)` (`.hotkeys`: every hint showing now, for a list of next keys), `useKeyHold(this, key)`, `useKeyLockState(this, key)` (use for Caps/Num/Scroll Lock instead of `useKeyHold`), `useHeldKeys(this)`, `useHeldKeyCodes(this)`.
+- **App-wide preferences:** `useHotkeyHintMode(this)` (`'off'`, `'matching'`, `'active'`, or `'all'`) and `useSuspendCharacterKeys(this)`. Assign `.value` to change one, and save it yourself.
 
 Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
 

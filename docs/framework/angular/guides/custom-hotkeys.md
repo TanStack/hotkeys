@@ -16,7 +16,11 @@ import { provideHotkeys } from '@tanstack/angular-hotkeys'
 import type { CustomHotkeys } from '@tanstack/angular-hotkeys'
 import { appHotkeys } from './app-hotkeys'
 
-const saved: CustomHotkeys = JSON.parse(localStorage.getItem('hotkeys') ?? '{}')
+// The server has no localStorage to read.
+const saved: CustomHotkeys =
+  typeof window === 'undefined'
+    ? {}
+    : JSON.parse(localStorage.getItem('hotkeys') ?? '{}')
 
 export const appConfig: ApplicationConfig = {
   providers: [

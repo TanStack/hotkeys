@@ -9,8 +9,9 @@
     getHeldKeys,
     getHotkeyRegistrations,
     getIsKeyHeld,
+    getSuspendCharacterKeys,
   } from '@tanstack/svelte-hotkeys'
-  import { getContext, onMount, setContext } from 'svelte'
+  import { onMount, setContext } from 'svelte'
   import Editor from './Editor.svelte'
   import Formatting from './Formatting.svelte'
   import Hint from './Hint.svelte'
@@ -47,8 +48,10 @@
   ] as const
   const formatForDisplay = getFormatForDisplay()
   const formatForAria = getFormatForAria()
-  // Set by Root.svelte, which passes it to the root provider.
-  const characterKeys = getContext<{ enabled: boolean }>('characterKeys')
+  // The user's "Single-key shortcuts" setting (WCAG 2.1.4). While suspended,
+  // character key shortcuts stop firing app-wide, such as the G G sequence.
+  // Root.svelte saves it.
+  const suspended = getSuspendCharacterKeys()
   let path = $state(location.hash.slice(1) || '/')
   onMount(() => {
     const update = () => {
@@ -116,7 +119,11 @@
     <Hint hotkey="Alt+Shift+[KeyK]" /></button
   >
   <label>
-    <input type="checkbox" bind:checked={characterKeys.enabled} />
+    <input
+      type="checkbox"
+      checked={!suspended.value}
+      onchange={(e) => (suspended.value = !e.currentTarget.checked)}
+    />
     Single-key shortcuts
   </label>
   <small>

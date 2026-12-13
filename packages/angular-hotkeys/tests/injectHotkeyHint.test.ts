@@ -19,7 +19,9 @@ it('reacts to modifier state, binding signals, and blur', () => {
   const handle = manager.register('Alt+[KeyS]', () => {})
   manager.register('Control+[KeyS]', () => {})
   const binding = signal<Hotkey>('Alt+[KeyS]')
-  const hint = TestBed.runInInjectionContext(() => injectHotkeyHint(binding))
+  const hint = TestBed.runInInjectionContext(() =>
+    injectHotkeyHint(binding, { delay: 0 }),
+  )
   TestBed.flushEffects()
   expect(hint()).toBe(false)
   document.dispatchEvent(

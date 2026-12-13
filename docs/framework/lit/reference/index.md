@@ -14,12 +14,15 @@ title: "@tanstack/lit-hotkeys"
 - [HeldKeysController](classes/HeldKeysController.md)
 - [HotkeyController](classes/HotkeyController.md)
 - [HotkeyHintController](classes/HotkeyHintController.md)
+- [HotkeyHintModeController](classes/HotkeyHintModeController.md)
+- [HotkeyHintsController](classes/HotkeyHintsController.md)
 - [HotkeyRecorderController](classes/HotkeyRecorderController.md)
 - [HotkeyRegistrationsController](classes/HotkeyRegistrationsController.md)
 - [HotkeyScopesStateController](classes/HotkeyScopesStateController.md)
 - [KeyboardLayoutController](classes/KeyboardLayoutController.md)
 - [KeyHoldController](classes/KeyHoldController.md)
 - [KeyLockStateController](classes/KeyLockStateController.md)
+- [SuspendCharacterKeysController](classes/SuspendCharacterKeysController.md)
 
 ## Interfaces
 

@@ -17,7 +17,7 @@ it('updates hints for held modifiers, changing bindings and blur', async () => {
   const wrapper = mount(
     defineComponent({
       setup() {
-        const hint = useHotkeyHint(binding)
+        const hint = useHotkeyHint(binding, { delay: 0 })
         return () => h('span', String(hint.value))
       },
     }),

@@ -56,6 +56,11 @@ kbd {
   font-family: monospace;
   font-size: 13px;
 }
+.button-row {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
 .hotkey-list {
   display: grid;
   gap: 8px;

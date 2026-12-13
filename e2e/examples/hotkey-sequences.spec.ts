@@ -108,6 +108,29 @@ forEachExample('hotkey-sequences', (example) => {
     await expect(status).toHaveText('Pending: none, Save and quit: 1')
   })
 
+  test('lists what can be pressed next once the user pauses', async ({
+    page,
+    openExample,
+  }) => {
+    await openExample(example)
+    const nextKeys = page.getByRole('list', { name: 'Next keys' })
+    const items = nextKeys.getByRole('listitem')
+
+    await expect(items).toHaveCount(0)
+    await page.keyboard.press('d')
+    await expect(items).toHaveText([/D D\s*Delete line/, /D W\s*Delete word/])
+    // The list empties when the sequence times out.
+    await expect(items).toHaveCount(0)
+
+    await page.keyboard.press('c')
+    await expect(items).toHaveText([/C I W\s*Change inner word/])
+    await pressEach(page, ['i', 'w'])
+    await expect(items).toHaveCount(0)
+    await expect(
+      section(page, 'Vim-style commands').getByRole('status'),
+    ).toHaveText('Last command: Change inner word')
+  })
+
   test('types in a text field, except for a sequence that starts with F2', async ({
     page,
     openExample,

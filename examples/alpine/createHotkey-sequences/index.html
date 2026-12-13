@@ -96,6 +96,24 @@
         </section>
 
         <section class="demo-section">
+          <h2>Show what to press next</h2>
+          <p>
+            Press <kbd x-text="formatForDisplay('G')"></kbd>,
+            <kbd x-text="formatForDisplay('D')"></kbd>, or
+            <kbd x-text="formatForDisplay('C')"></kbd>, then pause. The list
+            shows the shortcuts that can follow, until the sequence times out.
+          </p>
+          <ul aria-label="Next keys">
+            <template x-for="hint in nextKeys.hotkeys" :key="hint.id">
+              <li>
+                <kbd x-text="formatForDisplay(hint.hotkey)"></kbd>
+                <span x-text="hint.options.meta?.name"></span>
+              </li>
+            </template>
+          </ul>
+        </section>
+
+        <section class="demo-section">
           <h2>Typing in a text field</h2>
           <p>
             Type <kbd x-text="formatForDisplay(['G', 'G'])"></kbd> in the field:

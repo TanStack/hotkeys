@@ -12,10 +12,17 @@
 - **Use your adapter's ARIA formatter** on interactive controls that have a shortcut, alongside the visible label.
 - It follows the platform and keyboard layout (pass the reactive app hotkey value when formatting custom hotkeys), lists all chord alternates, and returns `undefined` for multi-step sequences or hotkeys that cannot currently fire (disabled or suspended) so the attribute is omitted automatically.
 
+## Shortcut hints on controls
+
+- **Use your adapter's hint hook** to show a label beside a control. It shows while the user holds one of the hotkey's modifiers, or after they start its sequence until the sequence's `timeout` ends. It registers nothing, so a hotkey that isn't registered or can't fire shows no hint.
+- Hints wait 250 ms, so a shortcut pressed at full speed shows none. Pass `delay: 0` to show at once, or set `defaultOptions.hotkeyHint.delay` on the provider. In tests, advance timers past the delay or pass `delay: 0`.
+- To list what the user can press next, map the plural hints hook. Don't build that list from `matchedStepCount`.
+- To show every shortcut, such as from a cheat sheet or a user preference, set the hint mode instead of tracking state per control. `'active'` shows hints for hotkeys that can fire now, `'all'` adds disabled, suspended, and unfocused ones, `'off'` shows none, and `'matching'` is the default. Outside components, call `setHotkeyHintMode(mode)`.
+
 ## Single-character shortcuts (WCAG 2.1.4)
 
 - Single-character shortcuts (`K`, `?`, `['G', 'H']`) that work outside a focused widget need an off switch or remapping with a non-printable modifier. Check for an existing setting. If missing, explain the requirement and suggest a fix before adding unrequested UI.
-- Use `suspendCharacterKeys` on the root provider (or `getHotkeyManager().suspendCharacterKeys()`) for an app-wide off switch. It suspends character-key shortcuts (reporting `status: 'suspended'`) while keeping modifier chords and element-targeted hotkeys active.
+- Bind the app-wide off switch to your adapter's suspend-character-keys hook, or call `getHotkeyManager().setSuspendCharacterKeys(true)` outside components. To save the choice, pass `suspendCharacterKeys` and `onSuspendCharacterKeysChange` to the root provider. It suspends character-key shortcuts (reporting `status: 'suspended'`) while keeping modifier chords and element-targeted hotkeys active.
 
 ## Platform detection for server rendering and hydration
 

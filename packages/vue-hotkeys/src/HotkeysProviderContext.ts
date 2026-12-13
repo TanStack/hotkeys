@@ -1,4 +1,8 @@
-import { getHotkeyManager, publishAppHotkeysStore } from '@tanstack/hotkeys'
+import {
+  getHotkeyHintModeSetting,
+  getHotkeyManager,
+  publishAppHotkeysStore,
+} from '@tanstack/hotkeys'
 import {
   activateHotkeysProviderScope,
   createAppHotkeysStore,
@@ -10,6 +14,7 @@ import {
   hasInjectionContext,
   inject,
   onMounted,
+  onUnmounted,
   provide,
   shallowRef,
   toValue,
@@ -19,7 +24,9 @@ import { useLive } from './_useLive'
 import type {
   AppHotkeys,
   CustomHotkeys,
+  HotkeyHintOptions,
   HotkeyPlatform,
+  HotkeySetting,
 } from '@tanstack/hotkeys'
 import type {
   FormatDisplayDefaults,
@@ -53,6 +60,11 @@ export interface HotkeysProviderOptions {
   /** Defaults for every `useHotkeyRecorder`. */
   hotkeyRecorder?: HotkeyRecorderDefaults
   /**
+   * Defaults for every `useHotkeyHint` and `useHotkeyHints`, such as `delay`.
+   * `platform` applies to `useHotkeyHint`.
+   */
+  hotkeyHint?: HotkeyHintOptions
+  /**
    * Defaults for every label from `useFormatForDisplay`, such as
    * `useSymbols`, `keyLabels`, or `alternatesSeparator`. Options passed to
    * the formatter win.
@@ -77,10 +89,16 @@ export interface ProvideHotkeysContextOptions {
   exclusive?: MaybeRefOrGetter<HotkeysProviderScopeProps['exclusive']>
   /** See `HotkeysProviderScopeProps['enabled']`. */
   enabled?: MaybeRefOrGetter<HotkeysProviderScopeProps['enabled']>
+  /** See `HotkeysProviderScopeProps['hotkeyHintMode']`. */
+  hotkeyHintMode?: MaybeRefOrGetter<HotkeysProviderScopeProps['hotkeyHintMode']>
+  /** See `HotkeysProviderScopeProps['onHotkeyHintModeChange']`. */
+  onHotkeyHintModeChange?: HotkeysProviderScopeProps['onHotkeyHintModeChange']
   /** See `HotkeysProviderScopeProps['suspendCharacterKeys']`. */
   suspendCharacterKeys?: MaybeRefOrGetter<
     HotkeysProviderScopeProps['suspendCharacterKeys']
   >
+  /** See `HotkeysProviderScopeProps['onSuspendCharacterKeysChange']`. */
+  onSuspendCharacterKeysChange?: HotkeysProviderScopeProps['onSuspendCharacterKeysChange']
   /**
    * Every app hotkey, from `defineAppHotkeys`. It can start as `undefined` and
    * arrive later, such as from a lazy import. Later changes update the
@@ -204,16 +222,20 @@ export function provideHotkeysContext(
       },
       { immediate: true },
     )
-    // Suspend character key shortcuts while mounted, as the user's setting
-    // asks.
-    watch(
-      () => !!toValue(options.suspendCharacterKeys),
-      (suspend, _, onCleanup) => {
-        if (suspend) onCleanup(getHotkeyManager().suspendCharacterKeys())
-      },
-      { immediate: true },
-    )
   })
+
+  // Apply the app-wide settings, except while a cached page is hidden, and
+  // report changes from their setters.
+  useProviderSetting(
+    getHotkeyHintModeSetting(),
+    () => (live.value ? toValue(options.hotkeyHintMode) : undefined),
+    (mode) => options.onHotkeyHintModeChange?.(mode),
+  )
+  useProviderSetting(
+    getHotkeyManager().characterKeySetting,
+    () => (live.value ? toValue(options.suspendCharacterKeys) : undefined),
+    (suspended) => options.onSuspendCharacterKeysChange?.(suspended),
+  )
 
   const contextValue: VueHotkeysContextValue = {
     get appHotkeysStore() {
@@ -228,6 +250,28 @@ export function provideHotkeysContext(
   }
 
   provide(HotkeysContext, contextValue)
+}
+
+/**
+ * Writes a provider option to an app-wide setting while mounted, and calls
+ * `onSet` after the setter changes it. An `undefined` value writes nothing.
+ */
+function useProviderSetting<T>(
+  setting: HotkeySetting<T>,
+  value: () => T | undefined,
+  onSet: (value: T) => void,
+): void {
+  // Identifies this provider's write.
+  const owner = {}
+  let unsubscribe: (() => void) | undefined
+  onMounted(() => {
+    watch(value, (next) => setting.hold(owner, next), { immediate: true })
+    unsubscribe = setting.onSet(onSet)
+  })
+  onUnmounted(() => {
+    unsubscribe?.()
+    setting.hold(owner, undefined)
+  })
 }
 
 /**

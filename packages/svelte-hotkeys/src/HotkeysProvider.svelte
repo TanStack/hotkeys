@@ -11,7 +11,10 @@
     scope,
     exclusive,
     enabled,
+    hotkeyHintMode,
+    onHotkeyHintModeChange,
     suspendCharacterKeys,
+    onSuspendCharacterKeysChange,
   }: HotkeysProviderProps = $props()
 
   setHotkeysContextSource(() => ({
@@ -22,7 +25,10 @@
     scope,
     exclusive,
     enabled,
+    hotkeyHintMode,
+    onHotkeyHintModeChange,
     suspendCharacterKeys,
+    onSuspendCharacterKeysChange,
   }))
 </script>
 

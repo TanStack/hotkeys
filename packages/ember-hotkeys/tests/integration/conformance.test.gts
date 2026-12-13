@@ -11,7 +11,8 @@ import {
 import {
   createHotkeysScope, onHotkey, onHotkeys, provideAppHotkeys,
   useFormatForAria, useFormatForDisplay, useHeldKeyCodes, useHeldKeys, useHotkey, useHotkeyHint,
-  useHotkeyRecorder, useHotkeyRegistrations, useHotkeys, useKeyHold, useKeyLockState,
+  useHotkeyHintMode, useHotkeyHints, useHotkeyRecorder, useHotkeyRegistrations, useHotkeys,
+  useKeyHold, useKeyLockState, useSuspendCharacterKeys,
 } from '@tanstack/ember-hotkeys'
 import type {
   ConformanceHarness, ConformanceHotkey, ConformanceProvider, ConformanceRunner,
@@ -19,7 +20,7 @@ import type {
 } from '@tanstack/hotkeys-test-utils/conformance'
 import type {
   DefaultHotkeysOptions, EmberHotkeyDefinition, EmberHotkeyRecorder,
-  EmberHotkeysScope, HotkeyRegistrationView, IndividualKey, LockKey,
+  EmberHotkeySetting, EmberHotkeysScope, HotkeyHintMode, HotkeyRegistrationView, IndividualKey, LockKey,
 } from '@tanstack/ember-hotkeys'
 
 // The shared conformance suite (test-utils/src/conformance) on QUnit. One
@@ -169,11 +170,22 @@ class RecorderView extends Component<{ Args: { model: RecorderModel } }> {
 
 class HintModel {
   @tracked hotkey: HintSpec['hotkey']
+  mode!: EmberHotkeySetting<HotkeyHintMode>
+  suspended!: EmberHotkeySetting<boolean>
   constructor(public spec: HintSpec) { this.hotkey = spec.hotkey }
 }
 class HintView extends Component<{ Args: { model: HintModel } }> {
   hint = useHotkeyHint(this, () => this.args.model.hotkey, this.args.model.spec.options)
-  <template><output data-testid="hint">{{if this.hint.value "true" "false"}}</output></template>
+  hints = useHotkeyHints(this, this.args.model.spec.options)
+  mode = (this.args.model.mode = useHotkeyHintMode(this))
+  suspended = (this.args.model.suspended = useSuspendCharacterKeys(this))
+  get hintsText() { return JSON.stringify(this.hints.hotkeys.map((item) => item.hotkey)) }
+  <template>
+    <output data-testid="hint">{{if this.hint.value "true" "false"}}</output>
+    <output data-testid="hints">{{this.hintsText}}</output>
+    <output data-testid="mode">{{this.mode.value}}</output>
+    <output data-testid="suspended">{{if this.suspended.value "true" "false"}}</output>
+  </template>
 }
 
 const text = (id: string) =>
@@ -185,6 +197,7 @@ const harness: ConformanceHarness = {
   name: 'Ember',
   unsupported: {
     'provider-scope': 'createHotkeysScope sets defaults but has no hotkey scope; use core activateScope',
+    'hint-defaults': 'useHotkeyHint takes its own options and no hotkeys scope',
     'trusted-test-events':
       'runs in a real browser, where isTrusted cannot be set; the e2e app covers lock state',
   },
@@ -287,7 +300,13 @@ const harness: ConformanceHarness = {
     const unmount = await show(HintView, model)
     return {
       value: () => text('hint') === 'true',
+      hints: () => JSON.parse(text('hints')),
+      mode: () => text('mode') as HotkeyHintMode,
+      setMode: (mode) => settle(() => (model.mode.value = mode)),
+      suspended: () => text('suspended') === 'true',
+      setSuspended: (suspended) => settle(() => (model.suspended.value = suspended)),
       setHotkey: (hotkey) => settle(() => (model.hotkey = hotkey)),
+      setProvider: () => {},
       unmount,
     }
   },

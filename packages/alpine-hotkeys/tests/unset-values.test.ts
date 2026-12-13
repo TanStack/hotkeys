@@ -65,7 +65,7 @@ describe('nullish hotkeys', () => {
   it('the hint is false for no hotkey', () => {
     const hotkeys = scope()
     for (const hotkey of [undefined, null, () => undefined]) {
-      expect(hotkeys.createHotkeyHint(hotkey).value).toBe(false)
+      expect(hotkeys.createHotkeyHint(hotkey, { delay: 0 }).value).toBe(false)
     }
   })
 

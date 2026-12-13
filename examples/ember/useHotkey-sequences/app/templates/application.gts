@@ -1,11 +1,12 @@
 import Component from '@glimmer/component'
 import { tracked } from '@glimmer/tracking'
-import { array, fn } from '@ember/helper'
+import { array, fn, hash } from '@ember/helper'
 import { on } from '@ember/modifier'
 import {
   getHotkeyManager,
   useFormatForDisplay,
   useHotkey,
+  useHotkeyHints,
   useHotkeyRegistrations,
 } from '@tanstack/ember-hotkeys'
 
@@ -49,17 +50,46 @@ export default class App extends Component {
       : 'none'
   }
 
+  // The hotkeys that the keys pressed so far can still finish. They show after
+  // a pause, so a sequence typed at full speed shows nothing.
+  nextKeys = useHotkeyHints(this)
+
   <template>
     {{! An array is a sequence: press each step in order, within 1 second of
         the step before it. (array 'D' 'D') and (array 'D' 'W') share a first
-        step, and the second key decides which one fires. }}
-    {{useHotkey (array 'G' 'G') (fn this.runCommand 'Go to top')}}
+        step, and the second key decides which one fires. meta.name labels
+        the hotkey in the list of next keys. }}
+    {{useHotkey
+      (array 'G' 'G')
+      (fn this.runCommand 'Go to top')
+      meta=(hash name='Go to top')
+    }}
     {{! A one-step array is a plain chord, the same as 'Shift+G'. }}
-    {{useHotkey (array 'Shift+G') (fn this.runCommand 'Go to bottom')}}
-    {{useHotkey (array 'D' 'D') (fn this.runCommand 'Delete line')}}
-    {{useHotkey (array 'Y' 'Y') (fn this.runCommand 'Yank line')}}
-    {{useHotkey (array 'D' 'W') (fn this.runCommand 'Delete word')}}
-    {{useHotkey (array 'C' 'I' 'W') (fn this.runCommand 'Change inner word')}}
+    {{useHotkey
+      (array 'Shift+G')
+      (fn this.runCommand 'Go to bottom')
+      meta=(hash name='Go to bottom')
+    }}
+    {{useHotkey
+      (array 'D' 'D')
+      (fn this.runCommand 'Delete line')
+      meta=(hash name='Delete line')
+    }}
+    {{useHotkey
+      (array 'Y' 'Y')
+      (fn this.runCommand 'Yank line')
+      meta=(hash name='Yank line')
+    }}
+    {{useHotkey
+      (array 'D' 'W')
+      (fn this.runCommand 'Delete word')
+      meta=(hash name='Delete word')
+    }}
+    {{useHotkey
+      (array 'C' 'I' 'W')
+      (fn this.runCommand 'Change inner word')
+      meta=(hash name='Change inner word')
+    }}
 
     {{! Sequences only: allow 1.5 seconds between steps instead of the
         default 1 second. A longer gap clears the progress, and the next
@@ -67,6 +97,7 @@ export default class App extends Component {
     {{useHotkey
       (array 'ArrowUp' 'ArrowUp' 'ArrowDown' 'ArrowDown')
       this.countKonami
+      meta=(hash name='Konami code')
       timeout=1500
     }}
 
@@ -77,24 +108,34 @@ export default class App extends Component {
     {{useHotkey
       (array 'H' 'E' 'L' 'L' 'O')
       this.countHello
+      meta=(hash name='Hello')
       enabled=this.helloEnabled
     }}
 
     {{! A 5 second timeout leaves time to click Reset progress between the
         two presses of Z. }}
-    {{useHotkey (array 'Z' 'Z') this.countSave timeout=5000}}
+    {{useHotkey
+      (array 'Z' 'Z')
+      this.countSave
+      meta=(hash name='Save and quit')
+      timeout=5000
+    }}
 
     {{! By default, a sequence whose first step types a character, such as
         G G, doesn't advance while focus is in a text field. A sequence that
         starts with F2 still fires there, and the R that finishes it doesn't
         type into the field. }}
-    {{useHotkey (array 'F2' 'R') this.countRename}}
+    {{useHotkey (array 'F2' 'R') this.countRename meta=(hash name='Rename')}}
 
     {{! Each step is a chord. Shift can stay held between steps, and a Shift
         press on its own doesn't reset progress. [KeyR] and [KeyT] name
         physical keys, so the sequence fires on those positions on any
         layout. }}
-    {{useHotkey (array 'Shift+[KeyR]' 'Shift+[KeyT]') this.countRunTests}}
+    {{useHotkey
+      (array 'Shift+[KeyR]' 'Shift+[KeyT]')
+      this.countRunTests
+      meta=(hash name='Run tests')
+    }}
 
     <div class='app'>
       <header>
@@ -190,6 +231,25 @@ export default class App extends Component {
             Reset progress
           </button>
           <p role='status'>Pending: {{this.pendingKeys}}, Save and quit: {{this.saveCount}}</p>
+        </section>
+
+        <section class='demo-section'>
+          <h2>Show what to press next</h2>
+          <p>
+            Press
+            <kbd>{{this.formatForDisplay 'G'}}</kbd>,
+            <kbd>{{this.formatForDisplay 'D'}}</kbd>, or
+            <kbd>{{this.formatForDisplay 'C'}}</kbd>, then pause. The list
+            shows the shortcuts that can follow, until the sequence times out.
+          </p>
+          <ul aria-label='Next keys'>
+            {{#each this.nextKeys.hotkeys key='id' as |hint|}}
+              <li>
+                <kbd>{{this.formatForDisplay hint.hotkey}}</kbd>
+                {{hint.options.meta.name}}
+              </li>
+            {{/each}}
+          </ul>
         </section>
 
         <section class='demo-section'>

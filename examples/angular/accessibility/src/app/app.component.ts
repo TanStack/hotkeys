@@ -1,13 +1,14 @@
-import { Component, inject, model, signal, viewChild } from '@angular/core'
+import { Component, signal, viewChild } from '@angular/core'
 import {
   injectFormatForAria,
   injectFormatForDisplay,
   injectHotkey,
   injectHotkeyHint,
-  injectHotkeyScopesState,
-  provideHotkeys,
+  injectHotkeyHintMode,
+  injectSuspendCharacterKeys,
 } from '@tanstack/angular-hotkeys'
 import type { ElementRef } from '@angular/core'
+import type { HotkeyHintMode } from '@tanstack/angular-hotkeys'
 
 @Component({
   selector: 'app-announce',
@@ -79,8 +80,8 @@ export class AnnounceSection {
         <input
           #checkbox
           type="checkbox"
-          [checked]="singleKeyShortcuts()"
-          (change)="singleKeyShortcuts.set(checkbox.checked)"
+          [checked]="!suspended()"
+          (change)="suspended.set(!checkbox.checked)"
         />
         Single-key shortcuts
       </label>
@@ -110,22 +111,22 @@ export class AnnounceSection {
         </div>
       </div>
       <p role="status">
-        Character keys {{ scopes().characterKeysSuspended ? 'off' : 'on' }}.
-        Likes: {{ likes() }}. Bookmarks: {{ bookmarks() }}
+        Character keys {{ suspended() ? 'off' : 'on' }}. Likes: {{ likes() }}.
+        Bookmarks: {{ bookmarks() }}
       </p>
     </section>
   `,
 })
 export class CharacterKeysSection {
-  // The user's setting, bound two-way to the root component, whose provider
-  // reads it.
-  readonly singleKeyShortcuts = model.required<boolean>()
   readonly formatForAria = injectFormatForAria()
   readonly formatForDisplay = injectFormatForDisplay()
-  // `characterKeysSuspended` is true while any provider suspends character
-  // keys. Use it to show whether single-key shortcuts work right now, and
-  // bind the checkbox to the setting.
-  readonly scopes = injectHotkeyScopesState()
+  // While character keys are suspended, document-level shortcuts made only of
+  // keys that type a character, such as `L` or `['G', 'I']`, stop firing across
+  // the whole app. Shortcuts with Control, Alt, or Meta, keys that type
+  // nothing, such as Escape, and hotkeys with an element `target` keep working.
+  // To save the setting, pass `suspendCharacterKeys` and
+  // `onSuspendCharacterKeysChange` to `provideHotkeys`.
+  readonly suspended = injectSuspendCharacterKeys()
   readonly likes = signal(0)
   readonly bookmarks = signal(0)
 
@@ -183,37 +184,86 @@ export class TargetSection {
   standalone: true,
   template: `
     <section class="demo-section">
-      <h2>Show hints while a modifier is held</h2>
+      <h2>Show hints when they help</h2>
       <p>
-        Hold <kbd>{{ formatForDisplay('Alt') }}</kbd> to show the shortcut on
-        the button. The <code>aria-keyshortcuts</code> attribute stays set
-        either way.
+        Hold <kbd>{{ formatForDisplay('Alt') }}</kbd>, or press
+        <kbd>{{ formatForDisplay('G') }}</kbd> and pause, to show the shortcuts
+        on the buttons. The <code>aria-keyshortcuts</code> attribute doesn't
+        change with the hint.
       </p>
-      <button
-        (click)="archived.set(archived() + 1)"
-        [attr.aria-keyshortcuts]="formatForAria('Alt+[KeyA]')"
-      >
-        Archive
-        @if (showHint()) {
-          <kbd>{{ formatForDisplay('Alt+[KeyA]') }}</kbd>
-        }
-      </button>
-      <p role="status">Archived: {{ archived() }}</p>
+      <label>
+        Show hints
+        <select
+          #select
+          [value]="hintMode()"
+          (change)="setHintMode(select.value)"
+        >
+          <option value="off">Never</option>
+          <option value="matching">While I use a shortcut</option>
+          <option value="active">Always, for shortcuts that work now</option>
+          <option value="all">Always, for every shortcut</option>
+        </select>
+      </label>
+      <div class="button-row">
+        <button
+          (click)="archived.set(archived() + 1)"
+          [attr.aria-keyshortcuts]="formatForAria('Alt+[KeyA]')"
+        >
+          Archive
+          @if (showArchiveHint()) {
+            <kbd>{{ formatForDisplay('Alt+[KeyA]') }}</kbd>
+          }
+        </button>
+        <button
+          [disabled]="archived() === 0"
+          (click)="archived.set(archived() - 1)"
+          [attr.aria-keyshortcuts]="formatForAria('Alt+[KeyR]')"
+        >
+          Restore
+          @if (showRestoreHint()) {
+            <kbd>{{ formatForDisplay('Alt+[KeyR]') }}</kbd>
+          }
+        </button>
+        <button (click)="opened.set(opened() + 1)">
+          Open archive
+          @if (showOpenHint()) {
+            <kbd>{{ formatForDisplay(['G', 'A']) }}</kbd>
+          }
+        </button>
+      </div>
+      <p role="status">Archived: {{ archived() }}. Opened: {{ opened() }}</p>
     </section>
   `,
 })
 export class HintSection {
   readonly formatForAria = injectFormatForAria()
   readonly formatForDisplay = injectFormatForDisplay()
-  // True while the user holds Alt, the modifier of an active Alt+A hotkey.
-  // It only reports state and registers nothing.
-  readonly showHint = injectHotkeyHint('Alt+[KeyA]')
+  // True while the user holds Alt, the modifier of an active Alt+A hotkey. A
+  // hint only reports state and registers nothing.
+  readonly showArchiveHint = injectHotkeyHint('Alt+[KeyA]')
+  readonly showRestoreHint = injectHotkeyHint('Alt+[KeyR]')
+  // True once the user presses G and pauses, until the sequence times out.
+  readonly showOpenHint = injectHotkeyHint(['G', 'A'])
+  // Applies to every hint in the app. To save the setting, pass
+  // `hotkeyHintMode` and `onHotkeyHintModeChange` to `provideHotkeys`.
+  readonly hintMode = injectHotkeyHintMode()
   readonly archived = signal(0)
+  readonly opened = signal(0)
 
   constructor() {
-    // The physical code `[KeyA]` matches the key, because Alt+A types å on
-    // macOS.
+    // The physical codes `[KeyA]` and `[KeyR]` match the keys, because Alt+A
+    // and Alt+R type other characters on macOS.
     injectHotkey('Alt+[KeyA]', () => this.archived.update((n) => n + 1))
+    injectHotkey(
+      'Alt+[KeyR]',
+      () => this.archived.update((n) => n - 1),
+      () => ({ enabled: this.archived() > 0 }),
+    )
+    injectHotkey(['G', 'A'], () => this.opened.update((n) => n + 1))
+  }
+
+  setHintMode(mode: string) {
+    this.hintMode.set(mode as HotkeyHintMode)
   }
 }
 
@@ -335,17 +385,6 @@ export class DialogSection {
     RightToLeftSection,
     TargetSection,
   ],
-  // While `suspendCharacterKeys` returns true, document-level shortcuts made
-  // only of keys that type a character, such as `L` or `['G', 'I']`, stop
-  // firing across the whole app. Shortcuts with Control, Alt, or Meta, keys
-  // that type nothing, such as Escape, and hotkeys with an element `target`
-  // keep working. The getter runs in this component's injector, so it can
-  // read the component's setting.
-  providers: [
-    provideHotkeys({
-      suspendCharacterKeys: () => !inject(AppComponent).singleKeyShortcuts(),
-    }),
-  ],
   template: `
     <div class="app">
       <header>
@@ -358,7 +397,7 @@ export class DialogSection {
 
       <main>
         <app-announce />
-        <app-character-keys [(singleKeyShortcuts)]="singleKeyShortcuts" />
+        <app-character-keys />
         <app-target />
         <app-hint />
         <app-right-to-left />
@@ -367,7 +406,4 @@ export class DialogSection {
     </div>
   `,
 })
-export class AppComponent {
-  // The user's setting. A real app would save it with the user's preferences.
-  readonly singleKeyShortcuts = signal(true)
-}
+export class AppComponent {}

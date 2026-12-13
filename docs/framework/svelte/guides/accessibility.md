@@ -65,23 +65,53 @@ Every character-key shortcut in your app must satisfy at least one of three opti
 
 ### Turn them off
 
-Expose a user preference (such as **Single-key shortcuts**) and pass `suspendCharacterKeys` to your root `HotkeysProvider`:
+Give users a setting, such as **Single-key shortcuts**, with `getSuspendCharacterKeys`. It returns an object with a reactive `value`:
+
+```svelte
+<script lang="ts">
+  import { getSuspendCharacterKeys } from '@tanstack/svelte-hotkeys'
+
+  const suspended = getSuspendCharacterKeys()
+</script>
+
+<label>
+  <input
+    type="checkbox"
+    checked={!suspended.value}
+    onchange={(event) => (suspended.value = !event.currentTarget.checked)}
+  />
+  Single-key shortcuts
+</label>
+```
+
+While character keys are suspended, document-level character-key shortcuts pause across the app and report `'suspended'` in cheat sheets (the same status as an inactive scope). Outside Svelte, call `getHotkeyManager().setSuspendCharacterKeys(true)`.
+
+To keep the user's choice, pass the saved setting to your root `HotkeysProvider`:
 
 ```svelte
 <script lang="ts">
   import { HotkeysProvider } from '@tanstack/svelte-hotkeys'
 
-  let { settings, children } = $props()
+  let { settings, saveSettings, children } = $props()
 </script>
 
-<HotkeysProvider suspendCharacterKeys={!settings.characterKeyShortcuts}>
+<HotkeysProvider
+  suspendCharacterKeys={!settings.characterKeyShortcuts}
+  onSuspendCharacterKeysChange={(suspended) =>
+    saveSettings({ characterKeyShortcuts: !suspended })}
+>
   {@render children()}
 </HotkeysProvider>
 ```
 
-While `suspendCharacterKeys` is `true`, document-level character-key shortcuts pause across the app and report `'suspended'` in cheat sheets (the same status as an inactive scope). Suspensions are reference-counted across mounted providers and stay active even if a provider sets `enabled={false}`. Outside Svelte, call `getHotkeyManager().suspendCharacterKeys()`, which returns a resume function.
+These rules decide which value applies:
 
-Bind your settings toggle to the user's saved preference, and read `getHotkeyScopesState().state.characterKeysSuspended` if you need to display whether character shortcuts are currently paused. Also avoid setting `preventDefault: 'always'` on character-key shortcuts that users can turn off, or they will continue swallowing keys while suspended.
+- **The last write wins.** `suspendCharacterKeys` applies when the provider mounts and whenever its value changes. A change from `value` or `setSuspendCharacterKeys` stays until `suspendCharacterKeys` changes again.
+- **`onSuspendCharacterKeysChange` runs only for changes made with `value` or `setSuspendCharacterKeys`**, so it is the place to save the user's choice.
+- **Leaving `suspendCharacterKeys` out changes nothing.** When a provider that sets it unmounts, the value from before applies again.
+- **Set the app's value on the root provider.** The setting is app-wide even when a nested provider sets it, so a provider that mounts later, such as a dialog's, overrides the root until it unmounts. `false` overrides too, so leave the value out of providers that don't set it.
+
+Avoid setting `preventDefault: 'always'` on character-key shortcuts that users can turn off, or they will continue swallowing keys while suspended.
 
 These shortcuts keep working while character keys are suspended:
 
@@ -104,7 +134,7 @@ If a single-key shortcut only makes sense inside one widget (such as `J` and `K`
 
 ## Discoverability, RTL, and assistive-technology keys
 
-- **Make shortcuts discoverable:** list shortcuts in a [cheat sheet](./cheat-sheet-ui-helpers) and optionally reveal [modifier hints](./hotkey-hints) on demand.
+- **Make shortcuts discoverable:** list shortcuts in a [cheat sheet](./cheat-sheet-ui-helpers) and reveal [hints](./hotkey-hints) while the user holds a modifier or is partway through a sequence. A setting that [always shows hints](./hotkey-hints#always-show-hints-or-turn-them-off) helps people who cannot hold a key down or who forget shortcuts.
 - **Right-to-left pages:** add `dir="ltr"` to visible `<kbd>` labels (or `isolate: true` for inline strings) so keys do not reverse on RTL pages (see [Formatting & Display](./formatting-display#keep-labels-in-order-on-right-to-left-pages)). `aria-keyshortcuts` is never visually rendered, so pass its value unchanged.
 - **Leave screen reader browse-mode keys alone:** screen readers use single letters in browse mode (for example, NVDA jumps by heading with `H` and by link with `K`) before the page sees them. Prefer `Mod` chords for app-wide actions, keep single-key shortcuts opt-in or widget-scoped, and avoid browser-reserved chords like `Mod+L` or `Mod+W`.
 

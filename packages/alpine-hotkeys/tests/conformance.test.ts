@@ -7,6 +7,7 @@ import { vitestRunner } from '@tanstack/hotkeys-test-utils/conformance/vitest'
 import Alpine from 'alpinejs'
 import { createHotkeyRecorder, createHotkeysScope } from '../src'
 import type {
+  HotkeyHintMode,
   IndividualKey,
   LockKey,
   RegisterableHotkey,
@@ -53,6 +54,7 @@ function defaultsFor(
   return {
     platform: provider.platform,
     hotkey: provider.hotkey,
+    hotkeyHint: provider.hotkeyHint,
     formatForDisplay: provider.formatForDisplay,
   }
 }
@@ -244,22 +246,42 @@ const harness: ConformanceHarness = {
   },
 
   async mountHint(initial) {
-    const { hotkeys, unmount } = owner()
+    const { hotkeys, unmount } = owner(() => defaultsFor(initial.provider))
     let hotkey = initial.hotkey
     const version = Alpine.reactive({ value: 0 })
     const hint = hotkeys.createHotkeyHint(() => {
       void version.value
       return hotkey
     }, initial.options)
+    const hints = hotkeys.createHotkeyHints(initial.options)
+    const mode = hotkeys.createHotkeyHintMode()
+    const suspended = hotkeys.createSuspendCharacterKeys()
+    // Rendered the way an x-text binding would be.
+    const output = { hint: '', hints: '', mode: '', suspended: '' }
+    const stop = Alpine.effect(() => {
+      output.hint = String(hint.value)
+      output.hints = JSON.stringify(hints.hotkeys.map((item) => item.hotkey))
+      output.mode = mode.value
+      output.suspended = String(suspended.value)
+    })
     await settle()
     return {
-      value: () => hint.value,
+      value: () => output.hint === 'true',
+      hints: () => JSON.parse(output.hints),
+      mode: () => output.mode as HotkeyHintMode,
+      setMode: (next) => settle(() => (mode.value = next)),
+      suspended: () => output.suspended === 'true',
+      setSuspended: (next) => settle(() => (suspended.value = next)),
       setHotkey: (next) =>
         settle(() => {
           hotkey = next
           version.value++
         }),
-      unmount,
+      setProvider: () => {},
+      unmount: async () => {
+        Alpine.release(stop)
+        await unmount()
+      },
     }
   },
 

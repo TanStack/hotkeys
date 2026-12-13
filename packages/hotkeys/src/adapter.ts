@@ -2,6 +2,7 @@
 // bundles each entry on its own, and a relative import would give this entry
 // a second HotkeyManager and app hotkeys factory.
 import {
+  areHotkeysEqual,
   formatForDisplay,
   formatHotkey,
   getAppHotkeyRegistrationOptions,
@@ -16,6 +17,7 @@ import {
   resolveHotkeys,
   toHotkeyRegistrationView,
 } from '@tanstack/hotkeys'
+import { targetHasFocus } from './_event-target'
 import { definedOptions } from './_registration'
 // Stateless apart from a once-only dev warning, so a copy per entry is fine.
 import { warnServerPlatform } from './_server'
@@ -30,7 +32,11 @@ import type {
   FormatDisplayOptions,
   formatForAria,
 } from './format'
-import type { HeldModifierOptions } from './hint'
+import type {
+  HotkeyHintMode,
+  HotkeyHintOptions,
+  HotkeyHintState,
+} from './hint-store'
 import type {
   ActivateHotkeyScopeOptions,
   HotkeyChordOptions,
@@ -500,19 +506,41 @@ export interface HotkeysProviderScopeProps {
    */
   enabled?: boolean
   /**
-   * While mounted, suspend document-level character key shortcuts across the
-   * app, including hotkeys such as `K`, `?`, `Shift+K`, `Space`, or
-   * `['G', 'H']` that use only keys that type a character. Wire this option to
-   * a user setting so people who use speech input or press keys by accident
-   * can turn single-key shortcuts off for WCAG 2.1.4 (Character Key
-   * Shortcuts). Hotkeys with `Control`, `Alt`, or `Meta`, non-character keys
-   * such as `Escape` or `F1`, and hotkeys targeted at an element other than
-   * the body keep working. This option applies even when the provider sets
-   * `enabled` to `false`, and to every hotkey in the app, not only those under
-   * the provider. See
-   * `HotkeyManager.suspendCharacterKeys`. Defaults to `false`.
+   * When hints show, for every hint in the app: `'off'`, `'matching'`,
+   * `'active'`, or `'all'`. See `HotkeyHintMode`. Applies on mount and when
+   * the value changes, over earlier writes from `setHotkeyHintMode` or another
+   * provider. Unmounting the provider withdraws its value. Without it, the
+   * provider leaves the mode alone.
+   */
+  hotkeyHintMode?: HotkeyHintMode
+  /**
+   * Called with the new mode after `setHotkeyHintMode`, or the adapter's own
+   * setter, changes it. Not called when a provider's `hotkeyHintMode` applies.
+   */
+  onHotkeyHintModeChange?: (mode: HotkeyHintMode) => void
+  /**
+   * Suspend document-level character key shortcuts across the app, including
+   * hotkeys such as `K`, `?`, `Shift+K`, `Space`, or `['G', 'H']` that use only
+   * keys that type a character. Wire this option to a user setting so people
+   * who use speech input or press keys by accident can turn single-key
+   * shortcuts off for WCAG 2.1.4 (Character Key Shortcuts). Hotkeys with
+   * `Control`, `Alt`, or `Meta`, non-character keys such as `Escape` or `F1`,
+   * and hotkeys targeted at an element other than the body keep working. This
+   * option applies even when the provider sets `enabled` to `false`, and to
+   * every hotkey in the app, not only those under the provider.
+   *
+   * Applies on mount and when the value changes, over earlier writes from
+   * `HotkeyManager.setSuspendCharacterKeys` or another provider. Unmounting
+   * the provider withdraws its value. Without it, the provider leaves the
+   * setting alone.
    */
   suspendCharacterKeys?: boolean
+  /**
+   * Called with the new value after `HotkeyManager.setSuspendCharacterKeys`,
+   * or the adapter's own setter, changes it. Not called when a provider's
+   * `suspendCharacterKeys` applies.
+   */
+  onSuspendCharacterKeysChange?: (suspended: boolean) => void
 }
 
 /**
@@ -548,6 +576,7 @@ export interface HotkeysDefaultOptions<
   keyboardLayout?: boolean
   hotkey?: THotkeyOptions
   hotkeyRecorder?: TRecorderOptions
+  hotkeyHint?: HotkeyHintOptions
   formatForDisplay?: FormatDisplayDefaults
 }
 
@@ -564,7 +593,8 @@ export interface HotkeysContextValue<TDefaults> {
  * Merges a provider's default options over its parent's. A provider with a
  * `scope` sets `hotkey.scope`, so hotkeys registered inside it use that scope.
  * A provider's `platform` is inherited, and is the default platform for its
- * hotkeys and recorders; `hotkey.platform` and `hotkeyRecorder.platform` win.
+ * hotkeys, recorders, and hints; `hotkey.platform`, `hotkeyRecorder.platform`,
+ * and `hotkeyHint.platform` win.
  * `keyboardLayout` is inherited too, and `formatForDisplay` options merge one
  * by one.
  */
@@ -593,6 +623,12 @@ export function mergeHotkeysProviderDefaults<
       parent?.hotkeyRecorder,
       ownPlatform,
       own?.hotkeyRecorder,
+    ),
+    hotkeyHint: definedOptions(
+      parentPlatform,
+      parent?.hotkeyHint,
+      ownPlatform,
+      own?.hotkeyHint,
     ),
     formatForDisplay: definedOptions(
       parent?.formatForDisplay,
@@ -707,6 +743,16 @@ export function bindCustomHotkeyActions(
   }
 }
 
+/**
+ * `HotkeyManager.setSuspendCharacterKeys` as a function that keeps its
+ * identity, for the setter of an adapter's hook.
+ */
+export function setSuspendCharacterKeys(
+  suspended: boolean | ((current: boolean) => boolean),
+): void {
+  getHotkeyManager().setSuspendCharacterKeys(suspended)
+}
+
 /** Views of every registration, chords and sequences, for registration lists. */
 export function getHotkeyRegistrationViews(
   registrations: ReadonlyMap<string, HotkeyRegistration> = getHotkeyManager()
@@ -716,56 +762,94 @@ export function getHotkeyRegistrationViews(
 }
 
 /**
- * Whether a hotkey's hint shows: its modifiers are held and a registration
- * that can fire exists. App hotkeys resolve through `appHotkeysStore`.
- * Adapters read the held keys and registrations reactively, then call this.
+ * Whether a hotkey's hint shows, from the state of `getHotkeyHintStore`: its
+ * modifiers are held or its sequence has started, and it can fire. The hint
+ * mode can drop either condition. App hotkeys resolve through
+ * `appHotkeysStore`. Adapters read the hint store and registrations
+ * reactively, then call this.
  */
 export function isHotkeyHintVisible(
   hotkey: RegisterableHotkey | AppHotkey | null | undefined,
-  heldKeys: ReadonlyArray<string>,
-  options: HeldModifierOptions = {},
+  state: HotkeyHintState,
+  options: HotkeyHintOptions = {},
   appHotkeysStore?: AppHotkeysStore | null,
 ): boolean {
-  const resolved = isAppHotkey(hotkey)
-    ? resolveAppHotkey(hotkey, appHotkeysStore).hotkey
-    : hotkey
+  const { mode } = state
+  if (mode === 'off') return false
+  const shown = resolveHintedHotkey(hotkey, options, appHotkeysStore)
+  if (!shown) return false
+  const appHotkey = isAppHotkey(hotkey) ? hotkey : undefined
+  const manager = getHotkeyManager()
+  const isHinted = (registration: HotkeyRegistration | undefined) =>
+    !!registration &&
+    (!appHotkey || registration.options.appHotkeyId === appHotkey.id) &&
+    areHotkeysEqual(registration.hotkey, shown, registration.options.platform)
+  if (mode === 'all') {
+    return [...manager.registrations.state.values()].some(isHinted)
+  }
   return (
-    matchesHeldModifiers(resolved, heldKeys, options) &&
-    canHintedHotkeyFire(hotkey, options, appHotkeysStore)
+    (mode === 'active' ||
+      matchesHeldModifiers(shown, state.heldKeys, options) ||
+      state.startedSequences.some((id) =>
+        isHinted(manager.registrations.state.get(id)),
+      )) &&
+    manager.hasActiveRegistration(shown, appHotkey)
   )
 }
 
 /**
- * Whether the hotkey that a hint belongs to can fire: the hotkey its label
- * shows, not just an alternate of it. For an app hotkey, one of its own
- * registrations must have it. Adapters that read registrations and held keys
- * apart select on this, so a hint follows its hotkey when an alternate stays
- * registered.
+ * Views of the registrations whose hints show, from the state of
+ * `getHotkeyHintStore`, in registration order. Leaves out alternates, so each
+ * action appears once. Each registration resolves `Mod` on its own platform.
+ * Returns the same empty array while no hint shows, so a key press that shows
+ * none doesn't render again.
  */
-export function canHintedHotkeyFire(
+export function getVisibleHotkeyHints(
+  state: HotkeyHintState,
+  options: Pick<HotkeyHintOptions, 'exact'> = {},
+): Array<HotkeyRegistrationView> {
+  const { mode, heldKeys, startedSequences } = state
+  if (mode === 'off') return NO_HINTS
+  const visible = getHotkeyRegistrationViews().filter(
+    (view) =>
+      view.alternateOf === undefined &&
+      (mode === 'all' ||
+        (view.status === 'active' &&
+          (mode === 'active' ||
+            startedSequences.includes(view.id) ||
+            matchesHeldModifiers(view.hotkey, heldKeys, {
+              exact: options.exact,
+              platform: view.options.platform,
+            })) &&
+          targetHasFocus(view.target))),
+  )
+  return visible.length ? visible : NO_HINTS
+}
+
+const NO_HINTS: Array<HotkeyRegistrationView> = []
+
+/**
+ * The hotkey that a hint's label shows, not an alternate of it. `Mod` is
+ * spelled out for the hint's platform, because a registration made for another
+ * platform would read `Mod` as its own modifier.
+ */
+function resolveHintedHotkey(
   hotkey: RegisterableHotkey | AppHotkey | null | undefined,
-  options: Pick<HeldModifierOptions, 'platform'> = {},
-  appHotkeysStore?: AppHotkeysStore | null,
-): boolean {
+  options: HotkeyHintOptions,
+  appHotkeysStore: AppHotkeysStore | null | undefined,
+): RegisterableHotkeyChord | RegisterableHotkeySequence | undefined {
   const resolved = isAppHotkey(hotkey)
     ? resolveAppHotkey(hotkey, appHotkeysStore).hotkey
     : hotkey
   const shown = resolveHotkeys(resolved, options.platform)[0]
-  if (shown === undefined) return false
-  let explicit: RegisterableHotkey
+  if (shown === undefined) return undefined
   try {
-    // With `Mod` spelled out for the hint's platform. A registration made
-    // for another platform would read `Mod` as its own modifier.
-    explicit = formatHotkey(
-      parseHotkey(shown, options.platform),
-    ) as RegisterableHotkey
+    return formatHotkey(parseHotkey(shown, options.platform)) as
+      | RegisterableHotkeyChord
+      | RegisterableHotkeySequence
   } catch {
-    return false
+    return undefined
   }
-  return getHotkeyManager().hasActiveRegistration(
-    explicit,
-    isAppHotkey(hotkey) ? hotkey : undefined,
-  )
 }
 
 /** The options a formatter takes from its adapter: a platform and a layout. */

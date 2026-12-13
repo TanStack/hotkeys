@@ -21,7 +21,7 @@ it('tracks relevant modifiers, reactive inputs, and disconnect without unrelated
     updateComplete: Promise.resolve(true),
   }
   let binding: Hotkey = 'Alt+[KeyS]'
-  const hint = new HotkeyHintController(host, () => binding)
+  const hint = new HotkeyHintController(host, () => binding, { delay: 0 })
   hint.hostConnected()
   // Connecting renders once, so a hint that changed while disconnected shows.
   expect(host.requestUpdate).toHaveBeenCalledOnce()

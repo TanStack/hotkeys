@@ -11,13 +11,17 @@ import RegistrationsView from './conformance/RegistrationsView.svelte'
 import Wrap from './conformance/Wrap.svelte'
 import { cell } from './conformance/cell.svelte'
 import type {
+  HotkeyHintMode,
   HotkeyRegistrationView,
   IndividualKey,
   LockKey,
   formatForAria,
   formatForDisplay,
 } from '@tanstack/hotkeys'
-import type { ConformanceHarness } from '@tanstack/hotkeys-test-utils/conformance'
+import type {
+  ConformanceHarness,
+  HintHandle,
+} from '@tanstack/hotkeys-test-utils/conformance'
 import type { Component } from 'svelte'
 import type { SvelteHotkeyRecorder } from '../src/createHotkeyRecorder.svelte'
 
@@ -149,20 +153,37 @@ const harness: ConformanceHarness = {
     }
   },
 
-  mountHint({ hotkey, options }) {
-    const current = cell(hotkey)
-    const view = render(Hint, {
-      get hotkey() {
-        return current.value
+  mountHint(initial) {
+    const spec = cell(initial)
+    let settings!: Pick<HintHandle, 'setMode' | 'setSuspended'>
+    const view = render(Wrap, {
+      get provider() {
+        return spec.value.provider
       },
-      options,
+      view: Hint,
+      props: {
+        get hotkey() {
+          return spec.value.hotkey
+        },
+        options: initial.options,
+        ready: (value: typeof settings) => (settings = value),
+      },
     })
+    const run = (change: () => void) => {
+      change()
+      flushSync()
+    }
     return {
       value: () => view.text('hint') === 'true',
-      setHotkey(next) {
-        current.value = next
-        flushSync()
-      },
+      hints: () => JSON.parse(view.text('hints')),
+      mode: () => view.text('mode') as HotkeyHintMode,
+      setMode: (mode) => run(() => settings.setMode(mode)),
+      suspended: () => view.text('suspended') === 'true',
+      setSuspended: (next) => run(() => settings.setSuspended(next)),
+      setHotkey: (hotkey) =>
+        run(() => (spec.value = { ...spec.value, hotkey })),
+      setProvider: (provider) =>
+        run(() => (spec.value = { ...spec.value, provider })),
       unmount: view.unmount,
     }
   },

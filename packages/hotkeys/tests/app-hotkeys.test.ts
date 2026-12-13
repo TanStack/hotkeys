@@ -457,10 +457,10 @@ describe('adapter helpers', () => {
     close()
     manager.register('K', () => {}, { platform: 'mac' })
     expect(formatForAria('K')).toBe('K')
-    const resume = manager.suspendCharacterKeys()
+    manager.setSuspendCharacterKeys(true)
     expect(formatForAria('K')).toBe(undefined)
     expect(formatForAria('Mod+K')).toBe('Meta+K')
-    resume()
+    manager.setSuspendCharacterKeys(false)
     // A hotkey on an element counts whether or not it has focus.
     const element = document.createElement('div')
     document.body.append(element)

@@ -21,7 +21,7 @@ function createFormatForDisplay(
 };
 ```
 
-Defined in: [adapter.ts:852](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L852)
+Defined in: [adapter.ts:936](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L936)
 
 A `formatForDisplay` that uses a provider's platform, keyboard layout, and
 `formatForDisplay` defaults when the call doesn't pass them. Options passed

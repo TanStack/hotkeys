@@ -44,6 +44,8 @@ title: "@tanstack/react-hotkeys"
 - [useHeldKeys](functions/useHeldKeys.md)
 - [useHotkey](functions/useHotkey.md)
 - [useHotkeyHint](functions/useHotkeyHint.md)
+- [useHotkeyHintMode](functions/useHotkeyHintMode.md)
+- [useHotkeyHints](functions/useHotkeyHints.md)
 - [useHotkeyRecorder](functions/useHotkeyRecorder.md)
 - [useHotkeyRegistrations](functions/useHotkeyRegistrations.md)
 - [useHotkeys](functions/useHotkeys.md)
@@ -52,3 +54,4 @@ title: "@tanstack/react-hotkeys"
 - [useKeyboardLayout](functions/useKeyboardLayout.md)
 - [useKeyHold](functions/useKeyHold.md)
 - [useKeyLockState](functions/useKeyLockState.md)
+- [useSuspendCharacterKeys](functions/useSuspendCharacterKeys.md)

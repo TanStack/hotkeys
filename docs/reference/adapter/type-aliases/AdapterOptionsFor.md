@@ -9,7 +9,7 @@ title: AdapterOptionsFor
 type AdapterOptionsFor<T, TTarget> = [PlatformHotkeyEntries<T>] extends [never] ? AdapterCommonOptions<TTarget> : PlatformHotkeyEntries<T> extends infer TEntry ? TEntry extends readonly [unknown] ? AdapterChordOptions<TTarget> : TEntry extends ReadonlyArray<unknown> ? AdapterSequenceOptions<TTarget> : AdapterChordOptions<TTarget> : never;
 ```
 
-Defined in: [adapter.ts:230](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L230)
+Defined in: [adapter.ts:236](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L236)
 
 Chord options for chords, sequence options for sequences.
 

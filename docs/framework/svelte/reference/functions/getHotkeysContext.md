@@ -11,7 +11,7 @@ function getHotkeysContext():
   | null;
 ```
 
-Defined in: [packages/svelte-hotkeys/src/HotkeysCtx.ts:179](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/HotkeysCtx.ts#L179)
+Defined in: [packages/svelte-hotkeys/src/HotkeysCtx.ts:195](https://github.com/TanStack/hotkeys/blob/main/packages/svelte-hotkeys/src/HotkeysCtx.ts#L195)
 
 Read the nearest context during component initialization. Returns `null` if unavailable.
 

@@ -4,11 +4,17 @@ import {
   HotkeyManager,
   KeyStateTracker,
   defineAppHotkeys,
+  setHotkeyHintMode,
 } from '@tanstack/hotkeys'
 import { act, cleanup, renderHook } from '@testing-library/react'
 import React from 'react'
 import { afterEach, expect, it, vi } from 'vitest'
-import { HotkeysProvider, useHotkey, useHotkeyHint } from '../src'
+import {
+  HotkeysProvider,
+  useHotkey,
+  useHotkeyHint,
+  useHotkeyHints,
+} from '../src'
 import type { ReactNode } from 'react'
 
 function key(
@@ -34,7 +40,7 @@ it('selects hint visibility without rerendering on unrelated keys and clears on 
     ({ binding }) => {
       renders()
       useHotkey(binding, () => {}, { platform: 'mac' })
-      return useHotkeyHint(binding, { platform: 'mac' })
+      return useHotkeyHint(binding, { platform: 'mac', delay: 0 })
     },
     {
       initialProps: {
@@ -58,6 +64,27 @@ it('selects hint visibility without rerendering on unrelated keys and clears on 
   })
   expect(result.current).toBe(false)
 })
+it('does not rerender for a shortcut pressed within the delay', () => {
+  const renders = vi.fn()
+  const { result } = renderHook(() => {
+    renders()
+    useHotkey('Mod+S', () => {}, { platform: 'mac' })
+    const hints = useHotkeyHints()
+    return { hint: useHotkeyHint('Mod+S', { platform: 'mac' }), hints }
+  })
+  const count = renders.mock.calls.length
+  const { hints } = result.current
+  key('keydown', 'Meta', 'MetaLeft', { metaKey: true })
+  key('keydown', 's', 'KeyS', { metaKey: true })
+  key('keyup', 's', 'KeyS', { metaKey: true })
+  key('keyup', 'Meta', 'MetaLeft')
+  expect(renders).toHaveBeenCalledTimes(count)
+  expect(result.current).toEqual({ hint: false, hints: [] })
+  // The empty list keeps its identity when the component does render.
+  act(() => setHotkeyHintMode('off'))
+  expect(result.current.hints).toBe(hints)
+  act(() => setHotkeyHintMode('matching'))
+})
 it('hides hints for hotkeys that cannot fire', () => {
   const appHotkeys = defineAppHotkeys({
     'doc.edit': { hotkey: 'Alt+E', scope: 'page' },
@@ -65,7 +92,12 @@ it('hides hints for hotkeys that cannot fire', () => {
     'doc.unused': { hotkey: 'Alt+U' },
   })
   const wrapper = ({ children }: { children: ReactNode }) => (
-    <HotkeysProvider appHotkeys={appHotkeys}>{children}</HotkeysProvider>
+    <HotkeysProvider
+      appHotkeys={appHotkeys}
+      defaultOptions={{ hotkeyHint: { delay: 0 } }}
+    >
+      {children}
+    </HotkeysProvider>
   )
   const { result, rerender } = renderHook(
     ({ enabled }) => {
@@ -124,7 +156,7 @@ it('shows hints for element hotkeys only while focus is inside the element', () 
   document.body.append(panel, outside)
   const { result } = renderHook(() => {
     useHotkey('Alt+P', () => {}, { target: panel })
-    return useHotkeyHint('Alt+P')
+    return useHotkeyHint('Alt+P', { delay: 0 })
   })
 
   outside.focus()

@@ -234,6 +234,18 @@ Wrap your cheat sheet dialog in an `exclusive` scope so pressing shortcuts while
 
 While the dialog is open, `getAppHotkeyList` still lists every shortcut (marking background ones as `'suspended'`). If you bind `?` to open your cheat sheet, remember WCAG 2.1.4 requires a way to turn off or remap single-key shortcuts (see [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts)).
 
+### Show every shortcut on the page
+
+While a cheat sheet is open, the page behind it can show its shortcuts too, next to the buttons they belong to. Set the [hint mode](./hotkey-hints#always-show-hints-or-turn-them-off) to `'all'` on the dialog's provider:
+
+```svelte
+<HotkeysProvider scope="cheat-sheet" exclusive hotkeyHintMode="all">
+  <CheatSheetDialog onClose={() => (isOpen = false)} />
+</HotkeysProvider>
+```
+
+`'all'` shows every `getHotkeyHint` on the page, including hotkeys that the exclusive scope suspends. When the dialog closes, the earlier mode applies again.
+
 ## Build a command palette with `trigger()`
 
 Every entry from `getHotkeyRegistrations().hotkeys` includes a `trigger()` method that runs its registered callback programmatically without a keypress. That lets you build a command palette directly from your mounted hotkeys:

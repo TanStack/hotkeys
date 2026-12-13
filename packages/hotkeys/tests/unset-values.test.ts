@@ -158,11 +158,13 @@ describe('undefined options keep their defaults', () => {
       {
         hotkey: { preventDefault: false },
         hotkeyRecorder: { ignoreInputs: false },
+        hotkeyHint: { delay: 0 },
         formatForDisplay: { useSymbols: false },
       },
       {
         hotkey: { preventDefault: undefined },
         hotkeyRecorder: { ignoreInputs: undefined },
+        hotkeyHint: { delay: undefined },
         formatForDisplay: { useSymbols: undefined },
       },
       undefined,
@@ -170,6 +172,7 @@ describe('undefined options keep their defaults', () => {
     expect(merged).toEqual({
       hotkey: { preventDefault: false },
       hotkeyRecorder: { ignoreInputs: false },
+      hotkeyHint: { delay: 0 },
       formatForDisplay: { useSymbols: false },
     })
   })

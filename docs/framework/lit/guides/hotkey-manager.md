@@ -124,14 +124,14 @@ See the [Scopes example](../examples/scopes) for nested, exclusive, and allowed 
 
 ### Suspend character-key shortcuts
 
-Call `manager.suspendCharacterKeys()` to pause document-level character-key shortcuts (`K`, `?`, `['G', 'H']`) until the returned resume function runs. Hotkeys with `Control`, `Alt`, or `Meta`, non-character keys like `Escape`, and element-targeted hotkeys keep working:
+Call `manager.setSuspendCharacterKeys(true)` to pause document-level character-key shortcuts (`K`, `?`, `['G', 'H']`), and pass `false` to turn them back on:
 
 ```ts
-const resume = manager.suspendCharacterKeys()
-resume()
+manager.setSuspendCharacterKeys(true)
+manager.setSuspendCharacterKeys(false)
 ```
 
-Suspensions are reference-counted like scope activations, and `manager.scopes.state.characterKeysSuspended` reports whether they are currently active. See [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts).
+Hotkeys with `Control`, `Alt`, or `Meta`, non-character keys like `Escape`, and element-targeted hotkeys keep working. The setting is app-wide, and the last call wins. Read it from `manager.scopes.state.characterKeysSuspended`. Inside Lit, use `SuspendCharacterKeysController` instead (see [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts)).
 
 ## Reset sequence progress
 

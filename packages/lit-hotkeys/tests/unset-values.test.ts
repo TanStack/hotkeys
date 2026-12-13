@@ -57,7 +57,7 @@ describe('nullish hotkeys', () => {
 
   it('the hint is false for no hotkey', () => {
     for (const hotkey of [undefined, null, () => undefined]) {
-      const hint = new HotkeyHintController(createHost(), hotkey)
+      const hint = new HotkeyHintController(createHost(), hotkey, { delay: 0 })
       hint.hostConnected()
       expect(hint.value).toBe(false)
       hint.hostDisconnected()

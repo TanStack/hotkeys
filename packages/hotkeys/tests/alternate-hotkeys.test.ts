@@ -16,18 +16,19 @@ import {
 } from '../src'
 import {
   announceLiveHotkeys,
-  canHintedHotkeyFire,
   createFormatter,
   createHotkeyBindings,
   getHotkeyRegistrationViews,
   isHotkeyHintVisible,
   prepareHotkeyDefinitions,
 } from '../src/adapter'
+import { holding } from './holding'
 import type {
   Hotkey,
   HotkeyCallbackContext,
   HotkeyChord,
   HotkeyChordCallbackContext,
+  HotkeyHintState,
   HotkeyPlatform,
   HotkeySequenceCallbackContext,
   PlatformHotkeys,
@@ -404,17 +405,17 @@ describe('formatting a hotkey with alternates', () => {
     const hotkey = { default: 'Shift+K', alternates: ['Mod+K'] } as const
     const options = { platform: 'windows' } as const
     manager.register(hotkey, () => {}, options)
-    expect(isHotkeyHintVisible(hotkey, ['Shift'], options)).toBe(true)
-    const resume = manager.suspendCharacterKeys()
-    expect(isHotkeyHintVisible(hotkey, ['Shift'], options)).toBe(false)
-    resume()
+    expect(isHotkeyHintVisible(hotkey, holding('Shift'), options)).toBe(true)
+    manager.setSuspendCharacterKeys(true)
+    expect(isHotkeyHintVisible(hotkey, holding('Shift'), options)).toBe(false)
+    manager.setSuspendCharacterKeys(false)
     // Only an alternate of it is registered.
     HotkeyManager.resetInstance()
     HotkeyManager.getInstance().register('/', () => {}, options)
     expect(
       isHotkeyHintVisible(
         { default: 'Mod+K', alternates: ['/'] },
-        ['Control'],
+        holding('Control'),
         options,
       ),
     ).toBe(false)
@@ -445,14 +446,14 @@ describe('formatting a hotkey with alternates', () => {
       conflictBehavior: 'allow',
     })
     expect(
-      isHotkeyHintVisible(declared.search, ['Shift'], options, store),
+      isHotkeyHintVisible(declared.search, holding('Shift'), options, store),
     ).toBe(true)
-    const resume = manager.suspendCharacterKeys()
+    manager.setSuspendCharacterKeys(true)
     // The app's `Shift+K` is suspended. The other one doesn't count for it.
     expect(
-      isHotkeyHintVisible(declared.search, ['Shift'], options, store),
+      isHotkeyHintVisible(declared.search, holding('Shift'), options, store),
     ).toBe(false)
-    resume()
+    manager.setSuspendCharacterKeys(false)
     bindings.destroy()
     input.remove()
   })
@@ -466,11 +467,14 @@ describe('formatting a hotkey with alternates', () => {
     } as const
     // Registered for Windows: F1 and Control+K. Nothing fires on Meta+K.
     manager.register(hotkey, () => {}, { platform: 'windows' })
-    expect(isHotkeyHintVisible(hotkey, ['Meta'], { platform: 'mac' })).toBe(
-      false,
+    expect(
+      isHotkeyHintVisible(hotkey, holding('Meta'), { platform: 'mac' }),
+    ).toBe(false)
+    const active: HotkeyHintState = { ...holding(), mode: 'active' }
+    expect(isHotkeyHintVisible(hotkey, active, { platform: 'mac' })).toBe(false)
+    expect(isHotkeyHintVisible(hotkey, active, { platform: 'windows' })).toBe(
+      true,
     )
-    expect(canHintedHotkeyFire(hotkey, { platform: 'mac' })).toBe(false)
-    expect(canHintedHotkeyFire(hotkey, { platform: 'windows' })).toBe(true)
   })
 
   it('skips an empty sequence', () => {

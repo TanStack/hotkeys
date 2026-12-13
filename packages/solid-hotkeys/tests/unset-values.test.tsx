@@ -25,7 +25,7 @@ it('a hotkey that becomes undefined or null unregisters, and a value registers a
   let hint: () => boolean = () => true
   const { unmount } = render(() => {
     createHotkey(shortcut, onRun)
-    hint = createHotkeyHint(shortcut)
+    hint = createHotkeyHint(shortcut, { delay: 0 })
     return null
   })
   expect(registrationCount()).toBe(1)

@@ -13,14 +13,18 @@ import {
   createHeldKeys,
   createHotkey,
   createHotkeyHint,
+  createHotkeyHintMode,
+  createHotkeyHints,
   createHotkeyRecorder,
   createHotkeyRegistrations,
   createHotkeys,
   createKeyHold,
   createKeyLockState,
+  createSuspendCharacterKeys,
 } from '../src'
 import type { JSX } from '@solidjs/web'
 import type {
+  HotkeyHintMode,
   HotkeyRegistrationView,
   IndividualKey,
   LockKey,
@@ -32,6 +36,7 @@ import type {
   ConformanceHarness,
   ConformanceHotkey,
   ConformanceProvider,
+  HintHandle,
   HotkeysSpec,
 } from '@tanstack/hotkeys-test-utils/conformance'
 import type { Accessor } from 'solid-js'
@@ -48,12 +53,16 @@ function withProvider(
       scope={provider()?.scope}
       enabled={provider()?.enabled}
       exclusive={provider()?.exclusive}
+      hotkeyHintMode={provider()?.hotkeyHintMode}
+      onHotkeyHintModeChange={provider()?.onHotkeyHintModeChange}
       suspendCharacterKeys={provider()?.suspendCharacterKeys}
+      onSuspendCharacterKeysChange={provider()?.onSuspendCharacterKeysChange}
       appHotkeys={provider()?.appHotkeys}
       customHotkeys={provider()?.customHotkeys as never}
       defaultOptions={{
         platform: provider()?.platform,
         hotkey: provider()?.hotkey,
+        hotkeyHint: provider()?.hotkeyHint,
         formatForDisplay: provider()?.formatForDisplay,
       }}
     >
@@ -219,13 +228,40 @@ const harness: ConformanceHarness = {
 
   mountHint(initial) {
     const [hotkey, setHotkey] = createSignal(initial.hotkey)
-    const view = render(() => {
+    const [provider, setProvider] = createSignal(initial.provider)
+    let settings!: Pick<HintHandle, 'setMode' | 'setSuspended'>
+    function Hint() {
       const hint = createHotkeyHint(hotkey, initial.options)
-      return <output data-testid="hint">{String(hint())}</output>
-    })
+      const hints = createHotkeyHints(initial.options)
+      const [mode, setMode] = createHotkeyHintMode()
+      const [suspended, setSuspended] = createSuspendCharacterKeys()
+      settings = { setMode, setSuspended }
+      return (
+        <div>
+          <output data-testid="hint">{String(hint())}</output>
+          <output data-testid="hints">
+            {JSON.stringify(hints().map((item) => item.hotkey))}
+          </output>
+          <output data-testid="mode">{mode()}</output>
+          <output data-testid="suspended">{String(suspended())}</output>
+        </div>
+      )
+    }
+    const view = render(() => withProvider(provider, () => <Hint />))
+    const text = (id: string) => view.getByTestId(id).textContent ?? ''
+    const settle = (change: () => unknown) => {
+      change()
+      flush()
+    }
     return {
-      value: () => view.getByTestId('hint').textContent === 'true',
-      setHotkey: (next) => void setHotkey(() => next),
+      value: () => text('hint') === 'true',
+      hints: () => JSON.parse(text('hints')),
+      mode: () => text('mode') as HotkeyHintMode,
+      setMode: (mode) => settle(() => settings.setMode(mode)),
+      suspended: () => text('suspended') === 'true',
+      setSuspended: (next) => settle(() => settings.setSuspended(next)),
+      setHotkey: (next) => settle(() => setHotkey(() => next)),
+      setProvider: (next) => settle(() => setProvider(() => next)),
       unmount: () => view.unmount(),
     }
   },

@@ -13,7 +13,7 @@ afterEach(() => {
 })
 it('updates hints for held modifiers, changed bindings and blur', () => {
   function Hint({ binding }: { binding: Hotkey }) {
-    return <span>{String(useHotkeyHint(binding))}</span>
+    return <span>{String(useHotkeyHint(binding, { delay: 0 }))}</span>
   }
   const manager = HotkeyManager.getInstance()
   const handle = manager.register('Alt+[KeyS]', () => {})

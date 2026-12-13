@@ -34,6 +34,7 @@ Pass `defaultOptions` to configure defaults for everything nested inside the pro
 
 - **`hotkey`:** sets defaults for every `createHotkey`, `createHotkeys`, and attachment below the provider (`requireReset` applies to chords, `timeout` applies to sequences). Call-site options always override provider defaults.
 - **`hotkeyRecorder`:** sets defaults for every `createHotkeyRecorder` below the provider.
+- **`hotkeyHint`:** sets defaults, such as `delay`, for every `getHotkeyHint` and `getHotkeyHints` below the provider (see [Hotkey Hints](./hotkey-hints#change-the-delay)).
 - **`formatForDisplay`:** sets defaults, such as `useSymbols`, `keyLabels`, or `alternatesSeparator`, for every label from `getFormatForDisplay` below the provider (see [Formatting & Display](./formatting-display#customize-symbols-separators-and-key-labels)).
 - **`keyboardLayout: false`:** stops display formatters from querying the browser's keyboard layout map (see [Formatting & Display](./formatting-display#label-physical-keys-for-the-users-keyboard)).
 
@@ -247,9 +248,12 @@ export const appHotkeys = defineAppHotkeys({
 
 Declarations without a `scope` inherit the provider's scope when mounted. Because [app-wide conflict checks](./custom-hotkeys#app-wide-conflict-detection) (`findConflicts` and `setCustomHotkey`) allow different named scopes to share keys while treating `'global'` and unscoped declarations as conflicting with everything, declare `scope` on any app hotkeys meant to reuse the same key.
 
-## Suspend character-key shortcuts
+## Set app-wide preferences
 
-Pass `suspendCharacterKeys` to `HotkeysProvider` to pause document-level single-key shortcuts (`K`, `['G', 'H']`) across the app based on a user accessibility preference. See [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts).
+These settings apply to the whole app, whichever provider sets them, so set them on your root `HotkeysProvider`:
+
+- **`suspendCharacterKeys`** pauses document-level single-key shortcuts (`K`, `['G', 'H']`) for users who turn them off. `onSuspendCharacterKeysChange` runs when `getSuspendCharacterKeys` changes it. See [Accessibility](./accessibility#let-users-turn-off-character-key-shortcuts).
+- **`hotkeyHintMode`** decides when hints show. `onHotkeyHintModeChange` runs when `getHotkeyHintMode` changes it. See [Hotkey Hints](./hotkey-hints#always-show-hints-or-turn-them-off).
 
 ## Inspecting and managing scopes outside Svelte
 

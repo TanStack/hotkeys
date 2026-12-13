@@ -12,6 +12,7 @@ import {
   createHotkeyRegistrations,
   createHotkeys,
   createKeyHold,
+  createSuspendCharacterKeys,
   isHotkeySequence,
 } from '@tanstack/solid-hotkeys'
 import { hotkeysDevtoolsPlugin } from '@tanstack/solid-hotkeys-devtools'
@@ -45,14 +46,6 @@ const rejectionText = ({ reason, message }: RecorderRejection) =>
 
 const ActivityContext = createContext<(message: string) => void>(() => {})
 
-/**
- * The user's "Single-key shortcuts" setting. While it is off, the root
- * provider suspends character key shortcuts, such as the G G sequence.
- */
-const CharacterKeysContext = createContext({
-  enabled: (): boolean => true,
-  setEnabled: (_enabled: boolean) => {},
-})
 const pages = [
   { to: '/', label: 'Tickets', shortcut: 'Alt+[Digit1]' },
   { to: '/editor', label: 'Editor', shortcut: 'Alt+[Digit2]' },
@@ -74,7 +67,9 @@ function Hint(props: { hotkey: RegisterableHotkey }) {
 function Layout() {
   const formatForDisplay = createFormatForDisplay()
   const formatForAria = createFormatForAria()
-  const characterKeys = useContext(CharacterKeysContext)
+  // The user's "Single-key shortcuts" setting (WCAG 2.1.4). While suspended,
+  // character key shortcuts stop firing app-wide, such as the G G sequence.
+  const [suspended, setSuspended] = createSuspendCharacterKeys()
   const [path, setPath] = createSignal(location.hash.slice(1) || '/')
   onSettled(() => {
     const update = () => setPath(location.hash.slice(1) || '/')
@@ -142,8 +137,8 @@ function Layout() {
         <label>
           <input
             type="checkbox"
-            checked={characterKeys.enabled()}
-            onChange={(e) => characterKeys.setEnabled(e.currentTarget.checked)}
+            checked={!suspended()}
+            onChange={(e) => setSuspended(!e.currentTarget.checked)}
           />{' '}
           Single-key shortcuts
         </label>
@@ -784,28 +779,18 @@ const routeComponents: Record<string, () => JSX.Element> = {
 }
 const CHARACTER_KEYS_KEY = 'tanstack-hotkeys-kitchen-sink-character-keys'
 
-/** Holds the Single-key shortcuts setting, which the root provider reads. */
 function App() {
-  const [characterKeys, setCharacterKeys] = createSignal(
-    localStorage.getItem(CHARACTER_KEYS_KEY) !== 'off',
-  )
-  const characterKeysSetting = {
-    enabled: characterKeys,
-    setEnabled: (enabled: boolean) => {
-      localStorage.setItem(CHARACTER_KEYS_KEY, enabled ? 'on' : 'off')
-      setCharacterKeys(enabled)
-    },
-  }
   return (
-    <CharacterKeysContext value={characterKeysSetting}>
-      <HotkeysProvider
-        defaultOptions={{ hotkey: { requireReset: true } }}
-        // The setting applies app-wide while this provider is mounted.
-        suspendCharacterKeys={!characterKeys()}
-      >
-        <Layout />
-      </HotkeysProvider>
-    </CharacterKeysContext>
+    <HotkeysProvider
+      defaultOptions={{ hotkey: { requireReset: true } }}
+      // Applies the saved setting, then saves each change to it.
+      suspendCharacterKeys={localStorage.getItem(CHARACTER_KEYS_KEY) === 'off'}
+      onSuspendCharacterKeysChange={(suspended) =>
+        localStorage.setItem(CHARACTER_KEYS_KEY, suspended ? 'off' : 'on')
+      }
+    >
+      <Layout />
+    </HotkeysProvider>
   )
 }
 

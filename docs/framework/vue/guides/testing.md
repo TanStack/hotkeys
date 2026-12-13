@@ -104,6 +104,10 @@ try {
 }
 ```
 
+## Test hotkey hints
+
+[`useHotkeyHint`](./hotkey-hints) waits 250 milliseconds before it shows a hint. Hold the modifier without pressing another key, then advance fake timers past the delay, or pass `delay: 0` to the hint. The hint mode outlives `resetInstance()`, so if a test changes it, call `setHotkeyHintMode('matching')` afterwards.
+
 ## Test element targets and inputs
 
 To test element-scoped hotkeys or `ignoreInputs` inside an `<input>` or `<textarea>`, mount the component with `attachTo: document.body` so `focus()` works, focus the element, and dispatch the event directly on it with `bubbles: true`:
