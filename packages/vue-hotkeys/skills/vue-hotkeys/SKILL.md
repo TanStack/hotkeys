@@ -1,11 +1,9 @@
 ---
 name: vue-hotkeys
 description: >-
-  Use when adding or fixing keyboard shortcuts in a Vue 3 app with
-  @tanstack/vue-hotkeys: useHotkey and useHotkeys composables, refs and getters
-  as options, template-ref targets, HotkeysProvider and provideHotkeysContext
-  scopes, app hotkey composables, recorders, held-key and hint composables, or
-  replacing @keydown handlers and window keydown listeners.
+  For Vue features that respond to key presses or show keyboard shortcuts in the UI or ARIA attributes,
+  including command palettes, shortcut hints on buttons, dialog controls,
+  held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup.
 metadata:
   purpose: >-
     Vue bindings for TanStack Hotkeys: composables, reactive options, providers,
@@ -29,6 +27,8 @@ requires:
 
 # TanStack Hotkeys in Vue
 
+Use TanStack Vue Hotkeys for keyboard shortcuts and keydown or keyup handlers. If users can rebind shortcuts, read the active binding from the app catalog for both registration and labels.
+
 ## API discovery
 
 Find the public export in `node_modules/@tanstack/vue-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `useHotkey.d.ts`.
@@ -37,35 +37,44 @@ No provider is required for basic registration.
 
 - **Registration:** `useHotkey`, `useHotkeys` (accept refs or getters for changing hotkeys, definitions, and options), `defineHotkey` (type-checks standalone items for `useHotkeys`).
 - **Providers & context:** `<HotkeysProvider>` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys`, `appHotkeys`, emits `custom-hotkeys-change`), `provideHotkeysContext(options)`, `useHotkeysContext`, `useDefaultHotkeysOptions`.
-- **Display & layout:** `useFormatForDisplay`, `useFormatForAria`, `useKeyboardLayout` (prefer these composables over the deprecated plain `formatForDisplay`/`formatForAria` exports in components).
+- **Labels:** `useFormatForDisplay`, `useFormatForAria`.
 - **App catalog & recording:** `useAppHotkeys`, `useAppHotkeyList`, `useCustomHotkeys`, `useHotkeyRecorder`.
 - **Live inspection & key state:** `useHotkeyRegistrations`, `useHotkeyScopesState`, `useHotkeyHint`, `useKeyHold`, `useKeyLockState` (use for Caps/Num/Scroll Lock instead of `useKeyHold`), `useHeldKeys`, `useHeldKeyCodes`.
 
 Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
 
-## Shortcut registration
+## Register and Display keyboard shortcuts
 
-Prefer calling the Vue composables synchronously in `setup` inside the component that owns each action. Import everything (including core helpers like `defineAppHotkeys` and `matchesKeyboardEvent`) from `@tanstack/vue-hotkeys`.
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`. Call composables synchronously in setup.
 
 ```vue
 <script setup lang="ts">
-import { useFormatForDisplay, useHotkey } from '@tanstack/vue-hotkeys'
-import { ref } from 'vue'
+import {
+  useFormatForAria,
+  useFormatForDisplay,
+  useHotkey,
+  type HotkeyChord,
+} from '@tanstack/vue-hotkeys'
 
-const isDirty = ref(false)
-const panel = ref<HTMLDivElement | null>(null)
-
-useHotkey('Mod+S', () => save(), { enabled: isDirty })
-useHotkey('Escape', () => closePanel(), { target: panel })
+const props = defineProps<{ save: () => void }>()
+const binding: HotkeyChord = 'Mod+S'
 const formatForDisplay = useFormatForDisplay()
+const formatForAria = useFormatForAria()
+useHotkey(binding, () => props.save())
 </script>
 
 <template>
-  <div ref="panel" tabindex="0" @input="isDirty = true">
-    Save <kbd>{{ formatForDisplay('Mod+S') }}</kbd>
-  </div>
+  <button
+    type="button"
+    @click="props.save()"
+    :aria-keyshortcuts="formatForAria(binding)"
+  >
+    Save <kbd>{{ formatForDisplay(binding) }}</kbd>
+  </button>
 </template>
 ```
+
+For separate keycaps, render each string from `formatForDisplay(binding, { parts: true })` in its own `<kbd>`. If the app supplies a `layoutMap` for physical keys, pass it in the same options object.
 
 ## Reactive options, element targets and providers
 

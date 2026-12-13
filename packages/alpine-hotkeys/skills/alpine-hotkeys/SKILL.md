@@ -1,11 +1,9 @@
 ---
 name: alpine-hotkeys
 description: >-
-  Use when adding or fixing keyboard shortcuts in an Alpine.js app with
-  @tanstack/alpine-hotkeys: createHotkeysScope owners, the $hotkeys magic and
-  hotkeysPlugin, x-hotkey directive, getter options, element targets with $refs,
-  scopes activated from the hotkey manager, app hotkeys, recorders, and held
-  keys, or replacing @keydown.window handlers.
+  For Alpine features that respond to key presses or show keyboard shortcuts in the UI or ARIA attributes,
+  including command palettes, shortcut hints on buttons, dialog controls,
+  held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup.
 metadata:
   purpose: >-
     Alpine bindings for TanStack Hotkeys: per-component owners, the $hotkeys
@@ -32,6 +30,8 @@ requires:
 
 # TanStack Hotkeys in Alpine
 
+Use TanStack Alpine Hotkeys for keyboard shortcuts and keydown or keyup handlers. If users can rebind shortcuts, read the active binding from the app catalog for both registration and labels.
+
 ## API discovery
 
 Find the public export in `node_modules/@tanstack/alpine-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `types.d.ts`.
@@ -45,42 +45,58 @@ Top-level plugins and helpers:
 Owner methods (`this.hotkeys.*` or `$hotkeys.*`; read reactive state via `.value`, or `.hotkeys` for registrations):
 
 - **Registration:** `createHotkey`, `createHotkeys`, `destroy`.
-- **Display & layout:** `createFormatForDisplay`, `createFormatForAria`, `createKeyboardLayout` (prefer these owner methods over the deprecated plain `formatForDisplay`/`formatForAria` exports in components).
+- **Labels:** `createFormatForDisplay`, `createFormatForAria`.
 - **App catalog:** `createAppHotkeys`, `createAppHotkeyList`, `createCustomHotkeys`.
 - **Live inspection & key state:** `createHotkeyRegistrations`, `createHotkeyScopesState`, `createHotkeyHint`, `createKeyHold`, `createKeyLockState` (use for Caps/Num/Scroll Lock instead of `createKeyHold`), `createHeldKeys`, `createHeldKeyCodes`.
 
 Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
 
-## Shortcut registration
+## Register and Display keyboard shortcuts
 
-Prefer calling the Alpine owner methods or `x-hotkey` directly in each component. Import everything (including core helpers like `defineAppHotkeys`, `provideAppHotkeys`, `getHotkeyManager`, and `matchesKeyboardEvent`) from `@tanstack/alpine-hotkeys`.
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`. Create one owner per Alpine component and destroy it when the component leaves the DOM.
 
-```ts no-check
-import { createHotkeysScope, hotkeysPlugin } from '@tanstack/alpine-hotkeys'
+```ts
+import {
+  createHotkeysScope,
+  hotkeysPlugin,
+  type HotkeyChord,
+} from '@tanstack/alpine-hotkeys'
 import Alpine from 'alpinejs'
 
-Alpine.plugin(hotkeysPlugin) // before Alpine.start()
+Alpine.plugin(hotkeysPlugin)
+const binding: HotkeyChord = 'Mod+S'
 
-Alpine.data('panel', () => ({
-  dirty: false,
-  hotkeys: createHotkeysScope(),
-  init() {
-    this.hotkeys.createHotkey(
-      'Mod+S',
-      () => save(),
-      () => ({ enabled: this.dirty }),
-    )
-    this.hotkeys.createHotkey(
-      'Escape',
-      () => closePanel(),
-      () => ({ target: this.$refs.panel }),
-    )
-  },
-  destroy() {
-    this.hotkeys.destroy()
-  },
-}))
+Alpine.data('saveButton', () => {
+  const hotkeys = createHotkeysScope()
+  return {
+    binding,
+    formatForDisplay: hotkeys.createFormatForDisplay(),
+    formatForAria: hotkeys.createFormatForAria(),
+    save() {
+      this.$dispatch('save')
+    },
+    init() {
+      hotkeys.createHotkey(binding, () => this.save())
+    },
+    destroy() {
+      hotkeys.destroy()
+    },
+  }
+})
 ```
+
+```html
+<button
+  type="button"
+  x-data="saveButton"
+  @click="save()"
+  :aria-keyshortcuts="formatForAria(binding)"
+>
+  Save <kbd x-text="formatForDisplay(binding)"></kbd>
+</button>
+```
+
+For separate keycaps, render each string from `formatForDisplay(binding, { parts: true })` in its own `<kbd>`. If the app supplies a `layoutMap` for physical keys, pass it in the same options object.
 
 Install `Alpine.plugin(hotkeysPlugin)` before `Alpine.start()` (otherwise it falls back to `window.Alpine` and throws if absent). It also registers the `$hotkeys` magic for markup-only components (`x-init="$hotkeys.createHotkey('Mod+S', () => save())"`), destroyed automatically with its element.
 

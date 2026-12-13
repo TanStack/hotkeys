@@ -1,11 +1,9 @@
 ---
 name: preact-hotkeys
 description: >-
-  Use when adding or fixing keyboard shortcuts in a Preact app with
-  @tanstack/preact-hotkeys: useHotkey and useHotkeys, refs and callback-ref
-  state as targets, HotkeysProvider defaults and dialog scopes, app hotkey
-  hooks, recorders, held-key and hint hooks, or replacing useEffect keydown
-  listeners.
+  For Preact features that respond to key presses or show keyboard shortcuts in the UI or ARIA attributes,
+  including command palettes, shortcut hints on buttons, dialog controls,
+  held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup.
 metadata:
   purpose: >-
     Preact bindings for TanStack Hotkeys: hooks, providers, refs, and
@@ -27,6 +25,8 @@ requires:
 
 # TanStack Hotkeys in Preact
 
+Use TanStack Preact Hotkeys for keyboard shortcuts and keydown or keyup handlers. If users can rebind shortcuts, read the active binding from the app catalog for both registration and labels.
+
 ## API discovery
 
 Find the public export in `node_modules/@tanstack/preact-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `useHotkey.d.ts`.
@@ -35,30 +35,46 @@ No provider is required for basic registration.
 
 - **Registration:** `useHotkey`, `useHotkeys`, `defineHotkey` (type-checks standalone items for `useHotkeys`).
 - **Providers & context:** `<HotkeysProvider>` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys`, `appHotkeys`), `useHotkeysContext`, `useDefaultHotkeysOptions`.
-- **Display & layout:** `useFormatForDisplay`, `useFormatForAria`, `useKeyboardLayout` (prefer these hooks over the deprecated plain `formatForDisplay`/`formatForAria` exports in components).
+- **Labels:** `useFormatForDisplay`, `useFormatForAria`.
 - **App catalog & recording:** `useAppHotkeys`, `useAppHotkeyList`, `useCustomHotkeys`, `useHotkeyRecorder`.
 - **Live inspection & key state:** `useHotkeyRegistrations`, `useHotkeyScopesState`, `useHotkeyHint`, `useKeyHold`, `useKeyLockState` (use for Caps/Num/Scroll Lock instead of `useKeyHold`), `useHeldKeys`, `useHeldKeyCodes`.
 
 Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
 
-## Shortcut registration
+## Register and Display keyboard shortcuts
 
-Prefer calling the Preact hooks directly in the component that owns each action. Import everything (including core helpers like `defineAppHotkeys` and `matchesKeyboardEvent`) from `@tanstack/preact-hotkeys`.
+Import hooks and core helpers from `@tanstack/preact-hotkeys`. Use `useHotkey` in the owning component. Basic registration needs no provider, effect or dependency array.
+
+Use the Preact formatters for platform-specific shortcut labels. Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
 
 ```tsx
-import { useFormatForDisplay, useHotkey } from '@tanstack/preact-hotkeys'
+import {
+  useFormatForAria,
+  useFormatForDisplay,
+  useHotkey,
+  type HotkeyChord,
+} from '@tanstack/preact-hotkeys'
 
-export function SaveButton({ onSave }: { onSave: () => void }) {
-  useHotkey('Mod+S', () => onSave(), { meta: { name: 'Save' } })
+const binding: HotkeyChord = 'Mod+S'
+
+export function SaveButton({ save }: { save: () => void }) {
   const formatForDisplay = useFormatForDisplay()
+  const formatForAria = useFormatForAria()
+  useHotkey(binding, save)
 
   return (
-    <button onClick={onSave}>
-      Save <kbd>{formatForDisplay('Mod+S')}</kbd>
+    <button
+      type="button"
+      onClick={save}
+      aria-keyshortcuts={formatForAria(binding)}
+    >
+      Save <kbd>{formatForDisplay(binding)}</kbd>
     </button>
   )
 }
 ```
+
+For separate keycaps, render each string from `formatForDisplay(binding, { parts: true })` in its own `<kbd>`. If the app supplies a `layoutMap` for physical keys, pass it in the same options object.
 
 ## Dialog scopes in Preact
 

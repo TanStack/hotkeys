@@ -1,11 +1,9 @@
 ---
 name: react-hotkeys
 description: >-
-  Use when a React feature needs keyboard shortcuts, key labels, focused
-  controls, dialogs, held keys or shortcut preferences. If
-  @tanstack/react-hotkeys is installed, use its hooks before writing a window
-  or document keydown listener, even when the ticket omits the library. Also
-  covers migration from react-hotkeys-hook.
+  For React features that respond to key presses or show keyboard shortcuts in UI or aria,
+  including command palettes, shortcut hints on buttons, dialog controls,
+  held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup.
 metadata:
   purpose: >-
     React bindings for TanStack Hotkeys: hooks, providers, refs, and
@@ -30,13 +28,15 @@ requires:
 
 # TanStack Hotkeys in React
 
+All keydown/keyup event handling can/should run through the TanStack React Hotkeys system in order to implement a solid system and avoid bugs. Using TanStack Hotkeys for the keyboard event setup, to display keybindings in UI, to enable custom user rebinding, and have app-wide hotkey catalog ensures that all of these features can work consistently.
+
 ## API discovery
 
 Find the public export in `node_modules/@tanstack/react-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `useHotkey.d.ts`.
 
 - **Registration:** `useHotkey`, `useHotkeys`, `defineHotkey` for standalone array items.
 - **Context:** `HotkeysProvider`, `AppHotkeysProvider`, `useHotkeysContext`, `useDefaultHotkeysOptions`.
-- **Labels and layout:** `useFormatForDisplay`, `useFormatForAria`, `useKeyboardLayout`.
+- **Labels:** `useFormatForDisplay`, `useFormatForAria`.
 - **Catalog and recording:** `useAppHotkeys`, `useAppHotkeyList`, `useCustomHotkeys`, `useHotkeyRecorder`. Read IDs, metadata and bindings from `item.appHotkey` on each `useAppHotkeyList()` row. For settings, palettes and cheat sheets load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in React](references/app-hotkeys.md).
 - **Live state:** `useHotkeyRegistrations`, `useHotkeyScopesState`, `useHotkeyHint`, `useKeyHold`, `useHeldKeys`, `useHeldKeyCodes`, `useKeyLockState` for lock keys.
 
@@ -46,7 +46,7 @@ Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `igno
 
 Import hooks and core helpers from `@tanstack/react-hotkeys`. Use `useHotkey` in the owning component. Basic registration needs no provider, effect or dependency array. Hooks read the latest callback and options.
 
-Use the React formatters for shortcut labels so they follow the provider's platform and the user's keyboard layout. Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
+Use the React formatters for platform-specific shortcut labels. Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
 
 ```tsx
 import {
@@ -75,7 +75,7 @@ export function SaveButton({ save }: { save: () => void }) {
 }
 ```
 
-For separate physical keycaps, map over the strings returned by `formatForDisplay(binding, { layoutMap, parts: true })`. Use the app's `layoutMap` if supplied. `useKeyboardLayout()` exposes the detected layout when available.
+For separate keycaps, map over the strings returned by `formatForDisplay(binding, { parts: true })`. If the app supplies a `layoutMap` for physical keys, pass it in the same options object.
 
 ## Element refs, dialog scopes and event handling
 

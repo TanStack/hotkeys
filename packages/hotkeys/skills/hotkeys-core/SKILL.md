@@ -1,7 +1,10 @@
 ---
 name: hotkeys-core
 description: >-
-  Use this skill when needing to add a keyboard shortcut to an app. Use this skill when considering adding an event listener for event.key or event.code. Load the framework skill for component wiring.
+  For adding or debugging keyboard shortcuts, key sequences, or keydown
+  handlers in web apps. Includes shortcuts that fire while typing, Escape
+  in dialogs, conflicting bindings, and keys that differ across platforms
+  or keyboard layouts. Use this skill when considering adding event listeners for keydown or keyup.
 metadata:
   purpose: >-
     Framework-neutral rules for TanStack Hotkeys: direct API usage, keeping
@@ -47,7 +50,7 @@ Chords repeat by default. Use `requireReset: true` for a toggle that should fire
 - **Bind the intended character.** For help described as Shift+/, use `'?'`. For Mod+Shift+/, use `'Mod+?'`. Layouts differ in how users type `?`. Both `'Shift+/'` and `'Shift+?'` are invalid.
 - Physical codes are a last resort for shortcuts that must stay in the same key position across layouts. Never use them just to bypass a type error.
 - Keep binding literals narrow and check untrusted strings with `validateHotkey`.
-- For reserved shortcuts, AltGr, platform-specific defaults, alternates or custom key names, read [Choosing valid hotkeys](references/choosing-hotkeys.md).
+- `Shift+A` matches the letter A (`event.key`), while `Shift+[KeyA]` matches the physical US A position (`event.code`). For keyboard layouts, reserved shortcuts, AltGr, platform-specific defaults, alternates or custom key names, read [Choosing valid hotkeys](references/choosing-hotkeys.md).
 
 ## Enable/Disable Hotkeys with Component lifetime, focus targets, or scopes
 

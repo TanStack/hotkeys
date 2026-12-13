@@ -1,11 +1,9 @@
 ---
 name: angular-hotkeys
 description: >-
-  Use when adding or fixing keyboard shortcuts in an Angular app with
-  @tanstack/angular-hotkeys: injectHotkey and injectHotkeys in an injection
-  context, signal-driven options, viewChild targets, provideHotkeys defaults
-  and component scopes, app hotkey injectors, recorders, held-key and hint
-  injectors, or replacing @HostListener keydown handlers.
+  For Angular features that respond to key presses or show keyboard shortcuts in the UI or ARIA attributes,
+  including command palettes, shortcut hints on buttons, dialog controls,
+  held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup.
 metadata:
   purpose: >-
     Angular bindings for TanStack Hotkeys: inject functions, signal-driven
@@ -28,6 +26,8 @@ requires:
 
 # TanStack Hotkeys in Angular
 
+Use TanStack Angular Hotkeys for keyboard shortcuts and keydown or keyup handlers. If users can rebind shortcuts, read the active binding from the app catalog for both registration and labels.
+
 ## API discovery
 
 Find the public export in `node_modules/@tanstack/angular-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `injectHotkey.d.ts`.
@@ -36,42 +36,48 @@ No provider is required for basic registration. State injectors return Angular s
 
 - **Registration:** `injectHotkey`, `injectHotkeys` (accept functions that read signals), `defineHotkey` (type-checks standalone items for `injectHotkeys`).
 - **Providers & context:** `provideHotkeys(options)` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys` on app-level provider, `appHotkeys`), `injectHotkeysContext`, `injectDefaultHotkeysOptions`.
-- **Display & layout:** `injectFormatForDisplay`, `injectFormatForAria`, `injectKeyboardLayout` (prefer these over the deprecated plain `formatForDisplay`/`formatForAria` exports in injection contexts).
+- **Labels:** `injectFormatForDisplay`, `injectFormatForAria`.
 - **App catalog & recording:** `injectAppHotkeys`, `injectAppHotkeyList`, `injectCustomHotkeys`, `injectHotkeyRecorder`.
 - **Live inspection & key state:** `injectHotkeyRegistrations`, `injectHotkeyScopesState`, `injectHotkeyHint`, `injectKeyHold`, `injectKeyLockState` (use for Caps/Num/Scroll Lock instead of `injectKeyHold`), `injectHeldKeys`, `injectHeldKeyCodes`.
 
 Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
 
-## Shortcut registration
+## Register and Display keyboard shortcuts
 
-Prefer calling the `inject*` functions directly in the component constructor or field initializers (instead of `@HostListener('document:keydown')` or `(keydown.control.s)` bindings). Import everything (including core helpers like `defineAppHotkeys` and `matchesKeyboardEvent`) from `@tanstack/angular-hotkeys`.
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`. Inject the formatters in field initializers and register in the constructor.
 
 ```ts
-import { Component, ElementRef, signal, viewChild } from '@angular/core'
-import { injectHotkey } from '@tanstack/angular-hotkeys'
+import { Component, output } from '@angular/core'
+import {
+  injectFormatForAria,
+  injectFormatForDisplay,
+  injectHotkey,
+  type HotkeyChord,
+} from '@tanstack/angular-hotkeys'
 
 @Component({
-  selector: 'app-panel',
-  template: `<div #panel tabindex="0" (input)="isDirty.set(true)">Panel</div>`,
+  selector: 'app-save-button',
+  template: `<button
+    type="button"
+    (click)="save.emit()"
+    [attr.aria-keyshortcuts]="formatForAria(binding)"
+  >
+    Save <kbd>{{ formatForDisplay(binding) }}</kbd>
+  </button>`,
 })
-export class PanelComponent {
-  readonly isDirty = signal(false)
-  private readonly panel = viewChild<ElementRef<HTMLDivElement>>('panel')
+export class SaveButton {
+  readonly save = output<void>()
+  readonly binding: HotkeyChord = 'Mod+S'
+  readonly formatForDisplay = injectFormatForDisplay()
+  readonly formatForAria = injectFormatForAria()
 
   constructor() {
-    injectHotkey(
-      'Mod+S',
-      () => this.save(),
-      () => ({ enabled: this.isDirty() }),
-    )
-    // A viewChild signal target registers once the element renders.
-    injectHotkey('Escape', () => this.close(), { target: this.panel })
+    injectHotkey(this.binding, () => this.save.emit())
   }
-
-  save() {}
-  close() {}
 }
 ```
+
+For separate keycaps, render each string from `formatForDisplay(binding, { parts: true })` in its own `<kbd>`. If the app supplies a `layoutMap` for physical keys, pass it in the same options object.
 
 ## Dialog scopes in Angular
 

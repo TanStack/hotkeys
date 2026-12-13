@@ -1,11 +1,9 @@
 ---
 name: svelte-hotkeys
 description: >-
-  Use when adding or fixing keyboard shortcuts in a Svelte 5 app with
-  @tanstack/svelte-hotkeys: createHotkey and createHotkeys, getter options,
-  createHotkeyAttachment for element hotkeys, HotkeysProvider and
-  setHotkeysContext scopes, app hotkey getters, recorders, held-key and hint
-  getters, or replacing svelte:window keydown handlers.
+  For Svelte features that respond to key presses or show keyboard shortcuts in the UI or ARIA attributes,
+  including command palettes, shortcut hints on buttons, dialog controls,
+  held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup.
 metadata:
   purpose: >-
     Svelte 5 bindings for TanStack Hotkeys: getters, attachments, providers, and
@@ -29,6 +27,8 @@ requires:
 
 # TanStack Hotkeys in Svelte
 
+Use TanStack Svelte Hotkeys for keyboard shortcuts and keydown or keyup handlers. If users can rebind shortcuts, read the active binding from the app catalog for both registration and labels.
+
 ## API discovery
 
 Find the public export in `node_modules/@tanstack/svelte-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `createHotkey.svelte.d.ts`.
@@ -37,37 +37,38 @@ No provider is required for basic registration. Reactive readers return objects 
 
 - **Registration & attachments:** `createHotkey`, `createHotkeys` (document/window; accept getters), `createHotkeyAttachment`, `createHotkeysAttachment` (element-scoped `{@attach}` attachments), `defineHotkey` (type-checks standalone items for `createHotkeys` / `createHotkeysAttachment`).
 - **Providers & context:** `<HotkeysProvider>` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys`, `appHotkeys`), `setHotkeysContext(options)`, `getHotkeysContext`, `getDefaultHotkeysOptions`.
-- **Display & layout:** `getFormatForDisplay`, `getFormatForAria`, `getKeyboardLayout` (prefer these over the deprecated plain `formatForDisplay`/`formatForAria` exports in components).
+- **Labels:** `getFormatForDisplay`, `getFormatForAria`.
 - **App catalog & recording:** `getAppHotkeys` (`.current`), `getAppHotkeyList` (`.current`), `getCustomHotkeys` (`.current` + actions), `createHotkeyRecorder`.
 - **Live inspection & key state:** `getHotkeyRegistrations` (`.hotkeys`), `getHotkeyScopesState` (`.state`), `getHotkeyHint` (`.visible`), `getIsKeyHeld` (`.held`), `getKeyLockState` (`.value`; use for Caps/Num/Scroll Lock instead of `getIsKeyHeld`), `getHeldKeys` (`.keys`), `getHeldKeyCodesMap` (`.codes`).
 
 Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
 
-## Shortcut registration
+## Register and Display keyboard shortcuts
 
-Prefer calling the Svelte 5 functions directly at the top level of the component's `<script>`. Import everything (including core helpers like `defineAppHotkeys` and `matchesKeyboardEvent`) from `@tanstack/svelte-hotkeys`.
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`. Call these functions at the top level of a Svelte 5 component.
 
 ```svelte
 <script lang="ts">
   import {
     createHotkey,
-    createHotkeyAttachment,
+    getFormatForAria,
+    getFormatForDisplay,
+    type HotkeyChord,
   } from '@tanstack/svelte-hotkeys'
 
-  let isDirty = $state(false)
-
-  createHotkey(
-    'Mod+S',
-    () => save(),
-    () => ({ enabled: isDirty }),
-  )
-  const closeOnEscape = createHotkeyAttachment('Escape', () => closePanel())
+  let { save }: { save: () => void } = $props()
+  const binding: HotkeyChord = 'Mod+S'
+  const formatForDisplay = getFormatForDisplay()
+  const formatForAria = getFormatForAria()
+  createHotkey(binding, () => save())
 </script>
 
-<div tabindex="0" {@attach closeOnEscape} oninput={() => (isDirty = true)}>
-  Panel
-</div>
+<button type="button" onclick={save} aria-keyshortcuts={formatForAria(binding)}>
+  Save <kbd>{formatForDisplay(binding)}</kbd>
+</button>
 ```
+
+For separate keycaps, render each string from `formatForDisplay(binding, { parts: true })` in its own `<kbd>`. If the app supplies a `layoutMap` for physical keys, pass it in the same options object.
 
 ## Reactive options, attachments and context
 

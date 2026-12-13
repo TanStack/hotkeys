@@ -1,11 +1,9 @@
 ---
 name: solid-hotkeys
 description: >-
-  Use when adding or fixing keyboard shortcuts in a SolidJS app with
-  @tanstack/solid-hotkeys: createHotkey and createHotkeys, accessor options and
-  signal targets, HotkeysProvider defaults and dialog scopes, app hotkey
-  primitives, recorders, held-key and hint primitives, or replacing onMount
-  keydown listeners.
+  For Solid features that respond to key presses or show keyboard shortcuts in the UI or ARIA attributes,
+  including command palettes, shortcut hints on buttons, dialog controls,
+  held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup.
 metadata:
   purpose: >-
     Solid bindings for TanStack Hotkeys: primitives, accessors, providers, and
@@ -27,6 +25,8 @@ requires:
 
 # TanStack Hotkeys in Solid
 
+Use TanStack Solid Hotkeys for keyboard shortcuts and keydown or keyup handlers. If users can rebind shortcuts, read the active binding from the app catalog for both registration and labels.
+
 ## API discovery
 
 Find the public export in `node_modules/@tanstack/solid-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `createHotkey.d.ts`.
@@ -35,40 +35,46 @@ No provider is required for basic registration. Returned state (including record
 
 - **Registration:** `createHotkey`, `createHotkeys` (accept accessors for changing hotkeys, definitions, and options), `defineHotkey` (type-checks standalone items for `createHotkeys`).
 - **Providers & context:** `<HotkeysProvider>` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys`, `appHotkeys`), `useHotkeysContext`, `useDefaultHotkeysOptions`.
-- **Display & layout:** `createFormatForDisplay`, `createFormatForAria`, `createKeyboardLayout` (prefer these primitives over the deprecated plain `formatForDisplay`/`formatForAria` exports in components).
+- **Labels:** `createFormatForDisplay`, `createFormatForAria`.
 - **App catalog & recording:** `useAppHotkeys`, `createAppHotkeyList`, `useCustomHotkeys`, `createHotkeyRecorder`.
 - **Live inspection & key state:** `createHotkeyRegistrations`, `createHotkeyScopesState`, `createHotkeyHint`, `createKeyHold`, `createKeyLockState` (use for Caps/Num/Scroll Lock instead of `createKeyHold`), `createHeldKeys`, `createHeldKeyCodes`.
 
 Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
 
-## Shortcut registration
+## Register and Display keyboard shortcuts
 
 This adapter targets Solid 2 (`solid-js` 2 with `@solidjs/web`): use two-function `createEffect`, `onSettled` instead of `onMount`, `<Context value>`, and lowercase HTML attributes such as `tabindex`. Solid 1 apps use `@tanstack/solid-hotkeys@0.25`.
 
-Prefer calling the Solid primitives directly in the component that owns each action. Import everything (including core helpers like `defineAppHotkeys` and `matchesKeyboardEvent`) from `@tanstack/solid-hotkeys`.
+Call the primitives in the component that owns the action. Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
 
 ```tsx
-import { createHotkey } from '@tanstack/solid-hotkeys'
-import { createSignal } from 'solid-js'
+import {
+  createFormatForAria,
+  createFormatForDisplay,
+  createHotkey,
+  type HotkeyChord,
+} from '@tanstack/solid-hotkeys'
 
-export function Editor() {
-  const [isDirty, setIsDirty] = createSignal(false)
-  const [panel, setPanel] = createSignal<HTMLDivElement | null>(null)
+const binding: HotkeyChord = 'Mod+S'
 
-  createHotkey(
-    'Mod+S',
-    () => save(),
-    () => ({ enabled: isDirty() }),
+export function SaveButton(props: { save: () => void }) {
+  const formatForDisplay = createFormatForDisplay()
+  const formatForAria = createFormatForAria()
+  createHotkey(binding, () => props.save())
+
+  return (
+    <button
+      type="button"
+      onClick={() => props.save()}
+      aria-keyshortcuts={formatForAria(binding)}
+    >
+      Save <kbd>{formatForDisplay(binding)}</kbd>
+    </button>
   )
-  createHotkey(
-    'Escape',
-    () => closePanel(),
-    () => ({ target: panel() }),
-  )
-
-  return <div ref={setPanel} tabindex={0} onInput={() => setIsDirty(true)} />
 }
 ```
+
+For separate keycaps, render each string from `formatForDisplay(binding, { parts: true })` in its own `<kbd>`. If the app supplies a `layoutMap` for physical keys, pass it in the same options object.
 
 ## Reactive options, element targets and providers
 

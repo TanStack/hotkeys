@@ -19,7 +19,7 @@ domains:
     description: One catalog of every shortcut for cheat sheets, command palettes, rebinding, conflict checks, and saved custom hotkeys.
   - name: Framework bindings
     slug: framework-bindings
-    description: Each adapter's registration API, reactivity rules, provider or manager scopes, and element targets.
+    description: Registering a binding and using it for visible and ARIA labels, with each adapter's reactivity rules, scopes and element targets.
 skills:
   - name: hotkeys-core
     slug: hotkeys-core

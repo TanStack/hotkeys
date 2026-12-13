@@ -261,7 +261,7 @@ The maintainer approved revising descriptions and bodies together after the [pro
 
 - Core owns character versus position, native control defaults, overlay ownership and when to recommend a character shortcut setting.
 - App hotkeys distinguishes mounted commands from catalog entries, including alternate grouping, conflict context and snapshot replacement.
-- React keeps the API inventory, ref and provider rules, formatter options and the boundary between public options and adapter internals. Basic component examples are omitted.
+- React keeps the API inventory, ref and provider rules, formatter options and the boundary between public options and adapter internals. The initial revision omitted basic component examples.
 - Trial 3 compares the original and revised Intent mappings, a fixed API inventory and no guidance. The original inputs come from cdadaa2d21d43d85573b20234ae630d77f4a81e2. See [results and limitations](../evals/revised.md). Separate description and body experiments and non-React consumer runs remain open.
 - The 63 follow-up submissions passed 36/39 explicit cases and 23/24 neutral behavior checks. All 20 neutral Hotkeys implementations passed. Keep the formatter and list-item reminders. Recheck symbol handling and ambiguous focus requirements on new tickets.
 
@@ -274,3 +274,9 @@ The trial measured declaration exposure with an API inventory. The reordered ski
 Use topic names for section headings. Keep hotkey syntax and keyboard layouts separate from label formatting and accessibility. Name the relevant framework APIs or concepts in adapter headings.
 
 When choosing shortcuts, recommend the intended character first. A Shift+/ request for Help means `?`. Reserve physical codes for fixed-position requirements as a last resort. Preserve the recorder's output when saving user bindings.
+
+## Shortcut registration and labels in all ten adapters
+
+Match requests for keyboard interactions, button hints, dialog controls, rebinding and keydown or keyup listeners even when the ticket omits the package name. Keep API discovery first. Show one typed `HotkeyChord` shared by the keyboard action, visible label and optional `aria-keyshortcuts`. Use each adapter's display and ARIA formatters without requiring keyboard layout detection. Keep framework-specific setup and cleanup rules.
+
+The consumer benchmark evaluates React. Check the other adapters' examples against their own framework types and track discovery separately from working implementations.

@@ -1,11 +1,9 @@
 ---
 name: lit-hotkeys
 description: >-
-  Use when adding or fixing keyboard shortcuts in Lit web components with
-  @tanstack/lit-hotkeys: the @hotkey decorator, HotkeyController with an
-  options function, element targets, scopes activated from the hotkey manager,
-  app hotkey and recorder controllers, held-key controllers, or replacing
-  keydown listeners in connectedCallback.
+  For Lit features that respond to key presses or show keyboard shortcuts in the UI or ARIA attributes,
+  including command palettes, shortcut hints on buttons, dialog controls,
+  held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup.
 metadata:
   purpose: >-
     Lit bindings for TanStack Hotkeys: the decorator, reactive controllers,
@@ -28,6 +26,8 @@ requires:
 
 # TanStack Hotkeys in Lit
 
+Use TanStack Lit Hotkeys for keyboard shortcuts and keydown or keyup handlers. If users can rebind shortcuts, read the active binding from the app catalog for both registration and labels.
+
 ## API discovery
 
 Find the public export in `node_modules/@tanstack/lit-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `controllers/hotkey.d.ts`. For decorators read `decorators/hotkey.d.ts`.
@@ -36,42 +36,51 @@ Lit has no provider component and no plural registration API. Every controller r
 
 - **Registration:** `@hotkey(hotkey, options?)` (static class-level options), `new HotkeyController(host, hotkey, callback, options?)` (reactive options function).
 - **Scopes & app startup:** `getHotkeyManager().activateScope(scope, options?)` (returns release function), `provideAppHotkeys(appHotkeys, options?)` (call once at startup).
-- **Display & layout:** `FormatForDisplayController` (`.format`), `FormatForAriaController` (`.format`; bind with Lit's `ifDefined`), `KeyboardLayoutController` (`.value`). Prefer these controllers over the deprecated plain `formatForDisplay`/`formatForAria` exports inside elements.
+- **Labels:** `FormatForDisplayController` (`.format`), `FormatForAriaController`.
 - **App catalog & recording:** `AppHotkeysController` (`appHotkeys`, `list`, `customHotkeys`, `setCustomHotkey`, `resetCustomHotkey`, `findConflicts`), `HotkeyRecorderController`.
 - **Live inspection & key state:** `HotkeyRegistrationsController` (`.hotkeys`), `HotkeyScopesStateController` (`.value`), `HotkeyHintController` (`.value`), `KeyHoldController` (`.value`; accepts getter for changing key), `KeyLockStateController` (`.value`; use for Caps/Num/Scroll Lock instead of `KeyHoldController`), `HeldKeysController` (`.value`), `HeldKeyCodesController` (`.value`).
 
 Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
 
-## Shortcut registration
+## Register and Display keyboard shortcuts
 
-Prefer using `@hotkey` and the reactive controllers directly in each custom element. Import everything (including core helpers like `defineAppHotkeys`, `provideAppHotkeys`, `getHotkeyManager`, and `matchesKeyboardEvent`) from `@tanstack/lit-hotkeys`.
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`. Create the controllers once per element. Use `ifDefined` to omit an unavailable ARIA value.
 
 ```ts no-check
-import { HotkeyController, hotkey } from '@tanstack/lit-hotkeys'
+import {
+  FormatForAriaController,
+  FormatForDisplayController,
+  HotkeyController,
+  type HotkeyChord,
+} from '@tanstack/lit-hotkeys'
 import { LitElement, html } from 'lit'
-import { customElement, state } from 'lit/decorators.js'
+import { ifDefined } from 'lit/directives/if-defined.js'
 
-@customElement('my-editor')
-export class MyEditor extends LitElement {
-  @state() private dirty = false
+const binding: HotkeyChord = 'Mod+S'
 
-  @hotkey('Mod+K')
-  openSearch() {}
+export class SaveButton extends LitElement {
+  private formatForDisplay = new FormatForDisplayController(this)
+  private formatForAria = new FormatForAriaController(this)
+  private save = () => this.dispatchEvent(new CustomEvent('save'))
 
-  private saveHotkey = new HotkeyController(
-    this,
-    'Mod+S',
-    () => this.save(),
-    () => ({ enabled: this.dirty }),
-  )
-
-  save() {}
+  constructor() {
+    super()
+    new HotkeyController(this, binding, this.save)
+  }
 
   render() {
-    return html`<textarea @input=${() => (this.dirty = true)}></textarea>`
+    return html`<button
+      type="button"
+      @click=${this.save}
+      aria-keyshortcuts=${ifDefined(this.formatForAria.format(binding))}
+    >
+      Save <kbd>${this.formatForDisplay.format(binding)}</kbd>
+    </button>`
   }
 }
 ```
+
+For separate keycaps, render each string from `this.formatForDisplay.format(binding, { parts: true })` in its own `<kbd>`. If the app supplies a `layoutMap` for physical keys, pass it in the same options object.
 
 ## Decorators, controller cleanup and element refs
 

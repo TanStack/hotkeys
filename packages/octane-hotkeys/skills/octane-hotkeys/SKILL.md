@@ -1,11 +1,9 @@
 ---
 name: octane-hotkeys
 description: >-
-  Use when adding or fixing keyboard shortcuts in an Octane app with
-  @tanstack/octane-hotkeys: useHotkey and useHotkeys in .tsrx components,
-  element state as targets, HotkeysProvider defaults and dialog scopes, app
-  hotkey hooks, recorders, held-key and hint hooks, or replacing keydown
-  listeners.
+  For Octane features that respond to key presses or show keyboard shortcuts in the UI or ARIA attributes,
+  including command palettes, shortcut hints on buttons, dialog controls,
+  held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup.
 metadata:
   purpose: >-
     Octane bindings for TanStack Hotkeys: hooks in compiler-enabled .tsrx
@@ -28,6 +26,8 @@ requires:
 
 # TanStack Hotkeys in Octane
 
+Use TanStack Octane Hotkeys for keyboard shortcuts and keydown or keyup handlers. If users can rebind shortcuts, read the active binding from the app catalog for both registration and labels.
+
 ## API discovery
 
 Find the public export in `node_modules/@tanstack/octane-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `useHotkey.d.ts`.
@@ -36,32 +36,38 @@ No provider is required for basic registration.
 
 - **Registration:** `useHotkey`, `useHotkeys`, `defineHotkey` (type-checks standalone items for `useHotkeys`).
 - **Providers & context:** `<HotkeysProvider>` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys`, `appHotkeys`), `useHotkeysContext`, `useDefaultHotkeysOptions`.
-- **Display & layout:** `useFormatForDisplay`, `useFormatForAria`, `useKeyboardLayout` (prefer these hooks over the deprecated plain `formatForDisplay`/`formatForAria` exports in components).
+- **Labels:** `useFormatForDisplay`, `useFormatForAria`.
 - **App catalog & recording:** `useAppHotkeys`, `useAppHotkeyList`, `useCustomHotkeys`, `useHotkeyRecorder`.
 - **Live inspection & key state:** `useHotkeyRegistrations`, `useHotkeyScopesState`, `useHotkeyHint`, `useKeyHold`, `useKeyLockState` (use for Caps/Num/Scroll Lock instead of `useKeyHold`), `useHeldKeys`, `useHeldKeyCodes`.
 
 Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
 
-## Shortcut registration
+## Register and Display keyboard shortcuts
 
-Requires Octane 0.12+ with hooks called inside compiler-enabled `.tsrx` components. Prefer calling the hooks directly in the component that owns each action. Import everything (including core helpers like `defineAppHotkeys` and `matchesKeyboardEvent`) from `@tanstack/octane-hotkeys`.
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`. Call hooks inside a compiler-enabled Octane 0.12+ `.tsrx` component.
 
 ```tsrx
-import { useState } from 'octane'
-import { useFormatForDisplay, useHotkey } from '@tanstack/octane-hotkeys'
+import {
+  useFormatForAria,
+  useFormatForDisplay,
+  useHotkey,
+  type HotkeyChord,
+} from '@tanstack/octane-hotkeys'
 
-export function Panel({ onSave }: { onSave: () => void }) @{
-  const [panel, setPanel] = useState<HTMLDivElement | null>(null)
+const binding: HotkeyChord = 'Mod+S'
 
-  useHotkey('Mod+S', () => onSave(), { meta: { name: 'Save' } })
-  useHotkey('Escape', () => closePanel(), { target: panel })
+export function SaveButton({ save }: { save: () => void }) @{
   const formatForDisplay = useFormatForDisplay()
+  const formatForAria = useFormatForAria()
+  useHotkey(binding, () => save())
 
-  <div ref={setPanel} tabIndex={0}>
-    Save <kbd>{formatForDisplay('Mod+S')}</kbd>
-  </div>
+  <button type="button" onClick={save} aria-keyshortcuts={formatForAria(binding)}>
+    Save <kbd>{formatForDisplay(binding)}</kbd>
+  </button>
 }
 ```
+
+For separate keycaps, render each string from `formatForDisplay(binding, { parts: true })` in its own `<kbd>`. If the app supplies a `layoutMap` for physical keys, pass it in the same options object.
 
 ## Hook call sites, refs and providers
 

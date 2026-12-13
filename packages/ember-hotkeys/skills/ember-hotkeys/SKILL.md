@@ -1,11 +1,9 @@
 ---
 name: ember-hotkeys
 description: >-
-  Use when adding or fixing keyboard shortcuts in an Ember app with
-  @tanstack/ember-hotkeys: the useHotkey and useHotkeys template helpers,
-  onHotkey and onHotkeys element modifiers, createHotkeysScope defaults,
-  scopes activated from the hotkey manager, app hotkeys, recorders, and held
-  keys in strict-mode .gts components, or replacing keydown event listeners.
+  For Ember features that respond to key presses or show keyboard shortcuts in the UI or ARIA attributes,
+  including command palettes, shortcut hints on buttons, dialog controls,
+  held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup.
 metadata:
   purpose: >-
     Ember bindings for TanStack Hotkeys: template helpers, element modifiers,
@@ -32,6 +30,8 @@ requires:
 
 # TanStack Hotkeys in Ember
 
+Use TanStack Ember Hotkeys for keyboard shortcuts and keydown or keyup handlers. If users can rebind shortcuts, read the active binding from the app catalog for both registration and labels.
+
 ## API discovery
 
 Find the public export in `node_modules/@tanstack/ember-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `useHotkey.d.ts`. See `types.d.ts` for state shapes.
@@ -40,35 +40,41 @@ Helpers are template helpers, not plain JS functions. State readers take the com
 
 - **Template helpers & element modifiers:** `{{useHotkey}}`, `{{useHotkeys}}` (document), `{{onHotkey}}`, `{{onHotkeys}}` (element-scoped modifiers), `defineHotkey` (type-checks standalone items for `useHotkeys`/`onHotkeys`).
 - **Shared defaults & startup:** `createHotkeysScope(defaults?)` (returns default-configured `useHotkey`/`useHotkeys`/`onHotkey`/`onHotkeys`), `provideAppHotkeys(appHotkeys, options?)` (call before app boot), `getHotkeyManager().activateScope(scope, options?)` (returns release function).
-- **Display & layout:** `useFormatForDisplay(scope?)`, `useFormatForAria(scope?)`, `useKeyboardLayout(this, scope?)` (prefer these over the deprecated plain `formatForDisplay`/`formatForAria` exports in components).
+- **Labels:** `useFormatForDisplay(scope?)`, `useFormatForAria(scope?)`.
 - **App catalog & recording:** `useAppHotkeys(this)`, `useAppHotkeyList(this)`, `useCustomHotkeys(this)`, `useHotkeyRecorder(this, options, scope?)` (standalone function, not on `createHotkeysScope`).
 - **Live inspection & key state:** `useHotkeyRegistrations(this)` (`.hotkeys`), `useHotkeyScopesState(this)`, `useHotkeyHint(this, hotkey, options?)`, `useKeyHold(this, key)`, `useKeyLockState(this, key)` (use for Caps/Num/Scroll Lock instead of `useKeyHold`), `useHeldKeys(this)`, `useHeldKeyCodes(this)`.
 
 Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
 
-## Shortcut registration
+## Register and Display keyboard shortcuts
 
-Requires Ember 4.12+ (examples use strict-mode `.gts` components). Prefer using the template helpers and modifiers directly in each component. Import everything (including core helpers like `defineAppHotkeys`, `provideAppHotkeys`, `getHotkeyManager`, and `matchesKeyboardEvent`) from `@tanstack/ember-hotkeys`.
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`. Use the template helper in an Ember 4.12+ strict-mode component.
 
 ```gts
 import Component from '@glimmer/component'
-import { tracked } from '@glimmer/tracking'
-import { array } from '@ember/helper'
-import { onHotkey, useHotkey } from '@tanstack/ember-hotkeys'
+import { on } from '@ember/modifier'
+import {
+  useFormatForAria,
+  useFormatForDisplay,
+  useHotkey,
+  type HotkeyChord,
+} from '@tanstack/ember-hotkeys'
 
-export default class Editor extends Component {
-  @tracked dirty = false
-  save = () => saveDocument()
-  close = () => closePanel()
-  scrollToTop = () => window.scrollTo({ top: 0 })
+export default class SaveButton extends Component<{ Args: { save: () => void } }> {
+  binding: HotkeyChord = 'Mod+S'
+  formatForDisplay = useFormatForDisplay()
+  formatForAria = useFormatForAria()
 
   <template>
-    {{useHotkey "Mod+S" this.save enabled=this.dirty}}
-    {{useHotkey (array "G" "G") this.scrollToTop}}
-    <div tabindex="0" {{onHotkey "Escape" this.close}}>Panel</div>
+    {{useHotkey this.binding @save}}
+    <button type="button" {{on "click" @save}} aria-keyshortcuts={{this.formatForAria this.binding}}>
+      Save <kbd>{{this.formatForDisplay this.binding}}</kbd>
+    </button>
   </template>
 }
 ```
+
+For separate keycaps, render each string from `formatForDisplay(binding, { parts: true })` in its own `<kbd>`. If the app supplies a `layoutMap` for physical keys, pass it in the same options object.
 
 ## Template helpers, callbacks and FastBoot
 
