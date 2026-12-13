@@ -1,5 +1,43 @@
 # @tanstack/react-hotkeys
 
+## 0.38.0
+
+### Minor Changes
+
+- [#371](https://github.com/TanStack/hotkeys/pull/371) [`4fa3fee`](https://github.com/TanStack/hotkeys/commit/4fa3fee817a566e6cd346dba5f7faea6609ece11) - Add an app-wide hint mode, and let components change the single-key shortcut setting.
+
+  The hint mode sets when hints show across the whole app:
+
+  - `'matching'` (default): while the user holds a modifier or is partway through a sequence
+  - `'active'`: at all times, for hotkeys that can fire now
+  - `'all'`: at all times, for every registered hotkey, including disabled ones and ones outside the active scope
+  - `'off'`: never
+
+  Read and change it with `useHotkeyHintMode()`, which returns `[mode, setMode]` in React, Preact, and Octane and the writable form that fits each other adapter. Outside components, call `setHotkeyHintMode()`. To save it with the user's preferences, pass `hotkeyHintMode` and `onHotkeyHintModeChange` to the provider.
+
+  Single-key shortcuts work the same way: read and change the setting with `useSuspendCharacterKeys()`, and save it with the provider's `suspendCharacterKeys` and the new `onSuspendCharacterKeysChange`.
+
+  Breaking: `getHotkeyManager().suspendCharacterKeys()`, which returned a function to resume, is now `getHotkeyManager().setSuspendCharacterKeys(suspended)`. Pass `true` to suspend and `false` to resume. The last change wins, so suspensions are no longer counted. The provider's `suspendCharacterKeys` prop still works, but a later change from a component or the setter now overrides it until the prop's value changes. A provider that passes `suspendCharacterKeys={false}` also overrides another provider's `true`, so leave the prop out of providers that don't set it.
+
+- [#371](https://github.com/TanStack/hotkeys/pull/371) [`4fa3fee`](https://github.com/TanStack/hotkeys/commit/4fa3fee817a566e6cd346dba5f7faea6609ece11) - Show shortcut hints for sequences, and wait 250 ms before a hint appears.
+
+  A hint for a sequence such as `['G', 'I']` now shows after the user presses its first key and pauses, until the sequence's `timeout` ends. It needs no option and no modifier key.
+
+  Every hint now waits 250 ms, so a shortcut pressed at full speed shows none. Pass `delay` to change the wait, or `delay: 0` for the earlier timing:
+
+  ```ts
+  const showHint = useHotkeyHint('Mod+S', { delay: 0 })
+  ```
+
+  Set `delay`, `exact`, and `platform` for every hint with the provider's new `defaultOptions.hotkeyHint`. Hints also follow the provider's `defaultOptions.platform` now. Tests that hold a modifier and check for a hint right away need `delay: 0` or must advance timers past the delay.
+
+  New `useHotkeyHints()` returns every registration whose hint shows right now, such as to list the keys that can follow. The name follows each adapter's convention: `createHotkeyHints` in Solid and Alpine, `getHotkeyHints` in Svelte, `injectHotkeyHints` in Angular, and `HotkeyHintsController` in Lit.
+
+### Patch Changes
+
+- Updated dependencies [[`4fa3fee`](https://github.com/TanStack/hotkeys/commit/4fa3fee817a566e6cd346dba5f7faea6609ece11), [`4fa3fee`](https://github.com/TanStack/hotkeys/commit/4fa3fee817a566e6cd346dba5f7faea6609ece11)]:
+  - @tanstack/hotkeys@0.50.0
+
 ## 0.37.1
 
 ### Patch Changes
