@@ -11,7 +11,7 @@ metadata:
   type: framework
   framework: solid
   library: '@tanstack/solid-hotkeys'
-  library_version: '0.36.0'
+  library_version: '1.0.0'
 sources:
   - src/createHotkey.ts
   - src/createHotkeys.ts
