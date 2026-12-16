@@ -34099,29 +34099,29 @@
       ]
     },
     "source:docs/reference/functions/hotkey.md": {
-      "fingerprint": "c07402ed03a0a67bf740dbaca1645dff85c3579c3794ef006e8ee98dbdb6ed18",
+      "fingerprint": "a9919e0583345cc37fca6cf96fdb096a94e8e69dcf82cd6c324360fcff795a6d",
       "snapshot": {
-        "docs/reference/functions/hotkey.md": "a3b1b6eb9a45b46c46190d489a5ed850b10f0581ab08c6a20c35d175ba4b331d"
+        "docs/reference/functions/hotkey.md": "7177c3024c1e3c153172dbf75bab65a966f859cc5d2c15ce9e135d4dbbe8c898"
       },
-      "head": "90948049f90957b2cd0fc70e92712e5fba4dfe3d",
+      "head": "c12d62293c4aa7842832996608a8093b77678bc6",
       "outcome": "out-of-scope",
-      "reason": "Generated reference page for hotkey; only its source line moved. No skill describes reference pages.",
+      "reason": "Generated reference page; only the source line link moved.",
       "evidence": [
         "Changed files: docs/reference/functions/hotkey.md",
-        "pnpm test:pr passed; core type check time for 20 Hotkey-typed calls is 2.52 s."
+        "pnpm test:pr passed (397 tasks), including test:types, test:lib, test:docs, test:knip and lint; size-limit passes, everything stays at 17,308 B; hotkey-type-performance check time 2.53 s."
       ]
     },
     "source:packages/hotkeys/src/hotkey.ts": {
-      "fingerprint": "c4a625ccd6952827dc823c1ae26ba83f965fcd9cc3a3ca1900be1b334d7682c4",
+      "fingerprint": "96d8ea6419ed50388faa63a775d3ccff10942a21a966d2cbf9a928c495d336b8",
       "snapshot": {
-        "packages/hotkeys/src/hotkey.ts": "dcfb2c3641720be79deed06b03a8b3f883c6326b7b1db1e73f2c1efff1cad63a"
+        "packages/hotkeys/src/hotkey.ts": "78cdf34653cdb3a5a297e19d47a85c9b9b453714b2338b66714fd77d1d19fef0"
       },
-      "head": "90948049f90957b2cd0fc70e92712e5fba4dfe3d",
+      "head": "c12d62293c4aa7842832996608a8093b77678bc6",
       "outcome": "no-change",
-      "reason": "hotkey now also rejects the app hotkey brand on a sequence of strings. hotkeys-core says hotkey checks a hotkey as useHotkey does and does not describe the brand, so its guidance stays accurate.",
+      "reason": "hotkey now rejects a union with a member that is a branded sequence of strings. Only an array cast to carry the internal app hotkey brand reaches this case, so the hotkeys-core guidance (hotkey rejects app hotkeys; declare them with defineAppHotkeys) already covers it.",
       "evidence": [
         "Changed files: packages/hotkeys/src/hotkey.ts",
-        "pnpm test:pr passed; core type check time for 20 Hotkey-typed calls is 2.52 s."
+        "pnpm test:pr passed (397 tasks), including test:types, test:lib, test:docs, test:knip and lint; size-limit passes, everything stays at 17,308 B; hotkey-type-performance check time 2.53 s."
       ]
     },
     "source:packages/hotkeys/tests/hotkey-type-performance.test.ts": {
@@ -34138,16 +34138,16 @@
       ]
     },
     "source:packages/hotkeys/tests/hotkey.test.ts": {
-      "fingerprint": "06739c127a1768a90f92ece5eab38d055c893ece50a7961b240673a654160325",
+      "fingerprint": "3390288d5c0e134b34ba05ae3abaff278032303cf2f6f33871f7bd1d1d07dbd6",
       "snapshot": {
-        "packages/hotkeys/tests/hotkey.test.ts": "0f17d2c10eb8372ce574ae20c0415112c432d3484a41bb0cd152029df3f4eea4"
+        "packages/hotkeys/tests/hotkey.test.ts": "7ad9968554ec5c049438505aa67eb28cd06815527b4316c3bf819f32e8e48a56"
       },
-      "head": "90948049f90957b2cd0fc70e92712e5fba4dfe3d",
+      "head": "c12d62293c4aa7842832996608a8093b77678bc6",
       "outcome": "out-of-scope",
-      "reason": "Type test for a branded string sequence. No skill describes test files.",
+      "reason": "Tests for the branded union rejection and an accepted string and sequence union. No skill describes test files.",
       "evidence": [
         "Changed files: packages/hotkeys/tests/hotkey.test.ts",
-        "pnpm test:pr passed; core type check time for 20 Hotkey-typed calls is 2.52 s."
+        "pnpm test:pr passed (397 tasks), including test:types, test:lib, test:docs, test:knip and lint; size-limit passes, everything stays at 17,308 B; hotkey-type-performance check time 2.53 s."
       ]
     },
     "source:packages/lit-hotkeys/tests/exports.test.ts": {

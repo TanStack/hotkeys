@@ -5,6 +5,15 @@ import type {
 } from './hotkey.types'
 import type { HotkeyPlatform } from './platform'
 
+// Whether a union member is a sequence of strings that carries the app hotkey
+// brand. A separate alias makes the check run for each member.
+type HasSequenceBrand<T> =
+  T extends ReadonlyArray<string>
+    ? '~appHotkey' extends keyof T
+      ? true
+      : false
+    : false
+
 // Whether the hotkey, an entry, an alternate, or a sequence step carries the
 // app hotkey brand. `KnownHotkey` skips the unknown-key check on any branded
 // object. Strings are answered first, so a union such as `Hotkey` is not walked;
@@ -12,7 +21,7 @@ import type { HotkeyPlatform } from './platform'
 type HasAppHotkeyBrand<T> = [T] extends [never]
   ? false
   : [T] extends [string | ReadonlyArray<string> | null | undefined]
-    ? '~appHotkey' extends keyof T
+    ? true extends HasSequenceBrand<T>
       ? true
       : false
     : T extends string | null | undefined

@@ -35,6 +35,7 @@ describe('hotkey', () => {
   })
 
   it('accepts what useHotkey accepts', () => {
+    const either = 'Mod+K' as 'Mod+K' | readonly ['G', 'G']
     // The type check of this function is the test.
     function check(wide: Hotkey) {
       return [
@@ -53,6 +54,7 @@ describe('hotkey', () => {
           mac: 'Mod+Shift+Z',
           alternates: [{ default: 'Mod+Shift+Z', mac: null }],
         }),
+        hotkey(either),
         hotkey(wide),
       ]
     }
@@ -61,6 +63,9 @@ describe('hotkey', () => {
 
   it('rejects what useHotkey rejects', () => {
     const appHotkeys = defineAppHotkeys({ save: { hotkey: 'Mod+S' } })
+    const branded = 'Mod+K' as
+      | 'Mod+K'
+      | (readonly ['G', 'G'] & { readonly '~appHotkey': true })
     // The type check of this function is the test.
     function check() {
       return [
@@ -112,6 +117,8 @@ describe('hotkey', () => {
           // @ts-expect-error nor a branded sequence
           Object.assign(['G', 'G'] as const, { '~appHotkey': true as const }),
         ),
+        // @ts-expect-error nor a branded sequence in a union
+        hotkey(branded),
         // @ts-expect-error nor a branded sequence step
         hotkey(['G', { '~appHotkey': true, key: 'H', shfit: true }]),
       ]
