@@ -7,20 +7,23 @@ import type { HotkeyPlatform } from './platform'
 
 // Whether the hotkey, an entry, an alternate, or a sequence step carries the
 // app hotkey brand. `KnownHotkey` skips the unknown-key check on any branded
-// object. Strings are answered first, so a union such as `Hotkey` is not walked.
-type HasAppHotkeyBrand<T> = [T] extends [
-  string | ReadonlyArray<string> | null | undefined,
-]
+// object. Strings are answered first, so a union such as `Hotkey` is not walked;
+// `keyof` still finds a brand on a sequence of strings.
+type HasAppHotkeyBrand<T> = [T] extends [never]
   ? false
-  : T extends string | null | undefined
-    ? false
-    : T extends { readonly '~appHotkey': unknown }
+  : [T] extends [string | ReadonlyArray<string> | null | undefined]
+    ? '~appHotkey' extends keyof T
       ? true
-      : T extends ReadonlyArray<infer TPart>
-        ? HasAppHotkeyBrand<TPart>
-        : HasAppHotkeyBrand<
-            T[Extract<keyof T, HotkeyPlatform | 'default' | 'alternates'>]
-          >
+      : false
+    : T extends string | null | undefined
+      ? false
+      : T extends { readonly '~appHotkey': unknown }
+        ? true
+        : T extends ReadonlyArray<infer TPart>
+          ? HasAppHotkeyBrand<TPart>
+          : HasAppHotkeyBrand<
+              T[Extract<keyof T, HotkeyPlatform | 'default' | 'alternates'>]
+            >
 
 /**
  * Checks a hotkey as `useHotkey` checks its first argument, and returns it

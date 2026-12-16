@@ -34099,29 +34099,29 @@
       ]
     },
     "source:docs/reference/functions/hotkey.md": {
-      "fingerprint": "7046c7ef676c436c81ac787fe4b1f6fbe7ee6218df911436b8bd56efd361763e",
+      "fingerprint": "c07402ed03a0a67bf740dbaca1645dff85c3579c3794ef006e8ee98dbdb6ed18",
       "snapshot": {
-        "docs/reference/functions/hotkey.md": "f4f8e5c86e7d77bfc25808d905fbf7cf38321d35ad7c3ee404ebc19ec0a2e195"
+        "docs/reference/functions/hotkey.md": "a3b1b6eb9a45b46c46190d489a5ed850b10f0581ab08c6a20c35d175ba4b331d"
       },
-      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "head": "90948049f90957b2cd0fc70e92712e5fba4dfe3d",
       "outcome": "out-of-scope",
-      "reason": "Generated reference page for hotkey. No skill describes reference pages.",
+      "reason": "Generated reference page for hotkey; only its source line moved. No skill describes reference pages.",
       "evidence": [
         "Changed files: docs/reference/functions/hotkey.md",
-        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
+        "pnpm test:pr passed; core type check time for 20 Hotkey-typed calls is 2.52 s."
       ]
     },
     "source:packages/hotkeys/src/hotkey.ts": {
-      "fingerprint": "d0af9510dac57ec4903f1f812c8c01fe3da000b806153f3d0ec9d9099a570afd",
+      "fingerprint": "c4a625ccd6952827dc823c1ae26ba83f965fcd9cc3a3ca1900be1b334d7682c4",
       "snapshot": {
-        "packages/hotkeys/src/hotkey.ts": "fc3e71ed36cf33fd745bda56cbb008f30fc7abd0f54c96820f059f2b3afd2283"
+        "packages/hotkeys/src/hotkey.ts": "dcfb2c3641720be79deed06b03a8b3f883c6326b7b1db1e73f2c1efff1cad63a"
       },
-      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "head": "90948049f90957b2cd0fc70e92712e5fba4dfe3d",
       "outcome": "no-change",
-      "reason": "hotkey now also rejects the app hotkey brand on entries, alternates, and sequence steps. hotkeys-core says hotkey checks a hotkey as useHotkey does and does not describe the brand, so its guidance stays accurate.",
+      "reason": "hotkey now also rejects the app hotkey brand on a sequence of strings. hotkeys-core says hotkey checks a hotkey as useHotkey does and does not describe the brand, so its guidance stays accurate.",
       "evidence": [
         "Changed files: packages/hotkeys/src/hotkey.ts",
-        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
+        "pnpm test:pr passed; core type check time for 20 Hotkey-typed calls is 2.52 s."
       ]
     },
     "source:packages/hotkeys/tests/hotkey-type-performance.test.ts": {
@@ -34138,16 +34138,16 @@
       ]
     },
     "source:packages/hotkeys/tests/hotkey.test.ts": {
-      "fingerprint": "4eb226a78273f6dcb5a16db7bbe77e06d4502806f24ebf05c19bb2ad12f9a4de",
+      "fingerprint": "06739c127a1768a90f92ece5eab38d055c893ece50a7961b240673a654160325",
       "snapshot": {
-        "packages/hotkeys/tests/hotkey.test.ts": "0166d66f39f4c4ca8822bd5784ea893363dcecd373a7fe6a7b9d4440a2a8ad44"
+        "packages/hotkeys/tests/hotkey.test.ts": "0f17d2c10eb8372ce574ae20c0415112c432d3484a41bb0cd152029df3f4eea4"
       },
-      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "head": "90948049f90957b2cd0fc70e92712e5fba4dfe3d",
       "outcome": "out-of-scope",
-      "reason": "Type tests for nested app hotkey brands. No skill describes test files.",
+      "reason": "Type test for a branded string sequence. No skill describes test files.",
       "evidence": [
         "Changed files: packages/hotkeys/tests/hotkey.test.ts",
-        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
+        "pnpm test:pr passed; core type check time for 20 Hotkey-typed calls is 2.52 s."
       ]
     },
     "source:packages/lit-hotkeys/tests/exports.test.ts": {

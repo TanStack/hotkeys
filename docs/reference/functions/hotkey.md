@@ -9,7 +9,7 @@ title: hotkey
 function hotkey<T>(hotkey): T;
 ```
 
-Defined in: [hotkey.ts:52](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.ts#L52)
+Defined in: [hotkey.ts:55](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.ts#L55)
 
 Checks a hotkey as `useHotkey` checks its first argument, and returns it
 unchanged. Use it to define a hotkey once, as a constant, and pass it to

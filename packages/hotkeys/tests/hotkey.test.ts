@@ -108,6 +108,10 @@ describe('hotkey', () => {
         }),
         // @ts-expect-error nor a branded platform entry
         hotkey({ default: { '~appHotkey': true, key: 'S', shfit: true } }),
+        hotkey(
+          // @ts-expect-error nor a branded sequence
+          Object.assign(['G', 'G'] as const, { '~appHotkey': true as const }),
+        ),
         // @ts-expect-error nor a branded sequence step
         hotkey(['G', { '~appHotkey': true, key: 'H', shfit: true }]),
       ]
