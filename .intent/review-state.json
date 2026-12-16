@@ -34217,15 +34217,15 @@
       ]
     },
     "source:scripts/sync-skill-versions.ts": {
-      "fingerprint": "5cdd66b612d9802476dc5edc0bdeef1d005b89cf5b615e248c54a47b4bf249ba",
+      "fingerprint": "cdd9e1f7643493100de42aba0d278828a5b7f318983956a0de126f5d6a3e0a69",
       "snapshot": {
-        "scripts/sync-skill-versions.ts": "564841ca191aa0efbc680c2bd624d1fffe85c8f37821724cab973f4a7d19e33a"
+        "scripts/sync-skill-versions.ts": "c7fc23fc68ce8c16aac61004ea08a63a6b97b741a2cb9094fb8a7a6527bf8541"
       },
-      "head": "97878f801234002bb3c965531a57e0db7b20df8f",
+      "head": "5036f6c97677136317b12986200e9a3a34b474ff",
       "outcome": "no-change",
       "reason": "Adds a release script that keeps the recorded library versions in step with package.json. No skill guidance changes.",
       "evidence": [
-        "Changed: scripts/sync-skill-versions.ts at 97878f801234002bb3c965531a57e0db7b20df8f"
+        "Changed: scripts/sync-skill-versions.ts at 5036f6c97677136317b12986200e9a3a34b474ff"
       ]
     }
   }

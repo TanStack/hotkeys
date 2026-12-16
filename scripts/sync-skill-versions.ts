@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -26,12 +27,17 @@ interface Rewrite {
   packageJsonPath: string
   from: string
   to: string
+  /** The file as read. */
+  source: string
+  /** The file with the new version. */
   content: string
 }
 
 interface ReviewItem {
   id: string
   changedFiles: Array<string>
+  /** The SHA-256 of each file the item covers, as Intent read it. */
+  snapshot?: Record<string, string>
   outcome?: string
   reason?: string
   evidence?: Array<string>
@@ -45,16 +51,20 @@ const root = join(import.meta.dirname, '..')
 const write = process.argv.includes('--write')
 const corePackageJsonPath = 'packages/hotkeys/package.json'
 
-const frontmatter = /^---\r?\n[\s\S]*?\r?\n---/
-// The value stops at whitespace or `#`, so a comment after it is kept.
+const frontmatter = /^\uFEFF?---\r?\n[\s\S]*?\r?\n---/
+// The value stops at whitespace, so a comment after it is kept. YAML starts a
+// comment only at a `#` that follows whitespace.
 const value =
-  /(?<quote>['"]?)(?<version>[^'"\s#]*)\k<quote>(?=[ \t]*(?:#.*)?\r?$)/
+  /(?<quote>['"]?)(?<version>[^'"\s]*)\k<quote>(?=(?:[ \t]+#.*|[ \t]*)\r?$)/
+// Each key is matched as a direct child of its mapping, at two spaces, so the
+// same text inside a block scalar such as `description` is not the field.
 const skillVersion = new RegExp(
-  /^(?<before>[ \t]*library_version:[ \t]*)/.source + value.source,
+  /^(?<before>metadata:\r?\n(?:(?:[ \t].*)?\r?\n)*? {2}library_version:[ \t]*)/
+    .source + value.source,
   'm',
 )
 const artifactVersion = new RegExp(
-  /^(?<before>library:\r?\n(?:[ \t].*\r?\n)*? {2}version:[ \t]*)/.source +
+  /^(?<before>library:\r?\n(?:(?:[ \t].*)?\r?\n)*? {2}version:[ \t]*)/.source +
     value.source,
   'm',
 )
@@ -124,6 +134,7 @@ for (const file of files) {
     packageJsonPath: file.packageJsonPath,
     from: recorded,
     to: version,
+    source,
     content:
       source.slice(0, start) + version + source.slice(start + recorded.length),
   })
@@ -154,38 +165,79 @@ if (rewrites.length === 0) {
 // request. Read what is pending before the rewrite, so those stay pending.
 const alreadyPending = new Set(reviewReport().items.map((item) => item.id))
 
-const packageJsonOf = new Map<string, string>()
-for (const rewrite of rewrites) {
-  writeFileSync(join(root, rewrite.path), rewrite.content)
-  packageJsonOf.set(rewrite.path, rewrite.packageJsonPath)
-  console.log(`${rewrite.path}: ${rewrite.from} -> ${rewrite.to}`)
+function read(path: string): string {
+  return readFileSync(join(root, path), 'utf8')
 }
 
-const report = reviewReport()
+function sha256(text: string): string {
+  return createHash('sha256').update(text).digest('hex')
+}
+
+// The report above takes a few seconds. Don't overwrite an edit saved since.
+const edited = rewrites.filter(
+  (rewrite) => read(rewrite.path) !== rewrite.source,
+)
+if (edited.length > 0) {
+  console.error(
+    `These files changed while this ran. Run the fix again:\n${edited.map((rewrite) => rewrite.path).join('\n')}`,
+  )
+  process.exit(1)
+}
+
+const written = new Map<string, Rewrite>()
 let recordedCount = 0
-for (const item of report.items) {
-  if (alreadyPending.has(item.id) || item.changedFiles.length === 0) continue
-  if (!item.changedFiles.every((file) => packageJsonOf.has(file))) continue
-  item.outcome = 'no-change'
-  item.reason =
-    'Release version bump. Only the recorded library version changed, to match package.json.'
-  item.evidence = [
-    ...new Set(
-      item.changedFiles.map((file) => packageJsonOf.get(file) ?? file),
-    ),
-  ]
-  recordedCount++
-}
-
-if (recordedCount > 0) {
-  const directory = mkdtempSync(join(tmpdir(), 'hotkeys-skill-versions-'))
-  try {
-    const reportPath = join(directory, 'review.json')
-    writeFileSync(reportPath, JSON.stringify(report, null, 2))
-    intent('maintainer', 'review', '--record', reportPath)
-  } finally {
-    rmSync(directory, { recursive: true, force: true })
+try {
+  for (const rewrite of rewrites) {
+    writeFileSync(join(root, rewrite.path), rewrite.content)
+    written.set(rewrite.path, rewrite)
+    console.log(`${rewrite.path}: ${rewrite.from} -> ${rewrite.to}`)
   }
+
+  const report = reviewReport()
+  for (const item of report.items) {
+    if (alreadyPending.has(item.id) || item.changedFiles.length === 0) continue
+    // A version-only change is a file this run wrote that Intent read exactly
+    // as written. Anything else stays pending.
+    const versionOnly = item.changedFiles.every((file) => {
+      const rewrite = written.get(file)
+      return rewrite && item.snapshot?.[file] === sha256(rewrite.content)
+    })
+    if (!versionOnly) continue
+    item.outcome = 'no-change'
+    item.reason =
+      'Release version bump. Only the recorded library version changed, to match package.json.'
+    item.evidence = [
+      ...new Set(
+        item.changedFiles.map(
+          (file) => written.get(file)?.packageJsonPath ?? file,
+        ),
+      ),
+    ]
+    recordedCount++
+  }
+
+  if (recordedCount > 0) {
+    const directory = mkdtempSync(join(tmpdir(), 'hotkeys-skill-versions-'))
+    try {
+      const reportPath = join(directory, 'review.json')
+      writeFileSync(reportPath, JSON.stringify(report, null, 2))
+      intent('maintainer', 'review', '--record', reportPath)
+    } finally {
+      rmSync(directory, { recursive: true, force: true })
+    }
+  }
+} catch (error) {
+  // A rewrite without its recorded review would look finished on the next run,
+  // so undo the rewrites, except in a file edited since.
+  for (const rewrite of written.values()) {
+    if (read(rewrite.path) === rewrite.content) {
+      writeFileSync(join(root, rewrite.path), rewrite.source)
+    }
+  }
+  console.error(
+    'Could not record the review outcomes, so the version changes were undone.',
+  )
+  throw error
 }
 
 console.log(
