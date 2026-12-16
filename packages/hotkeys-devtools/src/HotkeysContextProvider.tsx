@@ -98,12 +98,16 @@ export function HotkeysContextProvider(props: { children: any }) {
   // Create local signals that will be updated by subscriptions
   const [registrations, setRegistrations] = createSignal(
     readRegistrations(manager),
+    { ownedWrite: true },
   )
   const [appHotkeysStore, setAppHotkeysStore] =
-    createSignal<AppHotkeysStore | null>(manager.appHotkeys.state)
+    createSignal<AppHotkeysStore | null>(manager.appHotkeys.state, {
+      ownedWrite: true,
+    })
   const [appHotkeysVersion, setAppHotkeysVersion] = createSignal(0)
   const [scopes, setScopes] = createSignal<HotkeyScopesState>(
     manager.scopes.state,
+    { ownedWrite: true },
   )
   const [heldKeys, setHeldKeys] = createSignal<Array<string>>(
     tracker.store.state.heldKeys,

@@ -7,7 +7,7 @@ import {
   publishAppHotkeysStore,
 } from '@tanstack/hotkeys'
 import { withKeyLocks } from '@tanstack/hotkeys-test-utils'
-import { flush } from 'solid-js'
+import { flush, onCleanup } from 'solid-js'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
   HotkeysContextProvider,
@@ -106,6 +106,40 @@ describe('devtools live updates', () => {
     ])
     unpublish()
     flush()
+    expect(state.appHotkeys()).toEqual([])
+  })
+
+  it('follows hotkeys, scopes, and app hotkeys that an unmounting component releases', () => {
+    const manager = HotkeyManager.getInstance()
+    KeyStateTracker.getInstance()
+    const state = mountState()
+
+    const disposeApp = render(() => {
+      const handle = manager.register('Mod+K', () => {})
+      const release = manager.activateScope('dialog')
+      const unpublish = publishAppHotkeysStore(
+        new AppHotkeysStore(
+          defineAppHotkeys({
+            'doc.save': { hotkey: 'Mod+S', meta: { name: 'Save' } },
+          }),
+        ),
+      )
+      onCleanup(() => {
+        handle.unregister()
+        release()
+        unpublish()
+      })
+      return null
+    }, document.createElement('div'))
+    flush()
+    expect(state.registrations().map((r) => r.hotkey)).toEqual(['Mod+K'])
+    expect(state.scopes().active).toContain('dialog')
+    expect(state.appHotkeys()).toHaveLength(1)
+
+    disposeApp()
+    flush()
+    expect(state.registrations()).toEqual([])
+    expect(state.scopes().active).not.toContain('dialog')
     expect(state.appHotkeys()).toEqual([])
   })
 })
