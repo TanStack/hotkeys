@@ -747,6 +747,156 @@ describe('registration rows', () => {
     expect(badges(rows(ui)[0]!)).toContain('off')
     expect(detailRows(ui).enabled).toBe('false')
   })
+
+  it('shows hotkeys that suspendCharacterKeys suspends, and why', () => {
+    const manager = HotkeyManager.getInstance()
+    manager.register('K', () => {}, options)
+    manager.register('Mod+K', () => {}, options)
+    const ui = mountPanel()
+    const notice = () => ui.querySelector('[data-character-keys-notice]')
+    expect(notice()).toBeNull()
+
+    manager.setSuspendCharacterKeys(true)
+    flush()
+    const [k, modK] = rows(ui)
+    expect(badges(k!)).toContain('suspended')
+    expect(badges(k!)).not.toContain('on')
+    expect(k!.classList.contains('hotkeyRowDimmed')).toBe(true)
+    expect(badges(modK!)).toContain('on')
+    expect(modK!.classList.contains('hotkeyRowDimmed')).toBe(false)
+    expect(text(notice())).toContain('1 hotkey')
+
+    click(k!)
+    expect(infoGrid(ui).Status).toBe('suspended')
+    expect(text(details(ui).querySelector('[data-status-reason]'))).toContain(
+      'suspendCharacterKeys',
+    )
+    // `enabled` is the option, which suspension leaves alone.
+    expect(detailRows(ui).enabled).toBe('true')
+
+    manager.setSuspendCharacterKeys(false)
+    flush()
+    expect(badges(rows(ui)[0]!)).toContain('on')
+    expect(infoGrid(ui).Status).toBe('active')
+    expect(details(ui).querySelector('[data-status-reason]')).toBeNull()
+    expect(notice()).toBeNull()
+  })
+
+  it('explains a suspended sequence in its details', () => {
+    const manager = HotkeyManager.getInstance()
+    manager.register(['G', 'H'], () => {}, options)
+    manager.setSuspendCharacterKeys(true)
+    const ui = mountPanel()
+    expect(badges(rows(ui)[0]!)).toContain('suspended')
+    click(rows(ui)[0]!)
+    expect(infoGrid(ui).Status).toBe('suspended')
+    expect(text(details(ui).querySelector('[data-status-reason]'))).toContain(
+      'suspendCharacterKeys',
+    )
+  })
+
+  it('leaves the count out of the notice when no hotkey types a character', () => {
+    const manager = HotkeyManager.getInstance()
+    manager.register('Mod+K', () => {}, options)
+    manager.setSuspendCharacterKeys(true)
+    const ui = mountPanel()
+    expect(text(ui.querySelector('[data-character-keys-notice]'))).toBe(
+      'Character keys are suspended.',
+    )
+  })
+
+  it('explains hotkeys suspended by their scope', () => {
+    const manager = HotkeyManager.getInstance()
+    manager.register('Mod+S', () => {}, options)
+    manager.register('Escape', () => {}, { ...options, scope: 'dialog' })
+    const ui = mountPanel()
+    const reason = () => text(details(ui).querySelector('[data-status-reason]'))
+
+    click(rows(ui)[1]!)
+    expect(badges(rows(ui)[1]!)).toContain('suspended')
+    expect(reason()).toContain("Nothing has activated the 'dialog' scope")
+
+    const release = manager.activateScope('dialog', { exclusive: true })
+    flush()
+    click(rows(ui)[1]!)
+    expect(infoGrid(ui).Status).toBe('suspended')
+    expect(reason()).toContain("The 'dialog' scope is exclusive")
+    release()
+    flush()
+  })
+})
+
+describe('app hotkey conflicts', () => {
+  const conflictItems = (root: Element) =>
+    Array.from(root.querySelectorAll('[data-app-hotkey-conflict]'), text)
+
+  function setup() {
+    const store = new AppHotkeysStore(
+      defineAppHotkeys({
+        'doc.save': { hotkey: 'Mod+S', meta: { name: 'Save' } },
+        'doc.share': {
+          hotkey: { default: 'Mod+Shift+S', mac: 'Mod+S' },
+          meta: { name: 'Share' },
+        },
+        'doc.print': { hotkey: 'Mod+P' },
+      }),
+      { platform: 'windows' },
+    )
+    const manager = HotkeyManager.getInstance()
+    manager.appHotkeys.setState(() => store)
+    manager.register('Mod+S', () => {}, { ...options, appHotkeyId: 'doc.save' })
+    return store
+  }
+
+  it('lists colliding app hotkeys on every platform, not only this one', () => {
+    setup()
+    const ui = mountPanel()
+    const section = ui.querySelector('[data-app-hotkey-conflicts]')!
+    expect(text(section)).toContain('App hotkey conflicts (1)')
+    expect(conflictItems(section)).toEqual([
+      expect.stringMatching(/Save.*Share.*macOS/),
+    ])
+    expect(conflictItems(section)[0]).not.toContain('Windows')
+    // The registered row and the declared row both carry the warning.
+    expect(rows(ui)[0]!.querySelector('[data-app-conflict]')).not.toBeNull()
+    const declared = Array.from(ui.querySelectorAll('.hotkeyRowInactive'))
+    expect(
+      declared.map((row) => !!row.querySelector('[data-app-conflict]')),
+    ).toEqual([true, false])
+  })
+
+  it('shows the conflicts of the selected app hotkey and follows custom hotkeys', async () => {
+    const store = setup()
+    const ui = mountPanel()
+    click(ui.querySelectorAll('.hotkeyRowInactive')[0]!)
+    expect(conflictItems(details(ui))).toEqual([
+      expect.stringMatching(/Save.*macOS/),
+    ])
+
+    click(rows(ui)[0]!)
+    expect(conflictItems(details(ui))).toEqual([
+      expect.stringMatching(/Share.*macOS/),
+    ])
+
+    store.setCustomHotkey('doc.share', 'Mod+Alt+S')
+    await Promise.resolve()
+    flush()
+    expect(ui.querySelector('[data-app-hotkey-conflicts]')).toBeNull()
+    expect(conflictItems(details(ui))).toEqual([])
+    expect(ui.querySelector('[data-app-conflict]')).toBeNull()
+  })
+
+  it('selects an app hotkey from the conflict list', () => {
+    setup()
+    const ui = mountPanel()
+    const section = ui.querySelector('[data-app-hotkey-conflicts]')!
+    const [save, share] = section.querySelectorAll('button')
+    click(share!)
+    expect(infoGrid(ui)['App hotkey']).toBe('doc.share')
+    // A registered app hotkey selects its registration.
+    click(save!)
+    expect(rows(ui)[0]!.classList.contains('hotkeyRowSelected')).toBe(true)
+  })
 })
 
 describe('scope groups', () => {

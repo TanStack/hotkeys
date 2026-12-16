@@ -2,6 +2,7 @@ import {
   HotkeyManager,
   KeyStateTracker,
   detectPlatform,
+  findAppHotkeyConflicts,
   getKeyboardLayoutStore,
   loadKeyboardLayout,
   toHotkeyRegistrationView,
@@ -14,6 +15,10 @@ import {
   onSettled,
   useContext,
 } from 'solid-js'
+import {
+  groupAppHotkeyConflicts,
+  indexAppHotkeyConflicts,
+} from './_app-hotkeys'
 import { needsSequenceProgressClock } from './sequence-progress'
 import type {
   AppHotkeyListItem,
@@ -25,14 +30,26 @@ import type {
   KeyboardLayoutMap,
 } from '@tanstack/hotkeys'
 import type { Accessor } from 'solid-js'
+import type {
+  AppHotkeyConflictEntry,
+  AppHotkeyConflictPair,
+} from './_app-hotkeys'
 
 interface HotkeysDevtoolsContextType {
   /** Every registration, chords and sequences. */
   registrations: Accessor<Array<HotkeyRegistrationView>>
   /** Declared app hotkeys from a framework provider, with live status. Empty without one. */
   appHotkeys: Accessor<Array<AppHotkeyListItem>>
+  /** `appHotkeys` by app hotkey id. */
+  appHotkeyById: Accessor<ReadonlyMap<string, AppHotkeyListItem>>
   /** The platform the app hotkeys store resolves hotkeys on. */
   appHotkeysPlatform: Accessor<HotkeyPlatform>
+  /** Pairs of app hotkeys that collide, on every platform, custom hotkeys included. */
+  appHotkeyConflicts: Accessor<Array<AppHotkeyConflictPair>>
+  /** The conflicts of each app hotkey, by its id. Absent for one without conflicts. */
+  appHotkeyConflictsById: Accessor<
+    ReadonlyMap<string, Array<AppHotkeyConflictEntry>>
+  >
   /** Active hotkey scopes. */
   scopes: Accessor<HotkeyScopesState>
   heldKeys: Accessor<Array<string>>
@@ -48,7 +65,10 @@ interface HotkeysDevtoolsContextType {
 const HotkeysDevtoolsContext = createContext<HotkeysDevtoolsContextType>({
   registrations: () => [],
   appHotkeys: () => [],
+  appHotkeyById: () => new Map(),
   appHotkeysPlatform: detectPlatform,
+  appHotkeyConflicts: () => [],
+  appHotkeyConflictsById: () => new Map(),
   scopes: () => ({
     active: [],
     exclusive: null,
@@ -144,10 +164,24 @@ export function HotkeysContextProvider(props: { children: any }) {
     appHotkeysVersion()
     return appHotkeysStore()?.getList(registrations()) ?? []
   })
+  const appHotkeyById = createMemo(
+    () => new Map(appHotkeys().map((item) => [item.appHotkey.id, item])),
+  )
   const appHotkeysPlatform = createMemo(() => {
     appHotkeysVersion()
     return appHotkeysStore()?.platform ?? detectPlatform()
   })
+  // Reads declarations only, so registrations coming and going don't rerun it.
+  const appHotkeyConflicts = createMemo(() => {
+    appHotkeysVersion()
+    const store = appHotkeysStore()
+    return store
+      ? groupAppHotkeyConflicts(findAppHotkeyConflicts(store.appHotkeys))
+      : []
+  })
+  const appHotkeyConflictsById = createMemo(() =>
+    indexAppHotkeyConflicts(appHotkeyConflicts()),
+  )
 
   // Subscribe to KeyStateTracker store
   onSettled(
@@ -186,7 +220,10 @@ export function HotkeysContextProvider(props: { children: any }) {
       value={{
         registrations,
         appHotkeys,
+        appHotkeyById,
         appHotkeysPlatform,
+        appHotkeyConflicts,
+        appHotkeyConflictsById,
         scopes,
         heldKeys,
         heldCodes,

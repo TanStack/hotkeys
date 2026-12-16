@@ -1541,15 +1541,15 @@
       ]
     },
     "source:packages/hotkeys-devtools/src/components/DetailsPanel.tsx": {
-      "fingerprint": "b47922d2e563b86378ef585b536da3ea565a66b55d780f0c180abaab15e8c54d",
+      "fingerprint": "15bf3de1075f6512a95feba660246a9403b31d62fe48d73d1f09958c2950d65f",
       "snapshot": {
-        "packages/hotkeys-devtools/src/components/DetailsPanel.tsx": "bf7e064d3ba5a1a9d2868f8fbdb959caba740017d45de808e4a731cae0b7a503"
+        "packages/hotkeys-devtools/src/components/DetailsPanel.tsx": "3fbe133508a66b6e608966ad7a694a8b22ab453fb37e4349d79e5b8e0490f909"
       },
-      "head": "6aab27c62f9c88084ad6b365d932cf4f0ce70e51",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "head": "6e4d8dc85286f9c26cd65f4092021505ddd2ceb5",
+      "outcome": "no-change",
+      "reason": "Devtools panel UI only. The framework skills mention the devtools only to install the plugin, so no guidance changes. docs/devtools.md lists the new panel features.",
       "evidence": [
-        "Changed files: packages/hotkeys-devtools/src/components/DetailsPanel.tsx"
+        "Changed: packages/hotkeys-devtools/src/components/DetailsPanel.tsx at 6e4d8dc85286f9c26cd65f4092021505ddd2ceb5"
       ]
     },
     "source:packages/hotkeys/tests/hotkey-manager.test.ts": {
@@ -2918,15 +2918,15 @@
       ]
     },
     "source:docs/devtools.md": {
-      "fingerprint": "7a29e360a1953eb2211cd2750064f3bbc4727cb4936e1b634403222ce6db7646",
+      "fingerprint": "ca8254616d5481d31ad6b5a33d44e4442be81b0d9065e5e4786147d4b7604fe2",
       "snapshot": {
-        "docs/devtools.md": "3a05d1915ad37fca37ba055f8dc3ccea8c8cbb9137e97f0d4f14b57af688f81b"
+        "docs/devtools.md": "2e529087cd2153f1aeeb890eb7a6615ae292ead4da662783bd3d546ddde6ed1c"
       },
-      "head": "d666cf370fb4d36d3c19b446c755d43f5d1c20af",
+      "head": "6e4d8dc85286f9c26cd65f4092021505ddd2ceb5",
       "outcome": "no-change",
-      "reason": "Updated overview.md prose and devtools.md anchor; no library API, behavior, or skill change.",
+      "reason": "Devtools panel UI only. The framework skills mention the devtools only to install the plugin, so no guidance changes. docs/devtools.md lists the new panel features.",
       "evidence": [
-        "Changed: docs/devtools.md at d666cf370fb4d36d3c19b446c755d43f5d1c20af"
+        "Changed: docs/devtools.md at 6e4d8dc85286f9c26cd65f4092021505ddd2ceb5"
       ]
     },
     "source:docs/installation.md": {
@@ -12910,27 +12910,27 @@
       "evidence": ["packages/hotkeys-devtools/src/_issues.ts"]
     },
     "source:packages/hotkeys-devtools/src/styles/use-styles.ts": {
-      "fingerprint": "13bfe91d3a909ae855e04a42fb9a179da8ac9dbe03e36e2b44bbbdb4d85d4064",
+      "fingerprint": "b998b047cd179b02ba4c42f265d2fab312a8aac26980b8e4ecef3b33ef250d2a",
       "snapshot": {
-        "packages/hotkeys-devtools/src/styles/use-styles.ts": "7df1bae4b8d1115a841cdeeb3523458f5776b7eff3b79ec62f8761582a14fdef"
+        "packages/hotkeys-devtools/src/styles/use-styles.ts": "a992bcf43c8d2e1bad117f1471133d6ba7341e7be038bb18827d0565115848c6"
       },
-      "head": "e5c7783a61bda6aa5e9ebee4dc783ae5260f8446",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, devtools display code, docs navigation, and the new React example. No skill describes them.",
+      "head": "5df3a71263cf392e5cf4bed77d7c77ee389e14e8",
+      "outcome": "no-change",
+      "reason": "Devtools panel UI only. The framework skills mention the devtools only to install the plugin (for example react-hotkeys SKILL.md, 'Server rendering, migration and devtools'), so no guidance changes.",
       "evidence": [
-        "Changed files: packages/hotkeys-devtools/src/styles/use-styles.ts"
+        "Changed: packages/hotkeys-devtools/src/styles/use-styles.ts at 5df3a71263cf392e5cf4bed77d7c77ee389e14e8"
       ]
     },
     "source:packages/hotkeys-devtools/tests/registrations.test.tsx": {
-      "fingerprint": "9899f9f80a7b9f02d3483221dfe5110e52d3393778771a8a9be56dae8a113ca1",
+      "fingerprint": "3d471fb75335f2239bbf3cd2ad43198ea0fbfdcceccb819bb2a1f34f08465b3b",
       "snapshot": {
-        "packages/hotkeys-devtools/tests/registrations.test.tsx": "a55d19f6b223d0677b5b66111633a471bae2c9928575598349ff6f49b6ebc5a0"
+        "packages/hotkeys-devtools/tests/registrations.test.tsx": "d133a3c70d87f4d7e8a17b8f26ea520e7dbd34541849b53961742980dceb9978"
       },
-      "head": "6aab27c62f9c88084ad6b365d932cf4f0ce70e51",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "head": "5df3a71263cf392e5cf4bed77d7c77ee389e14e8",
+      "outcome": "no-change",
+      "reason": "Devtools panel UI only. The framework skills mention the devtools only to install the plugin (for example react-hotkeys SKILL.md, 'Server rendering, migration and devtools'), so no guidance changes.",
       "evidence": [
-        "Changed files: packages/hotkeys-devtools/tests/registrations.test.tsx"
+        "Changed: packages/hotkeys-devtools/tests/registrations.test.tsx at 5df3a71263cf392e5cf4bed77d7c77ee389e14e8"
       ]
     },
     "source:packages/hotkeys/src/_recorder-chord.ts": {
@@ -17851,15 +17851,15 @@
       ]
     },
     "source:packages/hotkeys-devtools/src/HotkeysContextProvider.tsx": {
-      "fingerprint": "6781e345a3e2c95e1d2eb28e4127ed75703969f0d843ad3c422b3ae63bad75ae",
+      "fingerprint": "616e3278e569deab7fada3d36ca19b3d0d8253664612bd38e833d081c0d58f02",
       "snapshot": {
-        "packages/hotkeys-devtools/src/HotkeysContextProvider.tsx": "f68e71df25aa4fa0effe13b213124a78c9f26ce45de9fca73d7ece9e37a20934"
+        "packages/hotkeys-devtools/src/HotkeysContextProvider.tsx": "0ce6b4072398b856da9a50c30cde2386cffe537491bd9e4f800d65d7fa18ada2"
       },
-      "head": "807eebb466a3cdc6bf0458e93441a7514039da1e",
+      "head": "6e4d8dc85286f9c26cd65f4092021505ddd2ceb5",
       "outcome": "no-change",
-      "reason": "Devtools display, two additive read-only fields in core, guide sentences, or regenerated reference pages. No skill covers them.",
+      "reason": "Devtools panel UI only. The framework skills mention the devtools only to install the plugin, so no guidance changes. docs/devtools.md lists the new panel features.",
       "evidence": [
-        "Changed files: packages/hotkeys-devtools/src/HotkeysContextProvider.tsx"
+        "Changed: packages/hotkeys-devtools/src/HotkeysContextProvider.tsx at 6e4d8dc85286f9c26cd65f4092021505ddd2ceb5"
       ]
     },
     "source:packages/hotkeys-devtools/src/_registrations.ts": {
@@ -17876,39 +17876,40 @@
       ]
     },
     "source:packages/hotkeys-devtools/src/_scopes.ts": {
-      "fingerprint": "f925845dc7cfa68eddfb02a166e104e5b5de5cb1f1b6ba33c2c6c48867b78bdf",
+      "fingerprint": "296ffd48b74f7cd8b5db8cef9c37da43090763d428ec302b331e4cb0a9a81d5a",
       "snapshot": {
-        "packages/hotkeys-devtools/src/_scopes.ts": "ba88e49e84da70be7c0ba960912decced5662e07354fb6219422802c9d769d8b"
+        "packages/hotkeys-devtools/src/_scopes.ts": "2ca024aa7e3f353be8a1a930095ba0bf7da18d6f628f7e4d875abd4249ac95ca"
       },
-      "head": "ceb3d5f93b2439d373096ae80c354df1f77b3f3a",
+      "head": "5df3a71263cf392e5cf4bed77d7c77ee389e14e8",
       "outcome": "no-change",
-      "reason": "Library source: oxfmt import sorting and line wrapping only; no behavior change.",
+      "reason": "Devtools panel UI only. The framework skills mention the devtools only to install the plugin (for example react-hotkeys SKILL.md, 'Server rendering, migration and devtools'), so no guidance changes.",
       "evidence": [
-        "packages/hotkeys-devtools/src/_scopes.ts",
-        "git diff origin/main"
+        "Changed: packages/hotkeys-devtools/src/_scopes.ts at 5df3a71263cf392e5cf4bed77d7c77ee389e14e8"
       ]
     },
     "source:packages/hotkeys-devtools/src/components/HotkeyList.tsx": {
-      "fingerprint": "41e5ad742162c623f322dcafd0224be1048caa41661b42a8ab05f6a036692885",
+      "fingerprint": "96039fde4dcaf9f9ee7e301576a16359d6e440da97cd72db745e16bfaf28aecd",
       "snapshot": {
-        "packages/hotkeys-devtools/src/components/HotkeyList.tsx": "3c081e1caf001c917bf2ed90e7df78b3006fc1d9c4671787c03e6e81d2b855b9"
+        "packages/hotkeys-devtools/src/components/HotkeyList.tsx": "170e1fe9109905c6b6e76ea40444a71c91cb0d5d9f12b0465c05a1944c04ddfb"
       },
-      "head": "6aab27c62f9c88084ad6b365d932cf4f0ce70e51",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "head": "6e4d8dc85286f9c26cd65f4092021505ddd2ceb5",
+      "outcome": "no-change",
+      "reason": "Devtools panel UI only. The framework skills mention the devtools only to install the plugin, so no guidance changes. docs/devtools.md lists the new panel features.",
       "evidence": [
-        "Changed files: packages/hotkeys-devtools/src/components/HotkeyList.tsx"
+        "Changed: packages/hotkeys-devtools/src/components/HotkeyList.tsx at 6e4d8dc85286f9c26cd65f4092021505ddd2ceb5"
       ]
     },
     "source:packages/hotkeys-devtools/src/components/Shell.tsx": {
-      "fingerprint": "919486091af3f317767d145cf4cd6fb52400d4ee62d7568a4dd2ef667ab35883",
+      "fingerprint": "07ef25801d9777c82f84c2e5bc66d9d256973efab5a9577e8a77d5c0f92d1d38",
       "snapshot": {
-        "packages/hotkeys-devtools/src/components/Shell.tsx": "4381b111bf9f6fa52e50a447df3b95b43b412a7b2cb01c0f6f92181dbfbf907d"
+        "packages/hotkeys-devtools/src/components/Shell.tsx": "39e1956e3b0ff663334ab0c5a07d620270bfdc0ccd2e32ea311b5439acd77cf7"
       },
-      "head": "62484c0a986018704e1ebe3a7f7c93061fa90942",
+      "head": "5df3a71263cf392e5cf4bed77d7c77ee389e14e8",
       "outcome": "no-change",
-      "reason": "Solid 2 port of this file (imports, effects, attributes, versions) or a regenerated reference page. The solid-hotkeys skill covers the guidance change; no other skill guidance depends on it.",
-      "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
+      "reason": "Devtools panel UI only. The framework skills mention the devtools only to install the plugin (for example react-hotkeys SKILL.md, 'Server rendering, migration and devtools'), so no guidance changes.",
+      "evidence": [
+        "Changed: packages/hotkeys-devtools/src/components/Shell.tsx at 5df3a71263cf392e5cf4bed77d7c77ee389e14e8"
+      ]
     },
     "source:packages/hotkeys-devtools/src/components/index.tsx": {
       "fingerprint": "eb67b36a0ef5012195fd50cfd195adfe6c98a007be6945e3ea70c380321790c3",
@@ -19684,14 +19685,16 @@
       ]
     },
     "source:packages/hotkeys-devtools/tests/shell.test.tsx": {
-      "fingerprint": "d6e568611cd4a545e2d712963339f78cb953e5396e4204cdb4634104c8606f10",
+      "fingerprint": "53480126d82ebddc3afb6f112ee710fffef20f8eb0e163fc376cdd9bc7778725",
       "snapshot": {
-        "packages/hotkeys-devtools/tests/shell.test.tsx": "11cc5962a2c009b8aa12a4e5e942f96ba402c4ec06240f8e9452d8305099f53e"
+        "packages/hotkeys-devtools/tests/shell.test.tsx": "3645c2d4da095943a227adae8be5bb6ea79b6da9b23dcbb014a80bc3e12cebd1"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "6e4d8dc85286f9c26cd65f4092021505ddd2ceb5",
       "outcome": "no-change",
-      "reason": "Review fixes: one store publish per event, unfocused mouse events ignored, wording; the skill guidance still matches",
-      "evidence": ["packages/hotkeys-devtools/tests/shell.test.tsx"]
+      "reason": "Devtools panel UI only. The framework skills mention the devtools only to install the plugin, so no guidance changes. docs/devtools.md lists the new panel features.",
+      "evidence": [
+        "Changed: packages/hotkeys-devtools/tests/shell.test.tsx at 6e4d8dc85286f9c26cd65f4092021505ddd2ceb5"
+      ]
     },
     "source:packages/hotkeys/tests/alt-graph.test.ts": {
       "fingerprint": "85e9d156774a6cd3be55fd95fb2789227941c56795190c56b67d1c1d9676bc1f",
@@ -34096,6 +34099,42 @@
       "evidence": [
         "packages/vue-hotkeys/src/useSuspendCharacterKeys.ts",
         "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md"
+      ]
+    },
+    "source:packages/hotkeys-devtools/src/_app-hotkeys.ts": {
+      "fingerprint": "a14e04a44a408df5e0964b0a103c85c2c64b4b6f001c5ac6fdc202d310d0fa77",
+      "snapshot": {
+        "packages/hotkeys-devtools/src/_app-hotkeys.ts": "ea456d15a23b051f8e7ec11c89cb1e68e8fcbfc34a8f0a8aad554346ef8973fe"
+      },
+      "head": "6e4d8dc85286f9c26cd65f4092021505ddd2ceb5",
+      "outcome": "no-change",
+      "reason": "Devtools panel UI only. The framework skills mention the devtools only to install the plugin, so no guidance changes. docs/devtools.md lists the new panel features.",
+      "evidence": [
+        "Changed: packages/hotkeys-devtools/src/_app-hotkeys.ts at 6e4d8dc85286f9c26cd65f4092021505ddd2ceb5"
+      ]
+    },
+    "source:packages/hotkeys-devtools/src/components/AppHotkeyConflicts.tsx": {
+      "fingerprint": "96e47d873c18d60edf27bfb5ed01634b06448753fdbd6601d6f388838066c8c0",
+      "snapshot": {
+        "packages/hotkeys-devtools/src/components/AppHotkeyConflicts.tsx": "b1a7969519b428305839f7021545acda9cd3f650ef3bb62f5cd95b1bf423634d"
+      },
+      "head": "6e4d8dc85286f9c26cd65f4092021505ddd2ceb5",
+      "outcome": "no-change",
+      "reason": "Devtools panel UI only. The framework skills mention the devtools only to install the plugin, so no guidance changes. docs/devtools.md lists the new panel features.",
+      "evidence": [
+        "Changed: packages/hotkeys-devtools/src/components/AppHotkeyConflicts.tsx at 6e4d8dc85286f9c26cd65f4092021505ddd2ceb5"
+      ]
+    },
+    "source:packages/hotkeys-devtools/tests/app-hotkeys.test.ts": {
+      "fingerprint": "9e7870c5658d5c8b58f7babcbe0a657ae008f7d9f5f648cca963ac1ea3e2eb50",
+      "snapshot": {
+        "packages/hotkeys-devtools/tests/app-hotkeys.test.ts": "90182e3410ca3ebae67fed51ed00a33a442d4ace36a60c986c4c9689dad2f7d4"
+      },
+      "head": "5df3a71263cf392e5cf4bed77d7c77ee389e14e8",
+      "outcome": "no-change",
+      "reason": "Devtools panel UI only. The framework skills mention the devtools only to install the plugin (for example react-hotkeys SKILL.md, 'Server rendering, migration and devtools'), so no guidance changes.",
+      "evidence": [
+        "Changed: packages/hotkeys-devtools/tests/app-hotkeys.test.ts at 5df3a71263cf392e5cf4bed77d7c77ee389e14e8"
       ]
     },
     "source:docs/reference/functions/hotkey.md": {
