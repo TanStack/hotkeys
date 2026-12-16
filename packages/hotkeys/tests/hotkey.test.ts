@@ -99,6 +99,17 @@ describe('hotkey', () => {
         hotkey(appHotkeys.save),
         // @ts-expect-error an object with the app hotkey brand is not checked
         hotkey({ '~appHotkey': true, default: 'Mod+K', macos: 'Foo' }),
+        // @ts-expect-error nor is a branded alternate
+        hotkey({
+          default: 'Mod+K',
+          alternates: [
+            { '~appHotkey': true, default: 'Mod+S', macos: 'Mod+J' },
+          ],
+        }),
+        // @ts-expect-error nor a branded platform entry
+        hotkey({ default: { '~appHotkey': true, key: 'S', shfit: true } }),
+        // @ts-expect-error nor a branded sequence step
+        hotkey(['G', { '~appHotkey': true, key: 'H', shfit: true }]),
       ]
     }
     expect(check).toBeTypeOf('function')

@@ -420,6 +420,14 @@ test('API choice signals are separate from correctness and respect aliases', asy
   assert.equal(
     observe(
       'alternate-play',
+      define +
+        'function a(){const x=hotkey(y)}function b(){const y=hotkey(x)}useHotkey(x,play)',
+    ).apiChoice,
+    false,
+  )
+  assert.equal(
+    observe(
+      'alternate-play',
       "import * as hk from '@tanstack/react-hotkeys';const PLAY=hk.hotkey({default:'Space',alternates:['K']});hk.useHotkey(PLAY,play)",
     ).apiChoice,
     true,

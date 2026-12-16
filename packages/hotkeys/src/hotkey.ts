@@ -3,6 +3,24 @@ import type {
   KnownHotkey,
   RegisterableHotkey,
 } from './hotkey.types'
+import type { HotkeyPlatform } from './platform'
+
+// Whether the hotkey, an entry, an alternate, or a sequence step carries the
+// app hotkey brand. `KnownHotkey` skips the unknown-key check on any branded
+// object. Strings are answered first, so a union such as `Hotkey` is not walked.
+type HasAppHotkeyBrand<T> = [T] extends [
+  string | ReadonlyArray<string> | null | undefined,
+]
+  ? false
+  : T extends string | null | undefined
+    ? false
+    : T extends { readonly '~appHotkey': unknown }
+      ? true
+      : T extends ReadonlyArray<infer TPart>
+        ? HasAppHotkeyBrand<TPart>
+        : HasAppHotkeyBrand<
+            T[Extract<keyof T, HotkeyPlatform | 'default' | 'alternates'>]
+          >
 
 /**
  * Checks a hotkey as `useHotkey` checks its first argument, and returns it
@@ -35,10 +53,7 @@ export function hotkey<const T extends RegisterableHotkey>(
   hotkey: IfTypeParameter<
     T,
     RegisterableHotkey,
-    // An object with the app hotkey brand skips the unknown-key check.
-    [Extract<T, { readonly '~appHotkey': unknown }>] extends [never]
-      ? KnownHotkey<T>
-      : never
+    true extends HasAppHotkeyBrand<T> ? never : KnownHotkey<T>
   >,
 ): T {
   return hotkey as T

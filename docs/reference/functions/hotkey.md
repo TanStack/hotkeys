@@ -9,7 +9,7 @@ title: hotkey
 function hotkey<T>(hotkey): T;
 ```
 
-Defined in: [hotkey.ts:34](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.ts#L34)
+Defined in: [hotkey.ts:52](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey.ts#L52)
 
 Checks a hotkey as `useHotkey` checks its first argument, and returns it
 unchanged. Use it to define a hotkey once, as a constant, and pass it to
@@ -36,9 +36,7 @@ function from `@tanstack/hotkeys` there.
 
 ### hotkey
 
-[`IfTypeParameter`](../type-aliases/IfTypeParameter.md)\<`T`, [`RegisterableHotkey`](../type-aliases/RegisterableHotkey.md), \[`Extract`\<`T`, \{
-  `~appHotkey`: `unknown`;
-\}\>\] *extends* \[`never`\] ? [`KnownHotkey`](../type-aliases/KnownHotkey.md)\<`T`\> : `never`\>
+[`IfTypeParameter`](../type-aliases/IfTypeParameter.md)\<`T`, [`RegisterableHotkey`](../type-aliases/RegisterableHotkey.md), `true` *extends* `HasAppHotkeyBrand`\<`T`\> ? `never` : [`KnownHotkey`](../type-aliases/KnownHotkey.md)\<`T`\>\>
 
 ## Returns
 

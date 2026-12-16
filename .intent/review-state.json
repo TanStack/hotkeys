@@ -6648,16 +6648,16 @@
       ]
     },
     "source:docs/framework/alpine/guides/formatting-display.md": {
-      "fingerprint": "b14e94334b5d3395317a7536f4aa0985691c1d109cc2c295d865cfa3ef88eccf",
+      "fingerprint": "7685a13a14f3992ff99d39c554b0c81eaf569698e1762b2d96b1c30f47c5b013",
       "snapshot": {
-        "docs/framework/alpine/guides/formatting-display.md": "6d956388d0692d923fe095a86e6747bd082d01a2c6829aa77ea772185db60fd3"
+        "docs/framework/alpine/guides/formatting-display.md": "fe8b048abaac6bacb1806e780a8c78378e9690d3d464970dea909757c87175d9"
       },
-      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
-      "outcome": "updated",
-      "reason": "Guides add \"Define a hotkey once with hotkey\" and use it in the alternates formatting example. hotkeys-core carries the same guidance; guide samples are not repeated in skills.",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "no-change",
+      "reason": "The alternates example now imports hotkey from the adapter. hotkeys-core already names hotkey(...), and skills do not repeat guide samples.",
       "evidence": [
         "Changed files: docs/framework/alpine/guides/formatting-display.md",
-        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:docs/framework/alpine/guides/held-key-state-helpers.md": {
@@ -6673,16 +6673,16 @@
       ]
     },
     "source:docs/framework/angular/guides/formatting-display.md": {
-      "fingerprint": "61df5dfcb0c5a9515a874d3a9ea06fcbd844e1faa383c8e400aa56fcdf474609",
+      "fingerprint": "ae718ed75147abbd1320c553265f2785cee0e3867748e9adedb508e717237aef",
       "snapshot": {
-        "docs/framework/angular/guides/formatting-display.md": "f5d63b21b1e64e4be435d8cffddbd72039985afb09049b162857ea6a0148ae95"
+        "docs/framework/angular/guides/formatting-display.md": "1d5e809a159a68166a4b5793958378b86a210615e5febba97c7890c82d3d576e"
       },
-      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
-      "outcome": "updated",
-      "reason": "Guides add \"Define a hotkey once with hotkey\" and use it in the alternates formatting example. hotkeys-core carries the same guidance; guide samples are not repeated in skills.",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "no-change",
+      "reason": "The alternates example now imports hotkey from the adapter. hotkeys-core already names hotkey(...), and skills do not repeat guide samples.",
       "evidence": [
         "Changed files: docs/framework/angular/guides/formatting-display.md",
-        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:docs/framework/angular/guides/held-key-state-helpers.md": {
@@ -6698,16 +6698,16 @@
       ]
     },
     "source:docs/framework/ember/guides/formatting-display.md": {
-      "fingerprint": "5371646c54857554d080ce6e6c9c1843d5681a855bc2ee78812bf6d906114778",
+      "fingerprint": "4417d75e13b7421a53a0044764b509e062a5f16ab0dbf4d7fc4f6dfcf94d8319",
       "snapshot": {
-        "docs/framework/ember/guides/formatting-display.md": "a5012ec7475fcff7f7661145c1d5036a898e2cd725a20329175e0c1afa4f3f78"
+        "docs/framework/ember/guides/formatting-display.md": "aab21b58a3fb178e39b8f5a235b88ecba5cb96520d2dd6214d00a3df2e233f34"
       },
-      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
-      "outcome": "updated",
-      "reason": "Guides add \"Define a hotkey once with hotkey\" and use it in the alternates formatting example. hotkeys-core carries the same guidance; guide samples are not repeated in skills.",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "no-change",
+      "reason": "The alternates example now imports hotkey from the adapter. hotkeys-core already names hotkey(...), and skills do not repeat guide samples.",
       "evidence": [
         "Changed files: docs/framework/ember/guides/formatting-display.md",
-        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:docs/framework/ember/guides/held-key-state-helpers.md": {
@@ -6735,16 +6735,16 @@
       ]
     },
     "source:docs/framework/octane/guides/formatting-display.md": {
-      "fingerprint": "9f98e62195a7f72c1f35fdaa5cda5ba26e6df8a8b5b7ccc0b61859f3146827bc",
+      "fingerprint": "8c052e8db1a5191a0e9d8d8a425e3a7066cd781a0d4469c3a6aaf1fe95b8f226",
       "snapshot": {
-        "docs/framework/octane/guides/formatting-display.md": "c69d5a1bf515a381406cc4f65b70b2c14c363ec58fea6a71066704aaab03d237"
+        "docs/framework/octane/guides/formatting-display.md": "0ac8f2777dbce4061512cdd3bd679d23984f20039d25fb53ada523e3a0910aa0"
       },
-      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
-      "outcome": "updated",
-      "reason": "Guides add \"Define a hotkey once with hotkey\" and use it in the alternates formatting example. hotkeys-core carries the same guidance; guide samples are not repeated in skills.",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "no-change",
+      "reason": "The alternates example now imports hotkey from the adapter. hotkeys-core already names hotkey(...), and skills do not repeat guide samples.",
       "evidence": [
         "Changed files: docs/framework/octane/guides/formatting-display.md",
-        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:docs/framework/octane/guides/held-key-state-helpers.md": {
@@ -6760,16 +6760,16 @@
       ]
     },
     "source:docs/framework/preact/guides/formatting-display.md": {
-      "fingerprint": "c6c9788f8b6a18f2902377b67f0b843795c67715cbe12a3780aa5d87a9f64809",
+      "fingerprint": "e37388bd1fbb41cd69136dc167db7b954b1bd132634c04cae5439cb4e3cd0208",
       "snapshot": {
-        "docs/framework/preact/guides/formatting-display.md": "c522cb75eed2b300f8ba30f8acb15d511eb7e41b611123d6316e27166603b315"
+        "docs/framework/preact/guides/formatting-display.md": "0ab9afaa00936c4b5f4b21833498a389451e552d8e140e33e8725ba3cd6ee562"
       },
-      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
-      "outcome": "updated",
-      "reason": "Guides add \"Define a hotkey once with hotkey\" and use it in the alternates formatting example. hotkeys-core carries the same guidance; guide samples are not repeated in skills.",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "no-change",
+      "reason": "The alternates example now imports hotkey from the adapter. hotkeys-core already names hotkey(...), and skills do not repeat guide samples.",
       "evidence": [
         "Changed files: docs/framework/preact/guides/formatting-display.md",
-        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:docs/framework/preact/guides/held-key-state-helpers.md": {
@@ -6785,16 +6785,16 @@
       ]
     },
     "source:docs/framework/react/guides/formatting-display.md": {
-      "fingerprint": "b3877a47fc46cdc057e488b58f52c32e13eae9f0ea231dc2ff6256e27a86cfbc",
+      "fingerprint": "1c17338b611bce81160276543f32b4fc5fe2297aedc5c45a8a8e3eefacb9b9e8",
       "snapshot": {
-        "docs/framework/react/guides/formatting-display.md": "7e2794380345dac675fd933cf02d5758cd7e8ebffc441fd161e892002e79e1bb"
+        "docs/framework/react/guides/formatting-display.md": "8691262a3df84c03e5e5fc99907568d9dbffdcece9fbd5ec356c1284e0f7f930"
       },
-      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
-      "outcome": "updated",
-      "reason": "Guides add \"Define a hotkey once with hotkey\" and use it in the alternates formatting example. hotkeys-core carries the same guidance; guide samples are not repeated in skills.",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "no-change",
+      "reason": "The alternates example now imports hotkey from the adapter. hotkeys-core already names hotkey(...), and skills do not repeat guide samples.",
       "evidence": [
         "Changed files: docs/framework/react/guides/formatting-display.md",
-        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:docs/framework/react/guides/held-key-state-helpers.md": {
@@ -6810,16 +6810,16 @@
       ]
     },
     "source:docs/framework/solid/guides/formatting-display.md": {
-      "fingerprint": "404f5ebcc211ec3cca2468c611c88abe79d8741f13ba286ac6a9de2043be2ffa",
+      "fingerprint": "01b1640ab6614651a41fc1ae92001f5038edef559ad0d1a635569c95b06a2e81",
       "snapshot": {
-        "docs/framework/solid/guides/formatting-display.md": "fb2a1e1df9569d120bce09d298c6098ace6fa6e87fea8a61684737735d49d1ef"
+        "docs/framework/solid/guides/formatting-display.md": "0e6169d45a405b47dadf50371bdef97513c78b6031715494c0fd7c911fca68e5"
       },
-      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
-      "outcome": "updated",
-      "reason": "Guides add \"Define a hotkey once with hotkey\" and use it in the alternates formatting example. hotkeys-core carries the same guidance; guide samples are not repeated in skills.",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "no-change",
+      "reason": "The alternates example now imports hotkey from the adapter. hotkeys-core already names hotkey(...), and skills do not repeat guide samples.",
       "evidence": [
         "Changed files: docs/framework/solid/guides/formatting-display.md",
-        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:docs/framework/solid/guides/held-key-state-helpers.md": {
@@ -6835,16 +6835,16 @@
       ]
     },
     "source:docs/framework/svelte/guides/formatting-display.md": {
-      "fingerprint": "555df5e04500f8ea7b9467bd0dc637d422cc45ece75c5b139f045e1defad0675",
+      "fingerprint": "4d0f5cce60fc4ee3fece8ecfcacc3dd4428ccd3b07cce6b676768f812f19cffc",
       "snapshot": {
-        "docs/framework/svelte/guides/formatting-display.md": "0a5ea998b727702366d775dd49b191ff158d24bbfb3b27a19faac646d77ed575"
+        "docs/framework/svelte/guides/formatting-display.md": "33817e5264d6ee04ba299be4f18d581b6c17d4cb5200bd1e117020e317487fec"
       },
-      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
-      "outcome": "updated",
-      "reason": "Guides add \"Define a hotkey once with hotkey\" and use it in the alternates formatting example. hotkeys-core carries the same guidance; guide samples are not repeated in skills.",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "no-change",
+      "reason": "The alternates example now imports hotkey from the adapter. hotkeys-core already names hotkey(...), and skills do not repeat guide samples.",
       "evidence": [
         "Changed files: docs/framework/svelte/guides/formatting-display.md",
-        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:docs/framework/svelte/guides/held-key-state-helpers.md": {
@@ -6860,16 +6860,16 @@
       ]
     },
     "source:docs/framework/vue/guides/formatting-display.md": {
-      "fingerprint": "76265ade14bdf2252d06e5bfd4b90d8ca6caf729158ae6268ade734b09ca50ea",
+      "fingerprint": "a31019e4cfefedaa5aa12d3521f4821c5889b315a929f61f7df1ee81d5890006",
       "snapshot": {
-        "docs/framework/vue/guides/formatting-display.md": "0a1a9f09d0eb8db1f169abdff8dd94eda7ca38ab90db67b54d65c1f5005a6bc8"
+        "docs/framework/vue/guides/formatting-display.md": "721880e531fb9d682e9262837264b9a9a99596484f557d338b109c64394979c6"
       },
-      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
-      "outcome": "updated",
-      "reason": "Guides add \"Define a hotkey once with hotkey\" and use it in the alternates formatting example. hotkeys-core carries the same guidance; guide samples are not repeated in skills.",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "no-change",
+      "reason": "The alternates example now imports hotkey from the adapter. hotkeys-core already names hotkey(...), and skills do not repeat guide samples.",
       "evidence": [
         "Changed files: docs/framework/vue/guides/formatting-display.md",
-        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:docs/framework/vue/guides/held-key-state-helpers.md": {
@@ -31848,16 +31848,16 @@
       ]
     },
     "source:evals/playground.test.mjs": {
-      "fingerprint": "fa6d1403cf342f67673815ff981efb0dcf625e2dd3973c9a84811b9d397f97a9",
+      "fingerprint": "2409f1ce64ded1ccd38d69ce209ee5b1c4a2b2b406451d108f35636673389158",
       "snapshot": {
-        "evals/playground.test.mjs": "7a7f019d5989c9a73e99c0d76367f590d2610218ec9d8a722fc3eb74f4c82219"
+        "evals/playground.test.mjs": "f1e900c19dda2ff0b32ca493944771fd70753ec2e382cada1b014e783ec48a46"
       },
-      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
       "outcome": "out-of-scope",
-      "reason": "Eval source analysis recognizes hotkey(...) and defineHotkey(...) bindings through named and namespace imports. Benchmark tooling, not consumer guidance.",
+      "reason": "Eval source analysis stops on cyclic bindings. Benchmark tooling, not consumer guidance.",
       "evidence": [
         "Changed files: evals/playground.test.mjs",
-        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:evals/round.sh": {
@@ -32493,16 +32493,16 @@
       ]
     },
     "source:evals/observations.mjs": {
-      "fingerprint": "9ece82ddf7e8b47686a5071e6f1e8444bad476f547e017fc184498c64bd8328d",
+      "fingerprint": "23637e868996cded1a10ca6e559d06135151c2bbea032afc766ffd91c0fdf01c",
       "snapshot": {
-        "evals/observations.mjs": "e912f65292b6ef83105084425a323c3e8716c2aea94441adf425f9f9227bd817"
+        "evals/observations.mjs": "1a0a455b7273bb0ad0c72b4477bf8ca217631446559a300b796ba03a7b665e9d"
       },
-      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
       "outcome": "out-of-scope",
-      "reason": "Eval source analysis recognizes hotkey(...) and defineHotkey(...) bindings through named and namespace imports. Benchmark tooling, not consumer guidance.",
+      "reason": "Eval source analysis stops on cyclic bindings. Benchmark tooling, not consumer guidance.",
       "evidence": [
         "Changed files: evals/observations.mjs",
-        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:evals/providers.mjs": {
@@ -34099,29 +34099,29 @@
       ]
     },
     "source:docs/reference/functions/hotkey.md": {
-      "fingerprint": "68c9c774a613ffcde303f91985ef270fb933182710df4705c063f7a638ce3a02",
+      "fingerprint": "7046c7ef676c436c81ac787fe4b1f6fbe7ee6218df911436b8bd56efd361763e",
       "snapshot": {
-        "docs/reference/functions/hotkey.md": "5b6a36f9c81f39220a19936d43d26fde0defcacc4a2e689b00ad8f15b93aa25c"
+        "docs/reference/functions/hotkey.md": "f4f8e5c86e7d77bfc25808d905fbf7cf38321d35ad7c3ee404ebc19ec0a2e195"
       },
-      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
       "outcome": "out-of-scope",
-      "reason": "Generated reference page for the new hotkey function. No skill describes reference pages.",
+      "reason": "Generated reference page for hotkey. No skill describes reference pages.",
       "evidence": [
         "Changed files: docs/reference/functions/hotkey.md",
-        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:packages/hotkeys/src/hotkey.ts": {
-      "fingerprint": "6f300ec41700f87f38efeefe74f66baa8b984e73e8777a60d7959b5a678997d0",
+      "fingerprint": "d0af9510dac57ec4903f1f812c8c01fe3da000b806153f3d0ec9d9099a570afd",
       "snapshot": {
-        "packages/hotkeys/src/hotkey.ts": "ffd88957e4aaa4cc7c31079bd440e2d76eec86577c243055a863b7986410192c"
+        "packages/hotkeys/src/hotkey.ts": "fc3e71ed36cf33fd745bda56cbb008f30fc7abd0f54c96820f059f2b3afd2283"
       },
-      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
-      "outcome": "updated",
-      "reason": "New core export hotkey. hotkeys-core Shortcut registration documents it.",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "no-change",
+      "reason": "hotkey now also rejects the app hotkey brand on entries, alternates, and sequence steps. hotkeys-core says hotkey checks a hotkey as useHotkey does and does not describe the brand, so its guidance stays accurate.",
       "evidence": [
         "Changed files: packages/hotkeys/src/hotkey.ts",
-        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:packages/hotkeys/tests/hotkey-type-performance.test.ts": {
@@ -34138,16 +34138,16 @@
       ]
     },
     "source:packages/hotkeys/tests/hotkey.test.ts": {
-      "fingerprint": "f23128c1e5ccfd53f162a436fc50bac4ba872235082c208cecf1e0f2b68c2b8f",
+      "fingerprint": "4eb226a78273f6dcb5a16db7bbe77e06d4502806f24ebf05c19bb2ad12f9a4de",
       "snapshot": {
-        "packages/hotkeys/tests/hotkey.test.ts": "6f46523356946d5f3f9bf819c882e454b6ceb7a6fed79d154229502d1cebf4c3"
+        "packages/hotkeys/tests/hotkey.test.ts": "0166d66f39f4c4ca8822bd5784ea893363dcecd373a7fe6a7b9d4440a2a8ad44"
       },
-      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
       "outcome": "out-of-scope",
-      "reason": "Tests for the new hotkey helper and the Lit export. No skill describes test files.",
+      "reason": "Type tests for nested app hotkey brands. No skill describes test files.",
       "evidence": [
         "Changed files: packages/hotkeys/tests/hotkey.test.ts",
-        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:packages/lit-hotkeys/tests/exports.test.ts": {
