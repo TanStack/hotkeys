@@ -31,8 +31,8 @@ The packages you install determine which skills are available:
 
 | Package | Skills | What they cover |
 | --- | --- | --- |
-| `@tanstack/hotkeys` | `hotkeys-core`, `app-hotkeys` | Defaults versus raw `keydown` listeners, `enabled`, scopes, targets, sequences, testing, app hotkeys, and recording |
-| `@tanstack/<framework>-hotkeys` | `<framework>-hotkeys` | Framework bindings (such as `useHotkey` or `createHotkey`), provider scopes, pitfalls, and wiring app hotkeys |
+| `@tanstack/hotkeys` | `hotkeys-core` | Public declarations and JSDoc for the framework-independent API |
+| `@tanstack/<framework>-hotkeys` | `<framework>-hotkeys` | Framework APIs, bindings, defaults, scopes, accessibility, catalogs, recording and testing |
 
 Framework skills ship for every adapter (React, Preact, Solid, Angular, Vue, Svelte, Lit, Alpine, Ember, and Octane) under `node_modules/<package>/skills/<skill-name>/SKILL.md`. Task-specific guides live in `references/` and stay unloaded until needed, such as `references/scopes.md` for stacked dialogs.
 
@@ -44,7 +44,7 @@ If you haven't already, install the adapter for your framework. See [Installatio
 pnpm add @tanstack/react-hotkeys
 ```
 
-Every framework adapter includes `@tanstack/hotkeys` as a dependency, so both the framework skill and core skills are available without installing `@tanstack/hotkeys` separately.
+The framework skill includes all its references. If your agent config names the former `app-hotkeys` skill, replace it with the framework skill or regenerate your Intent mappings with `npx @tanstack/intent@latest install --map`.
 
 ## Step 2: Run `intent install`
 
@@ -108,16 +108,13 @@ Skills update automatically alongside your `node_modules` packages. Standard dis
 
 ## Wiring skills manually
 
-If you'd rather not use the CLI, point your agent config directly to the installed skill files:
+For a React project, add this instruction to your agent config.
 
 ```markdown
-When working on keyboard shortcuts with TanStack Hotkeys, read and follow:
-node_modules/@tanstack/hotkeys/skills/hotkeys-core/SKILL.md
-node_modules/@tanstack/react-hotkeys/skills/react-hotkeys/SKILL.md
+For keyboard shortcuts, read `node_modules/@tanstack/react-hotkeys/skills/react-hotkeys/SKILL.md`.
 ```
 
-> [!NOTE]
-> With `pnpm`, `@tanstack/hotkeys` isn't hoisted to the root `node_modules`, so the first path won't exist directly. Use the CLI or point to the nested `node_modules/.pnpm` path.
+For another framework, substitute its adapter package and skill name. If you use the core package directly, its API index lives at `node_modules/@tanstack/hotkeys/skills/hotkeys-core/SKILL.md`.
 
 ## Learn more
 

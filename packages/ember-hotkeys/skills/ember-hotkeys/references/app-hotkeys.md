@@ -1,6 +1,6 @@
 # App hotkeys in Ember
 
-For conflict and persistence rules see `@tanstack/hotkeys#app-hotkeys`.
+For conflicts and persistence see [Catalogs and mounted commands](catalog.md) and [Recording a shortcut](recording.md).
 
 ```ts
 // app/app-hotkeys.ts

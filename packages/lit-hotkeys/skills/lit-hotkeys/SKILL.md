@@ -3,7 +3,8 @@ name: lit-hotkeys
 description: >-
   For Lit features that respond to key presses or show keyboard shortcuts in the UI or ARIA attributes,
   including command palettes, shortcut hints on buttons, dialog controls,
-  held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup.
+  held keys, cheat sheets, shortcut settings, recording, conflicts, saved bindings,
+  rebinding, and keydown or keyup listeners.
 metadata:
   purpose: >-
     Lit bindings for TanStack Hotkeys: the decorator, reactive controllers,
@@ -11,7 +12,7 @@ metadata:
   type: framework
   framework: lit
   library: '@tanstack/lit-hotkeys'
-  library_version: '0.35.0'
+  library_version: '0.36.0'
 sources:
   - src/decorators/hotkey.ts
   - src/controllers/hotkey.ts
@@ -20,8 +21,7 @@ sources:
   - TanStack/hotkeys:docs/framework/lit/quick-start.md
   - TanStack/hotkeys:docs/framework/lit/guides/app-hotkeys.md
   - TanStack/hotkeys:docs/framework/lit/guides/custom-hotkeys.md
-requires:
-  - '@tanstack/hotkeys#hotkeys-core'
+requires: []
 ---
 
 # TanStack Hotkeys in Lit
@@ -34,16 +34,16 @@ Find the public export in `node_modules/@tanstack/lit-hotkeys/dist/index.d.ts`. 
 
 Lit has no provider component. Every controller registers itself on `host` and exposes `dispose()`.
 
-- **Registration:** `@hotkey(hotkey, options?)` (static class-level options), `new HotkeyController(host, hotkey, callback, options?)` (reactive options function). `hotkey` from this package is the decorator, not the core `hotkey(...)` constant helper.
+- **Registration:** `@hotkey(hotkey, options?)` (static class-level options), `new HotkeyController(host, hotkey, callback, options?)` (reactive options function). `hotkey` from this package is the decorator. For the constant helper, import `hotkey` from `@tanstack/hotkeys` with core installed as a direct dependency.
 - **Scopes & app startup:** `getHotkeyManager().activateScope(scope, options?)` (returns release function), `provideAppHotkeys(appHotkeys, options?)` (call once at startup).
 - **Labels:** `FormatForDisplayController` (`.format`), `FormatForAriaController`.
 - **App catalog & recording:** `AppHotkeysController` (`appHotkeys`, `list`, `customHotkeys`, `setCustomHotkey`, `resetCustomHotkey`, `findConflicts`), `HotkeyRecorderController`.
 - **Live inspection & key state:** `HotkeyRegistrationsController` (`.hotkeys`), `HotkeyScopesStateController` (`.value`), `HotkeyHintController` (`.value`), `HotkeyHintsController` (`.hotkeys`: every hint showing now, for a list of next keys), `KeyHoldController` (`.value`; accepts getter for changing key), `KeyLockStateController` (`.value`; use for Caps/Num/Scroll Lock instead of `KeyHoldController`), `HeldKeysController` (`.value`), `HeldKeyCodesController` (`.value`).
 - **App-wide preferences:** `HotkeyHintModeController` (`'off'`, `'matching'`, `'active'`, or `'all'`) and `SuspendCharacterKeysController`. Assign `.value` to change one, and save it yourself.
 
-Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
+Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter.
 
-## Register and Display keyboard shortcuts
+## Register and display keyboard shortcuts
 
 Create the controllers once per element.
 
@@ -103,7 +103,29 @@ new HotkeyController(this, 'Enter', send, () => ({
 }))
 ```
 
-For focus rules and overrides, read `references/inputs-and-browser-defaults.md` in `@tanstack/hotkeys#hotkeys-core`.
+<!-- shared-guidance:start -->
+
+Keep native typing and button activation. For focused controls, sequences and browser actions, read [Input handling and browser defaults](references/inputs-and-browser-defaults.md).
+
+## Choosing and displaying shortcuts
+
+Use `hotkey(...)` for reusable typed constants. Register sequences as arrays of steps. Overlapping prefixes can fire both actions. Validate user strings with `validateHotkey`.
+
+- `Mod` means Command on macOS and Control elsewhere. Use `?` for Shift+/ and `Mod+?` for Mod+Shift+/. Both `Shift+/` and `Shift+?` are invalid. `Shift+A` follows the letter (`event.key`). Reserve `Shift+[KeyA]` for a required physical position (`event.code`). For layouts, reserved keys and alternates, read [Choosing valid hotkeys](references/choosing-hotkeys.md).
+- For global character shortcuts, check whether users can disable or remap them. Flag missing WCAG 2.1.4 controls and suggest `suspendCharacterKeys` or remapping. Keep new settings UI within scope. For labels, keycaps and ARIA, read [Display and accessibility](references/display-and-accessibility.md).
+
+## Activation and testing
+
+- Keep a shortcut registered only while its action exists. Use `enabled` for temporary changes, `target` for focus and a scope to switch a group together. Named scopes can still handle Escape in unrelated ARIA dialogs. For nested dialogs, unique scopes and focus loss, read [Scopes and overlays](references/scopes-and-overlays.md).
+- Chords repeat by default. Use `requireReset: true` for one toggle per press. For release events, platform checks and sequence timers, read [Testing hotkeys](references/testing.md).
+
+## Command palettes, cheat sheets and rebinding
+
+- Build a live palette from mounted registrations. For settings that include closed pages, use `defineAppHotkeys` with stable IDs and register the whole action object. See [Provider setup and examples](references/app-hotkeys.md).
+- Replace saved overrides on each change so resets persist. For suspended commands, alternates and persistence, read [Catalogs and mounted commands](references/catalog.md).
+- Forward the recorder context when checking and saving bindings. For validation, conflicts and retry, read [Recording a shortcut](references/recording.md).
+
+<!-- shared-guidance:end -->
 
 ## Decorators, controller cleanup and element refs
 
@@ -115,7 +137,3 @@ For focus rules and overrides, read `references/inputs-and-browser-defaults.md` 
 - **Release every manager scope activation.** Activate a dialog's exclusive scope in `connectedCallback` (`this.release = getHotkeyManager().activateScope(name, { exclusive: true })`) with a unique per-instance name, and call `this.release()` in `disconnectedCallback`.
 - **UI component libraries that call `preventDefault()`.** With Material Web, Spectrum Web Components, or FAST menus/selects, pass `ignoreDefaultPrevented: true` on each hotkey (Lit has no shared provider defaults; share an options object if needed).
 - **Lit SSR platform.** Pass `() => ({ platform: this.platform })` to `FormatForDisplayController` and set `platform` from `detectPlatform(userAgent)`.
-
-## App hotkeys
-
-- App hotkeys, cheat sheets, command palettes, and user rebinding in Lit -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Lit](references/app-hotkeys.md).

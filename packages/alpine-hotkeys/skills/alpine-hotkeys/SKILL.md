@@ -3,7 +3,8 @@ name: alpine-hotkeys
 description: >-
   For Alpine features that respond to key presses or show keyboard shortcuts in the UI or ARIA attributes,
   including command palettes, shortcut hints on buttons, dialog controls,
-  held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup.
+  held keys, cheat sheets, shortcut settings, recording, conflicts, saved bindings,
+  rebinding, and keydown or keyup listeners.
 metadata:
   purpose: >-
     Alpine bindings for TanStack Hotkeys: per-component owners, the $hotkeys
@@ -12,7 +13,7 @@ metadata:
   type: framework
   framework: alpine
   library: '@tanstack/alpine-hotkeys'
-  library_version: '0.25.0'
+  library_version: '0.26.0'
 sources:
   - src/createHotkeysScope.ts
   - src/hotkeysPlugin.ts
@@ -24,8 +25,7 @@ sources:
   - TanStack/hotkeys:docs/framework/alpine/quick-start.md
   - TanStack/hotkeys:docs/framework/alpine/guides/app-hotkeys.md
   - TanStack/hotkeys:docs/framework/alpine/guides/custom-hotkeys.md
-requires:
-  - '@tanstack/hotkeys#hotkeys-core'
+requires: []
 ---
 
 # TanStack Hotkeys in Alpine
@@ -50,9 +50,9 @@ Owner methods (`this.hotkeys.*` or `$hotkeys.*`; read reactive state via `.value
 - **Live inspection & key state:** `createHotkeyRegistrations`, `createHotkeyScopesState`, `createHotkeyHint`, `createHotkeyHints` (every hint showing now, for a list of next keys), `createKeyHold`, `createKeyLockState` (use for Caps/Num/Scroll Lock instead of `createKeyHold`), `createHeldKeys`, `createHeldKeyCodes`.
 - **App-wide preferences:** `createHotkeyHintMode` (`'off'`, `'matching'`, `'active'`, or `'all'`) and `createSuspendCharacterKeys`. Assign `.value` to change one, and save it yourself.
 
-Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
+Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter.
 
-## Register and Display keyboard shortcuts
+## Register and display keyboard shortcuts
 
 Create one owner per Alpine component and destroy it when the component leaves the DOM.
 
@@ -121,7 +121,29 @@ hotkeys.createHotkey('Mod+Z', undo, { ignoreInputs: true })
 hotkeys.createHotkey('Enter', send, { target: this.$refs.message })
 ```
 
-For focus rules and overrides, read `references/inputs-and-browser-defaults.md` in `@tanstack/hotkeys#hotkeys-core`.
+<!-- shared-guidance:start -->
+
+Keep native typing and button activation. For focused controls, sequences and browser actions, read [Input handling and browser defaults](references/inputs-and-browser-defaults.md).
+
+## Choosing and displaying shortcuts
+
+Use `hotkey(...)` for reusable typed constants. Register sequences as arrays of steps. Overlapping prefixes can fire both actions. Validate user strings with `validateHotkey`.
+
+- `Mod` means Command on macOS and Control elsewhere. Use `?` for Shift+/ and `Mod+?` for Mod+Shift+/. Both `Shift+/` and `Shift+?` are invalid. `Shift+A` follows the letter (`event.key`). Reserve `Shift+[KeyA]` for a required physical position (`event.code`). For layouts, reserved keys and alternates, read [Choosing valid hotkeys](references/choosing-hotkeys.md).
+- For global character shortcuts, check whether users can disable or remap them. Flag missing WCAG 2.1.4 controls and suggest `suspendCharacterKeys` or remapping. Keep new settings UI within scope. For labels, keycaps and ARIA, read [Display and accessibility](references/display-and-accessibility.md).
+
+## Activation and testing
+
+- Keep a shortcut registered only while its action exists. Use `enabled` for temporary changes, `target` for focus and a scope to switch a group together. Named scopes can still handle Escape in unrelated ARIA dialogs. For nested dialogs, unique scopes and focus loss, read [Scopes and overlays](references/scopes-and-overlays.md).
+- Chords repeat by default. Use `requireReset: true` for one toggle per press. For release events, platform checks and sequence timers, read [Testing hotkeys](references/testing.md).
+
+## Command palettes, cheat sheets and rebinding
+
+- Build a live palette from mounted registrations. For settings that include closed pages, use `defineAppHotkeys` with stable IDs and register the whole action object. See [Provider setup and examples](references/app-hotkeys.md).
+- Replace saved overrides on each change so resets persist. For suspended commands, alternates and persistence, read [Catalogs and mounted commands](references/catalog.md).
+- Forward the recorder context when checking and saving bindings. For validation, conflicts and retry, read [Recording a shortcut](references/recording.md).
+
+<!-- shared-guidance:end -->
 
 ## Component ownership, cleanup and reactive options
 
@@ -134,7 +156,3 @@ For focus rules and overrides, read `references/inputs-and-browser-defaults.md` 
 - **Use `x-hotkey` with Livewire or `Alpine.morph`.** Morphing `x-init` re-runs it while `$hotkeys` keeps the previous registration until element removal; `x-hotkey` follows the attribute lifecycle cleanly.
 - **Alpine CSP build.** `@alpinejs/csp` cannot parse arrow functions in markup; reference an `Alpine.data` method (`x-hotkey.mod.s="save"`). Calling `save()` requires `@alpinejs/csp` 3.15+, or use `init()`.
 - **SSR:** load `@tanstack/alpine-hotkeys` only in the browser.
-
-## App hotkeys
-
-- App hotkeys, cheat sheets, command palettes, and user rebinding in Alpine -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Alpine](references/app-hotkeys.md).

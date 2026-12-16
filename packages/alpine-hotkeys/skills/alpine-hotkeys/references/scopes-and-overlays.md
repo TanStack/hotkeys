@@ -1,5 +1,11 @@
 # Scopes and overlays
 
+## Registration lifetime
+
+Keep registration with the action. Outside a component, save the handle from `getHotkeyManager().register(binding, callback)` and call `handle.unregister()` on disposal. Inside a widget's existing keyboard handler, use `matchesKeyboardEvent` to check a chord without adding another listener.
+
+Use `enabled` for temporary unavailability. Returning early from the callback leaves the shortcut active and can still consume the browser action.
+
 ## Scope activation and precedence
 
 - Providers sharing a name share activation. Give stacked exclusive dialogs distinct names. Portals keep the component's scope. An explicit binding scope overrides the provider.

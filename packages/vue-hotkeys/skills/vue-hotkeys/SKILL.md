@@ -3,7 +3,8 @@ name: vue-hotkeys
 description: >-
   For Vue features that respond to key presses or show keyboard shortcuts in the UI or ARIA attributes,
   including command palettes, shortcut hints on buttons, dialog controls,
-  held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup.
+  held keys, cheat sheets, shortcut settings, recording, conflicts, saved bindings,
+  rebinding, and keydown or keyup listeners.
 metadata:
   purpose: >-
     Vue bindings for TanStack Hotkeys: composables, reactive options, providers,
@@ -11,7 +12,7 @@ metadata:
   type: framework
   framework: vue
   library: '@tanstack/vue-hotkeys'
-  library_version: '0.35.0'
+  library_version: '0.37.0'
 sources:
   - src/useHotkey.ts
   - src/useHotkeys.ts
@@ -21,8 +22,7 @@ sources:
   - src/useHotkeyRecorder.ts
   - TanStack/hotkeys:docs/framework/vue/quick-start.md
   - TanStack/hotkeys:docs/framework/vue/guides/hotkeys-provider-and-scopes.md
-requires:
-  - '@tanstack/hotkeys#hotkeys-core'
+requires: []
 ---
 
 # TanStack Hotkeys in Vue
@@ -42,9 +42,9 @@ No provider is required for basic registration.
 - **Live inspection & key state:** `useHotkeyRegistrations`, `useHotkeyScopesState`, `useHotkeyHint`, `useHotkeyHints` (every hint showing now, for a list of next keys), `useKeyHold`, `useKeyLockState` (use for Caps/Num/Scroll Lock instead of `useKeyHold`), `useHeldKeys`, `useHeldKeyCodes`.
 - **App-wide preferences:** `useHotkeyHintMode` (`'off'`, `'matching'`, `'active'`, or `'all'`) and `useSuspendCharacterKeys`. Each returns a writable ref.
 
-Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
+Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter.
 
-## Register and Display keyboard shortcuts
+## Register and display keyboard shortcuts
 
 Call composables synchronously in setup.
 
@@ -95,7 +95,29 @@ useHotkey('Mod+Z', undo, { ignoreInputs: true })
 useHotkey('Enter', send, { target: messageRef })
 ```
 
-For focus rules and overrides, read `references/inputs-and-browser-defaults.md` in `@tanstack/hotkeys#hotkeys-core`.
+<!-- shared-guidance:start -->
+
+Keep native typing and button activation. For focused controls, sequences and browser actions, read [Input handling and browser defaults](references/inputs-and-browser-defaults.md).
+
+## Choosing and displaying shortcuts
+
+Use `hotkey(...)` for reusable typed constants. Register sequences as arrays of steps. Overlapping prefixes can fire both actions. Validate user strings with `validateHotkey`.
+
+- `Mod` means Command on macOS and Control elsewhere. Use `?` for Shift+/ and `Mod+?` for Mod+Shift+/. Both `Shift+/` and `Shift+?` are invalid. `Shift+A` follows the letter (`event.key`). Reserve `Shift+[KeyA]` for a required physical position (`event.code`). For layouts, reserved keys and alternates, read [Choosing valid hotkeys](references/choosing-hotkeys.md).
+- For global character shortcuts, check whether users can disable or remap them. Flag missing WCAG 2.1.4 controls and suggest `suspendCharacterKeys` or remapping. Keep new settings UI within scope. For labels, keycaps and ARIA, read [Display and accessibility](references/display-and-accessibility.md).
+
+## Activation and testing
+
+- Keep a shortcut registered only while its action exists. Use `enabled` for temporary changes, `target` for focus and a scope to switch a group together. Named scopes can still handle Escape in unrelated ARIA dialogs. For nested dialogs, unique scopes and focus loss, read [Scopes and overlays](references/scopes-and-overlays.md).
+- Chords repeat by default. Use `requireReset: true` for one toggle per press. For release events, platform checks and sequence timers, read [Testing hotkeys](references/testing.md).
+
+## Command palettes, cheat sheets and rebinding
+
+- Build a live palette from mounted registrations. For settings that include closed pages, use `defineAppHotkeys` with stable IDs and register the whole action object. See [Provider setup and examples](references/app-hotkeys.md).
+- Replace saved overrides on each change so resets persist. For suspended commands, alternates and persistence, read [Catalogs and mounted commands](references/catalog.md).
+- Forward the recorder context when checking and saving bindings. For validation, conflicts and retry, read [Recording a shortcut](references/recording.md).
+
+<!-- shared-guidance:end -->
 
 ## Reactive options, element targets and providers
 
@@ -108,7 +130,6 @@ For focus rules and overrides, read `references/inputs-and-browser-defaults.md` 
 - **UI libraries and editors that call `preventDefault()`.** With Ark UI, Tiptap, ProseMirror, CodeMirror, or PrimeVue menus/selects/pickers, pass `ignoreDefaultPrevented: true` in `defaultOptions.hotkey` on `<HotkeysProvider>` or `provideHotkeysContext`.
 - **Tests and SSR platform.** Set `defaultOptions.platform` to `'mac'` in tests (or `detectPlatform(userAgent)` in SSR layouts) so hotkeys, labels, recorders, and app hotkey conflict checks share one platform.
 
-## App hotkeys and devtools
+## Devtools
 
-- App hotkeys, cheat sheets, command palettes, and user rebinding in Vue -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Vue](references/app-hotkeys.md).
 - Devtools -> `HotkeysDevtoolsPanel` from `@tanstack/vue-hotkeys-devtools`.

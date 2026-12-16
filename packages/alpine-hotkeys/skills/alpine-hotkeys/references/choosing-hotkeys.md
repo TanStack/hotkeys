@@ -2,6 +2,8 @@
 
 Prefer the intended character. Use `Mod+S` for Save and `?` for Help, even if the request calls it Shift+/. Keep other modifiers, so Mod+Shift+/ becomes `Mod+?`. See `ShiftableKey` in `key.types.d.ts` for valid Shift combinations.
 
+Keep binding literals narrow. The core `hotkey(...)` helper checks a reusable constant and preserves its type. Avoid casting a failing binding or switching to a physical code to silence a type error. In Lit, the adapter's `hotkey` is a decorator. The helper requires a direct dependency on `@tanstack/hotkeys`.
+
 ## Shortcuts reserved by browsers and operating systems
 
 TypeScript still accepts these chords because they can work in installed PWAs, fullscreen mode, or Electron, but regular browser tabs or the OS intercept them before your page sees them:

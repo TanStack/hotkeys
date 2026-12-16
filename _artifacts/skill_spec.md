@@ -2,34 +2,33 @@
 
 TanStack Hotkeys is a type-safe keyboard shortcut library with a framework-agnostic core (`@tanstack/hotkeys`) and adapters for React, Preact, Solid, Vue, Svelte, Angular, Lit, Alpine, Ember, and Octane. It owns listeners, platform modifiers, layout matching, input filtering, browser defaults, key repeat, scopes, a shortcut catalog (app hotkeys), recording, and held-key state.
 
-The skills teach agents to use those APIs directly. The core skills hold the framework-neutral rules and the workarounds to replace; each adapter skill holds its bindings, reactivity rules, and framework-specific mistakes.
+The core skill indexes the installed declarations. Each framework skill owns registration, labels, keyboard behavior, catalogs and recording, including all conditional references. The failure modes below retain their original topic names for historical continuity.
 
 ## Domains
 
-| Domain             | Description                                                                                          | Skills                                                                                                                                                 |
-| ------------------ | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Hotkeys            | Registering, matching, scoping, and labeling shortcuts, and the keyboard behavior the library owns   | hotkeys-core                                                                                                                                           |
-| App hotkeys        | One catalog of every shortcut for cheat sheets, rebinding, conflict checks, and saved custom hotkeys | app-hotkeys                                                                                                                                            |
-| Framework bindings | Adapter APIs, reactivity rules, provider or manager scopes, element targets                          | react-hotkeys, preact-hotkeys, solid-hotkeys, vue-hotkeys, svelte-hotkeys, angular-hotkeys, lit-hotkeys, alpine-hotkeys, ember-hotkeys, octane-hotkeys |
+| Domain             | Description                                                                                        | Skills                                                                                                                                                 |
+| ------------------ | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Hotkeys            | Registering, matching, scoping, and labeling shortcuts, and the keyboard behavior the library owns | hotkeys-core                                                                                                                                           |
+| App hotkeys        | Catalogs, recording and persistence                                                                | All framework skills                                                                                                                                   |
+| Framework bindings | Adapter APIs, reactivity rules, provider or manager scopes, element targets                        | react-hotkeys, preact-hotkeys, solid-hotkeys, vue-hotkeys, svelte-hotkeys, angular-hotkeys, lit-hotkeys, alpine-hotkeys, ember-hotkeys, octane-hotkeys |
 
 ## Skill Inventory
 
-| Skill           | Type      | Domain             | What it covers                                                                                                                                                       | Failure modes |
-| --------------- | --------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| hotkeys-core    | core      | hotkeys            | Direct-API guidance, sensible defaults & overrides, enabled/lifetime/scope/target, choosing-hotkeys/scopes-and-overlays/display-and-accessibility/testing references | 12            |
-| app-hotkeys     | core      | app-hotkeys        | Declarations, provider, registration, custom hotkeys, persistence, conflicts, recording reference                                                                    | 8             |
-| react-hotkeys   | framework | framework-bindings | Hooks, refs, providers, dialog scopes, app hotkey wiring                                                                                                             | 2 + shared    |
-| preact-hotkeys  | framework | framework-bindings | Same as React with Preact imports                                                                                                                                    | 2 + shared    |
-| solid-hotkeys   | framework | framework-bindings | Primitives, accessor options, signal targets                                                                                                                         | 2 + shared    |
-| vue-hotkeys     | framework | framework-bindings | Composables, refs and getters, component-ref targets, provideHotkeysContext, recorder refs                                                                           | 4 + shared    |
-| svelte-hotkeys  | framework | framework-bindings | Getter options, attachments, setHotkeysContext, reactive getters                                                                                                     | 3 + shared    |
-| angular-hotkeys | framework | framework-bindings | Inject functions, signal options, provideHotkeys scopes, per-instance scope tokens                                                                                   | 4 + shared    |
-| lit-hotkeys     | framework | framework-bindings | Decorator, controllers, manager scopes, decorator mode                                                                                                               | 4 + shared    |
-| alpine-hotkeys  | framework | framework-bindings | Owners, $hotkeys magic, getter options, manager scopes                                                                                                               | 3 + shared    |
-| ember-hotkeys   | framework | framework-bindings | Template helpers, modifiers, owner-bound readers, manager scopes                                                                                                     | 3 + shared    |
-| octane-hotkeys  | framework | framework-bindings | Hooks in .tsrx, ref and element-state targets, providers                                                                                                             | 2 + shared    |
+| Skill           | Type      | Domain             | What it covers                                                                             | Failure modes |
+| --------------- | --------- | ------------------ | ------------------------------------------------------------------------------------------ | ------------- |
+| hotkeys-core    | core      | hotkeys            | API discovery through installed declarations                                               | 0             |
+| react-hotkeys   | framework | framework-bindings | Hooks, refs, providers, dialog scopes, app hotkey wiring                                   | 2 + shared    |
+| preact-hotkeys  | framework | framework-bindings | Same as React with Preact imports                                                          | 2 + shared    |
+| solid-hotkeys   | framework | framework-bindings | Primitives, accessor options, signal targets                                               | 2 + shared    |
+| vue-hotkeys     | framework | framework-bindings | Composables, refs and getters, component-ref targets, provideHotkeysContext, recorder refs | 4 + shared    |
+| svelte-hotkeys  | framework | framework-bindings | Getter options, attachments, setHotkeysContext, reactive getters                           | 3 + shared    |
+| angular-hotkeys | framework | framework-bindings | Inject functions, signal options, provideHotkeys scopes, per-instance scope tokens         | 4 + shared    |
+| lit-hotkeys     | framework | framework-bindings | Decorator, controllers, manager scopes, decorator mode                                     | 4 + shared    |
+| alpine-hotkeys  | framework | framework-bindings | Owners, $hotkeys magic, getter options, manager scopes                                     | 3 + shared    |
+| ember-hotkeys   | framework | framework-bindings | Template helpers, modifiers, owner-bound readers, manager scopes                           | 3 + shared    |
+| octane-hotkeys  | framework | framework-bindings | Hooks in .tsrx, ref and element-state targets, providers                                   | 2 + shared    |
 
-"Shared" failure modes are listed under hotkeys-core, app-hotkeys, and lit-hotkeys with a `skills` list in `domain_map.yaml`: hand-written listeners, facades, topmost-dialog tracking, reused exclusive scope names, registering an app hotkey's value, and loading custom hotkeys late.
+The shared workflows in `domain_map.yaml` preserve failure modes for all adapters.
 
 ## Failure Mode Inventory
 
@@ -88,21 +87,9 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
 | Component lifetime versus one catalog            | hotkeys-core ↔ app-hotkeys | Agents move callbacks into a central registry, or build cheat sheets from live registrations    |
 | Hotkeys written differently that one press fires | app-hotkeys                | Without the recorder's context, a rebinding to Shift+/ passes `findConflicts` and overrides `?` |
 
-## Cross-References
+## Adapter references
 
-| From                 | To           | Reason                                                             |
-| -------------------- | ------------ | ------------------------------------------------------------------ |
-| each framework skill | hotkeys-core | Required: hotkey format, defaults, workaround table                |
-| each framework skill | app-hotkeys  | Its app hotkeys reference shows wiring; app-hotkeys owns the rules |
-| app-hotkeys          | hotkeys-core | Same hotkey format, scopes, and registration rules                 |
-
-## Subsystems & Reference Candidates
-
-| Skill                | Subsystems | Reference files                                                           |
-| -------------------- | ---------- | ------------------------------------------------------------------------- |
-| hotkeys-core         | —          | choosing-hotkeys, scopes-and-overlays, display-and-accessibility, testing |
-| app-hotkeys          | —          | recording                                                                 |
-| each framework skill | —          | app-hotkeys (framework wiring)                                            |
+When a core source review flags changes to registration, input handling, matching or formatting, review the shared guidance in the React skill and sync the adapters. Each framework ships its own examples in `references/app-hotkeys.md`. The local catalog, recording, choosing-hotkeys, inputs-and-browser-defaults, scopes-and-overlays, display-and-accessibility and testing references cover shared decisions. No adapter requires a second skill.
 
 ## Remaining Gaps
 
@@ -112,21 +99,11 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
 | lit-hotkeys                           | Document that `@hotkey` needs `experimentalDecorators`, or support standard decorators                                                          | open     |
 | octane-hotkeys                        | `docs/installation.md` says Octane 0.1.36 within 0.1; the peer range is `>=0.12.0`                                                              | resolved |
 | framework skills except react-hotkeys | No executable task checks yet                                                                                                                   | open     |
-| all                                   | Fresh-consumer and discovery evaluations not run                                                                                                | open     |
+| all                                   | Vanilla core consumer behavior remains untested                                                                                                 | open     |
 
-## Recommended Skill File Structure
+## Adapter package ownership
 
-- **Core skills:** `packages/hotkeys/skills/hotkeys-core` and `packages/hotkeys/skills/app-hotkeys`. Every adapter depends on `@tanstack/hotkeys`, and Intent discovers skills in transitive dependencies, so consumers of any adapter get them.
-- **Framework skills:** one per adapter package, named `<framework>-hotkeys` so names stay unique when skills from several libraries are installed side by side.
-- **Lifecycle and composition skills:** none in this batch.
-- **Reference files:** conditional detail only, each linked from its skill with a reading condition.
-
-## Composition Opportunities
-
-| Library           | Integration points                     | Composition skill needed?                            |
-| ----------------- | -------------------------------------- | ---------------------------------------------------- |
-| TanStack Router   | Navigation hotkeys, route-level scopes | No; the core and framework skills cover registration |
-| TanStack Devtools | Hotkeys devtools panel                 | No; one line per framework skill                     |
+Edit the common navigation and shared references in the React skill. Run `pnpm run sync:skills` to refresh the other nine packages and `pnpm run test:skills` to check them. Each package ships regular files because pnpm omits symlinks from tarballs. Keep the local examples and framework caveats independent. Lit exports a decorator named `hotkey`, so its constant helper comes from core.
 
 ## Coverage and batch history
 
@@ -139,7 +116,7 @@ The skills teach agents to use those APIs directly. The core skills hold the fra
   - Keep volume low. Exact signatures come from the installed `.d.ts` files, not from the skills. Conditional detail lives in references.
   - Package-only distribution (`distribution: none`). Repository distribution can be added later with `maintainer setup --distribution repo`.
 - **Authoring decisions:**
-  - Framework-neutral rules have one home in the core skills; framework skills require `@tanstack/hotkeys#hotkeys-core` and keep only their own bindings and mistakes.
+  - The initial layout required the core skill. The adapter package ownership section above supersedes this layout.
   - Skill names carry the package name (`react-hotkeys`, not `react`) so flattened installs don't collide with other libraries' skills.
   - Link only to installed skills and their bundled references. Keep guide paths in source metadata for maintainer review.
 - **Checks:**

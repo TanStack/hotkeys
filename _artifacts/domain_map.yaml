@@ -20,13 +20,12 @@ domains:
   - name: Framework bindings
     slug: framework-bindings
     description: Registering strings, objects, platform overrides and alternates, sharing bindings with visible and ARIA labels, and choosing input defaults and element targets in each framework.
-skills:
-  - name: hotkeys-core
-    slug: hotkeys-core
+shared_workflows:
+  - name: Shortcut behavior
+    slug: shortcut-behavior
     domain: hotkeys
     description: A developer adds, fixes, or reviews keyboard shortcuts and needs the hotkey format, the defaults the library owns, and how hotkeys turn on and off, instead of reading KeyboardEvent by hand.
-    packages:
-      - '@tanstack/hotkeys'
+    owners: framework-bindings
     tasks:
       - Find public APIs and option defaults in the installed declarations and their JSDoc
       - Add a save shortcut that works on macOS, Windows, and Linux
@@ -75,7 +74,6 @@ skills:
         priority: HIGH
         status: active
         skills:
-          - hotkeys-core
           - react-hotkeys
           - preact-hotkeys
           - solid-hotkeys
@@ -94,8 +92,6 @@ skills:
         priority: HIGH
         status: active
         skills:
-          - hotkeys-core
-          - app-hotkeys
           - react-hotkeys
           - preact-hotkeys
           - solid-hotkeys
@@ -122,7 +118,6 @@ skills:
         status: fixed-but-legacy-risk
         version_context: 'Scopes shipped in PR #189; older code fakes modal stacks with enabled.'
         skills:
-          - hotkeys-core
           - react-hotkeys
           - preact-hotkeys
           - solid-hotkeys
@@ -141,7 +136,6 @@ skills:
         priority: HIGH
         status: active
         skills:
-          - hotkeys-core
           - react-hotkeys
           - preact-hotkeys
           - solid-hotkeys
@@ -208,12 +202,11 @@ skills:
         source: src/format.ts; docs/framework/react/guides/formatting-display.md#keep-labels-in-order-on-right-to-left-pages; painted order read in Chromium, Firefox, and WebKit on 2026-12-03
         priority: MEDIUM
         status: active
-  - name: app-hotkeys
+  - name: App hotkeys
     slug: app-hotkeys
     domain: app-hotkeys
     description: A developer needs one list of every shortcut for a cheat sheet or command palette, or lets users rebind and save shortcuts.
-    packages:
-      - '@tanstack/hotkeys'
+    owners: framework-bindings
     tasks:
       - List every shortcut in a cheat sheet, including shortcuts on routes that have not rendered
       - Build a command palette whose commands may have no shortcut
@@ -246,9 +239,6 @@ skills:
         source: src/hotkey-manager.ts (trigger); docs/framework/react/guides/cheat-sheet-ui-helpers.md
         priority: HIGH
         status: active
-        skills:
-          - app-hotkeys
-          - hotkeys-core
       - mistake: Splitting declarations with satisfies instead of nested defineAppHotkeys
         mechanism: '`as const satisfies Record<string, AppHotkeyInput>` checks hotkey strings but not kind-specific options, so a `timeout` on a chord fails only at the final defineAppHotkeys call, far from the file that declares it.'
         wrong_pattern: "export const editorHotkeys = { 'editor.format': { hotkey: 'Mod+Shift+F' } } as const satisfies Record<string, AppHotkeyInput>"
@@ -271,7 +261,6 @@ skills:
         priority: HIGH
         status: active
         skills:
-          - app-hotkeys
           - react-hotkeys
           - preact-hotkeys
           - solid-hotkeys
@@ -290,7 +279,6 @@ skills:
         priority: MEDIUM
         status: fixed-but-legacy-risk
         skills:
-          - app-hotkeys
           - react-hotkeys
           - preact-hotkeys
           - solid-hotkeys
@@ -336,6 +324,15 @@ skills:
         source: docs/guides/sensible-defaults.md#recording-captures-what-the-user-pressed
         priority: MEDIUM
         status: active
+skills:
+  - name: hotkeys-core
+    slug: hotkeys-core
+    domain: hotkeys
+    description: Find public declarations and JSDoc for the framework-independent APIs.
+    packages:
+      - '@tanstack/hotkeys'
+    tasks:
+      - Locate installed types for matching, registration, formatting, catalogs and recording
   - name: react-hotkeys
     slug: react-hotkeys
     domain: framework-bindings
@@ -758,82 +755,16 @@ skills:
         status: active
 tensions:
   - name: Component lifetime versus one catalog
-    skills:
-      - hotkeys-core
-      - app-hotkeys
+    domain: framework-bindings
     description: Hotkeys belong in the components that own their actions, while cheat sheets and settings need every shortcut up front.
     implication: Agents either move callbacks into a central registry or build cheat sheets from live registrations; declarations hold no callbacks, and components still register them.
   - name: Hotkeys written differently that one key press fires
-    skills:
-      - app-hotkeys
+    domain: framework-bindings
     description: The recorder writes most presses by name (Mod+P), but Shift with a symbol and a few other presses by position (Shift+[Slash]), and a declared ? fires for the same press. Conflict checks compare how hotkeys are written unless they get the key press.
     implication: Without the recorder's context, a rebinding to Shift+/ passes findConflicts and then overrides the action on ?. Pass the context from validate or onRecord.
-cross_references:
-  - from: react-hotkeys
-    to: hotkeys-core
-    reason: Framework skills require the hotkey format, defaults, and workaround table.
-  - from: preact-hotkeys
-    to: hotkeys-core
-    reason: Framework skills require the hotkey format, defaults, and workaround table.
-  - from: solid-hotkeys
-    to: hotkeys-core
-    reason: Framework skills require the hotkey format, defaults, and workaround table.
-  - from: vue-hotkeys
-    to: hotkeys-core
-    reason: Framework skills require the hotkey format, defaults, and workaround table.
-  - from: svelte-hotkeys
-    to: hotkeys-core
-    reason: Framework skills require the hotkey format, defaults, and workaround table.
-  - from: angular-hotkeys
-    to: hotkeys-core
-    reason: Framework skills require the hotkey format, defaults, and workaround table.
-  - from: lit-hotkeys
-    to: hotkeys-core
-    reason: Framework skills require the hotkey format, defaults, and workaround table.
-  - from: alpine-hotkeys
-    to: hotkeys-core
-    reason: Framework skills require the hotkey format, defaults, and workaround table.
-  - from: ember-hotkeys
-    to: hotkeys-core
-    reason: Framework skills require the hotkey format, defaults, and workaround table.
-  - from: octane-hotkeys
-    to: hotkeys-core
-    reason: Framework skills require the hotkey format, defaults, and workaround table.
-  - from: react-hotkeys
-    to: app-hotkeys
-    reason: The framework app hotkeys reference shows wiring; app-hotkeys owns the rules.
-  - from: preact-hotkeys
-    to: app-hotkeys
-    reason: The framework app hotkeys reference shows wiring; app-hotkeys owns the rules.
-  - from: solid-hotkeys
-    to: app-hotkeys
-    reason: The framework app hotkeys reference shows wiring; app-hotkeys owns the rules.
-  - from: vue-hotkeys
-    to: app-hotkeys
-    reason: The framework app hotkeys reference shows wiring; app-hotkeys owns the rules.
-  - from: svelte-hotkeys
-    to: app-hotkeys
-    reason: The framework app hotkeys reference shows wiring; app-hotkeys owns the rules.
-  - from: angular-hotkeys
-    to: app-hotkeys
-    reason: The framework app hotkeys reference shows wiring; app-hotkeys owns the rules.
-  - from: lit-hotkeys
-    to: app-hotkeys
-    reason: The framework app hotkeys reference shows wiring; app-hotkeys owns the rules.
-  - from: alpine-hotkeys
-    to: app-hotkeys
-    reason: The framework app hotkeys reference shows wiring; app-hotkeys owns the rules.
-  - from: ember-hotkeys
-    to: app-hotkeys
-    reason: The framework app hotkeys reference shows wiring; app-hotkeys owns the rules.
-  - from: octane-hotkeys
-    to: app-hotkeys
-    reason: The framework app hotkeys reference shows wiring; app-hotkeys owns the rules.
-  - from: app-hotkeys
-    to: hotkeys-core
-    reason: App hotkeys use the same hotkey format, scopes, and registration rules.
+cross_references: []
 gaps:
-  - skill: app-hotkeys
+  - skill: all framework skills
     question: Should app hotkey conflict checks and findHotkeyConflicts treat a physical binding such as Mod+[KeyP] as overlapping a logical Mod+P?
     context: With default recorder settings, a user can rebind Save to Command+P over Print without a conflict, and both run. The skill states the current behavior.
     status: open
@@ -850,6 +781,6 @@ gaps:
     context: Other adapters rely on structural validation and example-project type checks.
     status: open
   - skill: hotkeys-core
-    question: Fresh-consumer and discovery evaluations have not run.
-    context: They need isolated agent sessions with the packed skills installed.
+    question: Standalone core discovery without a framework remains untested.
+    context: The paired consumer trials use the React adapter with core installed.
     status: open

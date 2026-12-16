@@ -26,7 +26,7 @@ The settings ticket retains the existing storage key `hotkeys`. Every temporary 
 - **current** preserves the released Intent descriptions (core 0.49.0 and React 0.37.0), skills and references at `94d3cfed962a2596cc0595d6622f7a5a5194cbd9`. The API inventory also comes from that commit. It must exist in the local Git history.
 - **revised** uses the working tree's descriptions, skills and references.
 
-Both skill conditions use the installed Intent CLI to generate three mappings in AGENTS.md. To support agents without shell access, the runner substitutes a Read path for each `intent load` command. The agent chooses whether to open the skill and its references.
+Both skill conditions use the installed Intent CLI to generate AGENTS.md. The historical baseline has three mappings. The adapter layout has two, with catalog and recording guidance inside the adapter. To support agents without shell access, the runner substitutes a Read path for each `intent load` command. The agent chooses whether to open the skill and its references.
 
 ## Model configurations
 

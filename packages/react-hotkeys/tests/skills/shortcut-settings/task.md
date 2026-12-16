@@ -1,6 +1,6 @@
 # Task: shortcut settings
 
-Checks the `@tanstack/hotkeys#app-hotkeys` skill with `@tanstack/react-hotkeys#react-hotkeys`.
+Checks the catalog and recording references in `@tanstack/react-hotkeys#react-hotkeys`.
 
 ## Request given to the agent
 

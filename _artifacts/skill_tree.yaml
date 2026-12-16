@@ -24,57 +24,25 @@ skills:
     package: packages/hotkeys
     path: skills/hotkeys-core/SKILL.md
     description: >-
-      For adding or debugging keyboard shortcuts, key sequences, or keydown
-      handlers in web apps. Includes shortcuts that fire while typing, Escape in
-      dialogs, conflicting bindings, and keys that differ across platforms or
-      keyboard layouts. Use this skill when considering adding event listeners
-      for keydown or keyup.
+      Public TypeScript APIs for framework-independent shortcuts, sequences,
+      matching keyboard events, shortcut catalogs and recording in
+      @tanstack/hotkeys.
     sources:
       - src/hotkey-manager.ts
       - src/match.ts
+      - src/hotkey.ts
+      - src/app-hotkeys.ts
+      - src/hotkey-recorder.ts
+      - src/conflicts.ts
       - TanStack/hotkeys:docs/guides/sensible-defaults.md
       - TanStack/hotkeys:docs/guides/inputs-and-browser-defaults.md
       - TanStack/hotkeys:docs/guides/key-matching-and-layouts.md
       - TanStack/hotkeys:docs/guides/ui-libraries-and-overlays.md
       - TanStack/hotkeys:docs/framework/react/guides/choosing-valid-hotkeys.md
       - TanStack/hotkeys:packages/react-hotkeys/tests/skills/editor-shortcuts/**
-    references:
-      - references/choosing-hotkeys.md
-      - references/inputs-and-browser-defaults.md
-      - references/scopes-and-overlays.md
-      - references/display-and-accessibility.md
-      - references/testing.md
-    purpose: 'Framework-neutral rules for TanStack Hotkeys: direct API usage,
-      keeping sensible defaults unless an override is warranted, how hotkeys
-      turn on and off, and progressive references for valid hotkeys, scopes,
-      display, and testing.'
+    references: []
+    purpose: 'Find the installed core declarations and JSDoc for keyboard shortcuts.'
     requires: []
-  - name: app-hotkeys
-    slug: app-hotkeys
-    domain: app-hotkeys
-    package: packages/hotkeys
-    path: skills/app-hotkeys/SKILL.md
-    description: >-
-      Use for keyboard shortcut settings, “press a key” recording, conflicts,
-      saved preferences, cheat sheets and command palettes in projects with
-      TanStack Hotkeys. Covers actions on closed pages and changes that must
-      work immediately.
-    sources:
-      - src/app-hotkeys.ts
-      - src/hotkey-recorder.ts
-      - src/conflicts.ts
-      - TanStack/hotkeys:docs/framework/react/guides/app-hotkeys.md
-      - TanStack/hotkeys:docs/framework/react/guides/custom-hotkeys.md
-      - TanStack/hotkeys:docs/framework/react/guides/cheat-sheet-ui-helpers.md
-      - TanStack/hotkeys:docs/framework/react/guides/custom-hotkey-recording.md
-      - TanStack/hotkeys:packages/react-hotkeys/tests/skills/shortcut-settings/**
-    requires:
-      - hotkeys-core
-    references:
-      - references/recording.md
-    purpose: Declare every shortcut once with defineAppHotkeys, then build cheat
-      sheets, rebinding, conflict checks, and persistence from those
-      declarations instead of a parallel shortcut registry.
   - name: react-hotkeys
     slug: react-hotkeys
     domain: framework-bindings
@@ -84,22 +52,41 @@ skills:
       For React keyboard shortcuts, keydown or keyup listeners, and shortcut
       labels in the UI or ARIA attributes. Includes command palettes and cheat
       sheets built from mounted registrations, button hints, dialog controls,
-      held keys, and rebinding. Use this skill when considering adding event
-      listeners for keydown or keyup in React.
+      held keys, and shortcut settings, recording, conflicts, saved bindings and
+      rebinding.
     sources:
       - src/useHotkey.ts
       - src/useHotkeys.ts
       - src/HotkeysProvider.tsx
       - src/AppHotkeysProvider.tsx
       - src/useAppHotkeys.ts
+      - TanStack/hotkeys:packages/hotkeys/src/app-hotkeys.ts
+      - TanStack/hotkeys:packages/hotkeys/src/hotkey-manager.ts
+      - TanStack/hotkeys:packages/hotkeys/src/hotkey-recorder.ts
+      - TanStack/hotkeys:packages/hotkeys/src/conflicts.ts
+      - TanStack/hotkeys:packages/hotkeys/src/match.ts
+      - TanStack/hotkeys:packages/hotkeys/src/format.ts
+      - TanStack/hotkeys:docs/guides/inputs-and-browser-defaults.md
+      - TanStack/hotkeys:docs/guides/key-matching-and-layouts.md
+      - TanStack/hotkeys:docs/guides/ui-libraries-and-overlays.md
+      - TanStack/hotkeys:docs/framework/react/guides/app-hotkeys.md
+      - TanStack/hotkeys:docs/framework/react/guides/custom-hotkeys.md
+      - TanStack/hotkeys:docs/framework/react/guides/custom-hotkey-recording.md
+      - TanStack/hotkeys:docs/framework/react/guides/cheat-sheet-ui-helpers.md
       - TanStack/hotkeys:docs/framework/react/quick-start.md
       - TanStack/hotkeys:docs/framework/react/guides/hotkeys-provider-and-scopes.md
       - tests/skills/editor-shortcuts/**
       - tests/skills/shortcut-settings/**
-    requires:
-      - '@tanstack/hotkeys#hotkeys-core'
+    requires: []
     references:
       - references/app-hotkeys.md
+      - references/catalog.md
+      - references/choosing-hotkeys.md
+      - references/display-and-accessibility.md
+      - references/inputs-and-browser-defaults.md
+      - references/recording.md
+      - references/scopes-and-overlays.md
+      - references/testing.md
     purpose: 'React bindings for TanStack Hotkeys: hooks, providers, refs, and
       React-specific pitfalls to avoid.'
   - name: preact-hotkeys
@@ -110,8 +97,9 @@ skills:
     description: >-
       For Preact features that respond to key presses or show keyboard shortcuts
       in the UI or ARIA attributes, including command palettes, shortcut hints
-      on buttons, dialog controls, held keys, and rebinding. Use this skill when
-      considering adding event listeners for keydown or keyup.
+      on buttons, dialog controls, held keys, cheat sheets, shortcut settings,
+      recording, conflicts, saved bindings, rebinding, and keydown or keyup
+      listeners.
     sources:
       - src/useHotkey.ts
       - src/useHotkeys.ts
@@ -119,10 +107,16 @@ skills:
       - src/useAppHotkeys.ts
       - TanStack/hotkeys:docs/framework/preact/quick-start.md
       - TanStack/hotkeys:docs/framework/preact/guides/hotkeys-provider-and-scopes.md
-    requires:
-      - '@tanstack/hotkeys#hotkeys-core'
+    requires: []
     references:
       - references/app-hotkeys.md
+      - references/catalog.md
+      - references/choosing-hotkeys.md
+      - references/display-and-accessibility.md
+      - references/inputs-and-browser-defaults.md
+      - references/recording.md
+      - references/scopes-and-overlays.md
+      - references/testing.md
     purpose: 'Preact bindings for TanStack Hotkeys: hooks, providers, refs, and
       Preact-specific pitfalls to avoid.'
   - name: solid-hotkeys
@@ -133,8 +127,9 @@ skills:
     description: >-
       For Solid features that respond to key presses or show keyboard shortcuts
       in the UI or ARIA attributes, including command palettes, shortcut hints
-      on buttons, dialog controls, held keys, and rebinding. Use this skill when
-      considering adding event listeners for keydown or keyup.
+      on buttons, dialog controls, held keys, cheat sheets, shortcut settings,
+      recording, conflicts, saved bindings, rebinding, and keydown or keyup
+      listeners.
     sources:
       - src/createHotkey.ts
       - src/createHotkeys.ts
@@ -142,10 +137,16 @@ skills:
       - src/appHotkeys.ts
       - TanStack/hotkeys:docs/framework/solid/quick-start.md
       - TanStack/hotkeys:docs/framework/solid/guides/hotkeys-provider-and-scopes.md
-    requires:
-      - '@tanstack/hotkeys#hotkeys-core'
+    requires: []
     references:
       - references/app-hotkeys.md
+      - references/catalog.md
+      - references/choosing-hotkeys.md
+      - references/display-and-accessibility.md
+      - references/inputs-and-browser-defaults.md
+      - references/recording.md
+      - references/scopes-and-overlays.md
+      - references/testing.md
     purpose:
       'Solid bindings for TanStack Hotkeys: primitives, accessors, providers,
       and Solid-specific reactivity pitfalls to avoid.'
@@ -157,8 +158,9 @@ skills:
     description: >-
       For Vue features that respond to key presses or show keyboard shortcuts in
       the UI or ARIA attributes, including command palettes, shortcut hints on
-      buttons, dialog controls, held keys, and rebinding. Use this skill when
-      considering adding event listeners for keydown or keyup.
+      buttons, dialog controls, held keys, cheat sheets, shortcut settings,
+      recording, conflicts, saved bindings, rebinding, and keydown or keyup
+      listeners.
     sources:
       - src/useHotkey.ts
       - src/useHotkeys.ts
@@ -168,10 +170,16 @@ skills:
       - src/useHotkeyRecorder.ts
       - TanStack/hotkeys:docs/framework/vue/quick-start.md
       - TanStack/hotkeys:docs/framework/vue/guides/hotkeys-provider-and-scopes.md
-    requires:
-      - '@tanstack/hotkeys#hotkeys-core'
+    requires: []
     references:
       - references/app-hotkeys.md
+      - references/catalog.md
+      - references/choosing-hotkeys.md
+      - references/display-and-accessibility.md
+      - references/inputs-and-browser-defaults.md
+      - references/recording.md
+      - references/scopes-and-overlays.md
+      - references/testing.md
     purpose: 'Vue bindings for TanStack Hotkeys: composables, reactive options,
       providers, and Vue-specific reactivity pitfalls to avoid.'
   - name: svelte-hotkeys
@@ -182,8 +190,9 @@ skills:
     description: >-
       For Svelte features that respond to key presses or show keyboard shortcuts
       in the UI or ARIA attributes, including command palettes, shortcut hints
-      on buttons, dialog controls, held keys, and rebinding. Use this skill when
-      considering adding event listeners for keydown or keyup.
+      on buttons, dialog controls, held keys, cheat sheets, shortcut settings,
+      recording, conflicts, saved bindings, rebinding, and keydown or keyup
+      listeners.
     sources:
       - src/createHotkey.svelte.ts
       - src/createHotkeys.svelte.ts
@@ -193,10 +202,16 @@ skills:
       - src/createHotkeyRecorder.svelte.ts
       - TanStack/hotkeys:docs/framework/svelte/quick-start.md
       - TanStack/hotkeys:docs/framework/svelte/guides/hotkeys-provider-and-scopes.md
-    requires:
-      - '@tanstack/hotkeys#hotkeys-core'
+    requires: []
     references:
       - references/app-hotkeys.md
+      - references/catalog.md
+      - references/choosing-hotkeys.md
+      - references/display-and-accessibility.md
+      - references/inputs-and-browser-defaults.md
+      - references/recording.md
+      - references/scopes-and-overlays.md
+      - references/testing.md
     purpose: 'Svelte 5 bindings for TanStack Hotkeys: getters, attachments,
       providers, and Svelte-specific reactivity pitfalls to avoid.'
   - name: angular-hotkeys
@@ -207,8 +222,9 @@ skills:
     description: >-
       For Angular features that respond to key presses or show keyboard
       shortcuts in the UI or ARIA attributes, including command palettes,
-      shortcut hints on buttons, dialog controls, held keys, and rebinding. Use
-      this skill when considering adding event listeners for keydown or keyup.
+      shortcut hints on buttons, dialog controls, held keys, cheat sheets,
+      shortcut settings, recording, conflicts, saved bindings, rebinding, and
+      keydown or keyup listeners.
     sources:
       - src/injectHotkey.ts
       - src/injectHotkeys.ts
@@ -217,10 +233,16 @@ skills:
       - src/injectHotkeyRecorder.ts
       - TanStack/hotkeys:docs/framework/angular/quick-start.md
       - TanStack/hotkeys:docs/framework/angular/guides/provide-hotkeys-and-scopes.md
-    requires:
-      - '@tanstack/hotkeys#hotkeys-core'
+    requires: []
     references:
       - references/app-hotkeys.md
+      - references/catalog.md
+      - references/choosing-hotkeys.md
+      - references/display-and-accessibility.md
+      - references/inputs-and-browser-defaults.md
+      - references/recording.md
+      - references/scopes-and-overlays.md
+      - references/testing.md
     purpose:
       'Angular bindings for TanStack Hotkeys: inject functions, signal-driven
       options, provideHotkeys scopes, and Angular-specific pitfalls to avoid.'
@@ -232,8 +254,9 @@ skills:
     description: >-
       For Lit features that respond to key presses or show keyboard shortcuts in
       the UI or ARIA attributes, including command palettes, shortcut hints on
-      buttons, dialog controls, held keys, and rebinding. Use this skill when
-      considering adding event listeners for keydown or keyup.
+      buttons, dialog controls, held keys, cheat sheets, shortcut settings,
+      recording, conflicts, saved bindings, rebinding, and keydown or keyup
+      listeners.
     sources:
       - src/decorators/hotkey.ts
       - src/controllers/hotkey.ts
@@ -242,10 +265,16 @@ skills:
       - TanStack/hotkeys:docs/framework/lit/quick-start.md
       - TanStack/hotkeys:docs/framework/lit/guides/app-hotkeys.md
       - TanStack/hotkeys:docs/framework/lit/guides/custom-hotkeys.md
-    requires:
-      - '@tanstack/hotkeys#hotkeys-core'
+    requires: []
     references:
       - references/app-hotkeys.md
+      - references/catalog.md
+      - references/choosing-hotkeys.md
+      - references/display-and-accessibility.md
+      - references/inputs-and-browser-defaults.md
+      - references/recording.md
+      - references/scopes-and-overlays.md
+      - references/testing.md
     purpose: 'Lit bindings for TanStack Hotkeys: the decorator, reactive
       controllers, manager-activated scopes, and Lit-specific pitfalls to
       avoid.'
@@ -257,8 +286,9 @@ skills:
     description: >-
       For Alpine features that respond to key presses or show keyboard shortcuts
       in the UI or ARIA attributes, including command palettes, shortcut hints
-      on buttons, dialog controls, held keys, and rebinding. Use this skill when
-      considering adding event listeners for keydown or keyup.
+      on buttons, dialog controls, held keys, cheat sheets, shortcut settings,
+      recording, conflicts, saved bindings, rebinding, and keydown or keyup
+      listeners.
     sources:
       - src/createHotkeysScope.ts
       - src/hotkeysPlugin.ts
@@ -270,10 +300,16 @@ skills:
       - TanStack/hotkeys:docs/framework/alpine/quick-start.md
       - TanStack/hotkeys:docs/framework/alpine/guides/app-hotkeys.md
       - TanStack/hotkeys:docs/framework/alpine/guides/custom-hotkeys.md
-    requires:
-      - '@tanstack/hotkeys#hotkeys-core'
+    requires: []
     references:
       - references/app-hotkeys.md
+      - references/catalog.md
+      - references/choosing-hotkeys.md
+      - references/display-and-accessibility.md
+      - references/inputs-and-browser-defaults.md
+      - references/recording.md
+      - references/scopes-and-overlays.md
+      - references/testing.md
     purpose: 'Alpine bindings for TanStack Hotkeys: per-component owners, the
       $hotkeys magic, x-hotkey directive, getter options, manager-activated
       scopes, and Alpine-specific pitfalls to avoid.'
@@ -285,8 +321,9 @@ skills:
     description: >-
       For Ember features that respond to key presses or show keyboard shortcuts
       in the UI or ARIA attributes, including command palettes, shortcut hints
-      on buttons, dialog controls, held keys, and rebinding. Use this skill when
-      considering adding event listeners for keydown or keyup.
+      on buttons, dialog controls, held keys, cheat sheets, shortcut settings,
+      recording, conflicts, saved bindings, rebinding, and keydown or keyup
+      listeners.
     sources:
       - src/useHotkey.ts
       - src/useHotkeys.ts
@@ -298,10 +335,16 @@ skills:
       - TanStack/hotkeys:docs/framework/ember/quick-start.md
       - TanStack/hotkeys:docs/framework/ember/guides/app-hotkeys.md
       - TanStack/hotkeys:docs/framework/ember/guides/custom-hotkeys.md
-    requires:
-      - '@tanstack/hotkeys#hotkeys-core'
+    requires: []
     references:
       - references/app-hotkeys.md
+      - references/catalog.md
+      - references/choosing-hotkeys.md
+      - references/display-and-accessibility.md
+      - references/inputs-and-browser-defaults.md
+      - references/recording.md
+      - references/scopes-and-overlays.md
+      - references/testing.md
     purpose: 'Ember bindings for TanStack Hotkeys: template helpers, element
       modifiers, owner-bound state readers, manager-activated scopes, and
       Ember-specific pitfalls to avoid.'
@@ -313,8 +356,9 @@ skills:
     description: >-
       For Octane features that respond to key presses or show keyboard shortcuts
       in the UI or ARIA attributes, including command palettes, shortcut hints
-      on buttons, dialog controls, held keys, and rebinding. Use this skill when
-      considering adding event listeners for keydown or keyup.
+      on buttons, dialog controls, held keys, cheat sheets, shortcut settings,
+      recording, conflicts, saved bindings, rebinding, and keydown or keyup
+      listeners.
     sources:
       - src/useHotkey.ts
       - src/useHotkeys.ts
@@ -322,10 +366,16 @@ skills:
       - src/useAppHotkeys.ts
       - TanStack/hotkeys:docs/framework/octane/quick-start.md
       - TanStack/hotkeys:docs/framework/octane/guides/hotkeys-provider-and-scopes.md
-    requires:
-      - '@tanstack/hotkeys#hotkeys-core'
+    requires: []
     references:
       - references/app-hotkeys.md
+      - references/catalog.md
+      - references/choosing-hotkeys.md
+      - references/display-and-accessibility.md
+      - references/inputs-and-browser-defaults.md
+      - references/recording.md
+      - references/scopes-and-overlays.md
+      - references/testing.md
     purpose:
       'Octane bindings for TanStack Hotkeys: hooks in compiler-enabled .tsrx
       components, element targets, providers, and Octane-specific pitfalls to

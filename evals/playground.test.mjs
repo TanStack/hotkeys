@@ -288,9 +288,34 @@ test('revised Intent guidance uses the working tree alongside the frozen origina
   try {
     assert.equal(prior.prompt, revised.prompt)
     assert.notEqual(prior.guidance, revised.guidance)
+    assert.doesNotMatch(revised.guidance, /#app-hotkeys/)
+    const skills = revised.cwd + '/node_modules/@tanstack/'
+    const core = readFileSync(
+      skills + 'hotkeys/skills/hotkeys-core/SKILL.md',
+      'utf8',
+    )
+    assert.deepEqual(core.match(/^## .+$/gm), ['## API discovery'])
+    const adapter = skills + 'react-hotkeys/skills/react-hotkeys/'
+    const entryPoint = readFileSync(adapter + 'SKILL.md', 'utf8')
+    assert.doesNotMatch(entryPoint, /@tanstack\/hotkeys#/)
+    for (const topic of [
+      'catalog',
+      'recording',
+      'inputs-and-browser-defaults',
+      'choosing-hotkeys',
+      'scopes-and-overlays',
+      'display-and-accessibility',
+      'testing',
+      'app-hotkeys',
+    ]) {
+      const path = 'references/' + topic + '.md'
+      assert.ok(
+        entryPoint.includes('(' + path + ')') && existsSync(adapter + path),
+        path,
+      )
+    }
     for (const path of [
       'hotkeys/skills/hotkeys-core',
-      'hotkeys/skills/app-hotkeys',
       'react-hotkeys/skills/react-hotkeys',
     ]) {
       const entry = path + '/SKILL.md'
