@@ -12,7 +12,7 @@ metadata:
   type: framework
   framework: alpine
   library: '@tanstack/alpine-hotkeys'
-  library_version: '0.25.0'
+  library_version: '1.0.0'
 sources:
   - src/createHotkeysScope.ts
   - src/hotkeysPlugin.ts

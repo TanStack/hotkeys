@@ -1,5 +1,16 @@
 # @tanstack/svelte-hotkeys-devtools
 
+## 1.0.0
+
+### Major Changes
+
+- [#373](https://github.com/TanStack/hotkeys/pull/373) [`5df3a71`](https://github.com/TanStack/hotkeys/commit/5df3a71263cf392e5cf4bed77d7c77ee389e14e8) - Release 1.0. The public API is stable from this version, and breaking changes follow semver from here on.
+
+### Patch Changes
+
+- Updated dependencies [[`c403767`](https://github.com/TanStack/hotkeys/commit/c4037679c4fbdce6c346d981a68dcde78c74a5de)]:
+  - @tanstack/hotkeys-devtools@1.15.0
+
 ## 0.5.40
 
 ### Patch Changes

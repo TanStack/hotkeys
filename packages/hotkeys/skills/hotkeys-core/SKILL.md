@@ -13,7 +13,7 @@ metadata:
     testing.
   type: core
   library: '@tanstack/hotkeys'
-  library_version: '0.49.0'
+  library_version: '1.0.0'
 sources:
   - src/hotkey-manager.ts
   - src/match.ts

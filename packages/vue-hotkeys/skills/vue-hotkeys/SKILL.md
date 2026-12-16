@@ -11,7 +11,7 @@ metadata:
   type: framework
   framework: vue
   library: '@tanstack/vue-hotkeys'
-  library_version: '0.35.0'
+  library_version: '1.0.0'
 sources:
   - src/useHotkey.ts
   - src/useHotkeys.ts

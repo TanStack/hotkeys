@@ -11,7 +11,7 @@ metadata:
   type: framework
   framework: svelte
   library: '@tanstack/svelte-hotkeys'
-  library_version: '0.35.0'
+  library_version: '1.0.0'
 sources:
   - src/createHotkey.svelte.ts
   - src/createHotkeys.svelte.ts

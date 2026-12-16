@@ -1,5 +1,20 @@
 # @tanstack/hotkeys-devtools
 
+## 1.15.0
+
+### Minor Changes
+
+- [#375](https://github.com/TanStack/hotkeys/pull/375) [`c403767`](https://github.com/TanStack/hotkeys/commit/c4037679c4fbdce6c346d981a68dcde78c74a5de) - Show suspended hotkeys and app hotkey conflicts in the devtools panel.
+
+  - A registration that core reports as `'suspended'` now gets a `suspended` badge instead of `on`. Its details show the status and the reason: an exclusive scope, a scope that nothing has activated, or `suspendCharacterKeys`. Rows that can't fire, suspended or disabled, are dimmed.
+  - While `suspendCharacterKeys` is on, a notice above the list counts the hotkeys it stops.
+  - The panel runs `findAppHotkeyConflicts` on the app hotkeys of a provider, custom hotkeys included, and lists each pair that collides with the platforms they collide on. Rows and details of those app hotkeys show the conflict, and each name selects that app hotkey.
+
+### Patch Changes
+
+- Updated dependencies [[`662b9e5`](https://github.com/TanStack/hotkeys/commit/662b9e592bc101c9abfa95a8b66e3e5e8b5fb85a), [`5df3a71`](https://github.com/TanStack/hotkeys/commit/5df3a71263cf392e5cf4bed77d7c77ee389e14e8)]:
+  - @tanstack/hotkeys@1.0.0
+
 ## 1.14.9
 
 ### Patch Changes

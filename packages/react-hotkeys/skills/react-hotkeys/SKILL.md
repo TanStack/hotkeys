@@ -12,7 +12,7 @@ metadata:
   type: framework
   framework: react
   library: '@tanstack/react-hotkeys'
-  library_version: '0.37.0'
+  library_version: '1.0.0'
 sources:
   - src/useHotkey.ts
   - src/useHotkeys.ts
