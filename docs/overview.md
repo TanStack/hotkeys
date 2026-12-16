@@ -179,9 +179,6 @@ function Editor() @{
 
 <!-- ::end:framework -->
 
-> [!IMPORTANT]
-> TanStack Hotkeys is currently in **beta** and its API may still change. Early adopters are encouraged to report edge cases across keyboard layouts, locales, and operating systems.
-
 ## Why not write your own `keydown` listeners?
 
 On the surface, a keyboard shortcut looks like a three-line `addEventListener('keydown', ...)` call. For one shortcut on a US Mac in Chrome, it works. Then real users show up, and a pile of browser, OS, and accessibility edge cases hits all at once.

@@ -27,7 +27,7 @@ Use the Hotkeys panel to:
 Install both the TanStack Devtools host package and the Hotkeys devtools adapter for your framework.
 
 > [!NOTE]
-> Keep your TanStack Devtools host package up to date, such as `@tanstack/react-devtools` 0.10.14 or newer. Older hosts pass a theme string instead of props, which causes theme issues and TypeScript errors. Both libraries are in beta, so upgrade them together.
+> Keep your TanStack Devtools host package up to date, such as `@tanstack/react-devtools` 0.10.14 or newer. Older hosts pass a theme string instead of props, which causes theme issues and TypeScript errors. Upgrade the host and the Hotkeys adapter together.
 
 <!-- ::start:framework -->
 
