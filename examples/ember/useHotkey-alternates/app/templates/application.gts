@@ -5,7 +5,7 @@ import { tracked } from '@glimmer/tracking'
 import {
   createHotkeysScope,
   defineAppHotkeys,
-  defineHotkeyEntry,
+  defineHotkey,
   detectPlatform,
   provideAppHotkeys,
   resolveHotkeyAlternates,
@@ -139,11 +139,11 @@ class App extends Component {
   // `useHotkeys` takes the same objects.
   get zoomHotkeys() {
     return [
-      defineHotkeyEntry({
+      defineHotkey({
         hotkey: { default: 'Mod+=', alternates: ['Mod+[NumpadAdd]'] },
         callback: this.fire('Zoom in'),
       }),
-      defineHotkeyEntry({
+      defineHotkey({
         hotkey: { default: 'Mod+-', alternates: ['Mod+[NumpadSubtract]'] },
         callback: this.fire('Zoom out'),
       }),

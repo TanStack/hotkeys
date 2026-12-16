@@ -34,7 +34,7 @@ Find the public export in `node_modules/@tanstack/angular-hotkeys/dist/index.d.t
 
 No provider is required for basic registration. State injectors return Angular signals.
 
-- **Registration:** `injectHotkey`, `injectHotkeys` (accept functions that read signals), `defineHotkeyEntry` (type-checks standalone items for `injectHotkeys`).
+- **Registration:** `injectHotkey`, `injectHotkeys` (accept functions that read signals), `defineHotkey` (type-checks standalone items for `injectHotkeys`).
 - **Providers & context:** `provideHotkeys(options)` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys` and `hotkeyHintMode` on app-level provider, `appHotkeys`), `injectHotkeysContext`, `injectDefaultHotkeysOptions`.
 - **Labels:** `injectFormatForDisplay`, `injectFormatForAria`.
 - **App catalog & recording:** `injectAppHotkeys`, `injectAppHotkeyList`, `injectCustomHotkeys`, `injectHotkeyRecorder`.
@@ -133,7 +133,7 @@ Component `providers` apply to the component itself. Use a per-instance `Injecti
 - **Pass reactive options as a function.** `{ enabled: this.isDirty() }` reads once in the constructor and never updates. Use `() => ({ enabled: this.isDirty() })`.
 - **Pass the `viewChild` signal as `target`, not its value.** `{ target: this.panel() }` evaluates to `undefined` in the constructor so the hotkey waits forever. Pass `{ target: this.panel }` or `() => ({ target: this.panel()?.nativeElement })`.
 - **Call `inject*` inside an injection context.** `injectHotkey` throws in `ngOnInit` or event handlers. For runtime lists from signals, call `injectHotkeys(() => this.items().map(...))` in the constructor.
-- **Wrap external `injectHotkeys` items in `defineHotkeyEntry`.** `injectHotkeys` checks inline definitions; wrap external items in `defineHotkeyEntry({ hotkey, callback, options })` so callback context and options stay type-checked.
+- **Wrap external `injectHotkeys` items in `defineHotkey`.** `injectHotkeys` checks inline definitions; wrap external items in `defineHotkey({ hotkey, callback, options })` so callback context and options stay type-checked.
 - **Lazy component providers need an injection to activate.** Angular creates providers lazily; an exclusive `provideHotkeys` on a component that calls neither `injectHotkey` nor `injectFormatForDisplay()` never activates unless the constructor calls `injectHotkeysContext()`.
 - **Put scoped `provideHotkeys` in component `providers`, not `Route.providers`.** By default the router keeps route environment injectors after navigation, leaving the scope active on later pages. (On Angular 22.2+, `withAutoCleanupInjectors()` destroys injectors when `shouldDestroyInjector` returns `true`, though stored routes still need `enabled` toggled on `(detach)`/`(attach)`.)
 - **Use signals in root/route services.** Callbacks registered in a component mark that component for check (supporting OnPush and zoneless), while root or route services have no component to mark; mutate signals there instead of plain fields.

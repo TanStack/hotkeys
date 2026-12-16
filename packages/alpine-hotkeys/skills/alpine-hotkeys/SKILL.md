@@ -39,7 +39,7 @@ Find the public export in `node_modules/@tanstack/alpine-hotkeys/dist/index.d.ts
 Top-level plugins and helpers:
 
 - **Plugins:** `Alpine.plugin(hotkeysPlugin)` (registers Alpine + `$hotkeys` magic), `Alpine.plugin(hotkeyDirective)` (`x-hotkey`), `Alpine.plugin(hotkeyRecorderPlugin)` (`$hotkeyRecorder(options)` magic).
-- **Owners & helpers:** `createHotkeysScope(defaults?)` (per-component owner with optional default options), `createHotkeyRecorder(owner, options)` (standalone recorder function, not an owner method), `defineHotkeyEntry` (type-checks standalone items for `createHotkeys`).
+- **Owners & helpers:** `createHotkeysScope(defaults?)` (per-component owner with optional default options), `createHotkeyRecorder(owner, options)` (standalone recorder function, not an owner method), `defineHotkey` (type-checks standalone items for `createHotkeys`).
 - **Scopes & app startup:** `getHotkeyManager().activateScope(scope, options?)` (returns release function), `provideAppHotkeys(appHotkeys, options?)` (call once at startup).
 
 Owner methods (`this.hotkeys.*` or `$hotkeys.*`; read reactive state via `.value`, or `.hotkeys` for registrations):
@@ -128,7 +128,7 @@ For focus rules and overrides, read `references/inputs-and-browser-defaults.md` 
 - **Always call `destroy()` on `createHotkeysScope()` owners.** Owners are not tied to Alpine's lifecycle; create one per component inside the `Alpine.data` factory and call `this.hotkeys.destroy()` in `destroy()`.
 - **`createHotkeysScope` is an owner, not a hotkey scope.** For a dialog, activate a real exclusive scope in `init()` (`release = getHotkeyManager().activateScope(name, { exclusive: true })`), pass `{ scope: name }` on the dialog's hotkeys, and call `release()` in `destroy()`. Give each open dialog a unique name.
 - **Pass reactive options as a getter.** `{ enabled: this.dirty }` reads once; use `() => ({ enabled: this.dirty })`.
-- **Wrap external `createHotkeys` items in `defineHotkeyEntry`.** `createHotkeys` checks inline definitions; wrap external items in `defineHotkeyEntry({ hotkey, callback, options })`.
+- **Wrap external `createHotkeys` items in `defineHotkey`.** `createHotkeys` checks inline definitions; wrap external items in `defineHotkey({ hotkey, callback, options })`.
 - **Do not mix `$hotkeys` and your own owner for the same hotkey** (it registers twice).
 - **Call `create*` in `init()` or `x-init`, never inside reactive expressions.** Calling `$hotkeys.createHeldKeys().value` inside `x-text` creates a new subscription on every evaluation.
 - **Use `x-hotkey` with Livewire or `Alpine.morph`.** Morphing `x-init` re-runs it while `$hotkeys` keeps the previous registration until element removal; `x-hotkey` follows the attribute lifecycle cleanly.

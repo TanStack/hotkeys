@@ -31,7 +31,7 @@ title: "@tanstack/vue-hotkeys"
 
 ## Functions
 
-- [defineHotkeyEntry](functions/defineHotkeyEntry.md)
+- [defineHotkey](functions/defineHotkey.md)
 - [provideHotkeysContext](functions/provideHotkeysContext.md)
 - [useAppHotkeyList](functions/useAppHotkeyList.md)
 - [useAppHotkeys](functions/useAppHotkeys.md)

@@ -35,7 +35,7 @@ All keydown/keyup event handling can/should run through the TanStack React Hotke
 
 Find the public export in `node_modules/@tanstack/react-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `useHotkey.d.ts`.
 
-- **Registration:** `useHotkey`, `useHotkeys`, `defineHotkeyEntry` for standalone array items.
+- **Registration:** `useHotkey`, `useHotkeys`, `defineHotkey` for standalone array items.
 - **Context:** `HotkeysProvider`, `AppHotkeysProvider`, `useHotkeysContext`, `useDefaultHotkeysOptions`.
 - **Labels:** `useFormatForDisplay`, `useFormatForAria`.
 - **Catalog and recording:** `useAppHotkeys`, `useAppHotkeyList`, `useCustomHotkeys`, `useHotkeyRecorder`. Read IDs, metadata and bindings from `item.appHotkey` on each `useAppHotkeyList()` row. For settings, palettes and cheat sheets load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in React](references/app-hotkeys.md).

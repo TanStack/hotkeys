@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core'
 import {
-  defineHotkeyEntry,
+  defineHotkey,
   findHotkeyConflicts,
   injectFormatForDisplay,
   injectHotkeyRegistrations,
@@ -34,15 +34,15 @@ export class AppComponent {
   // Register multiple hotkeys
   protected readonly counts = signal({ save: 0, undo: 0, redo: 0 })
 
-  // Check one definition with defineHotkeyEntry
+  // Check one definition with defineHotkey
   protected readonly pins = signal({ count: 0, modifiers: '' })
 
   // injectHotkeys gives every array item one type that fits any hotkey, so an
   // item's callback `context` can be a chord or a sequence, and reading
-  // `context.parsedChord` needs a `context.kind` check first. defineHotkeyEntry
+  // `context.parsedChord` needs a `context.kind` check first. defineHotkey
   // types one definition by its hotkey, as injectHotkey types its arguments,
   // and returns it unchanged. Use it for a definition you keep in a variable.
-  private readonly pin = defineHotkeyEntry({
+  private readonly pin = defineHotkey({
     hotkey: 'Shift+P',
     // Shift+P is a chord, so `context.parsedChord` needs no kind check.
     callback: (_event, context) =>

@@ -9,7 +9,7 @@ title: useHotkeys
 function useHotkeys(definitions, options?): void;
 ```
 
-Defined in: [useHotkeys.ts:54](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkeys.ts#L54)
+Defined in: [useHotkeys.ts:52](https://github.com/TanStack/hotkeys/blob/main/packages/octane-hotkeys/src/useHotkeys.ts#L52)
 
 Registers a changing list of hotkeys (chords, sequences, and app hotkeys)
 after commit and releases it on unmount. Options merge in this order:

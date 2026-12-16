@@ -1,6 +1,6 @@
 import {
   createHotkeysScope,
-  defineHotkeyEntry,
+  defineHotkey,
   findHotkeyConflicts,
   hotkeysPlugin,
   normalizeHotkey,
@@ -120,15 +120,15 @@ class App {
       },
     ])
 
-    // Check one definition with defineHotkeyEntry
+    // Check one definition with defineHotkey
 
     // createHotkeys gives every array item one type that fits any hotkey, so
     // an item's callback `context` can be a chord or a sequence, and reading
-    // `context.parsedChord` needs a `context.kind` check first. defineHotkeyEntry
+    // `context.parsedChord` needs a `context.kind` check first. defineHotkey
     // types one definition by its hotkey, as createHotkey types its
     // arguments, and returns it unchanged. Use it for a definition you keep
     // in a variable.
-    const pin = defineHotkeyEntry({
+    const pin = defineHotkey({
       hotkey: 'Shift+P',
       // Shift+P is a chord, so `context.parsedChord` needs no kind check.
       callback: (_event, context) => {

@@ -1,13 +1,13 @@
 import { defineAppHotkeys } from '@tanstack/hotkeys'
 import { describe, expect, it } from 'vitest'
-import { defineHotkeyEntry } from '../src/createHotkeys.svelte'
+import { defineHotkey } from '../src/injectHotkeys'
 import type { Hotkey } from '@tanstack/hotkeys'
-import type { CreateHotkeyDefinition } from '../src/createHotkeys.svelte'
+import type { InjectHotkeyDefinition } from '../src/injectHotkeys'
 
-describe('defineHotkeyEntry', () => {
+describe('defineHotkey', () => {
   it('returns the definition it was given', () => {
     const definition = { hotkey: 'Mod+S', callback: () => {} } as const
-    expect(defineHotkeyEntry(definition)).toBe(definition)
+    expect(defineHotkey(definition)).toBe(definition)
   })
 
   it('checks the hotkey, the callback, and the options by kind', () => {
@@ -17,69 +17,57 @@ describe('defineHotkeyEntry', () => {
     })
     // The type check of this function is the test.
     function check(wide: Hotkey) {
-      const definitions: Array<CreateHotkeyDefinition> = [
-        defineHotkeyEntry({
+      const definitions: Array<InjectHotkeyDefinition> = [
+        defineHotkey({
           hotkey: 'Mod+S',
           callback: (_event, context) => {
             void (context.hotkey satisfies string)
           },
           options: { requireReset: true },
         }),
-        defineHotkeyEntry({
+        defineHotkey({
           hotkey: ['G', 'G'],
           callback: () => {},
           options: { timeout: 500 },
         }),
-        defineHotkeyEntry({
+        defineHotkey({
           hotkey: { default: 'Mod+Y', mac: 'Mod+Shift+Z', alternates: ['F4'] },
           callback: () => {},
           options: { requireReset: true },
         }),
-        defineHotkeyEntry({
+        defineHotkey({
           hotkey: { default: 'Mod+K', alternates: [['G', 'S']] },
           callback: () => {},
           options: { requireReset: true, timeout: 500 },
         }),
-        defineHotkeyEntry({
+        defineHotkey({
           hotkey: appHotkeys.top,
           callback: () => {},
           options: { timeout: 500 },
         }),
-        defineHotkeyEntry({ hotkey: wide, callback: () => {} }),
-        defineHotkeyEntry({ hotkey: null, callback: () => {} }),
-        // The hotkey and the options may be getters.
-        defineHotkeyEntry({
-          hotkey: () => ['G', 'G'],
-          callback: () => {},
-          options: () => ({ timeout: 500 }),
-        }),
-        defineHotkeyEntry({
-          hotkey: () => 'Mod+S',
-          callback: () => {},
-          // @ts-expect-error a chord has no timeout
-          options: () => ({ timeout: 500 }),
-        }),
+        defineHotkey({ hotkey: wide, callback: () => {} }),
+        defineHotkey({ hotkey: null, callback: () => {} }),
 
         // @ts-expect-error not a hotkey
-        defineHotkeyEntry({ hotkey: 'Mdo+S', callback: () => {} }),
-        defineHotkeyEntry({
+        defineHotkey({ hotkey: 'Mdo+S', callback: () => {} }),
+        defineHotkey({
           hotkey: 'Mod+S',
           callback: () => {},
           // @ts-expect-error a chord has no timeout
           options: { timeout: 500 },
         }),
-        defineHotkeyEntry({
+        defineHotkey({
           hotkey: { default: 'Mod+Y', mac: 'Mod+Shift+Z' },
           callback: () => {},
           // @ts-expect-error every hotkey of the object is a chord
           options: { timeout: 500 },
         }),
-        defineHotkeyEntry({
+        defineHotkey({
           // @ts-expect-error `macos` is not a platform
           hotkey: { default: 'Mod+Y', macos: 'Mod+Shift+Z' },
           callback: () => {},
         }),
-        defineHotkeyEntry({
+        defineHotkey({
           hotkey: appHotkeys.save,
           callback: () => {},
           // @ts-expect-error the app hotkey's default is a chord
@@ -89,7 +77,7 @@ describe('defineHotkeyEntry', () => {
       // A hotkey object held in a variable is checked too.
       const misspelled = { default: 'Mod+Y', macos: 'Mod+Shift+Z' } as const
       // @ts-expect-error `macos` is not a platform
-      defineHotkeyEntry({ hotkey: misspelled, callback: () => {} })
+      defineHotkey({ hotkey: misspelled, callback: () => {} })
       return definitions
     }
     expect(check).toBeTypeOf('function')
@@ -97,7 +85,7 @@ describe('defineHotkeyEntry', () => {
 
   it('compiles in a wrapper whose hotkey is a type parameter', () => {
     function shortcut<T extends Hotkey>(hotkey: T, callback: () => void) {
-      return defineHotkeyEntry({ hotkey, callback })
+      return defineHotkey({ hotkey, callback })
     }
     expect(shortcut('Mod+S', () => {}).hotkey).toBe('Mod+S')
   })

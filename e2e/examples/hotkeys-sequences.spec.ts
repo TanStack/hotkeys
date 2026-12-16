@@ -50,14 +50,14 @@ forEachExample('hotkeys-sequences', (example) => {
     await expect(status).toHaveText('Last command: Go to top')
   })
 
-  test('fires a defineHotkeyEntry definition next to an inline item', async ({
+  test('fires a defineHotkey definition next to an inline item', async ({
     page,
     openExample,
   }) => {
     await openExample(example)
     const status = section(
       page,
-      'Check one definition with defineHotkeyEntry',
+      'Check one definition with defineHotkey',
     ).getByRole('status')
 
     await expect(status).toHaveText('Konami code: 0, Side to side: 0')

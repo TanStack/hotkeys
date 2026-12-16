@@ -251,14 +251,14 @@ function MenuShortcuts({ items }: { items: Array<MenuItem> }) @{
 
 `useHotkeys` diffs the array by index and hotkey between renders, adding new entries, removing deleted ones, and re-registering items that moved.
 
-### Strict typing and reusable definitions with `defineHotkeyEntry`
+### Strict typing and reusable definitions with `defineHotkey`
 
-Because a `useHotkeys([...])` array can mix chords and sequences, plain objects in the array accept options for both kinds and leave `context` as a union. Wrap an entry in `defineHotkeyEntry` to restore strict per-hotkey checking (rejecting `timeout` on chords, `requireReset` on sequences, and invalid platform keys, while narrowing `context` automatically), whether inline or extracted into a reusable variable or helper function:
+Because a `useHotkeys([...])` array can mix chords and sequences, plain objects in the array accept options for both kinds and leave `context` as a union. Wrap an entry in `defineHotkey` to restore strict per-hotkey checking (rejecting `timeout` on chords, `requireReset` on sequences, and invalid platform keys, while narrowing `context` automatically), whether inline or extracted into a reusable variable or helper function:
 
 ```tsx
-import { defineHotkeyEntry, useHotkeys } from '@tanstack/octane-hotkeys'
+import { defineHotkey, useHotkeys } from '@tanstack/octane-hotkeys'
 
-const redo = defineHotkeyEntry({
+const redo = defineHotkey({
   hotkey: { default: 'Mod+Y', mac: 'Mod+Shift+Z' },
   callback: (event, context) => console.log(context.parsedChord.modifiers),
   options: { requireReset: true }, // `timeout` here would be a type error
@@ -267,7 +267,7 @@ const redo = defineHotkeyEntry({
 function Editor() @{
   useHotkeys([
     redo,
-    defineHotkeyEntry({
+    defineHotkey({
       hotkey: ['G', 'G'],
       callback: (event, context) => console.log(context.parsedSequence.length),
       options: { timeout: 500 }, // `requireReset` here would be a type error
@@ -279,7 +279,7 @@ function Editor() @{
 }
 ```
 
-`defineHotkeyEntry` returns the definition unchanged at runtime, and you can mix it freely with plain objects in the same array. To define only the hotkey, use [`defineHotkey`](#define-a-hotkey-once-with-definehotkey).
+`defineHotkey` returns the definition unchanged at runtime, and you can mix it freely with plain objects in the same array.
 
 ## Enable and disable hotkeys
 
@@ -435,14 +435,14 @@ Every resolved alternate is active alongside the primary hotkey and shares its o
 
 In UI labels, `useFormatForDisplay` shows the primary hotkey by default, or all of them when you pass `alternatesSeparator` (such as `' or '`), while `useFormatForAria` lists every chord. Each registered hotkey appears as its own row in devtools, with alternates badged. To inspect the resolved list in code, call `resolveHotkeys(hotkey, platform)` or `resolveHotkeyAlternates(hotkey, platform)`.
 
-### Define a hotkey once with `defineHotkey`
+### Define a hotkey once with `hotkey`
 
-To use one hotkey in several places, such as a registration, a label, and a test, define it once with `defineHotkey`. It checks the hotkey the way `useHotkey` checks its hotkey, and returns it unchanged. The constant keeps its literal type, so you don't need `as const satisfies PlatformHotkeys`:
+To use one hotkey in several places, such as a registration, a label, and a test, define it once with `hotkey`. It checks the hotkey the way `useHotkey` checks its hotkey, and returns it unchanged. The constant keeps its literal type, so you don't need `as const satisfies PlatformHotkeys`:
 
 ```tsx
-import { defineHotkey, formatForDisplay, useHotkey } from '@tanstack/octane-hotkeys'
+import { formatForDisplay, hotkey, useHotkey } from '@tanstack/octane-hotkeys'
 
-export const SEARCH_HOTKEY = defineHotkey({
+export const SEARCH_HOTKEY = hotkey({
   default: 'Mod+K',
   alternates: ['/', { default: null, mac: 'Mod+Shift+F' }],
 })
@@ -454,7 +454,7 @@ useHotkey(SEARCH_HOTKEY, () => openSearch())
 expect(formatForDisplay(SEARCH_HOTKEY, { platform: 'mac' })).toBe('⌘ K')
 ```
 
-A misspelled platform or modifier, an unknown key, and Shift with a symbol in a chord string, such as `Shift+/` for `?`, are type errors where you define the hotkey. `defineHotkey` doesn't accept `null`, `undefined`, or an app hotkey. To check a whole `useHotkeys` entry with its callback and options, use [`defineHotkeyEntry`](#strict-typing-and-reusable-definitions-with-definehotkeyentry). To declare hotkeys that users can rebind, use [`defineAppHotkeys`](./app-hotkeys).
+A misspelled platform or modifier, an unknown key, and Shift with a symbol in a chord string, such as `Shift+/` for `?`, are type errors where you define the hotkey. `hotkey` doesn't accept `null`, `undefined`, or an app hotkey. To check a whole `useHotkeys` entry with its callback and options, use [`defineHotkey`](#strict-typing-and-reusable-definitions-with-definehotkey). To declare hotkeys that users can rebind, use [`defineAppHotkeys`](./app-hotkeys).
 
 ## Handle duplicate hotkeys
 

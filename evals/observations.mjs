@@ -158,37 +158,38 @@ export function implementationMetrics(task, code, note = '') {
       for (const e of bindings.elements)
         api.set(e.name.text, e.propertyName?.text ?? e.name.text)
   }
+  // The library export a call refers to, through a named or namespace import.
+  function apiName(f) {
+    return ts.isIdentifier(f)
+      ? api.get(f.text)
+      : ts.isPropertyAccessExpression(f) &&
+          namespaces.has(f.expression.getText(source))
+        ? f.name.text
+        : undefined
+  }
   function visit(n) {
     if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.initializer)
       values.set(n.name.text, n.initializer)
     if (ts.isCallExpression(n)) {
-      const f = n.expression
-      const name = ts.isIdentifier(f)
-        ? api.get(f.text)
-        : ts.isPropertyAccessExpression(f) &&
-            namespaces.has(f.expression.getText(source))
-          ? f.name.text
-          : undefined
+      const name = apiName(n.expression)
       if (name) calls.add(name)
       if (name === 'useHotkeys' && n.arguments.length > 1) sharedOptions = true
       if (
         name === 'useHotkey' ||
         name === 'useHotkeys' ||
-        name === 'defineHotkeyEntry'
+        name === 'defineHotkey'
       ) {
         function binding(b) {
           if (ts.isIdentifier(b) && values.has(b.text)) b = values.get(b.text)
           if (ts.isAsExpression(b) || ts.isSatisfiesExpression(b))
             b = b.expression
-          // A hotkey constant from `defineHotkey(...)`, or an entry from the
-          // pre-1.0 `defineHotkey({ hotkey, callback })`.
+          // A hotkey constant from `hotkey(...)`, or an entry from `defineHotkey(...)`
           if (
             ts.isCallExpression(b) &&
-            ts.isIdentifier(b.expression) &&
-            api.get(b.expression.text) === 'defineHotkey' &&
-            b.arguments[0]
+            ['hotkey', 'defineHotkey'].includes(apiName(b.expression)) &&
+            b.arguments.length > 0
           )
-            b = b.arguments[0]
+            return binding(b.arguments[0])
           if (ts.isArrayLiteralExpression(b)) {
             for (const el of b.elements) binding(el)
           }

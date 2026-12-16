@@ -23,7 +23,7 @@ export * from './useKeyboardLayout'
 
 export * from './types'
 export * from './createHotkeysScope'
-export * from './defineHotkeyEntry'
+export * from './defineHotkey'
 
 export { OnHotkey as onHotkey } from './onHotkey'
 export { OnHotkeys as onHotkeys } from './onHotkeys'

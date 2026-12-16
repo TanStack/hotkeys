@@ -32,7 +32,7 @@ title: "@tanstack/angular-hotkeys"
 
 ## Functions
 
-- [defineHotkeyEntry](functions/defineHotkeyEntry.md)
+- [defineHotkey](functions/defineHotkey.md)
 - [injectAppHotkeyList](functions/injectAppHotkeyList.md)
 - [injectAppHotkeys](functions/injectAppHotkeys.md)
 - [injectCustomHotkeys](functions/injectCustomHotkeys.md)

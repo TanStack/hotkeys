@@ -51,7 +51,7 @@ title: "@tanstack/svelte-hotkeys"
 - [createHotkeyRecorder](functions/createHotkeyRecorder.md)
 - [createHotkeys](functions/createHotkeys.md)
 - [createHotkeysAttachment](functions/createHotkeysAttachment.md)
-- [defineHotkeyEntry](functions/defineHotkeyEntry.md)
+- [defineHotkey](functions/defineHotkey.md)
 - [getAppHotkeyList](functions/getAppHotkeyList.md)
 - [getAppHotkeys](functions/getAppHotkeys.md)
 - [getCustomHotkeys](functions/getCustomHotkeys.md)

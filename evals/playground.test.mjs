@@ -392,12 +392,12 @@ test('API choice signals are separate from correctness and respect aliases', asy
     true,
   )
   const define =
-    "import { defineHotkey, defineHotkeyEntry, useHotkey, useHotkeys } from '@tanstack/react-hotkeys';"
+    "import { defineHotkey, hotkey, useHotkey, useHotkeys } from '@tanstack/react-hotkeys';"
   assert.equal(
     observe(
       'alternate-play',
       define +
-        "const PLAY=defineHotkey({default:'Space',alternates:['K']});useHotkey(PLAY,play)",
+        "const PLAY=hotkey({default:'Space',alternates:['K']});useHotkey(PLAY,play)",
     ).apiChoice,
     true,
   )
@@ -405,7 +405,22 @@ test('API choice signals are separate from correctness and respect aliases', asy
     observe(
       'alternate-play',
       define +
-        "useHotkeys([defineHotkeyEntry({hotkey:{default:'Space',alternates:['K']},callback:play})])",
+        "const PLAY=hotkey({default:'Space',alternates:['K']});useHotkeys([defineHotkey({hotkey:PLAY,callback:play})])",
+    ).apiChoice,
+    true,
+  )
+  assert.equal(
+    observe(
+      'alternate-play',
+      define +
+        "const B={default:'Space',alternates:['K']} as const;useHotkey(hotkey(B),play)",
+    ).apiChoice,
+    true,
+  )
+  assert.equal(
+    observe(
+      'alternate-play',
+      "import * as hk from '@tanstack/react-hotkeys';const PLAY=hk.hotkey({default:'Space',alternates:['K']});hk.useHotkey(PLAY,play)",
     ).apiChoice,
     true,
   )

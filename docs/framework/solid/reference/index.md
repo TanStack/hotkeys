@@ -48,7 +48,7 @@ title: "@tanstack/solid-hotkeys"
 - [createKeyHold](functions/createKeyHold.md)
 - [createKeyLockState](functions/createKeyLockState.md)
 - [createSuspendCharacterKeys](functions/createSuspendCharacterKeys.md)
-- [defineHotkeyEntry](functions/defineHotkeyEntry.md)
+- [defineHotkey](functions/defineHotkey.md)
 - [useAppHotkeys](functions/useAppHotkeys.md)
 - [useCustomHotkeys](functions/useCustomHotkeys.md)
 - [useDefaultHotkeysOptions](functions/useDefaultHotkeysOptions.md)

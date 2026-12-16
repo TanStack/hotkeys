@@ -16,14 +16,14 @@ forEachExample('hotkeys', (example) => {
     await expect(status).toHaveText('Save: 1, Undo: 2, Redo: 1')
   })
 
-  test('keeps the options of a definition from defineHotkeyEntry', async ({
+  test('keeps the options of a definition from defineHotkey', async ({
     page,
     openExample,
   }) => {
     await openExample(example)
     const status = section(
       page,
-      'Check one definition with defineHotkeyEntry',
+      'Check one definition with defineHotkey',
     ).getByRole('status')
 
     await expect(status).toHaveText('Pins: 0')

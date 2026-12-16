@@ -1,7 +1,7 @@
 import { TanStackDevtools } from '@tanstack/preact-devtools'
 import {
   HotkeysProvider,
-  defineHotkeyEntry,
+  defineHotkey,
   useFormatForDisplay,
   useHotkeyRegistrations,
   useHotkeys,
@@ -54,11 +54,11 @@ function App() {
   )
 
   // useHotkeys gives every array item one type that fits any hotkey, so an
-  // item's callback `context` can be a chord or a sequence. defineHotkeyEntry types one
+  // item's callback `context` can be a chord or a sequence. defineHotkey types one
   // definition by its hotkey and returns it unchanged. This hotkey is a
   // sequence, so `context.parsedSequence` needs no kind check, and
   // `requireReset` would be a type error because it applies only to chords.
-  const konami = defineHotkeyEntry({
+  const konami = defineHotkey({
     hotkey: ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'],
     callback: (_event, context) =>
       setArrows((a) => ({
@@ -117,7 +117,7 @@ function App() {
         </section>
 
         <section className="demo-section">
-          <h2>Check one definition with defineHotkeyEntry</h2>
+          <h2>Check one definition with defineHotkey</h2>
           <p>
             Press{' '}
             <kbd>

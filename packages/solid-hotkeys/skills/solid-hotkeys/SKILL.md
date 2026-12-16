@@ -33,7 +33,7 @@ Find the public export in `node_modules/@tanstack/solid-hotkeys/dist/index.d.ts`
 
 No provider is required for basic registration. Returned state (including recorder fields) is reactive accessors.
 
-- **Registration:** `createHotkey`, `createHotkeys` (accept accessors for changing hotkeys, definitions, and options), `defineHotkeyEntry` (type-checks standalone items for `createHotkeys`).
+- **Registration:** `createHotkey`, `createHotkeys` (accept accessors for changing hotkeys, definitions, and options), `defineHotkey` (type-checks standalone items for `createHotkeys`).
 - **Providers & context:** `<HotkeysProvider>` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys`, `hotkeyHintMode`, `appHotkeys`), `useHotkeysContext`, `useDefaultHotkeysOptions`.
 - **Labels:** `createFormatForDisplay`, `createFormatForAria`.
 - **App catalog & recording:** `useAppHotkeys`, `createAppHotkeyList`, `useCustomHotkeys`, `createHotkeyRecorder`.
@@ -104,7 +104,7 @@ For focus rules and overrides, read `references/inputs-and-browser-defaults.md` 
 - **Give removable elements their own component.** For an element inside `<Show>` or `<For>`, call `createHotkey` inside a component that renders that element so cleanup runs on removal. Do not call `createHotkey` inside a `ref` callback (Solid 2 runs it outside the component owner and throws).
 - **Read props inside the callback.** Callbacks are not tracked; write `() => props.onClose()` rather than passing `props.onClose` directly.
 - **Register dialog hotkeys in a child of `<HotkeysProvider>`.** Primitives read the nearest provider above their component, so a dialog rendering `<HotkeysProvider scope={...} exclusive>` must register `Escape` in a child component and give each dialog a unique scope such as `` `dialog-${createUniqueId()}` ``.
-- **Wrap external `createHotkeys` items in `defineHotkeyEntry`.** `createHotkeys` checks inline definitions; wrap external items in `defineHotkeyEntry({ hotkey, callback, options })` so callback context and options stay type-checked.
+- **Wrap external `createHotkeys` items in `defineHotkey`.** `createHotkeys` checks inline definitions; wrap external items in `defineHotkey({ hotkey, callback, options })` so callback context and options stay type-checked.
 - **UI libraries that call `preventDefault()`.** If using Ark UI, set `<HotkeysProvider defaultOptions={{ hotkey: { ignoreDefaultPrevented: true } }}>`. (Kobalte and Corvu handle `Escape` via automatic overlay detection.)
 - **Tests and SSR platform.** Set `<HotkeysProvider defaultOptions={{ platform: 'mac' }}>` in tests (or `detectPlatform(userAgent)` in SSR layouts, since Solid keeps server-rendered labels after hydration).
 

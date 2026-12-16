@@ -1,6 +1,6 @@
 import {
   createHotkeysScope,
-  defineHotkeyEntry,
+  defineHotkey,
   hotkeysPlugin,
 } from '@tanstack/alpine-hotkeys'
 import Alpine from 'alpinejs'
@@ -70,12 +70,12 @@ class App {
     )
 
     // createHotkeys gives every array item one type that fits any hotkey, so
-    // an item's callback `context` can be a chord or a sequence. defineHotkeyEntry
+    // an item's callback `context` can be a chord or a sequence. defineHotkey
     // types one definition by its hotkey and returns it unchanged. This
     // hotkey is a sequence, so `context.parsedSequence` needs no kind check,
     // and `requireReset` would be a type error because it applies only to
     // chords.
-    const konami = defineHotkeyEntry({
+    const konami = defineHotkey({
       hotkey: ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'],
       callback: (_event, context) => {
         this.arrows.konami++

@@ -1,24 +1,24 @@
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import { defineAppHotkeys, defineHotkey, formatForDisplay } from '../src'
+import { defineAppHotkeys, formatForDisplay, hotkey } from '../src'
 import type { Hotkey, PlatformHotkeys, RegisterableHotkey } from '../src'
 
 // Type checks run with `pnpm test:types`.
-describe('defineHotkey', () => {
+describe('hotkey', () => {
   it('returns the hotkey it was given', () => {
-    const hotkey = { default: 'Mod+/', alternates: ['Mod+.'] } as const
-    expect(defineHotkey(hotkey)).toBe(hotkey)
-    expect(defineHotkey('Mod+S')).toBe('Mod+S')
+    const search = { default: 'Mod+/', alternates: ['Mod+.'] } as const
+    expect(hotkey(search)).toBe(search)
+    expect(hotkey('Mod+S')).toBe('Mod+S')
   })
 
   it('keeps the literal type of the hotkey', () => {
-    expectTypeOf(defineHotkey('Mod+S')).toEqualTypeOf<'Mod+S'>()
-    expectTypeOf(defineHotkey(['G', 'G'])).toEqualTypeOf<readonly ['G', 'G']>()
-    expectTypeOf(defineHotkey({ key: 'S', mod: true })).toEqualTypeOf<{
+    expectTypeOf(hotkey('Mod+S')).toEqualTypeOf<'Mod+S'>()
+    expectTypeOf(hotkey(['G', 'G'])).toEqualTypeOf<readonly ['G', 'G']>()
+    expectTypeOf(hotkey({ key: 'S', mod: true })).toEqualTypeOf<{
       readonly key: 'S'
       readonly mod: true
     }>()
 
-    const openExplorer = defineHotkey({
+    const openExplorer = hotkey({
       default: 'Mod+/',
       alternates: ['Mod+.', { default: null, mac: 'Mod+Shift+7' }],
     })
@@ -38,22 +38,22 @@ describe('defineHotkey', () => {
     // The type check of this function is the test.
     function check(wide: Hotkey) {
       return [
-        defineHotkey('Mod+Shift+S'),
-        defineHotkey('?'),
-        defineHotkey('Mod+?'),
-        defineHotkey(['G', 'G']),
-        defineHotkey(['G', { key: 'H', shift: true }]),
-        defineHotkey({ key: 'K', mod: true }),
-        defineHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }),
-        defineHotkey({ default: null, mac: 'Mod+,' }),
-        defineHotkey({ default: 'Space', alternates: ['K', 'MediaPlayPause'] }),
-        defineHotkey({ default: 'Mod+K', alternates: [['G', 'S']] }),
-        defineHotkey({
+        hotkey('Mod+Shift+S'),
+        hotkey('?'),
+        hotkey('Mod+?'),
+        hotkey(['G', 'G']),
+        hotkey(['G', { key: 'H', shift: true }]),
+        hotkey({ key: 'K', mod: true }),
+        hotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }),
+        hotkey({ default: null, mac: 'Mod+,' }),
+        hotkey({ default: 'Space', alternates: ['K', 'MediaPlayPause'] }),
+        hotkey({ default: 'Mod+K', alternates: [['G', 'S']] }),
+        hotkey({
           default: 'Mod+Y',
           mac: 'Mod+Shift+Z',
           alternates: [{ default: 'Mod+Shift+Z', mac: null }],
         }),
-        defineHotkey(wide),
+        hotkey(wide),
       ]
     }
     expect(check).toBeTypeOf('function')
@@ -65,40 +65,40 @@ describe('defineHotkey', () => {
     function check() {
       return [
         // @ts-expect-error write `?`, the symbol Shift types
-        defineHotkey('Shift+/'),
+        hotkey('Shift+/'),
         // @ts-expect-error write `Mod+?`
-        defineHotkey('Mod+Shift+/'),
+        hotkey('Mod+Shift+/'),
         // @ts-expect-error sequence steps follow the same rule
-        defineHotkey(['G', 'Shift+/']),
+        hotkey(['G', 'Shift+/']),
         // @ts-expect-error not a modifier
-        defineHotkey('Mdo+S'),
+        hotkey('Mdo+S'),
         // @ts-expect-error not a key
-        defineHotkey('Mod+Foo'),
-        defineHotkey({
+        hotkey('Mod+Foo'),
+        hotkey({
           default: 'Mod+K',
           // @ts-expect-error a misspelled platform
           macos: 'Mod+J',
         }),
-        defineHotkey({
+        hotkey({
           key: 'S',
           // @ts-expect-error a misspelled modifier
           shfit: true,
         }),
         // @ts-expect-error alternates follow the same rule
-        defineHotkey({ default: 'Mod+K', alternates: ['Shift+/'] }),
-        defineHotkey({
+        hotkey({ default: 'Mod+K', alternates: ['Shift+/'] }),
+        hotkey({
           default: 'Mod+K',
           // @ts-expect-error a misspelled platform in an alternate
           alternates: [{ default: null, macos: 'Mod+J' }],
         }),
         // @ts-expect-error a defined hotkey is never empty
-        defineHotkey(null),
+        hotkey(null),
         // @ts-expect-error a defined hotkey is never empty
-        defineHotkey(undefined),
+        hotkey(undefined),
         // @ts-expect-error declare app hotkeys with `defineAppHotkeys`
-        defineHotkey(appHotkeys.save),
+        hotkey(appHotkeys.save),
         // @ts-expect-error an object with the app hotkey brand is not checked
-        defineHotkey({ '~appHotkey': true, default: 'Mod+K', macos: 'Foo' }),
+        hotkey({ '~appHotkey': true, default: 'Mod+K', macos: 'Foo' }),
       ]
     }
     expect(check).toBeTypeOf('function')
@@ -106,8 +106,8 @@ describe('defineHotkey', () => {
 
   it('takes a hotkey type parameter in a wrapper', () => {
     // Compiles: `T` is a type parameter here, as in a wrapper of `useHotkey`.
-    function wrap<T extends RegisterableHotkey>(hotkey: T): T {
-      return defineHotkey(hotkey)
+    function wrap<T extends RegisterableHotkey>(shortcut: T): T {
+      return hotkey(shortcut)
     }
     expect(wrap('Mod+S')).toBe('Mod+S')
   })

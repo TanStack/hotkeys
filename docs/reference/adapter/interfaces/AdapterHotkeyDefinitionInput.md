@@ -7,7 +7,7 @@ title: AdapterHotkeyDefinitionInput
 
 Defined in: [adapter.ts:302](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/adapter.ts#L302)
 
-What an adapter's `defineHotkeyEntry` takes: one hotkey for an API such as
+What an adapter's `defineHotkey` takes: one hotkey for an API such as
 `useHotkeys`, checked as the adapter's hotkey function checks its
 arguments. The callback context and the options follow the kind of the
 hotkey. Where `T` is a wrapper's type parameter, the hotkey is not checked

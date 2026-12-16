@@ -44,7 +44,7 @@ Register shortcuts where the action lives. Import core helpers from the installe
 
 Chords repeat by default. Use `requireReset: true` for a toggle that should fire once per press.
 
-To reuse one hotkey in a registration, a label, and a test, define it once with `defineHotkey(...)` from `define-hotkey.d.ts`. It checks the hotkey as `useHotkey` does and keeps its literal type, so don't write `as const satisfies PlatformHotkeys`. `defineHotkeyEntry` is the adapter helper for a whole `{ hotkey, callback, options }` entry.
+To reuse one hotkey in a registration, a label, and a test, define it once with `hotkey(...)` from `hotkey.d.ts`. It checks the hotkey as `useHotkey` does and keeps its literal type, so don't write `as const satisfies PlatformHotkeys`. Lit's `hotkey` export is its method decorator instead.
 
 ## Hotkey syntax and keyboard layouts
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { TanStackDevtools } from '@tanstack/vue-devtools'
 import {
-  defineHotkeyEntry,
+  defineHotkey,
   findHotkeyConflicts,
   normalizeHotkey,
   useFormatForDisplay,
@@ -41,15 +41,15 @@ useHotkeys([
   },
 ])
 
-// Check one definition with defineHotkeyEntry
+// Check one definition with defineHotkey
 const pins = ref({ count: 0, modifiers: '' })
 
 // useHotkeys gives every array item one type that fits any hotkey, so an
 // item's callback `context` can be a chord or a sequence, and reading
-// `context.parsedChord` needs a `context.kind` check first. defineHotkeyEntry
+// `context.parsedChord` needs a `context.kind` check first. defineHotkey
 // types one definition by its hotkey, as useHotkey types its arguments, and
 // returns it unchanged. Use it for a definition you keep in a variable.
-const pin = defineHotkeyEntry({
+const pin = defineHotkey({
   hotkey: 'Shift+P',
   // Shift+P is a chord, so `context.parsedChord` needs no kind check.
   callback: (_event, context) => {
@@ -205,7 +205,7 @@ const registrations = useHotkeyRegistrations()
       </section>
 
       <section class="demo-section">
-        <h2>Check one definition with defineHotkeyEntry</h2>
+        <h2>Check one definition with defineHotkey</h2>
         <p>
           Hold <kbd>{{ formatForDisplay('Shift+P') }}</kbd> to pin once. Press
           <kbd>{{ formatForDisplay('Shift+O') }}</kbd> to clear.

@@ -17,9 +17,12 @@ import type {
  * type errors. `null`, `undefined`, and app hotkeys are not accepted. Declare
  * app hotkeys with `defineAppHotkeys`.
  *
+ * In `@tanstack/lit-hotkeys`, `hotkey` is the method decorator. Import this
+ * function from `@tanstack/hotkeys` there.
+ *
  * @example
  * ```ts
- * export const OPEN_EXPLORER_HOTKEY = defineHotkey({
+ * export const OPEN_EXPLORER_HOTKEY = hotkey({
  *   default: 'Mod+/',
  *   alternates: ['Mod+.', { default: null, mac: 'Mod+Shift+7' }],
  * })
@@ -28,7 +31,7 @@ import type {
  * formatForDisplay(OPEN_EXPLORER_HOTKEY) // '⌘ /' on macOS
  * ```
  */
-export function defineHotkey<const T extends RegisterableHotkey>(
+export function hotkey<const T extends RegisterableHotkey>(
   hotkey: IfTypeParameter<
     T,
     RegisterableHotkey,

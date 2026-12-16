@@ -38,11 +38,9 @@ export type InjectHotkeyDefinition = AdapterHotkeyDefinition<InjectHotkeyTarget>
  * callback context and the options follow the kind of the hotkey. The hotkey
  * and the options are values, as in the array, not getters.
  *
- * To define only the hotkey, use `defineHotkey`.
- *
  * @example
  * ```ts
- * const play = defineHotkeyEntry({
+ * const play = defineHotkey({
  *   hotkey: { default: 'Space', alternates: ['K'] },
  *   callback: () => togglePlay(),
  *   options: { requireReset: true },
@@ -51,7 +49,7 @@ export type InjectHotkeyDefinition = AdapterHotkeyDefinition<InjectHotkeyTarget>
  * injectHotkeys([play])
  * ```
  */
-export function defineHotkeyEntry<const T extends AdapterHotkeyInput>(
+export function defineHotkey<const T extends AdapterHotkeyInput>(
   definition: AdapterHotkeyDefinitionInput<T, InjectHotkeyTarget>,
 ): Readonly<InjectHotkeyDefinition> {
   return definition as never

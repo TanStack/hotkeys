@@ -33,7 +33,7 @@ title: "@tanstack/alpine-hotkeys"
 
 - [createHotkeyRecorder](functions/createHotkeyRecorder.md)
 - [createHotkeysScope](functions/createHotkeysScope.md)
-- [defineHotkeyEntry](functions/defineHotkeyEntry.md)
+- [defineHotkey](functions/defineHotkey.md)
 - [hotkeyDirective](functions/hotkeyDirective.md)
 - [hotkeyRecorderPlugin](functions/hotkeyRecorderPlugin.md)
 - [hotkeysPlugin](functions/hotkeysPlugin.md)

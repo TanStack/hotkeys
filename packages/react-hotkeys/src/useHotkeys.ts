@@ -29,11 +29,9 @@ export type UseHotkeyDefinition = AdapterHotkeyDefinition<UseHotkeyTarget>
  * can be a variable, a key no hotkey object has is a type error, and the
  * callback context and the options follow the kind of the hotkey.
  *
- * To define only the hotkey, use `defineHotkey`.
- *
  * @example
  * ```tsx
- * const play = defineHotkeyEntry({
+ * const play = defineHotkey({
  *   hotkey: { default: 'Space', alternates: ['K'] },
  *   callback: () => togglePlay(),
  *   options: { requireReset: true },
@@ -44,7 +42,7 @@ export type UseHotkeyDefinition = AdapterHotkeyDefinition<UseHotkeyTarget>
  * }
  * ```
  */
-export function defineHotkeyEntry<const T extends AdapterHotkeyInput>(
+export function defineHotkey<const T extends AdapterHotkeyInput>(
   definition: AdapterHotkeyDefinitionInput<T, UseHotkeyTarget>,
 ): Readonly<UseHotkeyDefinition> {
   return definition as never
