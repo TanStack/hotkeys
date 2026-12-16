@@ -454,6 +454,45 @@ test('API choice signals are separate from correctness and respect aliases', asy
   assert.equal(observe('native-submit', '// useHotkeys(items)').apiChoice, null)
 })
 
+test('API choice follows aliased hotkey constants inside namespace entries', async () => {
+  const { implementationMetrics: observe } = await import('./observations.mjs')
+  const source = `
+    import { hotkey as shortcut } from '@tanstack/hotkeys'
+    import * as hooks from '@tanstack/react-hotkeys'
+    const redo = hooks.defineHotkey({
+      hotkey: shortcut({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }),
+      callback: redoAction,
+    })
+    hooks.useHotkeys([redo])
+  `
+  assert.equal(observe('platform-redo', source).apiChoice, true)
+})
+
+test('API choice ignores unrecognized and empty hotkey wrappers', async () => {
+  const { implementationMetrics: observe } = await import('./observations.mjs')
+  const source = `
+    import { hotkey, useHotkey } from '@tanstack/react-hotkeys'
+    import * as other from './other'
+    useHotkey(other.hotkey({ default: 'Space', alternates: ['K'] }), play)
+    useHotkey(hotkey(), pause)
+  `
+  assert.equal(observe('alternate-play', source).apiChoice, false)
+})
+
+test('API choice still counts valid bindings after a cyclic binding', async () => {
+  const { implementationMetrics: observe } = await import('./observations.mjs')
+  const source = `
+    import { hotkey, useHotkeys } from '@tanstack/react-hotkeys'
+    function first() { const x = hotkey(y) }
+    function second() { const y = hotkey(x) }
+    useHotkeys([
+      { hotkey: x, callback: save },
+      { hotkey: hotkey({ code: 'KeyK', mod: true }), callback: play },
+    ])
+  `
+  assert.equal(observe('structured-binding', source).apiChoice, true)
+})
+
 test('Neon paths are read evidence but cannot prove JSDoc exposure', async () => {
   const { traceMetrics } = await import('./observations.mjs')
   const model = 'gemini-4-neon-low'

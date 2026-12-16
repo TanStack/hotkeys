@@ -34,6 +34,20 @@ describe('hotkey', () => {
     expect(formatForDisplay(openExplorer, { platform: 'mac' })).toBe('⌘ /')
   })
 
+  it('preserves a sequence with a physical key step in a platform alternate', () => {
+    const sequence = ['G', { code: 'KeyH', shift: true }] as const
+    const shortcut = hotkey({
+      default: 'Mod+K',
+      alternates: [{ default: null, linux: sequence }],
+    })
+
+    expect(shortcut.alternates[0].linux).toBe(sequence)
+    expectTypeOf(shortcut.alternates[0].linux).toEqualTypeOf<
+      readonly ['G', { readonly code: 'KeyH'; readonly shift: true }]
+    >()
+    expectTypeOf(shortcut.alternates[0].default).toEqualTypeOf<null>()
+  })
+
   it('accepts what useHotkey accepts', () => {
     const either = 'Mod+K' as 'Mod+K' | readonly ['G', 'G']
     // The type check of this function is the test.
@@ -132,5 +146,19 @@ describe('hotkey', () => {
       return hotkey(shortcut)
     }
     expect(wrap('Mod+S')).toBe('Mod+S')
+  })
+
+  it('rejects a branded sequence in an alternate platform entry', () => {
+    const sequence = Object.assign(['G', 'H'] as const, {
+      '~appHotkey': true as const,
+    })
+    const shortcut = {
+      default: 'Mod+K',
+      alternates: ['/', { default: null, linux: sequence }],
+    } as const
+
+    expectTypeOf(hotkey<typeof shortcut>)
+      .parameter(0)
+      .toBeNever()
   })
 })
