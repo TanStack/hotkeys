@@ -58,7 +58,7 @@
     {
       "name": "everything",
       "path": "packages/hotkeys/dist/index.js",
-      "limit": "17.3 KB"
+      "limit": "17.35 KB"
     },
     {
       "name": "HotkeyManager",

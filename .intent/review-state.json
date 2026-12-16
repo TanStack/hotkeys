@@ -104,14 +104,14 @@
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "6b7303c075fbb154f00835c5dad489f26cb085fc0ed5482fe7d4079976543c0e",
+      "fingerprint": "6348f3a4e89b4b668f563092fe24d802396e2748c1d0fa9149cd7fac59a21ea4",
       "snapshot": {
         "docs/framework/react/guides/choosing-valid-hotkeys.md": "a05befc4397937764aedf43fa0367f6970cfb2738538b828a01de5b4e696f83d",
         "docs/guides/inputs-and-browser-defaults.md": "693be54fe5957e78b04476f297e8a7c29dd174d622f139ab1efd4f454b52899c",
         "docs/guides/key-matching-and-layouts.md": "99eb0d71b446c0969f031a68b236a4abaa225aba81327c78f4fd4513405ba609",
         "docs/guides/sensible-defaults.md": "4f4f0d21bc2fdf5e42c12e483afd6709157205b0a575d53a532067ee0cb87a8a",
         "docs/guides/ui-libraries-and-overlays.md": "5e38908ec37b2cf80323eab445220445f3297e3d278e6b6842a091eab9ac6222",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "1da1458db6257dd0f37c2573ce6c3ab4cc827cb6386f4bf47daaae25b70c4f8a",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "14898ec3cc3447b415bbfbb43552f22ea141cf544e8ca3c2d34b30bbbf0b4a64",
         "packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md": "aa49a9851a0ce142edb86a0156fcedc8dfe90ac9ab83d055813fe43218eab387",
         "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "ff2bc7eae3eca64e7e9f40e85b509565267848eb8a136ade8a8961e5ea17ca64",
         "packages/hotkeys/skills/hotkeys-core/references/inputs-and-browser-defaults.md": "35a72d72f60e51e68063d125f900210e4aa026f26770cc5a7fd1759b25b837eb",
@@ -129,35 +129,33 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "f911ad74567511bb45696492320cc422f85d35ad58dd61c8b6a85339cd1f17e2",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "e9368b10bd6ae1e4833e33456c79b81a305588d0c5f4f749c1ebfab1c05563e1"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
+      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
       "outcome": "updated",
-      "reason": "Add shortcut hints on controls, the hint mode, and setSuspendCharacterKeys in place of the counted suspendCharacterKeys().",
+      "reason": "Core adds hotkey(value), which checks a hotkey as useHotkey does and returns it with its literal type. Shortcut registration now names hotkey(...) for a hotkey reused in a registration, a label, and a test, instead of as const satisfies PlatformHotkeys, and notes that Lit exports its decorator under that name.",
       "evidence": [
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md",
-        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md",
-        "The shared conformance suite covers hint delay, sequence hints, all four modes, and both app-wide settings in every adapter. pnpm test:ci passed."
+        "Changed files: packages/hotkeys/skills/hotkeys-core/SKILL.md",
+        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
-      "fingerprint": "d26c52dc0e4b7f0dd6dad6c62c75d2917dce78afbe0ea97a43f70b613328b265",
+      "fingerprint": "dbc3dcd0ceea7628767398615801c17711c94098133a6c33b161e18a33ef5a61",
       "snapshot": {
         "docs/framework/lit/guides/app-hotkeys.md": "fabf73516f7ad85606a6366384a50f7ff2414346f55cab1febe8ccb3abd3fc1e",
         "docs/framework/lit/guides/custom-hotkeys.md": "e9e1271d5b8367d2531c36817be4e87628f02a117759ae122a027bb8a2d9bb59",
         "docs/framework/lit/quick-start.md": "d4d10ce3547449a4fd61fc1591f5b9dc37335738a54191ea661eabd1cc211cfc",
-        "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "1fcf71e4dcff555ed44cfa800b6210d068b02c3c98d37c63d5252bafd930c899",
+        "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "8f0653660655beac2115d2f347c2ce69fa2b23a8f35c4c86d37ce6c7ec602a6d",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "dc77be19866d2582e0feb3f04d4b0e6d00796aa42807c1350bdd10592717fe76",
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "6a05daee1247f4e37d6ee9d23a8e97614cd0ad47584674e309535aaeb50ce4c9",
         "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "ac4adc738108631eda84558cf6ce6cd4df325132d74d0dac12ac2cbac39ea732",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "4cc4198cb60316ffdd0c9f574f1aa4b7ce228568fad1a2e8ee3f363606c852a5",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "67a590dc182ac41c4e01aad7441a022296a05794459b0b244a26850600e44092"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
+      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
       "outcome": "updated",
-      "reason": "List the plural hints API, the hint mode API and the suspend-character-keys API.",
+      "reason": "Lit's entry now re-exports its @hotkey decorator explicitly in place of the core hotkey helper. The registration bullet says the package's hotkey export is the decorator.",
       "evidence": [
-        "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md",
-        "The shared conformance suite covers hint delay, sequence hints, all four modes, and both app-wide settings in every adapter. pnpm test:ci passed.",
-        "Fresh consumer sessions were not run."
+        "Changed files: packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md",
+        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
       ]
     },
     "skill:packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": {
@@ -309,10 +307,10 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "539ed677a4ecc58764300912cf319d70372eaf2bfa1ab0b955a1fb8c18a32a40",
+      "fingerprint": "8e78369d7315694bf9e8a300cd69b76d3a3bc40b02b7b38a9409300a54ddb6fd",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "d322a4c42bcfeb4aa743022f404499f176f3d45731dea66e9b00c1d6c050f96d",
-        "_artifacts/skill_spec.md": "f2aa2872424b4f883c2a198651ef72e0bebd4b67b18963e0d1d308d255d15ba2",
+        "_artifacts/domain_map.yaml": "855419387c5f7f9285b8a511d0f7b2df254433cdb5bb8b2cb71ea4bc3dc28d0b",
+        "_artifacts/skill_spec.md": "9079bf3bdf06ac2f0d65d6c088605800f46dfd79983cbf3b2cae06f27d0ebad1",
         "_artifacts/skill_tree.yaml": "af66fa88474de5d48395016f87e9e27834faccdfb649cc578ddb746fd2a9f258",
         "docs/framework/alpine/guides/app-hotkeys.md": "ebb41d3c4b3361221520f38cd1992e9ba483a9becb09fef36c5c48f3dee455a1",
         "docs/framework/alpine/guides/custom-hotkeys.md": "cb81d2871ee0d56e805c4e6bcdfff86c330ef40e9be94b11a571393737aa25bb",
@@ -373,7 +371,7 @@
         "packages/ember-hotkeys/src/useHotkeys.ts": "7461886464a4f70969086f94e617e74becc639c04cdf2ee6e7a5bb9bbdb1b162",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "4c29e725fad7b85f2a03e988dee29d527381c65f096b58928b817436819a38a9",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "a37ac35af4e44ba0fd3a5cfdd9fc70d94026c499b29b0876a14c95fbc4b85736",
-        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "1da1458db6257dd0f37c2573ce6c3ab4cc827cb6386f4bf47daaae25b70c4f8a",
+        "packages/hotkeys/skills/hotkeys-core/SKILL.md": "14898ec3cc3447b415bbfbb43552f22ea141cf544e8ca3c2d34b30bbbf0b4a64",
         "packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md": "aa49a9851a0ce142edb86a0156fcedc8dfe90ac9ab83d055813fe43218eab387",
         "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": "ff2bc7eae3eca64e7e9f40e85b509565267848eb8a136ade8a8961e5ea17ca64",
         "packages/hotkeys/skills/hotkeys-core/references/inputs-and-browser-defaults.md": "35a72d72f60e51e68063d125f900210e4aa026f26770cc5a7fd1759b25b837eb",
@@ -384,7 +382,7 @@
         "packages/hotkeys/src/hotkey-manager.ts": "ca9c601679f16643920b2d8361216c86c50e93ec4c51bfd33d86eb1f056f6b28",
         "packages/hotkeys/src/hotkey-recorder.ts": "aea5323280962092e3c1b40a3c92ef1ccf2035a87cf36a9299bdd25924e7d9c3",
         "packages/hotkeys/src/match.ts": "47151b659b5cb3289fb3c87222b42c5bf76e2e991cb58a1dae957745aca13efa",
-        "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "1fcf71e4dcff555ed44cfa800b6210d068b02c3c98d37c63d5252bafd930c899",
+        "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "8f0653660655beac2115d2f347c2ce69fa2b23a8f35c4c86d37ce6c7ec602a6d",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "dc77be19866d2582e0feb3f04d4b0e6d00796aa42807c1350bdd10592717fe76",
         "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "6a05daee1247f4e37d6ee9d23a8e97614cd0ad47584674e309535aaeb50ce4c9",
         "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "ac4adc738108631eda84558cf6ce6cd4df325132d74d0dac12ac2cbac39ea732",
@@ -449,10 +447,13 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
         "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
+      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
       "outcome": "updated",
-      "reason": "Record the hint behavior, the app-wide settings, the maintainer decisions and the checks.",
-      "evidence": ["_artifacts/domain_map.yaml", "_artifacts/skill_spec.md"]
+      "reason": "skill_spec.md gains \"Hotkey constants with hotkey\" with the maintainer decisions: the helper is named hotkey, the defineHotkey entry helper is unchanged, and Lit keeps its @hotkey decorator. domain_map.yaml adds the hotkeys-core task \"Define a hotkey once and reuse it in registrations, labels, and tests\". skill_tree.yaml is unchanged because no skill, source, or reference moved.",
+      "evidence": [
+        "Changed files: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, packages/hotkeys/skills/hotkeys-core/SKILL.md, packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md",
+        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+      ]
     },
     "source:.changeset/intent-skills.md": {
       "fingerprint": "a3f3a7466ee28fed505a518e9cd18cfda96a2282d207d73317b00d60b4430f62",
@@ -1244,34 +1245,43 @@
       ]
     },
     "source:docs/framework/alpine/guides/hotkeys.md": {
-      "fingerprint": "4f41ccda49317569c2770ee0311853eb6e7cb23f93e612f9ab85508e62ad3eb0",
+      "fingerprint": "e6b162acb29146c6baf33438d3a0d31820fb6fa4f125b8d9008a93016de5dc24",
       "snapshot": {
-        "docs/framework/alpine/guides/hotkeys.md": "db789420337566f9c5642829b82dbcc01bacf12e22069ee9debe32d8fe43ceb0"
+        "docs/framework/alpine/guides/hotkeys.md": "3f5e35e5133c52e01ebb36dd79acc711f63d70bddc5d31d92325499a7785ff09"
       },
-      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
-      "outcome": "no-change",
-      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
-      "evidence": ["docs/framework/alpine/guides/hotkeys.md"]
+      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
+      "outcome": "updated",
+      "reason": "Guides add \"Define a hotkey once with hotkey\" and use it in the alternates formatting example. hotkeys-core carries the same guidance; guide samples are not repeated in skills.",
+      "evidence": [
+        "Changed files: docs/framework/alpine/guides/hotkeys.md",
+        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+      ]
     },
     "source:docs/framework/angular/guides/hotkeys.md": {
-      "fingerprint": "584b04d300258310d9eda0c1db0f6c9c0c7eb72c71202f50c0b97f441136f1f0",
+      "fingerprint": "c6e8a672109765815335ba0f673b7f6ae475d5a320a34d5d9a222e00e4a6d9e2",
       "snapshot": {
-        "docs/framework/angular/guides/hotkeys.md": "ce2b9153c25e12df2bd6db772971af0a246379d96e8be8354125c4f8f14a32e0"
+        "docs/framework/angular/guides/hotkeys.md": "bc707e203201a94a01f4046bb5fe24bea48c0b9d5e56d8380e3e4bf5efa95e1f"
       },
-      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
-      "outcome": "no-change",
-      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
-      "evidence": ["docs/framework/angular/guides/hotkeys.md"]
+      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
+      "outcome": "updated",
+      "reason": "Guides add \"Define a hotkey once with hotkey\" and use it in the alternates formatting example. hotkeys-core carries the same guidance; guide samples are not repeated in skills.",
+      "evidence": [
+        "Changed files: docs/framework/angular/guides/hotkeys.md",
+        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+      ]
     },
     "source:docs/framework/ember/guides/hotkeys.md": {
-      "fingerprint": "f3ba71161c5283295b6d3515386167873affa6b9499c000c76d732e698d1afa2",
+      "fingerprint": "f3d5217a99afe21b97f1ad970919f0512fc7983f69bc005971dabd03f11dac0e",
       "snapshot": {
-        "docs/framework/ember/guides/hotkeys.md": "6784e8df465ac5f4628189b6997ff85c915835b9416a128adb3fb3f08a90d9f2"
+        "docs/framework/ember/guides/hotkeys.md": "2a2a6ebac21a1b43bb374a36d00d5ecf7eb52ef76c307c041530c6cd174e2bd8"
       },
-      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
-      "outcome": "no-change",
-      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
-      "evidence": ["docs/framework/ember/guides/hotkeys.md"]
+      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
+      "outcome": "updated",
+      "reason": "Guides add \"Define a hotkey once with hotkey\" and use it in the alternates formatting example. hotkeys-core carries the same guidance; guide samples are not repeated in skills.",
+      "evidence": [
+        "Changed files: docs/framework/ember/guides/hotkeys.md",
+        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+      ]
     },
     "source:docs/framework/lit/guides/hotkeys.md": {
       "fingerprint": "18e776ac355829bc7f5d4ccfc8afc6e1eb5c55ca050994a47bed2c33446df9b3",
@@ -1284,54 +1294,69 @@
       "evidence": ["docs/framework/lit/guides/hotkeys.md"]
     },
     "source:docs/framework/octane/guides/hotkeys.md": {
-      "fingerprint": "813ce63b62411a359b154939142751b72bab2f1062a74d17b655e39ac7a74718",
+      "fingerprint": "902a3fd1a95871692f6c15b792a23ea4036a59e216e749f83cfaba8450751aa4",
       "snapshot": {
-        "docs/framework/octane/guides/hotkeys.md": "e51ba72ba47a61cfcb7399e5f6257eb2f64a720a5a4c1cd7e09e535b37162970"
+        "docs/framework/octane/guides/hotkeys.md": "6cad771f4031a7fdc5a3b6281b9c04c8c794e31e7452d22ad111875fc3692e32"
       },
-      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
-      "outcome": "no-change",
-      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
-      "evidence": ["docs/framework/octane/guides/hotkeys.md"]
+      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
+      "outcome": "updated",
+      "reason": "Guides add \"Define a hotkey once with hotkey\" and use it in the alternates formatting example. hotkeys-core carries the same guidance; guide samples are not repeated in skills.",
+      "evidence": [
+        "Changed files: docs/framework/octane/guides/hotkeys.md",
+        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+      ]
     },
     "source:docs/framework/preact/guides/hotkeys.md": {
-      "fingerprint": "380487987b2ea7875b47213860a974fdc998776680053bcaa1bdeb8c594c833c",
+      "fingerprint": "1d9d0705e744d8131ce5e1e94665eb08f4276e8d4102056608c2b80e9ddf5b3c",
       "snapshot": {
-        "docs/framework/preact/guides/hotkeys.md": "5335cd057fbf0f0138e043643fe98627f49b2a5da5c963a0ba3742eeac04e1ff"
+        "docs/framework/preact/guides/hotkeys.md": "044179ac833bdd654dd1eb19c05b8c6d23150a6e4bec3d5518680ec7b4064c80"
       },
-      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
-      "outcome": "no-change",
-      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
-      "evidence": ["docs/framework/preact/guides/hotkeys.md"]
+      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
+      "outcome": "updated",
+      "reason": "Guides add \"Define a hotkey once with hotkey\" and use it in the alternates formatting example. hotkeys-core carries the same guidance; guide samples are not repeated in skills.",
+      "evidence": [
+        "Changed files: docs/framework/preact/guides/hotkeys.md",
+        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+      ]
     },
     "source:docs/framework/solid/guides/hotkeys.md": {
-      "fingerprint": "03cd00a0c83a42dd59614727c7dc7a1e6902ef80faab77433080d9dcabb401eb",
+      "fingerprint": "14ecf246f767dbfa335cd76202011a48216fc18a96cfdd443ae099714f1ec605",
       "snapshot": {
-        "docs/framework/solid/guides/hotkeys.md": "f9caee5e3c1b3ccfccac11ab233f8a97c66e76e687ce9afcf18469c44de512af"
+        "docs/framework/solid/guides/hotkeys.md": "8f4f6ae4f239e2bbf5b8f2340330a4cd5dfc73e9478284ca29689e62489f0382"
       },
-      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
-      "outcome": "no-change",
-      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
-      "evidence": ["docs/framework/solid/guides/hotkeys.md"]
+      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
+      "outcome": "updated",
+      "reason": "Guides add \"Define a hotkey once with hotkey\" and use it in the alternates formatting example. hotkeys-core carries the same guidance; guide samples are not repeated in skills.",
+      "evidence": [
+        "Changed files: docs/framework/solid/guides/hotkeys.md",
+        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+      ]
     },
     "source:docs/framework/svelte/guides/hotkeys.md": {
-      "fingerprint": "735d9fe1152eda28528f073953009f4daa498c523bb63ebbee2904deea2e0586",
+      "fingerprint": "c8a5474ff62923719906b9cf5997984b1928a19c97c2fc3ec4997ff836158e2e",
       "snapshot": {
-        "docs/framework/svelte/guides/hotkeys.md": "997dac81474491221e26ece33d8372f7c307025bbf8ffbbab9a6cbbf23ee68f6"
+        "docs/framework/svelte/guides/hotkeys.md": "e24f88d579cde499f7df965fdf5d53b149ba75064d35ae8d564d9ecbcaa7abd5"
       },
-      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
-      "outcome": "no-change",
-      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
-      "evidence": ["docs/framework/svelte/guides/hotkeys.md"]
+      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
+      "outcome": "updated",
+      "reason": "Guides add \"Define a hotkey once with hotkey\" and use it in the alternates formatting example. hotkeys-core carries the same guidance; guide samples are not repeated in skills.",
+      "evidence": [
+        "Changed files: docs/framework/svelte/guides/hotkeys.md",
+        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+      ]
     },
     "source:docs/framework/vue/guides/hotkeys.md": {
-      "fingerprint": "aab334711038dee214abd35d8a63dcf90eb6c6ef4cb1f8b6f66264131c9b60c3",
+      "fingerprint": "8db2a0bfa2e45cfee3af1de9d15b74017c5ca38f63782b80c1067c42ac0bc023",
       "snapshot": {
-        "docs/framework/vue/guides/hotkeys.md": "b3f623758f7aec254c322db36a73db28364b616298e2e5713753c37aa0d8b7d1"
+        "docs/framework/vue/guides/hotkeys.md": "9bf7688a08467155975c1cc3a0894d1219fca7acae61db3ae315bbeccd8ab99b"
       },
-      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
-      "outcome": "no-change",
-      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
-      "evidence": ["docs/framework/vue/guides/hotkeys.md"]
+      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
+      "outcome": "updated",
+      "reason": "Guides add \"Define a hotkey once with hotkey\" and use it in the alternates formatting example. hotkeys-core carries the same guidance; guide samples are not repeated in skills.",
+      "evidence": [
+        "Changed files: docs/framework/vue/guides/hotkeys.md",
+        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+      ]
     },
     "source:docs/reference/functions/toHotkeyRegistrationView.md": {
       "fingerprint": "6f035bea2971339c24caa2618f523732bb8373b2bc7d56191908e094876519e4",
@@ -2203,16 +2228,16 @@
       ]
     },
     "source:docs/reference/index.md": {
-      "fingerprint": "04718f09774a425f715d197abc69b9ae6f807edc9e8334bf30a9b69cde799fad",
+      "fingerprint": "36635f40a52bfd0b1d92f870915a8f1e7f8b4e8a170409beda5155b8f57b367c",
       "snapshot": {
-        "docs/reference/index.md": "67644dfb6e680bf270b3f89e2bfe2e7da37b8bec54d7340615599d9e280cd4b2"
+        "docs/reference/index.md": "27027ba19869c61bd9355ae4f5dfeaf8b873fdc395e114b6ba10e7d2250e1166"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
-      "outcome": "no-change",
-      "reason": "Generated from source comments. The adapter skills and the core display reference cover the new APIs.",
+      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
+      "outcome": "out-of-scope",
+      "reason": "Generated reference page for the new hotkey function. No skill describes reference pages.",
       "evidence": [
-        "docs/reference/index.md",
-        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md"
+        "Changed files: docs/reference/index.md",
+        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
       ]
     },
     "source:docs/reference/type-aliases/HotkeyRegistrationStatus.md": {
@@ -6623,15 +6648,16 @@
       ]
     },
     "source:docs/framework/alpine/guides/formatting-display.md": {
-      "fingerprint": "22cf12c211c8155017a8238609e77b22ea625583b9ead918f65e78d15c6d0fcc",
+      "fingerprint": "7685a13a14f3992ff99d39c554b0c81eaf569698e1762b2d96b1c30f47c5b013",
       "snapshot": {
-        "docs/framework/alpine/guides/formatting-display.md": "db7e955c15eaf568536098f021d06a772acba0c4270122a8c9a92ed35f552cba"
+        "docs/framework/alpine/guides/formatting-display.md": "fe8b048abaac6bacb1806e780a8c78378e9690d3d464970dea909757c87175d9"
       },
-      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
-      "outcome": "updated",
-      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "no-change",
+      "reason": "The alternates example now imports hotkey from the adapter. hotkeys-core already names hotkey(...), and skills do not repeat guide samples.",
       "evidence": [
-        "Changed: docs/framework/alpine/guides/formatting-display.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+        "Changed files: docs/framework/alpine/guides/formatting-display.md",
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:docs/framework/alpine/guides/held-key-state-helpers.md": {
@@ -6647,15 +6673,16 @@
       ]
     },
     "source:docs/framework/angular/guides/formatting-display.md": {
-      "fingerprint": "888b6f965c31c32234c2d0800c9d318779e7e3893a3305c043a93bf477796ca3",
+      "fingerprint": "ae718ed75147abbd1320c553265f2785cee0e3867748e9adedb508e717237aef",
       "snapshot": {
-        "docs/framework/angular/guides/formatting-display.md": "fc0bde948c5ae287b15d23a872b2fcded2be693ee0171307dd55f0d56ec36197"
+        "docs/framework/angular/guides/formatting-display.md": "1d5e809a159a68166a4b5793958378b86a210615e5febba97c7890c82d3d576e"
       },
-      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
-      "outcome": "updated",
-      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "no-change",
+      "reason": "The alternates example now imports hotkey from the adapter. hotkeys-core already names hotkey(...), and skills do not repeat guide samples.",
       "evidence": [
-        "Changed: docs/framework/angular/guides/formatting-display.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+        "Changed files: docs/framework/angular/guides/formatting-display.md",
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:docs/framework/angular/guides/held-key-state-helpers.md": {
@@ -6671,15 +6698,16 @@
       ]
     },
     "source:docs/framework/ember/guides/formatting-display.md": {
-      "fingerprint": "0990828b5688db884cbdd21a5708a265501b9891ec2f34ec94488d9e86f32be5",
+      "fingerprint": "4417d75e13b7421a53a0044764b509e062a5f16ab0dbf4d7fc4f6dfcf94d8319",
       "snapshot": {
-        "docs/framework/ember/guides/formatting-display.md": "fcd0671e0bc5ed5c1b4c02a3176a2b13fa3c13574d297da35bba588bbc28795c"
+        "docs/framework/ember/guides/formatting-display.md": "aab21b58a3fb178e39b8f5a235b88ecba5cb96520d2dd6214d00a3df2e233f34"
       },
-      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
-      "outcome": "updated",
-      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "no-change",
+      "reason": "The alternates example now imports hotkey from the adapter. hotkeys-core already names hotkey(...), and skills do not repeat guide samples.",
       "evidence": [
-        "Changed: docs/framework/ember/guides/formatting-display.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+        "Changed files: docs/framework/ember/guides/formatting-display.md",
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:docs/framework/ember/guides/held-key-state-helpers.md": {
@@ -6707,15 +6735,16 @@
       ]
     },
     "source:docs/framework/octane/guides/formatting-display.md": {
-      "fingerprint": "0a23315f11aec1a3b8fb2bc45ba5b97c7b51625bdccca6d31fa8a1da4fc28e61",
+      "fingerprint": "8c052e8db1a5191a0e9d8d8a425e3a7066cd781a0d4469c3a6aaf1fe95b8f226",
       "snapshot": {
-        "docs/framework/octane/guides/formatting-display.md": "8445053e8f3aadbc53702d7f818cef5c47d02854722d63e9f87e11ea4382dfb2"
+        "docs/framework/octane/guides/formatting-display.md": "0ac8f2777dbce4061512cdd3bd679d23984f20039d25fb53ada523e3a0910aa0"
       },
-      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
-      "outcome": "updated",
-      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "no-change",
+      "reason": "The alternates example now imports hotkey from the adapter. hotkeys-core already names hotkey(...), and skills do not repeat guide samples.",
       "evidence": [
-        "Changed: docs/framework/octane/guides/formatting-display.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+        "Changed files: docs/framework/octane/guides/formatting-display.md",
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:docs/framework/octane/guides/held-key-state-helpers.md": {
@@ -6731,15 +6760,16 @@
       ]
     },
     "source:docs/framework/preact/guides/formatting-display.md": {
-      "fingerprint": "23a9df2cd27ec5f1a62f50813111317ac6c6c23ddde9a599573d0857cea91cd1",
+      "fingerprint": "e37388bd1fbb41cd69136dc167db7b954b1bd132634c04cae5439cb4e3cd0208",
       "snapshot": {
-        "docs/framework/preact/guides/formatting-display.md": "553ab058dbebc71fc4a330441faaada317f6b1ad71f9ffe23c4263d2203124b7"
+        "docs/framework/preact/guides/formatting-display.md": "0ab9afaa00936c4b5f4b21833498a389451e552d8e140e33e8725ba3cd6ee562"
       },
-      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
-      "outcome": "updated",
-      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "no-change",
+      "reason": "The alternates example now imports hotkey from the adapter. hotkeys-core already names hotkey(...), and skills do not repeat guide samples.",
       "evidence": [
-        "Changed: docs/framework/preact/guides/formatting-display.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+        "Changed files: docs/framework/preact/guides/formatting-display.md",
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:docs/framework/preact/guides/held-key-state-helpers.md": {
@@ -6755,15 +6785,16 @@
       ]
     },
     "source:docs/framework/react/guides/formatting-display.md": {
-      "fingerprint": "acac53c7d77db3ba17a0ddacea8805da9d08f530ef5a16c38f0aab9289359082",
+      "fingerprint": "1c17338b611bce81160276543f32b4fc5fe2297aedc5c45a8a8e3eefacb9b9e8",
       "snapshot": {
-        "docs/framework/react/guides/formatting-display.md": "a2a47e8380c957f00f3511f1836f6f53799c190e49095ad455cf590551f9344b"
+        "docs/framework/react/guides/formatting-display.md": "8691262a3df84c03e5e5fc99907568d9dbffdcece9fbd5ec356c1284e0f7f930"
       },
-      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
-      "outcome": "updated",
-      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "no-change",
+      "reason": "The alternates example now imports hotkey from the adapter. hotkeys-core already names hotkey(...), and skills do not repeat guide samples.",
       "evidence": [
-        "Changed: docs/framework/react/guides/formatting-display.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+        "Changed files: docs/framework/react/guides/formatting-display.md",
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:docs/framework/react/guides/held-key-state-helpers.md": {
@@ -6779,15 +6810,16 @@
       ]
     },
     "source:docs/framework/solid/guides/formatting-display.md": {
-      "fingerprint": "278cb99b4b60f8cae45c80d0e38c4cad8b4c301428b1bb099ef9530d7ac65b0d",
+      "fingerprint": "01b1640ab6614651a41fc1ae92001f5038edef559ad0d1a635569c95b06a2e81",
       "snapshot": {
-        "docs/framework/solid/guides/formatting-display.md": "d4a3e2538992ee11f610f47e3b20670c5edcca65b8a16014d0064a2443b10832"
+        "docs/framework/solid/guides/formatting-display.md": "0e6169d45a405b47dadf50371bdef97513c78b6031715494c0fd7c911fca68e5"
       },
-      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
-      "outcome": "updated",
-      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "no-change",
+      "reason": "The alternates example now imports hotkey from the adapter. hotkeys-core already names hotkey(...), and skills do not repeat guide samples.",
       "evidence": [
-        "Changed: docs/framework/solid/guides/formatting-display.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+        "Changed files: docs/framework/solid/guides/formatting-display.md",
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:docs/framework/solid/guides/held-key-state-helpers.md": {
@@ -6803,15 +6835,16 @@
       ]
     },
     "source:docs/framework/svelte/guides/formatting-display.md": {
-      "fingerprint": "c389694dbd02b4e9dcb157f43a7dea57b724d84d2b360d315966adf79665abf5",
+      "fingerprint": "4d0f5cce60fc4ee3fece8ecfcacc3dd4428ccd3b07cce6b676768f812f19cffc",
       "snapshot": {
-        "docs/framework/svelte/guides/formatting-display.md": "78bfc4b84210ea7c3b1e209e0e965275d6c6137aff3fd8b60b0eb87c5d732a8a"
+        "docs/framework/svelte/guides/formatting-display.md": "33817e5264d6ee04ba299be4f18d581b6c17d4cb5200bd1e117020e317487fec"
       },
-      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
-      "outcome": "updated",
-      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "no-change",
+      "reason": "The alternates example now imports hotkey from the adapter. hotkeys-core already names hotkey(...), and skills do not repeat guide samples.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/formatting-display.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+        "Changed files: docs/framework/svelte/guides/formatting-display.md",
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:docs/framework/svelte/guides/held-key-state-helpers.md": {
@@ -6827,15 +6860,16 @@
       ]
     },
     "source:docs/framework/vue/guides/formatting-display.md": {
-      "fingerprint": "a26f624a1e72f07751ef0346bfc5757c80e301c0b7bc77314ba0df6f92cf9dc9",
+      "fingerprint": "a31019e4cfefedaa5aa12d3521f4821c5889b315a929f61f7df1ee81d5890006",
       "snapshot": {
-        "docs/framework/vue/guides/formatting-display.md": "2335fe56226da161fe43ed90df775d23e391037f4c5fab82a23b5c3364d4c412"
+        "docs/framework/vue/guides/formatting-display.md": "721880e531fb9d682e9262837264b9a9a99596484f557d338b109c64394979c6"
       },
-      "head": "0c81ae051c9b42069f6360ad2436703b51e7b91b",
-      "outcome": "updated",
-      "reason": "keyLabels labels modifiers; guides, skill reference, and tests document macOS separators",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "no-change",
+      "reason": "The alternates example now imports hotkey from the adapter. hotkeys-core already names hotkey(...), and skills do not repeat guide samples.",
       "evidence": [
-        "Changed: docs/framework/vue/guides/formatting-display.md at 0c81ae051c9b42069f6360ad2436703b51e7b91b"
+        "Changed files: docs/framework/vue/guides/formatting-display.md",
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:docs/framework/vue/guides/held-key-state-helpers.md": {
@@ -8371,16 +8405,16 @@
       ]
     },
     "source:packages/hotkeys/src/index.ts": {
-      "fingerprint": "2674222aff3c6fa06f6b4ac76f7e2ba45d2fd381fcc1845e5289b545ddd764ee",
+      "fingerprint": "d0890f1ea05e75af8ae00a7745fa08f3b37ce54ce1fbdc50f433dc73cab8d3f5",
       "snapshot": {
-        "packages/hotkeys/src/index.ts": "c77e690be0df37634a4361e5d2283f42e8dc6ab75ee416d863a2b44fff07e775"
+        "packages/hotkeys/src/index.ts": "590952ab75ed9d371b1965e6fa0baef30002a6fdd418d5cf5a9b83c0257262e2"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
-      "outcome": "no-change",
-      "reason": "Covered by the hint and single-character shortcut sections of the core display reference and the API lists in the adapter skills.",
+      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
+      "outcome": "updated",
+      "reason": "New core export hotkey. hotkeys-core Shortcut registration documents it.",
       "evidence": [
-        "packages/hotkeys/src/index.ts",
-        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md"
+        "Changed files: packages/hotkeys/src/index.ts",
+        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
       ]
     },
     "source:packages/hotkeys/vitest.config.ts": {
@@ -21885,14 +21919,17 @@
       ]
     },
     "source:packages/lit-hotkeys/src/index.ts": {
-      "fingerprint": "59640ffd2cf1a2cb21d075caf0ad855001ad692b7f1214717227ad27a9d3c557",
+      "fingerprint": "2728fb4f167edef79e104a169a7091e34834881dc33bfa0d86a4a2429f7d7ac8",
       "snapshot": {
-        "packages/lit-hotkeys/src/index.ts": "a7bf120ec7d966592a8fb9d308b4d7cc8a749ea9ae4c54c114558029a004d51e"
+        "packages/lit-hotkeys/src/index.ts": "8c9db7672576e6e382facd9679c9e21a426c0028a17f990c0789499fe295e68b"
       },
-      "head": "cd1c66aab538ccac294e72ee36ae4466fa9b2d2b",
-      "outcome": "no-change",
-      "reason": "Source for formatForAria, createFormatter, or suspendCharacterKeys. The skill's updated rows cover the change.",
-      "evidence": ["packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md"]
+      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
+      "outcome": "updated",
+      "reason": "Explicit re-export keeps @hotkey the decorator when core also exports hotkey. lit-hotkeys SKILL.md says so.",
+      "evidence": [
+        "Changed files: packages/lit-hotkeys/src/index.ts",
+        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+      ]
     },
     "source:packages/lit-hotkeys/tests/format-for-display.test.ts": {
       "fingerprint": "3c9483dec42cd8863a7d1f9b8124abd5cbf9cecc09ebfcf844e1a7bee0ef30c3",
@@ -31620,14 +31657,17 @@
       ]
     },
     "source:docs/framework/react/guides/hotkeys.md": {
-      "fingerprint": "1f18bfd076fe8c3c9b8a7e340fcb84e8a17a28bca9c4dc6a12372627fbb01d77",
+      "fingerprint": "4f0a12bf4cf20fc7cc25368bb04104625796ee74122939459bc4babcab6b7fae",
       "snapshot": {
-        "docs/framework/react/guides/hotkeys.md": "8b6887403b2cad3d2e69cac57214aa1f98f37a9ae509e981bd38f0bcdda239eb"
+        "docs/framework/react/guides/hotkeys.md": "d7599fa104a925a63326f697ea3031564c2502f205161a18907d52139a7f996c"
       },
-      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
-      "outcome": "no-change",
-      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
-      "evidence": ["docs/framework/react/guides/hotkeys.md"]
+      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
+      "outcome": "updated",
+      "reason": "Guides add \"Define a hotkey once with hotkey\" and use it in the alternates formatting example. hotkeys-core carries the same guidance; guide samples are not repeated in skills.",
+      "evidence": [
+        "Changed files: docs/framework/react/guides/hotkeys.md",
+        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+      ]
     },
     "source:docs/framework/react/guides/sequences.md": {
       "fingerprint": "9a30904c160d7d31bbf694464cd010be630e95ac9e59fbfd1118b6ff222a797c",
@@ -31811,15 +31851,16 @@
       ]
     },
     "source:evals/playground.test.mjs": {
-      "fingerprint": "8acabdf32ca5db189fea35a4790c99b37dc9b16a405dae1a1d586f003a5d1742",
+      "fingerprint": "b1b8c31f10f996a59c33cac7ed63ab3b5bc53f06251a71340538ad615ce4a3d5",
       "snapshot": {
-        "evals/playground.test.mjs": "e5b1a6fe111a3db47cc90481683419ab14fc098623446a22c50b80d14d717be9"
+        "evals/playground.test.mjs": "989a4a07a91f32ec9b1fe601948af02af2ec1ef3ecd1f0b7408359a07eda90ec"
       },
-      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
-      "outcome": "no-change",
-      "reason": "The benchmark now excludes unrelated skill reads from telemetry, with regression coverage. No change to matching, registration, skill descriptions or shipped behavior.",
+      "head": "98082b5b7e2d69272e7fc74b24584394241055d5",
+      "outcome": "out-of-scope",
+      "reason": "CodeRabbit-generated tests for eval API detection: aliased hotkey inside namespace defineHotkey, unrecognized and empty wrappers, and a cyclic binding. Benchmark tooling, not consumer guidance.",
       "evidence": [
-        "Changed: evals/playground.test.mjs at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+        "Changed files: evals/playground.test.mjs",
+        "node --test evals/playground.test.mjs passed (20 tests); tsc --noEmit for packages/hotkeys is clean; vitest tests/hotkey.test.ts passed (7 tests)."
       ]
     },
     "source:evals/round.sh": {
@@ -32455,15 +32496,16 @@
       ]
     },
     "source:evals/observations.mjs": {
-      "fingerprint": "41db5310e6d3c1a7679a5658dde8a48cb1b493ff0f42dceb0d5c5bfcf6f857c3",
+      "fingerprint": "23637e868996cded1a10ca6e559d06135151c2bbea032afc766ffd91c0fdf01c",
       "snapshot": {
-        "evals/observations.mjs": "3c4e4c51cc5cfc7f512ea072d4117576d5d9ea3b5dc1c0513f832d76a720f5f8"
+        "evals/observations.mjs": "1a0a455b7273bb0ad0c72b4477bf8ca217631446559a300b796ba03a7b665e9d"
       },
-      "head": "4da739b83f026594e7a8548dfaeda3a095d0751e",
-      "outcome": "no-change",
-      "reason": "Only React benchmark prompts, fixtures, graders and local runners changed. The existing app-hotkeys and react-hotkeys guidance already covers saved bindings, registration and the tested options. No published API or skill routing changed.",
+      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "outcome": "out-of-scope",
+      "reason": "Eval source analysis stops on cyclic bindings. Benchmark tooling, not consumer guidance.",
       "evidence": [
-        "Changed: evals/observations.mjs at 4da739b83f026594e7a8548dfaeda3a095d0751e"
+        "Changed files: evals/observations.mjs",
+        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
       ]
     },
     "source:evals/providers.mjs": {
@@ -34093,6 +34135,84 @@
       "reason": "Devtools panel UI only. The framework skills mention the devtools only to install the plugin (for example react-hotkeys SKILL.md, 'Server rendering, migration and devtools'), so no guidance changes.",
       "evidence": [
         "Changed: packages/hotkeys-devtools/tests/app-hotkeys.test.ts at 5df3a71263cf392e5cf4bed77d7c77ee389e14e8"
+      ]
+    },
+    "source:docs/reference/functions/hotkey.md": {
+      "fingerprint": "a9919e0583345cc37fca6cf96fdb096a94e8e69dcf82cd6c324360fcff795a6d",
+      "snapshot": {
+        "docs/reference/functions/hotkey.md": "7177c3024c1e3c153172dbf75bab65a966f859cc5d2c15ce9e135d4dbbe8c898"
+      },
+      "head": "c12d62293c4aa7842832996608a8093b77678bc6",
+      "outcome": "out-of-scope",
+      "reason": "Generated reference page; only the source line link moved.",
+      "evidence": [
+        "Changed files: docs/reference/functions/hotkey.md",
+        "pnpm test:pr passed (397 tasks), including test:types, test:lib, test:docs, test:knip and lint; size-limit passes, everything stays at 17,308 B; hotkey-type-performance check time 2.53 s."
+      ]
+    },
+    "source:packages/hotkeys/src/hotkey.ts": {
+      "fingerprint": "96d8ea6419ed50388faa63a775d3ccff10942a21a966d2cbf9a928c495d336b8",
+      "snapshot": {
+        "packages/hotkeys/src/hotkey.ts": "78cdf34653cdb3a5a297e19d47a85c9b9b453714b2338b66714fd77d1d19fef0"
+      },
+      "head": "c12d62293c4aa7842832996608a8093b77678bc6",
+      "outcome": "no-change",
+      "reason": "hotkey now rejects a union with a member that is a branded sequence of strings. Only an array cast to carry the internal app hotkey brand reaches this case, so the hotkeys-core guidance (hotkey rejects app hotkeys; declare them with defineAppHotkeys) already covers it.",
+      "evidence": [
+        "Changed files: packages/hotkeys/src/hotkey.ts",
+        "pnpm test:pr passed (397 tasks), including test:types, test:lib, test:docs, test:knip and lint; size-limit passes, everything stays at 17,308 B; hotkey-type-performance check time 2.53 s."
+      ]
+    },
+    "source:packages/hotkeys/tests/hotkey-type-performance.test.ts": {
+      "fingerprint": "93b5d1d078fa8b49603911d46073ad082d63fccae39d1fb655246f7ab15e134d",
+      "snapshot": {
+        "packages/hotkeys/tests/hotkey-type-performance.test.ts": "db5453611e0fc66bdf13c852800ea162481ebf212639ed4f603f31f02ba32012"
+      },
+      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
+      "outcome": "out-of-scope",
+      "reason": "Tests for the new hotkey helper and the Lit export. No skill describes test files.",
+      "evidence": [
+        "Changed files: packages/hotkeys/tests/hotkey-type-performance.test.ts",
+        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+      ]
+    },
+    "source:packages/hotkeys/tests/hotkey.test.ts": {
+      "fingerprint": "cf3f31d0ca488b388620904b55e55d435c98f3829f57063ee89efe17f5ea9217",
+      "snapshot": {
+        "packages/hotkeys/tests/hotkey.test.ts": "e776675412b8692ed662e17007ed48c4f7e429a0ce8992caca0cb08ddbd33746"
+      },
+      "head": "98082b5b7e2d69272e7fc74b24584394241055d5",
+      "outcome": "out-of-scope",
+      "reason": "CodeRabbit-generated tests: a platform alternate with a physical key sequence keeps its literal type, and a branded sequence in an alternate platform entry is rejected. No skill describes test files.",
+      "evidence": [
+        "Changed files: packages/hotkeys/tests/hotkey.test.ts",
+        "node --test evals/playground.test.mjs passed (20 tests); tsc --noEmit for packages/hotkeys is clean; vitest tests/hotkey.test.ts passed (7 tests)."
+      ]
+    },
+    "source:packages/lit-hotkeys/tests/exports.test.ts": {
+      "fingerprint": "335fc5f97a2b0a3b1f14f614eb93a25162300ef7d0c4fa87acc8732e7b37235c",
+      "snapshot": {
+        "packages/lit-hotkeys/tests/exports.test.ts": "d24431aa905004a098a6dcc3bd5547c8171fd072aaa36be43e4ba87708c1d628"
+      },
+      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
+      "outcome": "out-of-scope",
+      "reason": "Tests for the new hotkey helper and the Lit export. No skill describes test files.",
+      "evidence": [
+        "Changed files: packages/lit-hotkeys/tests/exports.test.ts",
+        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
+      ]
+    },
+    "source:packages/react-hotkeys/tests/hotkey.test.tsx": {
+      "fingerprint": "4f03aa540498918b63dfffc20064547dea219e76c9ce5959d532cd78506f9e4b",
+      "snapshot": {
+        "packages/react-hotkeys/tests/hotkey.test.tsx": "e2fcb3210d004fb12f490c2c1e6f52dcc774a66e0777989cdb1527393fed8ebd"
+      },
+      "head": "eecddc94575567c31d3bfb489d1973f1b8107859",
+      "outcome": "out-of-scope",
+      "reason": "Tests for the new hotkey helper and the Lit export. No skill describes test files.",
+      "evidence": [
+        "Changed files: packages/react-hotkeys/tests/hotkey.test.tsx",
+        "pnpm test:pr passed (396 tasks), including test:types, test:lib, test:docs, test:knip and lint; node --test evals/playground.test.mjs passed (17 tests); size-limit passes with the everything limit at 17.35 KB."
       ]
     }
   }
