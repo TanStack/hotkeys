@@ -31848,16 +31848,16 @@
       ]
     },
     "source:evals/playground.test.mjs": {
-      "fingerprint": "2409f1ce64ded1ccd38d69ce209ee5b1c4a2b2b406451d108f35636673389158",
+      "fingerprint": "b1b8c31f10f996a59c33cac7ed63ab3b5bc53f06251a71340538ad615ce4a3d5",
       "snapshot": {
-        "evals/playground.test.mjs": "f1e900c19dda2ff0b32ca493944771fd70753ec2e382cada1b014e783ec48a46"
+        "evals/playground.test.mjs": "989a4a07a91f32ec9b1fe601948af02af2ec1ef3ecd1f0b7408359a07eda90ec"
       },
-      "head": "812bfa4c39e30046c593b2f0437aa43f621628db",
+      "head": "98082b5b7e2d69272e7fc74b24584394241055d5",
       "outcome": "out-of-scope",
-      "reason": "Eval source analysis stops on cyclic bindings. Benchmark tooling, not consumer guidance.",
+      "reason": "CodeRabbit-generated tests for eval API detection: aliased hotkey inside namespace defineHotkey, unrecognized and empty wrappers, and a cyclic binding. Benchmark tooling, not consumer guidance.",
       "evidence": [
         "Changed files: evals/playground.test.mjs",
-        "pnpm test:pr passed (397 tasks); node --test evals/playground.test.mjs passed (17 tests); size-limit passes."
+        "node --test evals/playground.test.mjs passed (20 tests); tsc --noEmit for packages/hotkeys is clean; vitest tests/hotkey.test.ts passed (7 tests)."
       ]
     },
     "source:evals/round.sh": {
@@ -34138,16 +34138,16 @@
       ]
     },
     "source:packages/hotkeys/tests/hotkey.test.ts": {
-      "fingerprint": "3390288d5c0e134b34ba05ae3abaff278032303cf2f6f33871f7bd1d1d07dbd6",
+      "fingerprint": "cf3f31d0ca488b388620904b55e55d435c98f3829f57063ee89efe17f5ea9217",
       "snapshot": {
-        "packages/hotkeys/tests/hotkey.test.ts": "7ad9968554ec5c049438505aa67eb28cd06815527b4316c3bf819f32e8e48a56"
+        "packages/hotkeys/tests/hotkey.test.ts": "e776675412b8692ed662e17007ed48c4f7e429a0ce8992caca0cb08ddbd33746"
       },
-      "head": "c12d62293c4aa7842832996608a8093b77678bc6",
+      "head": "98082b5b7e2d69272e7fc74b24584394241055d5",
       "outcome": "out-of-scope",
-      "reason": "Tests for the branded union rejection and an accepted string and sequence union. No skill describes test files.",
+      "reason": "CodeRabbit-generated tests: a platform alternate with a physical key sequence keeps its literal type, and a branded sequence in an alternate platform entry is rejected. No skill describes test files.",
       "evidence": [
         "Changed files: packages/hotkeys/tests/hotkey.test.ts",
-        "pnpm test:pr passed (397 tasks), including test:types, test:lib, test:docs, test:knip and lint; size-limit passes, everything stays at 17,308 B; hotkey-type-performance check time 2.53 s."
+        "node --test evals/playground.test.mjs passed (20 tests); tsc --noEmit for packages/hotkeys is clean; vitest tests/hotkey.test.ts passed (7 tests)."
       ]
     },
     "source:packages/lit-hotkeys/tests/exports.test.ts": {
