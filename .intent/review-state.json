@@ -34419,6 +34419,71 @@
         "packages/react-hotkeys/skills/react-hotkeys/references/recording.md",
         "evals/playground.test.mjs"
       ]
+    },
+    "source:packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md": {
+      "fingerprint": "6dfbe4d7813f009f3339a97f85b9c6468762cfa89e37289b98d19cc5f6eb5e57",
+      "snapshot": {
+        "packages/hotkeys/skills/hotkeys-core/references/choosing-hotkeys.md": null
+      },
+      "head": "71fcb301ae5dc0dd0a37a033c6cc0124cd8609d8",
+      "outcome": "updated",
+      "reason": "Relocated this core reference into each adapter and verified local links in all ten tarballs.",
+      "evidence": [
+        "packages/react-hotkeys/skills/react-hotkeys/references/choosing-hotkeys.md",
+        "scripts/sync-skill-references.mjs"
+      ]
+    },
+    "source:packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": {
+      "fingerprint": "dfc63739b977bd828cade2c62a8b87c4028bf7ecfbed7b8a7af5851c4db8221b",
+      "snapshot": {
+        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md": null
+      },
+      "head": "71fcb301ae5dc0dd0a37a033c6cc0124cd8609d8",
+      "outcome": "updated",
+      "reason": "Relocated this core reference into each adapter and verified local links in all ten tarballs.",
+      "evidence": [
+        "packages/react-hotkeys/skills/react-hotkeys/references/display-and-accessibility.md",
+        "scripts/sync-skill-references.mjs"
+      ]
+    },
+    "source:packages/hotkeys/skills/hotkeys-core/references/inputs-and-browser-defaults.md": {
+      "fingerprint": "db40c7bd17ba65a0becb10a4847390e7070032a0ce298034c65700d66ca66882",
+      "snapshot": {
+        "packages/hotkeys/skills/hotkeys-core/references/inputs-and-browser-defaults.md": null
+      },
+      "head": "71fcb301ae5dc0dd0a37a033c6cc0124cd8609d8",
+      "outcome": "updated",
+      "reason": "Relocated this core reference into each adapter and verified local links in all ten tarballs.",
+      "evidence": [
+        "packages/react-hotkeys/skills/react-hotkeys/references/inputs-and-browser-defaults.md",
+        "scripts/sync-skill-references.mjs"
+      ]
+    },
+    "source:packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": {
+      "fingerprint": "382a8b78cfcecb54feb8770a7f2a258693cd182a3688027fc3925ea9fd7c2873",
+      "snapshot": {
+        "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": null
+      },
+      "head": "71fcb301ae5dc0dd0a37a033c6cc0124cd8609d8",
+      "outcome": "updated",
+      "reason": "Relocated this core reference into each adapter and verified local links in all ten tarballs.",
+      "evidence": [
+        "packages/react-hotkeys/skills/react-hotkeys/references/scopes-and-overlays.md",
+        "scripts/sync-skill-references.mjs"
+      ]
+    },
+    "source:packages/hotkeys/skills/hotkeys-core/references/testing.md": {
+      "fingerprint": "a9ab431bf5853c8b657224ffbf48ffca841bca847ceeeb40718894f490c76c5c",
+      "snapshot": {
+        "packages/hotkeys/skills/hotkeys-core/references/testing.md": null
+      },
+      "head": "71fcb301ae5dc0dd0a37a033c6cc0124cd8609d8",
+      "outcome": "updated",
+      "reason": "Relocated this core reference into each adapter and verified local links in all ten tarballs.",
+      "evidence": [
+        "packages/react-hotkeys/skills/react-hotkeys/references/testing.md",
+        "scripts/sync-skill-references.mjs"
+      ]
     }
   }
 }
