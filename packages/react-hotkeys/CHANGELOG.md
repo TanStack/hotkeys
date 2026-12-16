@@ -1,5 +1,35 @@
 # @tanstack/react-hotkeys
 
+## 1.0.0
+
+### Major Changes
+
+- [#373](https://github.com/TanStack/hotkeys/pull/373) [`5df3a71`](https://github.com/TanStack/hotkeys/commit/5df3a71263cf392e5cf4bed77d7c77ee389e14e8) - Release 1.0. The public API is stable from this version, and breaking changes follow semver from here on.
+
+### Minor Changes
+
+- [#376](https://github.com/TanStack/hotkeys/pull/376) [`662b9e5`](https://github.com/TanStack/hotkeys/commit/662b9e592bc101c9abfa95a8b66e3e5e8b5fb85a) - Add `hotkey` to define a hotkey once as a constant.
+
+  `hotkey` checks a hotkey the way `useHotkey` checks its first argument and returns it unchanged, with its literal type. Use it instead of `as const satisfies PlatformHotkeys`:
+
+  ```ts
+  export const SEARCH_HOTKEY = hotkey({
+    default: 'Mod+K',
+    alternates: ['/', { default: null, mac: 'Mod+Shift+F' }],
+  })
+
+  useHotkey(SEARCH_HOTKEY, () => openSearch())
+  ```
+
+  A misspelled platform or modifier, an unknown key, and Shift with a symbol in a chord string are type errors. It doesn't accept `null`, `undefined`, or an app hotkey.
+
+  In `@tanstack/lit-hotkeys`, `hotkey` stays the method decorator, now exported explicitly so it doesn't clash with the core helper. Import the helper from `@tanstack/hotkeys` there.
+
+### Patch Changes
+
+- Updated dependencies [[`662b9e5`](https://github.com/TanStack/hotkeys/commit/662b9e592bc101c9abfa95a8b66e3e5e8b5fb85a), [`5df3a71`](https://github.com/TanStack/hotkeys/commit/5df3a71263cf392e5cf4bed77d7c77ee389e14e8)]:
+  - @tanstack/hotkeys@1.0.0
+
 ## 0.38.0
 
 ### Minor Changes
