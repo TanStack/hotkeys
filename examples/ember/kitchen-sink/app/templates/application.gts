@@ -5,7 +5,7 @@ import { registerDestructor } from '@ember/destroyable'
 import { on } from '@ember/modifier'
 import {
   createHotkeysScope,
-  defineHotkey,
+  defineHotkeyEntry,
   isHotkeySequence,
   useFormatForAria,
   useFormatForDisplay,
@@ -342,7 +342,7 @@ class EditorPane extends Component<{
     (this.text = (e.currentTarget as HTMLInputElement).value)
   get hotkeyDefinitions() {
     return [
-      defineHotkey({
+      defineHotkeyEntry({
         hotkey: 'Mod+[KeyS]',
         callback: () => {
           this.saves = this.saves + 1
@@ -356,7 +356,7 @@ class EditorPane extends Component<{
           },
         },
       }),
-      defineHotkey({
+      defineHotkeyEntry({
         hotkey: 'Alt+[Backspace]',
         callback: () => {
           this.text = ''
@@ -501,12 +501,12 @@ class Sequences extends Component<{
   goToTop: HotkeyCallback = () => this.args.log('Sequence: go to top')
   get sequenceDefinitions1() {
     return [
-      defineHotkey({
+      defineHotkeyEntry({
         hotkey: ['[KeyG]', '[KeyI]'],
         callback: () => this.args.log('Sequence: inbox'),
         options: { meta: { name: 'Open inbox', group: 'Sequences' } },
       }),
-      defineHotkey({
+      defineHotkeyEntry({
         hotkey: ['Shift+[KeyR]', 'Shift+[KeyT]'],
         callback: () => this.args.log('Sequence: shifted chord chain'),
         options: { meta: { name: 'Shifted chain', group: 'Sequences' } },

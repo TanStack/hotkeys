@@ -12,9 +12,11 @@ import type { AlpineHotkeyDefinition, AlpineHotkeyTarget } from './types'
  * callback context and the options follow the kind of the hotkey. The hotkey
  * and the options are values, as in the array, not getters.
  *
+ * To define only the hotkey, use `defineHotkey`.
+ *
  * @example
  * ```ts
- * const play = defineHotkey({
+ * const play = defineHotkeyEntry({
  *   hotkey: { default: 'Space', alternates: ['K'] },
  *   callback: () => togglePlay(),
  *   options: { requireReset: true },
@@ -23,7 +25,7 @@ import type { AlpineHotkeyDefinition, AlpineHotkeyTarget } from './types'
  * scope.createHotkeys([play])
  * ```
  */
-export function defineHotkey<const T extends AdapterHotkeyInput>(
+export function defineHotkeyEntry<const T extends AdapterHotkeyInput>(
   definition: AdapterHotkeyDefinitionInput<T, AlpineHotkeyTarget>,
 ): Readonly<AlpineHotkeyDefinition> {
   return definition as never

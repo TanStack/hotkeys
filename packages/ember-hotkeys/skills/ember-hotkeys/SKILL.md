@@ -38,7 +38,7 @@ Find the public export in `node_modules/@tanstack/ember-hotkeys/dist/index.d.ts`
 
 Helpers are template helpers, not plain JS functions. State readers take the component (`this`) as owner and expose `.value` (or `.hotkeys` for registrations).
 
-- **Template helpers & element modifiers:** `{{useHotkey}}`, `{{useHotkeys}}` (document), `{{onHotkey}}`, `{{onHotkeys}}` (element-scoped modifiers), `defineHotkey` (type-checks standalone items for `useHotkeys`/`onHotkeys`).
+- **Template helpers & element modifiers:** `{{useHotkey}}`, `{{useHotkeys}}` (document), `{{onHotkey}}`, `{{onHotkeys}}` (element-scoped modifiers), `defineHotkeyEntry` (type-checks standalone items for `useHotkeys`/`onHotkeys`).
 - **Shared defaults & startup:** `createHotkeysScope(defaults?)` (returns default-configured `useHotkey`/`useHotkeys`/`onHotkey`/`onHotkeys`), `provideAppHotkeys(appHotkeys, options?)` (call before app boot), `getHotkeyManager().activateScope(scope, options?)` (returns release function).
 - **Labels:** `useFormatForDisplay(scope?)`, `useFormatForAria(scope?)`.
 - **App catalog & recording:** `useAppHotkeys(this)`, `useAppHotkeyList(this)`, `useCustomHotkeys(this)`, `useHotkeyRecorder(this, options, scope?)` (standalone function, not on `createHotkeysScope`).
@@ -103,7 +103,7 @@ For focus rules and overrides, read `references/inputs-and-browser-defaults.md` 
 - **Build sequences in templates with `array`.** `{{useHotkey "G G" ...}}` registers a single key literally named `"G G"`; use `{{useHotkey (array "G" "G") ...}}`.
 - **`createHotkeysScope` is not a hotkey scope.** It only shares default options for its helpers. For a dialog, call `const release = getHotkeyManager().activateScope(name, { exclusive: true })` in the constructor, register cleanup with `registerDestructor(this, release)`, and pass `scope=name` to the dialog's hotkeys. Use a unique name per open dialog.
 - **Read dotted app hotkey IDs through class getters.** Glimmer templates cannot index IDs containing dots directly.
-- **Wrap external `useHotkeys`/`onHotkeys` items in `defineHotkey`.** Call `defineHotkey({ hotkey, callback, options })` for items defined outside inline arrays.
+- **Wrap external `useHotkeys`/`onHotkeys` items in `defineHotkeyEntry`.** Call `defineHotkeyEntry({ hotkey, callback, options })` for items defined outside inline arrays.
 - **UI libraries that call `preventDefault()`.** With `ember-headlessui` menus, pass `ignoreDefaultPrevented: true` via `createHotkeysScope({ hotkey: { ignoreDefaultPrevented: true } })`.
 - **FastBoot SSR platform.** Pass `platform: detectPlatform(userAgent)` to `createHotkeysScope` from FastBoot's request header, then pass that scope to `useFormatForDisplay(this.hotkeys)`.
 

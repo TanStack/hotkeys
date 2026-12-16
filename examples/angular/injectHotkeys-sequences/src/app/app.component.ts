@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core'
 import {
-  defineHotkey,
+  defineHotkeyEntry,
   injectFormatForDisplay,
   injectHotkeyRegistrations,
   injectHotkeys,
@@ -18,11 +18,11 @@ export class AppComponent {
   protected readonly arrows = signal({ konami: 0, side: 0, steps: 0 })
 
   // injectHotkeys gives every array item one type that fits any hotkey, so an
-  // item's callback `context` can be a chord or a sequence. defineHotkey types
+  // item's callback `context` can be a chord or a sequence. defineHotkeyEntry types
   // one definition by its hotkey and returns it unchanged. This hotkey is a
   // sequence, so `context.parsedSequence` needs no kind check, and
   // `requireReset` would be a type error because it applies only to chords.
-  private readonly konami = defineHotkey({
+  private readonly konami = defineHotkeyEntry({
     hotkey: ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown'],
     callback: (_event, context) =>
       this.arrows.update((a) => ({

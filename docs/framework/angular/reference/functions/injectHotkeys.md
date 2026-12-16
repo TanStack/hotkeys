@@ -9,7 +9,7 @@ title: injectHotkeys
 function injectHotkeys(hotkeys, commonOptions?): void;
 ```
 
-Defined in: [injectHotkeys.ts:78](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkeys.ts#L78)
+Defined in: [injectHotkeys.ts:80](https://github.com/TanStack/hotkeys/blob/main/packages/angular-hotkeys/src/injectHotkeys.ts#L80)
 
 Angular inject-based API for registering several hotkeys at once: chords,
 sequences, and app hotkeys. Pass a getter for a reactive list.

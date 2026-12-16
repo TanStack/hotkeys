@@ -84,7 +84,7 @@ Standalone modifiers, lock keys, and dead keys do not interrupt a sequence unles
 
 Most options from [Options and shared defaults](./hotkeys#options-and-shared-defaults) work the same way as on chords, with a few sequence-specific rules:
 
-- **Kind-checked options.** `timeout` applies only to sequences, and `requireReset` applies only to chords. Named arguments accept both and apply each only to its matching kind; `defineHotkey` and typed `useHotkeys` definitions reject each on the wrong kind.
+- **Kind-checked options.** `timeout` applies only to sequences, and `requireReset` applies only to chords. Named arguments accept both and apply each only to its matching kind; `defineHotkeyEntry` and typed `useHotkeys` definitions reject each on the wrong kind.
 - **Event prevention.** `preventDefault` runs on every step that advances the sequence, while `stopPropagation` runs only on the final step so earlier keys can still reach other listeners.
 - **Input protection.** `ignoreInputs: 'auto'` inspects the first step: `['G', 'G']` stays quiet inside text fields, while `['Mod+K', 'Mod+C']` and function-key sequences like `['F2', 'R']` still fire (and their follow-up keys will not type into the input).
 - **Targets and capture.** With `onHotkey` or a `target`, only key presses inside that element advance the sequence. With `capture=true`, every step matches in the capture phase.

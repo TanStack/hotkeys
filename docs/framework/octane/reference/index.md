@@ -31,7 +31,7 @@ title: "@tanstack/octane-hotkeys"
 
 ## Functions
 
-- [defineHotkey](functions/defineHotkey.md)
+- [defineHotkeyEntry](functions/defineHotkeyEntry.md)
 - [HotkeysProvider](functions/HotkeysProvider.md)
 - [useAppHotkeyList](functions/useAppHotkeyList.md)
 - [useAppHotkeys](functions/useAppHotkeys.md)

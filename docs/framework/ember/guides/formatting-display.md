@@ -80,7 +80,7 @@ To show in-progress keys while the user types a sequence, see [Show sequences an
 A [hotkey object with alternates](./hotkeys#add-more-hotkeys-for-one-action) formats as its primary binding for the current platform (or the first alternate if the platform has no primary). Pass `alternatesSeparator` to display every binding:
 
 ```ts
-const search = { default: 'Mod+K', alternates: ['/', ['G', 'S']] } as const
+const search = defineHotkey({ default: 'Mod+K', alternates: ['/', ['G', 'S']] })
 
 formatForDisplay(search, { platform: 'windows' }) // 'Ctrl+K'
 formatForDisplay(search, { platform: 'windows', alternatesSeparator: ' or ' })

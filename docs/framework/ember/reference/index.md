@@ -37,7 +37,7 @@ title: "@tanstack/ember-hotkeys"
 ## Functions
 
 - [createHotkeysScope](functions/createHotkeysScope.md)
-- [defineHotkey](functions/defineHotkey.md)
+- [defineHotkeyEntry](functions/defineHotkeyEntry.md)
 - [useAppHotkeyList](functions/useAppHotkeyList.md)
 - [useAppHotkeys](functions/useAppHotkeys.md)
 - [useCustomHotkeys](functions/useCustomHotkeys.md)

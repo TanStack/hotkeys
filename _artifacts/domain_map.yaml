@@ -38,6 +38,7 @@ skills:
       - Bind shifted punctuation by its intended character unless a fixed key position is explicitly required
       - Preserve native text editing and activation keys without disabling other button shortcuts
       - Register hotkeys from code outside components
+      - Define a hotkey once and reuse it in registrations, labels, and tests
       - Test hotkeys in unit tests
     covers:
       - Workarounds mapped to adapter APIs (listeners, platform checks, registries, enabled flags, cheat sheet lists, held-key state, recorders)

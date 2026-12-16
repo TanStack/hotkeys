@@ -7,6 +7,6 @@
     "src/**/*.svelte.ts",
     "svelte.config.js",
     "vitest.config.ts",
-    "tests/defineHotkey.test.ts"
+    "tests/defineHotkeyEntry.test.ts"
   ]
 }

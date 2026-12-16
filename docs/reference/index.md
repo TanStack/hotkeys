@@ -205,6 +205,7 @@ title: "@tanstack/hotkeys"
 - [createMultiHotkeyChordHandler](functions/createMultiHotkeyChordHandler.md)
 - [createSequenceMatcher](functions/createSequenceMatcher.md)
 - [defineAppHotkeys](functions/defineAppHotkeys.md)
+- [defineHotkey](functions/defineHotkey.md)
 - [detectPlatform](functions/detectPlatform.md)
 - [findAppHotkeyConflicts](functions/findAppHotkeyConflicts.md)
 - [findHotkeyConflicts](functions/findHotkeyConflicts.md)

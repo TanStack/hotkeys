@@ -174,12 +174,21 @@ export function implementationMetrics(task, code, note = '') {
       if (
         name === 'useHotkey' ||
         name === 'useHotkeys' ||
-        name === 'defineHotkey'
+        name === 'defineHotkeyEntry'
       ) {
         function binding(b) {
           if (ts.isIdentifier(b) && values.has(b.text)) b = values.get(b.text)
           if (ts.isAsExpression(b) || ts.isSatisfiesExpression(b))
             b = b.expression
+          // A hotkey constant from `defineHotkey(...)`, or an entry from the
+          // pre-1.0 `defineHotkey({ hotkey, callback })`.
+          if (
+            ts.isCallExpression(b) &&
+            ts.isIdentifier(b.expression) &&
+            api.get(b.expression.text) === 'defineHotkey' &&
+            b.arguments[0]
+          )
+            b = b.arguments[0]
           if (ts.isArrayLiteralExpression(b)) {
             for (const el of b.elements) binding(el)
           }

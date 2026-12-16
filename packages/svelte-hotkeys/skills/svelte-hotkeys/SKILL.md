@@ -35,7 +35,7 @@ Find the public export in `node_modules/@tanstack/svelte-hotkeys/dist/index.d.ts
 
 No provider is required for basic registration. Reactive readers return objects with getters (do not destructure them).
 
-- **Registration & attachments:** `createHotkey`, `createHotkeys` (document/window; accept getters), `createHotkeyAttachment`, `createHotkeysAttachment` (element-scoped `{@attach}` attachments), `defineHotkey` (type-checks standalone items for `createHotkeys` / `createHotkeysAttachment`).
+- **Registration & attachments:** `createHotkey`, `createHotkeys` (document/window; accept getters), `createHotkeyAttachment`, `createHotkeysAttachment` (element-scoped `{@attach}` attachments), `defineHotkeyEntry` (type-checks standalone items for `createHotkeys` / `createHotkeysAttachment`).
 - **Providers & context:** `<HotkeysProvider>` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys`, `hotkeyHintMode`, `appHotkeys`), `setHotkeysContext(options)`, `getHotkeysContext`, `getDefaultHotkeysOptions`.
 - **Labels:** `getFormatForDisplay`, `getFormatForAria`.
 - **App catalog & recording:** `getAppHotkeys` (`.current`), `getAppHotkeyList` (`.current`), `getCustomHotkeys` (`.current` + actions), `createHotkeyRecorder`.
@@ -97,7 +97,7 @@ For focus rules and overrides, read `references/inputs-and-browser-defaults.md` 
 - **Do not destructure returned reactive objects.** `const { held } = getIsKeyHeld('Shift')` copies the initial value once. Keep the object and read `shift.held`, `recorder.isRecording`, or `appHotkeys.current` where used.
 - **Use attachments for element-scoped hotkeys.** The `target` option on `createHotkey` accepts only `document` or `window`; use `createHotkeyAttachment` / `createHotkeysAttachment` with `{@attach}` for DOM elements.
 - **Call `setHotkeysContext` before creating hotkeys in the same component.** `setHotkeysContext` applies to the component itself, so hotkeys created before it land in the outer scope (which an exclusive context suspends). `setHotkeysContext` reads options once; use `<HotkeysProvider>` when `enabled` or `exclusive` change dynamically. Give every open dialog a unique scope name.
-- **Wrap external `createHotkeys` items in `defineHotkey`.** `createHotkeys` checks inline array items; wrap external items in `defineHotkey({ hotkey, callback, options })` so callback context and options stay type-checked.
+- **Wrap external `createHotkeys` items in `defineHotkeyEntry`.** `createHotkeys` checks inline array items; wrap external items in `defineHotkeyEntry({ hotkey, callback, options })` so callback context and options stay type-checked.
 - **Read `$state` and props inside the callback.** Callbacks are not tracked at initialization.
 - **UI libraries and overlays.** With Skeleton or Ark UI, set `ignoreDefaultPrevented: true` in `<HotkeysProvider defaultOptions={{ hotkey: { ignoreDefaultPrevented: true } }}>`. For Bits UI `Popover` (which renders without an ARIA role), guard global `Escape` with `enabled` or an `exclusive` scope.
 - **Tests and SSR platform.** Pass `defaultOptions.platform` as `'mac'` in tests (or `detectPlatform(userAgent)` in SSR layouts) so hotkeys, labels, recorders, and app hotkey conflict checks share one platform.

@@ -88,9 +88,11 @@ export type CreateHotkeyDefinition =
  * callback context and the options follow the kind of the hotkey.
  * The hotkey and the options may be getters.
  *
+ * To define only the hotkey, use `defineHotkey`.
+ *
  * @example
  * ```ts
- * const play = defineHotkey({
+ * const play = defineHotkeyEntry({
  *   hotkey: { default: 'Space', alternates: ['K'] },
  *   callback: () => togglePlay(),
  *   options: { requireReset: true },
@@ -99,7 +101,9 @@ export type CreateHotkeyDefinition =
  * createHotkeys([play])
  * ```
  */
-export function defineHotkey<const T extends AdapterHotkeyInput>(definition: {
+export function defineHotkeyEntry<
+  const T extends AdapterHotkeyInput,
+>(definition: {
   /** A chord, a sequence, a hotkey object, or an app hotkey */
   hotkey: IfTypeParameter<
     T,

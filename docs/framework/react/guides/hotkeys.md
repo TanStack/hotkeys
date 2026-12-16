@@ -221,14 +221,14 @@ function MenuShortcuts({ items }: { items: Array<MenuItem> }) {
 
 `useHotkeys` diffs the array by index and hotkey between renders, adding new entries, removing deleted ones, and re-registering items that moved.
 
-### Strict typing and reusable definitions with `defineHotkey`
+### Strict typing and reusable definitions with `defineHotkeyEntry`
 
-Because a `useHotkeys([...])` array can mix chords and sequences, plain objects in the array accept options for both kinds and leave `context` as a union. Wrap an entry in `defineHotkey` to restore strict per-hotkey checking (rejecting `timeout` on chords, `requireReset` on sequences, and invalid platform keys, while narrowing `context` automatically), whether inline or extracted into a reusable variable or helper function:
+Because a `useHotkeys([...])` array can mix chords and sequences, plain objects in the array accept options for both kinds and leave `context` as a union. Wrap an entry in `defineHotkeyEntry` to restore strict per-hotkey checking (rejecting `timeout` on chords, `requireReset` on sequences, and invalid platform keys, while narrowing `context` automatically), whether inline or extracted into a reusable variable or helper function:
 
 ```tsx
-import { defineHotkey, useHotkeys } from '@tanstack/react-hotkeys'
+import { defineHotkeyEntry, useHotkeys } from '@tanstack/react-hotkeys'
 
-const redo = defineHotkey({
+const redo = defineHotkeyEntry({
   hotkey: { default: 'Mod+Y', mac: 'Mod+Shift+Z' },
   callback: (event, context) => console.log(context.parsedChord.modifiers),
   options: { requireReset: true }, // `timeout` here would be a type error
@@ -237,7 +237,7 @@ const redo = defineHotkey({
 function Editor() {
   useHotkeys([
     redo,
-    defineHotkey({
+    defineHotkeyEntry({
       hotkey: ['G', 'G'],
       callback: (event, context) => console.log(context.parsedSequence.length),
       options: { timeout: 500 }, // `requireReset` here would be a type error
@@ -249,7 +249,7 @@ function Editor() {
 }
 ```
 
-`defineHotkey` returns the definition unchanged at runtime, and you can mix it freely with plain objects in the same array.
+`defineHotkeyEntry` returns the definition unchanged at runtime, and you can mix it freely with plain objects in the same array. To define only the hotkey, use [`defineHotkey`](#define-a-hotkey-once-with-definehotkey).
 
 ## Enable and disable hotkeys
 
@@ -408,6 +408,27 @@ Every resolved alternate is active alongside the primary hotkey and shares its o
 - An alternate identical to the primary hotkey on the current platform registers only once.
 
 In UI labels, `useFormatForDisplay` shows the primary hotkey by default, or all of them when you pass `alternatesSeparator` (such as `' or '`), while `useFormatForAria` lists every chord. Each registered hotkey appears as its own row in devtools, with alternates badged. To inspect the resolved list in code, call `resolveHotkeys(hotkey, platform)` or `resolveHotkeyAlternates(hotkey, platform)`.
+
+### Define a hotkey once with `defineHotkey`
+
+To use one hotkey in several places, such as a registration, a label, and a test, define it once with `defineHotkey`. It checks the hotkey the way `useHotkey` checks its hotkey, and returns it unchanged. The constant keeps its literal type, so you don't need `as const satisfies PlatformHotkeys`:
+
+```tsx
+import { defineHotkey, formatForDisplay, useHotkey } from '@tanstack/react-hotkeys'
+
+export const SEARCH_HOTKEY = defineHotkey({
+  default: 'Mod+K',
+  alternates: ['/', { default: null, mac: 'Mod+Shift+F' }],
+})
+
+// In a component
+useHotkey(SEARCH_HOTKEY, () => openSearch())
+
+// In a test
+expect(formatForDisplay(SEARCH_HOTKEY, { platform: 'mac' })).toBe('⌘ K')
+```
+
+A misspelled platform or modifier, an unknown key, and Shift with a symbol in a chord string, such as `Shift+/` for `?`, are type errors where you define the hotkey. `defineHotkey` doesn't accept `null`, `undefined`, or an app hotkey. To check a whole `useHotkeys` entry with its callback and options, use [`defineHotkeyEntry`](#strict-typing-and-reusable-definitions-with-definehotkeyentry). To declare hotkeys that users can rebind, use [`defineAppHotkeys`](./app-hotkeys).
 
 ## Handle duplicate hotkeys
 

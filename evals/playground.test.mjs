@@ -391,6 +391,24 @@ test('API choice signals are separate from correctness and respect aliases', asy
     ).apiChoice,
     true,
   )
+  const define =
+    "import { defineHotkey, defineHotkeyEntry, useHotkey, useHotkeys } from '@tanstack/react-hotkeys';"
+  assert.equal(
+    observe(
+      'alternate-play',
+      define +
+        "const PLAY=defineHotkey({default:'Space',alternates:['K']});useHotkey(PLAY,play)",
+    ).apiChoice,
+    true,
+  )
+  assert.equal(
+    observe(
+      'alternate-play',
+      define +
+        "useHotkeys([defineHotkeyEntry({hotkey:{default:'Space',alternates:['K']},callback:play})])",
+    ).apiChoice,
+    true,
+  )
   assert.equal(
     observe('structured-binding', source + "bind({key:'S',mod:true},save)")
       .apiChoice,

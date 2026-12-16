@@ -7,7 +7,7 @@ import {
   createFormatForDisplay,
   createHotkeyRegistrations,
   createHotkeys,
-  defineHotkey,
+  defineHotkeyEntry,
   findHotkeyConflicts,
   normalizeHotkey,
   validateHotkey,
@@ -95,10 +95,10 @@ function DefineHotkeyDemo() {
 
   // createHotkeys gives every array item one type that fits any hotkey, so
   // an item's callback `context` can be a chord or a sequence, and reading
-  // `context.parsedChord` needs a `context.kind` check first. defineHotkey
+  // `context.parsedChord` needs a `context.kind` check first. defineHotkeyEntry
   // types one definition by its hotkey, as createHotkey types its arguments,
   // and returns it unchanged. Use it for a definition you keep in a variable.
-  const pin = defineHotkey({
+  const pin = defineHotkeyEntry({
     hotkey: 'Shift+P',
     // Shift+P is a chord, so `context.parsedChord` needs no kind check.
     callback: (_event, context) =>
@@ -124,7 +124,7 @@ function DefineHotkeyDemo() {
 
   return (
     <section class="demo-section">
-      <h2>Check one definition with defineHotkey</h2>
+      <h2>Check one definition with defineHotkeyEntry</h2>
       <p>
         Hold <kbd>{formatForDisplay('Shift+P')}</kbd> to pin once. Press{' '}
         <kbd>{formatForDisplay('Shift+O')}</kbd> to clear.

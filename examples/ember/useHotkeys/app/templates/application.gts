@@ -3,7 +3,7 @@ import { tracked } from '@glimmer/tracking'
 import { fn } from '@ember/helper'
 import { on } from '@ember/modifier'
 import {
-  defineHotkey,
+  defineHotkeyEntry,
   findHotkeyConflicts,
   normalizeHotkey,
   useFormatForDisplay,
@@ -96,10 +96,10 @@ class DefineHotkeyDemo extends Component {
 
   // useHotkeys gives every array item one type that fits any hotkey, so an
   // item's callback `context` can be a chord or a sequence, and reading
-  // `context.parsedChord` needs a `context.kind` check first. defineHotkey
+  // `context.parsedChord` needs a `context.kind` check first. defineHotkeyEntry
   // types one definition by its hotkey and returns it unchanged. Use it for
   // a definition you keep in a variable.
-  pin = defineHotkey({
+  pin = defineHotkeyEntry({
     hotkey: 'Shift+P',
     // Shift+P is a chord, so `context.parsedChord` needs no kind check.
     callback: (_event, context) => {
@@ -128,7 +128,7 @@ class DefineHotkeyDemo extends Component {
   <template>
     {{useHotkeys this.shortcuts}}
     <section class='demo-section'>
-      <h2>Check one definition with defineHotkey</h2>
+      <h2>Check one definition with defineHotkeyEntry</h2>
       <p>
         Hold
         <kbd>{{this.formatForDisplay 'Shift+P'}}</kbd>
