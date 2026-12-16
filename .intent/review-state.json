@@ -2918,15 +2918,15 @@
       ]
     },
     "source:docs/devtools.md": {
-      "fingerprint": "ca8254616d5481d31ad6b5a33d44e4442be81b0d9065e5e4786147d4b7604fe2",
+      "fingerprint": "0e11dd49a40f744b65682269e5e5d8e7ef6b7e0d32e3960a59c3ed8175c97d30",
       "snapshot": {
-        "docs/devtools.md": "2e529087cd2153f1aeeb890eb7a6615ae292ead4da662783bd3d546ddde6ed1c"
+        "docs/devtools.md": "6de8dbd59dd4d32634fd018641a64723f323b0efeaf71d578eb4bb722612eef7"
       },
-      "head": "6e4d8dc85286f9c26cd65f4092021505ddd2ceb5",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Devtools panel UI only. The framework skills mention the devtools only to install the plugin, so no guidance changes. docs/devtools.md lists the new panel features.",
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
       "evidence": [
-        "Changed: docs/devtools.md at 6e4d8dc85286f9c26cd65f4092021505ddd2ceb5"
+        "Changed: docs/devtools.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
       ]
     },
     "source:docs/installation.md": {
@@ -24657,16 +24657,15 @@
       ]
     },
     "source:docs/overview.md": {
-      "fingerprint": "5347b916847f5e009f7dafd491f18201d7d615a927e48f017652b06251648d1a",
+      "fingerprint": "dda59da2f6e98fc7fb3b634c6910e4bdde234c1118be607bc8141c47b6c50bbe",
       "snapshot": {
-        "docs/overview.md": "48e328fd13da0e33b9999de2986f42710896fde4e501270b4864f576ea8ee6ea"
+        "docs/overview.md": "c2b0a85977145828294d1df359d9d562c6b1d48f29a5b4b9fdf5e89e848a961e"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Covered by the hint and single-character shortcut sections of the core display reference and the API lists in the adapter skills.",
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
       "evidence": [
-        "docs/overview.md",
-        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md"
+        "Changed: docs/overview.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
       ]
     },
     "source:packages/angular-hotkeys-devtools/src/noop.ts": {
@@ -25737,14 +25736,16 @@
       "evidence": ["CONTRIBUTING.md"]
     },
     "source:README.md": {
-      "fingerprint": "d7b6eed28f17d12ee708fcd27dbf93ef7bc30710a371e2c83bcfc28f2dad8477",
+      "fingerprint": "1af1c2af78127d0aa9ad4eb2855f693c02e1ca1e33117bc482b7be41c9567978",
       "snapshot": {
-        "README.md": "f14d57c2c19d04e73f14c3217e0e7f60fedce2ee90fe9908ec071d8e337a5db5"
+        "README.md": "f6c5f1451f4c5bcb716851c27e22d797d80881da954ae40d5f120470953a8696"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "No change in this branch affects skill guidance",
-      "evidence": ["README.md"]
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
+      "evidence": [
+        "Changed: README.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
+      ]
     },
     "source:docs/framework/alpine/guides/key-lock-state.md": {
       "fingerprint": "92924a1da532e275fac783652f84bcc8af8e92b772603951d968b33cacdc04ae",
@@ -26677,14 +26678,16 @@
       "evidence": ["examples/vue/useKeyLockState/vite.config.ts"]
     },
     "source:packages/alpine-hotkeys/README.md": {
-      "fingerprint": "96f0230e6f47dd048463147b5ba893024ab182964220d23fd6e5c576759d1871",
+      "fingerprint": "4d16eb9a32cbcbbac266b69b21d4c00a8b3987aab555a4a4e617961f8a11e6bb",
       "snapshot": {
-        "packages/alpine-hotkeys/README.md": "f14d57c2c19d04e73f14c3217e0e7f60fedce2ee90fe9908ec071d8e337a5db5"
+        "packages/alpine-hotkeys/README.md": "f6c5f1451f4c5bcb716851c27e22d797d80881da954ae40d5f120470953a8696"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/alpine-hotkeys/README.md"]
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/alpine-hotkeys/README.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
+      ]
     },
     "source:packages/alpine-hotkeys/src/createKeyLockState.ts": {
       "fingerprint": "d5ef9f89aed0448becf45875b17d4212c720e4c98011e302f1bdfb2f82e09a3c",
@@ -26697,24 +26700,28 @@
       "evidence": ["packages/alpine-hotkeys/src/createKeyLockState.ts"]
     },
     "source:packages/angular-hotkeys-devtools/README.md": {
-      "fingerprint": "d03ce86e609c7c0327c379e1a83a76ad9945eae0d0944d8bb891fb2dc2398b9d",
+      "fingerprint": "dd0b77031a66c7ba1a61cdd8b2fbf4e4a4d396c005dfee82d85233a5511b3962",
       "snapshot": {
-        "packages/angular-hotkeys-devtools/README.md": "f14d57c2c19d04e73f14c3217e0e7f60fedce2ee90fe9908ec071d8e337a5db5"
+        "packages/angular-hotkeys-devtools/README.md": "f6c5f1451f4c5bcb716851c27e22d797d80881da954ae40d5f120470953a8696"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/angular-hotkeys-devtools/README.md"]
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/angular-hotkeys-devtools/README.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
+      ]
     },
     "source:packages/angular-hotkeys/README.md": {
-      "fingerprint": "fc6cfd1c30fd82a72b0d42f71a04c3e19db8ba2e1a9e9e408c704b6325a53bae",
+      "fingerprint": "e10df3b24cff5ed0cf3b10b69ce0fd9dc41fe9a36ee7ff18f3b083a6f33e27f4",
       "snapshot": {
-        "packages/angular-hotkeys/README.md": "f14d57c2c19d04e73f14c3217e0e7f60fedce2ee90fe9908ec071d8e337a5db5"
+        "packages/angular-hotkeys/README.md": "f6c5f1451f4c5bcb716851c27e22d797d80881da954ae40d5f120470953a8696"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/angular-hotkeys/README.md"]
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/angular-hotkeys/README.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
+      ]
     },
     "source:packages/angular-hotkeys/src/injectKeyLockState.ts": {
       "fingerprint": "311887410113188153fc26854d298f5be089c71a7f6abc0ecdec8380b70b8e0a",
@@ -26727,14 +26734,16 @@
       "evidence": ["packages/angular-hotkeys/src/injectKeyLockState.ts"]
     },
     "source:packages/ember-hotkeys/README.md": {
-      "fingerprint": "7fcc143ef4897f9321f15cab0e841cf511dcd31d21f0a5075d1b99ca51636315",
+      "fingerprint": "0cfc048296cf28c2f594e800e204fb9e126385cb029c10fd214c8be5ee198917",
       "snapshot": {
-        "packages/ember-hotkeys/README.md": "f14d57c2c19d04e73f14c3217e0e7f60fedce2ee90fe9908ec071d8e337a5db5"
+        "packages/ember-hotkeys/README.md": "f6c5f1451f4c5bcb716851c27e22d797d80881da954ae40d5f120470953a8696"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/ember-hotkeys/README.md"]
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/ember-hotkeys/README.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
+      ]
     },
     "source:packages/ember-hotkeys/src/useKeyLockState.ts": {
       "fingerprint": "a12969f3203520321761337a84a6947cca83a3591f013108e8c3f2e38d3117fd",
@@ -26747,34 +26756,40 @@
       "evidence": ["packages/ember-hotkeys/src/useKeyLockState.ts"]
     },
     "source:packages/hotkeys-devtools/README.md": {
-      "fingerprint": "7114cf9344fea5477ddfe26cafb2768f307ee8fd1832a116705e70b8ea3b2840",
+      "fingerprint": "ee3b150e36ba0386d1a1bbf651dbba393ea25789c3abc861f0832a02ae232664",
       "snapshot": {
-        "packages/hotkeys-devtools/README.md": "f14d57c2c19d04e73f14c3217e0e7f60fedce2ee90fe9908ec071d8e337a5db5"
+        "packages/hotkeys-devtools/README.md": "f6c5f1451f4c5bcb716851c27e22d797d80881da954ae40d5f120470953a8696"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/hotkeys-devtools/README.md"]
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/hotkeys-devtools/README.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
+      ]
     },
     "source:packages/hotkeys/README.md": {
-      "fingerprint": "775a04e682aa6e8867f456995332bbe5fc0a1c1d92f32b211237149f36b2f87f",
+      "fingerprint": "6b6ff30a06911d5146e0109883042a022645492f556add6472feed90aed5f79b",
       "snapshot": {
-        "packages/hotkeys/README.md": "f14d57c2c19d04e73f14c3217e0e7f60fedce2ee90fe9908ec071d8e337a5db5"
+        "packages/hotkeys/README.md": "f6c5f1451f4c5bcb716851c27e22d797d80881da954ae40d5f120470953a8696"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/hotkeys/README.md"]
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/hotkeys/README.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
+      ]
     },
     "source:packages/lit-hotkeys/README.md": {
-      "fingerprint": "cb17aa1679c751245efb3e9aeda53ee04cd13505f5bcfe2cb6a127bed3ff09f6",
+      "fingerprint": "7549b8bbb7d4710b98ef1b1a2a563836abe450b45bcf05da3f965826a79bc84f",
       "snapshot": {
-        "packages/lit-hotkeys/README.md": "f14d57c2c19d04e73f14c3217e0e7f60fedce2ee90fe9908ec071d8e337a5db5"
+        "packages/lit-hotkeys/README.md": "f6c5f1451f4c5bcb716851c27e22d797d80881da954ae40d5f120470953a8696"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/lit-hotkeys/README.md"]
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/lit-hotkeys/README.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
+      ]
     },
     "source:packages/lit-hotkeys/src/controllers/key-lock-state.ts": {
       "fingerprint": "e2e4db1bfa3f37f932bbe0146f0987da53409633654135d4f2248548e7bf6270",
@@ -26787,14 +26802,16 @@
       "evidence": ["packages/lit-hotkeys/src/controllers/key-lock-state.ts"]
     },
     "source:packages/octane-hotkeys/README.md": {
-      "fingerprint": "6b1d922e0d848eba19c6ed0e4ea6a2dfd07fb67c150fc8df7199e67d9bcf759b",
+      "fingerprint": "677c71c869bdba86dba7596128c389813821b0f74ef60871734df9495b77470e",
       "snapshot": {
-        "packages/octane-hotkeys/README.md": "f14d57c2c19d04e73f14c3217e0e7f60fedce2ee90fe9908ec071d8e337a5db5"
+        "packages/octane-hotkeys/README.md": "f6c5f1451f4c5bcb716851c27e22d797d80881da954ae40d5f120470953a8696"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/octane-hotkeys/README.md"]
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/octane-hotkeys/README.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
+      ]
     },
     "source:packages/octane-hotkeys/src/useKeyLockState.ts": {
       "fingerprint": "3584ead34a88454e80e0372b43dbc55eb4768bc5d1dce4d1bda61e172d629f3b",
@@ -26807,14 +26824,16 @@
       "evidence": ["packages/octane-hotkeys/src/useKeyLockState.ts"]
     },
     "source:packages/preact-hotkeys-devtools/README.md": {
-      "fingerprint": "94b268a7de1952fc7afbe03b2decbb1567d42454ff455eff7724f9f62459127c",
+      "fingerprint": "450bc08d86414b9a2de414b91584eee8791757232a98f04a6ac1abf921878efd",
       "snapshot": {
-        "packages/preact-hotkeys-devtools/README.md": "f14d57c2c19d04e73f14c3217e0e7f60fedce2ee90fe9908ec071d8e337a5db5"
+        "packages/preact-hotkeys-devtools/README.md": "f6c5f1451f4c5bcb716851c27e22d797d80881da954ae40d5f120470953a8696"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/preact-hotkeys-devtools/README.md"]
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/preact-hotkeys-devtools/README.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
+      ]
     },
     "source:packages/preact-hotkeys-devtools/src/production.ts": {
       "fingerprint": "69828300ee3d741e879afe8fa1b7a6a8ab49309cffd0b390a2b5ac01001eb06f",
@@ -26837,14 +26856,16 @@
       "evidence": ["packages/preact-hotkeys-devtools/tests/production.test.ts"]
     },
     "source:packages/preact-hotkeys/README.md": {
-      "fingerprint": "390d742146eeb0dcdefbbebd3451a780dcc8b53d391be031514cb80c7d4a82cf",
+      "fingerprint": "74fb696c5c63be9ca70599c44b662363dcdebd0afb4309b32c54591a4f823be7",
       "snapshot": {
-        "packages/preact-hotkeys/README.md": "f14d57c2c19d04e73f14c3217e0e7f60fedce2ee90fe9908ec071d8e337a5db5"
+        "packages/preact-hotkeys/README.md": "f6c5f1451f4c5bcb716851c27e22d797d80881da954ae40d5f120470953a8696"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/preact-hotkeys/README.md"]
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/preact-hotkeys/README.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
+      ]
     },
     "source:packages/preact-hotkeys/src/useKeyLockState.ts": {
       "fingerprint": "72f0bca07c1ea2c290b6085bd69f6665e8f2064021b51ebd4e49247c7b89228d",
@@ -26867,14 +26888,16 @@
       "evidence": ["packages/preact-hotkeys/src/utils.ts"]
     },
     "source:packages/react-hotkeys-devtools/README.md": {
-      "fingerprint": "bb1fdaf6e61a008824a25c049b82e7ac612804fcbc3e816e167b4fcf52d75248",
+      "fingerprint": "83f1cd68ec2f284e9a2cd1e04a9219b1928ae2664a21e50792766a3890b9b972",
       "snapshot": {
-        "packages/react-hotkeys-devtools/README.md": "f14d57c2c19d04e73f14c3217e0e7f60fedce2ee90fe9908ec071d8e337a5db5"
+        "packages/react-hotkeys-devtools/README.md": "f6c5f1451f4c5bcb716851c27e22d797d80881da954ae40d5f120470953a8696"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/react-hotkeys-devtools/README.md"]
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/react-hotkeys-devtools/README.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
+      ]
     },
     "source:packages/react-hotkeys-devtools/tests/production.test.ts": {
       "fingerprint": "ca9f7f5f31b8ca337c1aa132d1c76a1a4fd33b50e4b680b807cd2ea42f25220d",
@@ -26887,14 +26910,16 @@
       "evidence": ["packages/react-hotkeys-devtools/tests/production.test.ts"]
     },
     "source:packages/react-hotkeys/README.md": {
-      "fingerprint": "7336de5679275c42da8c055ce3483f2e4f1038a36ebb8ab45af578a83e8abfba",
+      "fingerprint": "112c4b41a47ca04bec8a397b467e60852b38dc5b44f0c34aac10424373cc7e67",
       "snapshot": {
-        "packages/react-hotkeys/README.md": "f14d57c2c19d04e73f14c3217e0e7f60fedce2ee90fe9908ec071d8e337a5db5"
+        "packages/react-hotkeys/README.md": "f6c5f1451f4c5bcb716851c27e22d797d80881da954ae40d5f120470953a8696"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/react-hotkeys/README.md"]
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/react-hotkeys/README.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
+      ]
     },
     "source:packages/react-hotkeys/src/useKeyLockState.ts": {
       "fingerprint": "d71a18a31728bccae5e3e342cdf62080ff4a7e333fe309bad6a7d194d1b5b33b",
@@ -26917,24 +26942,28 @@
       "evidence": ["packages/react-hotkeys/src/utils.ts"]
     },
     "source:packages/solid-hotkeys-devtools/README.md": {
-      "fingerprint": "0177b3aae77b3ab601bb536262762e7739cb0feda6ce846c4394e2851e0f21e4",
+      "fingerprint": "a89b257ecf7d0503462a0376a38ccc567d68f6d9c966b992a8acb2fb0c348c2d",
       "snapshot": {
-        "packages/solid-hotkeys-devtools/README.md": "f14d57c2c19d04e73f14c3217e0e7f60fedce2ee90fe9908ec071d8e337a5db5"
+        "packages/solid-hotkeys-devtools/README.md": "f6c5f1451f4c5bcb716851c27e22d797d80881da954ae40d5f120470953a8696"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/solid-hotkeys-devtools/README.md"]
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/solid-hotkeys-devtools/README.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
+      ]
     },
     "source:packages/solid-hotkeys/README.md": {
-      "fingerprint": "1fd31ca2c0268d4847c0c1a350ab16d2a43fbf03cc22debe3a06c77ddad17b6a",
+      "fingerprint": "ff4790b1d390a89cb1e814b88166f63c965df4cfef1745932d4b4aba618c4e45",
       "snapshot": {
-        "packages/solid-hotkeys/README.md": "f14d57c2c19d04e73f14c3217e0e7f60fedce2ee90fe9908ec071d8e337a5db5"
+        "packages/solid-hotkeys/README.md": "f6c5f1451f4c5bcb716851c27e22d797d80881da954ae40d5f120470953a8696"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/solid-hotkeys/README.md"]
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/solid-hotkeys/README.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
+      ]
     },
     "source:packages/solid-hotkeys/src/createKeyLockState.ts": {
       "fingerprint": "fd7b494613fe634dae1f440b75d389c42f35ee0dbee39fbac21727b035f4c996",
@@ -26947,24 +26976,28 @@
       "evidence": ["packages/solid-hotkeys/src/createKeyLockState.ts"]
     },
     "source:packages/svelte-hotkeys-devtools/README.md": {
-      "fingerprint": "e28f8a1b78b6ca612549b2092300408ba2a757a13612e6ffacb5e5497a471dc8",
+      "fingerprint": "5cd28d0a61487603077e89315f69950857be7027773f7a198ede138d2f8ed611",
       "snapshot": {
-        "packages/svelte-hotkeys-devtools/README.md": "f14d57c2c19d04e73f14c3217e0e7f60fedce2ee90fe9908ec071d8e337a5db5"
+        "packages/svelte-hotkeys-devtools/README.md": "f6c5f1451f4c5bcb716851c27e22d797d80881da954ae40d5f120470953a8696"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/svelte-hotkeys-devtools/README.md"]
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/svelte-hotkeys-devtools/README.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
+      ]
     },
     "source:packages/svelte-hotkeys/README.md": {
-      "fingerprint": "8fa46ea312d57020de5333f51cfc99bbd17e9c8fcd7e3cfd1dcc201cbd8b5c28",
+      "fingerprint": "e74d5a9756c1f1a4a20e83f22204c37e3a64af147bdafd996fa462ecf62926c8",
       "snapshot": {
-        "packages/svelte-hotkeys/README.md": "f14d57c2c19d04e73f14c3217e0e7f60fedce2ee90fe9908ec071d8e337a5db5"
+        "packages/svelte-hotkeys/README.md": "f6c5f1451f4c5bcb716851c27e22d797d80881da954ae40d5f120470953a8696"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/svelte-hotkeys/README.md"]
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/svelte-hotkeys/README.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
+      ]
     },
     "source:packages/svelte-hotkeys/src/getKeyLockState.svelte.ts": {
       "fingerprint": "758afa848e9506ae310e19ab6cda2e8bfea3741c49766766f331bff26c80130b",
@@ -26989,14 +27022,16 @@
       ]
     },
     "source:packages/vue-hotkeys-devtools/README.md": {
-      "fingerprint": "fd3cb30ffb5cb75deedd2bd43ca947444d13e49c9605f3792a728d3a770931ba",
+      "fingerprint": "c62533e78790e03ee298b6e82ee2d96d43dd1801bdd3977d8b205bc89174bb83",
       "snapshot": {
-        "packages/vue-hotkeys-devtools/README.md": "f14d57c2c19d04e73f14c3217e0e7f60fedce2ee90fe9908ec071d8e337a5db5"
+        "packages/vue-hotkeys-devtools/README.md": "f6c5f1451f4c5bcb716851c27e22d797d80881da954ae40d5f120470953a8696"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/vue-hotkeys-devtools/README.md"]
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/vue-hotkeys-devtools/README.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
+      ]
     },
     "source:packages/vue-hotkeys-devtools/tests/production.test.ts": {
       "fingerprint": "025d77e46f5a8f7767b0d93e6a1a53a90bbfcdea84f9a4e6032e090ca7d8a727",
@@ -27009,14 +27044,16 @@
       "evidence": ["packages/vue-hotkeys-devtools/tests/production.test.ts"]
     },
     "source:packages/vue-hotkeys/README.md": {
-      "fingerprint": "23d8df242f4f0ac2a829503668de77c9bb957cf9ced6e057b96b147515bef150",
+      "fingerprint": "f189234e2f1c06aabec287e3305866caf61fe5a3e5ecaf60b974623de0e9e981",
       "snapshot": {
-        "packages/vue-hotkeys/README.md": "f14d57c2c19d04e73f14c3217e0e7f60fedce2ee90fe9908ec071d8e337a5db5"
+        "packages/vue-hotkeys/README.md": "f6c5f1451f4c5bcb716851c27e22d797d80881da954ae40d5f120470953a8696"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "c4037679c4fbdce6c346d981a68dcde78c74a5de",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/vue-hotkeys/README.md"]
+      "reason": "Removed the beta notices from the README and docs. No skill states the release status or repeats the removed text, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/vue-hotkeys/README.md at c4037679c4fbdce6c346d981a68dcde78c74a5de"
+      ]
     },
     "source:packages/vue-hotkeys/src/useKeyLockState.ts": {
       "fingerprint": "65f8370a3cca64e1dcb0094b337b4bb14323bec48ebb173e360bf61b79d20f6d",
