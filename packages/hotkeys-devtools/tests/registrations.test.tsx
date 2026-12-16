@@ -35,6 +35,7 @@ function mount(selectedId?: string, selectedAppHotkeyId?: string) {
           setSelectedId={() => {}}
         />
         <DetailsPanel
+          setSelectedId={() => {}}
           selection={() => {
             const registration = state
               .registrations()
@@ -459,6 +460,7 @@ describe('shared devtools registrations', () => {
       const state = useHotkeysDevtoolsState()
       return (
         <DetailsPanel
+          setSelectedId={() => {}}
           selection={() => {
             const registration = state
               .registrations()

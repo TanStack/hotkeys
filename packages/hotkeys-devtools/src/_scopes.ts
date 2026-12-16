@@ -75,3 +75,47 @@ export function groupByScope(
       registrations: byScope.get(scope)!,
     }))
 }
+
+/**
+ * Why core reports a registration as `'suspended'`:
+ * - `'scope-exclusive'`: another scope is exclusive
+ * - `'scope-inactive'`: nothing has activated its scope
+ * - `'character-keys'`: `suspendCharacterKeys` is on and the hotkey types a
+ *   character page-wide, the only other cause core has
+ */
+export type SuspensionReason =
+  | 'scope-exclusive'
+  | 'scope-inactive'
+  | 'character-keys'
+
+/** Why a registration is suspended, or `undefined` when it isn't. */
+export function getSuspensionReason(
+  registration: HotkeyRegistrationView,
+  state: HotkeyScopesState,
+): SuspensionReason | undefined {
+  if (registration.status !== 'suspended') return undefined
+  const status = getScopeStatus(registration.options.scope ?? 'global', state)
+  return status === 'suspended'
+    ? 'scope-exclusive'
+    : status === 'inactive'
+      ? 'scope-inactive'
+      : 'character-keys'
+}
+
+/** A sentence for why a registration is suspended, or `undefined` when it isn't. */
+export function describeSuspension(
+  registration: HotkeyRegistrationView,
+  state: HotkeyScopesState,
+): string | undefined {
+  const scope = registration.options.scope ?? 'global'
+  switch (getSuspensionReason(registration, state)) {
+    case 'scope-exclusive':
+      return `The '${state.exclusive}' scope is exclusive, so hotkeys in the '${scope}' scope don't fire.`
+    case 'scope-inactive':
+      return `Nothing has activated the '${scope}' scope.`
+    case 'character-keys':
+      return 'suspendCharacterKeys is on, and this hotkey types a character on the whole page.'
+    default:
+      return undefined
+  }
+}

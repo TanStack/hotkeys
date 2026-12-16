@@ -10,19 +10,30 @@ import {
   onSettled,
 } from 'solid-js'
 import { useHotkeysDevtoolsState } from '../HotkeysContextProvider'
+import { appHotkeySelectionId } from '../_app-hotkeys'
 import { differsByPlatform, platformLabel, shownHotkey } from '../_platforms'
 import {
   formatRegistration,
   getBindingKind,
   useRegistrationConflicts,
 } from '../_registrations'
-import { groupByScope, scopeStatusDescriptions } from '../_scopes'
+import {
+  describeSuspension,
+  getSuspensionReason,
+  groupByScope,
+  scopeStatusDescriptions,
+} from '../_scopes'
 import { getTargetLabel, getTargetTooltip } from '../_targets'
 import { effectiveSequenceMatchedSteps } from '../sequence-progress'
 import { useStyles } from '../styles/use-styles'
+import {
+  AppHotkeyConflictBadge,
+  AppHotkeyConflictList,
+} from './AppHotkeyConflicts'
 import type {
   AppHotkeyListItem,
   HotkeyMeta,
+  HotkeyRegistrationStatus,
   HotkeyRegistrationView,
 } from '@tanstack/hotkeys'
 import type { ScopeGroup } from '../_scopes'
@@ -39,6 +50,15 @@ function buildRowTooltip(meta?: HotkeyMeta): string | undefined {
   if (meta.name) parts.push(meta.name)
   if (meta.description) parts.push(meta.description)
   return parts.length > 0 ? parts.join(' — ') : undefined
+}
+
+const STATUS_BADGE: Record<
+  HotkeyRegistrationStatus,
+  { label: string; style: 'badgeEnabled' | 'badgeSuspended' | 'badgeDisabled' }
+> = {
+  active: { label: 'on', style: 'badgeEnabled' },
+  suspended: { label: 'suspended', style: 'badgeSuspended' },
+  disabled: { label: 'off', style: 'badgeDisabled' },
 }
 
 /** Marks a row whose hotkey came from a hotkey per platform. */
@@ -108,7 +128,6 @@ function RegistrationKeys(props: {
 
 function RegistrationRow(props: {
   id: string
-  appHotkeyById: () => ReadonlyMap<string, AppHotkeyListItem>
   sequenceProgressNow: () => number
   selectedId: () => string | null
   setSelectedId: (id: string | null) => void
@@ -135,10 +154,18 @@ function RegistrationRow(props: {
   const scopeConflictTooltip = () =>
     `Info: ${scopeConflicts().length} related bindings in other scopes or on separate targets`
 
-  const enabled = () => liveReg().status !== 'disabled'
+  const status = () => liveReg().status
+  const statusTooltip = () =>
+    status() === 'active'
+      ? 'Hotkey is enabled'
+      : status() === 'disabled'
+        ? 'Hotkey is disabled'
+        : `Hotkey is suspended. ${describeSuspension(liveReg(), state.scopes())}`
+  // A memo, so the row's app hotkey parts don't rerun each time it fires.
+  const appHotkeyId = createMemo(() => liveReg().options.appHotkeyId)
   const appHotkey = () => {
-    const id = liveReg().options.appHotkeyId
-    return id === undefined ? undefined : props.appHotkeyById().get(id)
+    const id = appHotkeyId()
+    return id === undefined ? undefined : state.appHotkeyById().get(id)
   }
 
   const triggerCount = () => liveReg().triggerCount
@@ -172,6 +199,7 @@ function RegistrationRow(props: {
         styles().hotkeyRow,
         props.selectedId() === props.id && styles().hotkeyRowSelected,
         pulsing() && styles().hotkeyRowTriggered,
+        status() !== 'active' && styles().hotkeyRowDimmed,
         rowTooltip() && styles().tooltip,
       )}
       onClick={() => props.setSelectedId(props.id)}
@@ -218,6 +246,9 @@ function RegistrationRow(props: {
             </span>
           </span>
         </Show>
+        <Show when={appHotkeyId() !== undefined}>
+          <AppHotkeyConflictBadge id={appHotkeyId()!} />
+        </Show>
         {hasTargetConflict() && (
           <span
             class={clsx(
@@ -245,13 +276,13 @@ function RegistrationRow(props: {
         <span
           class={clsx(
             styles().badge,
-            enabled() ? styles().badgeEnabled : styles().badgeDisabled,
+            styles()[STATUS_BADGE[status()].style],
             styles().tooltip,
           )}
         >
-          {enabled() ? 'on' : 'off'}
+          {STATUS_BADGE[status()].label}
           <span class={styles().tooltipText} data-tooltip>
-            {enabled() ? 'Hotkey is enabled' : 'Hotkey is disabled'}
+            {statusTooltip()}
           </span>
         </span>
         <span
@@ -332,6 +363,7 @@ function AppHotkeyRow(props: {
         <Show when={props.item.isCustom}>
           <span class={clsx(styles().badge, styles().badgeCustom)}>custom</span>
         </Show>
+        <AppHotkeyConflictBadge id={props.item.appHotkey.id} />
         <span
           class={clsx(styles().badge, styles().badgeDisabled, styles().tooltip)}
         >
@@ -349,20 +381,11 @@ function AppHotkeyRow(props: {
   )
 }
 
-/** Selection ids for app hotkeys, kept distinct from registration ids. */
-export function appHotkeySelectionId(id: string): string {
-  return `app:${id}`
-}
-
 export function HotkeyList(props: HotkeyListProps) {
   const styles = useStyles()
   const state = useHotkeysDevtoolsState()
 
   const [searchQuery, setSearchQuery] = createSignal('')
-
-  const appHotkeyById = createMemo(
-    () => new Map(state.appHotkeys().map((item) => [item.appHotkey.id, item])),
-  )
 
   const filteredRegistrations = createMemo(() => {
     const query = searchQuery().trim()
@@ -378,6 +401,19 @@ export function HotkeyList(props: HotkeyListProps) {
       ],
     })
   })
+
+  // Counted over every registration, so a search doesn't change it. Reads
+  // nothing while character keys aren't suspended.
+  const characterKeysSuspendedCount = createMemo(() =>
+    state.scopes().characterKeysSuspended
+      ? state
+          .registrations()
+          .filter(
+            (reg) =>
+              getSuspensionReason(reg, state.scopes()) === 'character-keys',
+          ).length
+      : 0,
+  )
 
   const scopeGroups = createMemo(() =>
     groupByScope(filteredRegistrations(), state.scopes()),
@@ -426,9 +462,23 @@ export function HotkeyList(props: HotkeyListProps) {
         </Show>
       </div>
 
+      <AppHotkeyConflictList setSelectedId={props.setSelectedId} />
+
       <div class={styles().panelHeader}>
         Hotkeys ({filteredRegistrations().length})
       </div>
+      <Show when={state.scopes().characterKeysSuspended}>
+        <div class={styles().listNotice} data-character-keys-notice>
+          Character keys are suspended.
+          <Show when={characterKeysSuspendedCount() > 0}>
+            {' '}
+            {characterKeysSuspendedCount() === 1
+              ? "1 hotkey that types a character doesn't"
+              : `${characterKeysSuspendedCount()} hotkeys that type a character don't`}{' '}
+            fire until suspendCharacterKeys turns off.
+          </Show>
+        </div>
+      </Show>
       <div class={styles().hotkeyList}>
         <For each={scopeNames()}>
           {(scope) => {
@@ -480,7 +530,6 @@ export function HotkeyList(props: HotkeyListProps) {
                   {(id) => (
                     <RegistrationRow
                       id={id}
-                      appHotkeyById={appHotkeyById}
                       sequenceProgressNow={state.sequenceProgressNow}
                       selectedId={props.selectedId}
                       setSelectedId={props.setSelectedId}

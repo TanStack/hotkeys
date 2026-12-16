@@ -391,6 +391,12 @@ const stylesFactory = (theme: HotkeysDevtoolsTheme) => {
       border-style: dashed;
       border-color: ${t(colors.gray[400], colors.darkGray[500])};
     `,
+    /** A registration that can't fire: suspended or disabled. */
+    hotkeyRowDimmed: css`
+      & > [data-row-label] {
+        opacity: 0.55;
+      }
+    `,
     hotkeyRowSelected: css`
       background: ${t(colors.blue[100], colors.blue[900] + alpha[20])};
       border-color: ${t(colors.blue[600], colors.blue[500])};
@@ -755,6 +761,41 @@ const stylesFactory = (theme: HotkeysDevtoolsTheme) => {
       background: ${t(colors.blue[50], colors.blue[900] + alpha[20])};
       border-radius: ${border.radius.sm};
       border: 1px solid ${t(colors.blue[200], colors.blue[800] + alpha[30])};
+    `,
+    /** A warning above the list, such as character keys being suspended. */
+    listNotice: css`
+      margin: ${size[1]} ${size[1]} 0;
+      font-size: ${fontSize.xs};
+      line-height: 1.5;
+      color: ${t(colors.yellow[700], colors.yellow[400])};
+      padding: ${size[1]} ${size[2]};
+      background: ${t(colors.yellow[50], colors.yellow[900] + alpha[20])};
+      border-radius: ${border.radius.sm};
+      border: 1px solid ${t(colors.yellow[200], colors.yellow[800] + alpha[30])};
+    `,
+    appConflictList: css`
+      display: flex;
+      flex-direction: column;
+      gap: ${size[1]};
+      padding: ${size[1]};
+    `,
+    /** An app hotkey name that selects it. */
+    linkButton: css`
+      /* !important: host page button styles outrank one class */
+      all: unset !important;
+      cursor: pointer !important;
+      font-weight: ${font.weight.bold} !important;
+      text-decoration: underline !important;
+      text-underline-offset: 2px !important;
+      &:focus-visible {
+        outline: 1px solid currentColor !important;
+      }
+    `,
+    statusNote: css`
+      margin-top: ${size[1]};
+      font-size: ${fontSize.xs};
+      line-height: 1.5;
+      color: ${t(colors.yellow[700], colors.yellow[400])};
     `,
     issueItem: css`
       font-size: ${fontSize.xs};

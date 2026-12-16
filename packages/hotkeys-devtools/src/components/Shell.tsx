@@ -1,10 +1,11 @@
 import { Header, HeaderLogo, MainPanel } from '@tanstack/devtools-ui'
 import { createMemo, createSignal, onSettled } from 'solid-js'
 import { useHotkeysDevtoolsState } from '../HotkeysContextProvider'
+import { appHotkeySelectionId } from '../_app-hotkeys'
 import { useStyles } from '../styles/use-styles'
 import { DetailsPanel } from './DetailsPanel'
 import { HeldKeysBar } from './HeldKeysTopbar'
-import { HotkeyList, appHotkeySelectionId } from './HotkeyList'
+import { HotkeyList } from './HotkeyList'
 import { KEYBOARD_LAYOUT_SELECTION_ID } from './KeyboardLayoutDetails'
 import type { DetailsSelection } from './DetailsPanel'
 
@@ -159,7 +160,10 @@ export function Shell() {
 
             <div class={styles().rightPanel} style={{ flex: 1 }}>
               <div class={styles().panelHeader}>Details</div>
-              <DetailsPanel selection={selection} />
+              <DetailsPanel
+                selection={selection}
+                setSelectedId={setSelectedId}
+              />
             </div>
           </div>
         </div>

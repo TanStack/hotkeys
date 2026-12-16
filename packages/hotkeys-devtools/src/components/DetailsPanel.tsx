@@ -23,11 +23,12 @@ import {
   getBindingKind,
   useRegistrationConflicts,
 } from '../_registrations'
-import { getScopeStatus } from '../_scopes'
+import { describeSuspension, getScopeStatus } from '../_scopes'
 import { getTargetSelector } from '../_targets'
 import { effectiveSequenceMatchedSteps } from '../sequence-progress'
 import { useStyles } from '../styles/use-styles'
 import { ActionButtons } from './ActionButtons'
+import { AppHotkeyConflictsSection } from './AppHotkeyConflicts'
 import { KeyboardLayoutDetails } from './KeyboardLayoutDetails'
 import type {
   AppHotkeyListItem,
@@ -161,6 +162,54 @@ function IssuesSection(props: {
   )
 }
 
+/** The registration's status, for the info grid: a label cell and a value cell. */
+function StatusCells(props: {
+  registration: HotkeyRegistrationView
+  styles: ReturnType<typeof useStyles>
+}) {
+  return (
+    <>
+      <div class={props.styles().infoLabel}>Status</div>
+      <div class={props.styles().infoValueMono}>
+        {props.registration.status}
+      </div>
+    </>
+  )
+}
+
+/** Why a registration is suspended, under its info grid. */
+function SuspensionNote(props: {
+  registration: HotkeyRegistrationView
+  styles: ReturnType<typeof useStyles>
+}) {
+  const state = useHotkeysDevtoolsState()
+  return (
+    <Show when={describeSuspension(props.registration, state.scopes())}>
+      {(reason) => (
+        <div class={props.styles().statusNote} data-status-reason>
+          {reason()}
+        </div>
+      )}
+    </Show>
+  )
+}
+
+/** App hotkey conflicts for a registration of an app hotkey. */
+function RegistrationAppHotkeyConflicts(props: {
+  registration: HotkeyRegistrationView
+  setSelectedId: (id: string | null) => void
+}) {
+  const id = createMemo(() => props.registration.options.appHotkeyId)
+  return (
+    <Show when={id() !== undefined}>
+      <AppHotkeyConflictsSection
+        id={id()!}
+        setSelectedId={props.setSelectedId}
+      />
+    </Show>
+  )
+}
+
 /** What the details panel shows: a live registration, a declared app hotkey, or the keyboard layout. */
 export type DetailsSelection =
   | { type: 'registration'; registration: HotkeyRegistrationView }
@@ -169,11 +218,13 @@ export type DetailsSelection =
 
 type DetailsPanelProps = {
   selection: () => DetailsSelection | null
+  setSelectedId: (id: string | null) => void
 }
 
 function HotkeyDetails(props: {
   registration: HotkeyChordRegistrationView
   getTargetDescription: (t: Target) => string
+  setSelectedId: (id: string | null) => void
   styles: ReturnType<typeof useStyles>
 }) {
   const state = useHotkeysDevtoolsState()
@@ -204,6 +255,7 @@ function HotkeyDetails(props: {
         <div class={styles().infoGrid}>
           <div class={styles().infoLabel}>ID</div>
           <div class={styles().infoValueMono}>{reg().id}</div>
+          <StatusCells registration={reg()} styles={styles} />
           <div class={styles().infoLabel}>Matches</div>
           <div class={styles().infoValueMono}>{getBindingKind(reg())}</div>
           <div class={styles().infoLabel}>Raw</div>
@@ -213,6 +265,7 @@ function HotkeyDetails(props: {
             {props.getTargetDescription(reg().target)}
           </div>
         </div>
+        <SuspensionNote registration={reg()} styles={styles} />
       </div>
 
       <div class={styles().detailsGrid}>
@@ -405,6 +458,11 @@ function HotkeyDetails(props: {
 
         <IssuesSection hotkey={reg().hotkey} styles={styles} />
 
+        <RegistrationAppHotkeyConflicts
+          registration={reg()}
+          setSelectedId={props.setSelectedId}
+        />
+
         <Show when={allConflicts().length > 0}>
           <div class={styles().detailSection}>
             <div class={styles().detailSectionHeader}>
@@ -445,6 +503,7 @@ function SequenceDetails(props: {
   registration: HotkeySequenceRegistrationView
   state: ReturnType<typeof useHotkeysDevtoolsState>
   getTargetDescription: (t: Target) => string
+  setSelectedId: (id: string | null) => void
   styles: ReturnType<typeof useStyles>
 }) {
   const reg = () => props.registration
@@ -494,6 +553,7 @@ function SequenceDetails(props: {
         <div class={styles().infoGrid}>
           <div class={styles().infoLabel}>ID</div>
           <div class={styles().infoValueMono}>{liveReg().id}</div>
+          <StatusCells registration={liveReg()} styles={styles} />
           <div class={styles().infoLabel}>Matches</div>
           <div class={styles().infoValueMono}>{getBindingKind(liveReg())}</div>
           <div class={styles().infoLabel}>Raw</div>
@@ -526,6 +586,7 @@ function SequenceDetails(props: {
             {props.getTargetDescription(liveReg().target)}
           </div>
         </div>
+        <SuspensionNote registration={liveReg()} styles={styles} />
       </div>
 
       <div class={styles().detailsGrid}>
@@ -747,6 +808,11 @@ function SequenceDetails(props: {
 
         <IssuesSection hotkey={liveReg().hotkey} styles={styles} />
 
+        <RegistrationAppHotkeyConflicts
+          registration={liveReg()}
+          setSelectedId={props.setSelectedId}
+        />
+
         <Show when={allConflicts().length > 0}>
           <div class={styles().detailSection}>
             <div class={styles().detailSectionHeader}>
@@ -785,6 +851,7 @@ function SequenceDetails(props: {
 
 function AppHotkeyDetails(props: {
   item: AppHotkeyListItem
+  setSelectedId: (id: string | null) => void
   styles: ReturnType<typeof useStyles>
 }) {
   const styles = props.styles
@@ -849,6 +916,10 @@ function AppHotkeyDetails(props: {
         <Show when={shownHotkey(appHotkey().hotkey, platform())}>
           {(hotkey) => <IssuesSection hotkey={hotkey()} styles={styles} />}
         </Show>
+        <AppHotkeyConflictsSection
+          id={appHotkey().id}
+          setSelectedId={props.setSelectedId}
+        />
         <Show when={perPlatform()}>
           {(entries) => (
             <PlatformEntriesSection
@@ -922,18 +993,24 @@ export function DetailsPanel(props: DetailsPanelProps) {
           key === 'layout' ? (
             <KeyboardLayoutDetails />
           ) : key.startsWith('app:') ? (
-            <AppHotkeyDetails item={appHotkeyItem()!} styles={styles} />
+            <AppHotkeyDetails
+              item={appHotkeyItem()!}
+              setSelectedId={props.setSelectedId}
+              styles={styles}
+            />
           ) : key.startsWith('sequence:') ? (
             <SequenceDetails
               registration={registration() as HotkeySequenceRegistrationView}
               state={state}
               getTargetDescription={getTargetSelector}
+              setSelectedId={props.setSelectedId}
               styles={styles}
             />
           ) : (
             <HotkeyDetails
               registration={registration() as HotkeyChordRegistrationView}
               getTargetDescription={getTargetSelector}
+              setSelectedId={props.setSelectedId}
               styles={styles}
             />
           )
