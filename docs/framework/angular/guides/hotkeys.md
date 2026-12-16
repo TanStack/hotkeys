@@ -448,6 +448,27 @@ Every resolved alternate is active alongside the primary hotkey and shares its o
 
 In UI labels, `injectFormatForDisplay` shows the primary hotkey by default, or all of them when you pass `alternatesSeparator` (such as `' or '`), while `injectFormatForAria` lists every chord. Each registered hotkey appears as its own row in devtools, with alternates badged. To inspect the resolved list in code, call `resolveHotkeys(hotkey, platform)` or `resolveHotkeyAlternates(hotkey, platform)`.
 
+### Define a hotkey once with `hotkey`
+
+To use one hotkey in several places, such as a registration, a label, and a test, define it once with `hotkey`. It checks the hotkey the way `injectHotkey` checks its hotkey, and returns it unchanged. The constant keeps its literal type, so you don't need `as const satisfies PlatformHotkeys`:
+
+```ts
+import { formatForDisplay, hotkey, injectHotkey } from '@tanstack/angular-hotkeys'
+
+export const SEARCH_HOTKEY = hotkey({
+  default: 'Mod+K',
+  alternates: ['/', { default: null, mac: 'Mod+Shift+F' }],
+})
+
+// In a component
+injectHotkey(SEARCH_HOTKEY, () => this.openSearch())
+
+// In a test
+expect(formatForDisplay(SEARCH_HOTKEY, { platform: 'mac' })).toBe('⌘ K')
+```
+
+A misspelled platform or modifier, an unknown key, and Shift with a symbol in a chord string, such as `Shift+/` for `?`, are type errors where you define the hotkey. `hotkey` doesn't accept `null`, `undefined`, or an app hotkey. To check a whole `injectHotkeys` entry with its callback and options, use [`defineHotkey`](#strict-typing-and-reusable-definitions-with-definehotkey). To declare hotkeys that users can rebind, use [`defineAppHotkeys`](./app-hotkeys).
+
 ## Handle duplicate hotkeys
 
 Registering the same canonical binding on the same target, scope, and `eventType` logs a console warning in development and runs both callbacks (`Mod+S` and `Meta+S` are identical on macOS). Change this with `conflictBehavior`:

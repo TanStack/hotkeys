@@ -218,6 +218,7 @@ title: "@tanstack/hotkeys"
 - [getKeyboardLayoutStore](functions/getKeyboardLayoutStore.md)
 - [getKeyStateTracker](functions/getKeyStateTracker.md)
 - [hasNonModifierKey](functions/hasNonModifierKey.md)
+- [hotkey](functions/hotkey.md)
 - [installAppHotkeysStore](functions/installAppHotkeysStore.md)
 - [isAppHotkey](functions/isAppHotkey.md)
 - [isCustomHotkey](functions/isCustomHotkey.md)

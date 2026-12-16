@@ -158,17 +158,20 @@ export function implementationMetrics(task, code, note = '') {
       for (const e of bindings.elements)
         api.set(e.name.text, e.propertyName?.text ?? e.name.text)
   }
+  // The library export a call refers to, through a named or namespace import.
+  function apiName(f) {
+    return ts.isIdentifier(f)
+      ? api.get(f.text)
+      : ts.isPropertyAccessExpression(f) &&
+          namespaces.has(f.expression.getText(source))
+        ? f.name.text
+        : undefined
+  }
   function visit(n) {
     if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.initializer)
       values.set(n.name.text, n.initializer)
     if (ts.isCallExpression(n)) {
-      const f = n.expression
-      const name = ts.isIdentifier(f)
-        ? api.get(f.text)
-        : ts.isPropertyAccessExpression(f) &&
-            namespaces.has(f.expression.getText(source))
-          ? f.name.text
-          : undefined
+      const name = apiName(n.expression)
       if (name) calls.add(name)
       if (name === 'useHotkeys' && n.arguments.length > 1) sharedOptions = true
       if (
@@ -176,18 +179,29 @@ export function implementationMetrics(task, code, note = '') {
         name === 'useHotkeys' ||
         name === 'defineHotkey'
       ) {
-        function binding(b) {
+        // `seen` stops a cycle, such as locals in two functions that name each other.
+        function binding(b, seen = new Set()) {
+          if (seen.has(b)) return
+          seen.add(b)
           if (ts.isIdentifier(b) && values.has(b.text)) b = values.get(b.text)
           if (ts.isAsExpression(b) || ts.isSatisfiesExpression(b))
             b = b.expression
+          // A hotkey constant from `hotkey(...)`, or an entry from `defineHotkey(...)`
+          if (
+            ts.isCallExpression(b) &&
+            ['hotkey', 'defineHotkey'].includes(apiName(b.expression)) &&
+            b.arguments.length > 0
+          )
+            return binding(b.arguments[0], seen)
           if (ts.isArrayLiteralExpression(b)) {
-            for (const el of b.elements) binding(el)
+            for (const el of b.elements) binding(el, seen)
           }
           if (!ts.isObjectLiteralExpression(b)) return
           for (const prop of b.properties) {
             const key = prop.name?.getText(source).replace(/['"]/g, '')
             properties.add(key)
-            if (key === 'hotkey' && prop.initializer) binding(prop.initializer)
+            if (key === 'hotkey' && prop.initializer)
+              binding(prop.initializer, seen)
             if (key === 'key' || key === 'code') objectBinding = true
           }
         }

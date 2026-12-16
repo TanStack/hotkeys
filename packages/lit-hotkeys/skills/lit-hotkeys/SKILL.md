@@ -34,7 +34,7 @@ Find the public export in `node_modules/@tanstack/lit-hotkeys/dist/index.d.ts`. 
 
 Lit has no provider component. Every controller registers itself on `host` and exposes `dispose()`.
 
-- **Registration:** `@hotkey(hotkey, options?)` (static class-level options), `new HotkeyController(host, hotkey, callback, options?)` (reactive options function).
+- **Registration:** `@hotkey(hotkey, options?)` (static class-level options), `new HotkeyController(host, hotkey, callback, options?)` (reactive options function). `hotkey` from this package is the decorator, not the core `hotkey(...)` constant helper.
 - **Scopes & app startup:** `getHotkeyManager().activateScope(scope, options?)` (returns release function), `provideAppHotkeys(appHotkeys, options?)` (call once at startup).
 - **Labels:** `FormatForDisplayController` (`.format`), `FormatForAriaController`.
 - **App catalog & recording:** `AppHotkeysController` (`appHotkeys`, `list`, `customHotkeys`, `setCustomHotkey`, `resetCustomHotkey`, `findConflicts`), `HotkeyRecorderController`.
