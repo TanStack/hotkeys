@@ -12,7 +12,7 @@ metadata:
   type: framework
   framework: octane
   library: '@tanstack/octane-hotkeys'
-  library_version: '0.25.0'
+  library_version: '0.27.0'
 sources:
   - src/useHotkey.ts
   - src/useHotkeys.ts

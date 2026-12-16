@@ -12,7 +12,7 @@ metadata:
   type: framework
   framework: ember
   library: '@tanstack/ember-hotkeys'
-  library_version: '0.24.0'
+  library_version: '0.25.0'
 sources:
   - src/useHotkey.ts
   - src/useHotkeys.ts

@@ -1,6 +1,6 @@
 library:
   name: '@tanstack/hotkeys'
-  version: 0.46.0
+  version: 0.50.0
   repository: https://github.com/TanStack/hotkeys
   description: Type-safe keyboard shortcuts with a framework-agnostic core and
     adapters for React, Preact, Solid, Vue, Svelte, Angular, Lit, Alpine, Ember,
