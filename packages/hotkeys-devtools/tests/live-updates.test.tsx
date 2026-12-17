@@ -7,7 +7,7 @@ import {
   publishAppHotkeysStore,
 } from '@tanstack/hotkeys'
 import { withKeyLocks } from '@tanstack/hotkeys-test-utils'
-import { flush } from 'solid-js'
+import { flush, onCleanup } from 'solid-js'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
   HotkeysContextProvider,
@@ -107,5 +107,64 @@ describe('devtools live updates', () => {
     unpublish()
     flush()
     expect(state.appHotkeys()).toEqual([])
+  })
+
+  // A Solid app may write these stores from a component body. The panel's
+  // subscriptions must not turn that write into a Solid error.
+  it('follows hotkeys, scopes, and app hotkeys that a component body writes', () => {
+    const manager = HotkeyManager.getInstance()
+    KeyStateTracker.getInstance()
+    const state = mountState()
+
+    const disposeApp = render(() => {
+      const handle = manager.register('Mod+K', () => {})
+      const release = manager.activateScope('dialog')
+      const unpublish = publishAppHotkeysStore(
+        new AppHotkeysStore(
+          defineAppHotkeys({
+            'doc.save': { hotkey: 'Mod+S', meta: { name: 'Save' } },
+          }),
+        ),
+      )
+      onCleanup(() => {
+        handle.unregister()
+        release()
+        unpublish()
+      })
+      return null
+    }, document.createElement('div'))
+    flush()
+    expect(state.registrations().map((r) => r.hotkey)).toEqual(['Mod+K'])
+    expect(state.scopes().active).toContain('dialog')
+    expect(state.appHotkeys()).toHaveLength(1)
+
+    disposeApp()
+    flush()
+    expect(state.registrations()).toEqual([])
+    expect(state.scopes().active).not.toContain('dialog')
+    expect(state.appHotkeys()).toEqual([])
+  })
+
+  it('follows a custom hotkey that a component body sets', () => {
+    HotkeyManager.getInstance()
+    KeyStateTracker.getInstance()
+    const store = new AppHotkeysStore(
+      defineAppHotkeys({
+        'doc.save': { hotkey: 'Mod+S', meta: { name: 'Save' } },
+      }),
+    )
+    const unpublish = publishAppHotkeysStore(store)
+    const state = mountState()
+    expect(state.appHotkeys()[0]!.isCustom).toBe(false)
+
+    const disposeApp = render(() => {
+      store.setCustomHotkey('doc.save', 'Mod+Shift+S')
+      return null
+    }, document.createElement('div'))
+    flush()
+    expect(state.appHotkeys()[0]!.isCustom).toBe(true)
+
+    disposeApp()
+    unpublish()
   })
 })

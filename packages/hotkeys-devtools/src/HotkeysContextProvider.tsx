@@ -95,15 +95,24 @@ export function HotkeysContextProvider(props: { children: any }) {
   const manager = HotkeyManager.getInstance()
   const tracker = KeyStateTracker.getInstance()
 
-  // Create local signals that will be updated by subscriptions
+  // Create local signals that will be updated by subscriptions. The stores
+  // notify synchronously, so a Solid app that writes one from a component
+  // body or memo runs these setters there. `ownedWrite` lets them mirror that
+  // write instead of throwing in the app's code.
   const [registrations, setRegistrations] = createSignal(
     readRegistrations(manager),
+    { ownedWrite: true },
   )
   const [appHotkeysStore, setAppHotkeysStore] =
-    createSignal<AppHotkeysStore | null>(manager.appHotkeys.state)
-  const [appHotkeysVersion, setAppHotkeysVersion] = createSignal(0)
+    createSignal<AppHotkeysStore | null>(manager.appHotkeys.state, {
+      ownedWrite: true,
+    })
+  const [appHotkeysVersion, setAppHotkeysVersion] = createSignal(0, {
+    ownedWrite: true,
+  })
   const [scopes, setScopes] = createSignal<HotkeyScopesState>(
     manager.scopes.state,
+    { ownedWrite: true },
   )
   const [heldKeys, setHeldKeys] = createSignal<Array<string>>(
     tracker.store.state.heldKeys,
