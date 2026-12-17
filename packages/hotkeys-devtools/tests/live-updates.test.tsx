@@ -109,7 +109,9 @@ describe('devtools live updates', () => {
     expect(state.appHotkeys()).toEqual([])
   })
 
-  it('follows hotkeys, scopes, and app hotkeys that an unmounting component releases', () => {
+  // A Solid app may write these stores from a component body. The panel's
+  // subscriptions must not turn that write into a Solid error.
+  it('follows hotkeys, scopes, and app hotkeys that a component body writes', () => {
     const manager = HotkeyManager.getInstance()
     KeyStateTracker.getInstance()
     const state = mountState()
@@ -141,5 +143,28 @@ describe('devtools live updates', () => {
     expect(state.registrations()).toEqual([])
     expect(state.scopes().active).not.toContain('dialog')
     expect(state.appHotkeys()).toEqual([])
+  })
+
+  it('follows a custom hotkey that a component body sets', () => {
+    HotkeyManager.getInstance()
+    KeyStateTracker.getInstance()
+    const store = new AppHotkeysStore(
+      defineAppHotkeys({
+        'doc.save': { hotkey: 'Mod+S', meta: { name: 'Save' } },
+      }),
+    )
+    const unpublish = publishAppHotkeysStore(store)
+    const state = mountState()
+    expect(state.appHotkeys()[0]!.isCustom).toBe(false)
+
+    const disposeApp = render(() => {
+      store.setCustomHotkey('doc.save', 'Mod+Shift+S')
+      return null
+    }, document.createElement('div'))
+    flush()
+    expect(state.appHotkeys()[0]!.isCustom).toBe(true)
+
+    disposeApp()
+    unpublish()
   })
 })
