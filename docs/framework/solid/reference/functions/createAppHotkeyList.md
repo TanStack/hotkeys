@@ -9,7 +9,7 @@ title: createAppHotkeyList
 function createAppHotkeyList(): () => RegisteredAppHotkeyListItem[];
 ```
 
-Defined in: [appHotkeys.ts:51](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/appHotkeys.ts#L51)
+Defined in: [appHotkeys.ts:53](https://github.com/TanStack/hotkeys/blob/main/packages/solid-hotkeys/src/appHotkeys.ts#L53)
 
 Lists the catalog in object key order, with array index IDs first in ascending order.
 Call the accessor to read rows with

@@ -158,6 +158,28 @@ describe('app hotkeys', () => {
     expect(document.activeElement).toBe(save)
   })
 
+  it.each([
+    ['useAppHotkeys', () => useAppHotkeys()],
+    ['createAppHotkeyList', () => createAppHotkeyList()],
+    ['useCustomHotkeys', () => useCustomHotkeys()],
+  ])('%s reports no strict read in a component body', (_name, use) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    function Settings() {
+      use()
+      return null
+    }
+    render(() => (
+      <HotkeysProvider appHotkeys={appHotkeys}>
+        <Settings />
+      </HotkeysProvider>
+    ))
+    const strictReads = warn.mock.calls.filter(([message]) =>
+      String(message).includes('STRICT_READ_UNTRACKED'),
+    )
+    warn.mockRestore()
+    expect(strictReads).toEqual([])
+  })
+
   it('throws without app hotkeys', () => {
     expect(() =>
       render(() => {
