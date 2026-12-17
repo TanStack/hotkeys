@@ -3,7 +3,7 @@ import { setAppHotkeysStoreFactory } from './_app-hotkeys-factory'
 import { chordHasKey, hotkeySteps } from './_chord'
 import { GLOBAL_SCOPE } from './_constants'
 import { canWarn } from './_dev'
-import { ownValue } from './_keys'
+import { hasOwn, ownValue } from './_keys'
 import { stepsOverlap } from './_steps'
 import { createStore } from './_store'
 import { HOTKEY_PLATFORMS } from './constants'
@@ -614,7 +614,7 @@ function sanitizeCustomHotkeys<T extends AppHotkeys>(
   for (const [id, value] of Object.entries(saved)) {
     if (value === undefined) continue
     // Own ids only: saved data can hold names such as toString or __proto__
-    if (!Object.hasOwn(appHotkeys, id)) continue
+    if (!hasOwn(appHotkeys, id)) continue
     const hotkey = parseCustomHotkey(value)
     if (hotkey !== undefined) result[id] = hotkey
   }
@@ -639,7 +639,7 @@ function sameSavedValue(left: unknown, right: unknown): boolean {
     keys.length === Object.keys(right).length &&
     keys.every(
       (key) =>
-        Object.hasOwn(right, key) &&
+        hasOwn(right, key) &&
         sameSavedValue(
           (left as Record<string, unknown>)[key],
           (right as Record<string, unknown>)[key],

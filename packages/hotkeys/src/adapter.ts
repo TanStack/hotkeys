@@ -18,6 +18,7 @@ import {
   toHotkeyRegistrationView,
 } from '@tanstack/hotkeys'
 import { targetHasFocus } from './_event-target'
+import { hasOwn } from './_keys'
 import { definedOptions } from './_registration'
 // Stateless apart from a once-only dev warning, so a copy per entry is fine.
 import { warnServerPlatform } from './_server'
@@ -454,7 +455,7 @@ export function prepareHotkeyDefinitions<TTarget>(
     return {
       hotkey,
       callback: definition.callback,
-      options: layers.some((layer) => layer && Object.hasOwn(layer, 'target'))
+      options: layers.some((layer) => layer && hasOwn(layer, 'target'))
         ? { ...merged, target: resolved ?? null }
         : merged,
     } as HotkeyDefinition

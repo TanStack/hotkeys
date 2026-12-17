@@ -17,7 +17,7 @@ export function hotkeyFromModifiers(
   const steps: Array<string> = []
   let step = ''
   for (const part of modifiers) {
-    if (Object.hasOwn(MODIFIER_ALIASES, part)) {
+    if (Object.prototype.hasOwnProperty.call(MODIFIER_ALIASES, part)) {
       step += `${MODIFIER_ALIASES[part]}+`
     } else {
       // One character goes through core, which keeps `ı` and `ß` as written.

@@ -1,7 +1,7 @@
 import { NON_TYPING_KEY, NUMPAD_KEY_VALUES } from './_constants'
 import { canWarn } from './_dev'
 import { codeToLogicalKey, isTypedText } from './_keyboard-event'
-import { ownValue } from './_keys'
+import { hasOwn, ownValue } from './_keys'
 import type { ConflictBehavior, ParsedHotkeyChord } from './hotkey.types'
 
 /**
@@ -134,7 +134,7 @@ function recordsEqual(
     keys.length === Object.keys(b).length &&
     keys.every(
       (key) =>
-        Object.hasOwn(b, key) &&
+        hasOwn(b, key) &&
         equal(
           key,
           (a as Record<string, unknown>)[key],

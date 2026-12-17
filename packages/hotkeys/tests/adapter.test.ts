@@ -243,6 +243,7 @@ describe('adapter entry', () => {
     expect(relative.sort()).toEqual([
       './_event-target',
       './_getter',
+      './_keys',
       './_registration',
       './_registration',
       './_server',
