@@ -13536,27 +13536,27 @@
       ]
     },
     "source:docs/framework/solid/reference/functions/useCustomHotkeys.md": {
-      "fingerprint": "cc1cd4baaeb6538cde8fedccde94b29fc51e5f19a11ec932ab521dfa334e7fa4",
+      "fingerprint": "b1696a00882d7a4085ad57cf7853269a8e94b6509389afd9f5ffb2942cf690dc",
       "snapshot": {
-        "docs/framework/solid/reference/functions/useCustomHotkeys.md": "97a48895c82d0849474e6293f6be896c8e2c858e36e7c6c98d0e5ee7171f8a69"
+        "docs/framework/solid/reference/functions/useCustomHotkeys.md": "d43a1944872b2922032919af05be16528d6d042739ac60574f2457f37fbd39f4"
       },
-      "head": "6c1c34bbeb686aaf37a0af650e04a205cc3ea60a",
+      "head": "7a003624da16df112426f191e18371671facbdee",
       "outcome": "no-change",
-      "reason": "Generated reference docs: autofix updated source line links after the appHotkeys.ts edit. No API or guidance change",
+      "reason": "Generated reference docs: autofix moved source line links after the appHotkeys.ts edit. No API or guidance change",
       "evidence": [
-        "Changed: docs/framework/solid/reference/functions/useCustomHotkeys.md at 6c1c34bbeb686aaf37a0af650e04a205cc3ea60a"
+        "Changed: docs/framework/solid/reference/functions/useCustomHotkeys.md at 7a003624da16df112426f191e18371671facbdee"
       ]
     },
     "source:docs/framework/solid/reference/interfaces/UseCustomHotkeysResult.md": {
-      "fingerprint": "c7fb8594e737b635873bdefcfeec177e93baad40398f45a4d4af4cd2442a2a0d",
+      "fingerprint": "43456880693befcca62f6267d222875e1b1a93884744257aa40c06ed8ae2a81f",
       "snapshot": {
-        "docs/framework/solid/reference/interfaces/UseCustomHotkeysResult.md": "49a9ceb9cb59922d9c6ffeca5afd0fd8e77cf7c32de3451f1cec5899341ee768"
+        "docs/framework/solid/reference/interfaces/UseCustomHotkeysResult.md": "4428eed430cb8b79936c747cfc18879c601dfc388b624ea2651eca64e55e66b8"
       },
-      "head": "6c1c34bbeb686aaf37a0af650e04a205cc3ea60a",
+      "head": "7a003624da16df112426f191e18371671facbdee",
       "outcome": "no-change",
-      "reason": "Generated reference docs: autofix updated source line links after the appHotkeys.ts edit. No API or guidance change",
+      "reason": "Generated reference docs: autofix moved source line links after the appHotkeys.ts edit. No API or guidance change",
       "evidence": [
-        "Changed: docs/framework/solid/reference/interfaces/UseCustomHotkeysResult.md at 6c1c34bbeb686aaf37a0af650e04a205cc3ea60a"
+        "Changed: docs/framework/solid/reference/interfaces/UseCustomHotkeysResult.md at 7a003624da16df112426f191e18371671facbdee"
       ]
     },
     "source:docs/framework/solid/reference/type-aliases/CreateAppHotkeyOptions.md": {
