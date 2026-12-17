@@ -69,7 +69,7 @@
       ]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "7246e74bbad9fa84ae963311e202c0767c90f0b253d7147b3e2d6de4bfa53438",
+      "fingerprint": "45823ca7456c3e51b3d78dbc4a6b19e5c36294563c9edd3a6d31813cfeea7561",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "32b98baeede12a986908af65ef7a985f0270dff44e79e3b4700d668291274900",
@@ -77,7 +77,7 @@
         "docs/framework/react/guides/custom-hotkeys.md": "9c2a2cd0b3eea9cafaa3dc5672b59638039d342e8ad5b753b7fe2953723c953f",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "b1bf6cf6a5de3bfeaf46878b87a743eb65397cc4909112ca99601cdd1d63244c",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "a37ac35af4e44ba0fd3a5cfdd9fc70d94026c499b29b0876a14c95fbc4b85736",
-        "packages/hotkeys/src/app-hotkeys.ts": "105adeffa1e8273269d29fbd6a97f2a57b0d105e80a7e3dc3a4765edff234139",
+        "packages/hotkeys/src/app-hotkeys.ts": "296a280d6169e518f00c227c2fa9e0dd5b7494ffdf251e1d018304464b2b08eb",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
         "packages/hotkeys/src/hotkey-recorder.ts": "aea5323280962092e3c1b40a3c92ef1ccf2035a87cf36a9299bdd25924e7d9c3",
         "packages/react-hotkeys/tests/skills/shortcut-settings/fixture.tsx": "ecc6155241ebccca4ef4cd76e8925b3abeec73e9d88e6906bdf70e4c604788aa",
@@ -89,11 +89,11 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "9f9419ab2f443bdd5365bf168413074d5b4f44f41c759c8b6e9437f5aef75bc6"
       },
-      "head": "311dd91583c3358a7de94e2370f3881312ee16eb",
-      "outcome": "updated",
-      "reason": "Set library_version to 1.0.0 for the first 1.0 release",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "outcome": "no-change",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "Changed: packages/hotkeys/skills/app-hotkeys/SKILL.md at 311dd91583c3358a7de94e2370f3881312ee16eb"
+        "Changed: packages/hotkeys/src/app-hotkeys.ts at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
@@ -225,22 +225,22 @@
       ]
     },
     "skill:packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": {
-      "fingerprint": "1fbd83f86bc8fb406a82b8e9b8fb36dfffdd83270b18a7600169e08437d031ab",
+      "fingerprint": "01a98f53e5d5af6ae64ecd31f8a1ca6e9191ae78e7e634fee42a95bf00041220",
       "snapshot": {
         "docs/framework/solid/guides/hotkeys-provider-and-scopes.md": "7e7b8544534afc5614124cb181814c6b37a139250f290227a1a960855f5a12b7",
         "docs/framework/solid/quick-start.md": "9cf9315e9d3e73bc4703840c714d8c450bdeaf1ec115f9ef7c79ae28fca5cf6a",
         "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "4fdeee0b113c1ff72c9c41a13f6336b1cfd93849ff183d1205ed78fc86642748",
         "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "1a6f547b60cd90eef539876366ff17fca80aa8da03e2f510b4c5a8baf69e783b",
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "b16aeb3268367f94619dbbf72f76f4cf34b17e3e7534336f50e03016117e66f8",
-        "packages/solid-hotkeys/src/appHotkeys.ts": "19ae41bc1739daf8dfa5dbe8a61d465b16540d13043a139edcc22aa62bdea2e4",
+        "packages/solid-hotkeys/src/appHotkeys.ts": "801c663f70144e68b571812557b20aa538e9db860aaf43285f15d1d426b1134e",
         "packages/solid-hotkeys/src/createHotkey.ts": "5f2915b6fa0780e0698bcd88be8971e1373ae9b5062ffae037b61567711d0941",
         "packages/solid-hotkeys/src/createHotkeys.ts": "6caeb2c97fdbd9efd7660141ef4a3f2385f561ac461a2fc7dce7e5e473621262"
       },
-      "head": "bdc024dac2a0d8921bb5be8b2d540a3bd9b61898",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
       "outcome": "no-change",
-      "reason": "Internal fix: the provider check reads the app hotkeys store untracked, so Solid's dev build no longer warns. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "Changed: packages/solid-hotkeys/src/appHotkeys.ts at bdc024dac2a0d8921bb5be8b2d540a3bd9b61898"
+        "Changed: packages/solid-hotkeys/src/appHotkeys.ts at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "skill:packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": {
@@ -286,7 +286,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "0f5bc8f63613dbde053fcf2927f117b0927837292d640c07cb935cd68cf03b04",
+      "fingerprint": "9e3dcd99c89be26983c29b38ed3adce13d6565c914de39cb237d53cd78ad3e7d",
       "snapshot": {
         "_artifacts/domain_map.yaml": "855419387c5f7f9285b8a511d0f7b2df254433cdb5bb8b2cb71ea4bc3dc28d0b",
         "_artifacts/skill_spec.md": "9079bf3bdf06ac2f0d65d6c088605800f46dfd79983cbf3b2cae06f27d0ebad1",
@@ -356,7 +356,7 @@
         "packages/hotkeys/skills/hotkeys-core/references/inputs-and-browser-defaults.md": "35a72d72f60e51e68063d125f900210e4aa026f26770cc5a7fd1759b25b837eb",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "c9e98d42a659cd6f4dbf85512ceae4899b93ed9b1922143663d8cfe00fdf593d",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
-        "packages/hotkeys/src/app-hotkeys.ts": "105adeffa1e8273269d29fbd6a97f2a57b0d105e80a7e3dc3a4765edff234139",
+        "packages/hotkeys/src/app-hotkeys.ts": "296a280d6169e518f00c227c2fa9e0dd5b7494ffdf251e1d018304464b2b08eb",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
         "packages/hotkeys/src/hotkey-manager.ts": "ca9c601679f16643920b2d8361216c86c50e93ec4c51bfd33d86eb1f056f6b28",
         "packages/hotkeys/src/hotkey-recorder.ts": "aea5323280962092e3c1b40a3c92ef1ccf2035a87cf36a9299bdd25924e7d9c3",
@@ -406,7 +406,7 @@
         "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "4fdeee0b113c1ff72c9c41a13f6336b1cfd93849ff183d1205ed78fc86642748",
         "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "1a6f547b60cd90eef539876366ff17fca80aa8da03e2f510b4c5a8baf69e783b",
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "b16aeb3268367f94619dbbf72f76f4cf34b17e3e7534336f50e03016117e66f8",
-        "packages/solid-hotkeys/src/appHotkeys.ts": "19ae41bc1739daf8dfa5dbe8a61d465b16540d13043a139edcc22aa62bdea2e4",
+        "packages/solid-hotkeys/src/appHotkeys.ts": "801c663f70144e68b571812557b20aa538e9db860aaf43285f15d1d426b1134e",
         "packages/solid-hotkeys/src/createHotkey.ts": "5f2915b6fa0780e0698bcd88be8971e1373ae9b5062ffae037b61567711d0941",
         "packages/solid-hotkeys/src/createHotkeys.ts": "6caeb2c97fdbd9efd7660141ef4a3f2385f561ac461a2fc7dce7e5e473621262",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "6efced203bd71891c819ebae16a78e3607a6f771ffde9b70b5dce5dbb6db9400",
@@ -426,11 +426,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
         "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "bdc024dac2a0d8921bb5be8b2d540a3bd9b61898",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
       "outcome": "no-change",
-      "reason": "Internal fix: the provider check reads the app hotkeys store untracked, so Solid's dev build no longer warns. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "Changed: packages/solid-hotkeys/src/appHotkeys.ts at bdc024dac2a0d8921bb5be8b2d540a3bd9b61898"
+        "Changed: packages/hotkeys/src/app-hotkeys.ts, packages/solid-hotkeys/src/appHotkeys.ts at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -2572,19 +2572,15 @@
       ]
     },
     "source:docs/reference/classes/AppHotkeysStore.md": {
-      "fingerprint": "448f2ba011e3c92f508a775241a6451f9539803d28521ed45daf94ea130c4748",
+      "fingerprint": "e4f1dc9bfe08c52dd0dc79098c5c998c9b3b47c2a4626228dde36cb24a4807e1",
       "snapshot": {
-        "docs/reference/classes/AppHotkeysStore.md": "392283e0460e41018dd9b30ad1a09514a2681e77219f990d91919aa07cd8bd15"
+        "docs/reference/classes/AppHotkeysStore.md": "66de63a797039f13d21789fed8c0e7f003c389ad84e26e98fcbfdd6f04f22101"
       },
-      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
       "outcome": "no-change",
-      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "docs/reference/classes/AppHotkeysStore.md",
-        "packages/hotkeys/src/app-hotkeys.ts",
-        "packages/hotkeys/src/key-state-tracker.ts",
-        "packages/hotkeys/src/hotkey-manager.ts",
-        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
+        "Changed: docs/reference/classes/AppHotkeysStore.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "source:docs/reference/functions/defineAppHotkeys.md": {
@@ -2600,15 +2596,15 @@
       ]
     },
     "source:docs/reference/functions/getAppHotkeyRegistrationOptions.md": {
-      "fingerprint": "89b6215530dfe0c22c0d1a6bd0bed891d368e29eae64e8a6ec98f02e1cc898e0",
+      "fingerprint": "4b53c9a75a20ff312002c721420701488144d93f99cbb0698df19063ae9f65b2",
       "snapshot": {
-        "docs/reference/functions/getAppHotkeyRegistrationOptions.md": "c9f3abcd6440c7452f52e4372ba2ac11c925af0f7fe519e2be2fbe321c0e5814"
+        "docs/reference/functions/getAppHotkeyRegistrationOptions.md": "10a626bb98c3868f5750eb2d82b609cd59f7569150e771897ef084fff2be2f21"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/functions/getAppHotkeyRegistrationOptions.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "source:docs/reference/functions/isAppHotkey.md": {
@@ -2636,39 +2632,39 @@
       ]
     },
     "source:docs/reference/functions/provideAppHotkeys.md": {
-      "fingerprint": "46efd6302754ebc8e67595d920c3f995880a25dee4880cd66a6572c0712819d7",
+      "fingerprint": "af4a169f2c670fef57298e8f6ef0780e9138a766c6a8b8516e9fa774baa29cdd",
       "snapshot": {
-        "docs/reference/functions/provideAppHotkeys.md": "53b8af6b1a3acf9be5d583eeafd34e90306210c626c71d54f4bb4ff3b1195375"
+        "docs/reference/functions/provideAppHotkeys.md": "0de6f615af08c6dd58263def29f888601c15cfd8a1138bffed9b343ac66cdf6f"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/functions/provideAppHotkeys.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "source:docs/reference/functions/publishAppHotkeysStore.md": {
-      "fingerprint": "ff4bc0afdff9a98893000118cbe9668a3a365a7256b76cfd991bea7dd754fd3e",
+      "fingerprint": "53a01ab2d3878507a145459dad994ead47647a013ba9fa337d5ae4d6d52fc3bf",
       "snapshot": {
-        "docs/reference/functions/publishAppHotkeysStore.md": "420860d9ea6f48adfc1db1bb3b4764e5d7b4c3e1c5579922ff2a77de6f5d1d61"
+        "docs/reference/functions/publishAppHotkeysStore.md": "e8adb793ba4d7c6cfafe36d7d43c51158e62a77c86bec614dfde201333857d45"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/functions/publishAppHotkeysStore.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "source:docs/reference/functions/resolveAppHotkey.md": {
-      "fingerprint": "0d2dc406898168f1451fdedc0b1bed63783d326b6ed53f4575d1724ee1d20f0f",
+      "fingerprint": "dab5be978fdb2c679b0540c70e4a7cd0bdc90ab3a0dd68efae560bd88d718ed7",
       "snapshot": {
-        "docs/reference/functions/resolveAppHotkey.md": "8599a44354ea0272f2443a0d0b90b08ee4e9236019314baca2eef9ea0413ab4b"
+        "docs/reference/functions/resolveAppHotkey.md": "0faaf08f0cbc841d467a1aaa769207694fa66492ceacdf8dbb6f28ffc927c2de"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/functions/resolveAppHotkey.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "source:docs/reference/interfaces/AppHotkey.md": {
@@ -2696,39 +2692,39 @@
       ]
     },
     "source:docs/reference/interfaces/AppHotkeyListItem.md": {
-      "fingerprint": "d752cf7731c7f257fcc3125762af95d9c2bdcd1cf3816ebaf3397efe4d2477ee",
+      "fingerprint": "d61caa9a2b60fcf57ad35bf2114f78c7bc8b80e49648c18ac4496f241633afa6",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeyListItem.md": "0bf8231999d0fa69f0e070325d300871ccb44ef698cb5aa33169998036b5c722"
+        "docs/reference/interfaces/AppHotkeyListItem.md": "2fb10d5aaaba1bffaf019184eb451996171f755966c79c701605ed75b428a11e"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/interfaces/AppHotkeyListItem.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "source:docs/reference/interfaces/AppHotkeysState.md": {
-      "fingerprint": "2d6407972dd7c3d709e973b513d1acd2fd9908e8198ce8e62dc08c71608726cb",
+      "fingerprint": "99315053df1ed19fc86880f20e094492d98207a96714cf17b573d240edbba87c",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeysState.md": "2384e06adb2c0579a6bb7e5697e2a78aaa239e805be6800644d6f216bc5f5824"
+        "docs/reference/interfaces/AppHotkeysState.md": "58c05e1708dbdb6638d10ab806425fb8a0c7e72c5b932034c8c005247bdbc3f5"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/interfaces/AppHotkeysState.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "source:docs/reference/interfaces/AppHotkeysStoreOptions.md": {
-      "fingerprint": "70f188b6ab6aa98bfde9ea81b11edb2a66e98d1b567bde674271a74443d0f082",
+      "fingerprint": "41d43b1ac3e19416349369b26fdfc0a35384b26359544286d6d602cf55a2868e",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeysStoreOptions.md": "92b8b452b0642d785b7b786fbe0f144c1649bbe44b67d58a62f7f6c2dcea1e6b"
+        "docs/reference/interfaces/AppHotkeysStoreOptions.md": "55bdd3e2bba28e466fdd2a8208aa44278e63faa23800140b6e8d18a4b30c51a8"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/interfaces/AppHotkeysStoreOptions.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "source:docs/reference/interfaces/Register.md": {
@@ -2802,15 +2798,15 @@
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeyStatus.md": {
-      "fingerprint": "d27abedfe68d220eaa822d5a6da7e13659ff0447f424bc472ff1d4162e240210",
+      "fingerprint": "ee489020f697cdba170f3f8bf2bdb109edec15a99a8da5f54d879b4c6b222f0f",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyStatus.md": "d1b2726dde843b31ab062e31815b8717d79e714157e2d2c549732a11a84f24b1"
+        "docs/reference/type-aliases/AppHotkeyStatus.md": "faae5e6a983fc959b0235561b35c9c9ff40e2f30294c8da5918e8ae94e4fdf6d"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/type-aliases/AppHotkeyStatus.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeys.md": {
@@ -7791,16 +7787,15 @@
       "evidence": ["Changed files: packages/hotkeys/src/hint.ts"]
     },
     "source:packages/hotkeys/tests/app-hotkeys.test.ts": {
-      "fingerprint": "bb754db592e285a7fcf3d3de9244159af4423303d7cf81712f2449a34d541ea6",
+      "fingerprint": "9bf981d7c0f81af8b54a06071928481c644bd5a5f427a324d967719a36860263",
       "snapshot": {
-        "packages/hotkeys/tests/app-hotkeys.test.ts": "3f426689a40247f66a8f88549895ec3f92d0ec7da02969cfbe31ad57ed3c53e9"
+        "packages/hotkeys/tests/app-hotkeys.test.ts": "5261b5f596e0332b38adae77f9f9be5f28ce4148786669b0e449b9d775e084f5"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
-      "outcome": "out-of-scope",
-      "reason": "Examples and tests for hints and the app-wide settings. No skill describes them.",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "outcome": "no-change",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "packages/hotkeys/tests/app-hotkeys.test.ts",
-        "pnpm test:e2e:examples passed 3076 tests and pnpm test:ci passed."
+        "Changed: packages/hotkeys/tests/app-hotkeys.test.ts at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "source:packages/hotkeys/tests/unset-values.test.ts": {
@@ -7856,15 +7851,15 @@
       ]
     },
     "source:packages/solid-hotkeys/tests/appHotkeys.test.tsx": {
-      "fingerprint": "05de6ae5e0e10ee62b6095c64816adbe4efbc0eff89a97419f5e089925e6a7bf",
+      "fingerprint": "a5035b282f66a837f3a88f639e29bde097e6034b5f47893e42f052c11c034c08",
       "snapshot": {
-        "packages/solid-hotkeys/tests/appHotkeys.test.tsx": "61143212940f196393a516cd2c692fc9c60cc213e51b99c9b741d1499b41b3de"
+        "packages/solid-hotkeys/tests/appHotkeys.test.tsx": "dd3fd1426a23a7681dde38a7640b0598b57ae3adf2c4d165afff879faf989824"
       },
-      "head": "bdc024dac2a0d8921bb5be8b2d540a3bd9b61898",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
       "outcome": "no-change",
-      "reason": "Internal fix: the provider check reads the app hotkeys store untracked, so Solid's dev build no longer warns. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "Changed: packages/solid-hotkeys/tests/appHotkeys.test.tsx at bdc024dac2a0d8921bb5be8b2d540a3bd9b61898"
+        "Changed: packages/solid-hotkeys/tests/appHotkeys.test.tsx at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "source:packages/solid-hotkeys/tests/unset-values.test.tsx": {
@@ -20727,15 +20722,15 @@
       ]
     },
     "source:docs/reference/interfaces/RecordedKeyPresses.md": {
-      "fingerprint": "6d7fa04d3f5e67edc72792b3805519a68e0d9f58a0260eef43cfecd63c4e5f11",
+      "fingerprint": "16e1faad803a1e393d2961e07f066fe069fc5bdd1f3651fbe562d806d85cb33f",
       "snapshot": {
-        "docs/reference/interfaces/RecordedKeyPresses.md": "a7f900d30e888e529dd11f57f3fb73afaabecb566e15dcea32c7e41601127cd7"
+        "docs/reference/interfaces/RecordedKeyPresses.md": "bb1005ff7d8d3a256431ac8be5256ff6d3658964029067794ae1ac0239ec8842"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/interfaces/RecordedKeyPresses.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "source:e2e/layouts/alt-graph.spec.ts": {
@@ -22156,15 +22151,15 @@
       ]
     },
     "source:docs/reference/interfaces/CustomHotkeyActions.md": {
-      "fingerprint": "c3df111d88ca451cadb7d867942dadb0712b39ba41dc750ac9c111b74c7340ed",
+      "fingerprint": "34123d0018ab139eb90db8da95000dbbbb2dc97a7b420fd27296ca441a558b60",
       "snapshot": {
-        "docs/reference/interfaces/CustomHotkeyActions.md": "8fcac6a973c5ac7e9ae564dac5ffcc869237ad9060fa57632b6cc407f6ef6a3f"
+        "docs/reference/interfaces/CustomHotkeyActions.md": "673a2a8215bd6466371187e88947627fe922869678327a83fd33e4ba5ae53d10"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/interfaces/CustomHotkeyActions.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "source:docs/reference/interfaces/HotkeyRecorderActions.md": {
@@ -22245,15 +22240,15 @@
       ]
     },
     "source:docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": {
-      "fingerprint": "03fd6d9fe59f817f1c0b3f76256a88012d2d43357de1028af7d163567dc82513",
+      "fingerprint": "e58be7d15dd4700e09172acbfd14212cdf48b5ff2e83c6afbea32474a6bc3296",
       "snapshot": {
-        "docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": "5907149d01c6a77c53f9514b3df75023b0eac3713f47a66fdee80c727344aba8"
+        "docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": "0242b6b885d76002c51ade365c1a25439b3b3d8890fd28169429733105db7dc8"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/type-aliases/RegisteredAppHotkeyListItem.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "source:docs/reference/type-aliases/ResolvableModifier.md": {
@@ -31702,51 +31697,51 @@
       ]
     },
     "source:docs/reference/functions/findAppHotkeyConflicts.md": {
-      "fingerprint": "4ba113855224aa7cc6ee44ef4dab2bcdceb0ea888830d2b2f0cfa9be8ff87e0d",
+      "fingerprint": "acdce1e8e9a510cead96cada9ba3566f0b9b5dd87516ff7d53958e5ac693d7f5",
       "snapshot": {
-        "docs/reference/functions/findAppHotkeyConflicts.md": "494eb0a735ea028a7436e27dccab6cbb3d30326f16e959597ec2709cd135f36e"
+        "docs/reference/functions/findAppHotkeyConflicts.md": "2008594b15d94f2e8b1dacd690acbd693d14b672ea05820955f7606e48d49781"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/functions/findAppHotkeyConflicts.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "source:docs/reference/interfaces/AppHotkeyConflict.md": {
-      "fingerprint": "6f991dc4717421d7b1a195b09d643020fdab835028755a6f32d357c1f9c37838",
+      "fingerprint": "1ed33e22c91fd4e8d082356e879de9c8af95954ececce4826d8afdf10629b2f9",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeyConflict.md": "e9f5afed2a5988ded43bcf9834eb282890c82614e0292c1dc349a9aed30e5b9d"
+        "docs/reference/interfaces/AppHotkeyConflict.md": "c3cf12ffdd3de73cdaa7202752f422f924c8fc1aede43915884d6b5f1c820918"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/interfaces/AppHotkeyConflict.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "source:docs/reference/interfaces/AppHotkeyConflictInput.md": {
-      "fingerprint": "adbf32b6bfdf10dc5b89a1956bcc910e234bc5c22664957d0127981dcb48fb91",
+      "fingerprint": "e8997a751aeaf413308416b5784fe6cd0ea5b2cfe017108c369cddb985ba6a09",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeyConflictInput.md": "ec12282127aac23668319837e14f2a0eb861550b48df65bf820c02517011f619"
+        "docs/reference/interfaces/AppHotkeyConflictInput.md": "138788df96726b87010a9e2b73ea5db6ee2e3c82ee0bf770eaa7328bd219762c"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/interfaces/AppHotkeyConflictInput.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "source:docs/reference/interfaces/FindAppHotkeyConflictsOptions.md": {
-      "fingerprint": "d8f5fe0419964e40f31269858e256cffdb0270cfb6769e04aaa3bf296dd9f7ac",
+      "fingerprint": "102bb4b1cf4305a1650be894a3fac3ecce6e61e6d90843d49ad97bd2aee86058",
       "snapshot": {
-        "docs/reference/interfaces/FindAppHotkeyConflictsOptions.md": "459de59cc9b309a90f695314cfd70c6582bda788d582629e037c5a73485d2d70"
+        "docs/reference/interfaces/FindAppHotkeyConflictsOptions.md": "8726d73e7c5f5bceb5aaf12e1b0a373cadbab59b81e4552311fb0526f4dd11db"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/interfaces/FindAppHotkeyConflictsOptions.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
       ]
     },
     "source:packages/hotkeys/tests/app-hotkey-conflicts.test.ts": {
