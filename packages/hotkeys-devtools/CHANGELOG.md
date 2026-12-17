@@ -1,5 +1,13 @@
 # @tanstack/hotkeys-devtools
 
+## 1.15.1
+
+### Patch Changes
+
+- [#380](https://github.com/TanStack/hotkeys/pull/380) [`4ea4c61`](https://github.com/TanStack/hotkeys/commit/4ea4c6104911452c9a44f544c92d60abda933031) - With the devtools panel open, a Solid app that registers a hotkey, activates a scope, publishes app hotkeys or sets a custom hotkey directly in a component body or memo no longer throws `REACTIVE_WRITE_IN_OWNED_SCOPE`. The panel mirrors those stores, and its mirror writes now opt in with Solid's `ownedWrite`.
+- Updated dependencies [[`5189365`](https://github.com/TanStack/hotkeys/commit/5189365206d20d83261ff48da7a3a0a9b5912b02)]:
+  - @tanstack/hotkeys@1.0.1
+
 ## 1.15.0
 
 ### Minor Changes

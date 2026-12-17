@@ -1,5 +1,11 @@
 # @tanstack/hotkeys
 
+## 1.0.1
+
+### Patch Changes
+
+- [#383](https://github.com/TanStack/hotkeys/pull/383) [`5189365`](https://github.com/TanStack/hotkeys/commit/5189365206d20d83261ff48da7a3a0a9b5912b02) - Rebinding one app hotkey no longer rebuilds the rows of the others. `createAppHotkeyList` in Solid keeps each unchanged row's object, so a `<For>` list of shortcuts keeps its DOM and the focused button stays focused. The store also keeps the object of a custom hotkey whose binding did not change.
+
 ## 1.0.0
 
 ### Major Changes

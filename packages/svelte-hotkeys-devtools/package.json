@@ -1,6 +1,6 @@
 {
   "name": "@tanstack/svelte-hotkeys-devtools",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Svelte devtools for TanStack Hotkeys",
   "author": "Tanner Linsley",
   "license": "MIT",
