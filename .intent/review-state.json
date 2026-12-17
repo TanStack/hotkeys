@@ -225,22 +225,22 @@
       ]
     },
     "skill:packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": {
-      "fingerprint": "5fd13e53966380a6b0a3a40871055de15b69d388a8519528efd96432991f8aa6",
+      "fingerprint": "1fbd83f86bc8fb406a82b8e9b8fb36dfffdd83270b18a7600169e08437d031ab",
       "snapshot": {
         "docs/framework/solid/guides/hotkeys-provider-and-scopes.md": "7e7b8544534afc5614124cb181814c6b37a139250f290227a1a960855f5a12b7",
         "docs/framework/solid/quick-start.md": "9cf9315e9d3e73bc4703840c714d8c450bdeaf1ec115f9ef7c79ae28fca5cf6a",
         "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "4fdeee0b113c1ff72c9c41a13f6336b1cfd93849ff183d1205ed78fc86642748",
         "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "1a6f547b60cd90eef539876366ff17fca80aa8da03e2f510b4c5a8baf69e783b",
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "b16aeb3268367f94619dbbf72f76f4cf34b17e3e7534336f50e03016117e66f8",
-        "packages/solid-hotkeys/src/appHotkeys.ts": "7e9c3dd663a7c5b863dc95d75a96df5ee3ad7f595ea251e011c5ac1a2a76448a",
+        "packages/solid-hotkeys/src/appHotkeys.ts": "19ae41bc1739daf8dfa5dbe8a61d465b16540d13043a139edcc22aa62bdea2e4",
         "packages/solid-hotkeys/src/createHotkey.ts": "5f2915b6fa0780e0698bcd88be8971e1373ae9b5062ffae037b61567711d0941",
         "packages/solid-hotkeys/src/createHotkeys.ts": "6caeb2c97fdbd9efd7660141ef4a3f2385f561ac461a2fc7dce7e5e473621262"
       },
-      "head": "311dd91583c3358a7de94e2370f3881312ee16eb",
-      "outcome": "updated",
-      "reason": "Set library_version to 1.0.0 for the first 1.0 release",
+      "head": "bdc024dac2a0d8921bb5be8b2d540a3bd9b61898",
+      "outcome": "no-change",
+      "reason": "Internal fix: the provider check reads the app hotkeys store untracked, so Solid's dev build no longer warns. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "Changed: packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md at 311dd91583c3358a7de94e2370f3881312ee16eb"
+        "Changed: packages/solid-hotkeys/src/appHotkeys.ts at bdc024dac2a0d8921bb5be8b2d540a3bd9b61898"
       ]
     },
     "skill:packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": {
@@ -286,7 +286,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "a861bf388eb92fd765c9b35225775dfb7fa84d7c4c91559431672a0803420381",
+      "fingerprint": "0f5bc8f63613dbde053fcf2927f117b0927837292d640c07cb935cd68cf03b04",
       "snapshot": {
         "_artifacts/domain_map.yaml": "855419387c5f7f9285b8a511d0f7b2df254433cdb5bb8b2cb71ea4bc3dc28d0b",
         "_artifacts/skill_spec.md": "9079bf3bdf06ac2f0d65d6c088605800f46dfd79983cbf3b2cae06f27d0ebad1",
@@ -406,7 +406,7 @@
         "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "4fdeee0b113c1ff72c9c41a13f6336b1cfd93849ff183d1205ed78fc86642748",
         "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "1a6f547b60cd90eef539876366ff17fca80aa8da03e2f510b4c5a8baf69e783b",
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "b16aeb3268367f94619dbbf72f76f4cf34b17e3e7534336f50e03016117e66f8",
-        "packages/solid-hotkeys/src/appHotkeys.ts": "7e9c3dd663a7c5b863dc95d75a96df5ee3ad7f595ea251e011c5ac1a2a76448a",
+        "packages/solid-hotkeys/src/appHotkeys.ts": "19ae41bc1739daf8dfa5dbe8a61d465b16540d13043a139edcc22aa62bdea2e4",
         "packages/solid-hotkeys/src/createHotkey.ts": "5f2915b6fa0780e0698bcd88be8971e1373ae9b5062ffae037b61567711d0941",
         "packages/solid-hotkeys/src/createHotkeys.ts": "6caeb2c97fdbd9efd7660141ef4a3f2385f561ac461a2fc7dce7e5e473621262",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "6efced203bd71891c819ebae16a78e3607a6f771ffde9b70b5dce5dbb6db9400",
@@ -426,11 +426,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
         "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "311dd91583c3358a7de94e2370f3881312ee16eb",
-      "outcome": "updated",
-      "reason": "Set library_version to 1.0.0 for the first 1.0 release",
+      "head": "bdc024dac2a0d8921bb5be8b2d540a3bd9b61898",
+      "outcome": "no-change",
+      "reason": "Internal fix: the provider check reads the app hotkeys store untracked, so Solid's dev build no longer warns. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "Changed: packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md, packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md, packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md, packages/hotkeys/skills/app-hotkeys/SKILL.md, packages/hotkeys/skills/hotkeys-core/SKILL.md, packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md, packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md, packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md, packages/react-hotkeys/skills/react-hotkeys/SKILL.md, packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md, packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md, packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md at 311dd91583c3358a7de94e2370f3881312ee16eb"
+        "Changed: packages/solid-hotkeys/src/appHotkeys.ts at bdc024dac2a0d8921bb5be8b2d540a3bd9b61898"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -7856,15 +7856,15 @@
       ]
     },
     "source:packages/solid-hotkeys/tests/appHotkeys.test.tsx": {
-      "fingerprint": "2991aa4e341fd81a4865d6e29b51c3887751d2e95e4ed7c0dc6a0fa784590b3a",
+      "fingerprint": "05de6ae5e0e10ee62b6095c64816adbe4efbc0eff89a97419f5e089925e6a7bf",
       "snapshot": {
-        "packages/solid-hotkeys/tests/appHotkeys.test.tsx": "b19dbe462467664b3cba6690a61acae74a0ae6a6d02a2f81473009b0d5962434"
+        "packages/solid-hotkeys/tests/appHotkeys.test.tsx": "61143212940f196393a516cd2c692fc9c60cc213e51b99c9b741d1499b41b3de"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "head": "bdc024dac2a0d8921bb5be8b2d540a3bd9b61898",
+      "outcome": "no-change",
+      "reason": "Internal fix: the provider check reads the app hotkeys store untracked, so Solid's dev build no longer warns. API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "Changed files: packages/solid-hotkeys/tests/appHotkeys.test.tsx"
+        "Changed: packages/solid-hotkeys/tests/appHotkeys.test.tsx at bdc024dac2a0d8921bb5be8b2d540a3bd9b61898"
       ]
     },
     "source:packages/solid-hotkeys/tests/unset-values.test.tsx": {
@@ -13501,19 +13501,15 @@
       ]
     },
     "source:docs/framework/solid/reference/functions/createAppHotkeyList.md": {
-      "fingerprint": "d1502587c44de3567144c44773a756b14bf0069edf70e8795ea20f20b9a5572a",
+      "fingerprint": "549c611852bdca1cc5eb823411782eb582566da5a9d61b8245dbfdf09bc169ef",
       "snapshot": {
-        "docs/framework/solid/reference/functions/createAppHotkeyList.md": "27d1ae29490c6c678f94a698cb60608eb0b3661d296dea6521ae12e70efda7c7"
+        "docs/framework/solid/reference/functions/createAppHotkeyList.md": "ae5fe57620a50491e1c83b06fce1adc036614fb1615e3a94d960985da9770011"
       },
-      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "head": "6c1c34bbeb686aaf37a0af650e04a205cc3ea60a",
       "outcome": "no-change",
-      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
+      "reason": "Generated reference docs: autofix updated source line links after the appHotkeys.ts edit. No API or guidance change",
       "evidence": [
-        "docs/framework/solid/reference/functions/createAppHotkeyList.md",
-        "packages/hotkeys/src/app-hotkeys.ts",
-        "packages/hotkeys/src/key-state-tracker.ts",
-        "packages/hotkeys/src/hotkey-manager.ts",
-        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
+        "Changed: docs/framework/solid/reference/functions/createAppHotkeyList.md at 6c1c34bbeb686aaf37a0af650e04a205cc3ea60a"
       ]
     },
     "source:docs/framework/solid/reference/functions/createHotkeyRegistrations.md": {
@@ -13533,47 +13529,39 @@
       ]
     },
     "source:docs/framework/solid/reference/functions/useAppHotkeys.md": {
-      "fingerprint": "8e62a7546c745d5be0c7ddaa95dae36eed1cdf6f092b500fdbabd22fb877eb95",
+      "fingerprint": "97e54f2aafdad77496e9bd7ed26423e8edcbb71bbf97f5863b7ba752d6621ea6",
       "snapshot": {
-        "docs/framework/solid/reference/functions/useAppHotkeys.md": "fd1747438cb8a858f1b743d127df780aa9f937fb13600452567b130712eb82e9"
+        "docs/framework/solid/reference/functions/useAppHotkeys.md": "16bed2dbe60a1ba5198db47438b7db5476e62e0b7dd6d17ab275ab6e6a3844f9"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "6c1c34bbeb686aaf37a0af650e04a205cc3ea60a",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Generated reference docs: autofix updated source line links after the appHotkeys.ts edit. No API or guidance change",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: docs/framework/solid/reference/functions/useAppHotkeys.md at 6c1c34bbeb686aaf37a0af650e04a205cc3ea60a"
       ]
     },
     "source:docs/framework/solid/reference/functions/useCustomHotkeys.md": {
-      "fingerprint": "06406687d29c8b4d66f5123d8c9281b6aeb5ec911ea44d36137ba26f30587beb",
+      "fingerprint": "cc1cd4baaeb6538cde8fedccde94b29fc51e5f19a11ec932ab521dfa334e7fa4",
       "snapshot": {
-        "docs/framework/solid/reference/functions/useCustomHotkeys.md": "d71ece4a29f977ae752c9f5bee6ee86168cc49dd741b24754d0c89c2b82fd928"
+        "docs/framework/solid/reference/functions/useCustomHotkeys.md": "97a48895c82d0849474e6293f6be896c8e2c858e36e7c6c98d0e5ee7171f8a69"
       },
-      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "head": "6c1c34bbeb686aaf37a0af650e04a205cc3ea60a",
       "outcome": "no-change",
-      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
+      "reason": "Generated reference docs: autofix updated source line links after the appHotkeys.ts edit. No API or guidance change",
       "evidence": [
-        "docs/framework/solid/reference/functions/useCustomHotkeys.md",
-        "packages/hotkeys/src/app-hotkeys.ts",
-        "packages/hotkeys/src/key-state-tracker.ts",
-        "packages/hotkeys/src/hotkey-manager.ts",
-        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
+        "Changed: docs/framework/solid/reference/functions/useCustomHotkeys.md at 6c1c34bbeb686aaf37a0af650e04a205cc3ea60a"
       ]
     },
     "source:docs/framework/solid/reference/interfaces/UseCustomHotkeysResult.md": {
-      "fingerprint": "eafcc4cbb2e47cb6aff4102f07adc61c1f16527f08d314cb95313c28a5b3b257",
+      "fingerprint": "c7fb8594e737b635873bdefcfeec177e93baad40398f45a4d4af4cd2442a2a0d",
       "snapshot": {
-        "docs/framework/solid/reference/interfaces/UseCustomHotkeysResult.md": "cc7c631689f9c0e39bd749b76e129fa7a8c24c43179585614cc00dd443e14857"
+        "docs/framework/solid/reference/interfaces/UseCustomHotkeysResult.md": "49a9ceb9cb59922d9c6ffeca5afd0fd8e77cf7c32de3451f1cec5899341ee768"
       },
-      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "head": "6c1c34bbeb686aaf37a0af650e04a205cc3ea60a",
       "outcome": "no-change",
-      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
+      "reason": "Generated reference docs: autofix updated source line links after the appHotkeys.ts edit. No API or guidance change",
       "evidence": [
-        "docs/framework/solid/reference/interfaces/UseCustomHotkeysResult.md",
-        "packages/hotkeys/src/app-hotkeys.ts",
-        "packages/hotkeys/src/key-state-tracker.ts",
-        "packages/hotkeys/src/hotkey-manager.ts",
-        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
+        "Changed: docs/framework/solid/reference/interfaces/UseCustomHotkeysResult.md at 6c1c34bbeb686aaf37a0af650e04a205cc3ea60a"
       ]
     },
     "source:docs/framework/solid/reference/type-aliases/CreateAppHotkeyOptions.md": {

@@ -2,7 +2,7 @@ import {
   bindCustomHotkeyActions,
   requireAppHotkeysStore,
 } from '@tanstack/hotkeys/adapter'
-import { createMemo } from 'solid-js'
+import { createMemo, untrack } from 'solid-js'
 import { createHotkeyRegistrations } from './createHotkeyRegistrations'
 import { useAppHotkeysStoreSource } from './defaultOptions'
 import type {
@@ -15,7 +15,9 @@ import type {
 function useRequiredStore(name: string) {
   const source = useAppHotkeysStoreSource()
   const message = `${name} requires a HotkeysProvider with an appHotkeys prop`
-  const initial = requireAppHotkeysStore(source.store, message)
+  // Checked once, so a missing provider throws at the call. `store` below
+  // stays reactive, so this read doesn't need to track.
+  const initial = untrack(() => requireAppHotkeysStore(source.store, message))
   return {
     // The nearest provider's store, which changes if a nested provider gets
     // its app hotkeys later.
