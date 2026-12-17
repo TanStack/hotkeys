@@ -1,5 +1,15 @@
 # @tanstack/solid-hotkeys
 
+## 1.0.1
+
+### Patch Changes
+
+- [#383](https://github.com/TanStack/hotkeys/pull/383) [`5189365`](https://github.com/TanStack/hotkeys/commit/5189365206d20d83261ff48da7a3a0a9b5912b02) - Rebinding one app hotkey no longer rebuilds the rows of the others. `createAppHotkeyList` in Solid keeps each unchanged row's object, so a `<For>` list of shortcuts keeps its DOM and the focused button stays focused. The store also keeps the object of a custom hotkey whose binding did not change.
+
+- [#385](https://github.com/TanStack/hotkeys/pull/385) [`efd8aa3`](https://github.com/TanStack/hotkeys/commit/efd8aa3cf871fdcc2fe376d7ed9f194009b7d8e4) - `useAppHotkeys`, `createAppHotkeyList` and `useCustomHotkeys` no longer log `STRICT_READ_UNTRACKED` in Solid's dev build. Their check for a `HotkeysProvider` read the provider's store in the component body without tracking. The accessors they return still update as before.
+- Updated dependencies [[`5189365`](https://github.com/TanStack/hotkeys/commit/5189365206d20d83261ff48da7a3a0a9b5912b02)]:
+  - @tanstack/hotkeys@1.0.1
+
 ## 1.0.0
 
 ### Major Changes
