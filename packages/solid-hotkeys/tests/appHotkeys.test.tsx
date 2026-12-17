@@ -2,7 +2,7 @@
 
 import { cleanup, render } from '@solidjs/testing-library'
 import { HotkeyManager, defineAppHotkeys } from '@tanstack/hotkeys'
-import { createSignal, flush } from 'solid-js'
+import { For, createSignal, flush } from 'solid-js'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { HotkeysProvider } from '../src/HotkeysProvider'
 import {
@@ -113,6 +113,49 @@ describe('app hotkeys', () => {
     expect(list()[0]!.isCustom).toBe(true)
     expect(hotkeys()['doc.save']!.hotkey).toBe('Mod+Shift+S')
     expect(registrations()[0]!.options).toMatchObject({ timeout: 400 })
+  })
+
+  it('keeps list rows in place when one hotkey changes', () => {
+    let custom!: ReturnType<typeof useCustomHotkeys>
+    const [saved, setSaved] = createSignal<CustomHotkeys<typeof appHotkeys>>({
+      'doc.save': 'Mod+Shift+S',
+    })
+    const { container } = render(() => (
+      <HotkeysProvider
+        appHotkeys={appHotkeys}
+        customHotkeys={saved()}
+        defaultOptions={{ hotkey: { platform: 'mac' } }}
+      >
+        {(() => {
+          const list = createAppHotkeyList()
+          custom = useCustomHotkeys()
+          return (
+            <For each={list()}>
+              {({ appHotkey, isCustom }) => (
+                <button type="button">
+                  {appHotkey.id} {String(appHotkey.hotkey)}
+                  {isCustom && ' (custom)'}
+                </button>
+              )}
+            </For>
+          )
+        })()}
+      </HotkeysProvider>
+    ))
+    const save = container.querySelector('button')!
+    save.focus()
+    const buttons = () => [...container.querySelectorAll('button')]
+
+    custom.setCustomHotkey('nav.home', 'Mod+K')
+    flush()
+    expect(buttons()[0]).toBe(save)
+    expect(buttons()[2]!.textContent).toBe('nav.home Mod+K (custom)')
+
+    setSaved({ 'doc.save': 'Mod+Shift+S', 'nav.home': 'Mod+J' })
+    flush()
+    expect(buttons()[0]).toBe(save)
+    expect(buttons()[2]!.textContent).toBe('nav.home Mod+J (custom)')
+    expect(document.activeElement).toBe(save)
   })
 
   it.each([

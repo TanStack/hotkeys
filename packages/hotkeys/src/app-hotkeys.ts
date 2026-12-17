@@ -592,14 +592,20 @@ function parseCustomHotkey(value: unknown): Hotkey | null | undefined {
 function applyCustomHotkeys<T extends AppHotkeys>(
   appHotkeys: T,
   customHotkeys: CustomHotkeys<T>,
+  previous?: T,
 ): T {
   const custom = customHotkeys as Record<string, Hotkey | null | undefined>
   const result: Record<string, AppHotkey> = {}
   for (const [id, appHotkey] of Object.entries(appHotkeys)) {
     const hotkey =
       custom[id] === undefined ? appHotkey.defaultHotkey : custom[id]
+    const prev = previous?.[id]
     result[id] =
-      hotkey === appHotkey.hotkey ? appHotkey : { ...appHotkey, hotkey }
+      hotkey === appHotkey.hotkey
+        ? appHotkey
+        : prev && sameSavedValue(prev.hotkey, hotkey)
+          ? prev
+          : { ...appHotkey, hotkey }
   }
   return result as T
 }
@@ -975,7 +981,11 @@ export class AppHotkeysStore<T extends AppHotkeys = AppHotkeys> {
     // Meta+S stays as saved if the platform changes later.
     if (sameSavedValue(next, this.store.state.customHotkeys)) return false
     this.store.setState(() => ({
-      appHotkeys: applyCustomHotkeys(this.#declarations, next),
+      appHotkeys: applyCustomHotkeys(
+        this.#declarations,
+        next,
+        this.store.state.appHotkeys,
+      ),
       customHotkeys: next,
     }))
     return true
@@ -1103,7 +1113,11 @@ export class AppHotkeysStore<T extends AppHotkeys = AppHotkeys> {
 
   #commit(customHotkeys: CustomHotkeys<T>): void {
     this.store.setState(() => ({
-      appHotkeys: applyCustomHotkeys(this.#declarations, customHotkeys),
+      appHotkeys: applyCustomHotkeys(
+        this.#declarations,
+        customHotkeys,
+        this.store.state.appHotkeys,
+      ),
       customHotkeys,
     }))
     this.#options.onCustomHotkeysChange?.(customHotkeys)

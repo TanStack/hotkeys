@@ -53,9 +53,30 @@ export function useAppHotkeys(): () => RegisteredAppHotkeys {
 export function createAppHotkeyList(): () => Array<RegisteredAppHotkeyListItem> {
   const { store, state } = useRequiredStore('createAppHotkeyList')
   const registrations = createHotkeyRegistrations()
+  // `getList` builds every row again on each change. Reusing a row whose
+  // values are unchanged keeps its identity, so `<For>` leaves its DOM (and
+  // focus) alone when another shortcut is rebound.
+  let previous = new Map<string, RegisteredAppHotkeyListItem>()
   return createMemo(() => {
     state()
-    return store().getList(registrations())
+    const rows = new Map<string, RegisteredAppHotkeyListItem>()
+    const list = store()
+      .getList(registrations())
+      .map((row) => {
+        const old = previous.get(row.appHotkey.id)
+        const same =
+          old !== undefined &&
+          old.appHotkey === row.appHotkey &&
+          old.status === row.status &&
+          old.isCustom === row.isCustom &&
+          old.registrations.length === row.registrations.length &&
+          old.registrations.every((r, i) => r === row.registrations[i])
+        const item = same ? old : row
+        rows.set(row.appHotkey.id, item)
+        return item
+      })
+    previous = rows
+    return list
   })
 }
 
