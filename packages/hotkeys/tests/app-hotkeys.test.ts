@@ -281,8 +281,10 @@ describe('AppHotkeysStore', () => {
     })
 
     expect(store.setCustomHotkey('doc.save', 'Mod+Shift+S')).toEqual([])
+    const save = store.appHotkeys['doc.save']
     expect(store.setCustomHotkey('palette.open', ['Mod+P'])).toEqual([])
     expect(store.setCustomHotkey('doc.find', null)).toEqual([])
+    expect(store.appHotkeys['doc.save']).toBe(save)
     expect(onCustomHotkeysChange).toHaveBeenLastCalledWith({
       'doc.save': 'Mod+Shift+S',
       'palette.open': 'Mod+P',

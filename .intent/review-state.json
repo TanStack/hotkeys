@@ -69,7 +69,7 @@
       ]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "7246e74bbad9fa84ae963311e202c0767c90f0b253d7147b3e2d6de4bfa53438",
+      "fingerprint": "45823ca7456c3e51b3d78dbc4a6b19e5c36294563c9edd3a6d31813cfeea7561",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "32b98baeede12a986908af65ef7a985f0270dff44e79e3b4700d668291274900",
@@ -77,7 +77,7 @@
         "docs/framework/react/guides/custom-hotkeys.md": "9c2a2cd0b3eea9cafaa3dc5672b59638039d342e8ad5b753b7fe2953723c953f",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "b1bf6cf6a5de3bfeaf46878b87a743eb65397cc4909112ca99601cdd1d63244c",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "a37ac35af4e44ba0fd3a5cfdd9fc70d94026c499b29b0876a14c95fbc4b85736",
-        "packages/hotkeys/src/app-hotkeys.ts": "105adeffa1e8273269d29fbd6a97f2a57b0d105e80a7e3dc3a4765edff234139",
+        "packages/hotkeys/src/app-hotkeys.ts": "296a280d6169e518f00c227c2fa9e0dd5b7494ffdf251e1d018304464b2b08eb",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
         "packages/hotkeys/src/hotkey-recorder.ts": "aea5323280962092e3c1b40a3c92ef1ccf2035a87cf36a9299bdd25924e7d9c3",
         "packages/react-hotkeys/tests/skills/shortcut-settings/fixture.tsx": "ecc6155241ebccca4ef4cd76e8925b3abeec73e9d88e6906bdf70e4c604788aa",
@@ -89,11 +89,11 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "9f9419ab2f443bdd5365bf168413074d5b4f44f41c759c8b6e9437f5aef75bc6"
       },
-      "head": "311dd91583c3358a7de94e2370f3881312ee16eb",
-      "outcome": "updated",
-      "reason": "Set library_version to 1.0.0 for the first 1.0 release",
+      "head": "951831cf5ffa57fcf47fc0ed7744275e984cf3e6",
+      "outcome": "no-change",
+      "reason": "Unchanged app hotkeys and Solid list rows now keep their objects across a rebind or a customHotkeys update; the API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "Changed: packages/hotkeys/skills/app-hotkeys/SKILL.md at 311dd91583c3358a7de94e2370f3881312ee16eb"
+        "Changed: packages/hotkeys/src/app-hotkeys.ts at 951831cf5ffa57fcf47fc0ed7744275e984cf3e6"
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
@@ -225,22 +225,22 @@
       ]
     },
     "skill:packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": {
-      "fingerprint": "5fd13e53966380a6b0a3a40871055de15b69d388a8519528efd96432991f8aa6",
+      "fingerprint": "243776912c857d72c1e1d890065f653d5837d251f8369138fd4af5ef657abd57",
       "snapshot": {
         "docs/framework/solid/guides/hotkeys-provider-and-scopes.md": "7e7b8544534afc5614124cb181814c6b37a139250f290227a1a960855f5a12b7",
         "docs/framework/solid/quick-start.md": "9cf9315e9d3e73bc4703840c714d8c450bdeaf1ec115f9ef7c79ae28fca5cf6a",
         "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "4fdeee0b113c1ff72c9c41a13f6336b1cfd93849ff183d1205ed78fc86642748",
         "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "1a6f547b60cd90eef539876366ff17fca80aa8da03e2f510b4c5a8baf69e783b",
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "b16aeb3268367f94619dbbf72f76f4cf34b17e3e7534336f50e03016117e66f8",
-        "packages/solid-hotkeys/src/appHotkeys.ts": "7e9c3dd663a7c5b863dc95d75a96df5ee3ad7f595ea251e011c5ac1a2a76448a",
+        "packages/solid-hotkeys/src/appHotkeys.ts": "a057b5846ab31694b995d5af0a7bf8632fc36ec864aa4f6ca7a711946b8a5f0a",
         "packages/solid-hotkeys/src/createHotkey.ts": "5f2915b6fa0780e0698bcd88be8971e1373ae9b5062ffae037b61567711d0941",
         "packages/solid-hotkeys/src/createHotkeys.ts": "6caeb2c97fdbd9efd7660141ef4a3f2385f561ac461a2fc7dce7e5e473621262"
       },
-      "head": "311dd91583c3358a7de94e2370f3881312ee16eb",
-      "outcome": "updated",
-      "reason": "Set library_version to 1.0.0 for the first 1.0 release",
+      "head": "951831cf5ffa57fcf47fc0ed7744275e984cf3e6",
+      "outcome": "no-change",
+      "reason": "Unchanged app hotkeys and Solid list rows now keep their objects across a rebind or a customHotkeys update; the API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "Changed: packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md at 311dd91583c3358a7de94e2370f3881312ee16eb"
+        "Changed: packages/solid-hotkeys/src/appHotkeys.ts at 951831cf5ffa57fcf47fc0ed7744275e984cf3e6"
       ]
     },
     "skill:packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": {
@@ -286,7 +286,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "a861bf388eb92fd765c9b35225775dfb7fa84d7c4c91559431672a0803420381",
+      "fingerprint": "260c849fe250d76ed213f8cf26a84eba6429a6e4422a4d6042094a0bf69829b5",
       "snapshot": {
         "_artifacts/domain_map.yaml": "855419387c5f7f9285b8a511d0f7b2df254433cdb5bb8b2cb71ea4bc3dc28d0b",
         "_artifacts/skill_spec.md": "9079bf3bdf06ac2f0d65d6c088605800f46dfd79983cbf3b2cae06f27d0ebad1",
@@ -356,7 +356,7 @@
         "packages/hotkeys/skills/hotkeys-core/references/inputs-and-browser-defaults.md": "35a72d72f60e51e68063d125f900210e4aa026f26770cc5a7fd1759b25b837eb",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "c9e98d42a659cd6f4dbf85512ceae4899b93ed9b1922143663d8cfe00fdf593d",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
-        "packages/hotkeys/src/app-hotkeys.ts": "105adeffa1e8273269d29fbd6a97f2a57b0d105e80a7e3dc3a4765edff234139",
+        "packages/hotkeys/src/app-hotkeys.ts": "296a280d6169e518f00c227c2fa9e0dd5b7494ffdf251e1d018304464b2b08eb",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
         "packages/hotkeys/src/hotkey-manager.ts": "ca9c601679f16643920b2d8361216c86c50e93ec4c51bfd33d86eb1f056f6b28",
         "packages/hotkeys/src/hotkey-recorder.ts": "aea5323280962092e3c1b40a3c92ef1ccf2035a87cf36a9299bdd25924e7d9c3",
@@ -406,7 +406,7 @@
         "packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": "4fdeee0b113c1ff72c9c41a13f6336b1cfd93849ff183d1205ed78fc86642748",
         "packages/solid-hotkeys/skills/solid-hotkeys/references/app-hotkeys.md": "1a6f547b60cd90eef539876366ff17fca80aa8da03e2f510b4c5a8baf69e783b",
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "b16aeb3268367f94619dbbf72f76f4cf34b17e3e7534336f50e03016117e66f8",
-        "packages/solid-hotkeys/src/appHotkeys.ts": "7e9c3dd663a7c5b863dc95d75a96df5ee3ad7f595ea251e011c5ac1a2a76448a",
+        "packages/solid-hotkeys/src/appHotkeys.ts": "a057b5846ab31694b995d5af0a7bf8632fc36ec864aa4f6ca7a711946b8a5f0a",
         "packages/solid-hotkeys/src/createHotkey.ts": "5f2915b6fa0780e0698bcd88be8971e1373ae9b5062ffae037b61567711d0941",
         "packages/solid-hotkeys/src/createHotkeys.ts": "6caeb2c97fdbd9efd7660141ef4a3f2385f561ac461a2fc7dce7e5e473621262",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "6efced203bd71891c819ebae16a78e3607a6f771ffde9b70b5dce5dbb6db9400",
@@ -426,11 +426,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
         "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "311dd91583c3358a7de94e2370f3881312ee16eb",
-      "outcome": "updated",
-      "reason": "Set library_version to 1.0.0 for the first 1.0 release",
+      "head": "951831cf5ffa57fcf47fc0ed7744275e984cf3e6",
+      "outcome": "no-change",
+      "reason": "Unchanged app hotkeys and Solid list rows now keep their objects across a rebind or a customHotkeys update; the API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "Changed: packages/alpine-hotkeys/skills/alpine-hotkeys/SKILL.md, packages/angular-hotkeys/skills/angular-hotkeys/SKILL.md, packages/ember-hotkeys/skills/ember-hotkeys/SKILL.md, packages/hotkeys/skills/app-hotkeys/SKILL.md, packages/hotkeys/skills/hotkeys-core/SKILL.md, packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md, packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md, packages/preact-hotkeys/skills/preact-hotkeys/SKILL.md, packages/react-hotkeys/skills/react-hotkeys/SKILL.md, packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md, packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md, packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md at 311dd91583c3358a7de94e2370f3881312ee16eb"
+        "Changed: packages/hotkeys/src/app-hotkeys.ts, packages/solid-hotkeys/src/appHotkeys.ts at 951831cf5ffa57fcf47fc0ed7744275e984cf3e6"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -7789,16 +7789,15 @@
       "evidence": ["Changed files: packages/hotkeys/src/hint.ts"]
     },
     "source:packages/hotkeys/tests/app-hotkeys.test.ts": {
-      "fingerprint": "bb754db592e285a7fcf3d3de9244159af4423303d7cf81712f2449a34d541ea6",
+      "fingerprint": "9bf981d7c0f81af8b54a06071928481c644bd5a5f427a324d967719a36860263",
       "snapshot": {
-        "packages/hotkeys/tests/app-hotkeys.test.ts": "3f426689a40247f66a8f88549895ec3f92d0ec7da02969cfbe31ad57ed3c53e9"
+        "packages/hotkeys/tests/app-hotkeys.test.ts": "5261b5f596e0332b38adae77f9f9be5f28ce4148786669b0e449b9d775e084f5"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
-      "outcome": "out-of-scope",
-      "reason": "Examples and tests for hints and the app-wide settings. No skill describes them.",
+      "head": "951831cf5ffa57fcf47fc0ed7744275e984cf3e6",
+      "outcome": "no-change",
+      "reason": "Unchanged app hotkeys and Solid list rows now keep their objects across a rebind or a customHotkeys update; the API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "packages/hotkeys/tests/app-hotkeys.test.ts",
-        "pnpm test:e2e:examples passed 3076 tests and pnpm test:ci passed."
+        "Changed: packages/hotkeys/tests/app-hotkeys.test.ts at 951831cf5ffa57fcf47fc0ed7744275e984cf3e6"
       ]
     },
     "source:packages/hotkeys/tests/unset-values.test.ts": {
@@ -7854,15 +7853,15 @@
       ]
     },
     "source:packages/solid-hotkeys/tests/appHotkeys.test.tsx": {
-      "fingerprint": "2991aa4e341fd81a4865d6e29b51c3887751d2e95e4ed7c0dc6a0fa784590b3a",
+      "fingerprint": "5915ebb327d77e61c3487467bb873a038210e20c1fa404337a9cec16407c9937",
       "snapshot": {
-        "packages/solid-hotkeys/tests/appHotkeys.test.tsx": "b19dbe462467664b3cba6690a61acae74a0ae6a6d02a2f81473009b0d5962434"
+        "packages/solid-hotkeys/tests/appHotkeys.test.tsx": "24b87691febea4ea35d04d534de2f57baa495b22e8765d6e4bac819a5a47f8fd"
       },
-      "head": "6e1a638aa56bfa8dba90360428771d81c6f70e48",
-      "outcome": "out-of-scope",
-      "reason": "Tests, generated reference pages, adapter signatures, devtools display code, docs navigation, and examples. No skill describes them.",
+      "head": "951831cf5ffa57fcf47fc0ed7744275e984cf3e6",
+      "outcome": "no-change",
+      "reason": "Unchanged app hotkeys and Solid list rows now keep their objects across a rebind or a customHotkeys update; the API, types and documented usage are unchanged, so skills and planning records need no update",
       "evidence": [
-        "Changed files: packages/solid-hotkeys/tests/appHotkeys.test.tsx"
+        "Changed: packages/solid-hotkeys/tests/appHotkeys.test.tsx at 951831cf5ffa57fcf47fc0ed7744275e984cf3e6"
       ]
     },
     "source:packages/solid-hotkeys/tests/unset-values.test.tsx": {
