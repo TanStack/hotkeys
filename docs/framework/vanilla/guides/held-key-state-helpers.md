@@ -102,10 +102,13 @@ import { getKeyStateTracker } from '@tanstack/hotkeys'
 const tracker = getKeyStateTracker()
 const notice = document.querySelector<HTMLElement>('#right-shift')!
 
-const subscription = tracker.store.subscribe((state) => {
+function render() {
   // e.g. { Shift: 'ShiftLeft', Control: 'ControlRight' }
-  notice.hidden = state.heldCodes.Shift !== 'ShiftRight'
-})
+  notice.hidden = tracker.store.state.heldCodes.Shift !== 'ShiftRight'
+}
+
+render()
+const subscription = tracker.store.subscribe(render)
 
 // Later, when the notice goes away
 subscription.unsubscribe()

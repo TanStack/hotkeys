@@ -2050,6 +2050,7 @@ function render() {
 
 render()
 hints.subscribe(render)
+manager.registrations.subscribe(render)
 tracker.store.subscribe(render)
 ```
 

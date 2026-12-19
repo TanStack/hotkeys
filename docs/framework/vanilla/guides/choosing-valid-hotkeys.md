@@ -161,7 +161,7 @@ Use a physical code when keyboard geometry matters more than key legends, such a
 | `Shift+[Period]` | `>` | `V` | `:` |
 | `Shift+[Slash]` | `?` | `Z` | `_` |
 
-In Chromium browsers (or when you pass a `layoutMap`), [`formatForDisplay`](./formatting-display) translates physical codes into the character printed on the user's keyboard (so `Shift+[Slash]` displays as `Shift+-` on a German keyboard). Firefox and Safari fall back to the US label.
+Pass a `layoutMap` to [`formatForDisplay`](./formatting-display) to translate physical codes into the character printed on the user's keyboard (so `Shift+[Slash]` displays as `Shift+-` on a German keyboard). Without one, it shows the US label. Only Chromium browsers can report the user's layout.
 
 ## Let users choose their own shortcuts
 
@@ -185,15 +185,23 @@ const browserTabShortcuts = new Set([
   'Mod+Shift+W',
 ])
 
+const errorText = document.querySelector<HTMLElement>('#shortcut-error')!
+
 const recorder = new HotkeyRecorder({
   validate: (hotkey) =>
     !browserTabShortcuts.has(hotkey) || 'The browser uses this shortcut.',
+  onReject: ({ message }) => {
+    errorText.textContent = message ?? 'That shortcut cannot be used.'
+  },
   onRecord: (hotkey) => saveShortcut(hotkey),
 })
 
 document
   .querySelector('#record-shortcut')!
-  .addEventListener('click', () => recorder.start())
+  .addEventListener('click', () => {
+    errorText.textContent = ''
+    recorder.start()
+  })
 ```
 
 Call `recorder.destroy()` when the shortcut input leaves the page.

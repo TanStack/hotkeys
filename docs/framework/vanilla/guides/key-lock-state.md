@@ -85,20 +85,20 @@ import { getKeyStateTracker } from '@tanstack/hotkeys'
 const tracker = getKeyStateTracker()
 const warning = document.querySelector<HTMLElement>('#caps-lock-warning')!
 
-function render(capsLock: boolean | null) {
-  warning.textContent = capsLock ? 'Caps Lock is on' : ''
+function render() {
+  const { CapsLock } = tracker.store.state.locks
+  const text = CapsLock ? 'Caps Lock is on' : ''
+  if (warning.textContent !== text) warning.textContent = text
 }
 
-render(tracker.store.state.locks.CapsLock)
-const subscription = tracker.store.subscribe((state) => {
-  render(state.locks.CapsLock)
-})
+render()
+const subscription = tracker.store.subscribe(render)
 
 // Later, when the form goes away
 subscription.unsubscribe()
 ```
 
-Keeping the `role="status"` element in the page and updating only its text ensures screen readers announce the warning when Caps Lock turns on. Setting `textContent` to the same string does not change the DOM, so this example skips the comparison.
+Keeping the `role="status"` element in the page and updating only its text ensures screen readers announce the warning when Caps Lock turns on. The store also notifies subscribers when held keys change, so the comparison keeps screen readers from repeating the warning.
 
 ### Show Num Lock state on a numeric form
 

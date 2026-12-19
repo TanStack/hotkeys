@@ -48,18 +48,20 @@ To apply saved data that loads asynchronously (such as from an API) or changes w
 ```ts
 import { appHotkeysStore } from './main'
 
-let currentUserId: string | null = null
+let latestSession = 0
 
 async function onSignIn(userId: string) {
-  currentUserId = userId
+  const session = ++latestSession
+  // Drop the previous account's shortcuts while the new ones load
+  appHotkeysStore.setOptions({ customHotkeys: null })
   const response = await fetch(`/api/users/${userId}/hotkeys`)
   const customHotkeys = await response.json()
   // Ignore the response if the user signed out or switched accounts meanwhile
-  if (currentUserId === userId) appHotkeysStore.setOptions({ customHotkeys })
+  if (session === latestSession) appHotkeysStore.setOptions({ customHotkeys })
 }
 
 function onSignOut() {
-  currentUserId = null
+  latestSession++
   appHotkeysStore.setOptions({ customHotkeys: null })
 }
 ```

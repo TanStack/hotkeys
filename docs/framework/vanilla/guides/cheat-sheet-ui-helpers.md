@@ -226,16 +226,11 @@ registerAppHotkey(appHotkeysStore, appHotkeys['help.shortcuts'], () =>
 
 function openCheatSheet() {
   if (dialog.open) return
-  dialog.show()
+  dialog.showModal() // The browser closes a modal dialog on Escape
 
   const releaseScope = getHotkeyManager().activateScope('cheat-sheet', {
     exclusive: true,
   })
-  const closeOnEscape = getHotkeyManager().register(
-    'Escape',
-    () => dialog.close(),
-    { scope: 'cheat-sheet' },
-  )
   // Register the toggle inside too because exclusive suspends outer hotkeys
   const removeToggle = registerAppHotkey(
     appHotkeysStore,
@@ -247,7 +242,6 @@ function openCheatSheet() {
   dialog.addEventListener(
     'close',
     () => {
-      closeOnEscape.unregister()
       removeToggle()
       releaseScope()
     },
@@ -266,7 +260,7 @@ While a cheat sheet is open, the page behind it can show its shortcuts too, next
 import { setHotkeyHintMode } from '@tanstack/hotkeys'
 import type { HotkeyHintMode } from '@tanstack/hotkeys'
 
-// In openCheatSheet, after dialog.show()
+// In openCheatSheet, after dialog.showModal()
 let previousMode: HotkeyHintMode = 'matching'
 setHotkeyHintMode((mode) => {
   previousMode = mode
@@ -304,15 +298,11 @@ function renderPalette() {
   )
 }
 
-// When the palette opens
-const subscription = manager.registrations.subscribe(renderPalette)
+// Each time the palette opens
 renderPalette()
-
-// When the palette closes
-subscription.unsubscribe()
 ```
 
-Subscribe only while the palette is open. The store updates each time a hotkey fires, and every update rebuilds the list.
+Render the list when the palette opens instead of subscribing to the store. The store updates each time a hotkey fires, and rebuilding the list would take focus from the button the user is on.
 
 Notice the filter uses `status !== 'disabled'` instead of `status === 'active'`. A command palette usually opens in its own `exclusive` scope, which marks page hotkeys as `'suspended'`. `trigger()` checks only `enabled` so suspended page actions can still run when chosen from the palette. It returns whether the callback ran, increments `triggerCount`, and, for a sequence, ends its attempt in progress.
 

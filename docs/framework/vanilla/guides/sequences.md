@@ -175,9 +175,9 @@ function renderPendingKeys(registrations: Map<string, HotkeyRegistration>) {
   status.append(keys, ' was pressed. Waiting for the next key.')
 }
 
-const subscription = getHotkeyManager().registrations.subscribe(
-  renderPendingKeys,
-)
+const { registrations } = getHotkeyManager()
+renderPendingKeys(registrations.state)
+const subscription = registrations.subscribe(renderPendingKeys)
 
 // When the status bar goes away
 subscription.unsubscribe()

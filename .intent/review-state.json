@@ -24624,15 +24624,15 @@
       ]
     },
     "source:docs/overview.md": {
-      "fingerprint": "508bbc6c36a3977027dcccc38333b4e75f7b85852f9d5aef1c8fb8d3b98fcd61",
+      "fingerprint": "d1cc531a05e47023575c35a50d99867275495450dacafa5ae9967ec9fe11ed16",
       "snapshot": {
-        "docs/overview.md": "709aa9ecc947bbac42214cb7bed8d077d5ca4df2e66a73f01a9a2d675e755f14"
+        "docs/overview.md": "9835958e7f8f3142a3f72458c5d7c746cd230ffa9df15c9e8220b012d08a46ea"
       },
-      "head": "7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca",
+      "head": "176e7cf5f27a3b1a7475072f4a413bf4386f41e6",
       "outcome": "no-change",
-      "reason": "Docs-only: vanilla JavaScript variants of the existing guides, with no API or behavior change. The framework-neutral skills already cover the core APIs, and a separate vanilla reference was left out to keep the skills small",
+      "reason": "Docs-only: corrected vanilla code samples after review, with no API or behavior change, so the framework-neutral skills need no update",
       "evidence": [
-        "Changed: docs/overview.md at 7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca"
+        "Changed: docs/overview.md at 176e7cf5f27a3b1a7475072f4a413bf4386f41e6"
       ]
     },
     "source:packages/angular-hotkeys-devtools/src/noop.ts": {
@@ -34244,27 +34244,27 @@
       ]
     },
     "source:docs/framework/vanilla/guides/cheat-sheet-ui-helpers.md": {
-      "fingerprint": "f7d2f40e4adc7bb99acc161ed8a90d51fb6ff0b22ae1943387d310e14fa54b5a",
+      "fingerprint": "95c6d83bcda2811b140c0ac202e27143852a7fd8f421c09e2e11175421ecf7c4",
       "snapshot": {
-        "docs/framework/vanilla/guides/cheat-sheet-ui-helpers.md": "1a987e388009700f5df50744ad089e8d4068ca57cc1d09d7015a2bc030ea0275"
+        "docs/framework/vanilla/guides/cheat-sheet-ui-helpers.md": "525bfbc418e11c4877133b5e46b70990a983c422efcad9746f4f2e06cb177031"
       },
-      "head": "7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca",
+      "head": "176e7cf5f27a3b1a7475072f4a413bf4386f41e6",
       "outcome": "no-change",
-      "reason": "Docs-only: vanilla JavaScript variants of the existing guides, with no API or behavior change. The framework-neutral skills already cover the core APIs, and a separate vanilla reference was left out to keep the skills small",
+      "reason": "Docs-only: corrected vanilla code samples after review, with no API or behavior change, so the framework-neutral skills need no update",
       "evidence": [
-        "Changed: docs/framework/vanilla/guides/cheat-sheet-ui-helpers.md at 7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca"
+        "Changed: docs/framework/vanilla/guides/cheat-sheet-ui-helpers.md at 176e7cf5f27a3b1a7475072f4a413bf4386f41e6"
       ]
     },
     "source:docs/framework/vanilla/guides/choosing-valid-hotkeys.md": {
-      "fingerprint": "4991668f8126a15501f8fb8f577663afe6e59e2c16fa22f718bb4c2965492df3",
+      "fingerprint": "2e4bb50b41f8cd0bb38ecbd5bd795a4c14fca186eb3b192262d3fc143e265bfe",
       "snapshot": {
-        "docs/framework/vanilla/guides/choosing-valid-hotkeys.md": "f6a3ac768dcd601e62fd0b6547fb73bcf06eeca07a4d76e086ff6f16d4c818c0"
+        "docs/framework/vanilla/guides/choosing-valid-hotkeys.md": "166c9881d6ed57740a80dc6f0862a42e79d0a34021f224dae0d74bf9de58ac41"
       },
-      "head": "7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca",
+      "head": "176e7cf5f27a3b1a7475072f4a413bf4386f41e6",
       "outcome": "no-change",
-      "reason": "Docs-only: vanilla JavaScript variants of the existing guides, with no API or behavior change. The framework-neutral skills already cover the core APIs, and a separate vanilla reference was left out to keep the skills small",
+      "reason": "Docs-only: corrected vanilla code samples after review, with no API or behavior change, so the framework-neutral skills need no update",
       "evidence": [
-        "Changed: docs/framework/vanilla/guides/choosing-valid-hotkeys.md at 7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca"
+        "Changed: docs/framework/vanilla/guides/choosing-valid-hotkeys.md at 176e7cf5f27a3b1a7475072f4a413bf4386f41e6"
       ]
     },
     "source:docs/framework/vanilla/guides/custom-hotkey-recording.md": {
@@ -34280,15 +34280,15 @@
       ]
     },
     "source:docs/framework/vanilla/guides/custom-hotkeys.md": {
-      "fingerprint": "11933bf2cbcf8241b0c0a70402d8cffd616ecc02b00d69cf888dfccd2cfa15b3",
+      "fingerprint": "27e62c2061f07bae131b3c936540dd46e54801fd8fb647fe890ce8024bab9bc5",
       "snapshot": {
-        "docs/framework/vanilla/guides/custom-hotkeys.md": "0d7a4bb9e0435a40560f2775176c8cd15ffae59f66337d33dbf60358da35579f"
+        "docs/framework/vanilla/guides/custom-hotkeys.md": "cf8cac2c39e0dd5a706cd65d5571dfbd7f238c8dfa3f97a0d03a627a98450cba"
       },
-      "head": "7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca",
+      "head": "176e7cf5f27a3b1a7475072f4a413bf4386f41e6",
       "outcome": "no-change",
-      "reason": "Docs-only: vanilla JavaScript variants of the existing guides, with no API or behavior change. The framework-neutral skills already cover the core APIs, and a separate vanilla reference was left out to keep the skills small",
+      "reason": "Docs-only: corrected vanilla code samples after review, with no API or behavior change, so the framework-neutral skills need no update",
       "evidence": [
-        "Changed: docs/framework/vanilla/guides/custom-hotkeys.md at 7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca"
+        "Changed: docs/framework/vanilla/guides/custom-hotkeys.md at 176e7cf5f27a3b1a7475072f4a413bf4386f41e6"
       ]
     },
     "source:docs/framework/vanilla/guides/formatting-display.md": {
@@ -34304,27 +34304,27 @@
       ]
     },
     "source:docs/framework/vanilla/guides/held-key-state-helpers.md": {
-      "fingerprint": "cc2cb5679af83aa24472ad75e653ddb733f926dd30e52fb2264cde2502fcec01",
+      "fingerprint": "d827444c75a8c49922fab266ed0d58feb31bd1646191ae4e78890ab55d01605c",
       "snapshot": {
-        "docs/framework/vanilla/guides/held-key-state-helpers.md": "9033199f0123e5335a76831c03abd0f9c69c6afb0c7a855eafcf3bd4be50ac2b"
+        "docs/framework/vanilla/guides/held-key-state-helpers.md": "b3fb96a5d00b7cddb8206f9325cfa1fb6757892d235fd3de901cc7f40619eced"
       },
-      "head": "7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca",
+      "head": "176e7cf5f27a3b1a7475072f4a413bf4386f41e6",
       "outcome": "no-change",
-      "reason": "Docs-only: vanilla JavaScript variants of the existing guides, with no API or behavior change. The framework-neutral skills already cover the core APIs, and a separate vanilla reference was left out to keep the skills small",
+      "reason": "Docs-only: corrected vanilla code samples after review, with no API or behavior change, so the framework-neutral skills need no update",
       "evidence": [
-        "Changed: docs/framework/vanilla/guides/held-key-state-helpers.md at 7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca"
+        "Changed: docs/framework/vanilla/guides/held-key-state-helpers.md at 176e7cf5f27a3b1a7475072f4a413bf4386f41e6"
       ]
     },
     "source:docs/framework/vanilla/guides/hotkey-hints.md": {
-      "fingerprint": "4b5c0aabc361123db8d48d6d48b36ead97a746db4182223941395f48bcac0e00",
+      "fingerprint": "6ff0e67b077d8a0b87f1ba3f04bca9a32060e96e3abd4fb5ab028bf024a4197c",
       "snapshot": {
-        "docs/framework/vanilla/guides/hotkey-hints.md": "4b31363b7f2e2a06ac7e4035411fc151b711389f4abcd9220b77d506db0965e1"
+        "docs/framework/vanilla/guides/hotkey-hints.md": "5c78bcbc32d0d51ac66bd6efa76038fe75dc29ad2b3467d4f072dc747f1e8dbd"
       },
-      "head": "7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca",
+      "head": "176e7cf5f27a3b1a7475072f4a413bf4386f41e6",
       "outcome": "no-change",
-      "reason": "Docs-only: vanilla JavaScript variants of the existing guides, with no API or behavior change. The framework-neutral skills already cover the core APIs, and a separate vanilla reference was left out to keep the skills small",
+      "reason": "Docs-only: corrected vanilla code samples after review, with no API or behavior change, so the framework-neutral skills need no update",
       "evidence": [
-        "Changed: docs/framework/vanilla/guides/hotkey-hints.md at 7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca"
+        "Changed: docs/framework/vanilla/guides/hotkey-hints.md at 176e7cf5f27a3b1a7475072f4a413bf4386f41e6"
       ]
     },
     "source:docs/framework/vanilla/guides/hotkey-manager.md": {
@@ -34352,15 +34352,15 @@
       ]
     },
     "source:docs/framework/vanilla/guides/key-lock-state.md": {
-      "fingerprint": "16b2127d0d329ab2cdd191ddf7ef66103f3e8c19f40ca82844c823987cd22a6d",
+      "fingerprint": "56cbe5844ab7666c87db20fd449defb0f1dcc94232cf29a1852043c889657614",
       "snapshot": {
-        "docs/framework/vanilla/guides/key-lock-state.md": "7faee083c26d04ea57587e0406778682ecd32a43514742b4e6b5160f3bfb0ac2"
+        "docs/framework/vanilla/guides/key-lock-state.md": "bb57a476c856fda824603a933c073abbd51dcfecd84d0fe30189f4374a6cb19e"
       },
-      "head": "7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca",
+      "head": "176e7cf5f27a3b1a7475072f4a413bf4386f41e6",
       "outcome": "no-change",
-      "reason": "Docs-only: vanilla JavaScript variants of the existing guides, with no API or behavior change. The framework-neutral skills already cover the core APIs, and a separate vanilla reference was left out to keep the skills small",
+      "reason": "Docs-only: corrected vanilla code samples after review, with no API or behavior change, so the framework-neutral skills need no update",
       "evidence": [
-        "Changed: docs/framework/vanilla/guides/key-lock-state.md at 7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca"
+        "Changed: docs/framework/vanilla/guides/key-lock-state.md at 176e7cf5f27a3b1a7475072f4a413bf4386f41e6"
       ]
     },
     "source:docs/framework/vanilla/guides/keyboard-layouts.md": {
@@ -34376,15 +34376,15 @@
       ]
     },
     "source:docs/framework/vanilla/guides/sequences.md": {
-      "fingerprint": "6c6fc72d1fe8243d63aeec1eed03428cc068bfa17746afe75ef3e835949e4800",
+      "fingerprint": "969e96a82cf20d891c30766708f22a68085eb4f7af8d4c65ea03a8639a60fffc",
       "snapshot": {
-        "docs/framework/vanilla/guides/sequences.md": "21866e6cd4acd0b8c39b93d9da858b376ea9182219dd01f51eef3a9f85542905"
+        "docs/framework/vanilla/guides/sequences.md": "b98344f1c9432fd2cde4412f95a179f25277eb33e468b4c02015c72642569887"
       },
-      "head": "7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca",
+      "head": "176e7cf5f27a3b1a7475072f4a413bf4386f41e6",
       "outcome": "no-change",
-      "reason": "Docs-only: vanilla JavaScript variants of the existing guides, with no API or behavior change. The framework-neutral skills already cover the core APIs, and a separate vanilla reference was left out to keep the skills small",
+      "reason": "Docs-only: corrected vanilla code samples after review, with no API or behavior change, so the framework-neutral skills need no update",
       "evidence": [
-        "Changed: docs/framework/vanilla/guides/sequences.md at 7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca"
+        "Changed: docs/framework/vanilla/guides/sequences.md at 176e7cf5f27a3b1a7475072f4a413bf4386f41e6"
       ]
     },
     "source:docs/framework/vanilla/guides/ssr.md": {

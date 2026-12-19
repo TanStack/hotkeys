@@ -21,8 +21,10 @@ import {
   resolveHotkeys,
 } from '@tanstack/hotkeys'
 import type {
+  AppHotkey,
   HotkeyHintOptions,
   HotkeyHintState,
+  HotkeyRegistration,
   RegisterableHotkey,
 } from '@tanstack/hotkeys'
 
@@ -30,24 +32,27 @@ export function isHintVisible(
   hotkey: RegisterableHotkey | null | undefined,
   state: HotkeyHintState,
   options: HotkeyHintOptions = {},
+  appHotkey?: AppHotkey,
 ): boolean {
   // The hotkey the label shows, not one of its alternates
   const shown = resolveHotkeys(hotkey, options.platform)[0]
   if (!shown || state.mode === 'off') return false
   const manager = getHotkeyManager()
-  if (state.mode === 'all') return manager.isRegistered(shown)
-  const sequenceStarted = state.startedSequences.some((id) => {
-    const registration = manager.registrations.state.get(id)
-    return (
-      !!registration &&
-      areHotkeysEqual(registration.hotkey, shown, registration.options.platform)
-    )
-  })
+  const registrations = manager.registrations.state
+  const isHinted = (registration: HotkeyRegistration | undefined) =>
+    !!registration &&
+    (!appHotkey || registration.options.appHotkeyId === appHotkey.id) &&
+    areHotkeysEqual(registration.hotkey, shown, registration.options.platform)
+
+  if (state.mode === 'all') return [...registrations.values()].some(isHinted)
+  const sequenceStarted = state.startedSequences.some((id) =>
+    isHinted(registrations.get(id)),
+  )
   return (
     (state.mode === 'active' ||
       matchesHeldModifiers(shown, state.heldKeys, options) ||
       sequenceStarted) &&
-    manager.hasActiveRegistration(shown)
+    manager.hasActiveRegistration(shown, appHotkey)
   )
 }
 ```
@@ -253,8 +258,10 @@ const hints = getHotkeyHintStore()
 const keycap = document.querySelector<HTMLElement>('#save kbd')!
 
 function update() {
-  const binding = appHotkeysStore.appHotkeys['doc.save'].hotkey
-  keycap.hidden = !binding || !isHintVisible(binding, hints.state)
+  const appHotkey = appHotkeysStore.appHotkeys['doc.save']
+  const binding = appHotkey.hotkey
+  // Pass the app hotkey so another action on the same keys doesn't show this hint
+  keycap.hidden = !isHintVisible(binding, hints.state, {}, appHotkey)
   keycap.textContent = binding ? formatForDisplay(binding) : ''
 }
 
