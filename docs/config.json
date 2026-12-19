@@ -109,6 +109,15 @@
               "to": "framework/octane/quick-start"
             }
           ]
+        },
+        {
+          "label": "vanilla",
+          "children": [
+            {
+              "label": "Quick Start",
+              "to": "framework/vanilla/quick-start"
+            }
+          ]
         }
       ]
     },
@@ -326,6 +335,23 @@
             {
               "label": "Choosing Valid Hotkeys",
               "to": "framework/octane/guides/choosing-valid-hotkeys"
+            }
+          ]
+        },
+        {
+          "label": "vanilla",
+          "children": [
+            {
+              "label": "Hotkeys",
+              "to": "framework/vanilla/guides/hotkeys"
+            },
+            {
+              "label": "Sequences",
+              "to": "framework/vanilla/guides/sequences"
+            },
+            {
+              "label": "Choosing Valid Hotkeys",
+              "to": "framework/vanilla/guides/choosing-valid-hotkeys"
             }
           ]
         }
@@ -763,6 +789,47 @@
               "to": "framework/octane/guides/accessibility"
             }
           ]
+        },
+        {
+          "label": "vanilla",
+          "children": [
+            {
+              "label": "App (Global) Hotkeys",
+              "to": "framework/vanilla/guides/app-hotkeys"
+            },
+            {
+              "label": "Custom (User) Hotkeys",
+              "to": "framework/vanilla/guides/custom-hotkeys"
+            },
+            {
+              "label": "Hotkey Recording",
+              "to": "framework/vanilla/guides/custom-hotkey-recording"
+            },
+            {
+              "label": "Formatting & Display",
+              "to": "framework/vanilla/guides/formatting-display"
+            },
+            {
+              "label": "Cheat Sheets & Command Palettes",
+              "to": "framework/vanilla/guides/cheat-sheet-ui-helpers"
+            },
+            {
+              "label": "Hotkey Hints",
+              "to": "framework/vanilla/guides/hotkey-hints"
+            },
+            {
+              "label": "Held Keys",
+              "to": "framework/vanilla/guides/held-key-state-helpers"
+            },
+            {
+              "label": "Lock Keys",
+              "to": "framework/vanilla/guides/key-lock-state"
+            },
+            {
+              "label": "Accessibility",
+              "to": "framework/vanilla/guides/accessibility"
+            }
+          ]
         }
       ]
     },
@@ -1010,6 +1077,31 @@
             {
               "label": "Hotkey Manager",
               "to": "framework/octane/guides/hotkey-manager"
+            },
+            {
+              "label": "UI Libraries & Overlays",
+              "to": "guides/ui-libraries-and-overlays"
+            }
+          ]
+        },
+        {
+          "label": "vanilla",
+          "children": [
+            {
+              "label": "SSR & Hydration",
+              "to": "framework/vanilla/guides/ssr"
+            },
+            {
+              "label": "Keyboard Layouts",
+              "to": "framework/vanilla/guides/keyboard-layouts"
+            },
+            {
+              "label": "Testing",
+              "to": "framework/vanilla/guides/testing"
+            },
+            {
+              "label": "Hotkey Manager",
+              "to": "framework/vanilla/guides/hotkey-manager"
             },
             {
               "label": "UI Libraries & Overlays",

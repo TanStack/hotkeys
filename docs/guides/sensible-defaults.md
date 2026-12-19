@@ -136,4 +136,8 @@ Pass default options to `createHotkeysScope`. See [Options and shared defaults](
 
 Pass `defaultOptions` to `HotkeysProvider`. See [Options and shared defaults](../framework/octane/guides/hotkeys.md#options-and-shared-defaults).
 
+# Vanilla
+
+The core package has no shared defaults. Pass options to each hotkey, and share an options object between hotkeys that need the same ones. See [Share options across hotkeys](../framework/vanilla/guides/hotkeys.md#share-options-across-hotkeys).
+
 <!-- ::end:framework -->

@@ -1,10 +1,10 @@
 ---
 title: Installation
 id: installation
-description: Install the TanStack Hotkeys adapter for React, Preact, Solid, Angular, Vue, Svelte, Lit, Alpine, Ember, or Octane, plus the optional devtools.
+description: Install TanStack Hotkeys for React, Preact, Solid, Angular, Vue, Svelte, Lit, Alpine, Ember, Octane, or vanilla JavaScript, from npm or a CDN, plus the optional devtools.
 ---
 
-Install the adapter for your framework with your preferred package manager:
+Install the package for your framework with your preferred package manager:
 
 <!-- ::start:tabs variant="package-manager" -->
 
@@ -18,13 +18,11 @@ react: @tanstack/react-hotkeys
 solid: @tanstack/solid-hotkeys
 svelte: @tanstack/svelte-hotkeys
 vue: @tanstack/vue-hotkeys
+vanilla: @tanstack/hotkeys
 
 <!-- ::end:tabs -->
 
-Every framework adapter re-exports `@tanstack/hotkeys`, so you do not need to install the core package separately.
-
-> [!NOTE]
-> Not using a framework? Install `@tanstack/hotkeys` directly for vanilla JavaScript or TypeScript.
+Every framework adapter re-exports `@tanstack/hotkeys`, so you do not need to install the core package separately. Without a framework, install `@tanstack/hotkeys` itself.
 
 ## TypeScript requirements
 
@@ -94,6 +92,68 @@ Requires Octane 0.12 or newer with compiler-enabled `.tsrx` components, and Node
 
 Continue to the [Octane Quick Start](./framework/octane/quick-start) and [Octane guides](./framework/octane/guides/hotkeys).
 
+# Vanilla
+
+`@tanstack/hotkeys` has no runtime dependencies and ships as ES modules, so you can use it with a bundler or load it straight from a CDN.
+
+### With a bundler such as Vite
+
+Install `@tanstack/hotkeys` with the command above and import from it:
+
+```ts
+import { getHotkeyManager } from '@tanstack/hotkeys'
+
+getHotkeyManager().register('Mod+S', () => saveDocument())
+```
+
+To start a new project, Vite's `vanilla-ts` template (or `vanilla` for JavaScript) works without changes:
+
+```sh
+npm create vite@latest my-app -- --template vanilla-ts
+cd my-app
+npm install @tanstack/hotkeys
+```
+
+### From a CDN, with no build step
+
+Import the package in a `<script type="module">`. jsDelivr's `+esm` URL serves it as one file:
+
+```html
+<script type="module">
+  import { getHotkeyManager } from 'https://cdn.jsdelivr.net/npm/@tanstack/hotkeys@1/+esm'
+
+  getHotkeyManager().register('Mod+S', () => {
+    console.log('Saved')
+  })
+</script>
+```
+
+`https://unpkg.com/@tanstack/hotkeys@1/dist/index.js` and `https://esm.sh/@tanstack/hotkeys@1` also work, but the browser downloads each module in the package as a separate request. `@1` loads the newest 1.x release, so pin an exact version, such as `@1.0.1`, when the page must not change on its own.
+
+To write `import ... from '@tanstack/hotkeys'` as the guides do, map the package name to the CDN URL with an import map, placed before your module scripts:
+
+```html
+<script type="importmap">
+  {
+    "imports": {
+      "@tanstack/hotkeys": "https://cdn.jsdelivr.net/npm/@tanstack/hotkeys@1/+esm"
+    }
+  }
+</script>
+<script type="module">
+  import { formatForDisplay, getHotkeyManager } from '@tanstack/hotkeys'
+</script>
+```
+
+Keep these points in mind:
+
+- **JavaScript only:** browsers can't run TypeScript, and many examples in the guides use it. Remove the types, such as `import type` lines, `<HTMLElement>`, and the `!` after `querySelector(...)`, before you paste one into a page.
+- **Module scripts only:** the package has no build that sets a global variable, so a classic `<script src="...">` tag does not work. Use `type="module"`.
+- **No development warnings:** the warnings for invalid or duplicate hotkeys turn on when a bundler sets `process.env.NODE_ENV`. A page with no bundler has no `process`, so they stay off. Call `validateHotkey` to check a hotkey there (see [Core hotkey utilities](./framework/vanilla/guides/hotkey-manager#core-hotkey-utilities)).
+- **One copy per page:** every script on the page must import the same URL. Two different URLs, such as two versions, load two copies with separate hotkey managers.
+
+Continue to the [Vanilla Quick Start](./framework/vanilla/quick-start) and [Vanilla guides](./framework/vanilla/guides/hotkeys).
+
 <!-- ::end:framework -->
 
 ## Optional devtools
@@ -113,6 +173,8 @@ angular: @tanstack/angular-hotkeys-devtools
 vue: @tanstack/vue-hotkeys-devtools
 svelte: @tanstack/svelte-devtools
 svelte: @tanstack/svelte-hotkeys-devtools
+vanilla: @tanstack/devtools
+vanilla: @tanstack/hotkeys-devtools
 
 <!-- ::end:tabs -->
 
@@ -139,6 +201,10 @@ See [Devtools](./devtools) for setup instructions.
 See [Devtools](./devtools) for setup instructions.
 
 # Svelte
+
+See [Devtools](./devtools) for setup instructions.
+
+# Vanilla
 
 See [Devtools](./devtools) for setup instructions.
 

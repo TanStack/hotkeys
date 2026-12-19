@@ -89,6 +89,14 @@ Ember does not currently ship a dedicated Hotkeys devtools adapter.
 
 Octane does not currently ship a dedicated Hotkeys devtools adapter.
 
+# Vanilla
+
+Install the framework-free TanStack Devtools host and the core Hotkeys devtools package:
+
+```sh
+npm install @tanstack/devtools @tanstack/hotkeys-devtools
+```
+
 <!-- ::end:framework -->
 
 ## Setup
@@ -209,6 +217,56 @@ Ember does not currently ship a dedicated Hotkeys devtools adapter.
 
 Octane does not currently ship a dedicated Hotkeys devtools adapter.
 
+# Vanilla
+
+`@tanstack/hotkeys-devtools` exports `HotkeysDevtoolsCore`, a class that mounts the panel into an element. Add it to the `TanStackDevtoolsCore` dock from `@tanstack/devtools` as a plugin, in a module of its own:
+
+```ts
+// devtools.ts
+import { TanStackDevtoolsCore } from '@tanstack/devtools'
+import {
+  HOTKEYS_DEVTOOLS_PLUGIN_NAME,
+  HotkeysDevtoolsCore,
+} from '@tanstack/hotkeys-devtools'
+
+let panel: InstanceType<typeof HotkeysDevtoolsCore> | undefined
+
+const devtools = new TanStackDevtoolsCore({
+  plugins: [
+    {
+      name: HOTKEYS_DEVTOOLS_PLUGIN_NAME,
+      // The dock calls render again when its theme or open state changes
+      render: (el, props) => {
+        panel?.unmount()
+        panel = new HotkeysDevtoolsCore()
+        void panel.mount(el, props)
+      },
+      destroy: () => {
+        panel?.unmount()
+        panel = undefined
+      },
+    },
+  ],
+})
+
+const host = document.createElement('div')
+document.body.append(host)
+devtools.mount(host)
+```
+
+Each `render` call replaces the panel with one that uses the new props. The dock calls `destroy` when the user closes the Hotkeys tab.
+
+`HotkeysDevtoolsCore` becomes a no-op outside development mode, but the dock does not. Load the module only in development. This example uses Vite's `import.meta.env.DEV` flag to keep both out of production builds:
+
+```ts
+// main.ts
+if (import.meta.env.DEV) {
+  void import('./devtools')
+}
+```
+
+`@tanstack/hotkeys-devtools` reads `process.env.NODE_ENV` to choose between the panel and the no-op, so load it through a bundler that replaces that value, such as Vite. The Hotkeys panel appears alongside any other TanStack devtools plugins you add to the dock.
+
 <!-- ::end:framework -->
 
 ## Standalone panel
@@ -306,6 +364,25 @@ Ember does not currently ship a dedicated Hotkeys devtools adapter.
 
 Octane does not currently ship a dedicated Hotkeys devtools adapter.
 
+# Vanilla
+
+`HotkeysDevtoolsCore` renders the panel directly without the TanStack Devtools dock. Create an instance and mount it into an element:
+
+```ts
+import { HotkeysDevtoolsCore } from '@tanstack/hotkeys-devtools'
+
+const panel = new HotkeysDevtoolsCore()
+await panel.mount(document.querySelector<HTMLElement>('#hotkeys-devtools')!, {
+  theme: 'light',
+  devtoolsOpen: true,
+})
+
+// When the host element goes away
+panel.unmount()
+```
+
+`mount` requires both props. `HOTKEYS_DEVTOOLS_DEFAULT_PROPS` holds the defaults the framework panels use: `theme: 'dark'` and `devtoolsOpen: true`. An instance holds one panel at a time, so call `unmount()` before you mount it again.
+
 <!-- ::end:framework -->
 
 ## Production builds
@@ -387,5 +464,13 @@ Ember does not currently ship a dedicated Hotkeys devtools adapter.
 # Octane
 
 Octane does not currently ship a dedicated Hotkeys devtools adapter.
+
+# Vanilla
+
+To include the panel in a production build, import from the production entry point and remove the `import.meta.env.DEV` guard from the setup example:
+
+```ts
+import { HotkeysDevtoolsCore } from '@tanstack/hotkeys-devtools/production'
+```
 
 <!-- ::end:framework -->

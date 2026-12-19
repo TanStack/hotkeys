@@ -46,6 +46,8 @@ pnpm add @tanstack/react-hotkeys
 
 Every framework adapter includes `@tanstack/hotkeys` as a dependency, so both the framework skill and core skills are available without installing `@tanstack/hotkeys` separately.
 
+Without a framework, install `@tanstack/hotkeys` directly. Its `hotkeys-core` and `app-hotkeys` skills cover the core APIs you call from plain DOM code, and no framework skill is needed. Intent reads skills from `node_modules`, so a page that loads the package only from a CDN has none to install.
+
 ## Step 2: Run `intent install`
 
 From your project root, run:
