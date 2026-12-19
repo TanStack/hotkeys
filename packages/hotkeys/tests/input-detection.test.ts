@@ -1,4 +1,4 @@
-import { keydown } from '@tanstack/hotkeys-test-utils'
+import { keydown, keyup } from '@tanstack/hotkeys-test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { isInputElement } from '../src/_event-target'
 import { HotkeyManager } from '../src/hotkey-manager'
@@ -387,6 +387,191 @@ describe('what does not block a hotkey', () => {
     const down = register('ArrowDown')
     keydown({ key: 'ArrowDown', composed: true, target: document })
     expect(down).not.toHaveBeenCalled()
+  })
+})
+
+describe('characters typed into a text field', () => {
+  it('reach only the hotkeys that take them', () => {
+    const input = renderAndFocus('<input type="text">')
+    const k = register('K')
+    keydown({ key: 'k', target: input })
+    expect(k).not.toHaveBeenCalled()
+
+    const j = register('J', { ignoreInputs: false })
+    const l = register('L', { target: input })
+    keydown({ key: 'j', target: input })
+    keydown({ key: 'l', target: input })
+    keydown({ key: 'k', target: input })
+    expect(j).toHaveBeenCalledOnce()
+    expect(l).toHaveBeenCalledOnce()
+    expect(k).not.toHaveBeenCalled()
+  })
+
+  it('still end a keyup hotkey pressed before them', () => {
+    const input = renderAndFocus('<input type="text">')
+    const escape = register('Escape', { eventType: 'keyup' })
+    keydown({ key: 'Escape', target: input })
+    keydown({ key: 'j', target: input })
+    keyup({ key: 'Escape', target: input })
+    expect(escape).not.toHaveBeenCalled()
+  })
+
+  it('keeps the first keyup input check even when no chord matched the press', () => {
+    const target = renderAndFocus('<input>')
+    register('J', { capture: true, eventType: 'keyup' })
+    const callback = vi.fn()
+    HotkeyManager.getInstance().register(['K', 'M'], callback, {
+      eventType: 'keyup',
+    })
+    target.addEventListener('keyup', () => target.setAttribute('readonly', ''))
+
+    // Capture sees the writable field, so the K release cannot start K M
+    // even though the field becomes read-only before the sequence sees it.
+    for (const key of ['k', 'm']) {
+      keydown({ key, target })
+      keyup({ key, target })
+    }
+    expect(callback).not.toHaveBeenCalled()
+  })
+
+  it('keeps listener order when a chord changes phase and a physical key is disabled', () => {
+    const manager = HotkeyManager.getInstance()
+    const calls: Array<string> = []
+    const moved = manager.register('A', () => calls.push('moved'), {
+      capture: true,
+    })
+    manager.register('A', () => calls.push('existing'), {
+      conflictBehavior: 'allow',
+    })
+    manager.register('[KeyA]', () => calls.push('physical'), { enabled: false })
+    moved.setOptions({ capture: false })
+    keydown({ key: 'a', code: 'KeyA', target: document.body })
+    expect(calls).toEqual(['existing', 'moved'])
+  })
+
+  it('checks later sequences that opt in to typing after a protected sequence', () => {
+    const target = renderAndFocus('<input>')
+    const manager = HotkeyManager.getInstance()
+    const callback = vi.fn()
+    manager.register(['G', 'G'], vi.fn())
+    const handle = manager.register(['G', 'K'], callback)
+    keydown({ key: 'g', target })
+    keyup({ key: 'g', target })
+    handle.setOptions({ ignoreInputs: false })
+    for (const key of ['g', 'k']) {
+      keydown({ key, target })
+      keyup({ key, target })
+    }
+    expect(callback).toHaveBeenCalledOnce()
+  })
+
+  it('keeps the input decision from capture when a listener toggles readOnly', () => {
+    const target = renderAndFocus('<input>')
+    register('J', { capture: true })
+    const k = register('K')
+    target.addEventListener('keydown', () => target.toggleAttribute('readonly'))
+
+    // The field was writable when capture first checked it.
+    keydown({ key: 'k', target })
+    expect(k).not.toHaveBeenCalled()
+    keyup({ key: 'k', target })
+
+    // The next press starts read-only and becomes writable before bubbling.
+    keydown({ key: 'k', target })
+    expect(k).toHaveBeenCalledOnce()
+  })
+
+  it('preserves opted-in shortcuts on both sides of the first protected chord', () => {
+    const target = renderAndFocus('<input>')
+    const before = register('K', { ignoreInputs: false })
+    const protectedKey = register('J')
+    const after = register('K', {
+      ignoreInputs: false,
+      conflictBehavior: 'allow',
+    })
+    keydown({ key: 'k', target })
+    keydown({ key: 'j', target })
+    expect(before).toHaveBeenCalledOnce()
+    expect(after).toHaveBeenCalledOnce()
+    expect(protectedKey).not.toHaveBeenCalled()
+  })
+
+  it('picks up changes to release handling and enabled getters between presses', () => {
+    const target = renderAndFocus('<input>')
+    const callback = vi.fn()
+    const handle = HotkeyManager.getInstance().register('K', callback, {
+      ignoreInputs: false,
+      enabled: false,
+    })
+    const press = () => keydown({ key: 'k', code: 'KeyK', target })
+    const release = () => keyup({ key: 'k', code: 'KeyK', target })
+    press()
+    release()
+    handle.setOptions({ enabled: true, eventType: 'keyup' })
+    press()
+    expect(callback).not.toHaveBeenCalled()
+    release()
+    expect(callback).toHaveBeenCalledOnce()
+
+    let enabled = false
+    handle.setOptions({ eventType: 'keydown', enabled: () => enabled })
+    target.addEventListener(
+      'keydown',
+      () => {
+        enabled = true
+      },
+      { once: true },
+    )
+    press()
+    expect(callback).toHaveBeenCalledOnce()
+    release()
+    press()
+    expect(callback).toHaveBeenCalledTimes(2)
+  })
+
+  it('lets a modifier-led sequence finish on a plain character', () => {
+    const target = renderAndFocus('<input>')
+    const save = vi.fn()
+    HotkeyManager.getInstance().register(['Control+K', 'S'], save)
+    keydown({ key: 'k', ctrlKey: true, target })
+    keyup({ key: 'k', ctrlKey: true, target })
+    keydown({ key: 's', target })
+    expect(save).toHaveBeenCalledOnce()
+  })
+
+  it('uses the latest input policy and listener membership for each press', () => {
+    const target = renderAndFocus('<input>')
+    const manager = HotkeyManager.getInstance()
+    const callback = vi.fn()
+    const handle = manager.register('K', callback)
+    const press = () => keydown({ key: 'k', target })
+    press()
+    handle.setOptions({ ignoreInputs: false })
+    press()
+    expect(callback).toHaveBeenCalledOnce()
+
+    handle.setOptions({ ignoreInputs: 'auto' })
+    const own = register('K', { target, stopPropagation: false })
+    press()
+    expect(own).toHaveBeenCalledOnce()
+    expect(callback).toHaveBeenCalledOnce()
+    const other = register('K', {
+      ignoreInputs: false,
+      conflictBehavior: 'allow',
+    })
+    handle.unregister()
+    press()
+    expect(other).toHaveBeenCalledOnce()
+  })
+
+  it('keeps a matched release for the bubble listener after capture ends the press', () => {
+    const target = renderAndFocus('<input>')
+    register('Escape', { capture: true })
+    const save = register('Control+S', { eventType: 'keyup' })
+    keydown({ key: 's', code: 'KeyS', ctrlKey: true, target })
+    // Another listener swallowed the Control release.
+    keyup({ key: 's', code: 'KeyS', target })
+    expect(save).toHaveBeenCalledOnce()
   })
 })
 

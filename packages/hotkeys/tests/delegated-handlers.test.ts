@@ -68,6 +68,22 @@ function register(
 }
 
 describe('afterDelegatedHandlers', () => {
+  it('rechecks a cached outer listener when the inner callback unregisters a chord', () => {
+    const { panel, child } = panelWithChild()
+    const outer = register('removed', panel)
+    register('remaining', panel, { conflictBehavior: 'allow' })
+    HotkeyManager.getInstance().register('K', () => outer.unregister(), {
+      target: child,
+      afterDelegatedHandlers: true,
+      stopPropagation: false,
+    })
+
+    child.focus()
+    keydown({ key: 'x', target: child })
+    keydown({ key: 'k', target: child })
+    expect(log).toEqual(['remaining'])
+  })
+
   it("runs an element target's hotkey after delegated handlers inside it", () => {
     const { panel, child, on } = panelWithChild()
     on(child, () => log.push('child'))
