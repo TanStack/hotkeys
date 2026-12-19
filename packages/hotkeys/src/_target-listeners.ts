@@ -5,11 +5,21 @@ import type { HotkeyEventType, Target } from './hotkey.types'
 /** A node a registration's listener can attach to. */
 export type ListenerTarget = Target | ShadowRoot
 type ListenerGroup = {
+  shared?: boolean
   ids: Set<string>
   keydown: EventListener
   keyup: EventListener
   /** The window counted for this group, kept in case the target moves. */
   view: Window | null
+}
+
+/** Copy only on the first membership change after a dispatch. */
+function mutableIds(group: ListenerGroup) {
+  if (group.shared) {
+    group.ids = new Set(group.ids)
+    group.shared = false
+  }
+  return group.ids
 }
 
 /** Shares keyboard listeners within each target and capture phase. */
@@ -18,7 +28,7 @@ export class TargetListeners {
   /** Listener groups per window, and its Escape listener while any exist. */
   #windows = new Map<Window, { count: number; listener: EventListener }>()
   /** Per event, the registrations each listener group it reached has processed. */
-  #processed = new WeakMap<KeyboardEvent, Map<Set<string>, Set<string>>>()
+  #processed = new WeakMap<KeyboardEvent, Map<ListenerGroup, Set<string>>>()
 
   constructor(
     private dispatch: (
@@ -54,32 +64,35 @@ export class TargetListeners {
       }
     }
     if (!group) {
-      const ids = new Set<string>()
       const listener =
         (eventType: HotkeyEventType): EventListener =>
         (rawEvent) => {
           const event = rawEvent as KeyboardEvent
+          const current = group!
           const earlier = this.#processed.get(event)
           // The same event object can be dispatched again. Seeing the same
           // group twice starts a new dispatch rather than suppressing it.
-          const first = !earlier || earlier.has(ids)
+          const first = !earlier || earlier.has(current)
           const processed = first
-            ? new Map<Set<string>, Set<string>>()
+            ? new Map<ListenerGroup, Set<string>>()
             : earlier
           this.#processed.set(event, processed)
           // Snapshot before callbacks can move registrations between phases.
           // A moved registration must not process this event a second time.
-          const pending = new Set(ids)
-          for (const seen of processed.values()) {
-            for (const registrationId of pending) {
-              if (seen.has(registrationId)) pending.delete(registrationId)
+          current.shared = true
+          let pending = current.ids
+          for (const [previous, seen] of processed) {
+            // An id can only move to this group if it left an earlier one.
+            if (previous.ids !== seen) {
+              pending = new Set(pending)
+              for (const id of seen) pending.delete(id)
             }
           }
-          processed.set(ids, pending)
+          processed.set(current, pending)
           this.dispatch(event, target, eventType, capture, pending, first)
         }
       group = {
-        ids,
+        ids: new Set(),
         keydown: listener('keydown'),
         keyup: listener('keyup'),
         view: getTargetDocument(target as Target).defaultView,
@@ -99,14 +112,14 @@ export class TargetListeners {
       phases.set(capture, group)
       this.#targets.set(target, phases)
     }
-    group.ids.add(id)
+    mutableIds(group).add(id)
   }
 
   remove(target: ListenerTarget, capture: boolean, id: string): void {
     const phases = this.#targets.get(target)
     const group = phases?.get(capture)
     if (!group) return
-    group.ids.delete(id)
+    mutableIds(group).delete(id)
     if (group.ids.size === 0) {
       target.removeEventListener('keydown', group.keydown, capture)
       target.removeEventListener('keyup', group.keyup, capture)
