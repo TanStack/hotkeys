@@ -114,6 +114,8 @@ const subscription = tracker.store.subscribe(render)
 subscription.unsubscribe()
 ```
 
+While both `Shift` keys are held, `heldCodes.Shift` holds only the one pressed last.
+
 ## Read held keys without subscribing to updates
 
 Inside click or canvas handlers where you only need to check key state at the moment of the event, call the tracker's methods directly:

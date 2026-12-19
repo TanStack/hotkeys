@@ -2904,15 +2904,15 @@
       ]
     },
     "source:docs/installation.md": {
-      "fingerprint": "3f316e7141d27dfcf892d90791d7571d58a886d984729645b644dc5261a81f32",
+      "fingerprint": "f106ba8900775a71e2ef9414789ddb5ee2e2d467031e5345177607f1245979e4",
       "snapshot": {
-        "docs/installation.md": "76baaea86fc90a91f9f20ed30125692a6cf969604aab610762a007167d1a007c"
+        "docs/installation.md": "645375bfbeac1d50a1bb6dc53b0d49e6953fb074636a162f6bf5c51e0c04325c"
       },
-      "head": "7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca",
+      "head": "5c4ff6cc4c05c17a75870ddc2f038043d080eb76",
       "outcome": "no-change",
-      "reason": "Docs-only: vanilla JavaScript variants of the existing guides, with no API or behavior change. The framework-neutral skills already cover the core APIs, and a separate vanilla reference was left out to keep the skills small",
+      "reason": "Docs-only: small corrections to the vanilla guides and installation notes after review, with no API or behavior change, so the framework-neutral skills need no update",
       "evidence": [
-        "Changed: docs/installation.md at 7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca"
+        "Changed: docs/installation.md at 5c4ff6cc4c05c17a75870ddc2f038043d080eb76"
       ]
     },
     "source:nx.json": {
@@ -34304,15 +34304,15 @@
       ]
     },
     "source:docs/framework/vanilla/guides/held-key-state-helpers.md": {
-      "fingerprint": "d827444c75a8c49922fab266ed0d58feb31bd1646191ae4e78890ab55d01605c",
+      "fingerprint": "b5add39e1cd12a1be05edd5b3c13484d8025585b4914b17508c4a8101faa76fc",
       "snapshot": {
-        "docs/framework/vanilla/guides/held-key-state-helpers.md": "b3fb96a5d00b7cddb8206f9325cfa1fb6757892d235fd3de901cc7f40619eced"
+        "docs/framework/vanilla/guides/held-key-state-helpers.md": "eb7a3f2e84a322751c11f514b85a21f4f36e7b246bbaa7a19d0564765c2c3347"
       },
-      "head": "176e7cf5f27a3b1a7475072f4a413bf4386f41e6",
+      "head": "5c4ff6cc4c05c17a75870ddc2f038043d080eb76",
       "outcome": "no-change",
-      "reason": "Docs-only: corrected vanilla code samples after review, with no API or behavior change, so the framework-neutral skills need no update",
+      "reason": "Docs-only: small corrections to the vanilla guides and installation notes after review, with no API or behavior change, so the framework-neutral skills need no update",
       "evidence": [
-        "Changed: docs/framework/vanilla/guides/held-key-state-helpers.md at 176e7cf5f27a3b1a7475072f4a413bf4386f41e6"
+        "Changed: docs/framework/vanilla/guides/held-key-state-helpers.md at 5c4ff6cc4c05c17a75870ddc2f038043d080eb76"
       ]
     },
     "source:docs/framework/vanilla/guides/hotkey-hints.md": {
@@ -34376,15 +34376,15 @@
       ]
     },
     "source:docs/framework/vanilla/guides/sequences.md": {
-      "fingerprint": "969e96a82cf20d891c30766708f22a68085eb4f7af8d4c65ea03a8639a60fffc",
+      "fingerprint": "cfeaf9b0d64bd8d241cf0caba8d7a5738114070749c5edfa20d20acf7caee8e4",
       "snapshot": {
-        "docs/framework/vanilla/guides/sequences.md": "b98344f1c9432fd2cde4412f95a179f25277eb33e468b4c02015c72642569887"
+        "docs/framework/vanilla/guides/sequences.md": "e133b96a27942fe5181fcdc47fb5f1d086bf9f95e15edb5e94ac6b371546cfda"
       },
-      "head": "176e7cf5f27a3b1a7475072f4a413bf4386f41e6",
+      "head": "5c4ff6cc4c05c17a75870ddc2f038043d080eb76",
       "outcome": "no-change",
-      "reason": "Docs-only: corrected vanilla code samples after review, with no API or behavior change, so the framework-neutral skills need no update",
+      "reason": "Docs-only: small corrections to the vanilla guides and installation notes after review, with no API or behavior change, so the framework-neutral skills need no update",
       "evidence": [
-        "Changed: docs/framework/vanilla/guides/sequences.md at 176e7cf5f27a3b1a7475072f4a413bf4386f41e6"
+        "Changed: docs/framework/vanilla/guides/sequences.md at 5c4ff6cc4c05c17a75870ddc2f038043d080eb76"
       ]
     },
     "source:docs/framework/vanilla/guides/ssr.md": {

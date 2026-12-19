@@ -161,7 +161,9 @@ function renderPendingKeys(registrations: Map<string, HotkeyRegistration>) {
     .map(toHotkeyRegistrationView)
     .filter(
       (reg): reg is HotkeySequenceRegistrationView =>
-        reg.kind === 'sequence' && reg.matchedStepCount > 0,
+        reg.kind === 'sequence' &&
+        reg.status === 'active' &&
+        reg.matchedStepCount > 0,
     )
     .sort((a, b) => b.matchedStepCount - a.matchedStepCount)[0]
 

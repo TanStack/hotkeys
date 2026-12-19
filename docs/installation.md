@@ -147,6 +147,7 @@ To write `import ... from '@tanstack/hotkeys'` as the guides do, map the package
 
 Keep these points in mind:
 
+- **JavaScript only:** browsers can't run TypeScript, and many examples in the guides use it. Remove the types, such as `import type` lines, `<HTMLElement>`, and the `!` after `querySelector(...)`, before you paste one into a page.
 - **Module scripts only:** the package has no build that sets a global variable, so a classic `<script src="...">` tag does not work. Use `type="module"`.
 - **No development warnings:** the warnings for invalid or duplicate hotkeys turn on when a bundler sets `process.env.NODE_ENV`. A page with no bundler has no `process`, so they stay off. Call `validateHotkey` to check a hotkey there (see [Core hotkey utilities](./framework/vanilla/guides/hotkey-manager#core-hotkey-utilities)).
 - **One copy per page:** every script on the page must import the same URL. Two different URLs, such as two versions, load two copies with separate hotkey managers.
