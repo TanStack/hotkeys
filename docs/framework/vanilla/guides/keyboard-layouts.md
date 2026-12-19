@@ -1,0 +1,83 @@
+---
+title: Type Keys from Other Keyboard Layouts
+id: keyboard-layouts
+description: Register international keyboard layout key sets in TypeScript so hotkey strings type-check with keys such as Ö, ß, and §.
+---
+
+By default, hotkey strings type-check against US QWERTY keys, so `manager.register('Mod+Ö', ...)` reports a TypeScript error even though it already matches at runtime when a German user presses `Ctrl+Ö` or `Cmd+Ö`.
+
+Augmenting `Register.keys` tells TypeScript to accept characters from additional layouts too. It affects types only, adds zero runtime code to your bundle, and does not change how keys match. For how TanStack Hotkeys matches keys across international layouts at runtime, see [Key Matching & Layouts](../../../guides/key-matching-and-layouts.md). To show the character printed on the user's keyboard for a physical binding such as `[KeyQ]`, see [Label physical keys for the user's keyboard](./formatting-display#label-physical-keys-for-the-users-keyboard).
+
+## When you do not need extra layout sets
+
+Most apps never need to register additional layouts. Standard A to Z, 0 to 9, and common US punctuation already match across international keyboards automatically:
+
+- `Mod+S` matches on a Russian keyboard where that key types `ы`.
+- `Mod+;` matches on German `Ctrl+Ö` and Spanish `Ctrl+Ñ` in the same physical slot.
+- On Greek, Cyrillic, and Hebrew keyboards, prefer `Mod+A` over `Mod+Ф` so shortcuts keep working if the user switches back to Latin.
+
+Register layout sets only when you intentionally bind layout-specific keys (such as a single-key `ß` shortcut or shortcuts labeled `Ö` in a localized UI).
+
+## Register layouts
+
+Augment `Register.keys` with a union of the layout sets your app targets:
+
+```ts
+import type { GermanKeys, UsKeys } from '@tanstack/hotkeys'
+
+declare module '@tanstack/hotkeys' {
+  interface Register {
+    keys: UsKeys | GermanKeys
+  }
+}
+```
+
+Place this declaration anywhere in your TypeScript project (such as your app entry file). If you also declare [App (Global) Hotkeys](./app-hotkeys), add `keys` to the same `Register` block or a separate `declare module` block; TypeScript merges both.
+
+```ts
+import { getHotkeyManager } from '@tanstack/hotkeys'
+
+const manager = getHotkeyManager()
+
+manager.register('Mod+Ö', () => toggleComment())
+manager.register('ß', () => toggleSidebar())
+manager.register('Mod+[', () => outdent()) // Valid because UsKeys is in the union
+manager.register('Mod+Ñ', () => search()) // Type error: SpanishKeys is not registered
+```
+
+`hotkey()`, `formatForDisplay`, `defineAppHotkeys`, custom hotkeys, and the `Hotkey` and `HotkeyChord` types all pick up the registered union automatically.
+
+## What registration changes
+
+- **Replaces `UsKeys` unless you include it.** Keep `UsKeys` in the union if you still want US punctuation like `[`. With `keys: GermanKeys` alone, `Mod+[` fails type-checking because German types `[` via `AltGr` or `Option`.
+- **Always allowed.** A to Z, 0 to 9, named keys (`Escape`, `F1`), and physical codes (`[KeyS]`) stay valid under every registration.
+- **Casing.** Write letters uppercase (`Mod+Ö`, not `Mod+ö`), leaving `ß` and Turkish dotless `ı` as typed.
+- **Shift-typed characters.** Layout letters typed with `Shift` (such as Turkish `İ` or Swiss German `È`) require `Shift+` (`Shift+İ`). Shift-typed symbols like `§` (German `Shift+3`) match without `Shift+`, and TypeScript rejects `Shift+§` just like any other `Shift+symbol` string.
+- **Recorder.** `HotkeyRecorder` captures whatever key the user presses, even outside your registered TypeScript union.
+
+## Available key sets
+
+Identical layouts share a set under multiple aliases (such as `AustrianKeys` and `GermanKeys`). Each set includes characters typed unshifted or with `Shift` across Windows, macOS, and Linux, excluding dead keys and `AltGr`/`Option` characters:
+
+| Set | Layouts |
+| --- | --- |
+| `UsKeys` | US QWERTY (default) |
+| `UkKeys` | UK (British) |
+| `GermanKeys`, `AustrianKeys` | German and Austrian QWERTZ |
+| `SwissGermanKeys`, `SwissFrenchKeys` | Swiss German and Swiss French |
+| `FrenchKeys`, `BelgianKeys` | French and Belgian AZERTY |
+| `CanadianFrenchKeys` | Canadian French |
+| `SpanishKeys`, `LatinAmericanKeys` | Spanish (Spain) and Latin American |
+| `PortugueseKeys`, `BrazilianKeys` | Portuguese (Portugal) and Brazilian ABNT2 |
+| `ItalianKeys` | Italian |
+| `DanishKeys`, `NorwegianKeys` | Danish and Norwegian |
+| `SwedishKeys`, `FinnishKeys` | Swedish and Finnish |
+| `IcelandicKeys` | Icelandic |
+| `CzechKeys`, `SlovakKeys`, `HungarianKeys` | Czech, Slovak, and Hungarian QWERTZ |
+| `CroatianKeys`, `SlovenianKeys`, `SerbianLatinKeys` | Croatian, Slovenian, and Serbian (Latin) |
+| `EstonianKeys`, `LithuanianKeys` | Estonian and Lithuanian |
+| `TurkishKeys` | Turkish Q |
+| `RomanianKeys` | Romanian (standard) |
+| `GreekKeys`, `RussianKeys`, `UkrainianKeys`, `BulgarianKeys`, `HebrewKeys` | Greek, Russian, Ukrainian, Bulgarian (BDS), and Hebrew |
+
+Polish and Latvian share US QWERTY base keys without `AltGr`, and most Dutch users use US International, so they do not need separate sets.

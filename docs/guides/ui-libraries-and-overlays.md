@@ -84,6 +84,12 @@ Turn on `ignoreDefaultPrevented: true` if you use `ember-headlessui` menus. `emb
 
 Turn on `ignoreDefaultPrevented: true` if a component library or editor in your app calls `preventDefault()` on handled keys without stopping propagation.
 
+# Vanilla
+
+Turn on `ignoreDefaultPrevented: true` if you use Tiptap, ProseMirror, CodeMirror, or Lexical, or another library that calls `preventDefault()` on handled keys without stopping propagation. Monaco calls `stopPropagation()` on the keys it handles, so your hotkeys never see those events.
+
+The core package has no shared defaults, so set the option on each hotkey or in an [options object you share](../framework/vanilla/guides/hotkeys.md#share-options-across-hotkeys).
+
 <!-- ::end:framework -->
 
 ## Let an open overlay handle `Escape`
@@ -180,5 +186,11 @@ See [Activate a scope](../framework/ember/guides/hotkey-manager.md#activate-a-sc
 Overlays that use native `<dialog>`, `popover`, or standard ARIA dialog/menu roles receive `Escape` automatically.
 
 See [Group hotkeys into scopes](../framework/octane/guides/hotkeys-provider-and-scopes.md#group-hotkeys-into-scopes) to give a custom overlay its own scope.
+
+# Vanilla
+
+Overlays that use native `<dialog>`, `popover`, or standard ARIA dialog/menu roles receive `Escape` automatically. For custom dropdowns or modals without those roles, guard global `Escape` with a scope or `enabled`.
+
+See [Activate a scope](../framework/vanilla/guides/hotkey-manager.md#activate-a-scope) to give a custom overlay its own scope.
 
 <!-- ::end:framework -->

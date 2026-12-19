@@ -177,6 +177,19 @@ function Editor() @{
 }
 ```
 
+# Vanilla
+
+```ts
+import { getHotkeyManager } from '@tanstack/hotkeys'
+
+// Maps to Cmd+S on macOS and Ctrl+S on Windows/Linux, blocks the browser's
+// Save Page dialog, and still fires inside a textarea
+const saveHotkey = getHotkeyManager().register('Mod+S', () => saveDocument())
+
+// Later, when the editor goes away
+saveHotkey.unregister()
+```
+
 <!-- ::end:framework -->
 
 ## Why not write your own `keydown` listeners?
@@ -462,6 +475,26 @@ function Workspace({ isReadOnly }: { isReadOnly: boolean }) @{
 
 See [Hotkeys](./framework/octane/guides/hotkeys) and [Sequences](./framework/octane/guides/sequences).
 
+# Vanilla
+
+```ts
+import { getHotkeyManager } from '@tanstack/hotkeys'
+
+const manager = getHotkeyManager()
+
+const handles = [
+  manager.register('Mod+K', () => openSearch()),
+  // Sequences press one step after another within 1 second by default
+  manager.register(['G', 'H'], () => goHome()),
+  manager.register(['Mod+K', 'Mod+C'], () => commentSelection()),
+]
+
+// Later, when the workspace goes away
+handles.forEach((handle) => handle.unregister())
+```
+
+See [Hotkeys](./framework/vanilla/guides/hotkeys) and [Sequences](./framework/vanilla/guides/sequences).
+
 <!-- ::end:framework -->
 
 ### Type-safe, cross-platform bindings
@@ -666,6 +699,30 @@ useHotkey({ default: 'Space', alternates: ['K', 'MediaPlayPause'] }, () => toggl
 ```
 
 See [Choosing Valid Hotkeys](./framework/octane/guides/choosing-valid-hotkeys) and [Key Matching & Layouts](./guides/key-matching-and-layouts).
+
+# Vanilla
+
+```ts
+import { getHotkeyManager } from '@tanstack/hotkeys'
+
+const manager = getHotkeyManager()
+
+// Logical binding follows the character printed on the user's keyboard
+manager.register('Mod+S', () => save())
+
+// Physical binding follows the US W key position (Z on French AZERTY)
+manager.register('[KeyW]', () => moveUp())
+
+// Different defaults per OS, plus alternates that fire the same callback
+manager.register({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, () => redo())
+manager.register({ default: 'Space', alternates: ['K', 'MediaPlayPause'] }, () => togglePlay())
+
+// Compile-time errors catch mistakes before runtime:
+// manager.register('Shift+Mod+S', ...) -> Mod must come before Shift
+// manager.register('Shift+/', ...) -> write '?' for the character or 'Shift+[Slash]' for position
+```
+
+See [Choosing Valid Hotkeys](./framework/vanilla/guides/choosing-valid-hotkeys) and [Key Matching & Layouts](./guides/key-matching-and-layouts).
 
 <!-- ::end:framework -->
 
@@ -908,6 +965,24 @@ function SaveButton() @{
 
 See [Formatting & Display](./framework/octane/guides/formatting-display) and [Accessibility](./framework/octane/guides/accessibility).
 
+# Vanilla
+
+```ts
+import { formatForAria, formatForDisplay, getHotkeyManager } from '@tanstack/hotkeys'
+
+const button = document.querySelector<HTMLButtonElement>('#save')!
+
+getHotkeyManager().register('Mod+S', () => save())
+button.addEventListener('click', () => save())
+
+// Renders "⌘ S" / "Ctrl+S" and announces "Meta+S" / "Control+S"
+button.querySelector('kbd')!.textContent = formatForDisplay('Mod+S')
+const ariaShortcut = formatForAria('Mod+S')
+if (ariaShortcut) button.setAttribute('aria-keyshortcuts', ariaShortcut)
+```
+
+See [Formatting & Display](./framework/vanilla/guides/formatting-display) and [Accessibility](./framework/vanilla/guides/accessibility).
+
 <!-- ::end:framework -->
 
 ### Scopes and exclusive modals
@@ -1128,6 +1203,23 @@ function ConfirmDialogBody({ onConfirm, onCancel }: ConfirmDialogProps) @{
 
 See [HotkeysProvider & Scopes](./framework/octane/guides/hotkeys-provider-and-scopes).
 
+# Vanilla
+
+```ts
+import { getHotkeyManager } from '@tanstack/hotkeys'
+
+const manager = getHotkeyManager()
+// Suspends 'global' and outer scopes until released
+const release = manager.activateScope('confirm-dialog', { exclusive: true })
+const close = manager.register('Escape', () => closeDialog(), { scope: 'confirm-dialog' })
+
+// Clean up when the dialog closes
+close.unregister()
+release()
+```
+
+See [Activate a scope](./framework/vanilla/guides/hotkey-manager#activate-a-scope).
+
 <!-- ::end:framework -->
 
 ### App (Global) Hotkeys, cheat sheets, and command palettes
@@ -1315,6 +1407,37 @@ function Editor() @{
 ```
 
 See [App (Global) Hotkeys](./framework/octane/guides/app-hotkeys), [Custom (User) Hotkeys](./framework/octane/guides/custom-hotkeys), and [Cheat Sheets & Command Palettes](./framework/octane/guides/cheat-sheet-ui-helpers).
+
+# Vanilla
+
+```ts
+// app-hotkeys.ts: declare IDs, defaults, and metadata once
+export const appHotkeys = defineAppHotkeys({
+  'doc.save': { hotkey: 'Mod+S', meta: { name: 'Save', group: 'Document' } },
+  'nav.home': { hotkey: ['G', 'H'], meta: { name: 'Go home', group: 'Navigation' } },
+})
+
+// Publish one store so cheat sheets, settings screens, and devtools see every shortcut
+export const { store: appHotkeysStore } = provideAppHotkeys(appHotkeys)
+
+// editor.ts: attach callbacks where actions live
+let saveHandle: HotkeyRegistrationHandle | undefined
+
+function registerSave() {
+  saveHandle?.unregister()
+  // The effective hotkey: the user's custom hotkey, or the default
+  const appHotkey = appHotkeysStore.appHotkeys['doc.save']
+  saveHandle = appHotkey.hotkey
+    ? getHotkeyManager().register(appHotkey.hotkey, () => saveDocument(), getAppHotkeyRegistrationOptions(appHotkey))
+    : undefined
+}
+
+registerSave()
+// Register again when the user rebinds a shortcut
+appHotkeysStore.store.subscribe(registerSave)
+```
+
+See [App (Global) Hotkeys](./framework/vanilla/guides/app-hotkeys), [Custom (User) Hotkeys](./framework/vanilla/guides/custom-hotkeys), and [Cheat Sheets & Command Palettes](./framework/vanilla/guides/cheat-sheet-ui-helpers).
 
 <!-- ::end:framework -->
 
@@ -1587,6 +1710,35 @@ function ShortcutInput({ onSave }: { onSave: (hotkey: Hotkey) => void }) @{
 ```
 
 See [Hotkey Recording](./framework/octane/guides/custom-hotkey-recording).
+
+# Vanilla
+
+```ts
+import { HotkeyRecorder, formatForDisplay } from '@tanstack/hotkeys'
+
+const button = document.querySelector<HTMLButtonElement>('#record')!
+
+const recorder = new HotkeyRecorder({
+  maxSteps: Infinity, // Allow both single chords and sequences
+  detectConflicts: true, // Reject keys already registered on the page
+  onRecord: (hotkey) => console.log('Recorded:', hotkey),
+})
+
+button.addEventListener('click', () => recorder.start())
+recorder.store.subscribe(() => {
+  const { isRecording, recordedHotkey } = recorder.store.state
+  button.textContent = isRecording
+    ? 'Press keys...'
+    : recordedHotkey
+      ? formatForDisplay(recordedHotkey)
+      : 'Click to record'
+})
+
+// When the settings screen closes
+recorder.destroy()
+```
+
+See [Hotkey Recording](./framework/vanilla/guides/custom-hotkey-recording).
 
 <!-- ::end:framework -->
 
@@ -1864,6 +2016,45 @@ function Toolbar() @{
 
 See [Hotkey Hints](./framework/octane/guides/hotkey-hints), [Held Keys](./framework/octane/guides/held-key-state-helpers), and [Lock Keys](./framework/octane/guides/key-lock-state).
 
+# Vanilla
+
+```ts
+import {
+  formatForDisplay,
+  getHotkeyHintStore,
+  getHotkeyManager,
+  getKeyStateTracker,
+  matchesHeldModifiers,
+} from '@tanstack/hotkeys'
+
+const manager = getHotkeyManager()
+const tracker = getKeyStateTracker()
+const hints = getHotkeyHintStore() // Lists held modifiers once held for 250 ms
+
+const saveKey = document.querySelector<HTMLElement>('#save kbd')!
+const deleteButton = document.querySelector<HTMLButtonElement>('#delete')!
+const capsLockWarning = document.querySelector<HTMLElement>('#caps-lock')!
+
+manager.register('Mod+S', () => save())
+saveKey.textContent = formatForDisplay('Mod+S')
+
+function render() {
+  // Shows the badge while Mod is held and the hotkey can fire
+  saveKey.hidden = !(
+    matchesHeldModifiers('Mod+S', hints.state.heldKeys) && manager.hasActiveRegistration('Mod+S')
+  )
+  deleteButton.textContent = tracker.isKeyHeld('Shift') ? 'Delete permanently' : 'Move to trash'
+  // true, false, or null until the browser reports it
+  capsLockWarning.hidden = tracker.store.state.locks.CapsLock !== true
+}
+
+render()
+hints.subscribe(render)
+tracker.store.subscribe(render)
+```
+
+See [Hotkey Hints](./framework/vanilla/guides/hotkey-hints), [Held Keys](./framework/vanilla/guides/held-key-state-helpers), and [Lock Keys](./framework/vanilla/guides/key-lock-state).
+
 <!-- ::end:framework -->
 
 ### Devtools
@@ -1979,6 +2170,36 @@ Ember does not currently ship a dedicated Hotkeys devtools adapter. See [Devtool
 
 Octane does not currently ship a dedicated Hotkeys devtools adapter. See [Devtools](./devtools) for supported frameworks.
 
+# Vanilla
+
+```ts
+// devtools.ts: load it only in development, such as behind import.meta.env.DEV
+import { TanStackDevtoolsCore } from '@tanstack/devtools'
+import { HOTKEYS_DEVTOOLS_PLUGIN_NAME, HotkeysDevtoolsCore } from '@tanstack/hotkeys-devtools'
+
+let panel: InstanceType<typeof HotkeysDevtoolsCore> | undefined
+
+new TanStackDevtoolsCore({
+  plugins: [
+    {
+      name: HOTKEYS_DEVTOOLS_PLUGIN_NAME,
+      // The dock calls render again when its theme or open state changes
+      render: (el, props) => {
+        panel?.unmount()
+        panel = new HotkeysDevtoolsCore()
+        void panel.mount(el, props)
+      },
+      destroy: () => {
+        panel?.unmount()
+        panel = undefined
+      },
+    },
+  ],
+}).mount(document.body.appendChild(document.createElement('div')))
+```
+
+See [Devtools](./devtools).
+
 <!-- ::end:framework -->
 
 ## Get started with your framework
@@ -1986,6 +2207,6 @@ Octane does not currently ship a dedicated Hotkeys devtools adapter. See [Devtoo
 Jump straight to the Quick Start for your framework:
 
 - [React](framework/react/quick-start) · [Preact](framework/preact/quick-start) · [Solid](framework/solid/quick-start) · [Angular](framework/angular/quick-start) · [Vue](framework/vue/quick-start)
-- [Svelte](framework/svelte/quick-start) · [Lit](framework/lit/quick-start) · [Alpine](framework/alpine/quick-start) · [Ember](framework/ember/quick-start) · [Octane](framework/octane/quick-start)
+- [Svelte](framework/svelte/quick-start) · [Lit](framework/lit/quick-start) · [Alpine](framework/alpine/quick-start) · [Ember](framework/ember/quick-start) · [Octane](framework/octane/quick-start) · [Vanilla](framework/vanilla/quick-start)
 
-Using vanilla JavaScript or TypeScript without a framework? Install `@tanstack/hotkeys` directly in [Installation](./installation).
+Using JavaScript or TypeScript without a framework? Start with the [Vanilla Quick Start](./framework/vanilla/quick-start), which uses `@tanstack/hotkeys` directly.
