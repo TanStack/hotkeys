@@ -5564,15 +5564,15 @@
       ]
     },
     "source:docs/reference/classes/KeyStateTracker.md": {
-      "fingerprint": "2e0c47b75071c38d8493ed3b910ad8e0f080b96b8b2f512b4ed35dd39df74aa7",
+      "fingerprint": "265d28f087e2f444194cedcd7ef1b81e456b6d7d8abaebc99987d3db3c51be03",
       "snapshot": {
-        "docs/reference/classes/KeyStateTracker.md": "fb86b08a4e774d3ecc45acfc3f24c4ab25abbc589069d819f6aa5054a0e70388"
+        "docs/reference/classes/KeyStateTracker.md": "f275363e7a52c9c63282c2a8d9427a53a041cf8eedfa752de6077f406fc6b0b9"
       },
-      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
+      "head": "1e3606862d23892f0cc1d51426c53e7386c75f03",
       "outcome": "no-change",
       "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/classes/KeyStateTracker.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
+        "Changed: docs/reference/classes/KeyStateTracker.md at 1e3606862d23892f0cc1d51426c53e7386c75f03"
       ]
     },
     "source:docs/reference/functions/checkHotkey.md": {
@@ -5588,15 +5588,15 @@
       ]
     },
     "source:docs/reference/functions/getKeyStateTracker.md": {
-      "fingerprint": "c841be6debf35617a37de4dca25083473279090c3bac7bc515b562a86284af7c",
+      "fingerprint": "ff6249acf260cee75026403a567e4b5b94f70d06504c05d899cbedffd28713fd",
       "snapshot": {
-        "docs/reference/functions/getKeyStateTracker.md": "f6c50c3839789668c4c0fab499837925846bef88d3d65a56f631582b558df1b5"
+        "docs/reference/functions/getKeyStateTracker.md": "707ace59004885dc5514d69afd0f333571285661871fc232c4d3498baf28b6ef"
       },
-      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
+      "head": "1e3606862d23892f0cc1d51426c53e7386c75f03",
       "outcome": "no-change",
       "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/functions/getKeyStateTracker.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
+        "Changed: docs/reference/functions/getKeyStateTracker.md at 1e3606862d23892f0cc1d51426c53e7386c75f03"
       ]
     },
     "source:docs/reference/interfaces/HotkeyChordRecorderOptions.md": {
