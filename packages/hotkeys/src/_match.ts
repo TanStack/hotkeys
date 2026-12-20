@@ -38,6 +38,13 @@ export type KeyboardEventReads = Partial<
   Record<HotkeyPlatform, NormalizedKeyboardEvent>
 >
 
+type WithoutModifierList<T> = T extends unknown ? Omit<T, 'modifiers'> : never
+
+/** The part of a parsed chord that matching reads: its flags and its key or code. */
+type MatchableChord = WithoutModifierList<ParsedHotkeyChord>
+
+const NO_MATCH: KeyboardEventMatch = { matched: false, score: 0 }
+
 /**
  * Matches an event and reports the winning candidate and release identity.
  * A caller that matches one event against many chords passes the same `reads`
@@ -45,7 +52,7 @@ export type KeyboardEventReads = Partial<
  */
 export function matchKeyboardEvent(
   event: KeyboardEvent,
-  parsed: ParsedHotkeyChord,
+  parsed: MatchableChord,
   platform: HotkeyPlatform = detectPlatform(),
   reads: KeyboardEventReads = {},
 ): KeyboardEventMatch {
@@ -53,10 +60,9 @@ export function matchKeyboardEvent(
     event,
     platform,
   ))
-  const noMatch: KeyboardEventMatch = { matched: false, score: 0 }
 
   // Keys pressed while composing belong to the input method editor.
-  if (normalized.isComposing) return noMatch
+  if (normalized.isComposing) return NO_MATCH
 
   // Control, Alt and Meta always match exactly. AltGr's synthetic Control+Alt
   // flags are not modifiers.
@@ -66,18 +72,18 @@ export function matchKeyboardEvent(
     (altGraph ? false : normalized.alt) !== parsed.alt ||
     normalized.meta !== parsed.meta
   ) {
-    return noMatch
+    return NO_MATCH
   }
   const shiftMatches = normalized.shift === parsed.shift
 
   // AltGr matches only the character it typed, never a position. Outside
   // Windows, AltGr that typed nothing new is a modifier no binding includes.
-  if (altGraph && !altGraphTypedCharacter(normalized)) return noMatch
+  if (altGraph && !altGraphTypedCharacter(normalized)) return NO_MATCH
 
   if (parsed.code !== undefined) {
     return !altGraph && shiftMatches && normalized.code === parsed.code
       ? matched(3, normalized)
-      : noMatch
+      : NO_MATCH
   }
 
   // With Command held, macOS reports the unshifted character for many keys:
@@ -119,7 +125,7 @@ export function matchKeyboardEvent(
   }
 
   // Everything below stands in for the character, so Shift must match exactly.
-  if (altGraph || !shiftMatches) return noMatch
+  if (altGraph || !shiftMatches) return NO_MATCH
 
   // Turkish `ı` is its own letter, so an `ı` binding never fires on the `i`
   // key. Its key is Windows' VK_I, though, so `I` also fires there, as in
@@ -166,7 +172,7 @@ export function matchKeyboardEvent(
     usKey === undefined &&
     !positionStandsIn(normalized, platform, event.keyCode)
   ) {
-    return noMatch
+    return NO_MATCH
   }
   // An `Unidentified` named key, such as Shift+Tab on older Firefox for
   // Linux, is named by its code: `Tab`, `ArrowUp` and `F13` are both.
@@ -177,7 +183,7 @@ export function matchKeyboardEvent(
     (normalized.key === 'Unidentified' ? normalized.code : undefined)
   return fallbackKey !== undefined && keysEqual(fallbackKey, parsed.key)
     ? matched(1, normalized)
-    : noMatch
+    : NO_MATCH
 }
 
 /**

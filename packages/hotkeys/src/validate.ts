@@ -67,16 +67,14 @@ function validateChord(hotkey: string): ValidationResult {
 
   const parts = splitChordParts(hotkey).map((p) => p.trim())
 
-  // Must have at least one part (the key)
-  if (parts.length === 0 || parts.some((p) => p === '')) {
+  if (parts.some((p) => p === '')) {
     return invalid('empty-part')
   }
 
   // Validate modifiers (all parts except the last)
-  const modifierParts = parts.slice(0, -1)
-  const keyPart = parts[parts.length - 1]!
+  const keyPart = parts.pop()!
 
-  for (const modifier of modifierParts) {
+  for (const modifier of parts) {
     if (!modifierAlias(modifier)) {
       errors.push({ reason: 'unknown-modifier', part: modifier })
     }

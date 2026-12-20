@@ -12,7 +12,7 @@ type AppHotkeyStatus =
   | "unbound";
 ```
 
-Defined in: [app-hotkeys.ts:828](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L828)
+Defined in: [app-hotkeys.ts:796](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L796)
 
 Status of an app hotkey in the running app.
 - `'active'`: at least one enabled registration

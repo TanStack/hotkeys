@@ -65,3 +65,27 @@ it('finds sequence prefix conflicts in both directions', () => {
   HotkeyManager.getInstance().register('[KeyX]', vi.fn())
   expect(findHotkeyConflicts(['[KeyX]', '[KeyD]'])).toHaveLength(1)
 })
+it('finds nothing for an empty sequence', () => {
+  HotkeyManager.getInstance().register('K', () => {})
+  expect(findHotkeyConflicts([] as never)).toEqual([])
+})
+it('throws for an invalid candidate while nothing is registered', () => {
+  expect(() => findHotkeyConflicts({ key: '[KeyS]' } as never)).toThrow(
+    'code field',
+  )
+})
+it('treats a window as overlapping its own document only', () => {
+  const frame = document.body.appendChild(document.createElement('iframe'))
+  HotkeyManager.getInstance().register('K', () => {}, { target: window })
+  expect(findHotkeyConflicts('K', { target: document })).toHaveLength(1)
+  expect(findHotkeyConflicts('K', { target: window })).toHaveLength(1)
+  expect(findHotkeyConflicts('K', { target: frame.contentDocument! })).toEqual(
+    [],
+  )
+})
+it('applies a custom exclusion to the registration view', () => {
+  const handle = HotkeyManager.getInstance().register('K', () => {})
+  const exclude = vi.fn(({ id }: { id: string }) => id === handle.id)
+  expect(findHotkeyConflicts('K', { exclude })).toEqual([])
+  expect(exclude).toHaveBeenCalledOnce()
+})

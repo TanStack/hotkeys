@@ -9,7 +9,7 @@ title: assertValidHotkey
 function assertValidHotkey(hotkey): void;
 ```
 
-Defined in: [validate.ts:135](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/validate.ts#L135)
+Defined in: [validate.ts:133](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/validate.ts#L133)
 
 Validates a hotkey and throws an error if invalid.
 Useful for development-time validation.

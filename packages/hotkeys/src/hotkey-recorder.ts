@@ -412,7 +412,8 @@ export class HotkeyRecorder {
         return
       }
 
-      const platform = this.#options.platform ?? this.#platform
+      const options = this.#options
+      const platform = options.platform ?? this.#platform
       const normalized = normalizeKeyboardEvent(event, platform)
       // Normalized flags include AltGr reported as Control+Alt on Windows.
       const unmodified =
@@ -429,7 +430,7 @@ export class HotkeyRecorder {
       // let the event pass through so the user can type normally. Buttons
       // don't count: focus often stays on the button that started recording.
       if (
-        this.#options.ignoreInputs !== false &&
+        options.ignoreInputs !== false &&
         !cancels &&
         isTypingEvent(event, view.document)
       )
@@ -441,7 +442,7 @@ export class HotkeyRecorder {
       // registered hotkeys still skip the press.
       if (
         event.key === 'Tab' &&
-        !this.#options.recordTab &&
+        !options.recordTab &&
         !normalized.ctrl &&
         !normalized.alt &&
         !normalized.meta &&
@@ -476,26 +477,32 @@ export class HotkeyRecorder {
         return
       }
 
-      const options = this.#options
-      const enterCommits =
+      if (
         multiStep &&
         options.commitKeys !== 'none' &&
         event.key === 'Enter' &&
         unmodified
-      if (enterCommits) {
+      ) {
         // Commits nothing without steps
         this.commit()
         return
       }
 
       if (isModifierPress(event)) return
-      const rejection = chordRejection(event, platform, options.recordBy)
-      if (rejection) {
-        options.onReject?.(rejection)
-        return
-      }
-      const chord = hotkeyChordFromKeydown(event, platform, options.recordBy)
+      const chord = hotkeyChordFromKeydown(
+        event,
+        platform,
+        options.recordBy,
+        normalized,
+      )
       if (chord === null) {
+        const rejection = chordRejection(
+          event,
+          platform,
+          options.recordBy,
+          normalized,
+        )
+        if (rejection) options.onReject?.(rejection)
         return
       }
 

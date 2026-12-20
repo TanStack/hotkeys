@@ -1076,3 +1076,17 @@ describe('HotkeyRecorder and a key release that never comes', () => {
     expect(released).toEqual(['a'])
   })
 })
+
+it('calls the onClear a subscriber set while recording stopped', () => {
+  const first = vi.fn()
+  const second = vi.fn()
+  const recorder = createRecorder({ onRecord: vi.fn(), onClear: first })
+  recorder.start()
+  const { unsubscribe } = recorder.store.subscribe((state) => {
+    if (!state.isRecording) recorder.setOptions({ onClear: second })
+  })
+  keydown({ key: 'Backspace', code: 'Backspace', target: document.body })
+  unsubscribe()
+  expect(first).not.toHaveBeenCalled()
+  expect(second).toHaveBeenCalledOnce()
+})

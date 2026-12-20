@@ -72,18 +72,14 @@ type KnownChords<T> = [UnknownChordKeys<T> | UnknownStepKeys<T>] extends [never]
 /** Builds a ParsedHotkeyChord, listing held modifiers in canonical order. */
 function toParsedChord(
   identity: { key: string } | { code: string },
-  ctrl: boolean,
-  shift: boolean,
-  alt: boolean,
-  meta: boolean,
+  held: Record<CanonicalModifier, boolean>,
 ): ParsedHotkeyChord {
-  const held = { Control: ctrl, Alt: alt, Shift: shift, Meta: meta }
   return {
     ...identity,
-    ctrl,
-    shift,
-    alt,
-    meta,
+    ctrl: held.Control,
+    shift: held.Shift,
+    alt: held.Alt,
+    meta: held.Meta,
     modifiers: MODIFIER_ORDER.filter((modifier) => held[modifier]),
   }
 }
@@ -115,31 +111,29 @@ export function simplifyHotkey(
   return isHotkeySequence(hotkey) && hotkey.length === 1 ? hotkey[0]! : hotkey
 }
 
+function emptyModifiers(): Record<CanonicalModifier, boolean> {
+  return { Control: false, Shift: false, Alt: false, Meta: false }
+}
+
 function parseChordString(
   chord: string,
   platform: HotkeyPlatform,
 ): ParsedHotkeyChord {
-  const parts = splitChordParts(chord).map((part) => part.trim())
+  const parts = splitChordParts(chord)
   // The last part is the key, and every other part is a modifier
-  const key = normalizeKeyName(parts.pop()!)
-  const modifiers: Set<CanonicalModifier> = new Set()
+  const key = normalizeKeyName(parts.pop()!.trim())
+  const modifiers = emptyModifiers()
 
   for (const part of parts) {
-    const alias = modifierAlias(part)
+    const alias = modifierAlias(part.trim())
     // An unknown modifier leaves the chord without a key, so it registers
     // nothing instead of firing on the bare key.
-    if (!alias) return toParsedChord({ key: '' }, false, false, false, false)
-    modifiers.add(resolveModifier(alias, platform))
+    if (!alias) return toParsedChord({ key: '' }, emptyModifiers())
+    modifiers[resolveModifier(alias, platform)] = true
   }
 
   const code = physicalCodeOf(key)
-  return toParsedChord(
-    code !== undefined ? { code } : { key },
-    modifiers.has('Control'),
-    modifiers.has('Shift'),
-    modifiers.has('Alt'),
-    modifiers.has('Meta'),
-  )
+  return toParsedChord(code !== undefined ? { code } : { key }, modifiers)
 }
 
 /** Resolves a chord object's modifiers. Omitted modifiers are false. */
@@ -148,28 +142,19 @@ function parseChordObject(
   platform: HotkeyPlatform,
 ): ParsedHotkeyChord {
   if (chord.code === undefined) assertLogicalKey(chord.key)
-  let ctrl = chord.ctrl ?? false
-  const shift = chord.shift ?? false
-  const alt = chord.alt ?? false
-  let meta = chord.meta ?? false
-
-  if (chord.mod) {
-    const resolved = resolveModifier('Mod', platform)
-    if (resolved === 'Control') {
-      ctrl = true
-    } else {
-      meta = true
-    }
+  const modifiers = {
+    Control: chord.ctrl ?? false,
+    Shift: chord.shift ?? false,
+    Alt: chord.alt ?? false,
+    Meta: chord.meta ?? false,
   }
+  if (chord.mod) modifiers[resolveModifier('Mod', platform)] = true
 
   return toParsedChord(
     chord.code !== undefined
       ? { code: chord.code }
       : { key: normalizeKeyName(chord.key) },
-    ctrl,
-    shift,
-    alt,
-    meta,
+    modifiers,
   )
 }
 
@@ -197,29 +182,15 @@ function normalizeParsedChord(
       ? parsed.meta && !parsed.ctrl
       : parsed.ctrl && !parsed.meta
 
-  const parts: Array<string> = []
+  const parts: Array<string> = canUseMod
+    ? [
+        'Mod',
+        ...(parsed.alt ? ['Alt'] : []),
+        ...(parsed.shift ? ['Shift'] : []),
+      ]
+    : [...parsed.modifiers]
 
-  if (canUseMod) {
-    parts.push('Mod')
-    if (parsed.alt) {
-      parts.push('Alt')
-    }
-    if (parsed.shift) {
-      parts.push('Shift')
-    }
-  } else {
-    for (const modifier of MODIFIER_ORDER) {
-      if (parsed.modifiers.includes(modifier)) {
-        parts.push(modifier)
-      }
-    }
-  }
-
-  parts.push(
-    parsed.code !== undefined
-      ? `[${parsed.code}]`
-      : normalizeKeyName(parsed.key),
-  )
+  parts.push(parsed.code !== undefined ? `[${parsed.code}]` : parsed.key)
   return parts.join('+') as HotkeyChord
 }
 
@@ -365,10 +336,7 @@ export function parseKeyboardEvent(
 
   return toParsedChord(
     { key: normalized.key },
-    ctrl,
-    shift,
-    alt,
-    normalized.meta,
+    { Control: ctrl, Shift: shift, Alt: alt, Meta: normalized.meta },
   )
 }
 

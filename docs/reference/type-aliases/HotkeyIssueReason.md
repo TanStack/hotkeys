@@ -15,7 +15,7 @@ type HotkeyIssueReason =
   | "unknown-key";
 ```
 
-Defined in: [validate.ts:197](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/validate.ts#L197)
+Defined in: [validate.ts:195](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/validate.ts#L195)
 
 Why a hotkey is invalid or may never fire:
 

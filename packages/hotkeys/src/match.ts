@@ -122,9 +122,27 @@ export function createHotkeyChordHandler(
   callback: HotkeyCallback<HotkeyChordCallbackContext>,
   options: CreateHotkeyChordHandlerOptions = {},
 ): (event: KeyboardEvent) => void {
-  const { preventDefault = true, stopPropagation = true, platform } = options
-  const resolvedPlatform = platform ?? detectPlatform()
+  const { preventDefault, stopPropagation, platform } = options
+  const handler = chordHandler(
+    chord,
+    callback,
+    preventDefault,
+    stopPropagation,
+    platform ?? detectPlatform(),
+  )
+  return (event: KeyboardEvent) => {
+    handler(event)
+  }
+}
 
+/** A chord handler that returns whether the event matched. */
+function chordHandler(
+  chord: RegisterableHotkeyChord | ParsedHotkeyChord,
+  callback: HotkeyCallback<HotkeyChordCallbackContext>,
+  preventDefault = true,
+  stopPropagation = true,
+  resolvedPlatform: HotkeyPlatform,
+): (event: KeyboardEvent) => boolean {
   const parsed = toParsedChord(chord, resolvedPlatform)
   // As register reports it: strings as written, chord objects in normalized
   // form. A parsed chord is formatted, since `register` doesn't take one.
@@ -142,7 +160,8 @@ export function createHotkeyChordHandler(
   }
 
   return (event: KeyboardEvent) => {
-    if (matchesKeyboardEvent(event, parsed, resolvedPlatform)) {
+    const matches = matchesKeyboardEvent(event, parsed, resolvedPlatform)
+    if (matches) {
       if (preventDefault) {
         event.preventDefault()
       }
@@ -151,6 +170,7 @@ export function createHotkeyChordHandler(
       }
       callback(event, context)
     }
+    return matches
   }
 }
 
@@ -180,38 +200,28 @@ export function createMultiHotkeyChordHandler(
   handlers: MultiHotkeyChordHandler,
   options: CreateHotkeyChordHandlerOptions = {},
 ): (event: KeyboardEvent) => void {
-  const { preventDefault = true, stopPropagation = true, platform } = options
+  // Read the options and the platform once for every chord.
+  const { preventDefault, stopPropagation, platform } = options
   const resolvedPlatform = platform ?? detectPlatform()
-
   // Pre-parse all hotkeys for efficiency
-  const parsedHandlers = Object.entries(handlers)
+  const chordHandlers = Object.entries(handlers)
     .filter(
       (entry): entry is [string, HotkeyCallback<HotkeyChordCallbackContext>] =>
         Boolean(entry[1]),
     )
-    .map(([hotkey, handler]) => {
-      const parsed = parseHotkey(hotkey, resolvedPlatform)
-      const context: HotkeyChordCallbackContext = {
-        kind: 'chord',
-        hotkey: hotkey as HotkeyChord,
-        parsedChord: parsed,
-      }
-      return { parsed, handler, context }
-    })
+    .map(([hotkey, handler]) =>
+      chordHandler(
+        hotkey as HotkeyChord,
+        handler,
+        preventDefault,
+        stopPropagation,
+        resolvedPlatform,
+      ),
+    )
 
   return (event: KeyboardEvent) => {
-    for (const { parsed, handler, context } of parsedHandlers) {
-      if (matchesKeyboardEvent(event, parsed, resolvedPlatform)) {
-        if (preventDefault) {
-          event.preventDefault()
-        }
-        if (stopPropagation) {
-          event.stopPropagation()
-        }
-        handler(event, context)
-        return // Only handle the first match
-      }
-    }
+    // Only handle the first match
+    chordHandlers.some((handler) => handler(event))
   }
 }
 

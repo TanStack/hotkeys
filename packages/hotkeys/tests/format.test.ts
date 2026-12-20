@@ -746,3 +746,38 @@ describe('literal plus and split symbol options', () => {
     expect(validateHotkey('Alt+[Key Q]').valid).toBe(false)
   })
 })
+
+describe('display parts', () => {
+  // The last part of a chord is its key, even when it names a modifier.
+  it.each([
+    ['Shift+Option', 'mac', '⇧ ⌥'],
+    ['Shift+ctrl', 'mac', '⇧ ⌃'],
+    ['Shift+mod', 'windows', 'Shift+Ctrl'],
+    ['Shift+Ctrl', 'linux', 'Shift+Ctrl'],
+    ['Shift+Control', 'linux', 'Ctrl+Shift'],
+  ] as const)('formats %s on %s', (hotkey, platform, display) => {
+    expect(formatForDisplay(hotkey as never, { platform })).toBe(display)
+  })
+
+  it('formats chord objects whose key holds a plus sign', () => {
+    const key = (value: string) => ({ key: value, ctrl: true }) as never
+    expect(formatForDisplay(key('+'), { platform: 'windows' })).toBe('Ctrl++')
+    expect(formatForDisplay(key('a+b'), { platform: 'mac' })).toBe('⌃ a b')
+  })
+
+  it.each([
+    ['mac', ['M+S', 'M+S', 'C+S']],
+    ['windows', ['C+S', 'M+S', 'C+S']],
+  ] as const)(
+    'labels Mod as the modifier it resolves to on %s',
+    (platform, labels) => {
+      const keyLabels = { Mod: 'Main', Meta: 'M', Control: 'C' }
+      const options = { platform, useSymbols: false, keyLabels }
+      expect([
+        formatForDisplay('Mod+S', options),
+        formatForDisplay('Meta+S', options),
+        formatForDisplay('Control+S', options),
+      ]).toEqual(labels)
+    },
+  )
+})

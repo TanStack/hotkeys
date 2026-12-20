@@ -9,7 +9,7 @@ title: DefinedAppHotkeys
 type DefinedAppHotkeys<T> = { readonly [K in keyof T & string]: AppHotkey<K, DeclaredDefaultKind<T[K]>> };
 ```
 
-Defined in: [app-hotkeys.ts:439](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L439)
+Defined in: [app-hotkeys.ts:440](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L440)
 
 The app hotkeys returned by `defineAppHotkeys` for a declaration object. An
 entry that is already an app hotkey, spread in from another

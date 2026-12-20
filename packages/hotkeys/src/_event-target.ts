@@ -1,22 +1,51 @@
-import {
-  ACTIVATION_KEYS,
-  CARET_KEYS,
-  COMBOBOX_KEYS,
-  ENTER_KEYS,
-  GRID_KEYS,
-  HORIZONTAL_KEYS,
-  INPUT_KEYS,
-  MENU_KEYS,
-  NAVIGATION_KEYS,
-  RADIO_KEYS,
-  SPACE_KEYS,
-  SPIN_KEYS,
-  TYPEAHEAD,
-  VERTICAL_KEYS,
-} from './_constants'
 import { codeToLogicalKey } from './_keyboard-event'
+import { ownValue } from './_keys'
 import { normalizeKeyName } from './constants'
 import type { Target } from './hotkey.types'
+
+// Bitmask flags for keys that focused controls use themselves.
+const VERTICAL = 1
+const HORIZONTAL = 2
+const HOME_END = 4
+const PAGE = 8
+const ENTER = 16
+const SPACE = 32
+const TYPEAHEAD = 64
+
+const ACTIVATION = ENTER | SPACE
+const NAVIGATION = VERTICAL | HORIZONTAL | HOME_END | PAGE
+const RADIO = VERTICAL | HORIZONTAL | SPACE
+const CARET = HORIZONTAL | HOME_END
+const MENU = VERTICAL | HORIZONTAL | HOME_END | ACTIVATION | TYPEAHEAD
+
+const KEY_BITS: Record<string, number> = {
+  ArrowUp: VERTICAL,
+  ArrowDown: VERTICAL,
+  ArrowLeft: HORIZONTAL,
+  ArrowRight: HORIZONTAL,
+  Home: HOME_END,
+  End: HOME_END,
+  PageUp: PAGE,
+  PageDown: PAGE,
+  Enter: ENTER,
+  Space: SPACE,
+}
+
+/**
+ * Input types that aren't text fields, with the key mask each one keeps.
+ * Browsers report unknown types as `'text'`.
+ */
+const INPUT_KEYS: Record<string, number> = {
+  button: ACTIVATION,
+  submit: ACTIVATION,
+  reset: ACTIVATION,
+  image: ACTIVATION,
+  color: ACTIVATION,
+  file: ACTIVATION,
+  checkbox: SPACE,
+  radio: RADIO,
+  range: NAVIGATION,
+}
 
 // Nodes and windows can come from another frame (a same-origin iframe or a
 // popup window), whose DOM classes differ from this window's. These helpers
@@ -139,7 +168,7 @@ function isHiddenTextField(element: Element): boolean {
  * Practices keyboard patterns (https://www.w3.org/WAI/ARIA/apg/patterns/).
  * Editable text fields never get here: they block every key that types text.
  */
-function getOwnedKeys(element: Element): ReadonlyArray<string> {
+function getOwnedKeyMask(element: Element): number {
   const orientation = element.getAttribute('aria-orientation')
   switch (getRole(element)) {
     case 'button':
@@ -149,68 +178,60 @@ function getOwnedKeys(element: Element): ReadonlyArray<string> {
     case 'menuitem':
     case 'menuitemcheckbox':
     case 'menuitemradio':
-      return ACTIVATION_KEYS
+      return ACTIVATION
     case 'link':
-      return ENTER_KEYS
+      return ENTER
     case 'checkbox':
     case 'switch':
     case 'radio':
-      return SPACE_KEYS
+      return SPACE
     case 'menu':
     case 'menubar':
     case 'tree':
-      return MENU_KEYS
+      return MENU
     case 'listbox':
-      return [
-        ...(orientation === 'horizontal' ? HORIZONTAL_KEYS : VERTICAL_KEYS),
-        'Home',
-        'End',
-        'Enter',
-        'Space',
-        TYPEAHEAD,
-      ]
+      return (
+        (orientation === 'horizontal' ? HORIZONTAL : VERTICAL) |
+        HOME_END |
+        ACTIVATION |
+        TYPEAHEAD
+      )
     case 'combobox':
-      return COMBOBOX_KEYS
+      return VERTICAL | HOME_END | ACTIVATION | TYPEAHEAD
     case 'tablist':
-      return [
-        ...(orientation === 'vertical' ? VERTICAL_KEYS : HORIZONTAL_KEYS),
-        'Home',
-        'End',
-        'Enter',
-        'Space',
-      ]
+      return (
+        (orientation === 'vertical' ? VERTICAL : HORIZONTAL) |
+        HOME_END |
+        ACTIVATION
+      )
     case 'toolbar':
-      return [
-        ...(orientation === 'vertical' ? VERTICAL_KEYS : HORIZONTAL_KEYS),
-        'Home',
-        'End',
-      ]
+      return (orientation === 'vertical' ? VERTICAL : HORIZONTAL) | HOME_END
     case 'grid':
     case 'treegrid':
-      return GRID_KEYS
+      return NAVIGATION | ACTIVATION
     case 'radiogroup':
-      return RADIO_KEYS
+      return RADIO
     case 'slider':
-      return NAVIGATION_KEYS
+      return NAVIGATION
     case 'spinbutton':
-      return SPIN_KEYS
+      return VERTICAL | HOME_END | PAGE
   }
 
   switch (element.localName) {
     case 'button':
     case 'summary':
-      return ACTIVATION_KEYS
+      return ACTIVATION
     case 'input':
       // Only read-only text inputs aren't listed
-      return INPUT_KEYS[(element as HTMLInputElement).type] ?? CARET_KEYS
+      return ownValue(INPUT_KEYS, (element as HTMLInputElement).type) ?? CARET
     case 'textarea':
       // Only read-only textareas
-      return NAVIGATION_KEYS
+      return NAVIGATION
     case 'a':
     case 'area':
-      return element.hasAttribute('href') ? ENTER_KEYS : []
+      return element.hasAttribute('href') ? ENTER : 0
   }
-  return []
+  return 0
 }
 
 /**
@@ -225,13 +246,13 @@ function ownsKey(
   produced: string,
 ): boolean {
   if (event.ctrlKey || event.metaKey || event.altKey) return false
-  const owned = getOwnedKeys(element)
+  const mask = getOwnedKeyMask(element)
+  if (!mask) return false
+  const bit = ownValue(KEY_BITS, key) ?? 0
   if (key === 'Enter' || key === 'Space') {
-    return !event.shiftKey && owned.includes(key)
+    return !event.shiftKey && !!(mask & bit)
   }
-  return (
-    owned.includes(key) || (owned.includes(TYPEAHEAD) && /^.$/u.test(produced))
-  )
+  return !!(mask & bit) || (!!(mask & TYPEAHEAD) && /^.$/u.test(produced))
 }
 
 // The walk
@@ -262,9 +283,9 @@ function findBlocker(
     if (isElement(node)) elements.push(node)
   }
   // The path is empty once dispatch has finished.
-  const origin = event.composedPath()[0]
-  if (isElement(origin) && !elements.includes(origin)) {
-    elements = event.composedPath().filter(isElement)
+  const path = event.composedPath()
+  if (isElement(path[0]) && !elements.includes(path[0])) {
+    elements = path.filter(isElement)
   }
   const index = elements.findIndex(
     (element) =>
@@ -292,7 +313,7 @@ interface EscapeLayers {
   aria: Element | null
 }
 
-const layerCache = new WeakMap<KeyboardEvent, EscapeLayers>()
+const layerCache = /* @__PURE__ */ new WeakMap<KeyboardEvent, EscapeLayers>()
 
 /**
  * Whether the browser closes an open dialog on Escape: a modal one, unless
@@ -403,7 +424,7 @@ export function yieldsEscape(
 }
 
 // Every registration the event reaches asks about the same event.
-const ignoreCache = new WeakMap<KeyboardEvent, Blocker>()
+const ignoreCache = /* @__PURE__ */ new WeakMap<KeyboardEvent, Blocker>()
 
 /**
  * Returns whether a hotkey on `target` should skip an event because a control

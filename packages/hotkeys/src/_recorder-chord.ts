@@ -14,9 +14,10 @@ import {
 import { isAsciiLetter, isLatinLetter, isPrintableKey } from './_keys'
 import { matchKeyboardEvent } from './_match'
 import { isSingleLetterKey } from './constants'
-import { normalizeHotkey, parseHotkey, parseKeyboardEvent } from './parse'
+import { normalizeHotkey, parseHotkey } from './parse'
 import type { RecorderKeyMode, RecorderRejection } from './hotkey-recorder'
 import type { HotkeyChord } from './hotkey.types'
+import type { NormalizedKeyboardEvent } from './key.types'
 import type { HotkeyPlatform } from './platform'
 
 /**
@@ -40,9 +41,10 @@ export function hotkeyChordFromKeydown(
   event: KeyboardEvent,
   platform: HotkeyPlatform,
   recordBy: RecorderKeyMode = 'auto',
+  normalized: NormalizedKeyboardEvent = normalizeKeyboardEvent(event, platform),
 ): HotkeyChord | null {
-  const chord = chordFromKeydown(event, platform, recordBy)
-  return chord && withoutShiftedSymbol(chord, event, platform)
+  const chord = chordFromKeydown(event, platform, recordBy, normalized)
+  return chord && withoutShiftedSymbol(chord, event, platform, normalized)
 }
 
 /**
@@ -58,50 +60,51 @@ function withoutShiftedSymbol(
   chord: HotkeyChord,
   event: KeyboardEvent,
   platform: HotkeyPlatform,
+  normalized: NormalizedKeyboardEvent,
 ): HotkeyChord | null {
   const parsed = parseHotkey(chord, platform)
   if (!parsed.shift || parsed.key === undefined || !isSymbol(parsed.key)) {
     return chord
   }
   const symbol = { ...parsed, shift: false }
-  const symbolFires = matchKeyboardEvent(event, symbol, platform).matched
+  const reads = { [platform]: normalized }
+  const symbolFires = matchKeyboardEvent(event, symbol, platform, reads).matched
   const shiftUnknown =
     (platform === 'mac' &&
       parsed.meta &&
       !MAC_COMMAND_SHIFTED_SYMBOLS.has(parsed.key)) ||
     /^Numpad/.test(event.code)
   if (symbolFires && !shiftUnknown) return normalizeHotkey(symbol, platform)
-  const { ctrl, shift, alt, meta } = parsed
   if (
     hasUsableCode(event) &&
     !isModifierCode(event.code) &&
-    !normalizeKeyboardEvent(event, platform).altGraph
+    !normalized.altGraph
   ) {
-    return normalizeHotkey(
-      { ctrl, shift, alt, meta, code: event.code },
-      platform,
-    )
+    const { key: _key, ...modifiers } = parsed
+    return normalizeHotkey({ ...modifiers, code: event.code }, platform)
   }
   return symbolFires ? normalizeHotkey(symbol, platform) : null
 }
 
 /** A one-character key other than a letter or digit, such as `?` or `§`. */
 function isSymbol(key: string): boolean {
-  return [...key].length === 1 && !/^(\p{Letter}|[0-9])$/u.test(key)
+  return /^[^\p{Letter}0-9]$/u.test(key)
 }
 
 function chordFromKeydown(
   event: KeyboardEvent,
   platform: HotkeyPlatform,
   recordBy: RecorderKeyMode,
+  normalized: NormalizedKeyboardEvent,
 ): HotkeyChord | null {
-  const normalized = normalizeKeyboardEvent(event, platform)
   if (normalized.isComposing || isModifierPress(event)) return null
-  const parsed = parseKeyboardEvent(event, platform)
-  const { key: _key, code: _code, ...modifiers } = parsed
-  const key = recordBy === 'auto' ? keyName(event, platform) : undefined
+  const ctrl = normalized.altGraph ? false : normalized.ctrl
+  const alt = normalized.altGraph ? false : normalized.alt
+  const { shift, meta } = normalized
+  const modifiers = { ctrl, shift, alt, meta }
+  const key =
+    recordBy === 'auto' ? keyName(event, platform, normalized) : undefined
   if (key !== undefined) {
-    const { ctrl, shift, alt, meta } = parsed
     // A character Shift typed, such as `?`, is written without Shift. The
     // digit row with Control, Command or Alt keeps it, since `Mod+1` stands
     // for the key and also fires with Shift.
@@ -112,14 +115,12 @@ function chordFromKeydown(
     // Cmd+Shift+/ on the US `/` key is `Mod+?`.
     const keepShift =
       digitRow || (platform === 'mac' && meta && !alt && key === normalized.key)
+    const reads = { [platform]: normalized }
     // A name is only kept when it fires for the press that recorded it.
     for (const withShift of [keepShift && shift, shift]) {
       const chord = { ...modifiers, shift: withShift, key }
-      if (matchKeyboardEvent(event, chord, platform).matched) {
-        return normalizeHotkey(
-          { ctrl, shift: withShift, alt, meta, key },
-          platform,
-        )
+      if (matchKeyboardEvent(event, chord, platform, reads).matched) {
+        return normalizeHotkey(chord, platform)
       }
     }
   }
@@ -139,12 +140,12 @@ function chordFromKeydown(
   // position. A dead key, or a key that isn't written like a key name, is
   // recorded only when asked for by key. AltGr that typed nothing, such as
   // AltGr+Home on Linux, fires no hotkey, so it records nothing.
-  return parsed.key &&
+  return normalized.key &&
     !(normalized.altGraph && !altGraphTypedCharacter(normalized)) &&
-    parsed.key !== 'Unidentified' &&
+    normalized.key !== 'Unidentified' &&
     (recordBy === 'key' ||
-      (parsed.key !== 'Dead' && isKeyNameShape(parsed.key)))
-    ? normalizeHotkey(parsed, platform)
+      (normalized.key !== 'Dead' && isKeyNameShape(normalized.key)))
+    ? normalizeHotkey({ ...modifiers, key: normalized.key }, platform)
     : null
 }
 
@@ -173,9 +174,8 @@ function chordFromKeydown(
 function keyName(
   event: KeyboardEvent,
   platform: HotkeyPlatform,
+  { key, code, ctrl, meta, alt, shift, altGraph }: NormalizedKeyboardEvent,
 ): string | undefined {
-  const { key, code, ctrl, meta, alt, shift, altGraph } =
-    normalizeKeyboardEvent(event, platform)
   if (
     !key ||
     key === 'Unidentified' ||
@@ -218,7 +218,7 @@ function keyName(
 }
 
 /**
- * Explains why a key press cannot be recorded before syntax/policy checks.
+ * Explains why a key press that produced no chord could not be recorded.
  * Recording by key accepts produced characters instead of requiring a code,
  * but rejects AltGr that typed nothing new, which no hotkey matches.
  */
@@ -226,8 +226,8 @@ export function chordRejection(
   event: KeyboardEvent,
   platform: HotkeyPlatform,
   recordBy: RecorderKeyMode = 'auto',
+  normalized: NormalizedKeyboardEvent = normalizeKeyboardEvent(event, platform),
 ): RecorderRejection | undefined {
-  const normalized = normalizeKeyboardEvent(event, platform)
   if (recordBy === 'key') {
     // AltGr that typed nothing new, such as AltGr+Home outside Windows, fires
     // no hotkey, so recording the bare key would store one this press misses.
@@ -237,12 +237,9 @@ export function chordRejection(
   }
   // AltGr is character entry, often reported as synthetic Ctrl+Alt; macOS
   // Option is handled separately. `'auto'` records the character it typed.
-  const unrecorded =
-    recordBy === 'code' ||
-    hotkeyChordFromKeydown(event, platform, recordBy) === null
-  if (normalized.altGraph && unrecorded) return { reason: 'alt-graph' }
+  if (normalized.altGraph) return { reason: 'alt-graph' }
   // Without a code, a press can still be recorded by its name.
-  if (!hasUsableCode(event) && unrecorded) return { reason: 'missing-code' }
+  if (!hasUsableCode(event)) return { reason: 'missing-code' }
   return undefined
 }
 

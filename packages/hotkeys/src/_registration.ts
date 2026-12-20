@@ -124,7 +124,7 @@ export function optionsEqual(left: object, right: object): boolean {
   )
 }
 
-function recordsEqual(
+export function recordsEqual(
   a: object,
   b: object,
   equal: (key: string, a: unknown, b: unknown) => boolean,

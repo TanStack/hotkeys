@@ -23,7 +23,7 @@ import {
   PUNCTUATION_KEY_DISPLAY_LABELS,
   WINDOWS_MODIFIER_LABELS,
 } from './display-labels'
-import { normalizeHotkey, parseHotkey } from './parse'
+import { parseHotkey } from './parse'
 import { detectPlatform, isPlatformHotkeys, resolveModifier } from './platform'
 import type { UncheckedChordObject } from './_chord'
 import type {
@@ -65,19 +65,10 @@ export function formatHotkey(
 
 function formatParsedChord(parsed: ParsedHotkeyChord): string {
   if (parsed.code === undefined) assertLogicalKey(parsed.key)
-  const parts: Array<string> = []
-
-  // Add modifiers in canonical order
-  for (const modifier of MODIFIER_ORDER) {
-    if (parsed.modifiers.includes(modifier)) {
-      parts.push(modifier)
-    }
-  }
-
-  // Add the key
-  parts.push(parsed.code !== undefined ? `[${parsed.code}]` : parsed.key)
-
-  return parts.join('+')
+  return [
+    ...MODIFIER_ORDER.filter((modifier) => parsed.modifiers.includes(modifier)),
+    parsed.code !== undefined ? `[${parsed.code}]` : parsed.key,
+  ].join('+')
 }
 
 /**
@@ -293,10 +284,11 @@ function formatChordParts(
   const modifierSymbols = modifierSymbolsEnabled(options)
   const keySymbols =
     typeof symbols === 'boolean' ? symbols : (symbols.keys ?? true)
-  const normalized = normalizeHotkey(hotkey, platform)
-  const segments = splitChordParts(normalized)
-  // Canonical registration puts Mod first; display resolves it to Command on
-  // macOS. Held modifiers, such as `Shift+Control`, take the same order.
+  // The parts of the chord's canonical string, with each modifier by name.
+  const segments = splitChordParts(
+    formatParsedChord(parseHotkey(hotkey, platform)),
+  )
+  // Held modifiers, such as `Shift+Control`, take the canonical order too.
   const modifierIndex = (segment: string) => {
     const index = MODIFIER_ORDER.indexOf(
       (segment === 'Mod'
@@ -536,14 +528,7 @@ export function formatForAria(
         ? ariaCodeName(parsed.code, options.layoutMap)
         : ariaKeyName(parsed.key)
     if (key === undefined) continue
-    shortcuts.add(
-      [
-        ...MODIFIER_ORDER.filter((modifier) =>
-          parsed.modifiers.includes(modifier),
-        ),
-        key,
-      ].join('+'),
-    )
+    shortcuts.add([...parsed.modifiers, key].join('+'))
   }
   return shortcuts.size > 0 ? [...shortcuts].join(' ') : undefined
 }

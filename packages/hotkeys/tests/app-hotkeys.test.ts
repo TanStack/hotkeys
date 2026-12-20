@@ -7,6 +7,8 @@ import {
   isAppHotkey,
   isCustomHotkey,
   parseHotkey,
+  provideAppHotkeys,
+  publishAppHotkeysStore,
   resolveAppHotkey,
   toHotkeyRegistrationView,
 } from '../src'
@@ -665,5 +667,28 @@ describe('AppHotkeysStore.setOptions platform', () => {
 
     expect(listener).not.toHaveBeenCalled()
     subscription.unsubscribe()
+  })
+})
+
+describe('published app hotkeys', () => {
+  afterEach(() => {
+    HotkeyManager.resetInstance()
+  })
+
+  it('publishes a store and removes it on dispose', () => {
+    const { store, dispose } = provideAppHotkeys(appHotkeys)
+    expect(HotkeyManager.getInstance().appHotkeys.state).toBe(store)
+    dispose()
+    expect(HotkeyManager.getInstance().appHotkeys.state).toBeNull()
+  })
+
+  it('keeps a newer store when an older one is disposed', () => {
+    const { dispose } = provideAppHotkeys(appHotkeys)
+    const newer = new AppHotkeysStore(appHotkeys)
+    const disposeNewer = publishAppHotkeysStore(newer)
+    dispose()
+    expect(HotkeyManager.getInstance().appHotkeys.state).toBe(newer)
+    disposeNewer()
+    expect(HotkeyManager.getInstance().appHotkeys.state).toBeNull()
   })
 })

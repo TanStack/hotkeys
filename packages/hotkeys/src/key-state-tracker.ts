@@ -3,7 +3,6 @@ import { createStore } from './_store'
 import { MODIFIER_KEYS, normalizeKeyName } from './constants'
 import { detectPlatform } from './platform'
 import type { Store } from './_store'
-import type { KeyIdentity } from './key.types'
 
 /**
  * State interface for the KeyStateTracker.
@@ -90,7 +89,7 @@ export class KeyStateTracker {
     getDefaultKeyStateTrackerState(),
   )
 
-  #heldEntries: Map<string, KeyIdentity> = new Map()
+  #heldEntries: Map<string, [key: string, code: string]> = new Map()
   /** Read once, since mousemove reads lock state many times a second. */
   #mac = detectPlatform() === 'mac'
   /** Lock key states, published with the next held key or lock change. */
@@ -106,20 +105,15 @@ export class KeyStateTracker {
    * Gets the singleton instance of KeyStateTracker.
    */
   static getInstance(): KeyStateTracker {
-    if (!KeyStateTracker.#instance) {
-      KeyStateTracker.#instance = new KeyStateTracker()
-    }
-    return KeyStateTracker.#instance
+    return (KeyStateTracker.#instance ??= new KeyStateTracker())
   }
 
   /**
    * Resets the singleton instance. Useful for testing.
    */
   static resetInstance(): void {
-    if (KeyStateTracker.#instance) {
-      KeyStateTracker.#instance.destroy()
-      KeyStateTracker.#instance = null
-    }
+    KeyStateTracker.#instance?.destroy()
+    KeyStateTracker.#instance = null
   }
 
   /**
@@ -149,7 +143,7 @@ export class KeyStateTracker {
           (!event.isComposing && event.keyCode !== 229)) &&
         !this.#heldEntries.has(identity)
       ) {
-        this.#heldEntries.set(identity, { key, code: event.code })
+        this.#heldEntries.set(identity, [key, event.code])
         changed = true
       }
       this.#publish(changed, locksChanged)
@@ -166,8 +160,8 @@ export class KeyStateTracker {
 
       // Code-less keyup events can only be paired by their logical key.
       if (!event.code) {
-        for (const [entryIdentity, entry] of this.#heldEntries) {
-          if (entry.key === key) this.#heldEntries.delete(entryIdentity)
+        for (const [entryIdentity, [heldKey]] of this.#heldEntries) {
+          if (heldKey === key) this.#heldEntries.delete(entryIdentity)
         }
       }
 
@@ -237,15 +231,15 @@ export class KeyStateTracker {
   #reconcileModifiers(event: KeyboardEvent | MouseEvent): boolean {
     const size = this.#heldEntries.size
     if (event.isTrusted) {
-      for (const [identity, entry] of this.#heldEntries) {
+      for (const [identity, [key]] of this.#heldEntries) {
         const released =
-          (entry.key === 'Control' && !event.ctrlKey) ||
-          (entry.key === 'Alt' && !event.altKey) ||
-          (entry.key === 'Shift' && !event.shiftKey) ||
-          (entry.key === 'Meta' && !event.metaKey) ||
+          (key === 'Control' && !event.ctrlKey) ||
+          (key === 'Alt' && !event.altKey) ||
+          (key === 'Shift' && !event.shiftKey) ||
+          (key === 'Meta' && !event.metaKey) ||
           // AltGr has no event flag, only modifier state. A missed AltGr
           // keyup otherwise hides every hint until the window blurs.
-          (entry.key === 'AltGraph' &&
+          (key === 'AltGraph' &&
             typeof event.getModifierState === 'function' &&
             !event.getModifierState('AltGraph'))
         if (released) this.#heldEntries.delete(identity)
@@ -300,25 +294,17 @@ export class KeyStateTracker {
   /** Forgets every held key that isn't a modifier. Returns whether any was held. */
   #releaseNonModifiers(): boolean {
     const size = this.#heldEntries.size
-    for (const [identity, entry] of this.#heldEntries) {
-      if (!MODIFIER_KEYS.has(entry.key)) this.#heldEntries.delete(identity)
+    for (const [identity, [key]] of this.#heldEntries) {
+      if (!MODIFIER_KEYS.has(key)) this.#heldEntries.delete(identity)
     }
     return this.#heldEntries.size !== size
   }
 
-  /**
-   * Syncs the internal Set to the Store state.
-   */
+  /** Keep the first press order and the most recent code for each key. */
   #syncState(): void {
-    const heldKeys = Array.from(
-      new Set(Array.from(this.#heldEntries.values(), (entry) => entry.key)),
-    )
-    const heldCodes = Object.fromEntries(
-      Array.from(this.#heldEntries.values(), (entry) => [
-        entry.key,
-        entry.code,
-      ]),
-    )
+    const codes = new Map(this.#heldEntries.values())
+    const heldKeys = [...codes.keys()]
+    const heldCodes = Object.fromEntries(codes)
     this.store.setState((state) => ({
       ...state,
       heldKeys,
@@ -358,9 +344,10 @@ export class KeyStateTracker {
    */
   isKeyHeld(key: string): boolean {
     const normalizedKey = normalizeKeyName(key)
-    return Array.from(this.#heldEntries.values()).some(
-      (entry) => entry.key === normalizedKey,
-    )
+    for (const [heldKey] of this.#heldEntries.values()) {
+      if (heldKey === normalizedKey) return true
+    }
+    return false
   }
 
   /**

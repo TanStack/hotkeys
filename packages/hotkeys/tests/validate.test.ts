@@ -1,5 +1,8 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { HotkeyManager, getHotkeyManager } from '../src/hotkey-manager'
+import { parseHotkey } from '../src/parse'
 import { assertValidHotkey, checkHotkey, validateHotkey } from '../src/validate'
+import type { RegisterableHotkey } from '../src/hotkey.types'
 
 describe('validateHotkey', () => {
   describe('valid hotkeys', () => {
@@ -176,5 +179,53 @@ describe('checkHotkey', () => {
     expect(errorSpy).toHaveBeenCalled()
 
     errorSpy.mockRestore()
+  })
+})
+
+describe('error messages', () => {
+  afterEach(() => {
+    HotkeyManager.resetInstance()
+  })
+
+  const conflict = (hotkey: RegisterableHotkey) => () => {
+    const options = { platform: 'windows', conflictBehavior: 'error' } as const
+    getHotkeyManager().register(hotkey, () => {}, options)
+    getHotkeyManager().register(hotkey, () => {}, options)
+  }
+
+  it.each([
+    [
+      'a duplicate chord',
+      conflict('Mod+S'),
+      "[hotkeys] 'Mod+S' is already registered",
+    ],
+    [
+      'a duplicate sequence',
+      conflict(['G', 'G']),
+      "[hotkeys] 'G G' is already registered",
+    ],
+    [
+      'an unknown modifier',
+      () => assertValidHotkey('Ctl+K'),
+      "[hotkeys] Invalid hotkey 'Ctl+K': unknown-modifier 'Ctl'",
+    ],
+    [
+      'an empty hotkey',
+      () => assertValidHotkey(''),
+      "[hotkeys] Invalid hotkey '': empty",
+    ],
+    [
+      'a code in the key field',
+      () => parseHotkey({ key: '[KeyS]' } as never),
+      "[hotkeys] Put '[KeyS]' in the code field, not key",
+    ],
+  ])('names the problem for %s', (_, run, expected) => {
+    let message = ''
+    try {
+      run()
+    } catch (error) {
+      message = (error as Error).message
+    }
+    expect(message).toBe(expected)
   })
 })

@@ -12,7 +12,7 @@ type DisplayHotkey =
 | PlatformHotkeys<DisplayPlatformEntry>;
 ```
 
-Defined in: [format.ts:98](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L98)
+Defined in: [format.ts:89](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/format.ts#L89)
 
 A hotkey to display: a chord, a sequence of chords, or a hotkey per
 platform, which displays its entry for the platform.

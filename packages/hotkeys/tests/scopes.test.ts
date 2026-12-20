@@ -490,4 +490,24 @@ describe('provider scope helpers', () => {
     release()
     expect(manager.scopes.state.exclusive).toBeNull()
   })
+
+  it('keeps scope checks in step with the published scopes after destroy', () => {
+    const manager = HotkeyManager.getInstance()
+    const release = manager.activateScope('dialog', { exclusive: true })
+    manager.destroy()
+    expect(manager.isScopeActive('dialog')).toBe(
+      manager.scopes.state.active.includes('dialog'),
+    )
+    release()
+    expect(manager.isScopeActive('dialog')).toBe(false)
+    expect(manager.scopes.state).toMatchObject({ active: [], exclusive: null })
+  })
+
+  it('orders a scope before two scopes that name each other as parents', () => {
+    const manager = HotkeyManager.getInstance()
+    manager.activateScope('c', { parent: 'a' })
+    manager.activateScope('a', { parent: 'b' })
+    manager.activateScope('b', { parent: 'a' })
+    expect(manager.scopes.state.active).toEqual(['c', 'a', 'b'])
+  })
 })

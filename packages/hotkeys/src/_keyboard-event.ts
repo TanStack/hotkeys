@@ -27,12 +27,10 @@ export function normalizeKeyboardEvent(
     // WebKit reports AltGraph for Option on some macOS keyboard layouts. Option
     // remains a normal Alt shortcut modifier there, so only use this signal on
     // Windows/Linux, where it means AltGr is held.
-    altGraph =
-      platform !== 'mac' &&
-      typeof event.getModifierState === 'function' &&
-      event.getModifierState('AltGraph')
+    altGraph = platform !== 'mac' && event.getModifierState('AltGraph')
   } catch {
-    // Synthetic events and older browsers may not implement this reliably.
+    // Synthetic events and older browsers may not implement this, or not
+    // reliably. Calling a missing method throws too.
   }
 
   const key = (event.key || '').normalize('NFC')
@@ -117,14 +115,10 @@ export function keepsSequenceProgress(event: KeyboardEvent): boolean {
  * turn recorded physical bindings into logical bindings or display labels.
  */
 export function codeToLogicalKey(code: string): string | undefined {
-  if (/^Key[A-Z]$/i.test(code)) return code.slice(3).toUpperCase()
-  if (/^Digit[0-9]$/i.test(code)) return code.slice(5)
-  if (/^Numpad[0-9]$/i.test(code)) return code.slice(6)
-
-  const punctuation = ownValue(PUNCTUATION_CODE_MAP, code)
-  if (punctuation !== undefined) return punctuation
-
-  return ownValue(NAMED_CODE_KEYS, code)
+  if (/^(Key[A-Z]|Digit\d|Numpad\d)$/i.test(code)) {
+    return code.slice(-1).toUpperCase()
+  }
+  return ownValue(PUNCTUATION_CODE_MAP, code) ?? ownValue(NAMED_CODE_KEYS, code)
 }
 
 /**
