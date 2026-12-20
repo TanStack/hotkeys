@@ -37,20 +37,14 @@ export function modifierAlias(token: string): ResolvableModifier | undefined {
  * that separates it, so `Control+` has an empty key: `['Control', '']`.
  */
 export function splitChordParts(hotkey: string): Array<string> {
-  if (hotkey === '+') return ['+']
-  if (!hotkey.endsWith('++')) return hotkey.split('+')
-  const parts = hotkey.slice(0, -2).split('+')
-  parts.push('+')
+  const parts = hotkey.split('+')
+  if (hotkey === '+' || hotkey.endsWith('++')) parts.splice(-2, 2, '+')
   return parts
 }
 
 /** The code inside a physical token: `[KeyS]` → `KeyS`. Undefined for anything else. */
 export function physicalCodeOf(token: string): string | undefined {
-  return token.startsWith('[') &&
-    token.endsWith(']') &&
-    isCodeName(token.slice(1, -1))
-    ? token.slice(1, -1)
-    : undefined
+  return /^\[([A-Za-z][A-Za-z0-9]*)\]$/.exec(token)?.[1]
 }
 
 /** Whether a string has the shape of a `KeyboardEvent.code`, such as `KeyS`. */

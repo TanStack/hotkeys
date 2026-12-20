@@ -4,6 +4,7 @@ import { chordHasKey, hotkeySteps } from './_chord'
 import { GLOBAL_SCOPE } from './_constants'
 import { canWarn } from './_dev'
 import { ownValue } from './_keys'
+import { recordsEqual } from './_registration'
 import { stepsOverlap } from './_steps'
 import { createStore } from './_store'
 import { HOTKEY_PLATFORMS } from './constants'
@@ -638,20 +639,15 @@ function sameSavedValue(left: unknown, right: unknown): boolean {
       left.every((step, i) => Object.is(step, right[i]))
     )
   }
-  if (typeof left !== 'object' || typeof right !== 'object') return false
-  if (left === null || right === null) return false
-  const keys = Object.keys(left)
-  return (
-    keys.length === Object.keys(right).length &&
-    keys.every(
-      (key) =>
-        Object.hasOwn(right, key) &&
-        sameSavedValue(
-          (left as Record<string, unknown>)[key],
-          (right as Record<string, unknown>)[key],
-        ),
-    )
-  )
+  if (
+    typeof left !== 'object' ||
+    typeof right !== 'object' ||
+    left === null ||
+    right === null
+  ) {
+    return false
+  }
+  return recordsEqual(left, right, (_, a, b) => sameSavedValue(a, b))
 }
 
 /** Copies saved custom hotkeys, so later changes made in place are detected. */
@@ -665,14 +661,6 @@ function copySavedCustomHotkeys(saved: unknown): unknown {
 }
 
 /** Whether two saved custom hotkeys objects hold the same data. */
-function sameSavedCustomHotkeys(left: unknown, right: unknown): boolean {
-  // Never passed equals {}. null is a distinct value, so a change to it clears.
-  return sameSavedValue(
-    left === undefined ? {} : left,
-    right === undefined ? {} : right,
-  )
-}
-
 /** Whether two app hotkeys can apply at the same time. */
 function scopesOverlap(
   a: { readonly scope?: string },
@@ -692,25 +680,6 @@ export interface RecordedKeyPresses {
   event?: KeyboardEvent
   /** The key press that recorded each step of a sequence. */
   events?: ReadonlyArray<KeyboardEvent>
-}
-
-/**
- * Whether two hotkeys collide: at every step they share, the chords are equal
- * or the key press that recorded the left one fires both. One sequence that
- * starts with the other collides too.
- */
-function hotkeysOverlap(
-  left: Hotkey,
-  right: Hotkey,
-  platform: HotkeyPlatform,
-  events?: ReadonlyArray<KeyboardEvent>,
-): boolean {
-  return stepsOverlap(
-    hotkeySteps(left),
-    hotkeySteps(right),
-    [platform, platform],
-    events,
-  )
 }
 
 /**
@@ -960,35 +929,28 @@ export class AppHotkeysStore<T extends AppHotkeys = AppHotkeys> {
     const platformChanged =
       'platform' in rest && rest.platform !== this.#options.platform
     this.#options = { ...this.#options, ...rest }
+    let changed = false
+    if (
+      customHotkeys !== undefined &&
+      !sameSavedValue(
+        customHotkeys,
+        this.#savedCustomHotkeys === undefined ? {} : this.#savedCustomHotkeys,
+      )
+    ) {
+      this.#savedCustomHotkeys = copySavedCustomHotkeys(customHotkeys)
+      const next = sanitizeCustomHotkeys(this.#declarations, customHotkeys)
+      // Compared exactly, not on the current platform, so a binding such as
+      // Meta+S stays as saved if the platform changes later.
+      if (!sameSavedValue(next, this.store.state.customHotkeys)) {
+        this.#set(next, this.store.state.appHotkeys)
+        changed = true
+      }
+    }
     // `isCustom` in `getList` depends on the platform, so notify subscribers
     // once, after any saved custom hotkeys are applied.
-    if (!this.#applySavedCustomHotkeys(customHotkeys) && platformChanged) {
+    if (!changed && platformChanged) {
       this.store.setState((state) => ({ ...state }))
     }
-  }
-
-  /** Replaces the custom hotkeys with saved data. Returns whether they changed. */
-  #applySavedCustomHotkeys(
-    customHotkeys: CustomHotkeys<T> | null | undefined,
-  ): boolean {
-    if (customHotkeys === undefined) return false
-    if (sameSavedCustomHotkeys(customHotkeys, this.#savedCustomHotkeys)) {
-      return false
-    }
-    this.#savedCustomHotkeys = copySavedCustomHotkeys(customHotkeys)
-    const next = sanitizeCustomHotkeys(this.#declarations, customHotkeys)
-    // Compared exactly, not on the current platform, so a binding such as
-    // Meta+S stays as saved if the platform changes later.
-    if (sameSavedValue(next, this.store.state.customHotkeys)) return false
-    this.store.setState(() => ({
-      appHotkeys: applyCustomHotkeys(
-        this.#declarations,
-        next,
-        this.store.state.appHotkeys,
-      ),
-      customHotkeys: next,
-    }))
-    return true
   }
 
   /**
@@ -998,14 +960,7 @@ export class AppHotkeysStore<T extends AppHotkeys = AppHotkeys> {
   setAppHotkeys(appHotkeys: T): void {
     if (appHotkeys === this.#declarations) return
     this.#declarations = appHotkeys
-    const customHotkeys = sanitizeCustomHotkeys(
-      appHotkeys,
-      this.store.state.customHotkeys,
-    )
-    this.store.setState(() => ({
-      appHotkeys: applyCustomHotkeys(appHotkeys, customHotkeys),
-      customHotkeys,
-    }))
+    this.#set(sanitizeCustomHotkeys(appHotkeys, this.store.state.customHotkeys))
   }
 
   /** Effective app hotkey for an id, or `undefined` when it is not declared. */
@@ -1041,7 +996,7 @@ export class AppHotkeysStore<T extends AppHotkeys = AppHotkeys> {
   ): Array<AppHotkey> {
     const self = this.get(id)
     if (!self) return []
-    const candidate = simplifyHotkey(hotkey)
+    const candidateSteps = hotkeySteps(simplifyHotkey(hotkey))
     const events =
       recordedWith?.events ?? (recordedWith?.event && [recordedWith.event])
     const platform = this.platform
@@ -1051,7 +1006,12 @@ export class AppHotkeysStore<T extends AppHotkeys = AppHotkeys> {
         scopesOverlap(self, other) &&
         // Its hotkey for the platform, or any of its alternates.
         resolveHotkeys(other.hotkey, platform).some((theirs) =>
-          hotkeysOverlap(candidate, theirs, platform, events),
+          stepsOverlap(
+            candidateSteps,
+            hotkeySteps(theirs),
+            [platform, platform],
+            events,
+          ),
         )
       )
     })
@@ -1111,15 +1071,19 @@ export class AppHotkeysStore<T extends AppHotkeys = AppHotkeys> {
     this.#commit({})
   }
 
-  #commit(customHotkeys: CustomHotkeys<T>): void {
+  #set(customHotkeys: CustomHotkeys<T>, previous?: T): void {
     this.store.setState(() => ({
       appHotkeys: applyCustomHotkeys(
         this.#declarations,
         customHotkeys,
-        this.store.state.appHotkeys,
+        previous,
       ),
       customHotkeys,
     }))
+  }
+
+  #commit(customHotkeys: CustomHotkeys<T>): void {
+    this.#set(customHotkeys, this.store.state.appHotkeys)
     this.#options.onCustomHotkeysChange?.(customHotkeys)
   }
 
@@ -1139,6 +1103,7 @@ export class AppHotkeysStore<T extends AppHotkeys = AppHotkeys> {
       else byId.set(id, [registration])
     }
 
+    const platform = this.platform
     return Object.values(this.store.state.appHotkeys).map((appHotkey) => {
       const registered = byId.get(appHotkey.id) ?? []
       const has = (status: HotkeyRegistrationStatus) =>
@@ -1146,7 +1111,7 @@ export class AppHotkeysStore<T extends AppHotkeys = AppHotkeys> {
       return {
         appHotkey: appHotkey as T[keyof T],
         status:
-          resolveHotkeys(appHotkey.hotkey, this.platform).length === 0
+          resolveHotkeys(appHotkey.hotkey, platform).length === 0
             ? 'unbound'
             : registered.length === 0
               ? 'inactive'
@@ -1155,7 +1120,7 @@ export class AppHotkeysStore<T extends AppHotkeys = AppHotkeys> {
                 : has('suspended')
                   ? 'suspended'
                   : 'disabled',
-        isCustom: isCustomHotkey(appHotkey, this.platform),
+        isCustom: isCustomHotkey(appHotkey, platform),
         registrations: registered,
       }
     })
