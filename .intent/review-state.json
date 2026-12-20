@@ -97,7 +97,7 @@
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "38a15a9f15ffcd9dea9552f99bdd20d5e109d47e63614f81c7a46e57adb7c14b",
+      "fingerprint": "69d21e9c6901d9e05e7ae2d32292158098363a1d5523146bea6563e7fe584154",
       "snapshot": {
         "docs/framework/react/guides/choosing-valid-hotkeys.md": "a05befc4397937764aedf43fa0367f6970cfb2738538b828a01de5b4e696f83d",
         "docs/guides/inputs-and-browser-defaults.md": "693be54fe5957e78b04476f297e8a7c29dd174d622f139ab1efd4f454b52899c",
@@ -110,7 +110,7 @@
         "packages/hotkeys/skills/hotkeys-core/references/inputs-and-browser-defaults.md": "35a72d72f60e51e68063d125f900210e4aa026f26770cc5a7fd1759b25b837eb",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "c9e98d42a659cd6f4dbf85512ceae4899b93ed9b1922143663d8cfe00fdf593d",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
-        "packages/hotkeys/src/hotkey-manager.ts": "ca9c601679f16643920b2d8361216c86c50e93ec4c51bfd33d86eb1f056f6b28",
+        "packages/hotkeys/src/hotkey-manager.ts": "c0616aba7d0690c0d5ec184eff944c285e0ba348fc355b84fcf29f02e17a6fe3",
         "packages/hotkeys/src/match.ts": "47151b659b5cb3289fb3c87222b42c5bf76e2e991cb58a1dae957745aca13efa",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "222442d7c752fe2d026070af521367cdd040c5379db5776a8c6ec4fd90f04f1b",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx": "613a833bb6412b600925deb4009d16cfbfe7afa9a5dc0b82d1a39b8da8c0230b",
@@ -122,11 +122,11 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "f911ad74567511bb45696492320cc422f85d35ad58dd61c8b6a85339cd1f17e2",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "e9368b10bd6ae1e4833e33456c79b81a305588d0c5f4f749c1ebfab1c05563e1"
       },
-      "head": "7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca",
+      "head": "bdb04e946981c29905d32c004187508afa81d5f6",
       "outcome": "no-change",
-      "reason": "Docs-only: vanilla JavaScript variants of the existing guides, with no API or behavior change. The framework-neutral skills already cover the core APIs, and a separate vanilla reference was left out to keep the skills small",
+      "reason": "HotkeyManager reuses internal dispatch and registration logic. Public options, conflict errors and keyboard handling remain the same. All 2,424 core tests and 72,000 differential events against main passed.",
       "evidence": [
-        "Changed: docs/guides/sensible-defaults.md, docs/guides/ui-libraries-and-overlays.md at 7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca"
+        "Changed: packages/hotkeys/src/hotkey-manager.ts at bdb04e946981c29905d32c004187508afa81d5f6"
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
@@ -286,7 +286,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "8a25cd8c4b81bac2a50e4b1aa73235318395483a7f018e39c2fb623f099b909a",
+      "fingerprint": "e545d2a36415182f439b719ca059349a4abc79b06167b1b6e1bdc7333c1661a9",
       "snapshot": {
         "_artifacts/domain_map.yaml": "855419387c5f7f9285b8a511d0f7b2df254433cdb5bb8b2cb71ea4bc3dc28d0b",
         "_artifacts/skill_spec.md": "9079bf3bdf06ac2f0d65d6c088605800f46dfd79983cbf3b2cae06f27d0ebad1",
@@ -358,7 +358,7 @@
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
         "packages/hotkeys/src/app-hotkeys.ts": "296a280d6169e518f00c227c2fa9e0dd5b7494ffdf251e1d018304464b2b08eb",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
-        "packages/hotkeys/src/hotkey-manager.ts": "ca9c601679f16643920b2d8361216c86c50e93ec4c51bfd33d86eb1f056f6b28",
+        "packages/hotkeys/src/hotkey-manager.ts": "c0616aba7d0690c0d5ec184eff944c285e0ba348fc355b84fcf29f02e17a6fe3",
         "packages/hotkeys/src/hotkey-recorder.ts": "aea5323280962092e3c1b40a3c92ef1ccf2035a87cf36a9299bdd25924e7d9c3",
         "packages/hotkeys/src/match.ts": "47151b659b5cb3289fb3c87222b42c5bf76e2e991cb58a1dae957745aca13efa",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "cfa519281b4d53447625727988415e27216f5d429b4e2a2b236671fb22ea97bd",
@@ -426,11 +426,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
         "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca",
+      "head": "bdb04e946981c29905d32c004187508afa81d5f6",
       "outcome": "no-change",
-      "reason": "Docs-only: vanilla JavaScript variants of the existing guides, with no API or behavior change. The framework-neutral skills already cover the core APIs, and a separate vanilla reference was left out to keep the skills small",
+      "reason": "HotkeyManager reuses internal dispatch and registration logic. Public options, conflict errors and keyboard handling remain the same. All 2,424 core tests and 72,000 differential events against main passed.",
       "evidence": [
-        "Changed: docs/guides/sensible-defaults.md, docs/guides/ui-libraries-and-overlays.md at 7f534f7ed107fa3067dcc9b9b81c4a0353cd81ca"
+        "Changed: packages/hotkeys/src/hotkey-manager.ts at bdb04e946981c29905d32c004187508afa81d5f6"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -4653,15 +4653,15 @@
       ]
     },
     "source:packages/hotkeys/tests/input-detection.test.ts": {
-      "fingerprint": "391c24c5dfdac3431d64ccfefcaeef67527d84734537256f5bfd394b2598b893",
+      "fingerprint": "e6e4353254a9dcbf2e137ec43c2bf74e2c778800d882715038e34c4469d02e08",
       "snapshot": {
-        "packages/hotkeys/tests/input-detection.test.ts": "cffa83151964ec2c8b094caa96529f9ed987df88b098d4384d6e49ec2a771d0d"
+        "packages/hotkeys/tests/input-detection.test.ts": "95c5652d7632eded237ccdb30658971c5ec853318753d36693f9ef5b2dfe1934"
       },
-      "head": "856f644ea45ad94419f9ec6205ebe2594aa41842",
+      "head": "075c4d30b02f67b020b71c8fac920166f6b728b0",
       "outcome": "no-change",
-      "reason": "Test-only change in input-detection.test.ts: a second case pins that the bubble-phase hotkey is skipped when no earlier hotkey skips text fields. No source or guidance changed.",
+      "reason": "The two existing PR regression tests preserve the documented behavior of ignoreInputs, field targets and pending keyup shortcuts. All 104 input detection cases pass with the ordered dispatcher.",
       "evidence": [
-        "Changed: packages/hotkeys/tests/input-detection.test.ts at 856f644ea45ad94419f9ec6205ebe2594aa41842"
+        "Changed: packages/hotkeys/tests/input-detection.test.ts at 075c4d30b02f67b020b71c8fac920166f6b728b0"
       ]
     },
     "source:packages/hotkeys/tests/registration-and-target.test.ts": {
@@ -4699,11 +4699,11 @@
       "snapshot": {
         "packages/hotkeys/src/_match.ts": "7e20de30e5a143aad3f2766182c17093d714e8285bb897419d155bb389f51e7f"
       },
-      "head": "59cceb805ee2c2e9ee86fc8280182f83f44f08f9",
+      "head": "075c4d30b02f67b020b71c8fac920166f6b728b0",
       "outcome": "no-change",
-      "reason": "Performance refactor of key event dispatch in hotkey-manager.ts, _match.ts and _target-listeners.ts: the event is read once per pass, keys are compared before a chord's state is checked, and per-event copies of the registration id sets are gone. No public API, option, default or firing rule changed, so the hotkeys-core guidance and the three planning documents stay accurate. Checked by 2,236 core unit tests, unit tests of all 19 packages, 333 browser tests in Chromium, Firefox and WebKit, and 248 keyboard layout tests in Docker.",
+      "reason": "The dispatch filters retain the existing chord matcher and shortcut defaults. The hotkeys-core guidance already covers input protection, sequences and delegation. The new release and delegated-removal tests passed with the other 2,420 core tests, and the final code matched main on 72,000 generated events. No public API or skill instructions changed.",
       "evidence": [
-        "Changed: packages/hotkeys/src/_match.ts at 59cceb805ee2c2e9ee86fc8280182f83f44f08f9"
+        "Changed: packages/hotkeys/src/_match.ts at 075c4d30b02f67b020b71c8fac920166f6b728b0"
       ]
     },
     "source:packages/hotkeys/tests/match.test.ts": {
@@ -7956,15 +7956,15 @@
       ]
     },
     "source:packages/hotkeys/src/_target-listeners.ts": {
-      "fingerprint": "9c715beaa3aa22febb49eab64adf27d5e920f21d21e7cf7b948ece4c74118258",
+      "fingerprint": "1f6aa42a2133ff1847b00121591e7c65f8fae8baeeffe1b8d27e97ee022bab3f",
       "snapshot": {
-        "packages/hotkeys/src/_target-listeners.ts": "d44c8263f113cba31d801e6c3e6fa50ed43ccded15394b6fb62191394272fc4f"
+        "packages/hotkeys/src/_target-listeners.ts": "273aef2662c4f2f0565791b356bfa452a0d1df899671903fbb54af59585d48f7"
       },
-      "head": "59cceb805ee2c2e9ee86fc8280182f83f44f08f9",
+      "head": "075c4d30b02f67b020b71c8fac920166f6b728b0",
       "outcome": "no-change",
-      "reason": "Performance refactor of key event dispatch in hotkey-manager.ts, _match.ts and _target-listeners.ts: the event is read once per pass, keys are compared before a chord's state is checked, and per-event copies of the registration id sets are gone. No public API, option, default or firing rule changed, so the hotkeys-core guidance and the three planning documents stay accurate. Checked by 2,237 core unit tests, unit tests of all 19 packages, 333 browser tests in Chromium, Firefox and WebKit, and 248 keyboard layout tests in Docker.",
+      "reason": "The dispatch filters retain the existing chord matcher and shortcut defaults. The hotkeys-core guidance already covers input protection, sequences and delegation. The new release and delegated-removal tests passed with the other 2,420 core tests, and the final code matched main on 72,000 generated events. No public API or skill instructions changed.",
       "evidence": [
-        "Changed: packages/hotkeys/src/_target-listeners.ts at 59cceb805ee2c2e9ee86fc8280182f83f44f08f9"
+        "Changed: packages/hotkeys/src/_target-listeners.ts at 075c4d30b02f67b020b71c8fac920166f6b728b0"
       ]
     },
     "source:packages/hotkeys/tests/capture.test.ts": {
@@ -12101,15 +12101,15 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:packages/hotkeys/tests/delegated-handlers.test.ts": {
-      "fingerprint": "d6b3ac18aad502c5af53d7f47bd875261c3429add8421e21312efe28eea25b01",
+      "fingerprint": "0927218aadea61c3ac7a0b190ca667e2465b79c1abfbf6c3506e2fa2713f74a3",
       "snapshot": {
-        "packages/hotkeys/tests/delegated-handlers.test.ts": "06ab643ba94079591f5d28338b87d947503b68e522a740818cb6c2ec8ab95334"
+        "packages/hotkeys/tests/delegated-handlers.test.ts": "d2fb32a9cf72d365049b9397eca8e15d64def418392b6d74fb6fec21cc871997"
       },
-      "head": "3339f06c3651c133a2314b979c1d4d3615c43a86",
+      "head": "075c4d30b02f67b020b71c8fac920166f6b728b0",
       "outcome": "no-change",
-      "reason": "Review fixes: follow on focus too, keep the recorder window when another recorder stops it, guides listen for outside clicks in the button's document. No skill teaches these, so no guidance changes",
+      "reason": "The dispatch filters retain the existing chord matcher and shortcut defaults. The hotkeys-core guidance already covers input protection, sequences and delegation. The new release and delegated-removal tests passed with the other 2,420 core tests, and the final code matched main on 72,000 generated events. No public API or skill instructions changed.",
       "evidence": [
-        "Changed: packages/hotkeys/tests/delegated-handlers.test.ts at 3339f06c3651c133a2314b979c1d4d3615c43a86"
+        "Changed: packages/hotkeys/tests/delegated-handlers.test.ts at 075c4d30b02f67b020b71c8fac920166f6b728b0"
       ]
     },
     "source:packages/octane-hotkeys/tests/element-order.test.ts": {
