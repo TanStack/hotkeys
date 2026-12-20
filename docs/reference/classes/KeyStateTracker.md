@@ -62,7 +62,7 @@ Use this to subscribe to state changes or access current state.
 areAllKeysHeld(keys): boolean;
 ```
 
-Defined in: [key-state-tracker.ts:378](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key-state-tracker.ts#L378)
+Defined in: [key-state-tracker.ts:382](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key-state-tracker.ts#L382)
 
 Checks if all of the given keys are currently held.
 
@@ -88,7 +88,7 @@ True if all of the keys are currently held
 destroy(): void;
 ```
 
-Defined in: [key-state-tracker.ts:385](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key-state-tracker.ts#L385)
+Defined in: [key-state-tracker.ts:389](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key-state-tracker.ts#L389)
 
 Destroys the tracker and removes all listeners.
 
@@ -122,7 +122,7 @@ Array of key names currently being pressed
 getKeyLockState(key): boolean | null;
 ```
 
-Defined in: [key-state-tracker.ts:358](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key-state-tracker.ts#L358)
+Defined in: [key-state-tracker.ts:362](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key-state-tracker.ts#L362)
 
 Whether a lock key is on. Returns `null` while no browser event has
 reported it: until the user presses a key, clicks, or moves the mouse,
@@ -151,7 +151,7 @@ macOS and iOS.
 isAnyKeyHeld(keys): boolean;
 ```
 
-Defined in: [key-state-tracker.ts:368](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key-state-tracker.ts#L368)
+Defined in: [key-state-tracker.ts:372](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key-state-tracker.ts#L372)
 
 Checks if any of the given keys are currently held.
 

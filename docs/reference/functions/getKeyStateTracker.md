@@ -9,7 +9,7 @@ title: getKeyStateTracker
 function getKeyStateTracker(): KeyStateTracker;
 ```
 
-Defined in: [key-state-tracker.ts:397](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key-state-tracker.ts#L397)
+Defined in: [key-state-tracker.ts:401](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/key-state-tracker.ts#L401)
 
 Gets the singleton KeyStateTracker instance.
 Convenience function for accessing the tracker.
