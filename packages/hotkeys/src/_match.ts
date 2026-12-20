@@ -38,6 +38,11 @@ export type KeyboardEventReads = Partial<
   Record<HotkeyPlatform, NormalizedKeyboardEvent>
 >
 
+type WithoutModifierList<T> = T extends unknown ? Omit<T, 'modifiers'> : never
+
+/** The part of a parsed chord that matching reads: its flags and its key or code. */
+type MatchableChord = WithoutModifierList<ParsedHotkeyChord>
+
 const NO_MATCH: KeyboardEventMatch = { matched: false, score: 0 }
 
 /**
@@ -47,7 +52,7 @@ const NO_MATCH: KeyboardEventMatch = { matched: false, score: 0 }
  */
 export function matchKeyboardEvent(
   event: KeyboardEvent,
-  parsed: ParsedHotkeyChord,
+  parsed: MatchableChord,
   platform: HotkeyPlatform = detectPlatform(),
   reads: KeyboardEventReads = {},
 ): KeyboardEventMatch {

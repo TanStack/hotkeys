@@ -16,7 +16,7 @@ import { matchKeyboardEvent } from './_match'
 import { isSingleLetterKey } from './constants'
 import { normalizeHotkey, parseHotkey } from './parse'
 import type { RecorderKeyMode, RecorderRejection } from './hotkey-recorder'
-import type { HotkeyChord, ParsedHotkeyChord } from './hotkey.types'
+import type { HotkeyChord } from './hotkey.types'
 import type { NormalizedKeyboardEvent } from './key.types'
 import type { HotkeyPlatform } from './platform'
 
@@ -119,10 +119,7 @@ function chordFromKeydown(
     // A name is only kept when it fires for the press that recorded it.
     for (const withShift of [keepShift && shift, shift]) {
       const chord = { ...modifiers, shift: withShift, key }
-      if (
-        matchKeyboardEvent(event, chord as ParsedHotkeyChord, platform, reads)
-          .matched
-      ) {
+      if (matchKeyboardEvent(event, chord, platform, reads).matched) {
         return normalizeHotkey(chord, platform)
       }
     }

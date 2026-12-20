@@ -819,4 +819,14 @@ describe('KeyStateTracker', () => {
       expect(tracker.getKeyLockState('CapsLock')).toBeNull()
     })
   })
+
+  it('tracks a key named __proto__ like any other', () => {
+    const { store } = KeyStateTracker.getInstance()
+    dispatchKey('keydown', '__proto__', 'KeyA')
+    dispatchKey('keydown', '__proto__', 'KeyA')
+    expect(store.state.heldKeys).toEqual(['__proto__'])
+    expect(Object.entries(store.state.heldCodes)).toEqual([
+      ['__proto__', 'KeyA'],
+    ])
+  })
 })

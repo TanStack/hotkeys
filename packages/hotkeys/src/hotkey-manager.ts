@@ -1038,6 +1038,7 @@ export class HotkeyManager {
       }
       return seen
     }
+    const depth = (scope: string) => lineage(parents.get(scope)).size
     // A scope counts as no newer than its descendants, so a nested scope
     // outranks its ancestors even when its effect ran first. Scopes in
     // separate branches keep their activation order.
@@ -1052,7 +1053,7 @@ export class HotkeyManager {
     }
     const compare = (a: string, b: string) =>
       since.get(a)! - since.get(b)! ||
-      lineage(a).size - lineage(b).size ||
+      depth(a) - depth(b) ||
       latest.get(a)! - latest.get(b)!
     this.#scopeOrder = [...latest.keys()].sort(compare)
     // Stable sort keeps the newest activation last within a scope.
