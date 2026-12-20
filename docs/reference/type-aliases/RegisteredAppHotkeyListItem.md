@@ -9,6 +9,6 @@ title: RegisteredAppHotkeyListItem
 type RegisteredAppHotkeyListItem = AppHotkeyListItem<RegisteredAppHotkeys[keyof RegisteredAppHotkeys]>;
 ```
 
-Defined in: [app-hotkeys.ts:849](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L849)
+Defined in: [app-hotkeys.ts:817](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L817)
 
 A cheat sheet row for one of the registered app hotkeys.

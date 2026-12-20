@@ -9,7 +9,7 @@ title: createMultiHotkeyChordHandler
 function createMultiHotkeyChordHandler(handlers, options?): (event) => void;
 ```
 
-Defined in: [match.ts:179](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/match.ts#L179)
+Defined in: [match.ts:199](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/match.ts#L199)
 
 Creates a handler that matches several chords.
 

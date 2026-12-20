@@ -9,6 +9,6 @@ title: AppHotkeys
 type AppHotkeys = Readonly<Record<string, AppHotkey>>;
 ```
 
-Defined in: [app-hotkeys.ts:118](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L118)
+Defined in: [app-hotkeys.ts:119](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/app-hotkeys.ts#L119)
 
 A map of app hotkeys keyed by id.

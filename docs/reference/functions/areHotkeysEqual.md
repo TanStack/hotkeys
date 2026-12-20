@@ -13,7 +13,7 @@ function areHotkeysEqual(
 ): boolean;
 ```
 
-Defined in: [match.ts:224](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/match.ts#L224)
+Defined in: [match.ts:234](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/match.ts#L234)
 
 Compares normalized hotkey identity, including all four modifiers.
 Sequences are equal when every step is equal; a one-step sequence equals its chord.
