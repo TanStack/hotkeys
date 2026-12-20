@@ -710,29 +710,27 @@
       ]
     },
     "source:docs/reference/classes/HotkeyManager.md": {
-      "fingerprint": "655d43f02d7278a3c337f4258cab24a44322803b0035664fb8271dfdcf43ae71",
+      "fingerprint": "b46a6499464fc72dea51fb1ffd92827cde039ffebabae1cfc0cb2521508252ec",
       "snapshot": {
-        "docs/reference/classes/HotkeyManager.md": "6da8820726a23ddc5aa48f8f4b4e021f1c97e69b83e92677860c1b551fd0a543"
+        "docs/reference/classes/HotkeyManager.md": "0990308086dbb6fd3d3792bb46e0eeb3188fd1e8cad894ee53bf6e1efffdc629"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Generated from source comments. The adapter skills and the core display reference cover the new APIs.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "docs/reference/classes/HotkeyManager.md",
-        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md"
+        "Changed: docs/reference/classes/HotkeyManager.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/getHotkeyManager.md": {
-      "fingerprint": "7952265d88e13c38b5102b1aa6ab1cc71767b8fd6471c99e11d7af3dc0d952e3",
+      "fingerprint": "b593102deb7cbde50fbdaacedc6429218d745148f2b2422150b1fa1890687402",
       "snapshot": {
-        "docs/reference/functions/getHotkeyManager.md": "10bc7220fe1fd4c0370b93f363fe20aeb1b1c915e973fa1e94d8b29addd47d0c"
+        "docs/reference/functions/getHotkeyManager.md": "e2dfef2dd9a1dd78419465b84d353f8c1f9ca4570be3746bed2a38c7ce5645c0"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Generated from source comments. The adapter skills and the core display reference cover the new APIs.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "docs/reference/functions/getHotkeyManager.md",
-        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md"
+        "Changed: docs/reference/functions/getHotkeyManager.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:examples/alpine/kitchen-sink/index.html": {
@@ -1349,16 +1347,15 @@
       ]
     },
     "source:docs/reference/interfaces/ActivateHotkeyScopeOptions.md": {
-      "fingerprint": "3208689ef7ae1db0189192ee8cd1a5731496b7c996c80288bfdf9e4d8416158d",
+      "fingerprint": "40d105f8d8ee4ebbbf77c5ce7187b1b4685f2f41c8006db22abab6af277ff999",
       "snapshot": {
-        "docs/reference/interfaces/ActivateHotkeyScopeOptions.md": "269fe83b0fae1dcea4e582e089617a3fd761f2c3b4ba1a94c72594d6cfd7d786"
+        "docs/reference/interfaces/ActivateHotkeyScopeOptions.md": "2bb353495592f812778189479395b9e344f7819c765957fac2c88d707fbc9119"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Generated from source comments. The adapter skills and the core display reference cover the new APIs.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "docs/reference/interfaces/ActivateHotkeyScopeOptions.md",
-        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md"
+        "Changed: docs/reference/interfaces/ActivateHotkeyScopeOptions.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/interfaces/HotkeyChordOptions.md": {
@@ -1427,16 +1424,15 @@
       ]
     },
     "source:docs/reference/interfaces/HotkeyScopesState.md": {
-      "fingerprint": "f79cd514db63b8cef34f31c0b0732f7f1660432d8e04c52e559eb3b5681a14cf",
+      "fingerprint": "3e805ee9bcd0de7dae64e16be410a64d6adc5e068908cbc484fe6d80fc65e74e",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyScopesState.md": "b7bfb295bb7932e731ad1d46bba940c5ef59ccce0e8c1d791186906572ba8c6f"
+        "docs/reference/interfaces/HotkeyScopesState.md": "adb5d08f54b99d8f641ab0414e93487b9f1ed7e48b493c30e8daae7560906018"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Generated from source comments. The adapter skills and the core display reference cover the new APIs.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "docs/reference/interfaces/HotkeyScopesState.md",
-        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md"
+        "Changed: docs/reference/interfaces/HotkeyScopesState.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/interfaces/HotkeySequenceOptions.md": {
@@ -2571,159 +2567,159 @@
       ]
     },
     "source:docs/reference/classes/AppHotkeysStore.md": {
-      "fingerprint": "e4f1dc9bfe08c52dd0dc79098c5c998c9b3b47c2a4626228dde36cb24a4807e1",
+      "fingerprint": "aba495a55b1ccea71d75b98c7d03b77f5392454098b691a6add47ba8b271e627",
       "snapshot": {
-        "docs/reference/classes/AppHotkeysStore.md": "66de63a797039f13d21789fed8c0e7f003c389ad84e26e98fcbfdd6f04f22101"
+        "docs/reference/classes/AppHotkeysStore.md": "ce51bdbc8ec227f183707b224b1c6b2a983e300545f636068e8a6f0b19c022cf"
       },
-      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/classes/AppHotkeysStore.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
+        "Changed: docs/reference/classes/AppHotkeysStore.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/defineAppHotkeys.md": {
-      "fingerprint": "7bfa10435e07bfcefe357c9c900683f6f2dc34833bd9d2ce5d7dce057fb33fe7",
+      "fingerprint": "3fc9102b852e5210697f11a448d128324dd2c2f01aef6e4092306ef4b403cb10",
       "snapshot": {
-        "docs/reference/functions/defineAppHotkeys.md": "8a8b91782611f7679526b4e6dace8fd10a7598fdd2e7f68c2e508d9f555b567f"
+        "docs/reference/functions/defineAppHotkeys.md": "fe704aa9fa46b0d5c1f2721369017c3b3cd624549fadf668c8ca0e0d7d2d1a3f"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/functions/defineAppHotkeys.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/getAppHotkeyRegistrationOptions.md": {
-      "fingerprint": "4b53c9a75a20ff312002c721420701488144d93f99cbb0698df19063ae9f65b2",
+      "fingerprint": "710571fe5b7fd97bab04c8b582df9a5b8048fea677efbd3e939c27c99a78e730",
       "snapshot": {
-        "docs/reference/functions/getAppHotkeyRegistrationOptions.md": "10a626bb98c3868f5750eb2d82b609cd59f7569150e771897ef084fff2be2f21"
+        "docs/reference/functions/getAppHotkeyRegistrationOptions.md": "8aa783d5d503bedb7f6338425eeedd782f69084c173462fca4dec0d95d35c6fa"
       },
-      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/functions/getAppHotkeyRegistrationOptions.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
+        "Changed: docs/reference/functions/getAppHotkeyRegistrationOptions.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/isAppHotkey.md": {
-      "fingerprint": "651524d07cc472cf0d497a0c5391fdd296d45071c86846846943672d63976dcb",
+      "fingerprint": "f8ffc3e5a298616e6d44bc2a1455e4227c8f16391a22375e31112621738308c1",
       "snapshot": {
-        "docs/reference/functions/isAppHotkey.md": "a586a72f9eab37de25b727126aabc350030a56a59eb8836c4a73a0c95d6b6592"
+        "docs/reference/functions/isAppHotkey.md": "aca132be94d386fc40968d8595e9e2eac595c6ad17df2f6735e3eaf52badd2ae"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/functions/isAppHotkey.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/isCustomHotkey.md": {
-      "fingerprint": "2fa4f3432eaf276c1f6bac3d003863953377dac0325c02d8e37002ef60fd196b",
+      "fingerprint": "eab3b1cb4339a7c50102a5006c75be14b6a2acac66e69a699c0ce0c10fa5432c",
       "snapshot": {
-        "docs/reference/functions/isCustomHotkey.md": "99f90d0d7f58d4cd31264c127049221e4f4b6d807cddcbe09ee81b18bc8eec67"
+        "docs/reference/functions/isCustomHotkey.md": "6965401a096fb74dce1744d58350c12c258037cc0416a09d397a2d53dce64f76"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/functions/isCustomHotkey.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/provideAppHotkeys.md": {
-      "fingerprint": "af4a169f2c670fef57298e8f6ef0780e9138a766c6a8b8516e9fa774baa29cdd",
+      "fingerprint": "1fc4b083c7346a8464ed79ce6df8d6d6c135fa038b10cc942c66568100295ed9",
       "snapshot": {
-        "docs/reference/functions/provideAppHotkeys.md": "0de6f615af08c6dd58263def29f888601c15cfd8a1138bffed9b343ac66cdf6f"
+        "docs/reference/functions/provideAppHotkeys.md": "89449e441b8ca6e79f0fbc535d9656e1e8069635aa8fa7cdab717da35902a4d6"
       },
-      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/functions/provideAppHotkeys.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
+        "Changed: docs/reference/functions/provideAppHotkeys.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/publishAppHotkeysStore.md": {
-      "fingerprint": "53a01ab2d3878507a145459dad994ead47647a013ba9fa337d5ae4d6d52fc3bf",
+      "fingerprint": "47ebda8b3f948d07a5c888d3661591f14f8259f5af839aa48f4406cbbc9ed6c0",
       "snapshot": {
-        "docs/reference/functions/publishAppHotkeysStore.md": "e8adb793ba4d7c6cfafe36d7d43c51158e62a77c86bec614dfde201333857d45"
+        "docs/reference/functions/publishAppHotkeysStore.md": "be4e44203688cea65cb01f5ad406d97d4b9f5c2c056b7777c487c913954467c9"
       },
-      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/functions/publishAppHotkeysStore.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
+        "Changed: docs/reference/functions/publishAppHotkeysStore.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/resolveAppHotkey.md": {
-      "fingerprint": "dab5be978fdb2c679b0540c70e4a7cd0bdc90ab3a0dd68efae560bd88d718ed7",
+      "fingerprint": "0a20feeaaf4498e9d8db08117a7ab46c4ead88b74203806e3755261966a362f9",
       "snapshot": {
-        "docs/reference/functions/resolveAppHotkey.md": "0faaf08f0cbc841d467a1aaa769207694fa66492ceacdf8dbb6f28ffc927c2de"
+        "docs/reference/functions/resolveAppHotkey.md": "5d9bb9a9e476d33a35d460111c9e2c45cb6f281d9f163133ab3952efe5d8faef"
       },
-      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/functions/resolveAppHotkey.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
+        "Changed: docs/reference/functions/resolveAppHotkey.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/interfaces/AppHotkey.md": {
-      "fingerprint": "091b3d24f20f70806aec8bb61c825dc2425350726c1420d6c4312e5da44958a8",
+      "fingerprint": "ff9a87e236a13a891878253c75eaf3797049f2a3f5c81500c70dad7787a95c1d",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkey.md": "a267ca0f2810716210f8b3d214386018e150f0eb55752cefde19025740e34f34"
+        "docs/reference/interfaces/AppHotkey.md": "50af0bbfaaa73a30778f2bb08feea72eda9e40b0758067b4977cf286977d0a6c"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/interfaces/AppHotkey.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/interfaces/AppHotkeyInput.md": {
-      "fingerprint": "ef8b202b980dc9e0e96bb0ca220c578c35e68af3a6a7d0afb1af516b4907653d",
+      "fingerprint": "ce954bd81e84a8f1093491b27a51dadc8ede1a6b8e87bc2bf01f45de6ded41f3",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeyInput.md": "882792ca7b208875cb7a81e02eacf46baf0a67555e5d2e249cd219286a225fce"
+        "docs/reference/interfaces/AppHotkeyInput.md": "dd40344d0bd4cab7f6870fcee3ec1a66d0fea5aaf804b04382a74942c7ac0fca"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/interfaces/AppHotkeyInput.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/interfaces/AppHotkeyListItem.md": {
-      "fingerprint": "d61caa9a2b60fcf57ad35bf2114f78c7bc8b80e49648c18ac4496f241633afa6",
+      "fingerprint": "775748228a41da776e483d46cb3af5b9a81dd31c2715c0550411ae62855b663b",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeyListItem.md": "2fb10d5aaaba1bffaf019184eb451996171f755966c79c701605ed75b428a11e"
+        "docs/reference/interfaces/AppHotkeyListItem.md": "0ff52b6d89c80bf5eb7e2813308e26a8b94e2bd9e7d84ffe9f350373256c8234"
       },
-      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/interfaces/AppHotkeyListItem.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
+        "Changed: docs/reference/interfaces/AppHotkeyListItem.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/interfaces/AppHotkeysState.md": {
-      "fingerprint": "99315053df1ed19fc86880f20e094492d98207a96714cf17b573d240edbba87c",
+      "fingerprint": "0cad62410bf7523dac93390b2935e2ed9b52e73c4c31970e45b32acf8ceee3f5",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeysState.md": "58c05e1708dbdb6638d10ab806425fb8a0c7e72c5b932034c8c005247bdbc3f5"
+        "docs/reference/interfaces/AppHotkeysState.md": "22b6edf2db156d730d26bb239d3dae5b694bcfd050d0498f33657aae5d334a85"
       },
-      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/interfaces/AppHotkeysState.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
+        "Changed: docs/reference/interfaces/AppHotkeysState.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/interfaces/AppHotkeysStoreOptions.md": {
-      "fingerprint": "41d43b1ac3e19416349369b26fdfc0a35384b26359544286d6d602cf55a2868e",
+      "fingerprint": "5112799d7e88f6abd132444348adf8c1310c123de4bcaa3e1760895e10d5f21e",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeysStoreOptions.md": "55bdd3e2bba28e466fdd2a8208aa44278e63faa23800140b6e8d18a4b30c51a8"
+        "docs/reference/interfaces/AppHotkeysStoreOptions.md": "d97e07ead39cab94beb538bd5b509f7f8b516b12cc4d671f1a53cc7992d1e058"
       },
-      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/interfaces/AppHotkeysStoreOptions.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
+        "Changed: docs/reference/interfaces/AppHotkeysStoreOptions.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/interfaces/Register.md": {
@@ -2737,123 +2733,123 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/type-aliases/AppHotkeyChordOptions.md": {
-      "fingerprint": "2ce0ebdfec57fa2c012cd9518a4a2cb696465a37947d2cf4cdc6a14b8e342e6a",
+      "fingerprint": "2ee9590eab624674836e307444336be602724c8491719a52458f4336ed39246e",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyChordOptions.md": "bef336c2306c2c374be83bca16474b95098dd3b1f625c59c05f44e7ea08898f9"
+        "docs/reference/type-aliases/AppHotkeyChordOptions.md": "e2cb472f0f4b9808356e1f3aa7bd36dd1d3d27de9ccf65fa872b90b3fd5d0f4e"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/type-aliases/AppHotkeyChordOptions.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeyDefaultKind.md": {
-      "fingerprint": "447376e973030ccee8135ccb1675f64c821ea54e14c7b67da6eb2f7e26966146",
+      "fingerprint": "f8e8326ce0388037ddbf002584e2b2851f51fac44ba84a9e361217b381c391ce",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyDefaultKind.md": "4c808a8c57d1b67506b70445942ce2be64a3cc741716134b76b3839758951c77"
+        "docs/reference/type-aliases/AppHotkeyDefaultKind.md": "6c3a9252b1ebcc19326b269192a8a2dbe9d89ee53759c67d8ef6c6d595e74881"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/type-aliases/AppHotkeyDefaultKind.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeyId.md": {
-      "fingerprint": "50a1b999488e3a57d467aa900be0ff5eb80fbcc0605f27566b1421711c92dd0b",
+      "fingerprint": "02664a4635c5e53156b206aace5844f9be11917698a394006562f4d5130e36cb",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyId.md": "bd2bc2482653083c169c3be326cb918a67892a8ebb7eaf6d242d63d4b577aca2"
+        "docs/reference/type-aliases/AppHotkeyId.md": "9530bd3b5ce374be7ba3241e1d1eb9662cfcb047d080f2412492be13498e1972"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/type-aliases/AppHotkeyId.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeyOptions.md": {
-      "fingerprint": "b6e9c99a9a74c9a32dc2e1c79a9d11dfbc14629fa274fb5a7e17d890d3cf5587",
+      "fingerprint": "655b757481167fea9efe6550761d07f62c028b93d5198d4b527cff9f53cc6cad",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyOptions.md": "3ccf5081cc8a3c5f6fd9ab1a44527fe3117f657d2d2e1d528e8045694a193ab6"
+        "docs/reference/type-aliases/AppHotkeyOptions.md": "508a8b4a11258702e3715e0f0848b2a611f1a846a1c76b904e741012058b2b33"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/type-aliases/AppHotkeyOptions.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeySequenceOptions.md": {
-      "fingerprint": "1191f41cd7228b343c18b429c3ab13297ad0c41d11faec99fd15df62c3bad2ba",
+      "fingerprint": "620c43aefbf3a6b5cc82aca6f71bb7de992084ddda226542ca91e9fe606a16f2",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeySequenceOptions.md": "1bafaadf10a8edccd5d7bc333c4f9221a5afbf9514e119322fc142407cc3e740"
+        "docs/reference/type-aliases/AppHotkeySequenceOptions.md": "559f0c22cecd4128df1ddfa58ab53c3ef4e2e214e94b30bac153a2ad35095adb"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/type-aliases/AppHotkeySequenceOptions.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeyStatus.md": {
-      "fingerprint": "ee489020f697cdba170f3f8bf2bdb109edec15a99a8da5f54d879b4c6b222f0f",
+      "fingerprint": "6923dd6fbfde5159c5f81a707219b2bc5bf5ae01b6cc9d946194341c72812e77",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyStatus.md": "faae5e6a983fc959b0235561b35c9c9ff40e2f30294c8da5918e8ae94e4fdf6d"
+        "docs/reference/type-aliases/AppHotkeyStatus.md": "e214f8399b54632b504d982cedd078fb33fd5ec55d1231732cd31e94ec1a648d"
       },
-      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/AppHotkeyStatus.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
+        "Changed: docs/reference/type-aliases/AppHotkeyStatus.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeys.md": {
-      "fingerprint": "dd33ed91f4b30ddfba64a5898d3f7ca8bbfaddeefb8b1a2e7a073671e60525a0",
+      "fingerprint": "1733df33e1c3556b9dabcc055357338549fe087429fc3cd432daebcf82a17b8b",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeys.md": "851ad471cef46e443044f5e6f5b535bf3cf9601f3a0651a718b4919f64726a27"
+        "docs/reference/type-aliases/AppHotkeys.md": "eeb5b7fef17417f9de185ebf977db64d74f6d6aaff1dd83f3fc620930711848e"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/type-aliases/AppHotkeys.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/type-aliases/CustomHotkeys.md": {
-      "fingerprint": "efd3ad74b1ea2de8e7218ec081679697ae128e3d66424d4bbf1b1020889f89d8",
+      "fingerprint": "dde3a5bc0a776261ce3d7e4b6c13e0719836c723c01ede252226baba8d845c4b",
       "snapshot": {
-        "docs/reference/type-aliases/CustomHotkeys.md": "6718ef11f8cc7ac215a3b7e58f14b22278fbe91d564ba319090691d027f6c4c0"
+        "docs/reference/type-aliases/CustomHotkeys.md": "66e9a71bb7b63f957ade3eda4ab1fc67bba93e2aa916a7a512b14c99b6b7997d"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/type-aliases/CustomHotkeys.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/type-aliases/DefinedAppHotkeys.md": {
-      "fingerprint": "4a613b4e69d6e37d382f3632f0b045c724909fefeb4dd58b7e7e85562f1001a0",
+      "fingerprint": "2de3b5c0a81a8e27fe3be4f9e5b13398ff2eb88fa66c19671722d1ffc5b81409",
       "snapshot": {
-        "docs/reference/type-aliases/DefinedAppHotkeys.md": "da32ce57045282de17467a701bf88b49b289f8058003f8469cd3e11b425a8237"
+        "docs/reference/type-aliases/DefinedAppHotkeys.md": "7c5045ddd4a4837ba2e946c642aef59cca21ca89cfd7ce994176edb71c49b636"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/type-aliases/DefinedAppHotkeys.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/type-aliases/RegisteredAppHotkeys.md": {
-      "fingerprint": "a0c419e671d33c80fc3da84612c8b558a6736c1773132db3ed415fc48e102de5",
+      "fingerprint": "dc98b44dcb7d5521632d2839fa9711c441b01716a6620b756ec5a823105ae9b3",
       "snapshot": {
-        "docs/reference/type-aliases/RegisteredAppHotkeys.md": "d580bc70d788217f915d7ffd087f325e6654b578760f13ca246564e3a8fb7864"
+        "docs/reference/type-aliases/RegisteredAppHotkeys.md": "a8687c2612cfa0e0a9af618141fd2108780c57d251648280987352fb17bce384"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/type-aliases/RegisteredAppHotkeys.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/type-aliases/Target.md": {
@@ -4603,16 +4599,15 @@
       ]
     },
     "source:docs/reference/classes/HotkeyRecorder.md": {
-      "fingerprint": "48ee258aee7778d2fe9bdcd8d45d3d2e371760f0420dcb263a1feaa37a98c848",
+      "fingerprint": "1c531099163864fac9ed71a782e6524d6356b812a1436033a0a56a8e12b2f17e",
       "snapshot": {
-        "docs/reference/classes/HotkeyRecorder.md": "3251c4c85338eabfb9f5aec7407297e13e9a7cb6875f13bad0594f3ef4d02052"
+        "docs/reference/classes/HotkeyRecorder.md": "d51884d3d22db287ffabf401901ef6ff396831af2b10dabbc447f3fcf212f01b"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "docs/reference/classes/HotkeyRecorder.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "Changed: docs/reference/classes/HotkeyRecorder.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:packages/hotkeys/tests/hotkey-recorder-ssr.test.ts": {
@@ -5569,37 +5564,39 @@
       ]
     },
     "source:docs/reference/classes/KeyStateTracker.md": {
-      "fingerprint": "41801a497231bf39da0a5383d35333bbb70f8029221283d5925a78d9145c2d00",
+      "fingerprint": "2e0c47b75071c38d8493ed3b910ad8e0f080b96b8b2f512b4ed35dd39df74aa7",
       "snapshot": {
-        "docs/reference/classes/KeyStateTracker.md": "ba0945c40634845263df61ba97bbe5e6c1e03dc00be92b19ccdfbc3e82eedaad"
+        "docs/reference/classes/KeyStateTracker.md": "fb86b08a4e774d3ecc45acfc3f24c4ab25abbc589069d819f6aa5054a0e70388"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/classes/KeyStateTracker.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/checkHotkey.md": {
-      "fingerprint": "b795c46d9627a330afd586eb39f0252d32ca063ec5ca61602cb3354248efe1d4",
+      "fingerprint": "f0ae352f2b459bfab0d66ce31c156eb275d9030c273a9d8127b5ea091f920ac8",
       "snapshot": {
-        "docs/reference/functions/checkHotkey.md": "646a8bedd62898cfde58f3a57a2ed2cb70626b68df35714d9ee96dce4dcdf6b3"
+        "docs/reference/functions/checkHotkey.md": "abd88b30a87fadf5dad5d50bfc3ea3aa7a315867be6a96abd28f3767c803e979"
       },
-      "head": "2a213433c30909be875835beb9224c70d6da5eaa",
-      "outcome": "out-of-scope",
-      "reason": "Generated TypeDoc reference page: source line numbers moved, and checkHotkey gained one sentence on where it logs.",
-      "evidence": ["docs/reference/functions/checkHotkey.md"]
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
+      "outcome": "no-change",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
+      "evidence": [
+        "Changed: docs/reference/functions/checkHotkey.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
+      ]
     },
     "source:docs/reference/functions/getKeyStateTracker.md": {
-      "fingerprint": "5bc4ee86fe701a166d1245db9dd62e20d94f80764d8c6994afb0359f3f614063",
+      "fingerprint": "c841be6debf35617a37de4dca25083473279090c3bac7bc515b562a86284af7c",
       "snapshot": {
-        "docs/reference/functions/getKeyStateTracker.md": "86a21734ea27adf384218d6ea79c479133783f830bf262b0ec01dc46cfe77c12"
+        "docs/reference/functions/getKeyStateTracker.md": "f6c50c3839789668c4c0fab499837925846bef88d3d65a56f631582b558df1b5"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/functions/getKeyStateTracker.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/interfaces/HotkeyChordRecorderOptions.md": {
@@ -5668,15 +5665,15 @@
       ]
     },
     "source:docs/reference/interfaces/KeyStateTrackerState.md": {
-      "fingerprint": "1d8dfbebb7384a8d27c86790b9711d2820d724a2cae15dcc0a13afc794c2961a",
+      "fingerprint": "9d3eeb71aa5f03e9d2457a12c3dfef6a95dff234133447c353a847fb6cfd4eab",
       "snapshot": {
-        "docs/reference/interfaces/KeyStateTrackerState.md": "23d0d10acee18a04350123bf3c06bafd58f80d2e3fd10f0d218d3898f7fb6c7a"
+        "docs/reference/interfaces/KeyStateTrackerState.md": "61446a7fdb4c46b8474c072446a38b5457333c71999716703886d1183c10ba1d"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/interfaces/KeyStateTrackerState.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/interfaces/RecorderOptions.md": {
@@ -5703,14 +5700,16 @@
       "evidence": ["No skill references this file"]
     },
     "source:docs/reference/interfaces/ValidationResult.md": {
-      "fingerprint": "a919461626358d33b940da6eb307b4fdfd24ced9c6a829bb4e449939c64c2504",
+      "fingerprint": "48661f0f7f03d1654a72ce1f22662ddf270efe9e0be5f4c8f5a62505d3ea0993",
       "snapshot": {
-        "docs/reference/interfaces/ValidationResult.md": "de4e3241e1b665a7da87dfd2ed37ade6c4064279128dfd78ca5a1bf522383a79"
+        "docs/reference/interfaces/ValidationResult.md": "9f70acdf85b3517a7f92b3060b2cab67bad24acdbd3fc1f99ac6ae3a68106ad0"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
-      "evidence": ["docs/reference/interfaces/ValidationResult.md"]
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
+      "evidence": [
+        "Changed: docs/reference/interfaces/ValidationResult.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
+      ]
     },
     "source:docs/reference/type-aliases/HotkeyRecorderCommitKeys.md": {
       "fingerprint": "476433067430be42a4893cda11c0638eca6b05072277eeaffd9eefcb4bfaf904",
@@ -6422,14 +6421,16 @@
       ]
     },
     "source:docs/reference/functions/assertValidHotkey.md": {
-      "fingerprint": "6bba59302cab1aff80e5160f74a8a77765665dc0e51957e5647b5ed4ec1c7c6f",
+      "fingerprint": "5ac46ac403e19edf0929e0a5759a0a95d5a014e56a76f3bdfdbd19766a17971a",
       "snapshot": {
-        "docs/reference/functions/assertValidHotkey.md": "c18c4b0be90d8b3d59f78381da35329ed8f2108a902f014e23e5752b673109f8"
+        "docs/reference/functions/assertValidHotkey.md": "b0b4c895c25bb09db0f9860f5b91c886146743319d02192af467385fbe3cbeea"
       },
-      "head": "2a213433c30909be875835beb9224c70d6da5eaa",
-      "outcome": "out-of-scope",
-      "reason": "Generated TypeDoc reference page: source line numbers moved, and checkHotkey gained one sentence on where it logs.",
-      "evidence": ["docs/reference/functions/assertValidHotkey.md"]
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
+      "outcome": "no-change",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
+      "evidence": [
+        "Changed: docs/reference/functions/assertValidHotkey.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
+      ]
     },
     "source:docs/reference/functions/isSingleLetterKey.md": {
       "fingerprint": "355a1f5afa060dc98cfb29a6f36006f364c52a4678657f256f813db6747b5da1",
@@ -6865,15 +6866,15 @@
       ]
     },
     "source:docs/reference/functions/formatForDisplay.md": {
-      "fingerprint": "f12194e85cffbf8c73237193fdca7ed1b238df2e3e2d117e382deb985cd1dc69",
+      "fingerprint": "8dbc22971f51a48b19ddf6b0214c9273df2b5f642a957b50804fcce94121c322",
       "snapshot": {
-        "docs/reference/functions/formatForDisplay.md": "1e7a480bac03125a8c61f6ad7e16475803eacf8821cbce6b5280b54cef4f360c"
+        "docs/reference/functions/formatForDisplay.md": "9fe04e5ca281bfb653d97e90851f6c933955f124a80d76ca13eb2f7d6f5d5b10"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "Changed: docs/reference/functions/formatForDisplay.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/formatKeyForDisplay.md": {
@@ -6889,39 +6890,39 @@
       ]
     },
     "source:docs/reference/interfaces/FormatDisplayOptions.md": {
-      "fingerprint": "00c88b18c5a7b51d4a9fdcc0f2b3325d6fbbeac01e72703fab01fb4fa397d67d",
+      "fingerprint": "e190930d0e82b466953a3b0a49f5e10026e8fe4b2dbca3d1e533c6f65b2bb708",
       "snapshot": {
-        "docs/reference/interfaces/FormatDisplayOptions.md": "53474ee8bf4f57851a6b96875589b7eb068ead7e8ef20aced104b65b973755b7"
+        "docs/reference/interfaces/FormatDisplayOptions.md": "0667affffa2f153997e78c151bc4765b9080080eae8f25bfa4c5aab3d3786d3c"
       },
-      "head": "b46042e15f945e89e61a7fa59d6ac3d8a450c4bd",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Regenerated reference pages for the keyLabels JSDoc and shifted line links; display-and-accessibility.md already covers modifier keyLabels",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/interfaces/FormatDisplayOptions.md at b46042e15f945e89e61a7fa59d6ac3d8a450c4bd"
+        "Changed: docs/reference/interfaces/FormatDisplayOptions.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/type-aliases/DisplayHotkey.md": {
-      "fingerprint": "3eed6b1c618f35dbdeacd5cf262c25c76e9aceb5f7cee6c8d411065de48640a3",
+      "fingerprint": "ae37c5dd4e340fbe4c0400fb09a0c77c5503c089c377efb5ba9a9ba58ee2ffba",
       "snapshot": {
-        "docs/reference/type-aliases/DisplayHotkey.md": "76e3463c29733a8c53d8ef35666ec91fb2caeee3bcca35e641eba6cf8ab1b2a4"
+        "docs/reference/type-aliases/DisplayHotkey.md": "11ff0b7f3a0595e2f0876e47559e23f4e2a1a9220db0622e10134bb77ff2eadc"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "Changed: docs/reference/type-aliases/DisplayHotkey.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/type-aliases/DisplayHotkeyChord.md": {
-      "fingerprint": "6fe2662d6e27b2f2e86b96cec6c69cdd47c1f02b4e25fc3c8c05434f4b701a63",
+      "fingerprint": "39c72249bdfd674801334b5ab5f500777469ebaee2f68c0c6b0aa97b8e5c604e",
       "snapshot": {
-        "docs/reference/type-aliases/DisplayHotkeyChord.md": "669c6b444677543ae1bd55d522f94cb9d8b5f7cfb0c6627958c218ed91762758"
+        "docs/reference/type-aliases/DisplayHotkeyChord.md": "adfdd0cbc03adf7852f9a2f8fd74f8dabb625cf2c90972afb33e873618d167e6"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "Changed: docs/reference/type-aliases/DisplayHotkeyChord.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:examples/alpine/createHeldKeys/index.html": {
@@ -7590,16 +7591,15 @@
       "evidence": ["packages/hotkeys/skills/hotkeys-core/SKILL.md"]
     },
     "source:docs/reference/functions/areHotkeysEqual.md": {
-      "fingerprint": "a4458fc8d1f9dcae68cd234b3d5e78acc82bf44ace44ceb4f7584fe4f9e35243",
+      "fingerprint": "1488188bf50f07677b34fe3eed3d18c5f2fedf8de52e5eab934dd0e9d89612a5",
       "snapshot": {
-        "docs/reference/functions/areHotkeysEqual.md": "f55dddb40719f7b4ccfa9bd0528d4a27451769e9f6fbfb316364ef02da7c5dc4"
+        "docs/reference/functions/areHotkeysEqual.md": "eebf7803469a47d928c661388593f91bb58f4fb78f367d16b17e4d56bf34b83a"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "docs/reference/functions/areHotkeysEqual.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "Changed: docs/reference/functions/areHotkeysEqual.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/createHotkeyChordHandler.md": {
@@ -7616,29 +7616,27 @@
       ]
     },
     "source:docs/reference/functions/createMultiHotkeyChordHandler.md": {
-      "fingerprint": "a23ee28ef1125faa465ce206452165e5c3368193c85d82fed97e49cf40b1e271",
+      "fingerprint": "4421c9841bd5fe18a1813cf4cbd6456a413ea20f07a7c1874e54faf83f0ffcdf",
       "snapshot": {
-        "docs/reference/functions/createMultiHotkeyChordHandler.md": "254797eb45bf5b239694644d238ad0b2c478aa6795aaa9f353f3f75304aefe8b"
+        "docs/reference/functions/createMultiHotkeyChordHandler.md": "0128a74aa6e5deef57e2d5168b7e3728abdf7ad356da79ad521e2e47f6f3d610"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "docs/reference/functions/createMultiHotkeyChordHandler.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "Changed: docs/reference/functions/createMultiHotkeyChordHandler.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/createSequenceMatcher.md": {
-      "fingerprint": "133cb6fd8f913120b2761698f6925d6f07c9184c3d94b29762c85bb35f454bc0",
+      "fingerprint": "7955208970da352d72b2d8c094eaaf88141780538394e9b5c8e8452b01ef204a",
       "snapshot": {
-        "docs/reference/functions/createSequenceMatcher.md": "e46559e2bc9b8fcff9e675457f8778616e366365478aa4baecb3b89e59250085"
+        "docs/reference/functions/createSequenceMatcher.md": "93d5d1e59528629bd17c9a9e685dac4f908fab85235b56a83cf910b6b7c1bc1f"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "docs/reference/functions/createSequenceMatcher.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "Changed: docs/reference/functions/createSequenceMatcher.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/matchesHeldModifiers.md": {
@@ -7690,16 +7688,15 @@
       "evidence": ["docs/reference/interfaces/KeyboardEventMatch.md"]
     },
     "source:docs/reference/type-aliases/MultiHotkeyChordHandler.md": {
-      "fingerprint": "8469647a96b1511c392a76434c1747d321f96b4ebb071e9130b72ce73fd7bce8",
+      "fingerprint": "3c4a90316c04d2ad44288de13c0569bb66e6aae4a105e3ec0151da43abd5f94e",
       "snapshot": {
-        "docs/reference/type-aliases/MultiHotkeyChordHandler.md": "487c7337ce437b72cb15cc7644e87a80b125911b266a3a88ecd01f75a2fb08c2"
+        "docs/reference/type-aliases/MultiHotkeyChordHandler.md": "a6bbeff0d559f671fbb3a7c43f1584559cebb7269adf5e041a30f70047b8e975"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "docs/reference/type-aliases/MultiHotkeyChordHandler.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "Changed: docs/reference/type-aliases/MultiHotkeyChordHandler.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/variables/DEFAULT_SEQUENCE_TIMEOUT.md": {
@@ -12348,87 +12345,87 @@
       "evidence": ["e2e/browser/native-overlays.spec.ts"]
     },
     "source:docs/reference/functions/hasNonModifierKey.md": {
-      "fingerprint": "ea7a161968327f39e92c2180ed6304b0bd5994e859a8e11cd5dceeeafefdfd24",
+      "fingerprint": "2108df03fcb0467ceb09053f6ee8d50fa99cea3768fa38b5923f897b0553ce99",
       "snapshot": {
-        "docs/reference/functions/hasNonModifierKey.md": "7f5e0d2be5f7f90d131104a56ccd540774b56272f720a42e8b70d0511c37a4cc"
+        "docs/reference/functions/hasNonModifierKey.md": "404965dbb0f6bf733991cd6542590712c0d6a96626319580a4e33bd67541dd7c"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "Changed: docs/reference/functions/hasNonModifierKey.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/isHotkeySequence.md": {
-      "fingerprint": "9efa0457a751ec9bdfcfa34ba63d77ce7c6e0ec91559fddffa9b9d9b0368c40c",
+      "fingerprint": "1ae97d1737f4a3a089f8d683124b410dfa0f7c89a7fea5cf1aac961f7d94a045",
       "snapshot": {
-        "docs/reference/functions/isHotkeySequence.md": "b3d50ee1e9d385db6ca2a54f217d03676b717dd43bed2eace29a0f63d89a8da9"
+        "docs/reference/functions/isHotkeySequence.md": "a326d5e9d0968ab066cc11edf059a7086f97ad4d4b76216bb330ae23e6f75852"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "Changed: docs/reference/functions/isHotkeySequence.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/isModifierKey.md": {
-      "fingerprint": "c866b16cc1262b48b67d009abd51b0b0b344ec1e14daa19b5157b852862e2aec",
+      "fingerprint": "a1fcfb69a226d8d80c9301da286f352a3910221c6d96adc99e9d9df33565b80b",
       "snapshot": {
-        "docs/reference/functions/isModifierKey.md": "f51337becb4f9b1cf1bdddcf7bbdd4bd2b23d58d70df18145cbe073479ffbefe"
+        "docs/reference/functions/isModifierKey.md": "8da52a585053fef1eaea0d089ab96ae2380bcb839c34ad1048caa5066127786e"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "Changed: docs/reference/functions/isModifierKey.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/normalizeHotkey.md": {
-      "fingerprint": "f20063feafc0c91ad5aa83dc8e7fa9c867c63f1117193e6761762dffe265de11",
+      "fingerprint": "6408000467c08ab320734c7551cfa3f678864d8eb365ba90fec93b88a6c3102f",
       "snapshot": {
-        "docs/reference/functions/normalizeHotkey.md": "ce79addb07ef28af27a2c0cd515743dbc16b0acc76063876cb131ca67bbf6cac"
+        "docs/reference/functions/normalizeHotkey.md": "95bd2bece92b79eb9c541f54cd7b3b1b4a96f6e569fad4c94bbbe858eb915ac2"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "Changed: docs/reference/functions/normalizeHotkey.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/parseHotkey.md": {
-      "fingerprint": "69ece056e8277b9ce3583d07742bffa14e1cc8bf1a3de493ea22582fd3072f4b",
+      "fingerprint": "8a734d30c2f8d41e7c72af469d7c7fd42fb861a1b393fe2b2e806a559d0a6706",
       "snapshot": {
-        "docs/reference/functions/parseHotkey.md": "c56847c98a03bf09cbb9eb6b8ff8d646f5b301b1b03efacd25910b008fbddc88"
+        "docs/reference/functions/parseHotkey.md": "91fa33baea725750ddce6ad495321c42e64651cbb0727814875d8f81777b8db3"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "Changed: docs/reference/functions/parseHotkey.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/parseKeyboardEvent.md": {
-      "fingerprint": "444a6483e9ed3d484461aebe56223d375af1b9b19477e6d6c060fdc77235e4aa",
+      "fingerprint": "2ffd1a021d2fd124bc1033de3ea9d4f7121c83176b56cd8d3a8d4dbb0bb53137",
       "snapshot": {
-        "docs/reference/functions/parseKeyboardEvent.md": "10e7ce416edfbaae88454ea6c432101648d1d3f89f98030975203afe8c5ee2d9"
+        "docs/reference/functions/parseKeyboardEvent.md": "7f880590d96c5c0047c25c298f728cc1061574fe0e9a345959b286c0be6628af"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "Changed: docs/reference/functions/parseKeyboardEvent.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/simplifyHotkey.md": {
-      "fingerprint": "9524c8049c6a9485b1ae4dbaa163da9f29065fb592d0eb2c137293a331bb57d6",
+      "fingerprint": "90bda80030a05d7c9175a96f4183d3fbf8a609cec226c36bc01c763d8e7795ca",
       "snapshot": {
-        "docs/reference/functions/simplifyHotkey.md": "12b0d1feec5c0ffa66eca64baf4b9ef3ee377ae99118d43a52690aa5cf2232fa"
+        "docs/reference/functions/simplifyHotkey.md": "07ac65248098e4a93e502c540df2eac38977984edd4d4fe4cc8d8e2566b7e41f"
       },
-      "head": "96ce6d191fd541bc2330b3ce1952535e7b8fde6c",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "No shipped skill describes RawHotkeyChord key or code typing, the object chord form, or the display and parsing types this change touches. The narrowing is type-only, so agents get compiler errors instead of needing new guidance.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "grep for RawHotkeyChord, chord object, DisplayHotkey, { key: and { code: in packages/*/skills found only a KeyboardEvent init example in hotkeys-core/references/testing.md, which is unaffected."
+        "Changed: docs/reference/functions/simplifyHotkey.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/type-aliases/PhysicalKeyCode.md": {
@@ -12789,24 +12786,28 @@
       ]
     },
     "source:docs/reference/interfaces/HotkeyIssue.md": {
-      "fingerprint": "c33d4f27d9956e2299875889d0296c8ee2b0ca9759ff997ac95ec7ca27e2b248",
+      "fingerprint": "862619e93bdd9c11601a38a7f0d46fbb5398b2a609d23a3673a106b52b4d265f",
       "snapshot": {
-        "docs/reference/interfaces/HotkeyIssue.md": "69c8d8afb3206e44e6768c901aacf5e84d723ddc0a1bc039af3a96ffff036f54"
+        "docs/reference/interfaces/HotkeyIssue.md": "8f6030d181755027f39d1ee9e235eadefc5d38d5b2ce4dc20208156dd0b4e0f2"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
-      "evidence": ["docs/reference/interfaces/HotkeyIssue.md"]
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
+      "evidence": [
+        "Changed: docs/reference/interfaces/HotkeyIssue.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
+      ]
     },
     "source:docs/reference/type-aliases/HotkeyIssueReason.md": {
-      "fingerprint": "6261e9996c9f1ca18d03afa3d4d60a42153a4f9f1a60be2d156493e5ee0e5c81",
+      "fingerprint": "65e89d8e4051df75c2b18a820c8d2a704cf7755f85ea0e627f8f6925e9ab5a95",
       "snapshot": {
-        "docs/reference/type-aliases/HotkeyIssueReason.md": "901f27ba9b8bdec6ea73388108a63b8519b497fa344cd0e64824df43ad449883"
+        "docs/reference/type-aliases/HotkeyIssueReason.md": "2da207816768537c6ed0c42e3e91d7f736606936358bfde3a53dc71f3c84f101"
       },
-      "head": "c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Source, test, or doc change covered by the skill reviews above; no packaged guidance depends on it.",
-      "evidence": ["docs/reference/type-aliases/HotkeyIssueReason.md"]
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
+      "evidence": [
+        "Changed: docs/reference/type-aliases/HotkeyIssueReason.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
+      ]
     },
     "source:docs/reference/type-aliases/RecorderRejectionReason.md": {
       "fingerprint": "a9ebd1c01e48962663c94e5ead0ebc6c18b9999200b5958dbd660cad35d31be5",
@@ -20732,15 +20733,15 @@
       ]
     },
     "source:docs/reference/interfaces/RecordedKeyPresses.md": {
-      "fingerprint": "16e1faad803a1e393d2961e07f066fe069fc5bdd1f3651fbe562d806d85cb33f",
+      "fingerprint": "8aa986666ba995b8781f26a2909e068b4e6fef131faf9a75b5ee06963ce83565",
       "snapshot": {
-        "docs/reference/interfaces/RecordedKeyPresses.md": "bb1005ff7d8d3a256431ac8be5256ff6d3658964029067794ae1ac0239ec8842"
+        "docs/reference/interfaces/RecordedKeyPresses.md": "6d6f6c9fd008e373178726a9801aa9ff12878da1959f2bdd8ef31b86789f5868"
       },
-      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/interfaces/RecordedKeyPresses.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
+        "Changed: docs/reference/interfaces/RecordedKeyPresses.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:e2e/layouts/alt-graph.spec.ts": {
@@ -22163,15 +22164,15 @@
       ]
     },
     "source:docs/reference/interfaces/CustomHotkeyActions.md": {
-      "fingerprint": "34123d0018ab139eb90db8da95000dbbbb2dc97a7b420fd27296ca441a558b60",
+      "fingerprint": "e6ffb0810e59f1b29694a12dc059d0d085f5d6b068766edb78fb84abdaaad34c",
       "snapshot": {
-        "docs/reference/interfaces/CustomHotkeyActions.md": "673a2a8215bd6466371187e88947627fe922869678327a83fd33e4ba5ae53d10"
+        "docs/reference/interfaces/CustomHotkeyActions.md": "9362f03133893d8825c1420c4048e8f533bcb740882e2b0081abe93ee2237dfc"
       },
-      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/interfaces/CustomHotkeyActions.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
+        "Changed: docs/reference/interfaces/CustomHotkeyActions.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/interfaces/HotkeyRecorderActions.md": {
@@ -22252,15 +22253,15 @@
       ]
     },
     "source:docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": {
-      "fingerprint": "e58be7d15dd4700e09172acbfd14212cdf48b5ff2e83c6afbea32474a6bc3296",
+      "fingerprint": "f2f349969f9497ef9a2299bf419a3c33c8f14f1745289c9a53f87b311fe87a06",
       "snapshot": {
-        "docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": "0242b6b885d76002c51ade365c1a25439b3b3d8890fd28169429733105db7dc8"
+        "docs/reference/type-aliases/RegisteredAppHotkeyListItem.md": "e1697b7a6f2abe66d4460d8f45fdcfdacee6defec75522b6bb84008e49958c0d"
       },
-      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/type-aliases/RegisteredAppHotkeyListItem.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
+        "Changed: docs/reference/type-aliases/RegisteredAppHotkeyListItem.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/type-aliases/ResolvableModifier.md": {
@@ -22528,27 +22529,27 @@
       ]
     },
     "source:docs/reference/adapter/functions/installAppHotkeysStore.md": {
-      "fingerprint": "4bb60c2d9e83f036f0c011d2bf8ded10a4836b5ae58c0f0b6f7cc9ce4d944137",
+      "fingerprint": "fe563a5f56c7d8eccac72e4f1aa3dc62f30b74e91f71491f46de57d0575e5e77",
       "snapshot": {
-        "docs/reference/adapter/functions/installAppHotkeysStore.md": "f492d9249bccbd64e39f2cba263391ca25def9d7e9f954661aaf9c0bcd8a42af"
+        "docs/reference/adapter/functions/installAppHotkeysStore.md": "fd8e4a5de5ef555df55c4c1c454d1575a9f2739ae7bc2c0c2a03ae340f580e73"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/adapter/functions/installAppHotkeysStore.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/functions/installAppHotkeysStore.md": {
-      "fingerprint": "e95437652af877fc4c653668c64b1e45ea1730137c0c1cb421e9920965b000af",
+      "fingerprint": "426a61216a6ae819a8f8f0c324cc2229278ea97790cde8d178e689fca6d333a7",
       "snapshot": {
-        "docs/reference/functions/installAppHotkeysStore.md": "f492d9249bccbd64e39f2cba263391ca25def9d7e9f954661aaf9c0bcd8a42af"
+        "docs/reference/functions/installAppHotkeysStore.md": "fd8e4a5de5ef555df55c4c1c454d1575a9f2739ae7bc2c0c2a03ae340f580e73"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/functions/installAppHotkeysStore.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:packages/hotkeys/tests/app-hotkeys-factory.test.ts": {
@@ -25364,27 +25365,27 @@
       ]
     },
     "source:docs/reference/functions/formatForAria.md": {
-      "fingerprint": "626d565e26a682f39a4a93dd67bd76e04422aef56f199fc8a4fcf14cb4c6228c",
+      "fingerprint": "e9a93503c132e5fd051a9148be04c561fd7fb6571beccbaa3ca3f25066064dc8",
       "snapshot": {
-        "docs/reference/functions/formatForAria.md": "ece050f186b94e642ee110d8ed9d40c2a1f11cb4e9763aa9e2b41f76f3094a3b"
+        "docs/reference/functions/formatForAria.md": "b43dcecc73ef5c95d7f29463c9d05de7347fc5475ff11fec42e4581f0e696ffb"
       },
-      "head": "b46042e15f945e89e61a7fa59d6ac3d8a450c4bd",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Regenerated reference pages for the keyLabels JSDoc and shifted line links; display-and-accessibility.md already covers modifier keyLabels",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/functions/formatForAria.md at b46042e15f945e89e61a7fa59d6ac3d8a450c4bd"
+        "Changed: docs/reference/functions/formatForAria.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/interfaces/FormatAriaOptions.md": {
-      "fingerprint": "be1455c75478301e20ca294781a607061ca02d1241b760be8dc865e4866696de",
+      "fingerprint": "b8604ae88e89564aeb8c68c87db7fb46fecd106300584c4f325b7a0dc8e2530f",
       "snapshot": {
-        "docs/reference/interfaces/FormatAriaOptions.md": "ef17510a970999245ecb60dee3bbbf629f79d3097e36ef4aa66cca8b0eb59882"
+        "docs/reference/interfaces/FormatAriaOptions.md": "ad80eeff5da05d6dd3545246f949dc54fe8b19c42db012ff33002e7116151c8e"
       },
-      "head": "b46042e15f945e89e61a7fa59d6ac3d8a450c4bd",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Regenerated reference pages for the keyLabels JSDoc and shifted line links; display-and-accessibility.md already covers modifier keyLabels",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/interfaces/FormatAriaOptions.md at b46042e15f945e89e61a7fa59d6ac3d8a450c4bd"
+        "Changed: docs/reference/interfaces/FormatAriaOptions.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:packages/alpine-hotkeys/src/createFormatForAria.ts": {
@@ -25961,15 +25962,15 @@
       "evidence": ["docs/framework/vue/reference/functions/useKeyLockState.md"]
     },
     "source:docs/reference/type-aliases/LockKey.md": {
-      "fingerprint": "c9924133814dc724f89b6a3ca72cbc7535e6538bf94dbf4fb47138cfc3c0c8e2",
+      "fingerprint": "a860fe36f80fd3fa21a6c9096257b3c37ae6b7f40afb2f7b8f01507d6dd1f3d2",
       "snapshot": {
-        "docs/reference/type-aliases/LockKey.md": "beaed02ddc652a4c320d2690de9a9cd08ceddbdd902d60dec9a64830de41202b"
+        "docs/reference/type-aliases/LockKey.md": "313f3ec71d72cec0ea53cf3c2f6bdfb672847ce4b4fa24454fc3d4ed00f69564"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/type-aliases/LockKey.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:e2e/.gitignore": {
@@ -27118,15 +27119,15 @@
       ]
     },
     "source:docs/reference/interfaces/AppHotkeyDeclaration.md": {
-      "fingerprint": "ec93d139ac6663ce9a3413cbde554970624015b002312cbd1157e68686c7f7a8",
+      "fingerprint": "56ff7b27712fbd24e9eec90606618f3e8fcb59d23716dfeff8dec55971114b44",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeyDeclaration.md": "924e992f8457debd9c075ff0064d3e1be500a9db34f860d3c78f426c76097a61"
+        "docs/reference/interfaces/AppHotkeyDeclaration.md": "622815ab847347cf1c8475567b7a150432cc111ce0e404b6582f319fc0cea90f"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/interfaces/AppHotkeyDeclaration.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:packages/hotkeys/tests/app-hotkeys-editor-latency.test.ts": {
@@ -27417,15 +27418,15 @@
       ]
     },
     "source:docs/reference/type-aliases/AppHotkeyBinding.md": {
-      "fingerprint": "210c6e3f456da23a99f18b26552a93e01b87aed8812ceab9f7426a36cd170f13",
+      "fingerprint": "68fb2b7cc862a316916833c8d428b10d626abc952dd2740a306a91f2612147d7",
       "snapshot": {
-        "docs/reference/type-aliases/AppHotkeyBinding.md": "776c6d1b5f89f345bbbb293b1bd5d3a943187a31871599ce4be0fb8535920b42"
+        "docs/reference/type-aliases/AppHotkeyBinding.md": "feec441511ad1d5de4397ce0b02f8b9ddcbe13726132a57f49132c6a852d5cc7"
       },
-      "head": "cbe360e7cd72d419598fa1ec09e714bf391735a4",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Internal constant moves, normalizeHotkey signature with unchanged return types, generated reference, or tests. No agent guidance depends on them.",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "packages/hotkeys/tests/parse.test.ts; packages/hotkeys/tests/constants.test.ts"
+        "Changed: docs/reference/type-aliases/AppHotkeyBinding.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/type-aliases/PlatformHotkeyEntries.md": {
@@ -31709,51 +31710,51 @@
       ]
     },
     "source:docs/reference/functions/findAppHotkeyConflicts.md": {
-      "fingerprint": "acdce1e8e9a510cead96cada9ba3566f0b9b5dd87516ff7d53958e5ac693d7f5",
+      "fingerprint": "086fa557b31e61f99c94bd57801df5a8790132bcc783e78c2cad798db333969f",
       "snapshot": {
-        "docs/reference/functions/findAppHotkeyConflicts.md": "2008594b15d94f2e8b1dacd690acbd693d14b672ea05820955f7606e48d49781"
+        "docs/reference/functions/findAppHotkeyConflicts.md": "2fb030958cd8cb22cba74709ee6fbcbe342ebb8c43f6f17337852e7eba218d93"
       },
-      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/functions/findAppHotkeyConflicts.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
+        "Changed: docs/reference/functions/findAppHotkeyConflicts.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/interfaces/AppHotkeyConflict.md": {
-      "fingerprint": "1ed33e22c91fd4e8d082356e879de9c8af95954ececce4826d8afdf10629b2f9",
+      "fingerprint": "c1470004eb6c42aca39923eebef4dffaf3aad1c0cbeb89864a40e81893cf8922",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeyConflict.md": "c3cf12ffdd3de73cdaa7202752f422f924c8fc1aede43915884d6b5f1c820918"
+        "docs/reference/interfaces/AppHotkeyConflict.md": "8fad61a8f35d860d31f8a2ad4b3e74690f3be19f0047d795a0af57a34bde8cf0"
       },
-      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/interfaces/AppHotkeyConflict.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
+        "Changed: docs/reference/interfaces/AppHotkeyConflict.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/interfaces/AppHotkeyConflictInput.md": {
-      "fingerprint": "e8997a751aeaf413308416b5784fe6cd0ea5b2cfe017108c369cddb985ba6a09",
+      "fingerprint": "02841e06ff86cf37222810afffd894ef96518214b53873ce759e1c2ff52b46f0",
       "snapshot": {
-        "docs/reference/interfaces/AppHotkeyConflictInput.md": "138788df96726b87010a9e2b73ea5db6ee2e3c82ee0bf770eaa7328bd219762c"
+        "docs/reference/interfaces/AppHotkeyConflictInput.md": "47070ce3c41cb6d08ac4125735c9ed8fdb2d23927092552226368984e7854648"
       },
-      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/interfaces/AppHotkeyConflictInput.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
+        "Changed: docs/reference/interfaces/AppHotkeyConflictInput.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:docs/reference/interfaces/FindAppHotkeyConflictsOptions.md": {
-      "fingerprint": "102bb4b1cf4305a1650be894a3fac3ecce6e61e6d90843d49ad97bd2aee86058",
+      "fingerprint": "ba512e33749924b31b6b7cab8bdd374e1fd89a3f4ec22523cc68327ac747ec4e",
       "snapshot": {
-        "docs/reference/interfaces/FindAppHotkeyConflictsOptions.md": "8726d73e7c5f5bceb5aaf12e1b0a373cadbab59b81e4552311fb0526f4dd11db"
+        "docs/reference/interfaces/FindAppHotkeyConflictsOptions.md": "1fe65fb28067da31acb418c49680d416a78cd4375113ce3531d0b2a0453317f9"
       },
-      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
       "outcome": "no-change",
-      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
       "evidence": [
-        "Changed: docs/reference/interfaces/FindAppHotkeyConflictsOptions.md at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
+        "Changed: docs/reference/interfaces/FindAppHotkeyConflictsOptions.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
       ]
     },
     "source:packages/hotkeys/tests/app-hotkey-conflicts.test.ts": {
