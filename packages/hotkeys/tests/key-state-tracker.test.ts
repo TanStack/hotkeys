@@ -170,6 +170,17 @@ describe('KeyStateTracker', () => {
       expect(tracker.areAllKeysHeld(['Control', 'Shift'])).toBe(true)
       expect(tracker.areAllKeysHeld(['Control', 'Shift', 'Alt'])).toBe(false)
     })
+
+    it('answers held-key checks from key events, not the published array', () => {
+      const tracker = KeyStateTracker.getInstance()
+
+      dispatchKey('keydown', 'Control')
+      tracker.getHeldKeys().length = 0
+      tracker.getHeldKeys().push('Shift')
+
+      expect(tracker.isKeyHeld('Control')).toBe(true)
+      expect(tracker.isKeyHeld('Shift')).toBe(false)
+    })
   })
 
   describe('TanStack Store integration', () => {

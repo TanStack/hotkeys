@@ -343,7 +343,11 @@ export class KeyStateTracker {
    * @returns True if the key is currently held
    */
   isKeyHeld(key: string): boolean {
-    return this.store.state.heldKeys.includes(normalizeKeyName(key))
+    const normalizedKey = normalizeKeyName(key)
+    for (const [heldKey] of this.#heldEntries.values()) {
+      if (heldKey === normalizedKey) return true
+    }
+    return false
   }
 
   /**
