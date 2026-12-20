@@ -5938,15 +5938,15 @@
       ]
     },
     "source:packages/hotkeys/src/key-state-tracker.ts": {
-      "fingerprint": "e883fede2540904019799b70cdfdf3d2672d1cb088ded9c5105506ff649b70b2",
+      "fingerprint": "8a16143991d9016840cc19a08508abf06f674e6b937c939e7351ef0e724caa32",
       "snapshot": {
-        "packages/hotkeys/src/key-state-tracker.ts": "c562f50dae97f6df87709ee84aa135005271d854d553a3131c7ecf66bacdda70"
+        "packages/hotkeys/src/key-state-tracker.ts": "03b6079584cbd2b5c28955ca412a7375ddb5b5237da87e839b5b3a5591ffba22"
       },
-      "head": "5cf7a8186cc65b776fd162ba8ce400c5a7cca193",
+      "head": "0d7711217a960b46e343d86d3b0f3127b518fd3b",
       "outcome": "no-change",
-      "reason": "Internal bundle size refactor of the core package. The public API, generated public types and runtime behavior are unchanged (81,231 compared outputs match), so the guidance still applies. New tests cover existing behavior.",
+      "reason": "isKeyHeld reads the tracker's private key entries again, as it did on main; the skills already describe that behavior.",
       "evidence": [
-        "Changed: packages/hotkeys/src/key-state-tracker.ts at 5cf7a8186cc65b776fd162ba8ce400c5a7cca193"
+        "Changed: packages/hotkeys/src/key-state-tracker.ts at 0d7711217a960b46e343d86d3b0f3127b518fd3b"
       ]
     },
     "source:packages/hotkeys/src/validate.ts": {
@@ -7981,15 +7981,15 @@
       "evidence": ["Core 2,001 tests, adapter suites, e2e"]
     },
     "source:packages/hotkeys/tests/key-state-tracker.test.ts": {
-      "fingerprint": "aaf7ddb99bc61d3a85095d4bb4504ac9d26f1ae2380c22416f2928ddac32da36",
+      "fingerprint": "012513fa729e755557a2e8f6f4b265e8f22b6d521cd1171cd94c5c99dff7a780",
       "snapshot": {
-        "packages/hotkeys/tests/key-state-tracker.test.ts": "333a53272d3792a37015f67d549f9960fa78fd7e2d14244217902bef0cea382f"
+        "packages/hotkeys/tests/key-state-tracker.test.ts": "aee8c64619f548414cdd2f405fd112a58aa129b5a0617a99927a560edd3389ff"
       },
-      "head": "5cf7a8186cc65b776fd162ba8ce400c5a7cca193",
+      "head": "0d7711217a960b46e343d86d3b0f3127b518fd3b",
       "outcome": "no-change",
-      "reason": "Internal bundle size refactor of the core package. The public API, generated public types and runtime behavior are unchanged (81,231 compared outputs match), so the guidance still applies. New tests cover existing behavior.",
+      "reason": "isKeyHeld reads the tracker's private key entries again, as it did on main; the skills already describe that behavior.",
       "evidence": [
-        "Changed: packages/hotkeys/tests/key-state-tracker.test.ts at 5cf7a8186cc65b776fd162ba8ce400c5a7cca193"
+        "Changed: packages/hotkeys/tests/key-state-tracker.test.ts at 0d7711217a960b46e343d86d3b0f3127b518fd3b"
       ]
     },
     "source:docs/framework/alpine/guides/custom-hotkey-recording.md": {
