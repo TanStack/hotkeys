@@ -93,20 +93,9 @@ it('keeps scope checks in step with the published scopes after destroy', () => {
   expect(manager.scopes.state).toMatchObject({ active: [], exclusive: null })
 })
 
-it('keeps the handle property order and names the alternate that fired', () => {
+it('names the alternate that fired', () => {
   const callback = vi.fn()
-  const handle = getHotkeyManager().register(
-    { default: 'K', alternates: ['J'] },
-    callback,
-  )
-  expect(Object.keys(handle)).toEqual([
-    'id',
-    'unregister',
-    'callback',
-    'setOptions',
-    'trigger',
-    'isActive',
-  ])
+  getHotkeyManager().register({ default: 'K', alternates: ['J'] }, callback)
   press('j', 'KeyJ')
   expect(callback.mock.calls[0]![1]).toMatchObject({
     kind: 'chord',

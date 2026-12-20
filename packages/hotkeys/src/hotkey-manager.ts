@@ -799,9 +799,6 @@ export class HotkeyManager {
   /** The setting behind `setSuspendCharacterKeys`, for framework adapters and providers. */
   readonly characterKeySetting: HotkeySetting<boolean> =
     createSetting<boolean>(false)
-  get #registry() {
-    return this.registrations.state
-  }
 
   #platform: HotkeyPlatform
   #scopeActivations = new Set<ScopeActivation>()
@@ -1492,6 +1489,11 @@ export class HotkeyManager {
       if (follows) this.#follow(target, id)
       else this.#unfollow(target, id)
     }
+  }
+
+  /** The current registrations by id. */
+  get #registry() {
+    return this.registrations.state
   }
 
   /**

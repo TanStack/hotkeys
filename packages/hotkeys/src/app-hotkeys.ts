@@ -660,7 +660,6 @@ function copySavedCustomHotkeys(saved: unknown): unknown {
   return copy
 }
 
-/** Whether two saved custom hotkeys objects hold the same data. */
 /** Whether two app hotkeys can apply at the same time. */
 function scopesOverlap(
   a: { readonly scope?: string },
