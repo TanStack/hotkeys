@@ -9,4 +9,4 @@ title: HotkeysProvider
 const HotkeysProvider: LegacyComponentType;
 ```
 
-Defined in: node\_modules/.pnpm/svelte@5.60.2\_@typescript-eslint+types@8.72.1/node\_modules/svelte/types/index.d.ts:3567
+Defined in: node\_modules/.pnpm/svelte@5.62.0\_@typescript-eslint+types@8.72.1/node\_modules/svelte/types/index.d.ts:3644
