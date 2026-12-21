@@ -6397,29 +6397,27 @@
       ]
     },
     "source:docs/framework/ember/reference/classes/useHotkey.md": {
-      "fingerprint": "d24f0439188e16ab748b905e04181cc76d793a90f0c942983afcc5873ccf724a",
+      "fingerprint": "f6f42a6260b86eb5deb07dfad52d33eaa295533be25c4c0fe82a65fe45bb3317",
       "snapshot": {
-        "docs/framework/ember/reference/classes/useHotkey.md": "9f595575aff0805716086756e3ba45ed20280212565d6a2262be1cd4ce1d447f"
+        "docs/framework/ember/reference/classes/useHotkey.md": "733721ef0b390481907c72114be2061a5dd71f0d068417180e23c211138a59c7"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "e17fc346b6d8db73d6851a7a5edd6727bc7487e8",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "Regenerated Ember and Svelte reference pages. Only source paths and members inherited from ember-source 7.5 and svelte 5.62 changed. No hotkeys API changed and no skill describes the removed inherited Ember members.",
       "evidence": [
-        "docs/framework/ember/reference/classes/useHotkey.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "Changed: docs/framework/ember/reference/classes/useHotkey.md at e17fc346b6d8db73d6851a7a5edd6727bc7487e8"
       ]
     },
     "source:docs/framework/ember/reference/classes/useHotkeys.md": {
-      "fingerprint": "1867a136e0d5ee6ccb666f5d650496b24b4ee8ad99f9e4c6a3ee08dd68b32898",
+      "fingerprint": "b5fb24ed6a0fa26bc995af4b07d9b8a554234512a24e54b3334af6abdf4fe3b0",
       "snapshot": {
-        "docs/framework/ember/reference/classes/useHotkeys.md": "a14d5a615c000eba5b1f4c2b3be0f3dd46c6183e36b2717ce44dc7e28a91afea"
+        "docs/framework/ember/reference/classes/useHotkeys.md": "f74cd520b9cf76d44e1124141c0b062a14c9f9f161aa8736e38e20b6562e8162"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "e17fc346b6d8db73d6851a7a5edd6727bc7487e8",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "Regenerated Ember and Svelte reference pages. Only source paths and members inherited from ember-source 7.5 and svelte 5.62 changed. No hotkeys API changed and no skill describes the removed inherited Ember members.",
       "evidence": [
-        "docs/framework/ember/reference/classes/useHotkeys.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "Changed: docs/framework/ember/reference/classes/useHotkeys.md at e17fc346b6d8db73d6851a7a5edd6727bc7487e8"
       ]
     },
     "source:docs/reference/functions/assertValidHotkey.md": {
@@ -7356,15 +7354,15 @@
       "evidence": ["Core 2,001 tests, adapter suites, e2e"]
     },
     "source:docs/framework/ember/reference/classes/onHotkey.md": {
-      "fingerprint": "2e545cb63d8b8bad079cef2343859bc3730d834e4e9491770c9200478bb2deac",
+      "fingerprint": "771108d9a5998ed507c5bf40a00a2f6ee2ccc59b733dfa177ddbfbe53ac2d8ff",
       "snapshot": {
-        "docs/framework/ember/reference/classes/onHotkey.md": "21cc071a6fac09c145045dac2c72b767c5694edec62e75575a0f4a5de8c5ece8"
+        "docs/framework/ember/reference/classes/onHotkey.md": "d76753db33062a9bf306cd9189b3819f6c23cdf1e26e8dc4862ba703dceb860e"
       },
-      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "head": "e17fc346b6d8db73d6851a7a5edd6727bc7487e8",
       "outcome": "no-change",
-      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
+      "reason": "Regenerated Ember and Svelte reference pages. Only source paths and members inherited from ember-source 7.5 and svelte 5.62 changed. No hotkeys API changed and no skill describes the removed inherited Ember members.",
       "evidence": [
-        "Changed: docs/framework/ember/reference/classes/onHotkey.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
+        "Changed: docs/framework/ember/reference/classes/onHotkey.md at e17fc346b6d8db73d6851a7a5edd6727bc7487e8"
       ]
     },
     "source:docs/framework/ember/reference/functions/createHotkeysScope.md": {
@@ -13036,15 +13034,15 @@
       ]
     },
     "source:docs/framework/ember/reference/classes/onHotkeys.md": {
-      "fingerprint": "c372442fab0f778cc8c472215454020d9cd60228d1614137a04ee611efc7f178",
+      "fingerprint": "a6b346382db5d2d2dcfc31948175b7ef614e200884cd353907ab4ea508370517",
       "snapshot": {
-        "docs/framework/ember/reference/classes/onHotkeys.md": "aab56a0854e648f383e62e7b61c765cae50832975f8f1e0f181f7a3fa1f9db68"
+        "docs/framework/ember/reference/classes/onHotkeys.md": "a296017c72ea1a3790ced7718f711c084a13c9c9e0046308d4360a9c19333c90"
       },
-      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "head": "e17fc346b6d8db73d6851a7a5edd6727bc7487e8",
       "outcome": "no-change",
-      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
+      "reason": "Regenerated Ember and Svelte reference pages. Only source paths and members inherited from ember-source 7.5 and svelte 5.62 changed. No hotkeys API changed and no skill describes the removed inherited Ember members.",
       "evidence": [
-        "Changed: docs/framework/ember/reference/classes/onHotkeys.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
+        "Changed: docs/framework/ember/reference/classes/onHotkeys.md at e17fc346b6d8db73d6851a7a5edd6727bc7487e8"
       ]
     },
     "source:docs/framework/ember/reference/functions/useHeldKeyCodes.md": {
@@ -13762,27 +13760,27 @@
       ]
     },
     "source:docs/framework/svelte/reference/type-aliases/HotkeysProvider.md": {
-      "fingerprint": "6bb2af9031772af12be75d2e92e422353560433fe861be2b3058829532c54b68",
+      "fingerprint": "755b9a04c39cc49ad0646481c7472140fc95bdb776f72f799d78d89f7acdc3d0",
       "snapshot": {
-        "docs/framework/svelte/reference/type-aliases/HotkeysProvider.md": "4046d7de05254949893b148b9bb7cf710ffec5faf9ec97e43f8c9f6073dffbe9"
+        "docs/framework/svelte/reference/type-aliases/HotkeysProvider.md": "484646929a02057bb943b40c19a8302b893c0a597d84bd086229f59ceb3af7e6"
       },
-      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "head": "e17fc346b6d8db73d6851a7a5edd6727bc7487e8",
       "outcome": "no-change",
-      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
+      "reason": "Regenerated Ember and Svelte reference pages. Only source paths and members inherited from ember-source 7.5 and svelte 5.62 changed. No hotkeys API changed and no skill describes the removed inherited Ember members.",
       "evidence": [
-        "Changed: docs/framework/svelte/reference/type-aliases/HotkeysProvider.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
+        "Changed: docs/framework/svelte/reference/type-aliases/HotkeysProvider.md at e17fc346b6d8db73d6851a7a5edd6727bc7487e8"
       ]
     },
     "source:docs/framework/svelte/reference/variables/HotkeysProvider.md": {
-      "fingerprint": "d3113c5f6c670ff9c049af0fea2e6dc730b0cdd3d23d58ada03c5a5e6f901dd4",
+      "fingerprint": "25808904a650231c84d21614d52c229e7ab13623cde8889309f1fd2f5814af80",
       "snapshot": {
-        "docs/framework/svelte/reference/variables/HotkeysProvider.md": "e256d41e86b550fd4ada335ad81b2dd39ef18f4c843636fde7eb687dbe6c8502"
+        "docs/framework/svelte/reference/variables/HotkeysProvider.md": "d1d60e92b4c4499cd55750dfde845f1b2a8f512fd53e2c476d5f5b7d6a6ba67d"
       },
-      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "head": "e17fc346b6d8db73d6851a7a5edd6727bc7487e8",
       "outcome": "no-change",
-      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
+      "reason": "Regenerated Ember and Svelte reference pages. Only source paths and members inherited from ember-source 7.5 and svelte 5.62 changed. No hotkeys API changed and no skill describes the removed inherited Ember members.",
       "evidence": [
-        "Changed: docs/framework/svelte/reference/variables/HotkeysProvider.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
+        "Changed: docs/framework/svelte/reference/variables/HotkeysProvider.md at e17fc346b6d8db73d6851a7a5edd6727bc7487e8"
       ]
     },
     "source:docs/framework/vue/reference/functions/useHeldKeyCodes.md": {
