@@ -18619,15 +18619,15 @@
       ]
     },
     "source:e2e/docker/Dockerfile": {
-      "fingerprint": "f09116fd14f7e2262218e3b9cca188ab8a340544aae118eb74d5d8857b7bb300",
+      "fingerprint": "c83b1d2253f00d8eeb15a652c9468f46f289ab6bcf3334ecabc911251ac42c5f",
       "snapshot": {
-        "e2e/docker/Dockerfile": "e41eeb703a70cab004e02641ba726eda88958d9406d8c43dbb5d0090066762b7"
+        "e2e/docker/Dockerfile": "3591a86bd420fd596929e262fb3e33f92bd92f4445ba9ae786b067a7f3f63ddf"
       },
-      "head": "d34fb06bc3c49aa53fa1f3dc3a27f7a2a93e5988",
+      "head": "a56894138bb07243950178bb212362ada20a8e50",
       "outcome": "no-change",
-      "reason": "The keyboard layout Docker image now matches the installed Playwright version. Test tooling only, so no skill or planning record changes.",
+      "reason": "Playwright returns to 1.65.2, as on main, with a comment in the test image. Test tooling only, so no skill or planning record changes.",
       "evidence": [
-        "Changed: e2e/docker/Dockerfile at d34fb06bc3c49aa53fa1f3dc3a27f7a2a93e5988"
+        "Changed: e2e/docker/Dockerfile at a56894138bb07243950178bb212362ada20a8e50"
       ]
     },
     "source:e2e/support/fixtures.ts": {
