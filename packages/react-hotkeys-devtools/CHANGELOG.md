@@ -1,5 +1,12 @@
 # @tanstack/react-hotkeys-devtools
 
+## 1.0.2
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tanstack/hotkeys-devtools@1.15.2
+
 ## 1.0.1
 
 ### Patch Changes

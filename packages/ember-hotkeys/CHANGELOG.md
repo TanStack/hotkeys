@@ -1,5 +1,16 @@
 # @tanstack/ember-hotkeys
 
+## 1.1.0
+
+### Minor Changes
+
+- [#390](https://github.com/TanStack/hotkeys/pull/390) [`084e758`](https://github.com/TanStack/hotkeys/commit/084e758a2df1a39f7b3b6bff8cfae30ffddcde1a) - Reduce the bundle size of the core package. The public API and behavior stay the same.
+
+### Patch Changes
+
+- Updated dependencies [[`5e061f3`](https://github.com/TanStack/hotkeys/commit/5e061f3badb568cbf273d9aa7906b47636d78722), [`084e758`](https://github.com/TanStack/hotkeys/commit/084e758a2df1a39f7b3b6bff8cfae30ffddcde1a)]:
+  - @tanstack/hotkeys@1.1.0
+
 ## 1.0.1
 
 ### Patch Changes
