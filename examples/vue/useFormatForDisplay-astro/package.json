@@ -20,11 +20,11 @@
     }
   },
   "dependencies": {
-    "@astrojs/node": "^11.1.15",
-    "@astrojs/vue": "^7.1.6",
+    "@astrojs/node": "^11.2.1",
+    "@astrojs/vue": "^7.1.7",
     "@tanstack/vue-hotkeys": "^1.1.0",
-    "astro": "^7.4.14",
-    "vue": "^3.5.47"
+    "astro": "^7.5.2",
+    "vue": "^3.5.48"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

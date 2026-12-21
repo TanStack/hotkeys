@@ -6,9 +6,7 @@ import '../styles.css'
 // Render on each request, so the page can read the User-Agent header
 export const prerender = false
 
-const platform = detectPlatform(
-  Astro.request.headers.get('user-agent'),
-)
+const platform = detectPlatform(Astro.request.headers.get('user-agent'))
 ---
 
 <html lang="en">

@@ -51,13 +51,13 @@
     "@tanstack/hotkeys": "workspace:*"
   },
   "dependencies": {
-    "@solidjs/web": "^2.0.4",
-    "@tanstack/devtools-ui": "^0.8.0",
-    "@tanstack/devtools-utils": "^0.8.0",
+    "@solidjs/web": "^2.0.6",
+    "@tanstack/devtools-ui": "^0.9.0",
+    "@tanstack/devtools-utils": "^0.9.0",
     "clsx": "^2.1.1",
     "goober": "^2.2.0",
-    "match-sorter": "^8.3.2",
-    "solid-js": "^2.0.4"
+    "match-sorter": "^8.3.3",
+    "solid-js": "^2.0.6"
   },
   "devDependencies": {
     "@solidjs/vite-plugin": "^3.0.1",

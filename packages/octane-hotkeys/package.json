@@ -51,9 +51,9 @@
   "devDependencies": {
     "@tanstack/hotkeys-test-utils": "workspace:*",
     "@tsrx/oxc": "0.24.0",
-    "@tsrx/typescript-plugin": "^0.7.25",
-    "octane": "0.31.0",
-    "vite": "^8.4.1"
+    "@tsrx/typescript-plugin": "^0.7.28",
+    "octane": "0.42.0",
+    "vite": "^8.4.4"
   },
   "peerDependencies": {
     "octane": ">=0.12.0"

@@ -16,12 +16,12 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@tanstack/react-devtools": "0.10.15",
+    "@tanstack/react-devtools": "0.10.17",
     "@tanstack/react-hotkeys-devtools": "^1.0.2",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "typescript": "6.0.3",
-    "vite": "^8.4.1"
+    "vite": "^8.4.4"
   }
 }

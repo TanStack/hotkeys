@@ -11,13 +11,13 @@
   },
   "dependencies": {
     "@tanstack/octane-hotkeys": "workspace:*",
-    "octane": "0.31.0"
+    "octane": "0.42.0"
   },
   "devDependencies": {
     "@tsrx/oxc": "0.24.0",
-    "@tsrx/typescript-plugin": "^0.7.25",
-    "@types/node": "^26.6.11",
+    "@tsrx/typescript-plugin": "^0.7.28",
+    "@types/node": "^26.6.12",
     "typescript": "6.0.3",
-    "vite": "^8.4.1"
+    "vite": "^8.4.4"
   }
 }

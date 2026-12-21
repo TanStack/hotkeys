@@ -177,8 +177,9 @@
       <ul class="shortcut-list">
         {#each shortcuts as s (s.name)}
           <li>
-            <span>{s.name}</span
-            >{#if editing === s.name && recorder.isRecording}
+            <span>
+              {s.name}
+            </span>{#if editing === s.name && recorder.isRecording}
               <span>Press keys</span>
             {:else if s.hotkey}
               <kbd>{formatForDisplay(s.hotkey)}</kbd>

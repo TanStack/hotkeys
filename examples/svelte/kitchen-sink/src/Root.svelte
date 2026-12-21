@@ -13,8 +13,9 @@
   suspendCharacterKeys={localStorage.getItem(CHARACTER_KEYS_KEY) === 'off'}
   onSuspendCharacterKeysChange={(suspended) =>
     localStorage.setItem(CHARACTER_KEYS_KEY, suspended ? 'off' : 'on')}
-  ><App /></HotkeysProvider
 >
+  <App />
+</HotkeysProvider>
 
 {#if import.meta.env.DEV}
   <TanStackDevtools plugins={[hotkeysDevtoolsPlugin()]} />

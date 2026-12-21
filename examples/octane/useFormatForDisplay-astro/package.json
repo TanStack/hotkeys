@@ -19,16 +19,16 @@
     }
   },
   "dependencies": {
-    "@astrojs/node": "^11.1.15",
-    "@octanejs/astro": "0.0.61",
+    "@astrojs/node": "^11.2.1",
+    "@octanejs/astro": "0.0.72",
     "@tanstack/octane-hotkeys": "workspace:*",
-    "astro": "^7.4.14",
-    "octane": "0.31.0"
+    "astro": "^7.5.2",
+    "octane": "0.42.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@tsrx/oxc": "0.24.0",
-    "@tsrx/typescript-plugin": "^0.7.25",
+    "@tsrx/typescript-plugin": "^0.7.28",
     "typescript": "6.0.3"
   }
 }

@@ -173,8 +173,9 @@
           >
             Bookmark <kbd>{formatForDisplay('Alt+[KeyB]')}</kbd>
           </button>
-          <code>aria-keyshortcuts: {formatForAria('Alt+[KeyB]') ?? 'none'}</code
-          >
+          <code>
+            aria-keyshortcuts: {formatForAria('Alt+[KeyB]') ?? 'none'}
+          </code>
         </div>
       </div>
       <p role="status">
@@ -227,23 +228,23 @@
           onclick={() => archived++}
           aria-keyshortcuts={formatForAria('Alt+[KeyA]')}
         >
-          Archive {#if archiveHint.visible}<kbd
-              >{formatForDisplay('Alt+[KeyA]')}</kbd
-            >{/if}
+          Archive {#if archiveHint.visible}<kbd>
+              {formatForDisplay('Alt+[KeyA]')}
+            </kbd>{/if}
         </button>
         <button
           disabled={archived === 0}
           onclick={() => archived--}
           aria-keyshortcuts={formatForAria('Alt+[KeyR]')}
         >
-          Restore {#if restoreHint.visible}<kbd
-              >{formatForDisplay('Alt+[KeyR]')}</kbd
-            >{/if}
+          Restore {#if restoreHint.visible}<kbd>
+              {formatForDisplay('Alt+[KeyR]')}
+            </kbd>{/if}
         </button>
         <button onclick={() => opened++}>
-          Open archive {#if openHint.visible}<kbd
-              >{formatForDisplay(['G', 'A'])}</kbd
-            >{/if}
+          Open archive {#if openHint.visible}<kbd>
+              {formatForDisplay(['G', 'A'])}
+            </kbd>{/if}
         </button>
       </div>
       <p role="status">Archived: {archived}. Opened: {opened}</p>
@@ -252,32 +253,32 @@
     <section class="demo-section">
       <h2>Keep labels in order on right-to-left pages</h2>
       <p>
-        Each row shows "Previous page" in Hebrew with the shortcut <kbd
-          >{formatForDisplay('Alt+[BracketLeft]')}</kbd
-        >. Without a fix, the browser reverses the label and mirrors the
+        Each row shows "Previous page" in Hebrew with the shortcut <kbd>
+          {formatForDisplay('Alt+[BracketLeft]')}
+        </kbd>. Without a fix, the browser reverses the label and mirrors the
         bracket.
       </p>
       <div class="hotkey-list">
         <div class="hotkey-row">
           <span class="caption">kbd without dir</span>
-          <span dir="rtl" lang="he"
-            >הדף הקודם <kbd>{formatForDisplay('Alt+[BracketLeft]')}</kbd></span
-          >
+          <span dir="rtl" lang="he">
+            הדף הקודם <kbd>{formatForDisplay('Alt+[BracketLeft]')}</kbd>
+          </span>
         </div>
         <div class="hotkey-row">
           <!-- dir="ltr" keeps the label in order where it has its own element. -->
           <span class="caption">kbd with dir="ltr"</span>
-          <span dir="rtl" lang="he"
-            >הדף הקודם <kbd dir="ltr"
-              >{formatForDisplay('Alt+[BracketLeft]')}</kbd
-            ></span
-          >
+          <span dir="rtl" lang="he">
+            הדף הקודם <kbd dir="ltr">
+              {formatForDisplay('Alt+[BracketLeft]')}
+            </kbd>
+          </span>
         </div>
         <div class="hotkey-row">
           <span class="caption">String without isolate</span>
-          <span dir="rtl" lang="he"
-            >{`הדף הקודם ${formatForDisplay('Alt+[BracketLeft]')}`}</span
-          >
+          <span dir="rtl" lang="he">
+            {`הדף הקודם ${formatForDisplay('Alt+[BracketLeft]')}`}
+          </span>
         </div>
         <div class="hotkey-row">
           <!-- A string, such as a placeholder or a translated message, can't
@@ -285,9 +286,9 @@
                invisible characters U+2066 and U+2069, so the text around it
                can't reorder it. -->
           <span class="caption">String with isolate</span>
-          <span dir="rtl" lang="he"
-            >{`הדף הקודם ${formatForDisplay('Alt+[BracketLeft]', { isolate: true })}`}</span
-          >
+          <span dir="rtl" lang="he">
+            {`הדף הקודם ${formatForDisplay('Alt+[BracketLeft]', { isolate: true })}`}
+          </span>
         </div>
       </div>
       <p role="status">Previous page: {previousPage}</p>

@@ -1,4 +1,4 @@
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import { describe, expect, it, vi } from 'vitest'
 import {
   formatForDisplay,
@@ -91,8 +91,8 @@ function attempt<T>(
 }
 
 describe('parsing arbitrary strings', () => {
-  it('parseHotkey, validateHotkey and hasNonModifierKey never throw', () => {
-    fc.assert(
+  it('parseHotkey, validateHotkey and hasNonModifierKey never throw', async () => {
+    await fc.assert(
       fc.property(anyString, platform, (input, p) => {
         parseHotkey(input, p)
         validateHotkey(input)
@@ -103,8 +103,8 @@ describe('parsing arbitrary strings', () => {
     )
   })
 
-  it('a valid hotkey normalizes, formats and displays without throwing', () => {
-    fc.assert(
+  it('a valid hotkey normalizes, formats and displays without throwing', async () => {
+    await fc.assert(
       fc.property(anyString, platform, (input, p) => {
         fc.pre(validateHotkey(input).valid)
         normalizeHotkey(input, p)
@@ -116,8 +116,8 @@ describe('parsing arbitrary strings', () => {
     )
   })
 
-  it('normalizeHotkey throws only for invalid hotkeys, and only with a library error', () => {
-    fc.assert(
+  it('normalizeHotkey throws only for invalid hotkeys, and only with a library error', async () => {
+    await fc.assert(
       fc.property(anyString, platform, (input, p) => {
         const result = attempt(() => normalizeHotkey(input, p))
         if (result.ok) return
@@ -128,8 +128,8 @@ describe('parsing arbitrary strings', () => {
     )
   })
 
-  it('a valid hotkey round-trips through normalize and format', () => {
-    fc.assert(
+  it('a valid hotkey round-trips through normalize and format', async () => {
+    await fc.assert(
       fc.property(anyString, platform, (input, p) => {
         fc.pre(validateHotkey(input).valid)
         const parsed = parseHotkey(input, p)
@@ -143,8 +143,8 @@ describe('parsing arbitrary strings', () => {
     )
   })
 
-  it('validation agrees with parsing: a valid hotkey has a key, and one without a key is invalid', () => {
-    fc.assert(
+  it('validation agrees with parsing: a valid hotkey has a key, and one without a key is invalid', async () => {
+    await fc.assert(
       fc.property(anyString, platform, (input, p) => {
         const valid = validateHotkey(input).valid
         const hasKey = hasNonModifierKey(input, p)
@@ -155,8 +155,8 @@ describe('parsing arbitrary strings', () => {
     )
   })
 
-  it('parsing gives the same key or code on every platform', () => {
-    fc.assert(
+  it('parsing gives the same key or code on every platform', async () => {
+    await fc.assert(
       fc.property(anyString, (input) => {
         const results = PLATFORMS.map((p) => {
           const { key, code } = parseHotkey(input, p)
@@ -169,8 +169,8 @@ describe('parsing arbitrary strings', () => {
     )
   })
 
-  it('a sequence is valid exactly when each step is', () => {
-    fc.assert(
+  it('a sequence is valid exactly when each step is', async () => {
+    await fc.assert(
       fc.property(
         fc.array(anyString, { minLength: 2, maxLength: 4 }),
         (steps) => {

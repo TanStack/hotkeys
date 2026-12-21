@@ -21,6 +21,6 @@
   )
 </script>
 
-<HotkeysProvider defaultOptions={{ hotkey: { enabled } }}
-  ><Child {enabled} {callback} {kind} /></HotkeysProvider
->
+<HotkeysProvider defaultOptions={{ hotkey: { enabled } }}>
+  <Child {enabled} {callback} {kind} />
+</HotkeysProvider>

@@ -58,13 +58,13 @@
     }
   },
   "dependencies": {
-    "@tanstack/devtools-utils": "^0.8.0",
+    "@tanstack/devtools-utils": "^0.9.0",
     "@tanstack/hotkeys-devtools": "workspace:*"
   },
   "devDependencies": {
-    "@angular/common": "^22.3.2",
-    "@angular/core": "^22.3.2",
-    "@angular/platform-browser": "^22.3.2",
+    "@angular/common": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
     "@tanstack/angular-hotkeys": "workspace:*",
     "@tanstack/hotkeys-test-utils": "workspace:*"
   }

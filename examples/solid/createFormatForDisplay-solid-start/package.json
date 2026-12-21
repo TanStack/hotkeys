@@ -13,13 +13,13 @@
   },
   "dependencies": {
     "@solidjs/router": "^1.0.3",
-    "@solidjs/start": "^2.2.4",
+    "@solidjs/start": "^2.2.5",
     "@tanstack/solid-hotkeys": "^0.25.3",
-    "solid-js": "^1.9.20"
+    "solid-js": "^1.9.21"
   },
   "devDependencies": {
     "nitro": "^3.0.261103-rc",
     "typescript": "6.0.3",
-    "vite": "^8.4.1"
+    "vite": "^8.4.4"
   }
 }

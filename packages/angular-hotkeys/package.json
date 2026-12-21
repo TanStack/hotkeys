@@ -56,11 +56,11 @@
     "@angular/core": ">=19.0.0"
   },
   "devDependencies": {
-    "@angular/common": "^22.3.2",
-    "@angular/core": "^22.3.2",
-    "@angular/platform-browser": "^22.3.2",
+    "@angular/common": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
     "@tanstack/hotkeys-test-utils": "workspace:*",
     "typescript": "6.0.3",
-    "zone.js": "~0.16.3"
+    "zone.js": "~0.16.4"
   }
 }
