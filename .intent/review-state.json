@@ -890,14 +890,16 @@
       ]
     },
     "source:examples/svelte/kitchen-sink/src/Tickets.svelte": {
-      "fingerprint": "d96703b7fe85d68fac303780090c487004770156daab36aad2b6653ab84a1dc3",
+      "fingerprint": "ee899ab9fc542ca24373c78d61becd783af605a974bf965df2be8f1c3adef3c8",
       "snapshot": {
-        "examples/svelte/kitchen-sink/src/Tickets.svelte": "ca35a5a788a169eccb734704d7222260883a458feb7a99a0a646e465cf9e297e"
+        "examples/svelte/kitchen-sink/src/Tickets.svelte": "4d96b06e544b5d2fa1e9cc4bb5064560bae14533fd5001d53c30930291300459"
       },
-      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Kitchen sink brought in line with the Preact edition: wording, Activity messages, and the Lit disconnect cleanup. It uses the same APIs, which the framework skills already cover.",
-      "evidence": ["examples/svelte/kitchen-sink/src/Tickets.svelte"]
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
+      "evidence": [
+        "Changed: examples/svelte/kitchen-sink/src/Tickets.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
+      ]
     },
     "source:examples/vue/kitchen-sink/src/Hint.vue": {
       "fingerprint": "625696b41773e27f6df37f5b6baf9525db451fd6ff6a7c4ddf9843b5faee788b",
@@ -3543,15 +3545,15 @@
       ]
     },
     "source:packages/angular-hotkeys-devtools/src/AngularHotkeysDevtools.ts": {
-      "fingerprint": "04496d1db1ca1a1fc80d61149f42f7662b53ec2be5bc38103bdf2fdb4ff27df8",
+      "fingerprint": "7af4907727081460b8b4aafcdcfa9e17f48029ace33525f83a4cac931f485caf",
       "snapshot": {
-        "packages/angular-hotkeys-devtools/src/AngularHotkeysDevtools.ts": "3314dae3c33633d3f43d19fdb89a55113fc5a9a205c7cb4c3470055f16d13800"
+        "packages/angular-hotkeys-devtools/src/AngularHotkeysDevtools.ts": "4fe5c367d17829c16946376ffeb3364897ff83915bd51d990dcb88b9a6e7c58b"
       },
-      "head": "980d86fc955c25e396d35b914dc49aa480a51a33",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Moves each devtools no-op into its own module with the same rendered output and plugin shape; no skill documents devtools internals or the no-op exports.",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "git grep NoOp in packages/*/skills and docs finds nothing; devtools panel tests pass"
+        "Changed: packages/angular-hotkeys-devtools/src/AngularHotkeysDevtools.ts at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:packages/angular-hotkeys-devtools/src/index.ts": {
@@ -6383,41 +6385,39 @@
       ]
     },
     "source:pnpm-workspace.yaml": {
-      "fingerprint": "b6845023b45d9498de1b926f8abe61b00b5b691d9221dd8c7cb51d9c08d0f75d",
+      "fingerprint": "dddb9ac7c90f72df1762a125514e5c269900fd52edd5f59454091fbf19fa7e22",
       "snapshot": {
-        "pnpm-workspace.yaml": "e0798d7fb1fdab1833fb2e760c6388085f082b6e628402a19ddc8edaf84af068"
+        "pnpm-workspace.yaml": "8ecad601ec454e00eb6f093bf4e1e4ac9b5cb8f8e96462beeaa4c19bc7485012"
       },
-      "head": "d971c90b762a5128ff55f3c75a40081741142f7d",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Review follow-ups: test harness changes for Octane and Svelte devtools, workspace policy comments, and formatting. No public API or documented behavior changed.",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "Changed: pnpm-workspace.yaml at d971c90b762a5128ff55f3c75a40081741142f7d"
+        "Changed: pnpm-workspace.yaml at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:docs/framework/ember/reference/classes/useHotkey.md": {
-      "fingerprint": "d24f0439188e16ab748b905e04181cc76d793a90f0c942983afcc5873ccf724a",
+      "fingerprint": "f6f42a6260b86eb5deb07dfad52d33eaa295533be25c4c0fe82a65fe45bb3317",
       "snapshot": {
-        "docs/framework/ember/reference/classes/useHotkey.md": "9f595575aff0805716086756e3ba45ed20280212565d6a2262be1cd4ce1d447f"
+        "docs/framework/ember/reference/classes/useHotkey.md": "733721ef0b390481907c72114be2061a5dd71f0d068417180e23c211138a59c7"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "e17fc346b6d8db73d6851a7a5edd6727bc7487e8",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "Regenerated Ember and Svelte reference pages. Only source paths and members inherited from ember-source 7.5 and svelte 5.62 changed. No hotkeys API changed and no skill describes the removed inherited Ember members.",
       "evidence": [
-        "docs/framework/ember/reference/classes/useHotkey.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "Changed: docs/framework/ember/reference/classes/useHotkey.md at e17fc346b6d8db73d6851a7a5edd6727bc7487e8"
       ]
     },
     "source:docs/framework/ember/reference/classes/useHotkeys.md": {
-      "fingerprint": "1867a136e0d5ee6ccb666f5d650496b24b4ee8ad99f9e4c6a3ee08dd68b32898",
+      "fingerprint": "b5fb24ed6a0fa26bc995af4b07d9b8a554234512a24e54b3334af6abdf4fe3b0",
       "snapshot": {
-        "docs/framework/ember/reference/classes/useHotkeys.md": "a14d5a615c000eba5b1f4c2b3be0f3dd46c6183e36b2717ce44dc7e28a91afea"
+        "docs/framework/ember/reference/classes/useHotkeys.md": "f74cd520b9cf76d44e1124141c0b062a14c9f9f161aa8736e38e20b6562e8162"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "e17fc346b6d8db73d6851a7a5edd6727bc7487e8",
       "outcome": "no-change",
-      "reason": "Generated from public declarations. The documented signatures and runtime behavior are unchanged.",
+      "reason": "Regenerated Ember and Svelte reference pages. Only source paths and members inherited from ember-source 7.5 and svelte 5.62 changed. No hotkeys API changed and no skill describes the removed inherited Ember members.",
       "evidence": [
-        "docs/framework/ember/reference/classes/useHotkeys.md",
-        "Verified built declarations for all ten adapters, pnpm test (397 tasks) and pnpm test:docs (799 files)."
+        "Changed: docs/framework/ember/reference/classes/useHotkeys.md at e17fc346b6d8db73d6851a7a5edd6727bc7487e8"
       ]
     },
     "source:docs/reference/functions/assertValidHotkey.md": {
@@ -7106,15 +7106,15 @@
       ]
     },
     "source:examples/svelte/get-held-keys/src/App.svelte": {
-      "fingerprint": "8808edd5bc16cc46e5a579004f77ccd062f3558f484dc5d251cf5a560daed8d6",
+      "fingerprint": "15c90b49b6d07eeb9c8bcdf29f18efa2e66d67d67c4dd4b5f985884bdf114529",
       "snapshot": {
-        "examples/svelte/get-held-keys/src/App.svelte": "d4c9ee4a116b48d46425c509cf336e6b06f8e05306c4cb07d47ab7b43a2980bf"
+        "examples/svelte/get-held-keys/src/App.svelte": "6e6ba928d0df130c0096613da4da1373076838d34f4413473cf2a5b936f975ca"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "Changed: examples/svelte/get-held-keys/src/App.svelte at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: examples/svelte/get-held-keys/src/App.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:examples/vanilla/formatForDisplay/src/main.ts": {
@@ -7354,15 +7354,15 @@
       "evidence": ["Core 2,001 tests, adapter suites, e2e"]
     },
     "source:docs/framework/ember/reference/classes/onHotkey.md": {
-      "fingerprint": "2e545cb63d8b8bad079cef2343859bc3730d834e4e9491770c9200478bb2deac",
+      "fingerprint": "771108d9a5998ed507c5bf40a00a2f6ee2ccc59b733dfa177ddbfbe53ac2d8ff",
       "snapshot": {
-        "docs/framework/ember/reference/classes/onHotkey.md": "21cc071a6fac09c145045dac2c72b767c5694edec62e75575a0f4a5de8c5ece8"
+        "docs/framework/ember/reference/classes/onHotkey.md": "d76753db33062a9bf306cd9189b3819f6c23cdf1e26e8dc4862ba703dceb860e"
       },
-      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "head": "e17fc346b6d8db73d6851a7a5edd6727bc7487e8",
       "outcome": "no-change",
-      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
+      "reason": "Regenerated Ember and Svelte reference pages. Only source paths and members inherited from ember-source 7.5 and svelte 5.62 changed. No hotkeys API changed and no skill describes the removed inherited Ember members.",
       "evidence": [
-        "Changed: docs/framework/ember/reference/classes/onHotkey.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
+        "Changed: docs/framework/ember/reference/classes/onHotkey.md at e17fc346b6d8db73d6851a7a5edd6727bc7487e8"
       ]
     },
     "source:docs/framework/ember/reference/functions/createHotkeysScope.md": {
@@ -9017,15 +9017,15 @@
       ]
     },
     "source:packages/svelte-hotkeys/tests/PlatformHarness.svelte": {
-      "fingerprint": "db45948f718807ef96ee7099976aade2815ecce875360fb686618beac20c27e0",
+      "fingerprint": "5bc1af41dd8d4b8c869527ca3d0a116234ffdd9fa6d32590718eda0cec063413",
       "snapshot": {
-        "packages/svelte-hotkeys/tests/PlatformHarness.svelte": "090d3a20cac8758ce7855ed43a0405524084e4012043b3a816ce6438966172f6"
+        "packages/svelte-hotkeys/tests/PlatformHarness.svelte": "667639aaf5e5ca77b5101d02c391797df303c84d998bea4434aa277501b9fa77"
       },
-      "head": "1f0a2c627c4a18f005762600966a81e9b8daef3a",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Refactor to shared types and helpers, generated reference docs, and an example type fix; no guidance changes.",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "Behavior and public names are unchanged; reference docs are regenerated by pnpm generate-docs."
+        "Changed: packages/svelte-hotkeys/tests/PlatformHarness.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:packages/svelte-hotkeys/tests/PlatformLabel.svelte": {
@@ -9041,14 +9041,16 @@
       ]
     },
     "source:packages/svelte-hotkeys/tests/PlatformServer.svelte": {
-      "fingerprint": "899aed094597ac5866837bed2de634ee6cf5502d022eb63908cbfe5b501fe0a1",
+      "fingerprint": "85afd5bb817a4cca7e33abdfe9b9196103e8cf2d4448a24ace8e218bf73c094e",
       "snapshot": {
-        "packages/svelte-hotkeys/tests/PlatformServer.svelte": "ea9f1d23c81cfa7b8cce6d9dfd0ef366c593368f060eb01d72d20e8f4cdbf89c"
+        "packages/svelte-hotkeys/tests/PlatformServer.svelte": "f3de051af6460c18083920ba4e99c93c52aaea44f43132be3b62181311effdfc"
       },
-      "head": "15620fed3d7188c0b6252773904721f0b3d1baa5",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Covered by the updated skill pitfalls (server-rendered labels) or generated reference/test changes.",
-      "evidence": ["packages/svelte-hotkeys/tests/PlatformServer.svelte"]
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
+      "evidence": [
+        "Changed: packages/svelte-hotkeys/tests/PlatformServer.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
+      ]
     },
     "source:packages/svelte-hotkeys/tests/platform.server.test.ts": {
       "fingerprint": "f52e4853adc795f8680026dd9f90093d4edbba066d377c851540f07c5d54af3b",
@@ -9300,15 +9302,15 @@
       ]
     },
     "source:examples/angular/injectFormatForDisplay-analog/vite.config.ts": {
-      "fingerprint": "ec9c242b353bd8af5d48827123455ce74f6fb504039cb71af2a70ec9b3e77df7",
+      "fingerprint": "349b0436d8ddedc3f329a7530adc71418fc3989017c88a7da118c05573f0e209",
       "snapshot": {
-        "examples/angular/injectFormatForDisplay-analog/vite.config.ts": "0841791099be86eb3b230dde2417846ad33a609ea30d2f45fa2562226ff2d23a"
+        "examples/angular/injectFormatForDisplay-analog/vite.config.ts": "0bf70ac2253e0cba5677d569a970d04ba38309228e6e95a212f79dc217a54cd0"
       },
-      "head": "7bae18f9081c2c12bba08eaa5a6294054d4cad03",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Server-rendered cheat sheet examples, example links, removed vanilla example, SSR e2e suite, or detectPlatform(null); covered by existing skill text.",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "examples/angular/injectFormatForDisplay-analog/vite.config.ts"
+        "Changed: examples/angular/injectFormatForDisplay-analog/vite.config.ts at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:examples/angular/injectFormatForDisplay-angular-ssr/angular.json": {
@@ -9563,15 +9565,15 @@
       ]
     },
     "source:examples/octane/useFormatForDisplay-astro/src/pages/index.astro": {
-      "fingerprint": "a38d573963e52a37dee7ca9dd1926f44371165dc4cafb22434fa3e96bedef05e",
+      "fingerprint": "8183043578ea2ba84bed36e9d0cc88fefa3d2eab29e1668c2df2c3ff2d9f7c47",
       "snapshot": {
-        "examples/octane/useFormatForDisplay-astro/src/pages/index.astro": "bb3b0dec9ecdcfae6f50a13d425aac826794e735604a45698e7eef57a6267b77"
+        "examples/octane/useFormatForDisplay-astro/src/pages/index.astro": "1fe81bf03bda05b4298c21f2b9a9e5ccb9df5591340453c750652a6707ca586f"
       },
-      "head": "7bae18f9081c2c12bba08eaa5a6294054d4cad03",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Server-rendered cheat sheet examples, example links, removed vanilla example, SSR e2e suite, or detectPlatform(null); covered by existing skill text.",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "examples/octane/useFormatForDisplay-astro/src/pages/index.astro"
+        "Changed: examples/octane/useFormatForDisplay-astro/src/pages/index.astro at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:examples/octane/useFormatForDisplay-astro/src/styles.css": {
@@ -9818,15 +9820,15 @@
       ]
     },
     "source:examples/preact/useFormatForDisplay-astro/src/pages/index.astro": {
-      "fingerprint": "16ca74adabc5d7c6b8f182a591a10a32a52f8ffbca5c6aa7fdd0931deb950781",
+      "fingerprint": "a1a062cebdaea86215b240d13c312ba7bba03c05c2ed1096dead3b4ab60cb687",
       "snapshot": {
-        "examples/preact/useFormatForDisplay-astro/src/pages/index.astro": "d68077a55590e2666ff35dfc831702673312b28afab006c2624aa25671a7b2f5"
+        "examples/preact/useFormatForDisplay-astro/src/pages/index.astro": "d8eb58c0bf3446f72227ee5c3226494342ea62643f5afebd5dcd5fbc4d0d6e09"
       },
-      "head": "7bae18f9081c2c12bba08eaa5a6294054d4cad03",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Server-rendered cheat sheet examples, example links, removed vanilla example, SSR e2e suite, or detectPlatform(null); covered by existing skill text.",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "examples/preact/useFormatForDisplay-astro/src/pages/index.astro"
+        "Changed: examples/preact/useFormatForDisplay-astro/src/pages/index.astro at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:examples/preact/useFormatForDisplay-astro/src/styles.css": {
@@ -10078,15 +10080,15 @@
       ]
     },
     "source:examples/react/useFormatForDisplay-astro/src/pages/index.astro": {
-      "fingerprint": "26d54548603f9146e39bf3e8e45dc76a1ecf1507a90ee079f554b700c45ddda8",
+      "fingerprint": "89dc030a8c1a54c4666bab533a73fc31f6ccfe72deeda87c2de3b15446408c7d",
       "snapshot": {
-        "examples/react/useFormatForDisplay-astro/src/pages/index.astro": "9bf1507264b037343f3959b0a8cdceea956cf5b042acf1a3bafd0be1e23686dc"
+        "examples/react/useFormatForDisplay-astro/src/pages/index.astro": "26de1e11315bb2a17b9cd58d653a9984c86c137a59978f394ddbc1752688299b"
       },
-      "head": "7bae18f9081c2c12bba08eaa5a6294054d4cad03",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Server-rendered cheat sheet examples, example links, removed vanilla example, SSR e2e suite, or detectPlatform(null); covered by existing skill text.",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "examples/react/useFormatForDisplay-astro/src/pages/index.astro"
+        "Changed: examples/react/useFormatForDisplay-astro/src/pages/index.astro at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:examples/react/useFormatForDisplay-astro/src/styles.css": {
@@ -10594,15 +10596,15 @@
       ]
     },
     "source:examples/solid/createFormatForDisplay-astro/src/pages/index.astro": {
-      "fingerprint": "f049de134182d8f4d7e6459e8983ed454191a418ca24b49f54fef990fc48c099",
+      "fingerprint": "eebf956fef6edac92494ca6e974af203908b05325c73462e8bb8baa95626bfe0",
       "snapshot": {
-        "examples/solid/createFormatForDisplay-astro/src/pages/index.astro": "46b73b9f41e3a4e7a444ebd3754580e4a2366617255416f64ed231e80cd2e4db"
+        "examples/solid/createFormatForDisplay-astro/src/pages/index.astro": "18f4a077a432706f61f5a8e9ece078737d2418c7e4aa2d27be3e27256d3ad048"
       },
-      "head": "7bae18f9081c2c12bba08eaa5a6294054d4cad03",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Server-rendered cheat sheet examples, example links, removed vanilla example, SSR e2e suite, or detectPlatform(null); covered by existing skill text.",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "examples/solid/createFormatForDisplay-astro/src/pages/index.astro"
+        "Changed: examples/solid/createFormatForDisplay-astro/src/pages/index.astro at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:examples/solid/createFormatForDisplay-astro/src/styles.css": {
@@ -10954,16 +10956,15 @@
       ]
     },
     "source:examples/svelte/getFormatForDisplay-astro/src/CheatSheetPage.svelte": {
-      "fingerprint": "7afcf9f1396fe38da57b41585e66b9ecdf912a25aca8337746c7b2b7ce28f765",
+      "fingerprint": "34c63a0cc7d6a446edf39408104db9372cf58bc75549c1c0c26784b3ad434867",
       "snapshot": {
-        "examples/svelte/getFormatForDisplay-astro/src/CheatSheetPage.svelte": "00da6a9e7e68d80a80953eb08defc18fa329bda795cedb1ec1817035a9a7affd"
+        "examples/svelte/getFormatForDisplay-astro/src/CheatSheetPage.svelte": "298bde80e038a1b4080688d0329d3acacaa9ae9606e421a51bf2fd84de42b9c5"
       },
-      "head": "b627bb89ca8120dc83d9664c938ee06117579761",
-      "outcome": "updated",
-      "reason": "Example now formats labels with the label primitive, with its result named formatForDisplay. The framework skill shows the same pattern.",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
+      "outcome": "no-change",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "examples/svelte/getFormatForDisplay-astro/src/CheatSheetPage.svelte",
-        "git diff 7d9cccc3 -- examples/svelte/getFormatForDisplay-astro/src/CheatSheetPage.svelte"
+        "Changed: examples/svelte/getFormatForDisplay-astro/src/CheatSheetPage.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:examples/svelte/getFormatForDisplay-astro/src/commands.ts": {
@@ -11002,15 +11003,15 @@
       ]
     },
     "source:examples/svelte/getFormatForDisplay-astro/src/pages/index.astro": {
-      "fingerprint": "fcdb11386d04c01b3f0b1b5206970945b4b0f4f3f976c911de02a9954a8c8ff2",
+      "fingerprint": "b74129b72fcecd0375b6ff09f314b6b1ef611282598b28a80746a37f8b9433bf",
       "snapshot": {
-        "examples/svelte/getFormatForDisplay-astro/src/pages/index.astro": "b8addf216ff4f24e2de8a3a4322f637e81ad347fea2db135f7e1f75ebb590f43"
+        "examples/svelte/getFormatForDisplay-astro/src/pages/index.astro": "8ab03624fa32594635dfca1511602f2733012f82c3a433d277274e1e92e77b5d"
       },
-      "head": "7bae18f9081c2c12bba08eaa5a6294054d4cad03",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Server-rendered cheat sheet examples, example links, removed vanilla example, SSR e2e suite, or detectPlatform(null); covered by existing skill text.",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "examples/svelte/getFormatForDisplay-astro/src/pages/index.astro"
+        "Changed: examples/svelte/getFormatForDisplay-astro/src/pages/index.astro at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:examples/svelte/getFormatForDisplay-astro/src/styles.css": {
@@ -11080,16 +11081,15 @@
       "evidence": ["examples/svelte/getFormatForDisplay-sveltekit/src/app.html"]
     },
     "source:examples/svelte/getFormatForDisplay-sveltekit/src/lib/CheatSheetPage.svelte": {
-      "fingerprint": "fe6ed1640ec3a6439230e5e7a6f114c13018b4c390b969ae9bfc41f55fb4786b",
+      "fingerprint": "6815d4298bf66252cfed597f15af4c8b90ce5a6e980d1190bfb1886e492d6d5b",
       "snapshot": {
-        "examples/svelte/getFormatForDisplay-sveltekit/src/lib/CheatSheetPage.svelte": "00da6a9e7e68d80a80953eb08defc18fa329bda795cedb1ec1817035a9a7affd"
+        "examples/svelte/getFormatForDisplay-sveltekit/src/lib/CheatSheetPage.svelte": "298bde80e038a1b4080688d0329d3acacaa9ae9606e421a51bf2fd84de42b9c5"
       },
-      "head": "b627bb89ca8120dc83d9664c938ee06117579761",
-      "outcome": "updated",
-      "reason": "Example now formats labels with the label primitive, with its result named formatForDisplay. The framework skill shows the same pattern.",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
+      "outcome": "no-change",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "examples/svelte/getFormatForDisplay-sveltekit/src/lib/CheatSheetPage.svelte",
-        "git diff 7d9cccc3 -- examples/svelte/getFormatForDisplay-sveltekit/src/lib/CheatSheetPage.svelte"
+        "Changed: examples/svelte/getFormatForDisplay-sveltekit/src/lib/CheatSheetPage.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:examples/svelte/getFormatForDisplay-sveltekit/src/lib/commands.ts": {
@@ -11336,15 +11336,15 @@
       ]
     },
     "source:examples/vue/useFormatForDisplay-astro/src/pages/index.astro": {
-      "fingerprint": "218a8c4de91c024b6ec6aa912bfe37e6761ab6260427f74a3a465c322ec2f1e1",
+      "fingerprint": "af2496d258818c1b523599667ccdcda45e90da9175598b7ea2ad6e1e890e2875",
       "snapshot": {
-        "examples/vue/useFormatForDisplay-astro/src/pages/index.astro": "005f3df603a3094e9130c4ec6f8764ec25ae581047bbae9d10a6ebc67bb39362"
+        "examples/vue/useFormatForDisplay-astro/src/pages/index.astro": "3f6c62b9fd169e26a33d0bbc0f8f8aef7b32f5133fd4668f15397692bd0a0a64"
       },
-      "head": "7bae18f9081c2c12bba08eaa5a6294054d4cad03",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Server-rendered cheat sheet examples, example links, removed vanilla example, SSR e2e suite, or detectPlatform(null); covered by existing skill text.",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "examples/vue/useFormatForDisplay-astro/src/pages/index.astro"
+        "Changed: examples/vue/useFormatForDisplay-astro/src/pages/index.astro at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:examples/vue/useFormatForDisplay-astro/src/styles.css": {
@@ -12866,14 +12866,16 @@
       ]
     },
     "source:examples/svelte/kitchen-sink/src/Recording.svelte": {
-      "fingerprint": "69719cb26140d85cfdbaeccf32bbc5b955fe9e0e0a495a301466f49900331a98",
+      "fingerprint": "344cc4698641384654b5991000cba0dcf3701691296a530430a0dcbc959513f4",
       "snapshot": {
-        "examples/svelte/kitchen-sink/src/Recording.svelte": "36b5dfdfcdcbf23fc45cd4a03acf23f58f590f2680c9e98cd3c4f52206ec7481"
+        "examples/svelte/kitchen-sink/src/Recording.svelte": "7bc189a1a7dd6958a8f334ed14ec901a12dbe6cb3aaad52a0cf89eafc5d3d9d9"
       },
-      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Kitchen sink brought in line with the Preact edition: wording, Activity messages, and the Lit disconnect cleanup. It uses the same APIs, which the framework skills already cover.",
-      "evidence": ["examples/svelte/kitchen-sink/src/Recording.svelte"]
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
+      "evidence": [
+        "Changed: examples/svelte/kitchen-sink/src/Recording.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
+      ]
     },
     "source:examples/vue/kitchen-sink/src/Recording.vue": {
       "fingerprint": "5c79b54acb32c040f06beec05d1b15c1df76f29e8b2db95794d4e0072e316d30",
@@ -13032,15 +13034,15 @@
       ]
     },
     "source:docs/framework/ember/reference/classes/onHotkeys.md": {
-      "fingerprint": "c372442fab0f778cc8c472215454020d9cd60228d1614137a04ee611efc7f178",
+      "fingerprint": "a6b346382db5d2d2dcfc31948175b7ef614e200884cd353907ab4ea508370517",
       "snapshot": {
-        "docs/framework/ember/reference/classes/onHotkeys.md": "aab56a0854e648f383e62e7b61c765cae50832975f8f1e0f181f7a3fa1f9db68"
+        "docs/framework/ember/reference/classes/onHotkeys.md": "a296017c72ea1a3790ced7718f711c084a13c9c9e0046308d4360a9c19333c90"
       },
-      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "head": "e17fc346b6d8db73d6851a7a5edd6727bc7487e8",
       "outcome": "no-change",
-      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
+      "reason": "Regenerated Ember and Svelte reference pages. Only source paths and members inherited from ember-source 7.5 and svelte 5.62 changed. No hotkeys API changed and no skill describes the removed inherited Ember members.",
       "evidence": [
-        "Changed: docs/framework/ember/reference/classes/onHotkeys.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
+        "Changed: docs/framework/ember/reference/classes/onHotkeys.md at e17fc346b6d8db73d6851a7a5edd6727bc7487e8"
       ]
     },
     "source:docs/framework/ember/reference/functions/useHeldKeyCodes.md": {
@@ -13758,27 +13760,27 @@
       ]
     },
     "source:docs/framework/svelte/reference/type-aliases/HotkeysProvider.md": {
-      "fingerprint": "6bb2af9031772af12be75d2e92e422353560433fe861be2b3058829532c54b68",
+      "fingerprint": "755b9a04c39cc49ad0646481c7472140fc95bdb776f72f799d78d89f7acdc3d0",
       "snapshot": {
-        "docs/framework/svelte/reference/type-aliases/HotkeysProvider.md": "4046d7de05254949893b148b9bb7cf710ffec5faf9ec97e43f8c9f6073dffbe9"
+        "docs/framework/svelte/reference/type-aliases/HotkeysProvider.md": "484646929a02057bb943b40c19a8302b893c0a597d84bd086229f59ceb3af7e6"
       },
-      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "head": "e17fc346b6d8db73d6851a7a5edd6727bc7487e8",
       "outcome": "no-change",
-      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
+      "reason": "Regenerated Ember and Svelte reference pages. Only source paths and members inherited from ember-source 7.5 and svelte 5.62 changed. No hotkeys API changed and no skill describes the removed inherited Ember members.",
       "evidence": [
-        "Changed: docs/framework/svelte/reference/type-aliases/HotkeysProvider.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
+        "Changed: docs/framework/svelte/reference/type-aliases/HotkeysProvider.md at e17fc346b6d8db73d6851a7a5edd6727bc7487e8"
       ]
     },
     "source:docs/framework/svelte/reference/variables/HotkeysProvider.md": {
-      "fingerprint": "d3113c5f6c670ff9c049af0fea2e6dc730b0cdd3d23d58ada03c5a5e6f901dd4",
+      "fingerprint": "25808904a650231c84d21614d52c229e7ab13623cde8889309f1fd2f5814af80",
       "snapshot": {
-        "docs/framework/svelte/reference/variables/HotkeysProvider.md": "e256d41e86b550fd4ada335ad81b2dd39ef18f4c843636fde7eb687dbe6c8502"
+        "docs/framework/svelte/reference/variables/HotkeysProvider.md": "d1d60e92b4c4499cd55750dfde845f1b2a8f512fd53e2c476d5f5b7d6a6ba67d"
       },
-      "head": "bb60576c3994a8f7023ede0e44f92f139da9c8ca",
+      "head": "e17fc346b6d8db73d6851a7a5edd6727bc7487e8",
       "outcome": "no-change",
-      "reason": "Regenerated reference docs only change typedoc 'Defined in' source links: line numbers moved by the oxfmt reformat of hotkey.types.ts, and Ember dependency paths moved to the new ember-source and glint versions. No API or behavior the skills describe changed.",
+      "reason": "Regenerated Ember and Svelte reference pages. Only source paths and members inherited from ember-source 7.5 and svelte 5.62 changed. No hotkeys API changed and no skill describes the removed inherited Ember members.",
       "evidence": [
-        "Changed: docs/framework/svelte/reference/variables/HotkeysProvider.md at bb60576c3994a8f7023ede0e44f92f139da9c8ca"
+        "Changed: docs/framework/svelte/reference/variables/HotkeysProvider.md at e17fc346b6d8db73d6851a7a5edd6727bc7487e8"
       ]
     },
     "source:docs/framework/vue/reference/functions/useHeldKeyCodes.md": {
@@ -16516,15 +16518,15 @@
       ]
     },
     "source:examples/svelte/create-hotkey-recorder-sequences/src/App.svelte": {
-      "fingerprint": "148a778be5b1da5d6a28a65fc05bafdfe1b4cd8eed90fe19bf4af7c6a4c43b27",
+      "fingerprint": "97a5d049ee05aab59f18de5cf0af6ecd8b52a640a37774a4d8155445565178b7",
       "snapshot": {
-        "examples/svelte/create-hotkey-recorder-sequences/src/App.svelte": "fada7f89e75b8c0152bf0d6e1c7b687b99686be5049b8538618053e745cf0c68"
+        "examples/svelte/create-hotkey-recorder-sequences/src/App.svelte": "cf699e533437c960c93bf372c318f5483c3cef936ab680cc0e8b44b6dae12ab1"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "Changed: examples/svelte/create-hotkey-recorder-sequences/src/App.svelte at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: examples/svelte/create-hotkey-recorder-sequences/src/App.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:examples/svelte/create-hotkey-recorder-sequences/src/index.css": {
@@ -16565,15 +16567,15 @@
       ]
     },
     "source:examples/svelte/create-hotkey-recorder/src/App.svelte": {
-      "fingerprint": "91f348e5b7b5d98735b07921165bfc7c678cd1728a198379444a163d73f693d3",
+      "fingerprint": "ec7a949402368678026f8bad71660728879da40759b929cfdfae9c651ebf4040",
       "snapshot": {
-        "examples/svelte/create-hotkey-recorder/src/App.svelte": "6f3c85f8108449903556b55c2b86d88a93bf8d4a8d6fdbae0c06543708bbeb78"
+        "examples/svelte/create-hotkey-recorder/src/App.svelte": "746f3639d0b7ef90e0f4512d3273ad6f00af04b182d8d3e95e2aa7e32796af2d"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "Changed: examples/svelte/create-hotkey-recorder/src/App.svelte at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: examples/svelte/create-hotkey-recorder/src/App.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:examples/svelte/create-hotkey-recorder/src/index.css": {
@@ -16875,16 +16877,15 @@
       ]
     },
     "source:examples/svelte/kitchen-sink/src/App.svelte": {
-      "fingerprint": "f174c0d8130a077942ecef2f73cf392fd151def917096d8c83e866dddf2cc20e",
+      "fingerprint": "3d536ee27a780b7c1966b6548b7d2bfae3eb21bd37014b4a3880e297e5c1df1a",
       "snapshot": {
-        "examples/svelte/kitchen-sink/src/App.svelte": "08ef95f393dda4c167e9dd0f5726d78c4faa3d3798b666ce194f7aa8f9c6b2e4"
+        "examples/svelte/kitchen-sink/src/App.svelte": "76f0ee3095c235ccc4a9282d32ab7215e74b4d396afd02365bcbbf7a42b0a15a"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
-      "outcome": "out-of-scope",
-      "reason": "Examples and tests for hints and the app-wide settings. No skill describes them.",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
+      "outcome": "no-change",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "examples/svelte/kitchen-sink/src/App.svelte",
-        "pnpm test:e2e:examples passed 3076 tests and pnpm test:ci passed."
+        "Changed: examples/svelte/kitchen-sink/src/App.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:examples/svelte/kitchen-sink/src/Editor.svelte": {
@@ -16918,16 +16919,15 @@
       "evidence": ["examples/svelte/kitchen-sink/src/Formatting.svelte"]
     },
     "source:examples/svelte/kitchen-sink/src/Root.svelte": {
-      "fingerprint": "922472ea3634f8305bdf36ee9eafbb4795fde2261eb793cf8b4b9cf97da5a4b9",
+      "fingerprint": "bad5f744b458408b4c12130372cdca08ee6c541c84008168750ad74a2aa6c12b",
       "snapshot": {
-        "examples/svelte/kitchen-sink/src/Root.svelte": "e3edc7cb08fadbb724753026c4800a38d5479b12eabd87873a0381bb29ae4443"
+        "examples/svelte/kitchen-sink/src/Root.svelte": "8c4d8f8604323a0aae5f3b51b54169c50c7b962edb79799a42179870fd8df1ef"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
-      "outcome": "out-of-scope",
-      "reason": "Examples and tests for hints and the app-wide settings. No skill describes them.",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
+      "outcome": "no-change",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "examples/svelte/kitchen-sink/src/Root.svelte",
-        "pnpm test:e2e:examples passed 3076 tests and pnpm test:ci passed."
+        "Changed: examples/svelte/kitchen-sink/src/Root.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:examples/svelte/kitchen-sink/src/Sequences.svelte": {
@@ -17711,14 +17711,16 @@
       "evidence": ["No skill references this file"]
     },
     "source:oxlint.config.ts": {
-      "fingerprint": "b2555dd4dd5c33f73c97be331822ddbdc3850d02d7dadd48f3bfe94c6f0cf6cf",
+      "fingerprint": "e9b842dbc65b1596abca212be5a07328f24ab474fd1322beb3e70a48fa2a2f9d",
       "snapshot": {
-        "oxlint.config.ts": "2830f629f914a6ad8c403826594c5545927a6b2a06f1e90f11d0ca464e35904e"
+        "oxlint.config.ts": "285a51148d0f05aedb0863e586c1ae35a77520abc752ec59de8aeb4560096e1f"
       },
-      "head": "ceb3d5f93b2439d373096ae80c354df1f77b3f3a",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "New linter config: @tanstack/oxlint-config plus the React rules the ESLint setup enforced. Tooling only.",
-      "evidence": ["oxlint.config.ts"]
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
+      "evidence": [
+        "Changed: oxlint.config.ts at 406dba96f729d0d8b4f022aa90de7b707228425c"
+      ]
     },
     "source:packages/alpine-hotkeys/eslint.config.js": {
       "fingerprint": "b5738b8547ec8b8883d39d70fdfa5290027933dbd0681b47f790eb415f7d0541",
@@ -18617,15 +18619,15 @@
       ]
     },
     "source:e2e/docker/Dockerfile": {
-      "fingerprint": "c9143dfbe93f735e4d1b8939a4b4cd21e213c93a62c1ce6695d579860f6143fb",
+      "fingerprint": "c83b1d2253f00d8eeb15a652c9468f46f289ab6bcf3334ecabc911251ac42c5f",
       "snapshot": {
-        "e2e/docker/Dockerfile": "dccd3f8b111a863211e53c5ebd865df9125b90c0d1612155d931fc0198675312"
+        "e2e/docker/Dockerfile": "3591a86bd420fd596929e262fb3e33f92bd92f4445ba9ae786b067a7f3f63ddf"
       },
-      "head": "ce272666d8aae7bebafc02b184b29fcd2e853125",
+      "head": "a56894138bb07243950178bb212362ada20a8e50",
       "outcome": "no-change",
-      "reason": "Combined test-coverage branch: tests, test setup, e2e suites, CI workflows and tooling config only. Regenerated reference pages only reorder a union type or change a node_modules path. No API or guidance change.",
+      "reason": "Playwright returns to 1.65.2, as on main, with a comment in the test image. Test tooling only, so no skill or planning record changes.",
       "evidence": [
-        "Changed: e2e/docker/Dockerfile at ce272666d8aae7bebafc02b184b29fcd2e853125"
+        "Changed: e2e/docker/Dockerfile at a56894138bb07243950178bb212362ada20a8e50"
       ]
     },
     "source:e2e/support/fixtures.ts": {
@@ -19739,14 +19741,16 @@
       ]
     },
     "source:packages/hotkeys/tests/invariants/event-fuzz.test.ts": {
-      "fingerprint": "9bdf03502ed83aba3696306bb568db6b510e1ab2b8f3a569c520d4c3ddf48354",
+      "fingerprint": "cf743fd04338f93d4b7e67606b8ed1a57f782a5d71f4081da705f18de861fdc5",
       "snapshot": {
-        "packages/hotkeys/tests/invariants/event-fuzz.test.ts": "8fdfc986851cffee06827e60b7b03ea0d5b98a848da6c1bd63532b2a919599a8"
+        "packages/hotkeys/tests/invariants/event-fuzz.test.ts": "0f1a5a93f0c77a0af729b57422517f88bcaaf50b381f1ade409955bb77edae14"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/hotkeys/tests/invariants/event-fuzz.test.ts"]
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/invariants/event-fuzz.test.ts at 406dba96f729d0d8b4f022aa90de7b707228425c"
+      ]
     },
     "source:packages/hotkeys/tests/invariants/fixtures.ts": {
       "fingerprint": "d16869f2d8a8f062539cad1235e717de2925bdd1b47c77f2eeeead2e2a4865f6",
@@ -19771,14 +19775,16 @@
       "evidence": ["packages/hotkeys/tests/invariants/matching.test.ts"]
     },
     "source:packages/hotkeys/tests/invariants/parse-fuzz.test.ts": {
-      "fingerprint": "8ad7b01d6722cbd2f1fe23fae0a7172afc42890885863b072a134718b23ac620",
+      "fingerprint": "948f6ed6956ca528703a45d96c84467cc8c556d08a565f04d353daad75f97962",
       "snapshot": {
-        "packages/hotkeys/tests/invariants/parse-fuzz.test.ts": "1111a66f9fa05f3a1166de480206565127b51c93c857badf5cd680d79b303ba3"
+        "packages/hotkeys/tests/invariants/parse-fuzz.test.ts": "34172b416978fdf2bf9765dcf55fedc1b46da42ac4f49b6384aa3ed5fa78cca1"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/hotkeys/tests/invariants/parse-fuzz.test.ts"]
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/invariants/parse-fuzz.test.ts at 406dba96f729d0d8b4f022aa90de7b707228425c"
+      ]
     },
     "source:packages/hotkeys/tests/invariants/recorder-match.test.ts": {
       "fingerprint": "51bcd6dc177042a767a872e4c7ec3af1f023631201767efef32975089947514e",
@@ -19801,14 +19807,16 @@
       "evidence": ["packages/hotkeys/tests/invariants/round-trip.test.ts"]
     },
     "source:packages/hotkeys/tests/invariants/sequence-fuzz.test.ts": {
-      "fingerprint": "f9faf7cd4c81e06390e1283f5de9fe7192b5af188d8042be97daba616a9357de",
+      "fingerprint": "41fec9d2984e411856672b28f985604d166af0f8608746cf127858f27c78da03",
       "snapshot": {
-        "packages/hotkeys/tests/invariants/sequence-fuzz.test.ts": "57a79fb2577dd7abed5d08d7046782176c34b7e2c5244ebcf4b213a6c1899bef"
+        "packages/hotkeys/tests/invariants/sequence-fuzz.test.ts": "92b0c16693d6e1bc68f39251493f3f3b849d430dac11cf70002a55fa497039be"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Covered by the key lock state rows added to each adapter skill and the core testing reference; no further guidance change",
-      "evidence": ["packages/hotkeys/tests/invariants/sequence-fuzz.test.ts"]
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
+      "evidence": [
+        "Changed: packages/hotkeys/tests/invariants/sequence-fuzz.test.ts at 406dba96f729d0d8b4f022aa90de7b707228425c"
+      ]
     },
     "source:packages/hotkeys/tests/recorder-options.test.ts": {
       "fingerprint": "4efa38b608766065daf3a9f4e5879f48e29b5238d8c9eac0ca32e87bd94b1391",
@@ -21288,26 +21296,27 @@
       ]
     },
     "source:packages/svelte-hotkeys/tests/KeyboardLayoutHarness.svelte": {
-      "fingerprint": "796668716d8e146244e16e01c0f7484a7c4593b8b57f963492afb04db39f7257",
+      "fingerprint": "f1a56065abbd5339441c94cfe984bf7ceeabbb64b2ac2924c865257a8f2e37e2",
       "snapshot": {
-        "packages/svelte-hotkeys/tests/KeyboardLayoutHarness.svelte": "45b41ac259aa79c2e91cd02a04f39155154c71c3b276310ffd90a04eaa45b8a2"
+        "packages/svelte-hotkeys/tests/KeyboardLayoutHarness.svelte": "3258a1a846e5c4130cf3dc6c1a09935671ae014148d5a8f15aee50e12a2a8836"
       },
-      "head": "f993101815a9a769d0456da75313e68d89a19ff0",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Tests for keyboard layout labels. Skills don't describe the test suites.",
-      "evidence": ["packages/svelte-hotkeys/tests/KeyboardLayoutHarness.svelte"]
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
+      "evidence": [
+        "Changed: packages/svelte-hotkeys/tests/KeyboardLayoutHarness.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
+      ]
     },
     "source:packages/svelte-hotkeys/tests/KeyboardLayoutLabel.svelte": {
-      "fingerprint": "32d878003614a072ed68f0f2e78c6652e41974ddf6cfd6ab2fa281d7654e09ed",
+      "fingerprint": "1418bdacb31c6c65361b788ce2794b8a51fde2ff4b341e7da8178bcb5d74cd90",
       "snapshot": {
-        "packages/svelte-hotkeys/tests/KeyboardLayoutLabel.svelte": "01aefda8f7abf3219f8b9d0a88b704b6ae3306790b934473d74182f23c0da807"
+        "packages/svelte-hotkeys/tests/KeyboardLayoutLabel.svelte": "95c95009100103aadaf070f338df163859372aab1bf4e2a04a0b988a4db95e2c"
       },
-      "head": "b627bb89ca8120dc83d9664c938ee06117579761",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Test only: covers the deprecated export, the new label primitives, or the renamed label function. No guidance changes beyond the skills already updated.",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "packages/svelte-hotkeys/tests/KeyboardLayoutLabel.svelte",
-        "git diff 7d9cccc3 -- packages/svelte-hotkeys/tests/KeyboardLayoutLabel.svelte"
+        "Changed: packages/svelte-hotkeys/tests/KeyboardLayoutLabel.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:packages/svelte-hotkeys/tests/getKeyboardLayout.test.ts": {
@@ -23544,15 +23553,15 @@
       "evidence": ["No skill references this file"]
     },
     "source:examples/svelte/keyboard-layouts/src/App.svelte": {
-      "fingerprint": "9549d849215218bc4bbc5ba3a1726aa24a9b778309fc72ab3432da98776a7ded",
+      "fingerprint": "8a6085d62d8533e53cb0b3a0fa9ab88c7b7a574cff6f5817645856589e1770cd",
       "snapshot": {
-        "examples/svelte/keyboard-layouts/src/App.svelte": "ead3dc0b67222e56655f52f6c26b843e33591b9be570f27750d1170a49d89c9a"
+        "examples/svelte/keyboard-layouts/src/App.svelte": "5fddf83f3a4acf5ce24b9bf60a5a1e7b0c0f5877605744b914e4467de2b45d23"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "Changed: examples/svelte/keyboard-layouts/src/App.svelte at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: examples/svelte/keyboard-layouts/src/App.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:examples/svelte/keyboard-layouts/src/index.css": {
@@ -28172,14 +28181,16 @@
       ]
     },
     "source:examples/svelte/create-hotkey-alternates/src/App.svelte": {
-      "fingerprint": "d6fd759f7fb2976a8aace523cd193282894c65ec8b99db04d1cd6af4b7df3764",
+      "fingerprint": "49c45ee1e0a4d64f7c2eb079bedb547aae675267f4a7e50695f3aca1eb1ce2f4",
       "snapshot": {
-        "examples/svelte/create-hotkey-alternates/src/App.svelte": "932049269bffe94dc4552a73d985b96844cd10bfa18b636d31f5ca0323e1d1be"
+        "examples/svelte/create-hotkey-alternates/src/App.svelte": "c1e14423e087ed4f54febcb909dc2ceeaa03036e9b23e81fb71597a53ac8973a"
       },
-      "head": "4a2cd7c9833d7b1cb0df610274b50d91c7de8a92",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Adds role=\"status\" to the last-fired box. No API usage changes.",
-      "evidence": ["examples/svelte/create-hotkey-alternates/src/App.svelte"]
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
+      "evidence": [
+        "Changed: examples/svelte/create-hotkey-alternates/src/App.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
+      ]
     },
     "source:examples/svelte/create-hotkey-alternates/src/Root.svelte": {
       "fingerprint": "b22d1c5af087c3dff093fcfbe32263acd0d3a8dcf05bc5b0183c5b7e203a29ed",
@@ -30494,16 +30505,15 @@
       ]
     },
     "source:examples/svelte/accessibility/src/App.svelte": {
-      "fingerprint": "1293ba28dfb51e7beb82cbcb4709e10007e03f243c08af31720476170939cae1",
+      "fingerprint": "161b871496d60b1773a51811caeec0d257d4f2c258c1b52e8829744692939e25",
       "snapshot": {
-        "examples/svelte/accessibility/src/App.svelte": "f8dce94943b020c7f8a9238631797812bf4c9b13088c7e702a3c72be265391b6"
+        "examples/svelte/accessibility/src/App.svelte": "c3314eb074b1f4bf90d45dba8a1d4866bccbd5e5a4b864e25661e29896886839"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
-      "outcome": "out-of-scope",
-      "reason": "Examples and tests for hints and the app-wide settings. No skill describes them.",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
+      "outcome": "no-change",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "examples/svelte/accessibility/src/App.svelte",
-        "pnpm test:e2e:examples passed 3076 tests and pnpm test:ci passed."
+        "Changed: examples/svelte/accessibility/src/App.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:examples/svelte/accessibility/src/index.css": {
@@ -30604,15 +30614,15 @@
       ]
     },
     "source:examples/svelte/app-hotkeys/src/App.svelte": {
-      "fingerprint": "96534c1bb2682c9de67ec8167b9f84541373684bcf9ce4de78730e017d75fc06",
+      "fingerprint": "8364f67f2386e1b3fef5769ef5904c9b699c54754c2e406522cd91c3817e0642",
       "snapshot": {
-        "examples/svelte/app-hotkeys/src/App.svelte": "2f831dee16f62f8902a1f19aeaea63de3baf25e7b70e5040951021caffdb599f"
+        "examples/svelte/app-hotkeys/src/App.svelte": "3d2c1e8de9cfa2636e457b2a44e0165bc7b452cfcbe28a8b05cc76e5d8348280"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "Changed: examples/svelte/app-hotkeys/src/App.svelte at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: examples/svelte/app-hotkeys/src/App.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:examples/svelte/app-hotkeys/src/index.css": {
@@ -30821,15 +30831,15 @@
       ]
     },
     "source:examples/svelte/scopes/src/EnabledScopes.svelte": {
-      "fingerprint": "49c8a7d919db02cb13361e9b7d7811deeabc4c7c37431ec3d68d3833b7e12f36",
+      "fingerprint": "a0fcb349ba1859769cc5fcb7153a0fa3e069d9b9a92f64b80e1deb2058ed581c",
       "snapshot": {
-        "examples/svelte/scopes/src/EnabledScopes.svelte": "3010f5407da5231059b764e012737204ed13a0dbd9da77c4089e1a6558e52642"
+        "examples/svelte/scopes/src/EnabledScopes.svelte": "9227d5bf8f78ecbe2403de40cef9c13c3f096cba3a9ca90f45d382dc089f304b"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "Changed: examples/svelte/scopes/src/EnabledScopes.svelte at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: examples/svelte/scopes/src/EnabledScopes.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:examples/svelte/scopes/src/ExclusiveScopes.svelte": {
@@ -30869,15 +30879,15 @@
       ]
     },
     "source:examples/svelte/scopes/src/NestedScopes.svelte": {
-      "fingerprint": "df9d6d891271330a024d1d55515ec6248f28ad35cd3fb3f81dbf898f511fef11",
+      "fingerprint": "79a5071741dc1435fdf931df8b2f563d4b61ce72105c89aca2cd5db03e98bf12",
       "snapshot": {
-        "examples/svelte/scopes/src/NestedScopes.svelte": "6dcf6e285821ffa0135a8928c497764e8ba71f97600e3237e1ea5044934c3d3f"
+        "examples/svelte/scopes/src/NestedScopes.svelte": "7cbef2373878c3bd5cf01aad80e84579813145ae4cee6989fa51b38c95d5b373"
       },
-      "head": "c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b",
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
       "outcome": "no-change",
-      "reason": "Examples only: new app-hotkeys, accessibility and scopes examples, reworked hotkey, sequence, recorder, held-key and layout examples, nav entries in docs/config.json, and 'see the example' links in guides. No API, behavior or guidance changed, and no skill references examples (grep of packages/*/skills for examples/ and kitchen-sink is empty).",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
-        "Changed: examples/svelte/scopes/src/NestedScopes.svelte at c6bfa3d3eb4dcb0ea88b5f6b3e45024546a7dc0b"
+        "Changed: examples/svelte/scopes/src/NestedScopes.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     },
     "source:examples/vue/accessibility/index.html": {
@@ -34442,6 +34452,18 @@
       "reason": "Internal bundle size refactor of the core package. The public API, generated public types and runtime behavior are unchanged (81,231 compared outputs match), so the guidance still applies. New tests cover existing behavior.",
       "evidence": [
         "Changed: packages/hotkeys/tests/instance-isolation.test.ts at 5cf7a8186cc65b776fd162ba8ce400c5a7cca193"
+      ]
+    },
+    "source:packages/svelte-hotkeys/tests/ReactiveOptions.svelte": {
+      "fingerprint": "38ed7752c9d13dae4cffdf261313afb15e3bbaee74edfb9548b766a43020bf49",
+      "snapshot": {
+        "packages/svelte-hotkeys/tests/ReactiveOptions.svelte": "0d3cf3d8b5db34612f50d6ac5bbc9c77c2814b3ba332a75fa0ff486dbe36fd59"
+      },
+      "head": "406dba96f729d0d8b4f022aa90de7b707228425c",
+      "outcome": "no-change",
+      "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
+      "evidence": [
+        "Changed: packages/svelte-hotkeys/tests/ReactiveOptions.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
     }
   }

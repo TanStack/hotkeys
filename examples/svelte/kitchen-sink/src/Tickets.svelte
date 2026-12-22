@@ -37,11 +37,11 @@
     Enable ticket actions
   </label>
   <p>
-    <button disabled={!enabled} onclick={create}
-      >Create ticket <Hint hotkey="Alt+[KeyC]" /></button
-    ><button disabled={!enabled} onclick={save}
-      >Save pending <Hint hotkey="Alt+[KeyS]" /></button
-    >
+    <button disabled={!enabled} onclick={create}>
+      Create ticket <Hint hotkey="Alt+[KeyC]" />
+    </button><button disabled={!enabled} onclick={save}>
+      Save pending <Hint hotkey="Alt+[KeyS]" />
+    </button>
   </p>
   <label>
     Ticket note

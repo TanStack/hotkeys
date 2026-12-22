@@ -128,14 +128,14 @@
           Bold {#if boldHint.visible}<kbd>{formatForDisplay('Mod+B')}</kbd>{/if}
         </button>
         <button onclick={() => (lastAction = 'Export')}>
-          Export {#if exportHint.visible}<kbd
-              >{formatForDisplay('Mod+Shift+E')}</kbd
-            >{/if}
+          Export {#if exportHint.visible}<kbd>
+              {formatForDisplay('Mod+Shift+E')}
+            </kbd>{/if}
         </button>
         <button onclick={() => (lastAction = 'Archive')}>
-          Archive {#if archiveHint.visible}<kbd
-              >{formatForDisplay('Mod+Shift+A')}</kbd
-            >{/if}
+          Archive {#if archiveHint.visible}<kbd>
+              {formatForDisplay('Mod+Shift+A')}
+            </kbd>{/if}
         </button>
       </div>
       <label>

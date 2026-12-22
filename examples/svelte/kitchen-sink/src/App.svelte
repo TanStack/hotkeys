@@ -107,17 +107,20 @@
         href={`#${p.to}`}
         class:active={path === p.to}
         aria-keyshortcuts={formatForAria(p.shortcut)}
-        >{p.label} <Hint hotkey={p.shortcut} /></a
       >
+        {p.label}
+        <Hint hotkey={p.shortcut} />
+      </a>
     {/each}
   </nav>
   <button
     onclick={() => (showShortcuts = !showShortcuts)}
     aria-expanded={showShortcuts}
     aria-keyshortcuts={formatForAria('Alt+Shift+[KeyK]')}
-    >{showShortcuts ? 'Hide' : 'Show'} shortcuts
-    <Hint hotkey="Alt+Shift+[KeyK]" /></button
   >
+    {showShortcuts ? 'Hide' : 'Show'} shortcuts
+    <Hint hotkey="Alt+Shift+[KeyK]" />
+  </button>
   <label>
     <input
       type="checkbox"

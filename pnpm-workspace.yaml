@@ -24,11 +24,6 @@ packages:
   # the last Solid 1 release of @tanstack/solid-hotkeys.
   - '!examples/solid/createFormatForDisplay-solid-start'
 packageExtensions:
-  # @analogjs/vite-plugin-nitro imports h3 v1 without declaring it, so it
-  # resolves the hoisted h3 v2 and fails to load.
-  '@analogjs/vite-plugin-nitro':
-    dependencies:
-      h3: ^1.15.11
   # @nullvoxpopuli/ember-vite 2 ships TypeScript source that imports types from
   # @babel/core. Babel 7 has no bundled types, so `ember-tsc` in the Ember
   # examples fails without these.

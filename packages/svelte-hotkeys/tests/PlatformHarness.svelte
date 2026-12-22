@@ -29,12 +29,12 @@
   onMount(() => ready(recorder!, (next) => (platform = next)))
 </script>
 
-<HotkeysProvider defaultOptions={{ platform }}
-  ><PlatformChild
+<HotkeysProvider defaultOptions={{ platform }}>
+  <PlatformChild
     {hotkeyPlatform}
     {labelPlatform}
     {onHotkey}
     {onRecord}
     bind:recorder
-  /></HotkeysProvider
->
+  />
+</HotkeysProvider>

@@ -1,5 +1,5 @@
 import { keyEvent, keyup } from '@tanstack/hotkeys-test-utils'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   HotkeyManager,
@@ -69,8 +69,8 @@ const eventInit = fc.record({
 const platform = fc.constantFrom(...PLATFORMS)
 
 describe('arbitrary key events', () => {
-  it('parsing and matching never throw', () => {
-    fc.assert(
+  it('parsing and matching never throw', async () => {
+    await fc.assert(
       fc.property(
         eventInit,
         platform,
@@ -88,8 +88,8 @@ describe('arbitrary key events', () => {
 
   it.each(['code', 'key'] as const)(
     'a chord recorded by %s matches the press it came from',
-    (recordBy) => {
-      fc.assert(
+    async (recordBy) => {
+      await fc.assert(
         fc.property(eventInit, platform, (init, p) => {
           let recorded: Hotkey | undefined
           const recorder = new HotkeyRecorder({

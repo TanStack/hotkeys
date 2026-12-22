@@ -23,10 +23,10 @@
   ready?.((value) => (keyboardLayout = value))
 </script>
 
-<HotkeysProvider defaultOptions={{ platform: 'windows', keyboardLayout }}
-  >{#if nested}<HotkeysProvider defaultOptions={{ keyboardLayout: true }}
-      ><KeyboardLayoutLabel /></HotkeysProvider
-    >{:else}{#each { length: count } as _}<KeyboardLayoutLabel
+<HotkeysProvider defaultOptions={{ platform: 'windows', keyboardLayout }}>
+  {#if nested}<HotkeysProvider defaultOptions={{ keyboardLayout: true }}>
+      <KeyboardLayoutLabel />
+    </HotkeysProvider>{:else}{#each { length: count } as _}<KeyboardLayoutLabel
         {layoutMap}
-      />{/each}{/if}</HotkeysProvider
->
+      />{/each}{/if}
+</HotkeysProvider>

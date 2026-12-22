@@ -61,14 +61,14 @@
     }
   },
   "dependencies": {
-    "@tanstack/devtools-utils": "^0.8.0",
+    "@tanstack/devtools-utils": "^0.9.0",
     "@tanstack/hotkeys-devtools": "workspace:*"
   },
   "devDependencies": {
     "@tanstack/hotkeys-test-utils": "workspace:*",
-    "@tanstack/react-devtools": "0.10.15",
+    "@tanstack/react-devtools": "0.10.17",
     "@tanstack/react-hotkeys": "workspace:*",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@vitejs/plugin-react": "^6.3.1",
     "react": "^19.3.1"
   }

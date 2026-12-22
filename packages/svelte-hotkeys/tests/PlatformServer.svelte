@@ -5,6 +5,6 @@
   let { platform }: { platform: 'mac' | 'windows' } = $props()
 </script>
 
-<HotkeysProvider defaultOptions={{ platform }}
-  ><PlatformLabel /></HotkeysProvider
->
+<HotkeysProvider defaultOptions={{ platform }}>
+  <PlatformLabel />
+</HotkeysProvider>

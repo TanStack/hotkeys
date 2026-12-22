@@ -130,15 +130,19 @@
     onclick={() => {
       problem = ''
       recorder.startRecording()
-    }}>{recorder.isRecording ? 'Listening…' : 'Record shortcut'}</button
+    }}
   >
+    {recorder.isRecording ? 'Listening…' : 'Record shortcut'}
+  </button>
   <button
     onclick={() => {
       recorder.stopRecording()
       hotkey = initial
       problem = ''
-    }}>Reset</button
+    }}
   >
+    Reset
+  </button>
   {#if recorder.isRecording}
     <button onclick={recorder.cancelRecording}>Cancel</button>
   {/if}
@@ -169,12 +173,16 @@
       onclick={() => {
         sequenceProblem = ''
         sequenceRecorder.startRecording()
-      }}>Record sequence</button
+      }}
     >
+      Record sequence
+    </button>
     <button
       disabled={!sequenceRecorder.isRecording || !sequenceRecorder.steps.length}
-      onclick={sequenceRecorder.commitRecording}>Commit</button
+      onclick={sequenceRecorder.commitRecording}
     >
+      Commit
+    </button>
     {#if sequenceRecorder.isRecording}
       <button onclick={sequenceRecorder.cancelRecording}>Cancel</button>
     {/if}

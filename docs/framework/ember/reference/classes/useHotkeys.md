@@ -28,7 +28,7 @@ an element to limit the shortcuts to that element and its descendants.
 new useHotkeys(owner?): UseHotkeys;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/index.d.ts:28
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:78
 
 #### Parameters
 
@@ -86,7 +86,7 @@ Helper.[Invoke]
 optional [OWNER]?: Owner;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:77
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:77
 
 **`Internal`**
 
@@ -104,7 +104,7 @@ Helper.[OWNER]
 [RECOMPUTE_TAG]: DirtyableTag;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/-internals/glimmer/lib/helper.d.ts:103
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/-internals/glimmer/lib/helper.d.ts:103
 
 #### Inherited from
 
@@ -120,7 +120,7 @@ Helper.[RECOMPUTE_TAG]
 optional concatenatedProperties?: string | string[];
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:637
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:637
 
 #### Inherited from
 
@@ -136,7 +136,7 @@ Helper.concatenatedProperties
 optional mergedProperties?: unknown[];
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:638
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:638
 
 #### Inherited from
 
@@ -149,10 +149,10 @@ Helper.mergedProperties
 ### \_lazyInjections?
 
 ```ts
-readonly static optional _lazyInjections?: () => void;
+static optional _lazyInjections?: () => void;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:636
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:636
 
 #### Returns
 
@@ -169,10 +169,10 @@ Helper._lazyInjections
 ### \_onLookup?
 
 ```ts
-readonly static optional _onLookup?: (debugContainerKey) => void;
+static optional _onLookup?: (debugContainerKey) => void;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:635
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:635
 
 #### Parameters
 
@@ -198,7 +198,7 @@ Helper._onLookup
 static _without: any[] | undefined;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/mixin.d.ts:114
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/mixin-internal.d.ts:36
 
 **`Internal`**
 
@@ -216,7 +216,7 @@ Helper._without
 static optional [INIT_FACTORY]?: null;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/mixin.d.ts:115
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/mixin-internal.d.ts:37
 
 #### Inherited from
 
@@ -232,7 +232,7 @@ Helper.[INIT_FACTORY]
 static [IS_CLASSIC_HELPER]: boolean;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/-internals/glimmer/lib/helper.d.ts:100
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/-internals/glimmer/lib/helper.d.ts:100
 
 #### Inherited from
 
@@ -257,7 +257,7 @@ static helper: {
 };
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/-internals/glimmer/lib/helper.d.ts:102
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/-internals/glimmer/lib/helper.d.ts:102
 
 #### Call Signature
 
@@ -388,10 +388,10 @@ Helper.helper
 ### isClass
 
 ```ts
-readonly static isClass: boolean;
+static isClass: boolean;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:633
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:633
 
 #### Inherited from
 
@@ -407,7 +407,7 @@ Helper.isClass
 static isHelperFactory: boolean;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/-internals/glimmer/lib/helper.d.ts:99
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/-internals/glimmer/lib/helper.d.ts:99
 
 #### Inherited from
 
@@ -420,10 +420,10 @@ Helper.isHelperFactory
 ### isMethod
 
 ```ts
-readonly static isMethod: boolean;
+static isMethod: boolean;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:634
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:634
 
 #### Inherited from
 
@@ -436,10 +436,10 @@ Helper.isMethod
 ### mixins
 
 ```ts
-static mixins: Mixin[] | undefined;
+static mixins: InternalMixin[] | undefined;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/mixin.d.ts:106
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/mixin-internal.d.ts:28
 
 **`Internal`**
 
@@ -457,7 +457,7 @@ Helper.mixins
 static ownerConstructor: any;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/mixin.d.ts:112
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/mixin-internal.d.ts:34
 
 **`Internal`**
 
@@ -479,7 +479,7 @@ static properties:
   | undefined;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/mixin.d.ts:108
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/mixin-internal.d.ts:30
 
 **`Internal`**
 
@@ -487,38 +487,6 @@ Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_su
 
 ```ts
 Helper.properties
-```
-
-***
-
-### PrototypeMixin
-
-```ts
-static PrototypeMixin: any;
-```
-
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:629
-
-#### Inherited from
-
-```ts
-Helper.PrototypeMixin
-```
-
-***
-
-### superclass
-
-```ts
-static superclass: any;
-```
-
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:630
-
-#### Inherited from
-
-```ts
-Helper.superclass
 ```
 
 ## Accessors
@@ -531,7 +499,7 @@ Helper.superclass
 get _debugContainerKey(): false | `${string}:${string}`;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/index.d.ts:30
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/index.d.ts:30
 
 ##### Returns
 
@@ -553,7 +521,7 @@ Helper._debugContainerKey
 get isDestroyed(): boolean;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:270
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:270
 
 Destroyed object property flag.
 
@@ -577,7 +545,7 @@ false
 set isDestroyed(_value): void;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:271
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:271
 
 ##### Parameters
 
@@ -605,7 +573,7 @@ Helper.isDestroyed
 get isDestroying(): boolean;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:282
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:282
 
 Destruction scheduled flag. The `destroy()` method has been called.
 
@@ -629,7 +597,7 @@ false
 set isDestroying(_value): void;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:283
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:283
 
 ##### Parameters
 
@@ -647,6 +615,50 @@ Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_su
 Helper.isDestroying
 ```
 
+***
+
+### PrototypeMixin
+
+#### Get Signature
+
+```ts
+get static PrototypeMixin(): any;
+```
+
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:629
+
+##### Returns
+
+`any`
+
+#### Inherited from
+
+```ts
+Helper.PrototypeMixin
+```
+
+***
+
+### superclass
+
+#### Get Signature
+
+```ts
+get static superclass(): any;
+```
+
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:630
+
+##### Returns
+
+`any`
+
+#### Inherited from
+
+```ts
+Helper.superclass
+```
+
 ## Methods
 
 ### \_super()
@@ -655,7 +667,7 @@ Helper.isDestroying
 _super(...args): any;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:73
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:73
 
 **`Internal`**
 
@@ -689,85 +701,7 @@ addObserver<Target>(
 ): this;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable.d.ts:322
-
-Adds an observer on a property.
-
-This is the core method used to register an observer for a property.
-
-Once you call this method, any time the key's value is set, your observer
-will be notified. Note that the observers are triggered any time the
-value is set, regardless of whether it has actually changed. Your
-observer should be prepared to handle that.
-
-There are two common invocation patterns for `.addObserver()`:
-
-- Passing two arguments:
-  - the name of the property to observe (as a string)
-  - the function to invoke (an actual function)
-- Passing three arguments:
-  - the name of the property to observe (as a string)
-  - the target object (will be used to look up and invoke a
-    function on)
-  - the name of the function to invoke on the target object
-    (as a string).
-
-```app/components/my-component.js
-import Component from '@ember/component';
-
-export default Component.extend({
-  init() {
-    this._super(...arguments);
-
-    // the following are equivalent:
-
-    // using three arguments
-    this.addObserver('foo', this, 'fooDidChange');
-
-    // using two arguments
-    this.addObserver('foo', (...args) => {
-      this.fooDidChange(...args);
-    });
-  },
-
-  fooDidChange() {
-    // your custom logic code
-  }
-});
-```
-
-### Observer Methods
-
-Observer methods have the following signature:
-
-```app/components/my-component.js
-import Component from '@ember/component';
-
-export default Component.extend({
-  init() {
-    this._super(...arguments);
-    this.addObserver('foo', this, 'fooDidChange');
-  },
-
-  fooDidChange(sender, key, value, rev) {
-    // your code
-  }
-});
-```
-
-The `sender` is the object that changed. The `key` is the property that
-changes. The `value` property is currently reserved and unused. The `rev`
-is the last property revision of the object when it changed, which you can
-use to detect if the key value has really changed or not.
-
-Usually you will not need the value or revision parameters at
-the end. In this case, it is common to write observer methods that take
-only a sender and key value as parameters or, if you aren't interested in
-any of these values, to write an observer that has no parameters at all.
-
-While observers are still supported, there are [plans to deprecate them](https://github.com/emberjs/rfcs/pull/1115)
-See the [in-progress deprecation guide](https://github.com/ember-learn/deprecation-app/pull/1407)
-for guidance on how to avoid using observers.
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable-internal.d.ts:36
 
 ##### Type Parameters
 
@@ -781,27 +715,17 @@ for guidance on how to avoid using observers.
 
 keyof `UseHotkeys`
 
-The key to observe
-
 ###### target
 
 `Target`
-
-The target object to invoke
 
 ###### method
 
 `ObserverMethod`\<`Target`, `UseHotkeys`\>
 
-The method to invoke
-
 ##### Returns
 
 `this`
-
-##### Method
-
-addObserver
 
 ##### Inherited from
 
@@ -815,7 +739,7 @@ Helper.addObserver
 addObserver(key, method): this;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable.d.ts:323
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable-internal.d.ts:37
 
 ##### Parameters
 
@@ -845,12 +769,7 @@ Helper.addObserver
 cacheFor<K>(key): unknown;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable.d.ts:394
-
-Returns the cached value of a computed property, if it exists.
-This allows you to inspect the value of a computed property
-without accidentally invoking it if it is intended to be
-generated lazily.
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable-internal.d.ts:43
 
 #### Type Parameters
 
@@ -867,12 +786,6 @@ generated lazily.
 #### Returns
 
 `unknown`
-
-The cached value of the computed property, if any
-
-#### Method
-
-cacheFor
 
 #### Inherited from
 
@@ -930,14 +843,7 @@ Helper.compute
 decrementProperty(keyName, decrement?): number;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable.d.ts:368
-
-Set the value of a property to the current value minus some amount.
-
-```javascript
-player.decrementProperty('lives');
-orc.decrementProperty('health', 5);
-```
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable-internal.d.ts:41
 
 #### Parameters
 
@@ -945,23 +851,13 @@ orc.decrementProperty('health', 5);
 
 keyof `UseHotkeys`
 
-The name of the property to decrement
-
 ##### decrement?
 
 `number`
 
-The amount to decrement by. Defaults to 1
-
 #### Returns
 
 `number`
-
-The new property value
-
-#### Method
-
-decrementProperty
 
 #### Inherited from
 
@@ -977,7 +873,7 @@ Helper.decrementProperty
 destroy(): this;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:298
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:298
 
 Destroys an object by setting the `isDestroyed` flag and removing its
 metadata, which effectively destroys observers and bindings.
@@ -1014,42 +910,7 @@ Helper.destroy
 get<K>(key): UseHotkeys[K];
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable.d.ts:119
-
-Retrieves the value of a property from the object.
-
-This method is usually similar to using `object[keyName]` or `object.keyName`,
-however it supports both computed properties and the unknownProperty
-handler.
-
-Because `get` unifies the syntax for accessing all these kinds
-of properties, it can make many refactorings easier, such as replacing a
-simple property with a computed property, or vice versa.
-
-### Computed Properties
-
-Computed properties are methods defined with the `property` modifier
-declared at the end, such as:
-
-```javascript
-import { computed } from '@ember/object';
-
-fullName: computed('firstName', 'lastName', function() {
-  return this.get('firstName') + ' ' + this.get('lastName');
-})
-```
-
-When you call `get` on a computed property, the function will be
-called and the return value will be returned instead of the function
-itself.
-
-### Unknown Properties
-
-Likewise, if you try to call `get` on a property whose value is
-`undefined`, the `unknownProperty()` method will be called on the object.
-If this method returns any value other than `undefined`, it will be returned
-instead. This allows you to implement "virtual" properties that are
-not defined upfront.
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable-internal.d.ts:15
 
 ##### Type Parameters
 
@@ -1067,12 +928,6 @@ not defined upfront.
 
 `UseHotkeys`\[`K`\]
 
-The property value or undefined.
-
-##### Method
-
-get
-
 ##### Inherited from
 
 ```ts
@@ -1085,7 +940,7 @@ Helper.get
 get(key): unknown;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable.d.ts:120
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable-internal.d.ts:16
 
 ##### Parameters
 
@@ -1113,22 +968,7 @@ Helper.get
 getProperties<L>(list): { [Key in keyof useHotkeys]: useHotkeys[Key] };
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable.d.ts:142
-
-To get the values of multiple properties at once, call `getProperties`
-with a list of strings or an array:
-
-```javascript
-record.getProperties('firstName', 'lastName', 'zipCode');
-// { firstName: 'John', lastName: 'Doe', zipCode: '10011' }
-```
-
-is equivalent to:
-
-```javascript
-record.getProperties(['firstName', 'lastName', 'zipCode']);
-// { firstName: 'John', lastName: 'Doe', zipCode: '10011' }
-```
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable-internal.d.ts:17
 
 ##### Type Parameters
 
@@ -1142,15 +982,9 @@ record.getProperties(['firstName', 'lastName', 'zipCode']);
 
 `L`
 
-of keys to get
-
 ##### Returns
 
 `{ [Key in keyof useHotkeys]: useHotkeys[Key] }`
-
-##### Method
-
-getProperties
 
 ##### Inherited from
 
@@ -1164,7 +998,7 @@ Helper.getProperties
 getProperties<L>(...list): { [Key in keyof useHotkeys]: useHotkeys[Key] };
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable.d.ts:145
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable-internal.d.ts:20
 
 ##### Type Parameters
 
@@ -1194,7 +1028,7 @@ Helper.getProperties
 getProperties<L>(list): { [Key in string]: unknown };
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable.d.ts:148
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable-internal.d.ts:23
 
 ##### Type Parameters
 
@@ -1224,7 +1058,7 @@ Helper.getProperties
 getProperties<L>(...list): { [Key in string]: unknown };
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable.d.ts:151
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable-internal.d.ts:26
 
 ##### Type Parameters
 
@@ -1256,14 +1090,7 @@ Helper.getProperties
 incrementProperty(keyName, increment?): number;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable.d.ts:353
-
-Set the value of a property to the current value plus some amount.
-
-```javascript
-person.incrementProperty('age');
-team.incrementProperty('score', 2);
-```
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable-internal.d.ts:40
 
 #### Parameters
 
@@ -1271,23 +1098,13 @@ team.incrementProperty('score', 2);
 
 keyof `UseHotkeys`
 
-The name of the property to increment
-
 ##### increment?
 
 `number`
 
-The amount to increment by. Defaults to 1
-
 #### Returns
 
 `number`
-
-The new property value
-
-#### Method
-
-incrementProperty
 
 #### Inherited from
 
@@ -1303,7 +1120,7 @@ Helper.incrementProperty
 init(properties): void;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/-internals/glimmer/lib/helper.d.ts:105
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/-internals/glimmer/lib/helper.d.ts:105
 
 An overridable method called when objects are instantiated. By default,
 does nothing unless it is overridden during class definition.
@@ -1361,17 +1178,7 @@ Helper.init
 notifyPropertyChange(keyName): this;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable.d.ts:234
-
-Convenience method to call `propertyWillChange` and `propertyDidChange` in
-succession.
-
-Notify the observer system that a property has just changed.
-
-Sometimes you need to change a value directly or indirectly without
-actually calling `get()` or `set()` on it. In this case, you can use this
-method instead. Calling this method will notify all observers that the
-property has potentially changed value.
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable-internal.d.ts:35
 
 #### Parameters
 
@@ -1379,15 +1186,9 @@ property has potentially changed value.
 
 `string`
 
-The property key to be notified about.
-
 #### Returns
 
 `this`
-
-#### Method
-
-notifyPropertyChange
 
 #### Inherited from
 
@@ -1403,7 +1204,7 @@ Helper.notifyPropertyChange
 recompute(): void;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/-internals/glimmer/lib/helper.d.ts:142
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/-internals/glimmer/lib/helper.d.ts:142
 
 On a class-based helper, it may be useful to force a recomputation of that
 helpers value. This is akin to `rerender` on a component.
@@ -1468,11 +1269,7 @@ removeObserver<Target>(
 ): this;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable.d.ts:337
-
-Remove an observer you have previously registered on this object. Pass
-the same key, target, and method you passed to `addObserver()` and your
-target will no longer receive notifications.
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable-internal.d.ts:38
 
 ##### Type Parameters
 
@@ -1486,27 +1283,17 @@ target will no longer receive notifications.
 
 keyof `UseHotkeys`
 
-The key to observe
-
 ###### target
 
 `Target`
-
-The target object to invoke
 
 ###### method
 
 `ObserverMethod`\<`Target`, `UseHotkeys`\>
 
-The method to invoke
-
 ##### Returns
 
 `this`
-
-##### Method
-
-removeObserver
 
 ##### Inherited from
 
@@ -1520,7 +1307,7 @@ Helper.removeObserver
 removeObserver(key, method): this;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable.d.ts:338
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable-internal.d.ts:39
 
 ##### Parameters
 
@@ -1550,7 +1337,7 @@ Helper.removeObserver
 reopen(...args): this;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:79
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:79
 
 #### Parameters
 
@@ -1578,44 +1365,7 @@ Helper.reopen
 set<K, T>(key, value): T;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable.d.ts:198
-
-Sets the provided key or path to the value.
-
-```javascript
-record.set("key", value);
-```
-
-This method is generally very similar to calling `object["key"] = value` or
-`object.key = value`, except that it provides support for computed
-properties, the `setUnknownProperty()` method and property observers.
-
-### Computed Properties
-
-If you try to set a value on a key that has a computed property handler
-defined (see the `get()` method for an example), then `set()` will call
-that method, passing both the value and key instead of simply changing
-the value itself. This is useful for those times when you need to
-implement a property that is composed of one or more member
-properties.
-
-### Unknown Properties
-
-If you try to set a value on a key that is undefined in the target
-object, then the `setUnknownProperty()` handler will be called instead. This
-gives you an opportunity to implement complex "virtual" properties that
-are not predefined on the object. If `setUnknownProperty()` returns
-undefined, then `set()` will simply set the value on the object.
-
-### Property Observers
-
-In addition to changing the property, `set()` will also register a property
-change with the object. Unless you have placed this call inside of a
-`beginPropertyChanges()` and `endPropertyChanges(),` any "local" observers
-(i.e. observer methods declared on the same object), will be called
-immediately. Any "remote" observers (i.e. observer methods declared on
-another object) will be placed in a queue and called at a later time in a
-coalesced manner.
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable-internal.d.ts:29
 
 ##### Type Parameters
 
@@ -1684,17 +1434,9 @@ coalesced manner.
 
 `T`
 
-The value to set or `null`.
-
 ##### Returns
 
 `T`
-
-The passed value
-
-##### Method
-
-set
 
 ##### Inherited from
 
@@ -1708,7 +1450,7 @@ Helper.set
 set<T>(key, value): T;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable.d.ts:199
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable-internal.d.ts:30
 
 ##### Type Parameters
 
@@ -1746,15 +1488,7 @@ Helper.set
 setProperties<K, P>(hash): P;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable.d.ts:214
-
-Sets a list of properties at once. These properties are set inside
-a single `beginPropertyChanges` and `endPropertyChanges` batch, so
-observers will be buffered.
-
-```javascript
-record.setProperties({ firstName: 'Charles', lastName: 'Jolley' });
-```
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable-internal.d.ts:31
 
 ##### Type Parameters
 
@@ -1772,17 +1506,9 @@ record.setProperties({ firstName: 'Charles', lastName: 'Jolley' });
 
 `P`
 
-the hash of keys and values to set
-
 ##### Returns
 
 `P`
-
-The passed in hash
-
-##### Method
-
-setProperties
 
 ##### Inherited from
 
@@ -1796,7 +1522,7 @@ Helper.setProperties
 setProperties<T>(hash): T;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable.d.ts:217
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable-internal.d.ts:34
 
 ##### Type Parameters
 
@@ -1828,14 +1554,7 @@ Helper.setProperties
 toggleProperty(keyName): boolean;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable.d.ts:382
-
-Set the value of a boolean property to the opposite of its
-current value.
-
-```javascript
-starship.toggleProperty('warpDriveEngaged');
-```
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/observable-internal.d.ts:42
 
 #### Parameters
 
@@ -1843,17 +1562,9 @@ starship.toggleProperty('warpDriveEngaged');
 
 keyof `UseHotkeys`
 
-The name of the property to toggle
-
 #### Returns
 
 `boolean`
-
-The new property value
-
-#### Method
-
-toggleProperty
 
 #### Inherited from
 
@@ -1869,7 +1580,7 @@ Helper.toggleProperty
 toString(): string;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:345
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:345
 
 Returns a string representation which attempts to provide more information
 than Javascript's `toString` typically does, in a generic way for all Ember
@@ -1929,7 +1640,7 @@ Helper.toString
 willDestroy(): void;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:305
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:305
 
 Override to implement teardown.
 
@@ -1955,7 +1666,7 @@ Helper.willDestroy
 static applyPartial(obj): Record<string, any>;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/mixin.d.ts:148
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/mixin-internal.d.ts:62
 
 **`Internal`**
 
@@ -1982,10 +1693,10 @@ Helper.applyPartial
 #### Call Signature
 
 ```ts
-readonly static create<C>(this): InstanceType<C>;
+static create<C>(this): InstanceType<C>;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:482
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:482
 
 Creates an instance of a class. Accepts either no arguments, or an object
 containing values to initialize the newly instantiated object with.
@@ -2056,10 +1767,10 @@ Helper.create
 #### Call Signature
 
 ```ts
-readonly static create<C, I, K, Args>(this, ...args): InstanceType<C> & MergeArray<Args>;
+static create<C, I, K, Args>(this, ...args): InstanceType<C> & MergeArray<Args>;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:483
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:483
 
 Creates an instance of a class. Accepts either no arguments, or an object
 containing values to initialize the newly instantiated object with.
@@ -2148,10 +1859,10 @@ Helper.create
 ### detectInstance()
 
 ```ts
-readonly static detectInstance(obj): obj is CoreObject;
+static detectInstance(obj): obj is CoreObject;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:585
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:585
 
 #### Parameters
 
@@ -2174,10 +1885,10 @@ Helper.detectInstance
 ### extend()
 
 ```ts
-readonly static extend<Statics, Instance, M>(this, ...mixins?): Readonly<Statics> & EmberClassConstructor<Instance> & MergeArray<M>;
+static extend<Statics, M>(this, ...mixins?): Statics & MergeArray<M>;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:440
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:440
 
 Creates a new subclass.
 
@@ -2269,11 +1980,7 @@ The `BroadwayStar` class contains three methods: `say()`, `sing()`, and `dance()
 
 ##### Statics
 
-`Statics`
-
-##### Instance
-
-`Instance`
+`Statics` *extends* `EmberClassConstructor`\<`unknown`\>
 
 ##### M
 
@@ -2283,7 +1990,7 @@ The `BroadwayStar` class contains three methods: `say()`, `sing()`, and `dance()
 
 ##### this
 
-`Statics` & `EmberClassConstructor`\<`Instance`\>
+`Statics`
 
 ##### mixins?
 
@@ -2293,7 +2000,7 @@ One or more Mixin classes
 
 #### Returns
 
-`Readonly`\<`Statics`\> & `EmberClassConstructor`\<`Instance`\> & `MergeArray`\<`M`\>
+`Statics` & `MergeArray`\<`M`\>
 
 #### Method
 
@@ -2319,7 +2026,7 @@ Helper.extend
 static keys(): Set<string>;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/mixin.d.ts:160
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/mixin-internal.d.ts:74
 
 **`Internal`**
 
@@ -2338,10 +2045,10 @@ Helper.keys
 ### proto()
 
 ```ts
-readonly static proto(): CoreObject;
+static proto(): CoreObject;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:631
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:631
 
 #### Returns
 
@@ -2358,10 +2065,10 @@ Helper.proto
 ### reopenClass()
 
 ```ts
-readonly static reopenClass<C>(this, ...mixins): C;
+static reopenClass<C>(this, ...mixins): C;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:583
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:583
 
 Augments a constructor's own properties and functions:
 
@@ -2462,7 +2169,7 @@ Helper.reopenClass
 static toString(): string;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:632
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:632
 
 #### Returns
 
@@ -2479,10 +2186,10 @@ Helper.toString
 ### willReopen()
 
 ```ts
-readonly static willReopen(): void;
+static willReopen(): void;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:521
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:521
 
 #### Returns
 
@@ -2499,10 +2206,10 @@ Helper.willReopen
 ### without()
 
 ```ts
-static without(...args): Mixin;
+static without(...args): InternalMixin;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/mixin.d.ts:158
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@8.1.1/node\_modules/ember-source/types/stable/@ember/object/mixin-internal.d.ts:72
 
 **`Internal`**
 
@@ -2514,7 +2221,7 @@ Defined in: node\_modules/.pnpm/ember-source@7.4.2\_@glimmer+component@2.2.1\_su
 
 #### Returns
 
-`Mixin`
+`InternalMixin`
 
 #### Inherited from
 

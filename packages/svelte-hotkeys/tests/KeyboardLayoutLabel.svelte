@@ -11,6 +11,6 @@
   const keyboard = getKeyboardLayout()
 </script>
 
-<kbd>{formatForDisplay(hotkey, { layoutMap })}</kbd><i
-  >{keyboard.layout?.get('KeyQ') ?? 'none'}</i
->
+<kbd>{formatForDisplay(hotkey, { layoutMap })}</kbd><i>
+  {keyboard.layout?.get('KeyQ') ?? 'none'}
+</i>

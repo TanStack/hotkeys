@@ -73,12 +73,13 @@
     <kbd>{label}</kbd>
   {:else}
     {#each toSteps(label) as step, index (index)}
-      <span class="step"
-        >{#if index > 0}<span class="sequence-separator"
-            >{sequenceSeparator}</span
-          >{/if}{#each step as part, partIndex (partIndex)}<kbd>{part}</kbd
-          >{/each}</span
-      >
+      <span class="step">
+        {#if index > 0}<span class="sequence-separator">
+            {sequenceSeparator}
+          </span>{/if}{#each step as part, partIndex (partIndex)}<kbd>
+            {part}
+          </kbd>{/each}
+      </span>
     {/each}
   {/if}
 {/snippet}

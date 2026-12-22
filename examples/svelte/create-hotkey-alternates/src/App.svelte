@@ -122,8 +122,9 @@
               {formatForDisplay({ default: 'Delete', mac: 'Mod+Backspace' })}
             </kbd>
           </td>
-          <td class="source">{`{ default: 'Delete', mac: 'Mod+Backspace' }`}</td
-          >
+          <td class="source">
+            {`{ default: 'Delete', mac: 'Mod+Backspace' }`}
+          </td>
         </tr>
         <tr>
           <td>Find next</td>
@@ -209,9 +210,9 @@
               <kbd>{formatForDisplay(alternate)}</kbd>
             {/each}
           </td>
-          <td class="source"
-            >{`{ default: 'Space', alternates: ['K', 'MediaPlayPause'] }`}</td
-          >
+          <td class="source">
+            {`{ default: 'Space', alternates: ['K', 'MediaPlayPause'] }`}
+          </td>
         </tr>
         <tr>
           <td>Open search</td>
@@ -234,16 +235,16 @@
               </kbd>
             {/each}
           </td>
-          <td class="source"
-            >{`{
+          <td class="source">
+            {`{
   default: 'Mod+K',
   alternates: [
     '/',
     { key: 'F', mod: true, shift: true },
     ['G', 'S'],
   ],
-}`}</td
-          >
+}`}
+          </td>
         </tr>
       </tbody>
     </table>
@@ -278,13 +279,13 @@
               <kbd>{formatForDisplay(alternate)}</kbd>
             {/each}
           </td>
-          <td class="source"
-            >{`{
+          <td class="source">
+            {`{
   default: 'Mod+Y',
   mac: 'Mod+Shift+Z',
   alternates: [{ default: 'Mod+Shift+Z', mac: null }],
-}`}</td
-          >
+}`}
+          </td>
         </tr>
       </tbody>
     </table>
@@ -343,9 +344,9 @@
               )}
             </kbd>
           </td>
-          <td class="source"
-            >{`{ default: 'Mod+=', alternates: ['Mod+[NumpadAdd]'] }`}</td
-          >
+          <td class="source">
+            {`{ default: 'Mod+=', alternates: ['Mod+[NumpadAdd]'] }`}
+          </td>
         </tr>
         <tr>
           <td>Zoom out</td>
@@ -357,9 +358,9 @@
               )}
             </kbd>
           </td>
-          <td class="source"
-            >{`{ default: 'Mod+-', alternates: ['Mod+[NumpadSubtract]'] }`}</td
-          >
+          <td class="source">
+            {`{ default: 'Mod+-', alternates: ['Mod+[NumpadSubtract]'] }`}
+          </td>
         </tr>
       </tbody>
     </table>

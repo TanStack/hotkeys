@@ -131,9 +131,9 @@
         Top row:
         <!-- Falls back to the US letter, the code without `Key`. -->
         {#each ['KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT', 'KeyY', 'KeyU', 'KeyI', 'KeyO', 'KeyP'] as code (code)}
-          <kbd
-            >{(keyboard.layout?.get(code) ?? code.slice(3)).toUpperCase()}</kbd
-          >{' '}
+          <kbd>
+            {(keyboard.layout?.get(code) ?? code.slice(3)).toUpperCase()}
+          </kbd>{' '}
         {/each}
       </p>
     </section>

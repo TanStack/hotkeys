@@ -18,10 +18,11 @@
 <section class="demo-section">
   <h2>Enabled scopes</h2>
   <p>
-    All three folders stay mounted and register <kbd
-      >{formatForDisplay('Alt+[KeyN]')}</kbd
-    >. Only the selected folder's provider is <code>enabled</code>, so the key
-    adds to that one. Select with <kbd>{formatForDisplay('Alt+[KeyI]')}</kbd>,
+    All three folders stay mounted and register <kbd>
+      {formatForDisplay('Alt+[KeyN]')}
+    </kbd>. Only the selected folder's provider is <code>enabled</code>, so the
+    key adds to that one. Select with
+    <kbd>{formatForDisplay('Alt+[KeyI]')}</kbd>,
     <kbd>{formatForDisplay('Alt+[KeyA]')}</kbd>, and
     <kbd>{formatForDisplay('Alt+[KeyS]')}</kbd>.
   </p>

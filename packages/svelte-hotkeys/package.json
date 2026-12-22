@@ -58,10 +58,10 @@
     "@sveltejs/package": "^3.0.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tanstack/hotkeys-test-utils": "workspace:*",
-    "@typescript-eslint/parser": "^8.74.0",
-    "eslint": "^10.16.0",
+    "@typescript-eslint/parser": "^8.76.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-svelte": "^3.24.1",
-    "svelte": "^5.60.2"
+    "svelte": "^5.62.0"
   },
   "peerDependencies": {
     "svelte": "^5.40.0"

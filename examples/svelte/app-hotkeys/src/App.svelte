@@ -217,25 +217,25 @@
       </p>
       <ul>
         <li>
-          Save: <kbd
-            >{(effective.current['doc.save'].hotkey &&
+          Save: <kbd>
+            {(effective.current['doc.save'].hotkey &&
               formatForDisplay(effective.current['doc.save'].hotkey)) ||
-              'Unassigned'}</kbd
-          >
+              'Unassigned'}
+          </kbd>
         </li>
         <li>
-          Go to inbox: <kbd
-            >{(effective.current['nav.inbox'].hotkey &&
+          Go to inbox: <kbd>
+            {(effective.current['nav.inbox'].hotkey &&
               formatForDisplay(effective.current['nav.inbox'].hotkey)) ||
-              'Unassigned'}</kbd
-          >
+              'Unassigned'}
+          </kbd>
         </li>
         <li>
-          Archive: <kbd
-            >{(effective.current['doc.archive'].hotkey &&
+          Archive: <kbd>
+            {(effective.current['doc.archive'].hotkey &&
               formatForDisplay(effective.current['doc.archive'].hotkey)) ||
-              'Unassigned'}</kbd
-          >
+              'Unassigned'}
+          </kbd>
         </li>
       </ul>
       <p role="status">
@@ -246,11 +246,11 @@
     <section class="demo-section">
       <h2>Enabled getter and call-site meta</h2>
       <p>
-        Type a note, then press <kbd
-          >{(effective.current['doc.publish'].hotkey &&
+        Type a note, then press <kbd>
+          {(effective.current['doc.publish'].hotkey &&
             formatForDisplay(effective.current['doc.publish'].hotkey)) ||
-            'Unassigned'}</kbd
-        >. Publish does nothing while the note is empty.
+            'Unassigned'}
+        </kbd>. Publish does nothing while the note is empty.
       </p>
       <label>
         Note
@@ -297,12 +297,12 @@
             {#each list.current.filter((item) => item.appHotkey.meta?.group === group) as { appHotkey, isCustom } (appHotkey.id)}
               <li>
                 {appHotkey.meta?.name}:
-                <kbd
-                  >{(appHotkey.hotkey && formatForDisplay(appHotkey.hotkey)) ||
-                    'Unassigned'}</kbd
-                >{isCustom ? ' (custom)' : ''}<br /><small
-                  >{appHotkey.meta?.description}</small
-                >
+                <kbd>
+                  {(appHotkey.hotkey && formatForDisplay(appHotkey.hotkey)) ||
+                    'Unassigned'}
+                </kbd>{isCustom ? ' (custom)' : ''}<br /><small>
+                  {appHotkey.meta?.description}
+                </small>
               </li>
             {/each}
           </ul>
@@ -326,13 +326,13 @@
             <tr>
               <th scope="row">{appHotkey.meta?.name}</th>
               <td>
-                <kbd
-                  >{editing === appHotkey.id
+                <kbd>
+                  {editing === appHotkey.id
                     ? formatForDisplay(recorder.steps) || 'Press keys'
                     : (appHotkey.hotkey &&
                         formatForDisplay(appHotkey.hotkey)) ||
-                      'Unassigned'}</kbd
-                >
+                      'Unassigned'}
+                </kbd>
               </td>
               <td>
                 <button

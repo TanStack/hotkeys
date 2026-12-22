@@ -6,12 +6,12 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@solidjs/web": "^2.0.4",
+    "@solidjs/web": "^2.0.6",
     "@tanstack/solid-hotkeys": "workspace:*",
-    "solid-js": "^2.0.4"
+    "solid-js": "^2.0.6"
   },
   "devDependencies": {
     "@solidjs/vite-plugin": "^3.0.1",
-    "vite": "^8.4.1"
+    "vite": "^8.4.4"
   }
 }

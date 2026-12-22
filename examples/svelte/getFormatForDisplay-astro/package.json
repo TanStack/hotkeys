@@ -20,15 +20,15 @@
     }
   },
   "dependencies": {
-    "@astrojs/node": "^11.1.15",
-    "@astrojs/svelte": "^9.1.6",
+    "@astrojs/node": "^11.2.1",
+    "@astrojs/svelte": "^9.1.7",
     "@tanstack/svelte-hotkeys": "1.1.0",
-    "astro": "^7.4.14",
-    "svelte": "^5.60.2"
+    "astro": "^7.5.2",
+    "svelte": "^5.62.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "svelte-check": "^4.7.9",
+    "svelte-check": "^4.8.1",
     "typescript": "6.0.3"
   }
 }

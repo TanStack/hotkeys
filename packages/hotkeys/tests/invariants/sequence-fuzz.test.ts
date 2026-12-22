@@ -1,5 +1,5 @@
 import { keydown, keyup } from '@tanstack/hotkeys-test-utils'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   HotkeyManager,
@@ -164,8 +164,8 @@ function view(id: string): HotkeySequenceRegistrationView {
 }
 
 describe('sequence timing under random input', () => {
-  it('the manager fires, advances and resets sequences as the model does', () => {
-    fc.assert(
+  it('the manager fires, advances and resets sequences as the model does', async () => {
+    await fc.assert(
       fc.property(
         registrations,
         fc.array(action, { maxLength: 40 }),
@@ -234,8 +234,8 @@ describe('sequence timing under random input', () => {
     )
   })
 
-  it('a chord skips a key that continues a sequence in progress, with its repeats', () => {
-    fc.assert(
+  it('a chord skips a key that continues a sequence in progress, with its repeats', async () => {
+    await fc.assert(
       fc.property(
         sequence,
         fc.constantFrom(...KEYS),
@@ -294,8 +294,8 @@ describe('sequence timing under random input', () => {
     )
   })
 
-  it('createSequenceMatcher follows the same model', () => {
-    fc.assert(
+  it('createSequenceMatcher follows the same model', async () => {
+    await fc.assert(
       fc.property(
         sequence,
         fc.array(action, { maxLength: 40 }),
@@ -330,8 +330,8 @@ describe('sequence timing under random input', () => {
     )
   })
 
-  it('a completed or abandoned attempt leaves nothing behind for the next one', () => {
-    fc.assert(
+  it('a completed or abandoned attempt leaves nothing behind for the next one', async () => {
+    await fc.assert(
       fc.property(
         sequence,
         fc.array(action, { maxLength: 30 }),
@@ -471,8 +471,8 @@ describe('lock and dead keys under random input', () => {
     for (const model of models) model.step(key as Key, now, owned)
   }
 
-  it('the manager follows the model', () => {
-    fc.assert(
+  it('the manager follows the model', async () => {
+    await fc.assert(
       fc.property(
         passiveSpecs,
         // At least a few presses, so most runs reach a sequence in progress
@@ -543,8 +543,8 @@ describe('lock and dead keys under random input', () => {
     )
   })
 
-  it('createSequenceMatcher follows the model', () => {
-    fc.assert(
+  it('createSequenceMatcher follows the model', async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.constantFrom(...STEP_KEYS), { minLength: 2, maxLength: 3 }),
         // At least a few presses, so most runs reach a sequence in progress

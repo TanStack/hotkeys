@@ -11,15 +11,15 @@
     "test:types": "svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
-    "@tanstack/svelte-devtools": "^0.1.9",
+    "@tanstack/svelte-devtools": "^0.1.11",
     "@tanstack/svelte-hotkeys": "1.1.0",
     "@tanstack/svelte-hotkeys-devtools": "^1.0.2",
-    "svelte": "^5.60.2"
+    "svelte": "^5.62.0"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
-    "svelte-check": "^4.7.9",
+    "svelte-check": "^4.8.1",
     "typescript": "6.0.3",
-    "vite": "^8.4.1"
+    "vite": "^8.4.4"
   }
 }

@@ -23,6 +23,12 @@ const config: OxlintConfig = defineConfig({
   },
   overrides: [
     {
+      // Hotkey decorators and controllers register private members that no
+      // other code reads.
+      files: ['examples/lit/**'],
+      rules: { 'no-unused-private-class-members': 'off' },
+    },
+    {
       files: [
         'packages/react-hotkeys/**',
         'packages/react-hotkeys-devtools/**',

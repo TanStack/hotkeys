@@ -20,12 +20,12 @@
     }
   },
   "dependencies": {
-    "@astrojs/node": "^11.1.15",
-    "@astrojs/solid-js": "^8.0.0",
-    "@solidjs/web": "^2.0.4",
+    "@astrojs/node": "^11.2.1",
+    "@astrojs/solid-js": "^8.0.1",
+    "@solidjs/web": "^2.0.6",
     "@tanstack/solid-hotkeys": "^1.1.0",
-    "astro": "^7.4.14",
-    "solid-js": "^2.0.4"
+    "astro": "^7.5.2",
+    "solid-js": "^2.0.6"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
