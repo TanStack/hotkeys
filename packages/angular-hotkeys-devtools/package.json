@@ -1,6 +1,6 @@
 {
   "name": "@tanstack/angular-hotkeys-devtools",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Angular devtools for TanStack Hotkeys",
   "author": "Tanner Linsley",
   "license": "MIT",
