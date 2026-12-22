@@ -18,7 +18,7 @@
     "@angular/router": "^22.3.4",
     "@tanstack/angular-devtools": "^0.0.16",
     "@tanstack/angular-hotkeys": "^1.1.0",
-    "@tanstack/angular-hotkeys-devtools": "^1.0.2",
+    "@tanstack/angular-hotkeys-devtools": "^1.0.3",
     "rxjs": "~7.8.2",
     "tslib": "^2.9.1",
     "zone.js": "~0.16.4"

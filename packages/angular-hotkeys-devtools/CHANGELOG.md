@@ -1,5 +1,13 @@
 # @tanstack/angular-hotkeys-devtools
 
+## 1.0.3
+
+### Patch Changes
+
+- [#391](https://github.com/TanStack/hotkeys/pull/391) [`550da3f`](https://github.com/TanStack/hotkeys/commit/550da3f9845d4deee0fa5ee4c66fe02b73e30f98) - Update `@tanstack/devtools-utils` to 0.9. `@tanstack/hotkeys-devtools` also updates `@tanstack/devtools-ui` to 0.9 and raises its minimum `solid-js`, `@solidjs/web`, and `match-sorter` versions.
+- Updated dependencies [[`550da3f`](https://github.com/TanStack/hotkeys/commit/550da3f9845d4deee0fa5ee4c66fe02b73e30f98)]:
+  - @tanstack/hotkeys-devtools@1.15.3
+
 ## 1.0.2
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @tanstack/vue-hotkeys-devtools
 
+## 1.0.3
+
+### Patch Changes
+
+- Updated dependencies [[`550da3f`](https://github.com/TanStack/hotkeys/commit/550da3f9845d4deee0fa5ee4c66fe02b73e30f98)]:
+  - @tanstack/hotkeys-devtools@1.15.3
+
 ## 1.0.2
 
 ### Patch Changes
