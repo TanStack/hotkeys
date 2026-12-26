@@ -34465,6 +34465,18 @@
       "evidence": [
         "Changed: packages/svelte-hotkeys/tests/ReactiveOptions.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
       ]
+    },
+    "source:packages/solid-hotkeys/tests/actions.test.tsx": {
+      "fingerprint": "fc5e0d64a425a30d5307646efa253adefabf05c90b50d6ddaccb925e0f44e5c6",
+      "snapshot": {
+        "packages/solid-hotkeys/tests/actions.test.tsx": "c514529b40baaa76a20c8d49058ddd23d8ef3e3abbbc0c13f0325efa3c028a68"
+      },
+      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
+      "outcome": "no-change",
+      "reason": "Tests only: known-bug tests for #394.",
+      "evidence": [
+        "Changed: packages/solid-hotkeys/tests/actions.test.tsx at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
+      ]
     }
   }
 }
