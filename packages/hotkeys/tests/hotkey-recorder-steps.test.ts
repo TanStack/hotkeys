@@ -401,6 +401,23 @@ describe('HotkeyRecorder with maxSteps: rejection and conflicts', () => {
     expect(onRecord).toHaveBeenCalledTimes(1)
   })
 
+  it('adds no chords past maxSteps after a rejected commit', () => {
+    const onRecord = vi.fn()
+    const r = new HotkeyRecorder({
+      maxSteps: 2,
+      validate: () => 'Taken',
+      onRecord,
+    })
+    instances.push(r)
+    r.start()
+    tap('g', 'KeyG')
+    tap('h', 'KeyH')
+    tap('x', 'KeyX')
+    expect(r.store.state.steps).toEqual(['G', 'H'])
+    expect(r.store.state.isRecording).toBe(true)
+    expect(onRecord).not.toHaveBeenCalled()
+  })
+
   it('rejects a sequence-prefix conflict at commit without executing registered sequences', () => {
     const callback = vi.fn(),
       onRecord = vi.fn(),
