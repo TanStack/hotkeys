@@ -488,6 +488,9 @@ export class HotkeyRecorder {
         return
       }
 
+      // A rejected commit can leave the recording full. Only editing or
+      // committing it makes sense then.
+      if (this.store.state.steps.length >= this.#maxSteps) return
       if (isModifierPress(event)) return
       const chord = hotkeyChordFromKeydown(
         event,

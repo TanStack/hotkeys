@@ -69,7 +69,7 @@
       ]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "0a75ef5e469a0db8a3814ae9a061116fcc450bff7ccba8d744886d4c07e32ca4",
+      "fingerprint": "e4e2cd577c7db80737cf74974e6814fdb014d5ddbc93e8091742892f40c564f3",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "32b98baeede12a986908af65ef7a985f0270dff44e79e3b4700d668291274900",
@@ -79,7 +79,7 @@
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "a37ac35af4e44ba0fd3a5cfdd9fc70d94026c499b29b0876a14c95fbc4b85736",
         "packages/hotkeys/src/app-hotkeys.ts": "e0906e04ab669cdc4b4f5c21414bc8e5c21a891c87fae06383f0f475b9745814",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
-        "packages/hotkeys/src/hotkey-recorder.ts": "707e410a120550e528049752e1ccee285946a296662eefbba74ba81ee83d0a9b",
+        "packages/hotkeys/src/hotkey-recorder.ts": "c07998e2eac38c8dd083ba4e3ea0be425d6b763a3cf54546622c063b0ee75416",
         "packages/react-hotkeys/tests/skills/shortcut-settings/fixture.tsx": "ecc6155241ebccca4ef4cd76e8925b3abeec73e9d88e6906bdf70e4c604788aa",
         "packages/react-hotkeys/tests/skills/shortcut-settings/grade.tsx": "705343d5240a8fde8a1688dcad97fe99edf05704362259e959089260119cb365",
         "packages/react-hotkeys/tests/skills/shortcut-settings/mistakes/full-list-storage.tsx": "1d40680b6046115e8c7c71f474e3487fc953b82220e0f5809b01f39c0ca12206",
@@ -89,11 +89,14 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "9f9419ab2f443bdd5365bf168413074d5b4f44f41c759c8b6e9437f5aef75bc6"
       },
-      "head": "5cf7a8186cc65b776fd162ba8ce400c5a7cca193",
+      "head": "4f93346ac0cee95fab38246cf003839826afc991",
       "outcome": "no-change",
-      "reason": "Internal bundle size refactor of the core package. The public API, generated public types and runtime behavior are unchanged (81,231 compared outputs match), so the guidance still applies. New tests cover existing behavior.",
+      "reason": "A full recording now ignores further chords after a rejected commit; Backspace and Enter still work. recording.md says a rejection allows another attempt, which still holds: single-chord recordings clear their steps on rejection, and the skill records sequences with maxSteps: Infinity, which never fills. The skill documents no other behaviour for keys pressed after a rejection.",
       "evidence": [
-        "Changed: packages/hotkeys/src/app-hotkeys.ts, packages/hotkeys/src/hotkey-recorder.ts at 5cf7a8186cc65b776fd162ba8ce400c5a7cca193"
+        "packages/hotkeys/src/hotkey-recorder.ts",
+        "packages/hotkeys/skills/app-hotkeys/SKILL.md",
+        "packages/hotkeys/skills/app-hotkeys/references/recording.md",
+        "docs/framework/react/guides/custom-hotkey-recording.md"
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
@@ -286,7 +289,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "5ee867ebc02c24e75d1f3da1a6ae0abd131a99773d34848905ab29361066e4d3",
+      "fingerprint": "591d40b5e253c290114d521fa61a356e01f3309ad86de86d60b7c7485f62dd61",
       "snapshot": {
         "_artifacts/domain_map.yaml": "855419387c5f7f9285b8a511d0f7b2df254433cdb5bb8b2cb71ea4bc3dc28d0b",
         "_artifacts/skill_spec.md": "9079bf3bdf06ac2f0d65d6c088605800f46dfd79983cbf3b2cae06f27d0ebad1",
@@ -359,7 +362,7 @@
         "packages/hotkeys/src/app-hotkeys.ts": "e0906e04ab669cdc4b4f5c21414bc8e5c21a891c87fae06383f0f475b9745814",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
         "packages/hotkeys/src/hotkey-manager.ts": "3ccceec55e1c0e38aa3355ba0619e607b4ea7e0f4f4c1f7bb6072edb118a7a7d",
-        "packages/hotkeys/src/hotkey-recorder.ts": "707e410a120550e528049752e1ccee285946a296662eefbba74ba81ee83d0a9b",
+        "packages/hotkeys/src/hotkey-recorder.ts": "c07998e2eac38c8dd083ba4e3ea0be425d6b763a3cf54546622c063b0ee75416",
         "packages/hotkeys/src/match.ts": "fa6e6309579cd5a793ecb7e1a3b819d00fdcb68a173b7739af7e662a161a626e",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "cfa519281b4d53447625727988415e27216f5d429b4e2a2b236671fb22ea97bd",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "dc77be19866d2582e0feb3f04d4b0e6d00796aa42807c1350bdd10592717fe76",
@@ -426,11 +429,13 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
         "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "5cf7a8186cc65b776fd162ba8ce400c5a7cca193",
+      "head": "4f93346ac0cee95fab38246cf003839826afc991",
       "outcome": "no-change",
-      "reason": "Internal bundle size refactor of the core package. The public API, generated public types and runtime behavior are unchanged (81,231 compared outputs match), so the guidance still applies. New tests cover existing behavior.",
+      "reason": "Bug fix in the recorder. domain_map.yaml, skill_spec.md and skill_tree.yaml describe no behaviour for a full recording, so no skill scope, task or recommendation changes.",
       "evidence": [
-        "Changed: packages/hotkeys/src/app-hotkeys.ts, packages/hotkeys/src/hotkey-manager.ts, packages/hotkeys/src/hotkey-recorder.ts, packages/hotkeys/src/match.ts at 5cf7a8186cc65b776fd162ba8ce400c5a7cca193"
+        "_artifacts/domain_map.yaml",
+        "_artifacts/skill_spec.md",
+        "_artifacts/skill_tree.yaml"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -19719,13 +19724,13 @@
       ]
     },
     "source:packages/hotkeys/tests/hotkey-recorder-steps.test.ts": {
-      "fingerprint": "cfa83c4f21c3722a1ec4c8836a66ac8fe03a575a968443cf856f5f2732bfc19c",
+      "fingerprint": "bc4dfd9fe28c00533e317d60872fa826a7b6d35df3a7b46908c5bc7c6f2a2665",
       "snapshot": {
-        "packages/hotkeys/tests/hotkey-recorder-steps.test.ts": "b1d8975e55e33379aac3206d47cd9fa7905dba9211e982f1c3de54e8aa40bec2"
+        "packages/hotkeys/tests/hotkey-recorder-steps.test.ts": "5e565a904cdf85e5eea53b965bc5c13962639762bdbd8caffa2e7a69a1740cd6"
       },
-      "head": "e2413801d8f1ac956558f6190c7fdafff408a7e5",
-      "outcome": "no-change",
-      "reason": "Bug fixes to lifecycle timing, shadow-root Escape, timers and one docs example. No task or API call shown in the skills changes.",
+      "head": "4f93346ac0cee95fab38246cf003839826afc991",
+      "outcome": "out-of-scope",
+      "reason": "Regression test for the recorder fix. No skill describes it.",
       "evidence": ["packages/hotkeys/tests/hotkey-recorder-steps.test.ts"]
     },
     "source:packages/hotkeys/tests/hotkey-recorder.test.ts": {
