@@ -160,12 +160,21 @@ it('excludes only an alternate by its own id and keeps unrelated conflicts', () 
     platform: 'windows',
     conflictBehavior: 'allow',
   })
+  const otherPrimary = manager.register(
+    { default: 'Mod+R', alternates: ['Mod+Shift+Z'] },
+    vi.fn(),
+    { platform: 'windows', conflictBehavior: 'allow' },
+  )
+  const otherAlternate = Array.from(manager.registrations.state.values()).find(
+    (registration) => registration.alternateOf === otherPrimary.id,
+  )!
   const conflicts = findHotkeyConflicts('Mod+Shift+Z', {
     platform: 'windows',
     excludeIds: [handle.id],
   })
   expect(conflicts.map((conflict) => conflict.registration.id)).toEqual([
     unrelated.id,
+    otherAlternate.id,
   ])
 })
 it('lets HotkeyRecorder accept an alternate when detectConflicts excludes the handle id', () => {

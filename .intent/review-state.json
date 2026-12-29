@@ -19694,15 +19694,15 @@
       ]
     },
     "source:packages/hotkeys/tests/conflicts.test.ts": {
-      "fingerprint": "00285ce5964f157ead9b8afb524fc1aff0e74f34b042d3eb6fa08917789ed597",
+      "fingerprint": "41afe3c5b049cf349c03706fb4d54a9d1edf5f09ecb18006860dff53ad5a2a66",
       "snapshot": {
-        "packages/hotkeys/tests/conflicts.test.ts": "d46b81132e424828f8072343a701d2dd523567baea9a85ad20e5a6366a13bc78"
+        "packages/hotkeys/tests/conflicts.test.ts": "5bd0710d165f0623c2dd2770806d4cd633814e479771b149b001b55e3d410ba7"
       },
-      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
+      "head": "ace053051c882e9458d7cd23c6ca8911132d80df",
       "outcome": "no-change",
-      "reason": "Bug fix in findHotkeyConflicts excludeIds to also exclude alternate registrations (registration.alternateOf); public API signatures and skill guidance are unchanged.",
+      "reason": "Added regression case in conflicts.test.ts verifying another primary's overlapping alternate still conflicts when excluding handle.id; no skill guidance changes.",
       "evidence": [
-        "Changed: packages/hotkeys/tests/conflicts.test.ts at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
+        "Changed: packages/hotkeys/tests/conflicts.test.ts at ace053051c882e9458d7cd23c6ca8911132d80df"
       ]
     },
     "source:packages/hotkeys/tests/hint.test.ts": {
