@@ -12910,15 +12910,15 @@
       ]
     },
     "source:packages/hotkeys-devtools/tests/registrations.test.tsx": {
-      "fingerprint": "3d471fb75335f2239bbf3cd2ad43198ea0fbfdcceccb819bb2a1f34f08465b3b",
+      "fingerprint": "02426cad2e42448a4693a5443879b8190a1aeb6b1b0fc19c39537ad363bc2da8",
       "snapshot": {
-        "packages/hotkeys-devtools/tests/registrations.test.tsx": "d133a3c70d87f4d7e8a17b8f26ea520e7dbd34541849b53961742980dceb9978"
+        "packages/hotkeys-devtools/tests/registrations.test.tsx": "0b3b4420bd815445d1166b4981bd7a2a75f1f3a06e3b5777e0f945045f8515a6"
       },
-      "head": "5df3a71263cf392e5cf4bed77d7c77ee389e14e8",
+      "head": "7e84772d38f8f5e2f9479df533e73a91cd5e5632",
       "outcome": "no-change",
-      "reason": "Devtools panel UI only. The framework skills mention the devtools only to install the plugin (for example react-hotkeys SKILL.md, 'Server rendering, migration and devtools'), so no guidance changes.",
+      "reason": "Updated hotkeys-devtools useRegistrationConflicts to exclude only the selected row id via exclude predicate and added sequence-prefix alternate regression test; no skill guidance changes.",
       "evidence": [
-        "Changed: packages/hotkeys-devtools/tests/registrations.test.tsx at 5df3a71263cf392e5cf4bed77d7c77ee389e14e8"
+        "Changed: packages/hotkeys-devtools/tests/registrations.test.tsx at 7e84772d38f8f5e2f9479df533e73a91cd5e5632"
       ]
     },
     "source:packages/hotkeys/src/_recorder-chord.ts": {
@@ -17839,16 +17839,15 @@
       ]
     },
     "source:packages/hotkeys-devtools/src/_registrations.ts": {
-      "fingerprint": "9d78ce644df430834aa3b268e2cb1d4c93292a3d6a6f264083b8bdbf87c0e850",
+      "fingerprint": "b704b1aafddb6fb724f9f5c94b364694aecf4d5b800173580afeba0ed3595058",
       "snapshot": {
-        "packages/hotkeys-devtools/src/_registrations.ts": "92f882ec313b503caf9f01961cb34fd119523847bc46fbbd31213e1eaaaddb95"
+        "packages/hotkeys-devtools/src/_registrations.ts": "ed11be24922b1bf931a693644d64e1b812ad345e62aaa399ebfa8c84ecc791b2"
       },
-      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "head": "7e84772d38f8f5e2f9479df533e73a91cd5e5632",
       "outcome": "no-change",
-      "reason": "The devtools Trigger button now calls trigger() instead of its own copy, and shows status instead of reading options.enabled; no skill covers devtools internals.",
+      "reason": "Updated hotkeys-devtools useRegistrationConflicts to exclude only the selected row id via exclude predicate and added sequence-prefix alternate regression test; no skill guidance changes.",
       "evidence": [
-        "packages/hotkeys-devtools/src/_registrations.ts",
-        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+        "Changed: packages/hotkeys-devtools/src/_registrations.ts at 7e84772d38f8f5e2f9479df533e73a91cd5e5632"
       ]
     },
     "source:packages/hotkeys-devtools/src/_scopes.ts": {

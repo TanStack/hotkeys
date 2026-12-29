@@ -17,7 +17,7 @@ export function useRegistrationConflicts(
       target: reg.target,
       platform: reg.options.platform,
       eventType: reg.options.eventType,
-      excludeIds: [reg.id],
+      exclude: (other: HotkeyConflict['registration']) => other.id === reg.id,
     }
     // Registrations in other scopes never fire together, so they are only related.
     const scope = reg.options.scope ?? 'global'
