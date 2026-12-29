@@ -80,6 +80,26 @@ describe('shared devtools registrations', () => {
     expect(ui.querySelectorAll('.conflictList > div')).toHaveLength(1)
   })
 
+  it('shows a sequence-prefix conflict between a registration and its own alternate on both rows', () => {
+    const manager = HotkeyManager.getInstance()
+    const primary = manager.register(
+      { default: 'G', alternates: [['G', 'R']] },
+      () => {},
+      options,
+    )
+    const alternate = Array.from(manager.registrations.state.values()).find(
+      (r) => r.alternateOf === primary.id,
+    )!
+    let ui = mount(primary.id)
+    expect(ui.querySelectorAll('.hotkeyBadges .badgeConflict')).toHaveLength(2)
+    expect(ui.querySelectorAll('.conflictList > div')).toHaveLength(1)
+    dispose?.()
+
+    ui = mount(alternate.id)
+    expect(ui.querySelectorAll('.hotkeyBadges .badgeConflict')).toHaveLength(2)
+    expect(ui.querySelectorAll('.conflictList > div')).toHaveLength(1)
+  })
+
   it('updates sequence-prefix and hotkey/sequence conflicts when either registry changes', async () => {
     const sequences = HotkeyManager.getInstance()
     const first = sequences.register(['[KeyG]', '[KeyG]'], () => {}, options)

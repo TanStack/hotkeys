@@ -69,7 +69,7 @@
       ]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "0a75ef5e469a0db8a3814ae9a061116fcc450bff7ccba8d744886d4c07e32ca4",
+      "fingerprint": "ef03c4c62c72eb9d5eb2f4a6268176239a0983fd64d6f7456a631e80067480ee",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "32b98baeede12a986908af65ef7a985f0270dff44e79e3b4700d668291274900",
@@ -78,7 +78,7 @@
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "b1bf6cf6a5de3bfeaf46878b87a743eb65397cc4909112ca99601cdd1d63244c",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "a37ac35af4e44ba0fd3a5cfdd9fc70d94026c499b29b0876a14c95fbc4b85736",
         "packages/hotkeys/src/app-hotkeys.ts": "e0906e04ab669cdc4b4f5c21414bc8e5c21a891c87fae06383f0f475b9745814",
-        "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
+        "packages/hotkeys/src/conflicts.ts": "4e2252c8f7ff9f47e309dd1a712518d62562c910414a21e5acca9e19443a0a4c",
         "packages/hotkeys/src/hotkey-recorder.ts": "707e410a120550e528049752e1ccee285946a296662eefbba74ba81ee83d0a9b",
         "packages/react-hotkeys/tests/skills/shortcut-settings/fixture.tsx": "ecc6155241ebccca4ef4cd76e8925b3abeec73e9d88e6906bdf70e4c604788aa",
         "packages/react-hotkeys/tests/skills/shortcut-settings/grade.tsx": "705343d5240a8fde8a1688dcad97fe99edf05704362259e959089260119cb365",
@@ -89,11 +89,11 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "9f9419ab2f443bdd5365bf168413074d5b4f44f41c759c8b6e9437f5aef75bc6"
       },
-      "head": "5cf7a8186cc65b776fd162ba8ce400c5a7cca193",
+      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
       "outcome": "no-change",
-      "reason": "Internal bundle size refactor of the core package. The public API, generated public types and runtime behavior are unchanged (81,231 compared outputs match), so the guidance still applies. New tests cover existing behavior.",
+      "reason": "Bug fix in findHotkeyConflicts excludeIds to also exclude alternate registrations (registration.alternateOf); public API signatures and skill guidance are unchanged.",
       "evidence": [
-        "Changed: packages/hotkeys/src/app-hotkeys.ts, packages/hotkeys/src/hotkey-recorder.ts at 5cf7a8186cc65b776fd162ba8ce400c5a7cca193"
+        "Changed: packages/hotkeys/src/conflicts.ts at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
@@ -286,7 +286,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "5ee867ebc02c24e75d1f3da1a6ae0abd131a99773d34848905ab29361066e4d3",
+      "fingerprint": "e69d5e965e9da2ca0efc78170a5d4b34f3bf7fa60dbaeabde07335fca9d6577c",
       "snapshot": {
         "_artifacts/domain_map.yaml": "855419387c5f7f9285b8a511d0f7b2df254433cdb5bb8b2cb71ea4bc3dc28d0b",
         "_artifacts/skill_spec.md": "9079bf3bdf06ac2f0d65d6c088605800f46dfd79983cbf3b2cae06f27d0ebad1",
@@ -357,7 +357,7 @@
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "c9e98d42a659cd6f4dbf85512ceae4899b93ed9b1922143663d8cfe00fdf593d",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
         "packages/hotkeys/src/app-hotkeys.ts": "e0906e04ab669cdc4b4f5c21414bc8e5c21a891c87fae06383f0f475b9745814",
-        "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
+        "packages/hotkeys/src/conflicts.ts": "4e2252c8f7ff9f47e309dd1a712518d62562c910414a21e5acca9e19443a0a4c",
         "packages/hotkeys/src/hotkey-manager.ts": "3ccceec55e1c0e38aa3355ba0619e607b4ea7e0f4f4c1f7bb6072edb118a7a7d",
         "packages/hotkeys/src/hotkey-recorder.ts": "707e410a120550e528049752e1ccee285946a296662eefbba74ba81ee83d0a9b",
         "packages/hotkeys/src/match.ts": "fa6e6309579cd5a793ecb7e1a3b819d00fdcb68a173b7739af7e662a161a626e",
@@ -426,11 +426,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
         "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "5cf7a8186cc65b776fd162ba8ce400c5a7cca193",
+      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
       "outcome": "no-change",
-      "reason": "Internal bundle size refactor of the core package. The public API, generated public types and runtime behavior are unchanged (81,231 compared outputs match), so the guidance still applies. New tests cover existing behavior.",
+      "reason": "Bug fix in findHotkeyConflicts excludeIds to also exclude alternate registrations (registration.alternateOf); public API signatures and skill guidance are unchanged.",
       "evidence": [
-        "Changed: packages/hotkeys/src/app-hotkeys.ts, packages/hotkeys/src/hotkey-manager.ts, packages/hotkeys/src/hotkey-recorder.ts, packages/hotkeys/src/match.ts at 5cf7a8186cc65b776fd162ba8ce400c5a7cca193"
+        "Changed: packages/hotkeys/src/conflicts.ts at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -12910,15 +12910,15 @@
       ]
     },
     "source:packages/hotkeys-devtools/tests/registrations.test.tsx": {
-      "fingerprint": "3d471fb75335f2239bbf3cd2ad43198ea0fbfdcceccb819bb2a1f34f08465b3b",
+      "fingerprint": "02426cad2e42448a4693a5443879b8190a1aeb6b1b0fc19c39537ad363bc2da8",
       "snapshot": {
-        "packages/hotkeys-devtools/tests/registrations.test.tsx": "d133a3c70d87f4d7e8a17b8f26ea520e7dbd34541849b53961742980dceb9978"
+        "packages/hotkeys-devtools/tests/registrations.test.tsx": "0b3b4420bd815445d1166b4981bd7a2a75f1f3a06e3b5777e0f945045f8515a6"
       },
-      "head": "5df3a71263cf392e5cf4bed77d7c77ee389e14e8",
+      "head": "7e84772d38f8f5e2f9479df533e73a91cd5e5632",
       "outcome": "no-change",
-      "reason": "Devtools panel UI only. The framework skills mention the devtools only to install the plugin (for example react-hotkeys SKILL.md, 'Server rendering, migration and devtools'), so no guidance changes.",
+      "reason": "Updated hotkeys-devtools useRegistrationConflicts to exclude only the selected row id via exclude predicate and added sequence-prefix alternate regression test; no skill guidance changes.",
       "evidence": [
-        "Changed: packages/hotkeys-devtools/tests/registrations.test.tsx at 5df3a71263cf392e5cf4bed77d7c77ee389e14e8"
+        "Changed: packages/hotkeys-devtools/tests/registrations.test.tsx at 7e84772d38f8f5e2f9479df533e73a91cd5e5632"
       ]
     },
     "source:packages/hotkeys/src/_recorder-chord.ts": {
@@ -17839,16 +17839,15 @@
       ]
     },
     "source:packages/hotkeys-devtools/src/_registrations.ts": {
-      "fingerprint": "9d78ce644df430834aa3b268e2cb1d4c93292a3d6a6f264083b8bdbf87c0e850",
+      "fingerprint": "b704b1aafddb6fb724f9f5c94b364694aecf4d5b800173580afeba0ed3595058",
       "snapshot": {
-        "packages/hotkeys-devtools/src/_registrations.ts": "92f882ec313b503caf9f01961cb34fd119523847bc46fbbd31213e1eaaaddb95"
+        "packages/hotkeys-devtools/src/_registrations.ts": "ed11be24922b1bf931a693644d64e1b812ad345e62aaa399ebfa8c84ecc791b2"
       },
-      "head": "7cf53a0cf4759de322e2bdf45b5b834960d68778",
+      "head": "7e84772d38f8f5e2f9479df533e73a91cd5e5632",
       "outcome": "no-change",
-      "reason": "The devtools Trigger button now calls trigger() instead of its own copy, and shows status instead of reading options.enabled; no skill covers devtools internals.",
+      "reason": "Updated hotkeys-devtools useRegistrationConflicts to exclude only the selected row id via exclude predicate and added sequence-prefix alternate regression test; no skill guidance changes.",
       "evidence": [
-        "packages/hotkeys-devtools/src/_registrations.ts",
-        "pnpm -C packages/hotkeys exec vitest run (2182 passed, including tests/trigger.test.ts); nx test:lib/test:types/test:eslint/test:build for 20 projects passed; intent validate packages/hotkeys/skills passed. Not run: fresh-consumer sessions."
+        "Changed: packages/hotkeys-devtools/src/_registrations.ts at 7e84772d38f8f5e2f9479df533e73a91cd5e5632"
       ]
     },
     "source:packages/hotkeys-devtools/src/_scopes.ts": {
@@ -19695,15 +19694,15 @@
       ]
     },
     "source:packages/hotkeys/tests/conflicts.test.ts": {
-      "fingerprint": "7aa026184bf27343654ffb2b8f17d1f872d4859e149f87686581de758a15a491",
+      "fingerprint": "41afe3c5b049cf349c03706fb4d54a9d1edf5f09ecb18006860dff53ad5a2a66",
       "snapshot": {
-        "packages/hotkeys/tests/conflicts.test.ts": "e7a67eb2f4f4a85a62849deea1d804b8231557c87416a43415ee05d12c4fa3a1"
+        "packages/hotkeys/tests/conflicts.test.ts": "5bd0710d165f0623c2dd2770806d4cd633814e479771b149b001b55e3d410ba7"
       },
-      "head": "5cf7a8186cc65b776fd162ba8ce400c5a7cca193",
+      "head": "ace053051c882e9458d7cd23c6ca8911132d80df",
       "outcome": "no-change",
-      "reason": "Internal bundle size refactor of the core package. The public API, generated public types and runtime behavior are unchanged (81,231 compared outputs match), so the guidance still applies. New tests cover existing behavior.",
+      "reason": "Added regression case in conflicts.test.ts verifying another primary's overlapping alternate still conflicts when excluding handle.id; no skill guidance changes.",
       "evidence": [
-        "Changed: packages/hotkeys/tests/conflicts.test.ts at 5cf7a8186cc65b776fd162ba8ce400c5a7cca193"
+        "Changed: packages/hotkeys/tests/conflicts.test.ts at ace053051c882e9458d7cd23c6ca8911132d80df"
       ]
     },
     "source:packages/hotkeys/tests/hint.test.ts": {
