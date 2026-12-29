@@ -73,6 +73,8 @@ export function findHotkeyConflicts(
       (registration.options.eventType ?? 'keydown') !==
         (options.eventType ?? 'keydown') ||
       options.excludeIds?.includes(registration.id) ||
+      (registration.alternateOf !== undefined &&
+        options.excludeIds?.includes(registration.alternateOf)) ||
       options.exclude?.(registration) ||
       (options.scope !== 'all' &&
         target &&
