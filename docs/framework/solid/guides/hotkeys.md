@@ -263,7 +263,7 @@ function MenuShortcuts(props: { items: Array<MenuItem> }) {
 }
 ```
 
-`createHotkeys` diffs the array by index and hotkey whenever the accessor re-runs, adding new entries, removing deleted ones, and re-registering items that moved.
+`createHotkeys` diffs the array by hotkey whenever the accessor re-runs, adding new entries and removing deleted ones. Entries that only move keep their registration, and duplicates of a hotkey are told apart by their order.
 
 ### Strict typing and reusable definitions with `defineHotkey`
 

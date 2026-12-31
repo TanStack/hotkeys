@@ -142,20 +142,29 @@ export function createHotkeyBindings(
       definitions: ReadonlyArray<HotkeyDefinition>,
       commonOptions: HotkeyBindingsCommonOptions = {},
     ) {
-      const prepared = definitions.map((definition, index) => ({
+      // How many times each hotkey has appeared so far in this update
+      const seen = new Map<string, number>()
+      const prepared = definitions.map((definition) => {
         // Hotkeys are plain strings, arrays, and objects, so a new array or
         // object each render keeps its key.
-        key: `${index}:${JSON.stringify(definition.hotkey ?? null)}`,
-        definition,
-        // `undefined` means "not set", so it keeps the default.
-        options: {
-          ...definedOptions<HotkeyCommonOptions>(
-            commonOptions,
-            definition.options,
-          ),
-          ...adapterOptions,
-        },
-      }))
+        const hotkey = JSON.stringify(definition.hotkey ?? null)
+        const occurrence = seen.get(hotkey) ?? 0
+        seen.set(hotkey, occurrence + 1)
+
+        return {
+          // Position is left out, so inserting other hotkeys keeps this key.
+          key: `${occurrence}:${hotkey}`,
+          definition,
+          // `undefined` means "not set", so it keeps the default.
+          options: {
+            ...definedOptions<HotkeyCommonOptions>(
+              commonOptions,
+              definition.options,
+            ),
+            ...adapterOptions,
+          },
+        }
+      })
 
       const keys = new Set(prepared.map((binding) => binding.key))
       // Remove stale entries before registering replacements to avoid conflicts.

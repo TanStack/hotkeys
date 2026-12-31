@@ -312,3 +312,55 @@ describe('provider formatForDisplay defaults', () => {
     expect(format('Mod+S')).toBe('⌘ - S')
   })
 })
+describe('adapter bindings when entries move', () => {
+  it('keeps a held keyup binding when an entry is inserted before it', () => {
+    const bindings = createHotkeyBindings()
+    const onRelease = vi.fn()
+    const release = {
+      hotkey: 'T' as const,
+      callback: onRelease,
+      options: { eventType: 'keyup' as const },
+    }
+
+    bindings.update([release])
+    keydown({ key: 't', target: document })
+    // The list changes while T is still held down
+    bindings.update([{ hotkey: 'Escape', callback: vi.fn() }, release])
+    keyup({ key: 't', target: document })
+
+    expect(onRelease).toHaveBeenCalledOnce()
+    bindings.destroy()
+  })
+  it('keeps sequence progress when an entry is inserted before it', () => {
+    const bindings = createHotkeyBindings()
+    const onSequence = vi.fn()
+    const sequence = { hotkey: ['G', 'I'] as const, callback: onSequence }
+
+    bindings.update([sequence])
+    press('g')
+    bindings.update([{ hotkey: 'Escape', callback: vi.fn() }, sequence])
+    press('i')
+
+    expect(onSequence).toHaveBeenCalledOnce()
+    bindings.destroy()
+  })
+
+  it('does not fire a held requireReset binding again after an insert', () => {
+    const bindings = createHotkeyBindings()
+    const onSave = vi.fn()
+    const save = {
+      hotkey: 'S' as const,
+      callback: onSave,
+      options: { requireReset: true },
+    }
+
+    bindings.update([save])
+    keydown({ key: 's', target: document })
+    bindings.update([{ hotkey: 'Escape', callback: vi.fn() }, save])
+    keydown({ key: 's', repeat: true, target: document })
+
+    expect(onSave).toHaveBeenCalledOnce()
+    keyup({ key: 's', target: document })
+    bindings.destroy()
+  })
+})
