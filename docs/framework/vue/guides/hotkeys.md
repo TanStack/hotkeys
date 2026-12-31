@@ -253,7 +253,7 @@ useHotkeys(() =>
 </script>
 ```
 
-`useHotkeys` diffs the array by index and hotkey whenever the reactive source updates, adding new entries, removing deleted ones, and re-registering items that moved.
+`useHotkeys` diffs the array by hotkey whenever the reactive source updates, adding new entries and removing deleted ones. Entries that only move keep their registration, and duplicates of a hotkey are told apart by their order.
 
 ### Strict typing and reusable definitions with `defineHotkey`
 
